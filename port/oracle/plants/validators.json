@@ -1,74 +1,86 @@
-[
-  {
-    "name": "IntRange: upper bound made exclusive (> becomes >=)",
-    "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
-    "from": "n2 > this.mMax$$IntRangeValidator",
-    "to": "n2 >= this.mMax$$IntRangeValidator"
-  },
-  {
-    "name": "IntRange: JS Number() in place of Integer.parseInt",
-    "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
-    "from": "      const n2 = parseJavaInt(string);",
-    "to": "      const n2 = Number(string); if (Number.isNaN(n2)) parseJavaInt(\"x\");"
-  },
-  {
-    "name": "SPMRange: field initializer mSPM = -1 dropped from init$()",
-    "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
-    "from": "  protected override init$(): void {\n    super.init$();\n    this.mSPM$$SPMRangeValidator = -1;\n",
-    "to": "  protected override init$(): void {\n    super.init$();\n"
-  },
-  {
-    "name": "SPMRange: trunc counts code points, not UTF-16 units",
-    "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
-    "from": "string2 = javaSubstring(string2!, 0, this.mSPM$$SPMRangeValidator);",
-    "to": "string2 = [...string2!].slice(0, this.mSPM$$SPMRangeValidator).join(\"\");"
-  },
-  {
-    "name": "Vocabulary: case-insensitive match",
-    "file": "src/org/adl/datamodels/datatypes/VocabularyValidator.ts",
-    "from": "!(string2 === string)",
-    "to": "!(string2.toLowerCase() === string?.toLowerCase())"
-  },
-  {
-    "name": "DMTypeValidator: compare treats two nulls as equal",
-    "file": "src/org/adl/datamodels/DMTypeValidator.ts",
-    "from": "bl = string === null || string2 === null ? false : string === string2;",
-    "to": "bl = string === string2;"
-  },
-  {
-    "name": "Duration: years added without the 64-bit wrap",
-    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
-    "from": "l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 31536000n));",
-    "to": "l = l + parseJavaLong(string2) * 31536000n;"
-  },
-  {
-    "name": "Duration: seconds parsed with JS Number()",
-    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
-    "from": "d2 = parseJavaDouble(string2);",
-    "to": "d2 = Number(string2); if (Number.isNaN(d2)) parseJavaDouble(\"x\");"
-  },
-  {
-    "name": "Duration: seconds rounded, not floored, to hundredths",
-    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
-    "from": "d2 = Math.floor(d2 * 100.0) / 100.0;",
-    "to": "d2 = Math.round(d2 * 100.0) / 100.0;"
-  },
-  {
-    "name": "Duration: minutes searched from the start, not from T",
-    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
-    "from": "n3 = string!.indexOf(\"M\", n2);",
-    "to": "n3 = string!.indexOf(\"M\");"
-  },
-  {
-    "name": "Duration: leading T not stripped before hours",
-    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
-    "from": "      if (string2.startsWith(\"T\")) {\n        string2 = javaSubstring(string2, 1);\n      }\n      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));",
-    "to": "      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));"
-  },
-  {
-    "name": "Duration: pattern allows three fraction digits",
-    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
-    "from": "[0-9]{1,2})?S)?)?\";",
-    "to": "[0-9]{1,3})?S)?)?\";"
-  }
-]
+{
+  "plants": [
+    {
+      "name": "IntRange: upper bound made exclusive (> becomes >=)",
+      "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
+      "from": "n2 > this.mMax$$IntRangeValidator",
+      "to": "n2 >= this.mMax$$IntRangeValidator"
+    },
+    {
+      "name": "IntRange: JS Number() in place of Integer.parseInt",
+      "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
+      "from": "      const n2 = parseJavaInt(string);",
+      "to": "      const n2 = Number(string); if (Number.isNaN(n2)) parseJavaInt(\"x\");"
+    },
+    {
+      "name": "SPMRange: field initializer mSPM = -1 dropped from init$()",
+      "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
+      "from": "  protected override init$(): void {\n    super.init$();\n    this.mSPM$$SPMRangeValidator = -1;\n",
+      "to": "  protected override init$(): void {\n    super.init$();\n"
+    },
+    {
+      "name": "SPMRange: trunc counts code points, not UTF-16 units",
+      "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
+      "from": "string2 = javaSubstring(string2!, 0, this.mSPM$$SPMRangeValidator);",
+      "to": "string2 = [...string2!].slice(0, this.mSPM$$SPMRangeValidator).join(\"\");"
+    },
+    {
+      "name": "Vocabulary: case-insensitive match",
+      "file": "src/org/adl/datamodels/datatypes/VocabularyValidator.ts",
+      "from": "!(string2 === string)",
+      "to": "!(string2.toLowerCase() === string?.toLowerCase())"
+    },
+    {
+      "name": "DMTypeValidator: compare treats two nulls as equal",
+      "file": "src/org/adl/datamodels/DMTypeValidator.ts",
+      "from": "bl = string === null || string2 === null ? false : string === string2;",
+      "to": "bl = string === string2;"
+    },
+    {
+      "name": "Duration: years added without the 64-bit wrap",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 31536000n));",
+      "to": "l = l + parseJavaLong(string2) * 31536000n;"
+    },
+    {
+      "name": "Duration: seconds parsed with JS Number()",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "d2 = parseJavaDouble(string2);",
+      "to": "d2 = Number(string2); if (Number.isNaN(d2)) parseJavaDouble(\"x\");"
+    },
+    {
+      "name": "Duration: seconds rounded, not floored, to hundredths",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "d2 = Math.floor(d2 * 100.0) / 100.0;",
+      "to": "d2 = Math.round(d2 * 100.0) / 100.0;"
+    },
+    {
+      "name": "Duration: minutes searched from the start, not from T",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "n3 = string!.indexOf(\"M\", n2);",
+      "to": "n3 = string!.indexOf(\"M\");"
+    },
+    {
+      "name": "Duration: leading T not stripped before hours",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "      if (string2.startsWith(\"T\")) {\n        string2 = javaSubstring(string2, 1);\n      }\n      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));",
+      "to": "      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));"
+    },
+    {
+      "name": "Duration: pattern allows three fraction digits",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "[0-9]{1,2})?S)?)?\";",
+      "to": "[0-9]{1,3})?S)?)?\";"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "DurationValidator.compare: Double.compare(d, d2) == 0 as d === d2",
+      "reason": "The two differ only for NaN and -0.0. numSec never returns NaN (a NaN seconds value takes the d = d3 branch) and never -0.0 (its result is d2 + d3 or d3 with d3 = parseDouble of a non-negative long, so >= +0, and -0 + +0 is +0)."
+    },
+    {
+      "name": "DurationValidator.validate: the string.length() != 1 test dropped",
+      "reason": "The pattern requires a leading P, so the only length-1 string it matches is \"P\", which the endsWith(\"P\") test already rejects."
+    }
+  ]
+}

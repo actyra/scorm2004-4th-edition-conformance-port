@@ -166,7 +166,14 @@ Three gates stand behind every translated class, and a class is not done until a
    reason. Anything else uncovered means the scenarios are missing inputs.
 3. **Discrimination.** `npm run plant -- <test> oracle/plants/<group>.json` plants defects one at a time
    (each aimed at a JDK edge the class goes through) and requires the test to fail on each. Read the
-   reported first mismatch: it must be the planted defect, not an incidental break.
+   reported first mismatch: it must be the planted defect, not an incidental break. A mutant that cannot
+   change behavior goes in the file's `equivalent` list with the reason, not silently left out.
+4. **JDK surface.** Every JDK, plug-in or library member the class's bytecode refers to
+   (`ledger/jdk-surface.json`, from the constant pools) is listed in `ledger/jdk-shims.json` with how it
+   is ported and its evidence: `jdk-oracle:<fn>` (parity with Java 8), `native` (a JavaScript built-in,
+   with the reason it is the same), or a replay. `test/jdk-surface.test.ts` enforces this, so a class
+   cannot quietly approximate a JDK call. `npm run jdk-surface -- --report` lists the classes whose
+   references are all covered and whose ADL dependencies are all translated: only those are handed out.
 
 ## 7. Resources, XSL, pages
 

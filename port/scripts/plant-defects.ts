@@ -4,7 +4,8 @@
  *
  *   npm run plant -- test/validators.test.ts oracle/plants/validators.json
  *
- * The plant list is JSON: [{ "name", "file", "from", "to" }], where `from` must occur exactly once in
+ * The plant file is JSON: { "plants": [{ "name", "file", "from", "to" }], "equivalent": [{ "name", "reason" }] },
+ * where `from` must occur exactly once in
  * `file` (relative to port/). The report gives the first mismatch for each plant: read it, because a
  * plant that only breaks something incidental (an undefined read) also fails the test.
  * Exit status 0 only when every plant was caught.
@@ -20,6 +21,15 @@ interface Plant {
   from: string;
   to: string;
 }
+/** A mutant deliberately not planted because it cannot change behavior; the reason must say why. */
+interface Equivalent {
+  name: string;
+  reason: string;
+}
+interface PlantFile {
+  plants: Plant[];
+  equivalent?: Equivalent[];
+}
 
 const PORT = fileURLToPath(new URL("..", import.meta.url));
 const [testFile, plantsFile] = process.argv.slice(2);
@@ -27,7 +37,9 @@ if (!testFile || !plantsFile) {
   console.error("usage: plant-defects.ts <test file> <plants.json>");
   process.exit(2);
 }
-const plants = JSON.parse(readFileSync(join(PORT, plantsFile), "utf8")) as Plant[];
+const plantFile = JSON.parse(readFileSync(join(PORT, plantsFile), "utf8")) as PlantFile;
+const plants = plantFile.plants;
+for (const e of plantFile.equivalent ?? []) console.log(`equivalent, not planted  ${e.name}\n        ${e.reason}`);
 
 let caughtAll = true;
 for (const p of plants) {

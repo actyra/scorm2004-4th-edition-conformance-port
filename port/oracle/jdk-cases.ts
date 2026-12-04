@@ -55,6 +55,10 @@ export type JdkCase =
   | { fn: "substring"; s: string; begin: number; end?: number }
   | { fn: "charAt"; s: string; i: number }
   | { fn: "trim"; s: string }
+  /** Double.compare(a, b); a and b as raw IEEE bits (decimal), so NaN and -0.0 survive JSON. */
+  | { fn: "compareDouble"; a: string; b: string }
+  /** Math.floor(x); x and the result as raw IEEE bits. */
+  | { fn: "floor"; x: string }
   | { fn: "vector"; ops: [string, ...(string | number)[]][] };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
@@ -154,6 +158,20 @@ function* cases(): Generator<JdkCase> {
   }
   for (const [s, i] of [["abc", 0], ["abc", 3], ["abc", -1], ["", 0]] as [string, number][]) yield { fn: "charAt", s, i };
   for (const s of ["", "  a  ", "\u0000x\u001f", "\u00a0x\u00a0", "\t\n x \r"]) yield { fn: "trim", s };
+
+  // Doubles where Java's total order and JavaScript's comparisons part: NaN (equal to itself, above
+  // +Infinity), -0.0 below 0.0; plus ordinary values, both infinities, the extremes and a subnormal.
+  const DOUBLES = [Number.NaN, -0, 0, 1, -1, 1.5, -1.5, 0.1, Infinity, -Infinity, Number.MAX_VALUE, -Number.MAX_VALUE, Number.MIN_VALUE, 2.5e-308];
+  const bits = (d: number): string => {
+    const v = new DataView(new ArrayBuffer(8));
+    v.setFloat64(0, d);
+    return v.getBigInt64(0).toString();
+  };
+  for (const a of DOUBLES) for (const b of DOUBLES) yield { fn: "compareDouble", a: bits(a), b: bits(b) };
+  // floor: signs, halves, -0.0 (floor keeps it), values just under an integer, beyond 2^53, huge.
+  for (const x of [...DOUBLES, -0.5, 0.5, 0.99999999999999989, -0.99999999999999989, 2.0000000000000004, 9007199254740993.0, 4503599627370495.5, -4503599627370495.5, 1e300, 123.456 * 100]) {
+    yield { fn: "floor", x: bits(x) };
+  }
 
   yield { fn: "vector", ops: [["add", "a"], ["add", "b"], ["get", 1], ["get", 2], ["elementAt", 2], ["elementAt", -1], ["get", -1]] };
   yield { fn: "vector", ops: [["add", "a"], ["insertElementAt", "x", 3], ["insertElementAt", "y", 0], ["removeElementAt", 5], ["removeAt", 7], ["set", 4, "z"], ["setElementAt", "q", 9]] };

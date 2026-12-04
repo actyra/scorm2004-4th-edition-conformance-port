@@ -119,6 +119,8 @@ function run(c) {
     case "substring": return js(c.end === undefined ? call(M.substring1, new JString(c.s), java.lang.Integer.valueOf(c.begin)) : call(M.substring2, new JString(c.s), java.lang.Integer.valueOf(c.begin), java.lang.Integer.valueOf(c.end)));
     case "charAt": return String(call(M.charAt, new JString(c.s), java.lang.Integer.valueOf(c.i)));
     case "trim": return js(call(M.trim, new JString(c.s)));
+    case "compareDouble": return JDouble.compare(JDouble.longBitsToDouble(JLong.parseLong(c.a)), JDouble.longBitsToDouble(JLong.parseLong(c.b)));
+    case "floor": return String(JDouble.doubleToRawLongBits(java.lang.Math.floor(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
     case "vector": {
       var v = new Vector();
       var log = [];

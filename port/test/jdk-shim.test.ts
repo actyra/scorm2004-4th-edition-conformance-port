@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
-import { JavaVector, asJava, javaCharAt, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
@@ -24,6 +24,12 @@ function doubleBits(d: number): string {
   const v = new DataView(new ArrayBuffer(8));
   v.setFloat64(0, d);
   return v.getBigInt64(0).toString();
+}
+
+function fromBits(bits: string): number {
+  const v = new DataView(new ArrayBuffer(8));
+  v.setBigInt64(0, BigInt(bits));
+  return v.getFloat64(0);
 }
 
 function vectorOps(ops: [string, ...(string | number)[]][]): Result[] {
@@ -92,6 +98,8 @@ function run(c: JdkCase): unknown {
     case "substring": return javaSubstring(c.s, c.begin, c.end);
     case "charAt": return javaCharAt(c.s, c.i);
     case "trim": return javaTrim(c.s);
+    case "compareDouble": return compareJavaDouble(fromBits(c.a), fromBits(c.b));
+    case "floor": return doubleBits(Math.floor(fromBits(c.x)));
     case "vector": return vectorOps(c.ops);
   }
 }
