@@ -73,7 +73,7 @@ function run(c: JdkCase): unknown {
     case "replaceFirst": return javaReplaceFirst(c.s, c.re, c.rep);
     case "matches": return javaMatches(c.re, c.s);
     case "hashtable": {
-      const h = new JavaHashtable<string | number, string>();
+      const h = c.cap === undefined ? new JavaHashtable<string | number, string>() : new JavaHashtable<string | number, string>(c.cap);
       for (const op of c.ops) {
         if (op[0] === "put") h.put(op[1], op[2]);
         else h.remove(op[1]);

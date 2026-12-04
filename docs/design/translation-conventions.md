@@ -30,12 +30,12 @@ Two checks stand behind this, and they find different things:
 - A dropped jump, or a handler around the wrong statements, is found only by the replay (when a scenario
   reaches it; the offset-39 defect was found that way) and by the cross-read above.
 
-Units translated before 0.15.0 were taken from CFR alone. They pass the handler test. CFR's labeled
-blocks (`block14:`, `break block14`) were where it went wrong in RequestToken, so they were the first
-place to look: the only earlier method with any, `InteractionValidator.validate`, was read against
-Vineflower in 0.15.0 and is equivalent case for case. That is a heuristic, not a proof that CFR restructures
-only where it writes a label. The other earlier methods have not been cross-read yet; that is an open
-item, not a finding.
+Units translated before 0.15.0 were taken from CFR alone. They pass the handler test, and they have
+since been read against Vineflower method by method (0.16.0): all 18 files, every method, equivalent. Where
+the TypeScript is written differently from Vineflower (InteractionTrunc.trunc's entry guard and cases 4
+and 7, InteractionValidator.compare's cases 5, 6 and 8, LangStringValidator's counters), `javap -c` was
+read as well and agrees. Each class's members, listed from the jar with `javap -p -s`, match its `@port`
+tags exactly. The record, with the bytecode offsets, is docs/audit/2026-12-04-vineflower-crossread.md.
 
 ## 2. Ledger tags
 
@@ -184,6 +184,7 @@ the first one is met.
 | C2 | `ADLMessageCollection.getMessage`: `(LogMessage) this.mMessages.removeFirst()` | `mMessages` is private and filled only by `addMessage(LogMessage)`. |
 | C3 | `RequestToken.getDelimiterIndex/Value/ValueAt/At` and `DMRequest.showDotNotation`: `(RequestDelimiter)` on an element of `mDelimiters` (directly, or through `getDelimiters()`) | `mDelimiters` is private and filled only in `parseDelimiters` with `new RequestDelimiter(...)`. `getDelimiters()` hands the Vector out; its only callers in the eight ADL jars are `DMRequest.showDotNotation`'s two loops, which read it. The other nine jars in `lib/` are third-party and hold no ADL class. |
 | C4 | `DMRequest.getCurToken/getNextToken/getToken/showDotNotation`: `(RequestToken) this.mTokens.elementAt(i)` | `mTokens` is private and filled only in `parseElement` and `parseValue` with `new RequestToken(...)`. |
+| C5 | `APIErrorManager.getCurrentErrorCode/getErrorDescription/getErrorDiagnostic/isValidErrorCode`: `(String)` on a value of `mErrorCodes`, `mErrorMessages` or `mErrorDiagnostics`, `(Integer)` on a value of `mAbstErrors` | The four Hashtables are private and filled only in the constructor, by literal `put(new Integer(..), new String(..))` and `put(new String(..), new Integer(..))` statements; no other method writes them. |
 
 Where the Vector is typed (`JavaVector<RequestToken>`), the translation has no `as` at all; the site is
 listed all the same, since the Java cast is what the type stands in for.
