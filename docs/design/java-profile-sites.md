@@ -22,6 +22,15 @@ from the JDK 6 sources named in each entry.
 | S4 | `Integer.parseInt("+1")`: an error before Java 7, `1` from Java 7 on. | `src/java/runtime.ts` `parseJavaInt` (and `parseJavaLong`) | Possibly. `parseInt` / `new Integer(String)` / `Integer.valueOf` appear in SCORTEDriver, SCORTETester, APIErrorManager, Children, Count, DateTimeValidator, IntRangeValidator, LangStringValidator, DMTimeUtility, SCORM_2004_DM, SCORM_2004_DMElement, SCORM_2004_NAV_DMElement, RequestToken (SCO slice). Whether learner-supplied text can reach one with a leading `+` is decided per call site during translation. | Java 6 (rejects `+`) |
 | S5 | Hexadecimal floating-point literals (`"0x1.8p1"`) in `Double.parseDouble`: accepted from Java 5. | `src/java/runtime.ts` `parseJavaDouble` | Same in profiles 6 and 8; differs only from profile `1.4`, which this port does not use. Listed so the 1.2 port's note about it is not misread as applying here. | accepted |
 
+### Note on Java 5
+
+The readme accepts Java 5.0 update 10 as well as Java 6. For S1 that is a third order: as far as the
+JDK 1.4/5.0 sources show, `HashMap.hash` there is `h += ~(h << 9); h ^= (h >>> 14); h += (h << 4);
+h ^= (h >>> 10)`, neither the Java 6 nor the Java 8 rule. The port does not reproduce it. It changes
+nothing in practice, because S1 has no callers. This is transcribed from source, not run: no Java 5 or
+Java 6 runtime is available here. A real Java 6 runtime would let the profile-6 half of every site be
+run instead of transcribed. That would be a new dependency, so it is the owner's decision.
+
 ## Open
 
 - Every `replaceAll` / `replaceFirst` call site with a replacement that is not a constant gets an S3 check

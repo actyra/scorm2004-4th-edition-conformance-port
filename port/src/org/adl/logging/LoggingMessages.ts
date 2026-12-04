@@ -6,9 +6,12 @@ import type { PropertyResourceBundle } from "../../../java/properties.ts";
 import type { Enumeration } from "../../../java/Hashtable.ts";
 import { javaReplaceAll } from "../../../java/regex.ts";
 import { isJava } from "../../../java/runtime.ts";
+import { registerClass } from "../../../java/classes.ts";
 import { System } from "../../../java/system.ts";
 
 export class LoggingMessages {
+  static readonly $javaName = "org.adl.logging.LoggingMessages";
+
   // @port java:org.adl.logging.LoggingMessages#BUNDLE_NAME:Ljava/lang/String;
   private static readonly BUNDLE_NAME: string = "org.adl.logging.loggingMessages";
   // @port java:org.adl.logging.LoggingMessages#RESOURCE_BUNDLE:Ljava/util/ResourceBundle;
@@ -20,7 +23,14 @@ export class LoggingMessages {
   }
 
   // @port java:org.adl.logging.LoggingMessages#<init>()V
-  private constructor() {}
+  private init$(): void {
+    // super(): java.lang.Object
+  }
+  private static new$(): LoggingMessages {
+    const o = new LoggingMessages();
+    o.init$();
+    return o;
+  }
 
   // @port java:org.adl.logging.LoggingMessages#getString(Ljava/lang/String;)Ljava/lang/String;
   static getString$S(string: string | null): string {
@@ -126,4 +136,4 @@ export class LoggingMessages {
   }
 }
 
-LoggingMessages.$clinit();
+registerClass(LoggingMessages);

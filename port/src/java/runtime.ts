@@ -96,8 +96,12 @@ export class JavaException extends Error {
   }
 }
 
-/** A JavaScript TypeError from reading a property of null/undefined is Java's NullPointerException. */
-const NULL_DEREF = /^Cannot (read|set) properties of (null|undefined)|^Cannot convert undefined or null to object/;
+/**
+ * A JavaScript TypeError from reading or writing a property of null is Java's NullPointerException.
+ * Only null: Java has no undefined, so a read of undefined (a misspelled or uninitialized field, a plain
+ * index out of range) is always a defect in the port, and must not pass for an NPE the original threw.
+ */
+const NULL_DEREF = /^Cannot (read|set) properties of null\b/;
 
 /**
  * Maps anything thrown by ported code to the Java exception it stands for: JavaException as is, a null

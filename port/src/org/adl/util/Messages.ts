@@ -6,8 +6,11 @@ import { getBundle } from "../../../java/properties.ts";
 import type { PropertyResourceBundle } from "../../../java/properties.ts";
 import { javaReplaceAll } from "../../../java/regex.ts";
 import { isJava } from "../../../java/runtime.ts";
+import { registerClass } from "../../../java/classes.ts";
 
 export class Messages {
+  static readonly $javaName = "org.adl.util.Messages";
+
   // @port java:org.adl.util.Messages#BUNDLE_NAME:Ljava/lang/String;
   private static readonly BUNDLE_NAME: string = "org.adl.util.messages";
   // @port java:org.adl.util.Messages#RESOURCE_BUNDLE:Ljava/util/ResourceBundle;
@@ -19,7 +22,14 @@ export class Messages {
   }
 
   // @port java:org.adl.util.Messages#<init>()V
-  private constructor() {}
+  private init$(): void {
+    // super(): java.lang.Object
+  }
+  private static new$(): Messages {
+    const o = new Messages();
+    o.init$();
+    return o;
+  }
 
   // @port java:org.adl.util.Messages#getString(Ljava/lang/String;)Ljava/lang/String;
   static getString$S(string: string | null): string {
@@ -39,6 +49,8 @@ export class Messages {
       if (string2!.length >= 1000) {
         string2 = "Original value removed due to size";
       }
+      // Dead in the original: string2.length() above threw NullPointerException if string2 was null.
+      /* node:coverage ignore next */
       string3 = javaReplaceAll(string3, "p1", string2 !== null ? string2 : "");
       return string3;
     } catch (missingResourceException) {
@@ -56,10 +68,14 @@ export class Messages {
       if (string2!.length >= 1000) {
         string2 = "[ Original value removed due to size ]";
       }
+      // Dead in the original: string2.length() above threw NullPointerException if string2 was null.
+      /* node:coverage ignore next */
       string4 = javaReplaceAll(string4, "p1", string2 !== null ? string2 : "");
       if (string3!.length >= 1000) {
         string3 = "[ Original value removed due to size ]";
       }
+      // Dead in the original: string3.length() above threw NullPointerException if string3 was null.
+      /* node:coverage ignore next */
       string4 = javaReplaceAll(string4, "p2", string3 !== null ? string3 : "");
       return string4;
     } catch (missingResourceException) {
@@ -92,6 +108,8 @@ export class Messages {
       const string4: string | null = String(n);
       string2 = Messages.mkRegxReady(string2);
       string3 = javaReplaceAll(string3, "p1", string2 !== null ? string2 : "");
+      // Dead in the original: Integer.toString(n) never returns null.
+      /* node:coverage ignore next */
       string3 = javaReplaceAll(string3, "p2", string4 !== null ? string4 : "");
       return string3;
     } catch (missingResourceException) {
@@ -130,4 +148,4 @@ export class Messages {
   }
 }
 
-Messages.$clinit();
+registerClass(Messages);

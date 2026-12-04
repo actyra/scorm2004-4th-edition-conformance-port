@@ -12,7 +12,8 @@ export interface ZipEntry {
   data: Uint8Array;
 }
 
-export function readZipSync(buf: Uint8Array): ZipEntry[] {
+/** Every file entry of a zip, inflated; with `want`, only the entries whose name it accepts. */
+export function readZipSync(buf: Uint8Array, want?: (name: string) => boolean): ZipEntry[] {
   const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
@@ -40,6 +41,7 @@ export function readZipSync(buf: Uint8Array): ZipEntry[] {
     const name = new TextDecoder((flags & 0x800) !== 0 ? "utf-8" : "latin1").decode(buf.subarray(p + 46, p + 46 + nlen));
     p += 46 + nlen + xlen + clen;
     if (name.endsWith("/")) continue;
+    if (want !== undefined && !want(name.replace(/\\/g, "/"))) continue;
     if (flags & 0x1) throw new Error(`encrypted entry: ${name}`);
     if (view.getUint32(local, true) !== 0x04034b50) throw new Error(`bad local header: ${name}`);
     const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);

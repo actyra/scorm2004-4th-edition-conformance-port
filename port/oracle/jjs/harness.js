@@ -271,6 +271,28 @@ var H = (function () {
     return rec;
   }
 
+  /** Live threads whose class is an ADL class (found without loading or initializing anything). */
+  function adlThreads() {
+    var out = [];
+    var it = JThread.getAllStackTraces().keySet().iterator();
+    while (it.hasNext()) {
+      var t = it.next();
+      if (String(t.getClass().getName()).indexOf("org.adl.") === 0 && t.isAlive()) out.push(String(t.getName()));
+    }
+    return out;
+  }
+
+  /**
+   * capture() for code that starts no threads: no quiescence wait (which reads ADL statics and so
+   * initializes classes the scenario never touched). Throws if an ADL thread is alive, because then the
+   * full capture() is required for the records to be complete.
+   */
+  function captureLight() {
+    var running = adlThreads();
+    if (running.length > 0) throw new Error("captureLight: ADL threads are running (" + running.join(", ") + "); use capture()");
+    return { page: group(pageQ), jul: group(julQ), out: takeOut(), files: fileDeltas() };
+  }
+
   /** Java Throwable -> recorded class name (java.lang / java.util prefixes dropped, as the 1.2 oracle did). */
   function thrown(e) {
     if (e instanceof Throwable) return String(e.getClass().getName()).replace(/^java\.(lang|util)\./, "");
@@ -287,6 +309,7 @@ var H = (function () {
   return {
     U: U, setLib: setLib, freshLoader: freshLoader, cls: cls, type: type, field: field, getStatic: getStatic,
     allocate: allocate, recordingWindow: recordingWindow, captureLogging: captureLogging, capture: capture_,
+    captureLight: captureLight, adlThreads: adlThreads,
     setHome: setHome, thrown: thrown, jstr: jstr, readJson: readJson, writeJson: writeJson, log: log,
     JSObject: JSObject,
   };

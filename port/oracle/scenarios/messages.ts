@@ -50,7 +50,9 @@ function bundle(cls: string, text: string, extra: Step[]): Scenario {
     if (!/p[123]/.test(value)) continue;
     for (const a of ARGS) steps.push(st("getString", D.SS, [key, a]));
     for (const a of ARGS) steps.push(st("getString", D.SSS, [key, a, "y$2"]), st("getString", D.SSS, [key, "z", a]));
-    for (const a of ARGS) steps.push(st("getString", D.SSSS, [key, a, "\\", "q"]), st("getString", D.SSSS, [key, "w", "v", a]));
+    for (const a of ARGS) {
+      steps.push(st("getString", D.SSSS, [key, a, "\\", "q"]), st("getString", D.SSSS, [key, "w", a, "q"]), st("getString", D.SSSS, [key, "w", "v", a]));
+    }
     for (const n of INTS) steps.push(st("getString", D.SSI, [key, "k$", n]));
     steps.push(st("getString", D.SSI, [key, null, 3]));
   }
@@ -62,7 +64,16 @@ function bundle(cls: string, text: string, extra: Step[]): Scenario {
     st("getString", D.SSSS, ["no.such.key", "a", "b", "c"]),
     st("getString", D.SSI, ["no.such.key", "a", 1]),
   );
-  steps.push(st("getString", D.S, [null]), st("getString", D.SS, [null, "a"]));
+  // A null key through every overload: the bundle throws NullPointerException, which no catch handles.
+  steps.push(
+    st("getString", D.S, [null]),
+    st("getString", D.SS, [null, "a"]),
+    st("getString", D.SSS, [null, "a", "b"]),
+    st("getString", D.SSSS, [null, "a", "b", "c"]),
+    st("getString", D.SSI, [null, "a", 1]),
+  );
+  // The private constructor (reached through reflection on the Java side) and the class's other members.
+  steps.push({ new: cls, desc: "()V", args: [], as: "instance" });
   steps.push(...extra);
   return { name: cls, steps };
 }
@@ -81,6 +92,7 @@ const scenarios: Scenario[] = [
     ...["", "plain", "\\", "$", "a\\$b\\", "$$\\\\", null].map((a) => ({ static: "org.adl.logging.LoggingMessages", method: "mkRegxReady", desc: D.S, args: [a] })),
     ...REPLACE_CASES.map((a) => ({ static: "org.adl.logging.LoggingMessages", method: "replace", desc: replaceDesc, args: a })),
     { static: "org.adl.logging.LoggingMessages", method: "printKeys", desc: "()V", args: [] },
+    { static: "org.adl.logging.LoggingMessages", method: "getKeys", desc: "()Ljava/util/Enumeration;", args: [] },
   ]),
 ];
 

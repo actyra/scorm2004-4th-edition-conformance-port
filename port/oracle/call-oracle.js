@@ -14,6 +14,8 @@
  * null, and {"ref": "x"} for an object saved by an earlier step.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
  * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
+ * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
+ * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
 load(__DIR__ + "jjs/harness.js");
 
@@ -87,7 +89,14 @@ function ret(v) {
   if (n === "java.lang.Long") return { long: String(v) };
   if (n === "java.lang.Double" || n === "java.lang.Float") return { double: String(java.lang.Double.doubleToRawLongBits(v.doubleValue())) };
   if (n === "java.lang.Character") return String(v);
-  return { obj: n, str: String(v.toString()) };
+  if (v instanceof java.util.Enumeration) {
+    var items = [];
+    while (v.hasMoreElements()) items.push(ret(v.nextElement()));
+    return { enumeration: items };
+  }
+  // Object.toString() is "Class@<identity hash>", different on every run: recorded as <identity>.
+  var own = c.getMethod("toString").getDeclaringClass() !== java.lang.Object.class;
+  return { obj: n, str: own ? String(v.toString()) : "<identity>" };
 }
 
 function findField(c, name) {
@@ -136,7 +145,8 @@ for (var i = 0; i < scenarios.length; i++) {
   var sc = scenarios[i];
   H.freshLoader();
   H.captureLogging();
-  H.capture();
+  var cap = sc.threads === true ? H.capture : H.captureLight;
+  cap();
   var refs = {};
   var results = [];
   for (var j = 0; j < sc.steps.length; j++) {
@@ -151,7 +161,7 @@ for (var i = 0; i < scenarios.length; i++) {
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
       rec.thr = String(t.toString());
     }
-    var ch = H.capture();
+    var ch = cap();
     if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;
     if (ch.out !== "") rec.out = ch.out;
     results.push(rec);

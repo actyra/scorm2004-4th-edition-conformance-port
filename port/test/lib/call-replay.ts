@@ -2,16 +2,23 @@
  * Replays call-oracle scenarios (oracle/call-oracle.js) against the translated classes and compares each
  * step's record with the golden one.
  *
- * Resolution follows docs/design/translation-conventions.md section 3: a method whose name is overloaded
- * in the class is `name$<letters>` (S String, I int, J long, D double, Z boolean, C char, O other), else
- * `name`; a class with several constructors exposes `static new$<letters>(...)`. Before each scenario
- * the bundle cache is cleared and every registered class's $clinit runs again, which is what the oracle's
- * fresh class loader does on the Java side. The replay runs with Java profile "8", the oracle's JVM.
+ * Classes come from the registry (src/java/classes.ts): a test imports the modules it replays, and their
+ * dependencies register themselves. Member names come from ledger/ts-names.json, the same table the
+ * translations follow, and an instance call resolves through the Java superclass chain as the JVM would.
+ * Before each scenario every registered class's static initializer runs again and the bundle cache is
+ * cleared: the oracle's fresh class loader on the Java side. The replay runs with Java profile "8", the
+ * oracle's JVM, and records the same channels: ret / thr, System.out, java.util.logging records.
  */
 import { readFileSync } from "node:fs";
 import { asJava, setJavaProfile } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut } from "../../src/java/system.ts";
+import { Logger } from "../../src/java/logging.ts";
+import type { LogRecord } from "../../src/java/logging.ts";
+import type { Enumeration } from "../../src/java/Hashtable.ts";
+import { classForName, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
+import { loadLedger } from "../../ledger/check.ts";
+import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
 
 export interface Step {
   new?: string;
@@ -32,42 +39,16 @@ export interface StepRecord {
   ret?: unknown;
   thr?: string;
   out?: string;
-  jul?: unknown;
+  jul?: Record<string, unknown[]>;
 }
 export interface Golden {
   scenarios: { name: string; results: StepRecord[] }[];
 }
 
-/** A translated class: its static side, with $clinit. */
-export type JavaClass = { $clinit?: () => void } & Record<string, unknown>;
+const ledger = loadLedger();
 
-const LETTER: Record<string, string> = { "Ljava/lang/String;": "S", I: "I", J: "J", D: "D", Z: "Z", C: "C" };
-
-/** Parameter and return descriptors of a JVM method descriptor. */
-export function splitDescriptor(desc: string): { params: string[]; ret: string } {
-  const close = desc.indexOf(")");
-  const inner = desc.slice(1, close);
-  const params: string[] = [];
-  let i = 0;
-  while (i < inner.length) {
-    let j = i;
-    while (inner[j] === "[") j++;
-    if (inner[j] === "L") j = inner.indexOf(";", j);
-    params.push(inner.slice(i, j + 1));
-    i = j + 1;
-  }
-  return { params, ret: desc.slice(close + 1) };
-}
-
-export function overloadSuffix(desc: string): string {
-  return splitDescriptor(desc).params.map((p) => LETTER[p] ?? "O").join("");
-}
-
-function resolve(target: Record<string, unknown>, name: string, desc: string): (...a: unknown[]) => unknown {
-  const suffixed = `${name}$${overloadSuffix(desc)}`;
-  const f = (suffixed in target ? target[suffixed] : target[name]) as unknown;
-  if (typeof f !== "function") throw new Error(`replay: no member ${name} / ${suffixed}`);
-  return f as (...a: unknown[]) => unknown;
+function retDescriptor(desc: string): string {
+  return desc.slice(desc.indexOf(")") + 1);
 }
 
 function record(v: unknown, retDesc: string): unknown {
@@ -79,48 +60,87 @@ function record(v: unknown, retDesc: string): unknown {
     return { double: dv.getBigInt64(0).toString() };
   }
   if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return v;
-  const name = (v as { constructor?: { $javaName?: string } }).constructor?.$javaName;
-  if (name === undefined) throw new Error("replay: returned object has no $javaName");
-  return { obj: name, str: String(v) };
+  const o = v as { hasMoreElements?: unknown; nextElement?: unknown; toString(): string };
+  if (typeof o.hasMoreElements === "function" && typeof o.nextElement === "function") {
+    const e = v as Enumeration<unknown>;
+    const items: unknown[] = [];
+    while (e.hasMoreElements()) items.push(record(e.nextElement(), "L"));
+    return { enumeration: items };
+  }
+  const name = javaClassOf(v as object);
+  if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
+  // As the oracle does: a class that does not override toString() prints an identity hash.
+  return { obj: name, str: o.toString === Object.prototype.toString ? "<identity>" : String(v) };
 }
 
-export function replay(classes: Record<string, JavaClass>, scenario: Scenario): StepRecord[] {
+function julEntry(r: LogRecord): unknown[] {
+  return [r.loggerName, r.level.getName(), r.sourceClassName, r.sourceMethodName, r.message, r.parameters === null ? null : [...r.parameters]];
+}
+
+/** The class a name refers to, or a clear error naming what is missing. */
+function cls(name: string): Record<string, unknown> {
+  const c = classForName(name);
+  if (c === undefined) throw new Error(`replay: class ${name} is not translated (or its module was not imported)`);
+  return c as unknown as Record<string, unknown>;
+}
+
+/** The function for a method key on a Java class (resolving inherited members), bound to its receiver. */
+function method(javaClass: string, key: string, receiver: Record<string, unknown>): (...a: unknown[]) => unknown {
+  const unit = declaringUnit(ledger, javaClass, key);
+  if (unit === null) throw new Error(`replay: ${javaClass} has no ADL member ${key}`);
+  const name = tsName(unit.id, key);
+  const f = receiver[name];
+  if (typeof f !== "function") throw new Error(`replay: ${javaClass} member ${key} should be TypeScript ${name}, which is missing`);
+  return (f as (...a: unknown[]) => unknown).bind(receiver);
+}
+
+export function replay(scenario: Scenario): StepRecord[] {
   setJavaProfile("8");
   let out = "";
+  let jul: unknown[] = [];
   setSystemOut((t) => {
     out += t;
   });
+  const prevSink = Logger.recordSink;
+  Logger.recordSink = (r) => {
+    jul.push(julEntry(r));
+  };
   try {
     resetBundleCache();
-    for (const c of Object.values(classes)) c.$clinit?.();
+    reinitializeClasses();
     const refs: Record<string, unknown> = {};
-    const cls = (name: string): JavaClass => {
-      const c = classes[name];
-      if (c === undefined) throw new Error(`replay: class ${name} is not registered`);
-      return c;
-    };
     const arg = (a: unknown): unknown => (a !== null && typeof a === "object" && "ref" in (a as object) ? refs[(a as { ref: string }).ref] : a);
     return scenario.steps.map((s) => {
       out = "";
+      jul = [];
       const rec: StepRecord = {};
       try {
         let v: unknown;
-        let retDesc = "V";
+        let retDesc = "L";
+        const args = (s.args ?? []).map(arg);
         if (s.new !== undefined) {
           const c = cls(s.new);
-          const args = (s.args ?? []).map(arg);
-          const factory = c[`new$${overloadSuffix(s.desc!)}`];
-          v = typeof factory === "function" ? (factory as (...a: unknown[]) => unknown)(...args) : new (c as unknown as new (...a: unknown[]) => unknown)(...args);
-          retDesc = "L";
+          const factory = c[tsFactory(`java:${s.new}`, `<init>${s.desc}`)];
+          if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
+          v = (factory as (...a: unknown[]) => unknown).apply(c, args);
         } else if (s.get !== undefined) {
-          const holder = refs[s.get] ?? cls(s.get);
-          v = (holder as Record<string, unknown>)[s.field!];
-          retDesc = "L";
+          const holder = (refs[s.get] ?? cls(s.get)) as Record<string, unknown>;
+          const javaClass = s.get in refs ? javaClassOf(holder)! : s.get;
+          const unit = ledger.units.find((u) => u.id === `java:${javaClass}`);
+          const key = unit?.members.find((m) => m.kind === "field" && m.key.startsWith(s.field + ":"))?.key;
+          const owner = key === undefined ? null : declaringUnit(ledger, javaClass, key);
+          if (owner === null || key === undefined) throw new Error(`replay: no field ${s.field} on ${javaClass}`);
+          v = holder[tsName(owner.id, key)];
+        } else if (s.call !== undefined) {
+          const target = refs[s.call] as Record<string, unknown>;
+          if (target === null) throw new TypeError("Cannot read properties of null (replay receiver)");
+          const javaClass = javaClassOf(target);
+          if (javaClass === undefined) throw new Error(`replay: ref ${s.call} is not a translated object`);
+          retDesc = retDescriptor(s.desc!);
+          v = method(javaClass, `${s.method}${s.desc}`, target)(...args);
         } else {
-          const target = (s.call !== undefined ? refs[s.call] : cls(s.static!)) as Record<string, unknown>;
-          const f = resolve(target, s.method!, s.desc!);
-          retDesc = splitDescriptor(s.desc!).ret;
-          v = f.apply(target, (s.args ?? []).map(arg));
+          retDesc = retDescriptor(s.desc!);
+          v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
         if (s.as !== undefined) refs[s.as] = v;
         rec.ret = record(v, retDesc);
@@ -129,11 +149,13 @@ export function replay(classes: Record<string, JavaClass>, scenario: Scenario): 
         if (j === null) throw e;
         rec.thr = j.toString();
       }
+      if (jul.length > 0) rec.jul = { main: jul };
       if (out !== "") rec.out = out;
       return rec;
     });
   } finally {
     setSystemOut(() => {});
+    Logger.recordSink = prevSink;
     setJavaProfile("6");
   }
 }

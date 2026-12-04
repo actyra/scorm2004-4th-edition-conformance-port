@@ -5,15 +5,10 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Messages } from "../src/org/adl/util/Messages.ts";
-import { LoggingMessages } from "../src/org/adl/logging/LoggingMessages.ts";
+import "../src/org/adl/util/Messages.ts";
+import "../src/org/adl/logging/LoggingMessages.ts";
 import { diff, loadJson, replay } from "./lib/call-replay.ts";
-import type { Golden, JavaClass, Scenario } from "./lib/call-replay.ts";
-
-const CLASSES: Record<string, JavaClass> = {
-  "org.adl.util.Messages": Messages as unknown as JavaClass,
-  "org.adl.logging.LoggingMessages": LoggingMessages as unknown as JavaClass,
-};
+import type { Golden, Scenario } from "./lib/call-replay.ts";
 
 const scenarios = loadJson<Scenario[]>(new URL("../oracle/scenarios/messages.json", import.meta.url));
 const golden = loadJson<Golden>(new URL("../oracle/golden/messages.json", import.meta.url));
@@ -27,7 +22,7 @@ test("golden matches the scenario file", () => {
 
 scenarios.forEach((scenario, k) => {
   test(`${scenario.name}: ${scenario.steps.length} calls equal the original`, () => {
-    const got = replay(CLASSES, scenario);
+    const got = replay(scenario);
     const problems = diff(scenario, golden.scenarios[k].results, got);
     assert.equal(problems.length, 0, problems.join("\n"));
   });
