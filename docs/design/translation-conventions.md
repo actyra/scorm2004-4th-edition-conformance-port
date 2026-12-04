@@ -108,6 +108,9 @@ own oracle-checked tests.
 | `Hashtable` | `JavaHashtable`: reproduces Java's bucket layout so that `elements()`/`keys()` enumerate in Java's order. |
 | `StringTokenizer` | `StringTokenizer`. |
 | `int` arithmetic | `(a / b) \| 0` for integer division; `Math.imul` / `\| 0` where overflow is reachable. |
+| `long` values and arithmetic | `bigint`. Every long-typed `+`, `-`, `*` result goes through `toJavaLong` (64-bit two's-complement wrap): `l = toJavaLong(l + toJavaLong(a * 60n))`. `Long.parseLong` is `parseJavaLong`; `Long.toString(l)` is `l.toString()`. Overflow is real behavior: `DurationValidator` returns null once the wrap makes the total negative. |
+| `Pattern.compile(re)`, `p.matcher(s)`, `m.matches()` | `Pattern.compile`, `.matcher`, `.matches()` from regex.ts, statement for statement. They delegate to the parity-tested `javaMatches`; `matcher(null)` throws NullPointerException where Java does. |
+| boxed `Double` / `Long` returns | `number \| null` / `bigint \| null`. |
 | `java.util.logging.Logger` | `Logger` (port/src/java/logging.ts): produces the same records (logger, level, source class, source method, message, params). For calls where the JDK *infers* the source (`info`, `finer`, `severe`, ...), the TypeScript call passes it explicitly: `this.mLogger.info(msg, at("validateSCO"))`, with `at` bound per module to the class's binary name. |
 | `System.out.println` | `System.out.println` from port/src/java/system.ts (recorded by the replay; a host sink in production). |
 | `ResourceBundle` / `.properties` | `ResourceBundle.getBundle(name)` over the carried `.properties` text, parsed by Java's `Properties.load` rules (ISO-8859-1, `\uXXXX`, continuations). |
@@ -144,6 +147,15 @@ The oracle writes its JSON with unpaired UTF-16 surrogates escaped (`\ud83d`): J
 would otherwise turn each into `?`, and `substring` through the middle of an emoji is real behavior
 (`SPMRangeValidator.trunc`). Array arguments in scenarios are JSON arrays, built on the Java side as
 arrays of the parameter's component type.
+
+A step's value is recorded by its **declared** type (the method's return descriptor, the field's type),
+on both sides: `double`, `float`, `Double`, `Float` as raw IEEE bits (`{"double": "<bits>"}`), `long` and
+`Long` as decimal text. Nashorn hands a script a boxed `Double` as a JS number, and JSON would then write
+NaN as `null` (the record of a Java null) and `-0.0` as `0`.
+
+JDK classes a scenario needs as arguments (`new java.util.Vector()`) are constructed by their shim's
+`new$()`, registered under the JDK name. Only no-argument JDK constructors are supported; the replay
+refuses others rather than guess.
 
 Three gates stand behind every translated class, and a class is not done until all three pass:
 

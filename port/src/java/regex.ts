@@ -199,6 +199,50 @@ function findAll(pattern: string, s: string): RegExpExecArray[] {
   return out;
 }
 
+/**
+ * java.util.regex.Pattern, for translations that build a pattern and a matcher as separate statements.
+ * Only the members ADL code calls; each delegates to the parity-tested functions in this module.
+ */
+export class Pattern {
+  private readonly source: string;
+
+  private constructor(regex: string) {
+    this.source = regex;
+  }
+
+  /** Pattern.compile(regex): null throws NullPointerException; a construct the port lacks is refused here. */
+  static compile(regex: string | null): Pattern {
+    const p = nn(regex);
+    translate(p);
+    return new Pattern(p);
+  }
+
+  pattern(): string {
+    return this.source;
+  }
+
+  /** Pattern.matcher(input): Java reads input.length() here, so null throws NullPointerException now. */
+  matcher(input: string | null): Matcher {
+    return new Matcher(this.source, nn(input));
+  }
+}
+
+/** java.util.regex.Matcher: the members ADL code calls. */
+export class Matcher {
+  private readonly pattern: string;
+  private readonly input: string;
+
+  constructor(pattern: string, input: string) {
+    this.pattern = pattern;
+    this.input = input;
+  }
+
+  /** Matcher.matches(): the whole input must match. */
+  matches(): boolean {
+    return javaMatches(this.pattern, this.input);
+  }
+}
+
 /** Pattern.compile(p).matcher(s).matches(): the whole input must match. */
 export function javaMatches(pattern: string, s: string | null): boolean {
   const subject = nn(s);

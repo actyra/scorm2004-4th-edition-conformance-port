@@ -34,5 +34,41 @@
     "file": "src/org/adl/datamodels/DMTypeValidator.ts",
     "from": "bl = string === null || string2 === null ? false : string === string2;",
     "to": "bl = string === string2;"
+  },
+  {
+    "name": "Duration: years added without the 64-bit wrap",
+    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+    "from": "l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 31536000n));",
+    "to": "l = l + parseJavaLong(string2) * 31536000n;"
+  },
+  {
+    "name": "Duration: seconds parsed with JS Number()",
+    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+    "from": "d2 = parseJavaDouble(string2);",
+    "to": "d2 = Number(string2); if (Number.isNaN(d2)) parseJavaDouble(\"x\");"
+  },
+  {
+    "name": "Duration: seconds rounded, not floored, to hundredths",
+    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+    "from": "d2 = Math.floor(d2 * 100.0) / 100.0;",
+    "to": "d2 = Math.round(d2 * 100.0) / 100.0;"
+  },
+  {
+    "name": "Duration: minutes searched from the start, not from T",
+    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+    "from": "n3 = string!.indexOf(\"M\", n2);",
+    "to": "n3 = string!.indexOf(\"M\");"
+  },
+  {
+    "name": "Duration: leading T not stripped before hours",
+    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+    "from": "      if (string2.startsWith(\"T\")) {\n        string2 = javaSubstring(string2, 1);\n      }\n      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));",
+    "to": "      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));"
+  },
+  {
+    "name": "Duration: pattern allows three fraction digits",
+    "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+    "from": "[0-9]{1,2})?S)?)?\";",
+    "to": "[0-9]{1,3})?S)?)?\";"
   }
 ]

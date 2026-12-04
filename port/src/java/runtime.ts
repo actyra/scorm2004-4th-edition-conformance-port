@@ -16,6 +16,8 @@
  * Known differences: Java 7+ Integer.parseInt accepts a leading '+'; Java 5+ Double parsing
  * accepts hexadecimal floating-point literals ("0x1.8p1"). Regex differences: see regex.ts.
  */
+import { registerClass } from "./classes.ts";
+
 
 export type JavaProfile = "1.4" | "6" | "8";
 
@@ -226,6 +228,14 @@ export function parseJavaInt(s: string | null): number {
  * Long.parseLong(String) (radix 10), returned as a bigint because a JavaScript number cannot hold every
  * long; callers do their long arithmetic in BigInt. Same sign rules and messages as parseJavaInt.
  */
+/**
+ * A Java `long` result: arithmetic on longs wraps at 64 bits (two's complement), BigInt does not. Every
+ * long-typed `+`, `-`, `*` in a translation is wrapped: `l = toJavaLong(l + toJavaLong(a * 60n))`.
+ */
+export function toJavaLong(v: bigint): bigint {
+  return BigInt.asIntN(64, v);
+}
+
 export function parseJavaLong(s: string | null): bigint {
   if (s === null) throwJava("NumberFormatException", "null");
   const len = s.length;
@@ -323,7 +333,31 @@ export function javaEquals(a: unknown, b: unknown): boolean {
  * whose message is the bare index.
  */
 export class JavaVector<T> {
+  /** Registered (bottom of module) so call scenarios can construct one as `new java.util.Vector()`. */
+  static readonly $javaName: string = "java.util.Vector";
+  static new$(): JavaVector<unknown> {
+    return new JavaVector<unknown>();
+  }
+
   private items: T[] = [];
+
+  /**
+   * AbstractCollection.toString(): "[a, b]", each element by String.valueOf. A number element is refused:
+   * Java prints an Integer and a Double differently ("1" / "1.0") and a JS number does not say which.
+   */
+  toString(): string {
+    return (
+      "[" +
+      this.items
+        .map((x) => {
+          if (x === (this as unknown)) return "(this Collection)";
+          if (typeof x === "number") throw new Error("JavaVector.toString: number element (Integer or Double?) is not ported");
+          return String(x);
+        })
+        .join(", ") +
+      "]"
+    );
+  }
   private neg(i: number): void {
     if (i < 0) throwJava("ArrayIndexOutOfBoundsException", String(i));
   }
@@ -430,3 +464,5 @@ export function javaSubstring(s: string, begin: number, end: number = s.length):
   if (end - begin < 0) oor(end - begin);
   return s.substring(begin, end);
 }
+
+registerClass(JavaVector);

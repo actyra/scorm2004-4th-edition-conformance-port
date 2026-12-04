@@ -84,6 +84,40 @@ function convert(v, type, refs) {
   return new JString(v);
 }
 
+var PRIM_DESC = { int: "I", long: "J", double: "D", float: "F", boolean: "Z", char: "C", byte: "B", short: "S", void: "V" };
+
+/** JVM descriptor of a Class: I, [Ljava/lang/String;, Lorg/adl/X; ... */
+function typeDescriptor(c) {
+  var n = String(c.getName());
+  if (c.isPrimitive()) return PRIM_DESC[n];
+  return c.isArray() ? n.replace(/\./g, "/") : "L" + n.replace(/\./g, "/") + ";";
+}
+
+/** The declared type of what a step yields: the return descriptor, the field's type, or an object. */
+function stepDescriptor(s, refs) {
+  if (s.new !== undefined) return "L" + s.new.replace(/\./g, "/") + ";";
+  if (s.get !== undefined) {
+    var holder = refs[s.get];
+    return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
+  }
+  return s.desc.substring(s.desc.indexOf(")") + 1);
+}
+
+var DOUBLE_DESC = { D: 1, F: 1, "Ljava/lang/Double;": 1, "Ljava/lang/Float;": 1 };
+var LONG_DESC = { J: 1, "Ljava/lang/Long;": 1 };
+
+/**
+ * A step's value as recorded, chosen by its declared type: doubles and floats as raw IEEE bits, because
+ * Nashorn presents a boxed Double as a JS number, and JSON would write NaN as null (Java null's record)
+ * and -0.0 as 0. Longs as decimal text. Everything else by its runtime class (ret).
+ */
+function retTyped(v, desc) {
+  if (v === null || v === undefined) return null;
+  if (DOUBLE_DESC[desc]) return { double: String(java.lang.Double.doubleToRawLongBits(v)) };
+  if (LONG_DESC[desc]) return { long: String(v) };
+  return ret(v);
+}
+
 function ret(v) {
   if (v === null || v === undefined) return null;
   if (typeof v === "boolean" || typeof v === "number") return v;
@@ -160,9 +194,10 @@ for (var i = 0; i < scenarios.length; i++) {
     var s = sc.steps[j];
     var rec = {};
     try {
+      var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = ret(v);
+      rec.ret = retTyped(v, desc);
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;

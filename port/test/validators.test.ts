@@ -5,6 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import "../src/org/adl/datamodels/datatypes/DurationValidator.ts";
 import "../src/org/adl/datamodels/datatypes/IntRangeValidator.ts";
 import "../src/org/adl/datamodels/datatypes/SPMRangeValidator.ts";
 import "../src/org/adl/datamodels/datatypes/VocabularyValidator.ts";

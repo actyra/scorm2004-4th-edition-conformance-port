@@ -51,10 +51,14 @@ function retDescriptor(desc: string): string {
   return desc.slice(desc.indexOf(")") + 1);
 }
 
+const DOUBLE_DESC = new Set(["D", "F", "Ljava/lang/Double;", "Ljava/lang/Float;"]);
+const LONG_DESC = new Set(["J", "Ljava/lang/Long;"]);
+
+/** A step's value as the oracle records it (call-oracle.js retTyped): chosen by the declared type. */
 function record(v: unknown, retDesc: string): unknown {
   if (v === null || v === undefined) return null;
-  if (retDesc === "J") return { long: String(v) };
-  if (retDesc === "D" || retDesc === "F") {
+  if (LONG_DESC.has(retDesc)) return { long: String(v) };
+  if (DOUBLE_DESC.has(retDesc)) {
     const dv = new DataView(new ArrayBuffer(8));
     dv.setFloat64(0, v as number);
     return { double: dv.getBigInt64(0).toString() };
@@ -120,7 +124,11 @@ export function replay(scenario: Scenario): StepRecord[] {
         const args = (s.args ?? []).map(arg);
         if (s.new !== undefined) {
           const c = cls(s.new);
-          const factory = c[tsFactory(`java:${s.new}`, `<init>${s.desc}`)];
+          // An ADL class's factory name comes from the table. A JDK shim class (no ledger unit) is only
+          // constructed without arguments, by new$(); anything else has to be ported on purpose first.
+          const adl = ledger.units.some((u) => u.id === `java:${s.new}`);
+          if (!adl && s.desc !== "()V") throw new Error(`replay: JDK constructor ${s.new}${s.desc} is not supported`);
+          const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : "new$"];
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
         } else if (s.get !== undefined) {
@@ -135,6 +143,7 @@ export function replay(scenario: Scenario): StepRecord[] {
             name = unit?.superName;
           }
           if (owner === null) throw new Error(`replay: no field ${s.field} on ${javaClass} or its superclasses`);
+          retDesc = owner.key.slice(owner.key.indexOf(":") + 1);
           v = holder[tsName(owner.id, owner.key)];
         } else if (s.call !== undefined) {
           const target = refs[s.call] as Record<string, unknown>;
