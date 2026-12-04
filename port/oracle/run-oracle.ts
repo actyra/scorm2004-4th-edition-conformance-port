@@ -1,0 +1,67 @@
+/**
+ * Runs a jjs oracle against the original jars and writes its normalized golden file.
+ *
+ *   node --experimental-strip-types oracle/run-oracle.ts sco <scenarios.json> <golden.json>
+ *
+ * Needs a Java 8 runtime with jjs (JAVA8_HOME, default C:\Program Files\Java\jre1.8.0_491) and a JDK whose
+ * javac accepts --release 8 (JAVAC, default: javac on PATH) to build the JSObject stub.
+ *
+ * Steps, all deterministic:
+ *  1. compile oracle/stubs/netscape/javascript/JSObject.java into .tools/oracle-stubs (boot classpath, so it
+ *     wins over the JRE's plugin.jar copy; see the stub's header);
+ *  2. build a throw-away test home: config/ and TestSuite/{xsl,images} copied from legacy/ (what
+ *     LogConfig and LogFileGenerator read), with SCORM4ED_TS10ST_HOME pointing at it;
+ *  3. run jjs, which writes the raw record;
+ *  4. normalize machine-specific text (the home path, wall-clock timestamps) and write the golden file.
+ * The raw record keeps the real home path; it stays in the temp folder and is never committed.
+ */
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { normalizeRecord } from "./normalize.ts";
+
+const PORT = resolve(import.meta.dirname, "..");
+const SUITE = resolve(PORT, "../legacy/extracted/PrimaryVolumePath/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST");
+const JAVA8 = process.env.JAVA8_HOME ?? "C:\\Program Files\\Java\\jre1.8.0_491";
+const JAVAC = process.env.JAVAC ?? "javac";
+
+const ORACLES: Record<string, string> = { sco: "sco-oracle.js" };
+
+function run(cmd: string, args: string[], env?: NodeJS.ProcessEnv): void {
+  const r = spawnSync(cmd, args, { stdio: "inherit", env: env ?? process.env, maxBuffer: 1 << 30 });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(`${cmd} exited with ${r.status}`);
+}
+
+function main(): void {
+  const [which, scenarios, golden] = process.argv.slice(2);
+  const script = ORACLES[which];
+  if (!script || !scenarios || !golden) {
+    console.error("usage: run-oracle.ts <" + Object.keys(ORACLES).join("|") + "> <scenarios.json> <golden.json>");
+    process.exit(2);
+  }
+  const stubs = join(PORT, ".tools", "oracle-stubs");
+  mkdirSync(stubs, { recursive: true });
+  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java")]);
+
+  const work = mkdtempSync(join(tmpdir(), "scorm2004-oracle-"));
+  const home = join(work, "home");
+  try {
+    cpSync(join(SUITE, "config"), join(home, "config"), { recursive: true });
+    for (const d of ["xsl", "images"]) cpSync(join(SUITE, "TestSuite", d), join(home, "TestSuite", d), { recursive: true });
+    const raw = join(work, "raw.json");
+    const jjs = join(JAVA8, "bin", "jjs.exe");
+    if (!existsSync(jjs)) throw new Error("jjs not found at " + jjs + " (set JAVA8_HOME)");
+    run(jjs, ["-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8",
+      join(PORT, "oracle", script), "--", join(SUITE, "lib"), resolve(scenarios), raw],
+      { ...process.env, SCORM4ED_TS10ST_HOME: home });
+    const record = JSON.parse(readFileSync(raw, "utf8"));
+    writeFileSync(golden, JSON.stringify(normalizeRecord(record, home)) + "\n");
+    console.log("golden written to " + golden);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+}
+
+main();
