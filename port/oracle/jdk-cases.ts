@@ -35,6 +35,12 @@ const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", import.me
  *   \b: Java's word boundary uses Character.isLetterOrDigit (Unicode), JavaScript's is ASCII. Used only by
  *       RequiredFilesSaxParser (content-package test).
  */
+/** HashSet<String> pairs: duplicates, order, empty strings, case, sizes that differ, equal size but different members, null. */
+const HASH_SETS: [(string | null)[], (string | null)[]][] = [
+  [[], []], [["a"], ["a"]], [["a", "b"], ["b", "a"]], [["a", "a"], ["a"]], [["a"], ["A"]], [[""], []], [["", ""], [""]],
+  [["a", "b"], ["a"]], [["a", "b"], ["a", "c"]], [[null], [null]], [[null, "a"], ["a"]], [["a", "b", "a"], ["b", "b", "a"]],
+];
+
 export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
 
 /** Values of non-literal pattern arguments, added as their call sites are translated. */
@@ -73,7 +79,10 @@ export type JdkCase =
   | { fn: "uri"; s: string | null }
   | { fn: "uriEquals"; a: string; b: string }
   | { fn: "uriMasks" }
-  | { fn: "vector"; ops: [string, ...(string | number)[]][] };
+  | { fn: "vector"; ops: [string, ...(string | number)[]][] }
+  | { fn: "linkedList"; ops: [string, ...string[]][] }
+  | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
+  | { fn: "lastIndexOf"; s: string | null; t: string | null };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
 export const REGEXES: readonly string[] = [
@@ -251,6 +260,13 @@ function* cases(): Generator<JdkCase> {
   yield { fn: "vector", ops: [["add", "a"], ["add", "b"], ["get", 1], ["get", 2], ["elementAt", 2], ["elementAt", -1], ["get", -1]] };
   yield { fn: "vector", ops: [["add", "a"], ["insertElementAt", "x", 3], ["insertElementAt", "y", 0], ["removeElementAt", 5], ["removeAt", 7], ["set", 4, "z"], ["setElementAt", "q", 9]] };
   yield { fn: "vector", ops: [["firstElement"], ["lastElement"], ["add", "a"], ["indexOf", "a"], ["indexOf", "b"], ["contains", "a"]] };
+  yield { fn: "vector", ops: [["size"], ["add", "a"], ["size"], ["set", 0, "b"], ["size"]] };
+  // LinkedList (ADLMessageCollection) and HashSet<String> (InteractionValidator)
+  yield { fn: "linkedList", ops: [["size"], ["removeFirst"], ["add", "a"], ["add", "b"], ["size"], ["removeFirst"], ["removeFirst"], ["removeFirst"], ["size"]] };
+  for (const [a, b] of HASH_SETS) yield { fn: "hashSet", a, b };
+  for (const s of ["", "a", "a[,]b[,]", "[,][,]", "[,", "x[,]"]) for (const t of ["", "[,]", "[", "zz"]) yield { fn: "lastIndexOf", s, t };
+  yield { fn: "lastIndexOf", s: null, t: "a" };
+  yield { fn: "lastIndexOf", s: "a", t: null };
 
   // java.net.URI (port/src/java/net/URI.ts): parse components or the URISyntaxException's parts, equals,
   // and the character-class masks themselves (oracle/uri-cases.ts says how the inputs are made).

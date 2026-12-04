@@ -149,6 +149,23 @@ have their own sites; the greps above do not cover them, since they run on ADL's
 | R3 | `URI.equals`: `if (this.authority == that.authority) return true;` | Two parsed authorities, usually different objects with equal text. | `===` (content). Same result: when the text is equal, the checks after the fast path also return true, because the same authority text always parses to the same userInfo, host and port (or the same registry name). |
 | R4 | `URI.equal` / `equalIgnoringCase`: `if (s == t) return true;` | Two components (path, query, fragment, user info, host, registry authority). | `===` (content). Same result: equal text passes the content comparison that follows (`equals`, or the per-char loop, where every char matches itself, so profile site S8a's `d != '%'` check cannot fire). |
 
+**Casts.** A checked reference cast `(T) x` throws `ClassCastException` when `x` is not a `T`; a
+TypeScript `x as T` checks nothing. A cast is translated as `as T` only where every value that can reach
+it is a `T` (or null, which every cast passes), shown from where the values come from, and each such site
+is listed here. A cast that could fail would keep its exception through a checking helper, written when
+the first one is met.
+
+| Id | Site | Why it cannot fail |
+|---|---|---|
+| C1 | `InteractionValidator.compare`: `(DMDelimiter) vector.elementAt(i)` (cases 2, 3, 6) | The only Vector ADL passes to `compare` is `SCORM_2004_DMElement.mDelimiters`, filled only with `new DMDelimiter(...)` (`decompiled/cfr/cmidatamodel/org/adl/datamodels/ieee/SCORM_2004_DMElement.java`, lines 57-61). Every other caller passes null. |
+| C2 | `ADLMessageCollection.getMessage`: `(LogMessage) this.mMessages.removeFirst()` | `mMessages` is private and filled only by `addMessage(LogMessage)`. |
+
+`JavaLinkedList` and `JavaHashSet` (port/src/java/collections.ts) carry the members ADL uses of
+`LinkedList` (the message queue) and `HashSet<String>` (`InteractionValidator`'s choice sets). Both are
+checked against the JVM (`linkedList` and `hashSet` cases in oracle/jdk-cases.ts). A `Vector<Boolean>`
+holds plain booleans: `new Boolean(b)` and `booleanValue()` are the value itself, as no ADL code compares
+two boxes by reference.
+
 **Java profile.** The reference is the JRE ADL's readme names (Java 5.0 u10+ or Java 6 u1-7), profile
 `"6"`, the default. The oracle runs Java 8 (profile `"8"`). Every site where 6 and 8 differ is listed in
 `docs/design/java-profile-sites.md` together with the decision made for it.
@@ -160,6 +177,15 @@ have their own sites; the greps above do not cover them, since they run on ADL's
   thread" becomes a drain scheduled on the host (`host.schedule`), so each channel produces the same
   sequence. Only the interleaving *across* channels was ever a race; the oracle records each channel
   per thread for that reason.
+- `wait()` / `notify()` (only in `ADLMessageCollection`) go through port/src/java/monitor.ts. On one
+  thread nothing could end a blocked `wait()`, so `javaWait` returns at once: `hasMessages()` on an empty
+  queue sets `mLogWriterIsWaiting` and returns false. `javaNotify` calls the waker the host registered
+  for that monitor (`onJavaNotify`), which reschedules the writer's drain, so a writer's `run()` loop is
+  translated as one pass per wake-up, never as a spinning loop. This path is a host replacement, not
+  JVM parity: on the JVM the empty-queue call blocks, so the oracle never records it, and the call
+  scenarios never make it. test/monitor.test.ts checks the contract instead (the flag kept, the next
+  `addMessage` waking once and after the message is queued, wakers per monitor), with
+  oracle/plants/monitor.json proving that test discriminates.
 - `SCORTETester`'s `Timer` thread (polling for Initialize until the time-out) becomes a host timer. Its
   loop body is translated as written.
 - `JSObject.getWindow(applet).call(name, args)` / `.eval(s)` becomes the page object the host provides

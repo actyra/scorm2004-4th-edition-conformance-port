@@ -1,0 +1,29 @@
+{
+  "plants": [
+    {
+      "name": "ADLMessageCollection.addMessage: waiting flag not cleared after notify()",
+      "file": "src/org/adl/logging/ADLMessageCollection.ts",
+      "from": "      javaNotify(this); // this.notify()\n      this.mLogWriterIsWaiting = false;",
+      "to": "      javaNotify(this); // this.notify()"
+    },
+    {
+      "name": "ADLMessageCollection.addMessage: notify() before the message is queued",
+      "file": "src/org/adl/logging/ADLMessageCollection.ts",
+      "from": "    this.mMessages!.add(logMessage);\n    if (this.mLogWriterIsWaiting) {\n      javaNotify(this); // this.notify()\n      this.mLogWriterIsWaiting = false;\n    }",
+      "to": "    if (this.mLogWriterIsWaiting) {\n      javaNotify(this); // this.notify()\n      this.mLogWriterIsWaiting = false;\n    }\n    this.mMessages!.add(logMessage);"
+    },
+    {
+      "name": "ADLMessageCollection.hasMessages: waiting flag not set",
+      "file": "src/org/adl/logging/ADLMessageCollection.ts",
+      "from": "        this.mLogWriterIsWaiting = true;\n        javaWait(this);",
+      "to": "        javaWait(this);"
+    },
+    {
+      "name": "monitor.onJavaNotify(null) does not remove the waker",
+      "file": "src/java/monitor.ts",
+      "from": "  if (waker === null) wakers.delete(monitor);\n  else wakers.set(monitor, waker);",
+      "to": "  if (waker !== null) wakers.set(monitor, waker);"
+    }
+  ],
+  "equivalent": []
+}
