@@ -1,0 +1,38 @@
+[
+  {
+    "name": "IntRange: upper bound made exclusive (> becomes >=)",
+    "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
+    "from": "n2 > this.mMax$$IntRangeValidator",
+    "to": "n2 >= this.mMax$$IntRangeValidator"
+  },
+  {
+    "name": "IntRange: JS Number() in place of Integer.parseInt",
+    "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
+    "from": "      const n2 = parseJavaInt(string);",
+    "to": "      const n2 = Number(string); if (Number.isNaN(n2)) parseJavaInt(\"x\");"
+  },
+  {
+    "name": "SPMRange: field initializer mSPM = -1 dropped from init$()",
+    "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
+    "from": "  protected override init$(): void {\n    super.init$();\n    this.mSPM$$SPMRangeValidator = -1;\n",
+    "to": "  protected override init$(): void {\n    super.init$();\n"
+  },
+  {
+    "name": "SPMRange: trunc counts code points, not UTF-16 units",
+    "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
+    "from": "string2 = javaSubstring(string2!, 0, this.mSPM$$SPMRangeValidator);",
+    "to": "string2 = [...string2!].slice(0, this.mSPM$$SPMRangeValidator).join(\"\");"
+  },
+  {
+    "name": "Vocabulary: case-insensitive match",
+    "file": "src/org/adl/datamodels/datatypes/VocabularyValidator.ts",
+    "from": "!(string2 === string)",
+    "to": "!(string2.toLowerCase() === string?.toLowerCase())"
+  },
+  {
+    "name": "DMTypeValidator: compare treats two nulls as equal",
+    "file": "src/org/adl/datamodels/DMTypeValidator.ts",
+    "from": "bl = string === null || string2 === null ? false : string === string2;",
+    "to": "bl = string === string2;"
+  }
+]

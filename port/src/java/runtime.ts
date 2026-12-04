@@ -119,6 +119,18 @@ export function isJava(e: unknown, cls: string): boolean {
   return j !== null && j.isA(cls);
 }
 
+/**
+ * The type filter of a Java `catch (Cls name)`: returns the exception when it is a `cls` (or subclass),
+ * otherwise rethrows it unchanged, as the JVM passes on an exception no handler matches. Translations
+ * write `catch ($e) { const name = caught($e, "Cls"); ... }`, so the filter's branch is tested here once
+ * instead of appearing (mostly unreachable) in every translated handler.
+ */
+export function caught(e: unknown, cls: string): JavaException {
+  const j = asJava(e);
+  if (j === null || !j.isA(cls)) throw e;
+  return j;
+}
+
 export function throwJava(cls: string, message: string | null = null): never {
   throw new JavaException(cls, message);
 }

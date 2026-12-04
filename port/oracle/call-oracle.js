@@ -60,6 +60,13 @@ function paramTypes(desc) {
 function convert(v, type, refs) {
   if (v === null) return null;
   if (typeof v === "object" && v.ref !== undefined) return refs[v.ref];
+  if (Array.isArray(v)) {
+    if (!type.isArray()) throw new Error("call-oracle: array argument for non-array parameter " + type.getName());
+    var comp = type.getComponentType();
+    var arr = java.lang.reflect.Array.newInstance(comp, v.length);
+    for (var k = 0; k < v.length; k++) java.lang.reflect.Array.set(arr, k, convert(v[k], comp, refs));
+    return arr;
+  }
   var n = String(type.getName());
   if (typeof v === "number") {
     switch (n) {

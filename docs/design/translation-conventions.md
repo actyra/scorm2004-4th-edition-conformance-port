@@ -96,7 +96,8 @@ own oracle-checked tests.
 | Java | TypeScript |
 |---|---|
 | `null` String / object | `string \| null`, `T \| null`. Never `undefined`: `"a" + null` is `"anull"` in both languages, `"a" + undefined` is not. |
-| implicit `NullPointerException` (dereferencing null) | Plain property access. A `TypeError` from reading a property of null/undefined *is* an NPE: `isJava(e, "NullPointerException")` (and every superclass up to `Throwable`) matches it, and the replay records it as `NullPointerException`. |
+| implicit `NullPointerException` (dereferencing null) | Plain property access. A `TypeError` from reading a property of **null** *is* an NPE: `caught(e, "NullPointerException")` (and every superclass up to `Throwable`) matches it, and the replay records it as `NullPointerException`. A read of `undefined` is never an NPE: fields start at their Java defaults, so `undefined` can only mean a port defect, and it propagates as one. |
+| `try { ... } catch (Cls name) { ... }` | `catch ($e) { const name = caught($e, "Cls"); ... }` (or `caught($e, "Cls");` when the handler never uses `name`). `caught` returns the exception if it is a `Cls` or subclass and otherwise rethrows it unchanged, as an unmatched handler does. Several handlers on one `try` test `isJava($e, "A")`, `isJava($e, "B")` in source order, ending with `throw $e`. The filter is tested once in `test/runtime.test.ts`, so translated handlers have no rethrow branch to cover. |
 | `a[i]` where `i` depends on data | `at(a, i)` / `aset(a, i, v)` (throw `ArrayIndexOutOfBoundsException`). Plain `a[i]` only where the index is provably in range. |
 | `s.charAt(i)`, `s.substring(...)` | `javaCharAt`, `javaSubstring` (throw `StringIndexOutOfBoundsException`). |
 | `s.split(re)`, `s.replaceAll(re, rep)`, `Pattern` | `javaSplit`, `javaReplaceAll`, `javaPattern`: Java regex dialect checked, Java replacement syntax (`$n`, `\`), Java's dropped trailing empty strings. |
@@ -138,6 +139,22 @@ The replay drives the TypeScript classes with the oracle's scenario files and re
 channels, in the same shape: return or exception, page calls per window, logging records, `System.out`
 text and log-file deltas, each split by producer. Both sides go through `oracle/normalize.ts` (home path,
 time stamps), and then the records must be equal. Nothing else is normalized.
+
+The oracle writes its JSON with unpaired UTF-16 surrogates escaped (`\ud83d`): Java's UTF-8 encoder
+would otherwise turn each into `?`, and `substring` through the middle of an emoji is real behavior
+(`SPMRangeValidator.trunc`). Array arguments in scenarios are JSON arrays, built on the Java side as
+arrays of the parameter's component type.
+
+Three gates stand behind every translated class, and a class is not done until all three pass:
+
+1. **Equivalence.** Its call scenarios replay equal to the golden records (`test/*.test.ts`).
+2. **Coverage.** `npm run check` requires 100% line, branch and function coverage of `src/org`. A
+   branch that is dead *in the original* (for instance a null test after a dereference that already
+   threw) is exempted where it stands, with `/* node:coverage ignore next */` and a comment giving the
+   reason. Anything else uncovered means the scenarios are missing inputs.
+3. **Discrimination.** `npm run plant -- <test> oracle/plants/<group>.json` plants defects one at a time
+   (each aimed at a JDK edge the class goes through) and requires the test to fail on each. Read the
+   reported first mismatch: it must be the planted defect, not an incidental break.
 
 ## 7. Resources, XSL, pages
 

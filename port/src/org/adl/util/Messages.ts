@@ -5,7 +5,7 @@ import "../../../resources/bundles.ts";
 import { getBundle } from "../../../java/properties.ts";
 import type { PropertyResourceBundle } from "../../../java/properties.ts";
 import { javaReplaceAll } from "../../../java/regex.ts";
-import { isJava } from "../../../java/runtime.ts";
+import { caught } from "../../../java/runtime.ts";
 import { registerClass } from "../../../java/classes.ts";
 
 export class Messages {
@@ -35,8 +35,8 @@ export class Messages {
   static getString$S(string: string | null): string {
     try {
       return Messages.RESOURCE_BUNDLE.getString(string);
-    } catch (missingResourceException) {
-      if (!isJava(missingResourceException, "MissingResourceException")) throw missingResourceException;
+    } catch ($e) {
+      caught($e, "MissingResourceException");
       return "!" + string + "!";
     }
   }
@@ -53,8 +53,8 @@ export class Messages {
       /* node:coverage ignore next */
       string3 = javaReplaceAll(string3, "p1", string2 !== null ? string2 : "");
       return string3;
-    } catch (missingResourceException) {
-      if (!isJava(missingResourceException, "MissingResourceException")) throw missingResourceException;
+    } catch ($e) {
+      caught($e, "MissingResourceException");
       return "!" + string + "!";
     }
   }
@@ -78,8 +78,8 @@ export class Messages {
       /* node:coverage ignore next */
       string4 = javaReplaceAll(string4, "p2", string3 !== null ? string3 : "");
       return string4;
-    } catch (missingResourceException) {
-      if (!isJava(missingResourceException, "MissingResourceException")) throw missingResourceException;
+    } catch ($e) {
+      caught($e, "MissingResourceException");
       return "!" + string + "!";
     }
   }
@@ -95,8 +95,8 @@ export class Messages {
       string5 = javaReplaceAll(string5, "p2", string3 !== null ? string3 : "");
       string5 = javaReplaceAll(string5, "p3", string4 !== null ? string4 : "");
       return string5;
-    } catch (missingResourceException) {
-      if (!isJava(missingResourceException, "MissingResourceException")) throw missingResourceException;
+    } catch ($e) {
+      caught($e, "MissingResourceException");
       return "!" + string + "!";
     }
   }
@@ -112,8 +112,8 @@ export class Messages {
       /* node:coverage ignore next */
       string3 = javaReplaceAll(string3, "p2", string4 !== null ? string4 : "");
       return string3;
-    } catch (missingResourceException) {
-      if (!isJava(missingResourceException, "MissingResourceException")) throw missingResourceException;
+    } catch ($e) {
+      caught($e, "MissingResourceException");
       return "!" + string + "!";
     }
   }

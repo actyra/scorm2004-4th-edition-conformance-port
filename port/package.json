@@ -1,6 +1,6 @@
 {
   "name": "scorm2004-4th-edition-conformance",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
   "type": "module",
@@ -17,7 +17,8 @@
     "resources": "node --experimental-strip-types --no-warnings scripts/carry-resources.ts",
     "resources:check": "node --experimental-strip-types --no-warnings scripts/carry-resources.ts --check",
     "oracle": "node --experimental-strip-types --no-warnings oracle/run-oracle.ts",
-    "test:coverage": "node --experimental-strip-types --no-warnings --test --experimental-test-coverage --test-coverage-include=\"src/org/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"test/**/*.test.ts\""
+    "test:coverage": "node --experimental-strip-types --no-warnings --test --experimental-test-coverage --test-coverage-include=\"src/org/**\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \"test/**/*.test.ts\"",
+    "plant": "node --experimental-strip-types --no-warnings scripts/plant-defects.ts"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

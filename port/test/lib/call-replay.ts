@@ -126,11 +126,16 @@ export function replay(scenario: Scenario): StepRecord[] {
         } else if (s.get !== undefined) {
           const holder = (refs[s.get] ?? cls(s.get)) as Record<string, unknown>;
           const javaClass = s.get in refs ? javaClassOf(holder)! : s.get;
-          const unit = ledger.units.find((u) => u.id === `java:${javaClass}`);
-          const key = unit?.members.find((m) => m.kind === "field" && m.key.startsWith(s.field + ":"))?.key;
-          const owner = key === undefined ? null : declaringUnit(ledger, javaClass, key);
-          if (owner === null || key === undefined) throw new Error(`replay: no field ${s.field} on ${javaClass}`);
-          v = holder[tsName(owner.id, key)];
+          // Java finds a field in the class or the nearest superclass declaring it.
+          let owner: { id: string; key: string } | null = null;
+          for (let name: string | null | undefined = javaClass; name && owner === null; ) {
+            const unit = ledger.units.find((u) => u.id === `java:${name}`);
+            const m = unit?.members.find((x) => x.kind === "field" && x.key.startsWith(s.field + ":"));
+            if (unit && m) owner = { id: unit.id, key: m.key };
+            name = unit?.superName;
+          }
+          if (owner === null) throw new Error(`replay: no field ${s.field} on ${javaClass} or its superclasses`);
+          v = holder[tsName(owner.id, owner.key)];
         } else if (s.call !== undefined) {
           const target = refs[s.call] as Record<string, unknown>;
           if (target === null) throw new TypeError("Cannot read properties of null (replay receiver)");
