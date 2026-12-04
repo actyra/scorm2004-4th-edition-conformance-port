@@ -11,7 +11,7 @@ import { PropertyResourceBundle } from "../src/java/properties.ts";
 import { carriedLatin1 } from "../src/resources/carried.ts";
 import loggingRes from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
 import { javaSplit, javaReplaceAll } from "../src/java/regex.ts";
-import { asJava, parseJavaInt } from "../src/java/runtime.ts";
+import { asJava, javaRound, parseJavaInt } from "../src/java/runtime.ts";
 
 function under<T>(p: JavaProfile, f: () => T): T {
   setJavaProfile(p);
@@ -64,4 +64,17 @@ test("site S3: replacement ending in a lone backslash or dollar: Java 6 StringIn
 test("site S4: Integer.parseInt accepts a leading '+' only from Java 7", () => {
   assert.equal(under("6", () => thrown(() => parseJavaInt("+1"))), 'java.lang.NumberFormatException: For input string: "+1"');
   assert.equal(under("8", () => thrown(() => parseJavaInt("+1"))), "ret 1");
+});
+
+test("site S6: Math.round is floor(a + 0.5) in Java 6, correctly rounded from Java 7", () => {
+  assert.equal(under("6", () => javaRound(0.49999999999999994)), 1n);
+  assert.equal(under("8", () => javaRound(0.49999999999999994)), 0n);
+  assert.equal(under("6", () => javaRound(4503599627370497)), 4503599627370498n);
+  assert.equal(under("8", () => javaRound(4503599627370497)), 4503599627370497n);
+  // Where the two agree: ties toward positive infinity, NaN, clamping to the long range.
+  for (const p of ["6", "8"] as const) {
+    assert.equal(under(p, () => javaRound(-2.5)), -2n);
+    assert.equal(under(p, () => javaRound(Number.NaN)), 0n);
+    assert.equal(under(p, () => javaRound(1e300)), 9223372036854775807n);
+  }
 });

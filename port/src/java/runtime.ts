@@ -317,6 +317,34 @@ export function compareJavaDouble(a: number, b: number): number {
   return 0;
 }
 
+/** (long) d, the JVM's d2l: NaN is 0, values beyond the long range clamp to Long.MIN_VALUE / MAX_VALUE. */
+export function doubleToJavaLong(d: number): bigint {
+  if (Number.isNaN(d)) return 0n;
+  if (d >= 9223372036854775807) return 9223372036854775807n; // 2^63 as a double
+  if (d <= -9223372036854775808) return -9223372036854775808n;
+  return BigInt(Math.trunc(d));
+}
+
+/**
+ * Math.round(double) -> long. Profile site S6 (docs/design/java-profile-sites.md): Java 5 and 6 define it
+ * as (long) Math.floor(a + 0.5), which rounds 0.49999999999999994 to 1 and odd integers above 2^52 up
+ * by one (the + 0.5 itself rounds); Java 7 and later round to the nearest long, ties toward positive
+ * infinity, which is JavaScript's Math.round. Both then convert as (long) does.
+ */
+export function javaRound(d: number): bigint {
+  return doubleToJavaLong(profile === "8" ? Math.round(d) : Math.floor(d + 0.5));
+}
+
+/**
+ * The null check the JVM makes on every method call through a reference (`s.equals(x)`, `v.size()`):
+ * NullPointerException for null, otherwise the value. Needed where a translation turns the call into an
+ * operator that does not dereference (`deref(s) === x` for `s.equals(x)`), so Java's NPE is not lost.
+ */
+export function deref<T>(v: T | null): T {
+  if (v === null) throwJava("NullPointerException");
+  return v;
+}
+
 /** Java equals(): String/number by value, objects through their own equals() when they define one. */
 export function javaEquals(a: unknown, b: unknown): boolean {
   if (a === null || a === undefined) return b === null || b === undefined;

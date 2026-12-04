@@ -57,31 +57,49 @@ function paramTypes(desc) {
   return out;
 }
 
-function convert(v, type, refs) {
-  if (v === null) return null;
-  if (typeof v === "object" && v.ref !== undefined) return refs[v.ref];
+var Box = Java.type("portoracle.Box");
+
+/**
+ * Stores scenario value v into the Java Object[] a at i, boxed for the parameter type (portoracle.Box:
+ * a box must not pass through script code, where Nashorn would turn it back into a JS number).
+ */
+function put(a, i, v, type, refs) {
+  if (v === null) { Box.set(a, i, null); return; }
+  if (typeof v === "object" && v.ref !== undefined) { Box.set(a, i, refs[v.ref]); return; }
   if (Array.isArray(v)) {
     if (!type.isArray()) throw new Error("call-oracle: array argument for non-array parameter " + type.getName());
     var comp = type.getComponentType();
     var arr = java.lang.reflect.Array.newInstance(comp, v.length);
-    for (var k = 0; k < v.length; k++) java.lang.reflect.Array.set(arr, k, convert(v[k], comp, refs));
-    return arr;
+    var tmp = Box.newArgs(1);
+    for (var k = 0; k < v.length; k++) {
+      put(tmp, 0, v[k], comp, refs);
+      Box.arraySet(arr, k, tmp, 0);
+    }
+    Box.set(a, i, arr);
+    return;
   }
   var n = String(type.getName());
   if (typeof v === "number") {
     switch (n) {
-      case "int": case "java.lang.Integer": return java.lang.Integer.valueOf(v | 0);
-      case "long": case "java.lang.Long": return java.lang.Long.valueOf(String(v));
-      case "double": case "java.lang.Double": return java.lang.Double.valueOf(v);
-      case "float": case "java.lang.Float": return java.lang.Float.valueOf(v);
-      case "short": return java.lang.Short.valueOf(v | 0);
-      case "byte": return java.lang.Byte.valueOf(v | 0);
-      default: return java.lang.Integer.valueOf(v | 0);
+      case "double": case "java.lang.Double": Box.setDouble(a, i, v); return;
+      case "float": case "java.lang.Float": Box.setFloat(a, i, v); return;
+      case "long": case "java.lang.Long": Box.setLong(a, i, String(v)); return;
+      case "short": case "java.lang.Short": Box.setShort(a, i, v | 0); return;
+      case "byte": case "java.lang.Byte": Box.setByte(a, i, v | 0); return;
+      case "int": case "java.lang.Integer": Box.setInt(a, i, v | 0); return;
+      default: throw new Error("call-oracle: number argument for parameter type " + n);
     }
   }
-  if (typeof v === "boolean") return java.lang.Boolean.valueOf(v);
-  if (n === "char") return java.lang.Character.valueOf(String(v).charAt(0));
-  return new JString(v);
+  if (typeof v === "boolean") { Box.setBoolean(a, i, v); return; }
+  if (n === "char" || n === "java.lang.Character") { Box.setChar(a, i, String(v)); return; }
+  Box.set(a, i, new JString(v));
+}
+
+/** The Java Object[] of a step's arguments for parameter types pts. */
+function javaArgs(args, pts, refs) {
+  var a = Box.newArgs(args.length);
+  for (var i = 0; i < args.length; i++) put(a, i, args[i], pts[i], refs);
+  return a;
 }
 
 var PRIM_DESC = { int: "I", long: "J", double: "D", float: "F", boolean: "Z", char: "C", byte: "B", short: "S", void: "V" };
@@ -158,7 +176,7 @@ function step(s, refs) {
     var ctor = H.cls(s.new).getDeclaredConstructor(Java.to(paramTypes(s.desc), "java.lang.Class[]"));
     ctor.setAccessible(true);
     var pts = ctor.getParameterTypes();
-    return ctor.newInstance(Java.to(s.args.map(function (a, i) { return convert(a, pts[i], refs); }), "java.lang.Object[]"));
+    return ctor.newInstance(javaArgs(s.args, pts, refs));
   }
   if (s.get !== undefined) {
     var holder = refs[s.get];
@@ -178,7 +196,7 @@ function step(s, refs) {
   if (m === null) throw new Error("no method " + s.method + s.desc + " on " + c.getName());
   m.setAccessible(true);
   var mts = m.getParameterTypes();
-  return m.invoke(target, Java.to(s.args.map(function (a, i) { return convert(a, mts[i], refs); }), "java.lang.Object[]"));
+  return m.invoke(target, javaArgs(s.args, mts, refs));
 }
 
 var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };

@@ -71,6 +71,48 @@
       "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
       "from": "[0-9]{1,2})?S)?)?\";",
       "to": "[0-9]{1,3})?S)?)?\";"
+    },
+    {
+      "name": "RealRange: second (Math.round) comparison dropped",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "        bl = compareJavaDouble((d = Number(javaRound(d * 1000000.0)) / 1000000.0), (d2 = Number(javaRound(d2 * 1000000.0)) / 1000000.0)) === 0;",
+      "to": "        bl = false;"
+    },
+    {
+      "name": "RealRange: JS Math.round (keeps -0.0, no clamp to the long range) in place of Math.round(double) -> long",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "        bl = compareJavaDouble((d = Number(javaRound(d * 1000000.0)) / 1000000.0), (d2 = Number(javaRound(d2 * 1000000.0)) / 1000000.0)) === 0;",
+      "to": "        bl = compareJavaDouble((d = Math.round(d * 1000000.0) / 1000000.0), (d2 = Math.round(d2 * 1000000.0) / 1000000.0)) === 0;"
+    },
+    {
+      "name": "RealRange: max-only range no longer rejects negatives",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "          if (d < 0.0 || d > this.mMax$$RealRangeValidator) {",
+      "to": "          if (d > this.mMax$$RealRangeValidator) {"
+    },
+    {
+      "name": "RealRange: constructor arguments swapped (min, max)",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "    this.mMax$$RealRangeValidator = d2;\n    this.mMin$$RealRangeValidator = d;",
+      "to": "    this.mMax$$RealRangeValidator = d;\n    this.mMin$$RealRangeValidator = d2;"
+    },
+    {
+      "name": "Result: vocabulary match without the null check of string2.equals",
+      "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
+      "from": "        if (!(deref(string2) === string)) continue;",
+      "to": "        if (!(string2 === string)) continue;"
+    },
+    {
+      "name": "Result: 6-decimal comparison rounds instead of flooring",
+      "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
+      "from": "      bl = compareJavaDouble((d = Math.floor(d * 1000000.0) / 1000000.0), (d2 = Math.floor(d2 * 1000000.0) / 1000000.0)) === 0;",
+      "to": "      bl = compareJavaDouble((d = Math.round(d * 1000000.0) / 1000000.0), (d2 = Math.round(d2 * 1000000.0) / 1000000.0)) === 0;"
+    },
+    {
+      "name": "Result: a number that is not in the vocabulary rejected",
+      "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
+      "from": "          parseJavaDouble(string);\n          n = 0;",
+      "to": "          parseJavaDouble(string);\n          n = 406;"
     }
   ],
   "equivalent": [
@@ -81,6 +123,18 @@
     {
       "name": "DurationValidator.validate: the string.length() != 1 test dropped",
       "reason": "The pattern requires a leading P, so the only length-1 string it matches is \"P\", which the endsWith(\"P\") test already rejects."
+    },
+    {
+      "name": "RealRangeValidator.compare: Double.compare(...) == 0 as === (either comparison)",
+      "reason": "The two differ only for NaN and -0.0. In the floor comparison a NaN or -0.0 pair that === would call unequal goes on to the round comparison, where javaRound maps NaN to 0 and -0.0 to 0 and both sides become +0.0, so the result is the same; the round comparison's operands are Number(long) / 1e6, never NaN or -0.0."
+    },
+    {
+      "name": "ResultValidator.compare(String,String): deref dropped from string.equals in the NumberFormatException handler",
+      "reason": "The handler runs only when parseDouble threw NumberFormatException; parseDouble(null) throws NullPointerException instead, which the handler does not catch, so string is never null there."
+    },
+    {
+      "name": "ResultValidator.compare(String,String,Vector): the super.compare call dropped",
+      "reason": "super.compare is true only for two equal non-null strings, and compare(String,String) is then true as well: equal numerals give equal floors (NaN compares equal to NaN in Double.compare), equal non-numerals reach string.equals. For a null argument both paths throw the same NullPointerException from parseDouble."
     }
   ]
 }

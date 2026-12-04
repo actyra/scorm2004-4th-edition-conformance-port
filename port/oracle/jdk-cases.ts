@@ -59,6 +59,8 @@ export type JdkCase =
   | { fn: "compareDouble"; a: string; b: string }
   /** Math.floor(x); x and the result as raw IEEE bits. */
   | { fn: "floor"; x: string }
+  /** Math.round(x) -> long; x as raw IEEE bits, the result as decimal text. */
+  | { fn: "round"; x: string }
   | { fn: "vector"; ops: [string, ...(string | number)[]][] };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
@@ -171,6 +173,14 @@ function* cases(): Generator<JdkCase> {
   // floor: signs, halves, -0.0 (floor keeps it), values just under an integer, beyond 2^53, huge.
   for (const x of [...DOUBLES, -0.5, 0.5, 0.99999999999999989, -0.99999999999999989, 2.0000000000000004, 9007199254740993.0, 4503599627370495.5, -4503599627370495.5, 1e300, 123.456 * 100]) {
     yield { fn: "floor", x: bits(x) };
+  }
+  // round: the Java 6 / 7+ difference (0.49999999999999994, odd integers above 2^52), ties in both
+  // directions, -0.5, NaN, the long range's edges (clamping) and the values RealRangeValidator makes.
+  for (const x of [
+    ...DOUBLES, 0.49999999999999994, -0.49999999999999994, 0.5, -0.5, 1.5, -1.5, 2.5, -2.5, 4503599627370497, -4503599627370497,
+    9007199254740993, 9223372036854775807, -9223372036854775808, 9.3e18, -9.3e18, 1e300, 123456.4999999, 1.0000005 * 1000000, 0.0000015 * 1000000,
+  ]) {
+    yield { fn: "round", x: bits(x) };
   }
 
   yield { fn: "vector", ops: [["add", "a"], ["add", "b"], ["get", 1], ["get", 2], ["elementAt", 2], ["elementAt", -1], ["get", -1]] };

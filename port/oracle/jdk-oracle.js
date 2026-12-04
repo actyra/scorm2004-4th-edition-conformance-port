@@ -121,6 +121,7 @@ function run(c) {
     case "trim": return js(call(M.trim, new JString(c.s)));
     case "compareDouble": return JDouble.compare(JDouble.longBitsToDouble(JLong.parseLong(c.a)), JDouble.longBitsToDouble(JLong.parseLong(c.b)));
     case "floor": return String(JDouble.doubleToRawLongBits(java.lang.Math.floor(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
+    case "round": return String(java.lang.Long.toString(java.lang.Math.round(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
     case "vector": {
       var v = new Vector();
       var log = [];

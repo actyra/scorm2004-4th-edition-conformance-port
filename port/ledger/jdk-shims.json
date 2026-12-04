@@ -9,6 +9,7 @@
   "java/lang/Long.parseLong:(Ljava/lang/String;I)J": "runtime.parseJavaLong (radix 10 only: every call site passes 10). Evidence: jdk-oracle:parseLong.",
   "java/lang/Long.toString:(JI)Ljava/lang/String;": "bigint.toString() (radix 10 only: every call site passes 10). Evidence: native, the decimal form of a bigint is Java's for every long; replay validators.test.ts (DurationValidator).",
   "java/lang/Math.floor:(D)D": "Math.floor. Evidence: jdk-oracle:floor (raw bits, -0.0 kept).",
+  "java/lang/Math.round:(D)J": "javaRound (runtime.ts): floor(a + 0.5) under profile 6, Math.round under profile 8, then (long) via doubleToJavaLong (NaN to 0, clamped to the long range). Profile site S6. Evidence: jdk-oracle:round (33 cases on Java 8), test/profile-sites.test.ts S6 (Java 6 half, from the JDK 6 source of Math.round).",
   "java/lang/Object.<init>:()V": "nothing: the `// super(): java.lang.Object` line in init$. Evidence: none needed, Object's constructor has no effect.",
   "java/lang/String.endsWith:(Ljava/lang/String;)Z": "String.prototype.endsWith. Evidence: native, both compare UTF-16 code units; a null argument throws (NPE / TypeError of null). Replay validators.test.ts.",
   "java/lang/String.equals:(Ljava/lang/Object;)Z": "=== on strings (Java equals(null) is false, and so is s === null). Evidence: native; replay validators.test.ts (VocabularyValidator).",

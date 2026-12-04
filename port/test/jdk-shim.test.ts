@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
-import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
@@ -100,6 +100,7 @@ function run(c: JdkCase): unknown {
     case "trim": return javaTrim(c.s);
     case "compareDouble": return compareJavaDouble(fromBits(c.a), fromBits(c.b));
     case "floor": return doubleBits(Math.floor(fromBits(c.x)));
+    case "round": return javaRound(fromBits(c.x)).toString();
     case "vector": return vectorOps(c.ops);
   }
 }

@@ -43,7 +43,7 @@ function main(): void {
   }
   const stubs = join(PORT, ".tools", "oracle-stubs");
   mkdirSync(stubs, { recursive: true });
-  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java")]);
+  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java")]);
 
   const work = mkdtempSync(join(tmpdir(), "scorm2004-oracle-"));
   const home = join(work, "home");

@@ -76,8 +76,34 @@ export const DURATION_PAIRS: [string | null, string | null][] = [
   ["", ""], ["P", "T"], ["Y", "PT0S"],
 ];
 
+/** Reals for Double.parseDouble and the range tests: signs, zero, overflow to Infinity, NaN, suffixes, hex. */
+export const REAL_INPUTS: (string | null)[] = [
+  null, "", "0", "-0", "0.0", "1", "1.0", "1.5", "-1", "-0.5", "99.9999999", "100", "100.0000001", "-100", "1e2", "1E400", "-1e400",
+  "NaN", "Infinity", "-Infinity", "1d", "1f", "0x1p0", " 1 ", "1,5", "abc", ".5", "5.", "0.0000005", "0.9999999", "1.0000005",
+];
+
+/**
+ * Pairs for the 6-decimal comparisons: equal, equal after floor, unequal after floor but equal after
+ * round (the second test), unequal both ways, NaN and infinities, unparseable, nulls.
+ */
+export const REAL_PAIRS: [string | null, string | null][] = [
+  ["1", "1.0"], ["1", "1.0000001"], ["1.0000001", "1.0000009"], ["0.9999999", "1.0"], ["0.9999995", "1.0000004"], ["0.9999994", "1.0"],
+  ["1", "2"], ["-0", "0"], ["-0.0000001", "0"], ["NaN", "NaN"], ["Infinity", "Infinity"], ["Infinity", "1E400"], ["1e300", "1e300"],
+  ["abc", "abc"], ["abc", "abd"], ["1", "abc"], ["abc", "1"], [null, "1"], ["1", null], [null, null], ["", ""],
+  ["0.0000004999999999999999", "0"], ["4503599627.370497", "4503599627.370498"],
+  // Beyond Long.MAX_VALUE / 1e6 the scaled values clamp in (long) Math.round, so different reals compare equal.
+  ["1e13", "2e13"], ["9.3e12", "1e300"], ["-1e13", "-2e13"], ["1e13", "-1e13"],
+];
+
+/** Result vocabulary probes, numbers (accepted as reals), case. */
+export const RESULT_INPUTS: (string | null)[] = [
+  null, "", "passed", "Passed", "failed", "neutral", "unanticipated", "incorrect", "correct", "1", "-1.5", "1e3", "NaN", "Infinity", "0x10", "abc", " passed",
+];
+
 const intRange = "org.adl.datamodels.datatypes.IntRangeValidator";
 const duration = "org.adl.datamodels.datatypes.DurationValidator";
+const realRange = "org.adl.datamodels.datatypes.RealRangeValidator";
+const result = "org.adl.datamodels.datatypes.ResultValidator";
 const spmRange = "org.adl.datamodels.datatypes.SPMRangeValidator";
 const vocabulary = "org.adl.datamodels.datatypes.VocabularyValidator";
 
@@ -147,6 +173,47 @@ export const scenarios: Scenario[] = [
       { new: "java.util.Vector", desc: "()V", args: [], as: "vec" },
       ...DURATION_PAIRS.slice(0, 3).map(([a, b]) => ({ call: "v0", method: "compare", desc: COMPARE, args: [a, b, { ref: "vec" }] })),
       { get: "v0", field: "mType" },
+    ],
+  },
+  {
+    name: realRange,
+    steps: [
+      ...validatorSteps(
+        realRange,
+        [
+          { desc: "()V", args: [] },
+          { desc: "(Ljava/lang/Double;Ljava/lang/Double;)V", args: [null, null] },
+          { desc: "(Ljava/lang/Double;Ljava/lang/Double;)V", args: [0, null] },
+          { desc: "(Ljava/lang/Double;Ljava/lang/Double;)V", args: [null, 100] },
+          { desc: "(Ljava/lang/Double;Ljava/lang/Double;)V", args: [-1, 1] },
+          { desc: "(Ljava/lang/Double;Ljava/lang/Double;)V", args: [1, -1] },
+          { desc: "(Ljava/lang/Double;Ljava/lang/Double;)V", args: [0, 0] },
+        ],
+        REAL_INPUTS,
+      ),
+      ...REAL_PAIRS.map(([a, b]) => ({ call: "v0", method: "compare", desc: COMPARE, args: [a, b, null] })),
+      ...["v0", "v2", "v3", "v4"].flatMap((r) => fields(r, ["mMax", "mMin", "mType"])),
+    ],
+  },
+  {
+    name: result,
+    steps: [
+      ...validatorSteps(
+        result,
+        [
+          { desc: "()V", args: [] },
+          { desc: "([Ljava/lang/String;)V", args: [["passed", "failed", "unanticipated", "incorrect", "neutral"]] },
+          { desc: "([Ljava/lang/String;)V", args: [[]] },
+          { desc: "([Ljava/lang/String;)V", args: [[null, "passed"]] },
+          { desc: "([Ljava/lang/String;)V", args: [["passed", null]] },
+          { desc: "([Ljava/lang/String;)V", args: [null] },
+        ],
+        RESULT_INPUTS,
+      ),
+      ...REAL_PAIRS.map(([a, b]) => ({ call: "v1", method: "compare", desc: `(${S}${S})Z`, args: [a, b] })),
+      ...REAL_PAIRS.map(([a, b]) => ({ call: "v1", method: "compare", desc: COMPARE, args: [a, b, null] })),
+      ...[["passed", "passed"], ["passed", "Passed"], ["passed", null]].map(([a, b]) => ({ call: "v1", method: "compare", desc: `(${S}${S})Z`, args: [a, b] })),
+      ...["v0", "v1"].flatMap((r) => fields(r, ["mType"])),
     ],
   },
 ];
