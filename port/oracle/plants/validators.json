@@ -173,9 +173,91 @@
       "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
       "from": "    let string2: string = \"\";",
       "to": "    let string2: string = string!;"
+    },
+    {
+      "name": "LangString.compare: 2- and 3-letter codes aligned by the other side's offset",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "n4 = this.mISOLanguages.indexOf(string4) - n6;",
+      "to": "n4 = this.mISOLanguages.indexOf(string4) - n5;"
+    },
+    {
+      "name": "LangString.compare: language subtags lowercased by JavaScript (engine's Unicode)",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "if (javaEqualsIgnoreCase((string4 = javaToLowerCase(string4)), (string3 = javaToLowerCase(string3)))) {",
+      "to": "if (javaEqualsIgnoreCase((string4 = string4.toLowerCase()), (string3 = string3.toLowerCase()))) {"
+    },
+    {
+      "name": "LangString.compare: empty pair accepted even when empty is not allowed",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "} else if (!this.mAllowEmpty$$LangStringValidator) {",
+      "to": "} else if (false) {"
+    },
+    {
+      "name": "LangString.compare: qaa..qtz codes always equal",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "bl = string4 === string3;",
+      "to": "bl = true;"
+    },
+    {
+      "name": "LangString.compare: x branch searches for the dash from the start",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "n = string.indexOf(\"-\", 2);",
+      "to": "n = string.indexOf(\"-\");"
+    },
+    {
+      "name": "LangString.compare: numeric region looked up with a comma instead of a period",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "string3 = \".\" + string3;",
+      "to": "string3 = \",\" + string3;"
+    },
+    {
+      "name": "LangString.compare: region looked up in the language table",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "const n7 = this.mISOCountries.indexOf(string4) - n6;",
+      "to": "const n7 = this.mISOLanguages.indexOf(string4) - n6;"
+    },
+    {
+      "name": "LangString.compare: trailing subtags not compared",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "bl = string5 === string6;",
+      "to": "bl = true;"
+    },
+    {
+      "name": "LangString.validate: byte filter tests only the last byte",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "n4 = toJavaByte(n4 | (object as number[])[n3]);",
+      "to": "n4 = toJavaByte((object as number[])[n3]);"
+    },
+    {
+      "name": "LangString.validate: \"x\" matched case-sensitively in the IANA branch",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "          if (javaEqualsIgnoreCase(object, \"x\")) {",
+      "to": "          if (object === \"x\") {"
+    },
+    {
+      "name": "LangString.validate: private-use range widened to qaa..quz",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "javaCharAt(string3, 1) <= \"t\" &&",
+      "to": "javaCharAt(string3, 1) <= \"u\" &&"
+    },
+    {
+      "name": "LangString.validate: 9002 only above 251 characters",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "if (!bl && string.length > 250) {",
+      "to": "if (!bl && string.length > 251) {"
+    },
+    {
+      "name": "LangString.trunc: keeps 249 characters at 250",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "    if (string!.length > 250) {",
+      "to": "    if (string!.length >= 250) {\n      string2 = javaSubstring(string!, 0, 249);\n    } else if (false) {"
     }
   ],
   "equivalent": [
+    {
+      "name": "LangString.compare: private-use range widened to qaa..quz (compare's copy of the check)",
+      "reason": "The q branch sets bl = string4.equals(string3), which is false whenever it is reached: equal lowercased subtags were already accepted by equalsIgnoreCase above. Without the q branch the table lookup runs, and it is false too: a widened code qu? that is in a table (que) has one offset there, so two different 3-letter codes never align. Planted and run once (port/.tools, 2026-12-04): survives the 447-call replay."
+    },
     {
       "name": "DurationValidator.compare: Double.compare(d, d2) == 0 as d === d2",
       "reason": "The two differ only for NaN and -0.0. numSec never returns NaN (a NaN seconds value takes the d = d3 branch) and never -0.0 (its result is d2 + d3 or d3 with d3 = parseDouble of a non-negative long, so >= +0, and -0 + +0 is +0)."

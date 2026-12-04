@@ -23,6 +23,8 @@ from the JDK 6 sources named in each entry.
 | S5 | Hexadecimal floating-point literals (`"0x1.8p1"`) in `Double.parseDouble`: accepted from Java 5. | `src/java/runtime.ts` `parseJavaDouble` | Same in profiles 6 and 8; differs only from profile `1.4`, which this port does not use. Listed so the 1.2 port's note about it is not misread as applying here. | accepted |
 | S6 | `Math.round(double)`: Java 5 and 6 define it as `(long)Math.floor(a + 0.5d)`, so `0.49999999999999994` rounds to 1 and an odd integer above 2^52 to the next one up (the `+ 0.5` itself rounds); Java 7 and later (JDK-6430675) round to the nearest long, ties toward positive infinity. | `src/java/runtime.ts` `javaRound` | Possibly. Only `RealRangeValidator.compare` calls it (ledger/jdk-surface.json: no other class refers to `java/lang/Math.round`), on `d * 1000000.0` for learner-supplied reals, after the `floor` comparison has already said "not equal". A value whose scaled form sits on one of the differing inputs is possible in principle. | Java 6 (`floor(a + 0.5)`) |
 
+| S7 | Character data. Java 6 implements Unicode 4.0, Java 8 Unicode 6.2, so `Character.getType`, `Character.digit` (and with it `Integer.parseInt` on non-ASCII digits) and the case tables behind `String.toLowerCase` / `toUpperCase` / `equalsIgnoreCase` differ for every character added or re-mapped in Unicode 4.1 to 6.2 (Georgian U+10A0..U+10C5 gained lowercase partners at U+2D00; Glagolitic, Latin Extended-C/D, ...). | `src/java/chardata.ts` (generated), `src/java/casing.ts` | Yes: about 20 ADL classes case-map text (ledger/jdk-surface.json), LangStringValidator on learner data. Its `validate` reaches `toLowerCase` only for characters whose UTF-16 bytes are all below 0x80 (its `getBytes("UTF-16")` filter); `compare` has no filter. | **Java 8 data in both profiles.** The Java 6 tables are not carried: see "Open". |
+
 ### Note on Java 5
 
 The readme accepts Java 5.0 update 10 as well as Java 6. For S1 that is a third order: as far as the
@@ -34,6 +36,30 @@ run instead of transcribed. That would be a new dependency, so it is the owner's
 
 ## Open
 
+- **S7, Java 6 character data.** The port carries Java 8's tables (`chardata.ts`, generated from the
+  oracle), so profile 6 case-maps like Java 8. Carrying Java 6's would mean deriving them from the Unicode
+  4.0 data files under Java 6's own generation rules (`GenerateCharacterData`), with no Java 6 runtime to
+  check the result against. Until then, profile 6 differs from real Java 6 only for characters assigned
+  or re-mapped after Unicode 4.0.
+- **Final sigma beside a supplementary character (Java 8 too).** `String.toLowerCase` asks a word
+  `BreakIterator` whether a capital sigma ends a word. JDK 8u's `isBoundary(i)` is
+  `following(i - 1) == i`; when `i - 1` is the low half of a surrogate pair, its backward state table
+  restarts mid-pair and it reports boundaries the forward rules do not. The port segments by code point,
+  so it differs from Java 8 for a capital sigma whose word scan crosses a supplementary character: 281 of
+  the 2,522 such strings in the oracle corpus (`oracle/known-divergences.json`, pinned exactly by
+  `test/jdk-shim.test.ts`); none of the other 16,000 sigma contexts. Exact behavior needs a port of
+  `sun.util.locale.provider.RuleBasedBreakIterator` with the JRE's compiled `WordBreakIteratorData`.
+  Reached by ADL only through `toLowerCase` on text holding both. `LangStringValidator.validate` cannot
+  reach it: its byte filter rejects Σ (UTF-16 `03 A3`) and every surrogate (`D8`..`DF`). In
+  `LangStringValidator.compare` the lowered text is compared with `equalsIgnoreCase` (which folds σ and ς
+  to Σ), with `equals` only against an ASCII `q??,` code, or looked up in the ASCII code tables; σ and ς
+  are both non-ASCII and one unit long, so the difference cannot change a result. The `validators`
+  scenario holds such a pair (`"A𐐀Σ"`), and the replay equals Java.
+- **S4 in `LangStringValidator.compare`.** `Integer.parseInt` runs on a 3-character region subtag from
+  learner data, so `"+12"` parses in Java 8 and fails in Java 6. The two paths then look up `".+12"`
+  or `"+12,"` in `mISOCountries`, which holds neither (it contains no `+`), so both return false.
+  Driven by the `validators` scenario pair `("en-AD-a", "eng-+12-a")`, false in the Java 8 record.
+  (Unicode digits, such as `"١٢٣"`, parse in both profiles; the digit set is S7's.)
 - Every `replaceAll` / `replaceFirst` call site with a replacement that is not a constant gets an S3 check
   when its class is translated: the replacement is either escaped (as in `mkRegxReady`) or recorded here.
 - Every `parseInt`-family call site in the list under S4 gets a line here once it is translated: either

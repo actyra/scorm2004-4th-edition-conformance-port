@@ -136,12 +136,59 @@ export const TRUNC_INPUTS: (string | null)[] = [
 ];
 const TRUNC_TYPES = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+/**
+ * LangStringValidator.validate inputs. Groups: null/blank; the UTF-16 high-bit filter (bytes after the BOM:
+ * U+00E9 and U+03A3 fail it, U+0100, U+0130, U+212A, U+017F, U+0131 and U+7F7F pass); IANA entries, which
+ * are found by substring ("ojban" matches "art-lojban,", "n" matches its tail); 2- and 3-letter codes,
+ * the qaa..qtz private range; regions; and case mappings that only Java's tables get right (Kelvin sign
+ * lowercases to k, long s and dotless i uppercase to S and I).
+ */
+export const LANG_INPUTS: (string | null)[] = [
+  null, "", "   ", "é", "a\u0080", "Σ", "ĀĀ", "罿", "一",
+  "i", "I", "x", "X", "n", "ojban", "art-lojban", "i-default", "I-DEFAULT", "i-", "x-", "x-foo", "x-a-b", "x- ", "zh-min-nan", "zh-min-nan-x",
+  "en", "EN", "eng", "fil", "zz", "zzz", "e", "engl", "qaa", "QTZ", "qaZ", "qua", "q1a", "qa", "en-US", "en-us", "en-USA", "en-840",
+  "en-U", "en-", "en- ", "en--x", "en-US-foo", "en-ZZ", "en-  US", "eng-GB", "en-1", "x-US",
+  "Km", "İ", "İn", "ſv", "en-ſe", "en-ıt", "en-Kr", "en-İt",
+  "en-US-" + "x".repeat(250), "zz-US-" + "x".repeat(250), "x-" + "x".repeat(260), "x-" + "x".repeat(248), "x-" + "x".repeat(249),
+  // 250 and 251 characters on the path that reaches the 9002 length check (the x- branch never does).
+  "en-US-" + "x".repeat(244), "en-US-" + "x".repeat(245),
+  // The byte filter is what rejects these: the x- branch would accept any non-blank text after it.
+  "x-é", "x-éa", "x-aé", "x-Ā",
+];
+
+/** LangStringValidator.compare pairs, by the branch they reach (traced in the comments). */
+export const LANG_PAIRS: [string | null, string | null][] = [
+  [null, "en"], ["en", null], [null, null], ["", ""], ["  ", ""], ["", "en"], ["en", ""], ["en", " "],
+  // Same language subtag (case-insensitively): true at once, whatever follows.
+  ["en", "en"], ["en", "EN"], ["zz", "ZZ"], ["en-US", "en-GB"], ["en-US", "en"], ["en", "en-US"],
+  // 2- vs 3-letter codes aligned by offset in mISOLanguages, then mISOExLanguages.
+  ["en", "eng"], ["eng", "en"], ["en", "fr"], ["en", "zz"], ["fil", "tl"], ["e", "en"], ["en", "engl"], ["eng", "engl"],
+  // qaa..qtz: equal only as text.
+  ["qaa", "qab"], ["qaa", "qaa-x"], ["qtz", "en"], ["en", "qaa"], ["qua", "qub"],
+  // "x" first subtag (and the other one not "x"): the subtags after it are compared.
+  ["x-foo", "en-foo"], ["x-ab", "i-ab"], ["x-ab", "i-AB"], ["x-ab-cd", "i-ab-cd"], ["x", "i-ab"], ["x-ab", "i"],
+  // Equivalent language subtags, then the region: 2 letters against 2 letters, 3 letters or 3 digits.
+  ["en-US", "eng-US"], ["en-US-a", "eng-US-a"], ["en-US-a", "eng-US-b"], ["en-US-a", "eng-US"], ["en-US", "eng-US-a"],
+  ["en-AD-a", "eng-020-a"], ["en-AU-a", "eng-036-a"], ["en-AD-a", "eng-AND-a"], ["en-AD-a", "eng-+12-a"], ["en-AD-a", "eng-١٢٣-a"],
+  ["en-AND-a", "eng-AD-a"], ["en-ZZ-a", "eng-ZZ-a"], ["en-US-a", "eng-GB-a"], ["en-us-a", "eng-US-a"], ["en-U-a", "eng-US-a"], ["en-US-a", "eng-U-a"], ["en-US-a", "eng-USAX-a"],
+  ["en--a", "eng--a"], ["en--a", "eng-US-a"], ["en- ", "eng- "], ["en-", "eng-"],
+  // Blank regions long enough that substring(n) at the end is "" on both sides (or on one).
+  ["en-   ", "eng-    "], ["en-   ", "eng-     "], ["en- ", "eng-US"], ["en-US", "eng- "],
+  // Case mappings: Kelvin sign and long s match k and s; sigma forms match each other. The last pair holds
+  // a known lowercasing divergence (oracle/known-divergences.json): the port's ς and Java's σ fold equal.
+  ["Km", "km"], ["ſv", "sv"], ["Σa", "σa"], ["ΑΣ", "ας"],
+  ["A𐐀Σ", "a𐐨σ"], ["İ", "i"],
+  // Greek capital Yot U+037F is Unicode 7.0: to Java 8 it is unassigned and unrelated to small yot U+03F3.
+  ["Ϳ", "ϳ"],
+];
+
 const intRange = "org.adl.datamodels.datatypes.IntRangeValidator";
 const duration = "org.adl.datamodels.datatypes.DurationValidator";
 const realRange = "org.adl.datamodels.datatypes.RealRangeValidator";
 const result = "org.adl.datamodels.datatypes.ResultValidator";
 const spmRange = "org.adl.datamodels.datatypes.SPMRangeValidator";
 const vocabulary = "org.adl.datamodels.datatypes.VocabularyValidator";
+const langString = "org.adl.datamodels.datatypes.LangStringValidator";
 
 export const scenarios: Scenario[] = [
   {
@@ -250,6 +297,23 @@ export const scenarios: Scenario[] = [
       ...REAL_PAIRS.map(([a, b]) => ({ call: "v1", method: "compare", desc: COMPARE, args: [a, b, null] })),
       ...[["passed", "passed"], ["passed", "Passed"], ["passed", null]].map(([a, b]) => ({ call: "v1", method: "compare", desc: `(${S}${S})Z`, args: [a, b] })),
       ...["v0", "v1"].flatMap((r) => fields(r, ["mType"])),
+    ],
+  },
+  {
+    name: langString,
+    steps: [
+      ...[
+        { desc: "()V", args: [] as unknown[] },
+        { desc: "(Z)V", args: [true] },
+        { desc: "(Z)V", args: [false] },
+      ].flatMap((c, k): Step[] => [
+        { new: langString, desc: c.desc, args: c.args, as: `v${k}` },
+        { call: `v${k}`, method: "getTypeName", desc: TYPENAME, args: [] },
+        ...LANG_INPUTS.map((s): Step => ({ call: `v${k}`, method: "validate", desc: VALIDATE, args: [s] })),
+        ...[null, "", "en", "x".repeat(250), "x".repeat(251), LONG].map((s): Step => ({ call: `v${k}`, method: "trunc", desc: TRUNC, args: [s] })),
+        ...LANG_PAIRS.map(([a, b]): Step => ({ call: `v${k}`, method: "compare", desc: COMPARE, args: [a, b, null] })),
+      ]),
+      ...["v0", "v1"].flatMap((r) => fields(r, ["mType", "mAllowEmpty", "mISOCountries", "mISOLanguages", "mISOExLanguages", "mIANALangauges"])),
     ],
   },
   {

@@ -53,7 +53,10 @@ function main(): void {
     const raw = join(work, "raw.json");
     const jjs = join(JAVA8, "bin", "jjs.exe");
     if (!existsSync(jjs)) throw new Error("jjs not found at " + jjs + " (set JAVA8_HOME)");
-    run(jjs, ["-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8",
+    // Locale pinned: String.toLowerCase()/toUpperCase() and ResourceBundle lookup read the default
+    // locale, so a golden must not depend on the recording machine's settings (en_US: the port's
+    // casing follows a non-Turkic locale; see docs/design/java-profile-sites.md).
+    run(jjs, ["-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US",
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), resolve(scenarios), raw],
       { ...process.env, SCORM4ED_TS10ST_HOME: home });
     const record = JSON.parse(readFileSync(raw, "utf8"));

@@ -61,6 +61,14 @@ export type JdkCase =
   | { fn: "floor"; x: string }
   /** Math.round(x) -> long; x as raw IEEE bits, the result as decimal text. */
   | { fn: "round"; x: string }
+  /** Every non-identity mapping of a Java 8 case table, as [codePoint, utf16Units]. */
+  | { fn: "caseTable"; which: "charUpper" | "charLower" | "strUpper" | "strLower" | "getType" | "digit" }
+  /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
+  | { fn: "toLowerCase"; s: string | null }
+  | { fn: "toUpperCase"; s: string | null }
+  | { fn: "equalsIgnoreCase"; a: string | null; b: string | null }
+  /** String.getBytes(charsetName) as signed bytes. */
+  | { fn: "getBytes"; s: string | null; cs: string | null }
   | { fn: "vector"; ops: [string, ...(string | number)[]][] };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
@@ -146,7 +154,10 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "bundleKeys", text: carriedLatin1(r) };
   }
 
-  for (const s of [null, "", "0", "+1", "-1", "-", "+", "2147483647", "2147483648", "-2147483648", "-2147483649", " 1", "1 ", "07", "\u0661\u0662", "1e3", "0x10"]) {
+  for (const s of [null, "", "0", "+1", "-1", "-", "+", "2147483647", "2147483648", "-2147483648", "-2147483649", " 1", "1 ", "07", "\u0661\u0662", "1e3", "0x10",
+    // Digits by Unicode version: Arabic-Indic and fullwidth (both Java 8 and the engine), Myanmar Tai Laing
+    // U+A9F0 (Unicode 7.0: not a digit to Java 8), and LangStringValidator's 3-character region codes.
+    "\u0661\u0662\u0663", "\uff11\uff12", "\ua9f0\ua9f1", "+12", "-12", "1\ua9f9"]) {
     yield { fn: "parseInt", s };
   }
   for (const s of [null, "", "0", "+1", "-9223372036854775808", "9223372036854775807", "9223372036854775808", "31536000", "12345678901234567"]) {
@@ -190,6 +201,40 @@ function* cases(): Generator<JdkCase> {
   for (const x of [...DOUBLES, -0.5, 0.5, 0.99999999999999989, -0.99999999999999989, 2.0000000000000004, 9007199254740993.0, 4503599627370495.5, -4503599627370495.5, 1e300, 123.456 * 100]) {
     yield { fn: "floor", x: bits(x) };
   }
+  // Case mapping. The four tables are Java's data; the strings below exercise what is not a table
+  // lookup: code points (surrogate pairs, lone surrogates), U+0130, and final sigma, which Java decides
+  // with a word BreakIterator and isCased (ConditionalSpecialCasing), not with Unicode's Final_Sigma rule.
+  for (const which of ["charUpper", "charLower", "strUpper", "strLower", "getType", "digit"] as const) yield { fn: "caseTable", which };
+  const SIGMA_CONTEXT = [
+    "", "A", "a", "1", " ", "'", ".", ":", "_", "-", "́", "­", "Σ", "ς", "ʰ", "א", "’", "ǅ",
+    "𐐀", "·", "ͅ",
+  ];
+  for (const p of SIGMA_CONTEXT) for (const q of SIGMA_CONTEXT) for (const f of SIGMA_CONTEXT) yield { fn: "toLowerCase", s: p + q + "Σ" + f };
+  for (const p of SIGMA_CONTEXT) for (const f of SIGMA_CONTEXT) for (const g of SIGMA_CONTEXT) yield { fn: "toLowerCase", s: p + "Σ" + f + g };
+  const CASE_STRINGS: (string | null)[] = [
+    null, "", "abc", "ABC", "Straße", "ß", "İ", "İ", "ı", "ŉ", "ǰ", "ΐ", "ﬃ", "ẞ",
+    "Ǆǅǆ", "K", "Å", "Ω", "ͅ", "𐐀𐐨", "\ud800", "a\udc00b", "ΣΑΣ",
+    "ΟΔΥΣΣΕΥΣ", "Ⴀⴀ", "Ა", "Ⓐ", "Ⅰ", "en-US", "EN-us", "i-klingon", "İstanbul",
+  ];
+  for (const s of CASE_STRINGS) {
+    yield { fn: "toLowerCase", s };
+    yield { fn: "toUpperCase", s };
+  }
+  const IGNORE_CASE = [
+    "", "a", "A", "ß", "SS", "ss", "ẞ", "İ", "i", "I", "ı", "Σ", "σ", "ς", "Ǆ", "ǅ", "ǆ",
+    "K", "k", "K", "Å", "å", "Ω", "ω", "ͅ", "ι", "Ι", "ι", "ﬀ", "FF", "𐐀",
+    "𐐨", "abc", "ABC", "aBc", "Ⴀ", "ⴀ", "Ა", "ა", "µ", "Μ", "μ",
+  ];
+  for (const a of IGNORE_CASE) for (const b of IGNORE_CASE) yield { fn: "equalsIgnoreCase", a, b };
+  yield { fn: "equalsIgnoreCase", a: "a", b: null };
+  yield { fn: "equalsIgnoreCase", a: null, b: "a" };
+  // getBytes("UTF-16"): Java writes a big-endian BOM, then big-endian units; a lone surrogate is malformed
+  // input and becomes the encoder's replacement. Plus the charset name's case, an unknown name, null.
+  for (const s of [null, "", "a", "az", "é", "Ł", "罿", "肀", "﻿", "😀", "\ud800", "a\udc00", "\ud800\ud800", "x\ud83dy"]) {
+    yield { fn: "getBytes", s, cs: "UTF-16" };
+  }
+  for (const cs of [null, "utf-16", "UTF16", "UTF-16BE", "no-such-charset"]) yield { fn: "getBytes", s: "aé", cs };
+
   // round: the Java 6 / 7+ difference (0.49999999999999994, odd integers above 2^52), ties in both
   // directions, -0.5, NaN, the long range's edges (clamping) and the values RealRangeValidator makes.
   for (const x of [

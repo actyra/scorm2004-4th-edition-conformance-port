@@ -9,10 +9,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
-import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
+import { javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
+import { javaGetBytes } from "../src/java/charset.ts";
 
 type Result = { ret: unknown } | { thr: string };
 
@@ -102,7 +104,51 @@ function run(c: JdkCase): unknown {
     case "floor": return doubleBits(Math.floor(fromBits(c.x)));
     case "round": return javaRound(fromBits(c.x)).toString();
     case "vector": return vectorOps(c.ops);
+    case "caseTable": return caseTable(c.which);
+    case "toLowerCase": return units(javaToLowerCase(c.s));
+    case "toUpperCase": return units(javaToUpperCase(c.s));
+    case "equalsIgnoreCase": return javaEqualsIgnoreCase(c.a, c.b);
+    case "getBytes": return javaGetBytes(c.s, c.cs);
   }
+}
+
+function units(s: string): number[] {
+  return Array.from({ length: s.length }, (_, i) => s.charCodeAt(i));
+}
+
+/** The shim's own version of an oracle case table, computed through its lookup functions. */
+function caseTable(which: string): unknown[] {
+  const out: unknown[] = [];
+  if (which === "getType") {
+    let last = -1;
+    for (let cp = 0; cp <= 0x10ffff; cp++) {
+      const t = javaGetType(cp);
+      if (t !== last) out.push([cp, t]);
+      last = t;
+    }
+    return out;
+  }
+  if (which === "digit") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const d = javaDigit(String.fromCharCode(c));
+      if (d !== -1) out.push([c, d]);
+    }
+    return out;
+  }
+  if (which === "charUpper" || which === "charLower") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const m = which === "charUpper" ? javaCharToUpperCase(c) : javaCharToLowerCase(c);
+      if (m !== c) out.push([c, [m]]);
+    }
+    return out;
+  }
+  for (let cp = 0; cp <= 0x10ffff; cp++) {
+    if (cp >= 0xd800 && cp <= 0xdfff) continue;
+    const s = String.fromCodePoint(cp);
+    const t = which === "strUpper" ? javaToUpperCase(s) : javaToLowerCase(s);
+    if (t !== s) out.push([cp, units(t)]);
+  }
+  return out;
 }
 
 function result(c: JdkCase): Result {
@@ -122,22 +168,39 @@ test("golden covers every case", () => {
 const byFn = new Map<string, number[]>();
 cases.forEach((c, i) => byFn.set(c.fn, [...(byFn.get(c.fn) ?? []), i]));
 
+/**
+ * Cases where the shim knowingly differs from Java 8, each with its reason (scripts/list-divergences.ts).
+ * A listed case must still differ and an unlisted one must not, so the list is exact both ways.
+ */
+const divergences = JSON.parse(readFileSync(new URL("known-divergences.json", root), "utf8")) as { fn: string; s: string; reason: string }[];
+const divergent = new Set(divergences.map((d) => `${d.fn}\u0000${d.s}`));
+const isListed = (c: JdkCase): boolean => "s" in c && typeof c.s === "string" && divergent.has(`${c.fn}\u0000${c.s}`);
+
 for (const [fn, idx] of byFn) {
   test(`jdk parity: ${fn} (${idx.length} cases)`, () => {
     setJavaProfile("8");
     const failures: string[] = [];
+    let listed = 0;
     for (const i of idx) {
       const c = cases[i];
       const want = golden.results[i];
       const got = result(c);
+      let same = true;
       try {
         assert.deepEqual(got, want);
       } catch {
+        same = false;
+      }
+      if (isListed(c)) {
+        listed++;
+        if (same) failures.push(`#${i} ${JSON.stringify(c).slice(0, 160)}\n   listed in oracle/known-divergences.json but now equals Java: remove it`);
+      } else if (!same) {
         failures.push(`#${i} ${JSON.stringify(c).slice(0, 160)}\n   want ${JSON.stringify(want).slice(0, 300)}\n   got  ${JSON.stringify(got).slice(0, 300)}`);
       }
     }
     setJavaProfile("6");
     assert.equal(failures.length, 0, `${failures.length} mismatches:\n` + failures.slice(0, 15).join("\n"));
+    assert.equal(listed, divergences.filter((d) => d.fn === fn).length, "every listed divergence is a case of this suite");
   });
 }
 

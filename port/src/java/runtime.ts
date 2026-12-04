@@ -17,6 +17,9 @@
  * accepts hexadecimal floating-point literals ("0x1.8p1"). Regex differences: see regex.ts.
  */
 import { registerClass } from "./classes.ts";
+// casing.ts imports throwJava from this module. The cycle is safe: neither module calls into the other
+// while it is being evaluated, only later from functions.
+import { javaGetType } from "./casing.ts";
 
 
 export type JavaProfile = "1.4" | "6" | "8";
@@ -187,16 +190,21 @@ export class StringTokenizer {
   }
 }
 
-const ND = /^\p{Nd}$/u;
+const DECIMAL_DIGIT_NUMBER = 9;
 
-/** Character.digit(ch, 10) for one UTF-16 code unit; -1 when not a decimal digit. */
+/**
+ * Character.digit(ch, 10) for one UTF-16 code unit; -1 when not a decimal digit. The digit set is Java 8's
+ * (javaGetType over the carried character data, profile site S7), not the engine's \p{Nd}: Node's newer
+ * Unicode adds digits Java 8 rejects, such as U+A9F0..U+A9F9 (Unicode 7.0).
+ */
 export function javaDigit(unit: string): number {
   if (unit >= "0" && unit <= "9") return unit.charCodeAt(0) - 48;
-  if (!ND.test(unit)) return -1;
-  // Unicode Nd digits occur in contiguous runs of ten starting at the digit zero.
-  let cp = unit.charCodeAt(0);
+  const cp = unit.charCodeAt(0);
+  if (javaGetType(cp) !== DECIMAL_DIGIT_NUMBER) return -1;
+  // Decimal digits occur in contiguous runs of ten starting at the digit zero (checked for every char by
+  // jdk-oracle:caseTable digit).
   let start = cp;
-  while (start > 0 && ND.test(String.fromCharCode(start - 1))) start--;
+  while (start > 0 && javaGetType(start - 1) === DECIMAL_DIGIT_NUMBER) start--;
   return (cp - start) % 10;
 }
 
@@ -315,6 +323,11 @@ export function compareJavaDouble(a: number, b: number): number {
     return na ? -1 : 1;
   }
   return 0;
+}
+
+/** (byte) v for an int v: the low 8 bits, as a signed value (-128..127). */
+export function toJavaByte(v: number): number {
+  return (v << 24) >> 24;
 }
 
 /** (long) d, the JVM's d2l: NaN is 0, values beyond the long range clamp to Long.MIN_VALUE / MAX_VALUE. */

@@ -35,6 +35,90 @@
       "file": "src/java/runtime.ts",
       "from": "  if (d >= 9223372036854775807) return 9223372036854775807n; // 2^63 as a double\n  if (d <= -9223372036854775808) return -9223372036854775808n;\n",
       "to": "  if (d === Infinity) return 9223372036854775807n;\n  if (d === -Infinity) return -9223372036854775808n;\n"
+    },
+    {
+      "name": "String.toLowerCase through JavaScript's toLowerCase (engine's Unicode version)",
+      "file": "src/java/casing.ts",
+      "from": "      out += strLower.get(cp) ?? s.slice(i, i + n);",
+      "to": "      out += s.slice(i, i + n).toLowerCase();"
+    },
+    {
+      "name": "String.toUpperCase through JavaScript's toUpperCase",
+      "file": "src/java/casing.ts",
+      "from": "    out += strUpper.get(cp) ?? s.slice(i, i + n);",
+      "to": "    out += s.slice(i, i + n).toUpperCase();"
+    },
+    {
+      "name": "final sigma ignored (capital sigma always lowercases to U+03C3)",
+      "file": "src/java/casing.ts",
+      "from": "      out += isFinalCased(s, i, boundaries) ? \"ς\" : \"σ\";",
+      "to": "      out += \"σ\";"
+    },
+    {
+      "name": "final sigma without word boundaries (scans the whole string, Unicode's Final_Sigma shape)",
+      "file": "src/java/casing.ts",
+      "from": "  const out = new Set<number>([0, s.length]);\n  let p = 0;",
+      "to": "  const out = new Set<number>([0, s.length]);\n  let p = text.length;"
+    },
+    {
+      "name": "soft hyphen treated as <ignore> (the rule's [:Cf:]) instead of <mid-word>",
+      "file": "src/java/casing.ts",
+      "from": "  if (cp === 0xad) return \"w\";\n",
+      "to": ""
+    },
+    {
+      "name": "ConditionalSpecialCasing.isCased without the Other_Lowercase / Other_Uppercase ranges",
+      "file": "src/java/casing.ts",
+      "from": "  return (\n    (ch >= 0x02b0 && ch <= 0x02b8) ||",
+      "to": "  return false && (\n    (ch >= 0x02b0 && ch <= 0x02b8) ||"
+    },
+    {
+      "name": "equalsIgnoreCase without the second (toLowerCase of the upper cases) test",
+      "file": "src/java/casing.ts",
+      "from": "    if (javaCharToLowerCase(u1) === javaCharToLowerCase(u2)) continue;\n",
+      "to": ""
+    },
+    {
+      "name": "equalsIgnoreCase as JavaScript toLowerCase equality",
+      "file": "src/java/casing.ts",
+      "from": "  if (t === null || t.length !== s.length) return false;",
+      "to": "  if (t === null) return false;\n  return s.toLowerCase() === t.toLowerCase();"
+    },
+    {
+      "name": "Character.getType lookup off by one run",
+      "file": "src/java/casing.ts",
+      "from": "  return TYPE_VALUES[lo];",
+      "to": "  return TYPE_VALUES[Math.max(0, lo - 1)];"
+    },
+    {
+      "name": "Character.digit by the engine's \\p{Nd} (newer Unicode) instead of Java 8's data",
+      "file": "src/java/runtime.ts",
+      "from": "  if (javaGetType(cp) !== DECIMAL_DIGIT_NUMBER) return -1;",
+      "to": "  if (!/^\\p{Nd}$/u.test(unit)) return -1;"
+    },
+    {
+      "name": "getBytes(\"UTF-16\") without the byte-order mark",
+      "file": "src/java/charset.ts",
+      "from": "encode: (s) => [0xfe, 0xff, ...utf16be(s)] },",
+      "to": "encode: (s) => [...utf16be(s)] },"
+    },
+    {
+      "name": "getBytes: a lone surrogate encoded as itself instead of the replacement",
+      "file": "src/java/charset.ts",
+      "from": "      u = 0xfffd;\n    } else if (u >= 0xdc00 && u <= 0xdfff) {\n      u = 0xfffd;\n    }",
+      "to": "    }"
+    },
+    {
+      "name": "getBytes: the empty string still gets a byte-order mark",
+      "file": "src/java/charset.ts",
+      "from": "  if (s.length === 0) return [];\n",
+      "to": ""
+    },
+    {
+      "name": "getBytes: charset name matched case-sensitively",
+      "file": "src/java/charset.ts",
+      "from": "  const key = charsetName.toLowerCase();",
+      "to": "  const key = charsetName === \"UTF-16\" ? \"utf-16\" : charsetName;"
     }
   ],
   "equivalent": []

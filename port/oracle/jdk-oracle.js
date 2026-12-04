@@ -62,7 +62,61 @@ var M = {
   split1: m("split", [STR]), split2: m("split", [STR, INT]), replaceAll: m("replaceAll", [STR, STR]),
   replaceFirst: m("replaceFirst", [STR, STR]), substring1: m("substring", [INT]), substring2: m("substring", [INT, INT]),
   charAt: m("charAt", [INT]), trim: m("trim", []),
+  toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
+  getBytes: m("getBytes", [STR]),
 };
+var Character = Java.type("java.lang.Character");
+
+/** A Java String's UTF-16 code units, so the result never depends on how a lone surrogate is written out. */
+function units(s) {
+  var j = String(s); // Nashorn strings are Java strings: charCodeAt gives the UTF-16 units, lone surrogates kept
+  var out = [];
+  for (var i = 0; i < j.length; i++) out.push(j.charCodeAt(i));
+  return out;
+}
+
+/**
+ * Every mapping of one case table that is not the identity, as [codePoint, [utf16 units...]]:
+ *   charUpper / charLower: Character.toUpperCase(char) / toLowerCase(char), every char 0..0xFFFF;
+ *   strUpper / strLower:   String.toUpperCase() / toLowerCase() of the one-code-point string, every
+ *                          code point except the surrogate range (a lone surrogate maps to itself).
+ */
+function caseTable(which) {
+  var out = [];
+  if (which === "getType") {
+    // Character.getType(int) for every code point, as runs [firstCodePoint, type] (a run lasts until the
+    // next entry's first code point).
+    var last = -1;
+    for (var t = 0; t <= 0x10ffff; t++) {
+      var ty = Character.getType(t) | 0;
+      if (ty !== last) out.push([t, ty]);
+      last = ty;
+    }
+    return out;
+  }
+  if (which === "digit") {
+    // Character.digit(char, 10) for every char, where it is not -1 (what Integer.parseInt calls).
+    for (var u = 0; u <= 0xffff; u++) {
+      var d = Character["digit(char,int)"](String.fromCharCode(u), 10) | 0;
+      if (d !== -1) out.push([u, d]);
+    }
+    return out;
+  }
+  var cpMax = which.indexOf("char") === 0 ? 0xffff : 0x10ffff;
+  for (var cp = 0; cp <= cpMax; cp++) {
+    if (which.indexOf("str") === 0 && cp >= 0xd800 && cp <= 0xdfff) continue;
+    if (which === "charUpper" || which === "charLower") {
+      var r = which === "charUpper" ? Character["toUpperCase(char)"](String.fromCharCode(cp)) : Character["toLowerCase(char)"](String.fromCharCode(cp));
+      var code = String(r).charCodeAt(0);
+      if (code !== cp) out.push([cp, [code]]);
+    } else {
+      var s = new JString(Character.toChars(cp));
+      var t = call(which === "strUpper" ? M.toUpperCase : M.toLowerCase, s);
+      if (String(t) !== String(s)) out.push([cp, units(t)]);
+    }
+  }
+  return out;
+}
 function call(method, target) {
   try {
     return method.invoke(target, Java.to(Array.prototype.slice.call(arguments, 2), "java.lang.Object[]"));
@@ -121,6 +175,16 @@ function run(c) {
     case "substring": return js(c.end === undefined ? call(M.substring1, new JString(c.s), java.lang.Integer.valueOf(c.begin)) : call(M.substring2, new JString(c.s), java.lang.Integer.valueOf(c.begin), java.lang.Integer.valueOf(c.end)));
     case "charAt": return String(call(M.charAt, new JString(c.s), java.lang.Integer.valueOf(c.i)));
     case "trim": return js(call(M.trim, new JString(c.s)));
+    case "caseTable": return caseTable(c.which);
+    case "toLowerCase": return units(call(M.toLowerCase, recv(c.s)));
+    case "toUpperCase": return units(call(M.toUpperCase, recv(c.s)));
+    case "equalsIgnoreCase": return call(M.equalsIgnoreCase, recv(c.a), str(c.b));
+    case "getBytes": {
+      var b = call(M.getBytes, recv(c.s), str(c.cs));
+      var bytes = [];
+      for (var k = 0; k < b.length; k++) bytes.push(b[k] | 0);
+      return bytes;
+    }
     case "compareDouble": return JDouble.compare(JDouble.longBitsToDouble(JLong.parseLong(c.a)), JDouble.longBitsToDouble(JLong.parseLong(c.b)));
     case "floor": return String(JDouble.doubleToRawLongBits(java.lang.Math.floor(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
     case "round": return String(java.lang.Long.toString(java.lang.Math.round(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
