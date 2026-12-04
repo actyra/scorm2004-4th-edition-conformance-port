@@ -1,0 +1,31 @@
+# Java profile sites (Java 6 vs Java 8)
+
+ADL's readme for the Test Suite names the JRE it was built for: Java 5.0 update 10 or later, or Java 6
+update 1 to 7. The port's default Java profile is therefore `"6"`. The oracle that records the original
+classes runs on Java 8 (the oldest JRE available here, and the last one with `jjs`), so the replay tests run
+the port with profile `"8"` and compare it with the Java 8 records.
+
+A **profile site** is a place where Java 6 and Java 8 give different observable results for the same call.
+Each site below says what differs, where ADL can reach it, which behavior the port's default profile
+produces, and which test pins it. `test/profile-sites.test.ts` fails if any site listed here stops
+differing (S1-S4), so the list cannot drift from the code silently.
+
+The Java 8 half of every site is checked against the real JDK (`test/jdk-shim.test.ts` over
+`oracle/jdk-golden.json`, and the class replays). The Java 6 half cannot be run here: it is transcribed
+from the JDK 6 sources named in each entry.
+
+| Id | What differs | Port module | Reached by ADL? | Default (profile 6) |
+|---|---|---|---|---|
+| S1 | `HashMap` iteration order: Java 6 spreads hashes with `h ^= (h>>>20) ^ (h>>>12); h ^ (h>>>7) ^ (h>>>4)` and puts new entries at the head of a bucket; Java 8 uses `h ^ (h>>>16)` and appends at the tail. Shows through `PropertyResourceBundle.getKeys()`. | `src/java/HashMap.ts` | `LoggingMessages.printKeys()` and `getKeys()` only. Neither has a caller in any decompiled ADL class (searched `decompiled/cfr` for `LoggingMessages.printKeys` / `LoggingMessages.getKeys`: no hits outside the class itself). | Java 6 order |
+| S2 | `String.split` with a zero-width match at index 0: Java 6 keeps the leading empty string, Java 8 drops it. | `src/java/regex.ts` `javaSplit` | Not with ADL's patterns. Every pattern passed to `split` in the translated slices is in `oracle/jdk-cases.ts` `REGEXES`; none of them can match the empty string. | Java 6 behavior |
+| S3 | A replacement string ending in a lone `\` or `$`: Java 6 throws `StringIndexOutOfBoundsException` (from `charAt`), Java 8 throws `IllegalArgumentException`. | `src/java/regex.ts` `expand` | Not through `Messages` / `LoggingMessages`: their `mkRegxReady` escapes every `\` and `$` before calling `replaceAll`. Other `replaceAll` call sites are checked as their classes are translated (see "Open" below). | Java 6 exception |
+| S4 | `Integer.parseInt("+1")`: an error before Java 7, `1` from Java 7 on. | `src/java/runtime.ts` `parseJavaInt` (and `parseJavaLong`) | Possibly. `parseInt` / `new Integer(String)` / `Integer.valueOf` appear in SCORTEDriver, SCORTETester, APIErrorManager, Children, Count, DateTimeValidator, IntRangeValidator, LangStringValidator, DMTimeUtility, SCORM_2004_DM, SCORM_2004_DMElement, SCORM_2004_NAV_DMElement, RequestToken (SCO slice). Whether learner-supplied text can reach one with a leading `+` is decided per call site during translation. | Java 6 (rejects `+`) |
+| S5 | Hexadecimal floating-point literals (`"0x1.8p1"`) in `Double.parseDouble`: accepted from Java 5. | `src/java/runtime.ts` `parseJavaDouble` | Same in profiles 6 and 8; differs only from profile `1.4`, which this port does not use. Listed so the 1.2 port's note about it is not misread as applying here. | accepted |
+
+## Open
+
+- Every `replaceAll` / `replaceFirst` call site with a replacement that is not a constant gets an S3 check
+  when its class is translated: the replacement is either escaped (as in `mkRegxReady`) or recorded here.
+- Every `parseInt`-family call site in the list under S4 gets a line here once it is translated: either
+  "input cannot start with `+`" with the reason, or a scenario that drives it and a note on which answer
+  the default profile gives.

@@ -106,6 +106,13 @@ function run(c) {
       out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
       return out;
     }
+    case "bundleKeys": {
+      var b = new (Java.type("java.util.PropertyResourceBundle"))(new ByteArrayInputStream(new JString(c.text).getBytes("ISO-8859-1")));
+      var ks = [];
+      var en = b.getKeys();
+      while (en.hasMoreElements()) ks.push(String(en.nextElement()));
+      return ks;
+    }
     case "parseInt": return Integer.parseInt(str(c.s));
     case "parseLong": return String(JLong.parseLong(str(c.s)));
     case "parseDouble": return String(JDouble.doubleToRawLongBits(JDouble.parseDouble(str(c.s)))); // exact bits

@@ -4,9 +4,43 @@
  *
  *   node --experimental-strip-types oracle/jdk-cases.ts > oracle/jdk-cases.json
  *
- * Patterns are every regex literal in the translated slices (collected from the decompiled sources by
- * hand and listed in REGEXES) crossed with inputs chosen to hit the dialect edges.
+ * Patterns are every regex literal ADL's classes pass to the JDK (oracle/regex-literals.json, written by
+ * scripts/regex-literals.ts from the decompiled sources), the values of the non-literal patterns as
+ * their call sites are translated (KNOWN_DYNAMIC), and dialect probes, crossed with inputs chosen to hit
+ * the dialect edges. Patterns the shim deliberately refuses are listed in UNSUPPORTED with the tests
+ * that use them; test/jdk-shim.test.ts asserts that no SCO pattern is among them.
  */
+import { readFileSync } from "node:fs";
+import { carriedLatin1 } from "../src/resources/carried.ts";
+import b1 from "../src/resources/org/adl/util/messages.properties.ts";
+import b2 from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
+import b3 from "../src/resources/org/adl/testsuite/rte/lms/properties/Instructions.properties.ts";
+import b4 from "../src/resources/org/adl/testsuite/rte/lms/properties/commands.properties.ts";
+import b5 from "../src/resources/org/adl/testsuite/rte/lms/properties/userinterface.properties.ts";
+import b6 from "../src/resources/org/adl/validator/properties/knownNamespaces.properties.ts";
+import b7 from "../src/resources/org/adl/validator/properties/knownSchemas.properties.ts";
+import b8 from "../src/resources/org/adl/validator/properties/packageCheckers.properties.ts";
+
+const BUNDLES = [b1, b2, b3, b4, b5, b6, b7, b8];
+
+interface RegexLiterals {
+  literals: { pattern: string; tests: string[] }[];
+}
+const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", import.meta.url), "utf8")) as RegexLiterals;
+
+/**
+ * Patterns the shim refuses (regex.ts throws "not supported by the port"). Each is a gap to close
+ * before the test that uses it is ported.
+ *   \b: Java's word boundary uses Character.isLetterOrDigit (Unicode), JavaScript's is ASCII. Used only by
+ *       RequiredFilesSaxParser (content-package test).
+ */
+export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
+
+/** Values of non-literal pattern arguments, added as their call sites are translated. */
+const KNOWN_DYNAMIC: readonly string[] = [
+  // DurationValidator: the pattern is built in a local before Pattern.compile.
+  "P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)?(T([0-9]+H)?([0-9]+M)?([0-9]+(\\.[0-9]{1,2})?S)?)?",
+];
 export type JdkCase =
   | { fn: "split"; s: string | null; re: string; limit?: number }
   | { fn: "replaceAll"; s: string | null; re: string; rep: string | null }
@@ -14,6 +48,7 @@ export type JdkCase =
   | { fn: "matches"; s: string | null; re: string }
   | { fn: "hashtable"; ops: (["put", string | number, string] | ["remove", string | number])[] }
   | { fn: "properties"; text: string }
+  | { fn: "bundleKeys"; text: string }
   | { fn: "parseInt"; s: string | null }
   | { fn: "parseLong"; s: string | null }
   | { fn: "parseDouble"; s: string | null }
@@ -22,12 +57,10 @@ export type JdkCase =
   | { fn: "trim"; s: string }
   | { fn: "vector"; ops: [string, ...(string | number)[]][] };
 
-/** Regex literals of the SCO slice (String.split / replaceAll / Pattern.compile arguments). */
-export const REGEXES = [
-  "p1", "p2", "p3", "M", "[.]", ",", "Y", "T", "S", "P", "H", "D", "<>", "`", "[}]", "[{]", "&nbsp;", "&", "%20", "%",
-  "#", "  ", "(\\[EOC\\])", "(\\[2l\\])", "(\\[3t\\])", "(\\[EOO\\])", "(\\[5c\\])", "(\\[6u\\])", "(\\[EODM\\])",
-  "\\[6a\\]", "\\[5i\\]", "\\^", "[{]", "([A-Z]{3})|([A-Z]{1,2})-\\d{2}[a-z]{0,2}",
-  "P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)?(T([0-9]+H)?([0-9]+M)?([0-9]+(\\.[0-9]{1,2})?S)?)?",
+/** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
+export const REGEXES: readonly string[] = [
+  ...scanned.literals.map((l) => l.pattern).filter((p) => !UNSUPPORTED.includes(p)),
+  ...KNOWN_DYNAMIC,
 ];
 
 /** Dialect probes: the constructs whose meaning differs between Java and JavaScript. */
@@ -40,6 +73,12 @@ const INPUTS = [
   "[5i]id1[6a]true[EODM]", "ABC-12ab", "AB-12", "RU-04ab", "A-1", "a^b", "{x}", "`q`", "line\n", "line\r\n", "x\u0085",
   "é$\\", "tab\tsep", "a\u2028b",
 ];
+
+// For the content-package and LMS literals.
+INPUTS.push(
+  "a b  c", "x!y!", "it's", "<b>x</b>y<b>", "a-b--c", "a->b->", "f.zip", "fazip", "a/b//c/", "k=v=w", "u@h@",
+  "Windows XP Service Pack 2", "a?b=c?", "C:\\dir\\f\\", "a_b__", "x~y~~", "~",
+);
 
 const REPLACEMENTS = ["X", "", "$1", "\\$", "\\\\", "a$0b", "$", "\\", "$9", "${x}", "C:\\dir\\$1"];
 
@@ -94,6 +133,11 @@ function* cases(): Generator<JdkCase> {
     "esc=\\=\\:\\#\\!\\\\\n",
   ]) {
     yield { fn: "properties", text };
+  }
+  // Every .properties file ADL ships: parsed entries, and PropertyResourceBundle.getKeys() order.
+  for (const r of BUNDLES) {
+    yield { fn: "properties", text: carriedLatin1(r) };
+    yield { fn: "bundleKeys", text: carriedLatin1(r) };
   }
 
   for (const s of [null, "", "0", "+1", "-1", "-", "+", "2147483647", "2147483648", "-2147483648", "-2147483649", " 1", "1 ", "07", "\u0661\u0662", "1e3", "0x10"]) {

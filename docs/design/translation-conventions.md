@@ -47,7 +47,11 @@ export class Messages {
   constructor becomes `static new$<sig>(...)`, which calls `new X()` and then `init$<sig>(...)` for the
   body. A `this(...)` delegation calls the other `init$`. This keeps Java's order: super constructor,
   then field initializers, then body.
-- Static initializers (`<clinit>`) become static fields and `static {}` blocks, in source order.
+- Static initializers (`<clinit>`) become one `static $clinit(): void` method that assigns the static
+  fields in source order. It carries the `<clinit>()V` tag and is called once at the bottom of the module.
+  Tests call it again (with the bundle cache cleared) so each scenario starts from fresh statics, which is
+  what the oracle's fresh class loader gives the Java side. A class whose initializer has an observable
+  effect (a log record, output) is called lazily on first use instead, and the module says so.
 - `static final` compile-time constants keep their declarations. Their inlined uses elsewhere are not
   separate members.
 

@@ -1,6 +1,6 @@
 {
   "name": "scorm2004-4th-edition-conformance",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
   "type": "module",
@@ -10,10 +10,13 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --experimental-strip-types --no-warnings --test \"test/**/*.test.ts\"",
-    "check": "npm run typecheck && npm test",
+    "check": "npm run typecheck && npm run resources:check && npm test",
     "ledger": "node --experimental-strip-types --no-warnings ledger/generate.ts",
     "ledger:report": "node --experimental-strip-types --no-warnings ledger/report.ts",
-    "decompile": "node --experimental-strip-types --no-warnings scripts/decompile.ts"
+    "decompile": "node --experimental-strip-types --no-warnings scripts/decompile.ts",
+    "resources": "node --experimental-strip-types --no-warnings scripts/carry-resources.ts",
+    "resources:check": "node --experimental-strip-types --no-warnings scripts/carry-resources.ts --check",
+    "oracle": "node --experimental-strip-types --no-warnings oracle/run-oracle.ts"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

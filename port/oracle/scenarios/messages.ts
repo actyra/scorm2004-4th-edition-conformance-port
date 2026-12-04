@@ -1,0 +1,87 @@
+/**
+ * Call scenarios for org.adl.util.Messages and org.adl.logging.LoggingMessages (oracle/call-oracle.js).
+ *
+ *   node --experimental-strip-types oracle/scenarios/messages.ts > oracle/scenarios/messages.json
+ *   npm run oracle -- call oracle/scenarios/messages.json oracle/golden/messages.json
+ *
+ * Every key of each bundle through getString(key); every key whose text holds p1/p2/p3 through every
+ * other overload with arguments chosen for the replacement-string edges ($, backslash, a placeholder
+ * inside the argument, null, the 1000-character cut-off); missing and null keys; the private helpers.
+ */
+import { parseProperties } from "../../src/java/properties.ts";
+import { carriedLatin1 } from "../../src/resources/carried.ts";
+import messagesRes from "../../src/resources/org/adl/util/messages.properties.ts";
+import loggingRes from "../../src/resources/org/adl/logging/loggingMessages.properties.ts";
+
+export interface Step {
+  new?: string;
+  static?: string;
+  call?: string;
+  get?: string;
+  field?: string;
+  method?: string;
+  desc?: string;
+  args?: unknown[];
+  as?: string;
+}
+export interface Scenario {
+  name: string;
+  steps: Step[];
+}
+
+const S = "Ljava/lang/String;";
+const D = {
+  S: `(${S})${S}`,
+  SS: `(${S}${S})${S}`,
+  SSS: `(${S}${S}${S})${S}`,
+  SSSS: `(${S}${S}${S}${S})${S}`,
+  SSI: `(${S}${S}I)${S}`,
+};
+
+const ARGS: (string | null)[] = ["x", "", "$1", "$", "\\", "a\\b$c", "p1", "p2p3", "${x}", "$9", null, "a".repeat(999), "a".repeat(1000)];
+const INTS = [0, -1, 7, 2147483647, -2147483648];
+
+function bundle(cls: string, text: string, extra: Step[]): Scenario {
+  const props = parseProperties(text);
+  const steps: Step[] = [];
+  const st = (method: string, desc: string, args: unknown[]): Step => ({ static: cls, method, desc, args });
+  for (const key of props.keys()) steps.push(st("getString", D.S, [key]));
+  for (const [key, value] of props) {
+    if (!/p[123]/.test(value)) continue;
+    for (const a of ARGS) steps.push(st("getString", D.SS, [key, a]));
+    for (const a of ARGS) steps.push(st("getString", D.SSS, [key, a, "y$2"]), st("getString", D.SSS, [key, "z", a]));
+    for (const a of ARGS) steps.push(st("getString", D.SSSS, [key, a, "\\", "q"]), st("getString", D.SSSS, [key, "w", "v", a]));
+    for (const n of INTS) steps.push(st("getString", D.SSI, [key, "k$", n]));
+    steps.push(st("getString", D.SSI, [key, null, 3]));
+  }
+  // A key the bundle lacks, through every overload.
+  steps.push(
+    st("getString", D.S, ["no.such.key"]),
+    st("getString", D.SS, ["no.such.key", "a"]),
+    st("getString", D.SSS, ["no.such.key", "a", "b"]),
+    st("getString", D.SSSS, ["no.such.key", "a", "b", "c"]),
+    st("getString", D.SSI, ["no.such.key", "a", 1]),
+  );
+  steps.push(st("getString", D.S, [null]), st("getString", D.SS, [null, "a"]));
+  steps.push(...extra);
+  return { name: cls, steps };
+}
+
+// replace(s, "", x) is left out on purpose: indexOf("", n) finds n forever, so the original never returns.
+const REPLACE_CASES = [["abcabc", "b", "XbX"], ["aaa", "a", ""], ["\\\\", "\\", "\\\\"], ["a$b$", "$", "\\$"]];
+const replaceDesc = `(${S}${S}${S})${S}`;
+const scenarios: Scenario[] = [
+  bundle("org.adl.util.Messages", carriedLatin1(messagesRes), [
+    { static: "org.adl.util.Messages", method: "unNull", desc: D.S, args: [null] },
+    { static: "org.adl.util.Messages", method: "unNull", desc: D.S, args: ["a"] },
+    ...["", "plain", "\\", "$", "a\\$b\\", "$$\\\\", null].map((a) => ({ static: "org.adl.util.Messages", method: "mkRegxReady", desc: D.S, args: [a] })),
+    ...REPLACE_CASES.map((a) => ({ static: "org.adl.util.Messages", method: "replace", desc: replaceDesc, args: a })),
+  ]),
+  bundle("org.adl.logging.LoggingMessages", carriedLatin1(loggingRes), [
+    ...["", "plain", "\\", "$", "a\\$b\\", "$$\\\\", null].map((a) => ({ static: "org.adl.logging.LoggingMessages", method: "mkRegxReady", desc: D.S, args: [a] })),
+    ...REPLACE_CASES.map((a) => ({ static: "org.adl.logging.LoggingMessages", method: "replace", desc: replaceDesc, args: a })),
+    { static: "org.adl.logging.LoggingMessages", method: "printKeys", desc: "()V", args: [] },
+  ]),
+];
+
+process.stdout.write(JSON.stringify(scenarios) + "\n");

@@ -1,0 +1,13 @@
+/**
+ * The ResourceBundles ADL loads with ResourceBundle.getBundle, by base name, over the carried
+ * .properties bytes (read as ISO-8859-1, as Properties.load(InputStream) reads them).
+ */
+import { registerBundleSources } from "../java/properties.ts";
+import { carriedLatin1 } from "./carried.ts";
+import utilMessages from "./org/adl/util/messages.properties.ts";
+import loggingMessages from "./org/adl/logging/loggingMessages.properties.ts";
+
+registerBundleSources({
+  "org.adl.util.messages": carriedLatin1(utilMessages),
+  "org.adl.logging.loggingMessages": carriedLatin1(loggingMessages),
+});

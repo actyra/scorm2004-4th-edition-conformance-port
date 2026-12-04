@@ -8,10 +8,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
+import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { JavaVector, asJava, javaCharAt, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
-import { parseProperties } from "../src/java/properties.ts";
+import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
 
 type Result = { ret: unknown } | { thr: string };
 
@@ -79,6 +80,12 @@ function run(c: JdkCase): unknown {
       const text = Buffer.from(c.text, "latin1").toString("latin1");
       return [...parseProperties(text)].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
     }
+    case "bundleKeys": {
+      const e = new PropertyResourceBundle("case", c.text).getKeys();
+      const keys: string[] = [];
+      while (e.hasMoreElements()) keys.push(e.nextElement());
+      return keys;
+    }
     case "parseInt": return parseJavaInt(c.s);
     case "parseLong": return parseJavaLong(c.s).toString();
     case "parseDouble": return doubleBits(parseJavaDouble(c.s));
@@ -124,3 +131,13 @@ for (const [fn, idx] of byFn) {
     assert.equal(failures.length, 0, `${failures.length} mismatches:\n` + failures.slice(0, 15).join("\n"));
   });
 }
+
+test("patterns the shim refuses are not used by the SCO test, and are refused loudly", () => {
+  const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", root), "utf8")) as { literals: { pattern: string; tests: string[] }[] };
+  for (const p of UNSUPPORTED) {
+    const lit = scanned.literals.find((l) => l.pattern === p);
+    assert.ok(lit, `UNSUPPORTED lists ${p}, which ADL does not use`);
+    assert.ok(!lit.tests.includes("sco"), `${p} is used by the SCO test but the shim refuses it`);
+    assert.throws(() => javaSplit("x", p), /not supported by the port/);
+  }
+});

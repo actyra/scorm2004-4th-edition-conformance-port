@@ -1,0 +1,163 @@
+/*
+ * Oracle: class-level call scenarios against the ORIGINAL ADL classes, for checking one translated class
+ * (or a small group) at a time, before the whole SCO test runs through sco-oracle.js.
+ *
+ *   node --experimental-strip-types oracle/run-oracle.ts call <scenarios.json> <golden.json>
+ *
+ * Scenario: { name, steps: [step...] }, run in a fresh class loader (fresh statics). Steps:
+ *   { new: "<class>", desc: "(Ljava/lang/String;I)V", args: [...], as: "x" }   constructor
+ *   { static: "<class>", method: "getString", desc: "(Ljava/lang/String;)Ljava/lang/String;", args: [...], as? }
+ *   { call: "x", method: "validate", desc: "(Ljava/lang/String;)I", args: [...], as? }
+ *   { get: "x" | "<class>", field: "mValue" }   read a field (declared on the class or a superclass)
+ * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
+ * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
+ * null, and {"ref": "x"} for an object saved by an earlier step.
+ * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
+ * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
+ */
+load(__DIR__ + "jjs/harness.js");
+
+var args = arguments;
+var System = Java.type("java.lang.System");
+var JClass = Java.type("java.lang.Class");
+var JString = Java.type("java.lang.String");
+var Modifier = Java.type("java.lang.reflect.Modifier");
+var InvocationTargetException = Java.type("java.lang.reflect.InvocationTargetException");
+H.setLib(args[0]);
+var scenarios = H.readJson(args[1]);
+
+var PRIM = {
+  Z: Java.type("boolean").class, B: Java.type("byte").class, C: Java.type("char").class, S: Java.type("short").class,
+  I: Java.type("int").class, J: Java.type("long").class, F: Java.type("float").class, D: Java.type("double").class,
+};
+
+/** Parameter classes of a JVM method descriptor, resolved in the scenario's loader. */
+function paramTypes(desc) {
+  var inner = desc.substring(1, desc.indexOf(")"));
+  var out = [];
+  var i = 0;
+  while (i < inner.length) {
+    var dims = 0;
+    while (inner[i] === "[") { dims++; i++; }
+    var t;
+    if (inner[i] === "L") {
+      var end = inner.indexOf(";", i);
+      var name = inner.substring(i + 1, end).replace(/\//g, ".");
+      t = name.indexOf("org.adl.") === 0 ? H.cls(name) : JClass.forName(name);
+      i = end + 1;
+    } else {
+      t = PRIM[inner[i]];
+      i++;
+    }
+    for (var d = 0; d < dims; d++) t = java.lang.reflect.Array.newInstance(t, 0).getClass();
+    out.push(t);
+  }
+  return out;
+}
+
+function convert(v, type, refs) {
+  if (v === null) return null;
+  if (typeof v === "object" && v.ref !== undefined) return refs[v.ref];
+  var n = String(type.getName());
+  if (typeof v === "number") {
+    switch (n) {
+      case "int": case "java.lang.Integer": return java.lang.Integer.valueOf(v | 0);
+      case "long": case "java.lang.Long": return java.lang.Long.valueOf(String(v));
+      case "double": case "java.lang.Double": return java.lang.Double.valueOf(v);
+      case "float": case "java.lang.Float": return java.lang.Float.valueOf(v);
+      case "short": return java.lang.Short.valueOf(v | 0);
+      case "byte": return java.lang.Byte.valueOf(v | 0);
+      default: return java.lang.Integer.valueOf(v | 0);
+    }
+  }
+  if (typeof v === "boolean") return java.lang.Boolean.valueOf(v);
+  if (n === "char") return java.lang.Character.valueOf(String(v).charAt(0));
+  return new JString(v);
+}
+
+function ret(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "boolean" || typeof v === "number") return v;
+  if (typeof v === "string") return v;
+  if (v instanceof JString) return String(v);
+  var c = v.getClass();
+  var n = String(c.getName());
+  if (n === "java.lang.Integer" || n === "java.lang.Short" || n === "java.lang.Byte") return v.intValue();
+  if (n === "java.lang.Boolean") return v.booleanValue();
+  if (n === "java.lang.Long") return { long: String(v) };
+  if (n === "java.lang.Double" || n === "java.lang.Float") return { double: String(java.lang.Double.doubleToRawLongBits(v.doubleValue())) };
+  if (n === "java.lang.Character") return String(v);
+  return { obj: n, str: String(v.toString()) };
+}
+
+function findField(c, name) {
+  for (var k = c; k !== null; k = k.getSuperclass()) {
+    try {
+      var f = k.getDeclaredField(name);
+      f.setAccessible(true);
+      return f;
+    } catch (e) {
+      // keep looking in the superclass
+    }
+  }
+  throw new Error("no field " + name + " on " + c.getName());
+}
+
+function step(s, refs) {
+  if (s.new !== undefined) {
+    var ctor = H.cls(s.new).getDeclaredConstructor(Java.to(paramTypes(s.desc), "java.lang.Class[]"));
+    ctor.setAccessible(true);
+    var pts = ctor.getParameterTypes();
+    return ctor.newInstance(Java.to(s.args.map(function (a, i) { return convert(a, pts[i], refs); }), "java.lang.Object[]"));
+  }
+  if (s.get !== undefined) {
+    var holder = refs[s.get];
+    var f = holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field);
+    return f.get(holder !== undefined ? holder : null);
+  }
+  var target = s.call !== undefined ? refs[s.call] : null;
+  var c = s.static !== undefined ? H.cls(s.static) : target.getClass();
+  var m = null;
+  for (var k = c; k !== null && m === null; k = k.getSuperclass()) {
+    try {
+      m = k.getDeclaredMethod(s.method, Java.to(paramTypes(s.desc), "java.lang.Class[]"));
+    } catch (e) {
+      // inherited: look in the superclass
+    }
+  }
+  if (m === null) throw new Error("no method " + s.method + s.desc + " on " + c.getName());
+  m.setAccessible(true);
+  var mts = m.getParameterTypes();
+  return m.invoke(target, Java.to(s.args.map(function (a, i) { return convert(a, mts[i], refs); }), "java.lang.Object[]"));
+}
+
+var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };
+for (var i = 0; i < scenarios.length; i++) {
+  var sc = scenarios[i];
+  H.freshLoader();
+  H.captureLogging();
+  H.capture();
+  var refs = {};
+  var results = [];
+  for (var j = 0; j < sc.steps.length; j++) {
+    var s = sc.steps[j];
+    var rec = {};
+    try {
+      var v = step(s, refs);
+      if (s.as !== undefined) refs[s.as] = v;
+      rec.ret = ret(v);
+    } catch (e) {
+      var t = e instanceof InvocationTargetException ? e.getCause() : e;
+      if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
+      rec.thr = String(t.toString());
+    }
+    var ch = H.capture();
+    if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;
+    if (ch.out !== "") rec.out = ch.out;
+    results.push(rec);
+  }
+  out.scenarios.push({ name: sc.name, results: results });
+}
+H.writeJson(args[2], out);
+H.log("call-oracle: " + out.scenarios.length + " scenarios");
+System.exit(0);

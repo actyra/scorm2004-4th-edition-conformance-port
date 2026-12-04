@@ -9,6 +9,9 @@
  * encoding."), any other \c is c. A later duplicate key replaces the earlier value.
  */
 import { throwJava } from "./runtime.ts";
+import { JavaHashtable } from "./Hashtable.ts";
+import type { Enumeration } from "./Hashtable.ts";
+import { JavaHashMap } from "./HashMap.ts";
 
 function isBlank(c: string): boolean {
   return c === " " || c === "\t" || c === "\f";
@@ -103,27 +106,74 @@ export function parseProperties(text: string): Map<string, string> {
   return map;
 }
 
-/** PropertyResourceBundle over carried text: getString throws MissingResourceException like the JDK. */
+/**
+ * PropertyResourceBundle over carried text. As in the JDK (6 and 8): Properties.load puts each entry into
+ * a Hashtable in file order, then `lookup = new HashMap(properties)` copies it in the Hashtable's
+ * iteration order, and getKeys() walks lookup's key set. getString throws MissingResourceException.
+ */
 export class PropertyResourceBundle {
-  private readonly lookup: Map<string, string>;
+  private readonly lookup: JavaHashMap<string, string>;
   private readonly baseName: string;
   constructor(baseName: string, text: string) {
     this.baseName = baseName;
-    this.lookup = parseProperties(text);
+    const properties = new JavaHashtable<string, string>();
+    for (const [k, v] of parseProperties(text)) properties.put(k, v);
+    const entries: [string, string][] = [];
+    for (let e = properties.keys(); e.hasMoreElements(); ) {
+      const k = e.nextElement();
+      entries.push([k, properties.get(k)!]);
+    }
+    this.lookup = JavaHashMap.fromMap(entries);
   }
   getString(key: string | null): string {
     if (key === null) throwJava("NullPointerException");
     const v = this.lookup.get(key);
-    if (v === undefined) {
+    if (v === null) {
       throwJava("MissingResourceException", "Can't find resource for bundle java.util.PropertyResourceBundle, key " + key);
     }
     return v;
   }
-  /** The keys, in no promised order (see LoggingMessages: its caller only tests membership). */
-  keySet(): string[] {
-    return [...this.lookup.keys()];
+  /** ResourceBundle.getKeys(): the lookup HashMap's key order (no parent bundle). */
+  getKeys(): Enumeration<string> {
+    const keys = this.lookup.keys();
+    let i = 0;
+    return {
+      hasMoreElements: () => i < keys.length,
+      nextElement: () => {
+        if (i >= keys.length) throwJava("NoSuchElementException");
+        return keys[i++];
+      },
+    };
   }
   getBaseName(): string {
     return this.baseName;
   }
+}
+
+const loaded = new Map<string, PropertyResourceBundle>();
+let sources: Readonly<Record<string, string>> = {};
+
+/** Forgets loaded bundles, as a fresh class loader would (the replay calls this between scenarios). */
+export function resetBundleCache(): void {
+  loaded.clear();
+}
+
+/** Supplies the .properties text of each bundle by base name (src/resources/bundles.ts does this). */
+export function registerBundleSources(map: Readonly<Record<string, string>>): void {
+  sources = { ...sources, ...map };
+}
+
+/**
+ * ResourceBundle.getBundle(baseName) for the default locale. ADL ships only base bundles (no _en,
+ * _en_US variants), so the lookup ends at the base bundle; a missing one throws as the JDK does.
+ */
+export function getBundle(baseName: string): PropertyResourceBundle {
+  let b = loaded.get(baseName);
+  if (b === undefined) {
+    const text = sources[baseName];
+    if (text === undefined) throwJava("MissingResourceException", "Can't find bundle for base name " + baseName + ", locale en_US");
+    b = new PropertyResourceBundle(baseName, text);
+    loaded.set(baseName, b);
+  }
+  return b;
 }
