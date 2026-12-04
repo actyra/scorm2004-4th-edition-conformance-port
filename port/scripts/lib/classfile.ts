@@ -9,6 +9,13 @@ export interface MemberInfo {
   descriptor: string;
   access: number;
   synthetic: boolean;
+  /**
+   * The method's exception table (Code attribute), in table order: one entry per protected range, so a
+   * catch clause javac split around a jump has several entries with the same handlerPc. catchType is
+   * the caught class with slashes, or null for an "any" entry (finally, synchronized). Empty for fields
+   * and for methods without code.
+   */
+  handlers: { startPc: number; endPc: number; handlerPc: number; catchType: string | null }[];
 }
 
 export interface ClassInfo {
@@ -208,8 +215,21 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
       const acc = u2();
       const name = str(u2());
       const descriptor = str(u2());
-      const synAttr = readAttrs();
-      out.push({ name, descriptor, access: acc, synthetic: synAttr || (acc & ACC_SYNTHETIC) !== 0 });
+      const handlers: MemberInfo["handlers"] = [];
+      const synAttr = readAttrs((attr, start) => {
+        if (attr !== "Code") return;
+        // Code: max_stack u2, max_locals u2, code_length u4, code, exception_table_length u2, then
+        // {start_pc, end_pc, handler_pc, catch_type} u2 each (JVMS 4.7.3).
+        let q = start + 4;
+        q += 4 + v.getUint32(q);
+        const n = v.getUint16(q);
+        q += 2;
+        for (let k = 0; k < n; k++, q += 8) {
+          const ct = v.getUint16(q + 6);
+          handlers.push({ startPc: v.getUint16(q), endPc: v.getUint16(q + 2), handlerPc: v.getUint16(q + 4), catchType: ct === 0 ? null : cpClassName.get(ct)! });
+        }
+      });
+      out.push({ name, descriptor, access: acc, synthetic: synAttr || (acc & ACC_SYNTHETIC) !== 0, handlers });
     }
     return out;
   };

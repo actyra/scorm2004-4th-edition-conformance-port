@@ -11,7 +11,7 @@ import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
 import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
-import { JavaVector, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
@@ -134,6 +134,21 @@ function run(c: JdkCase): unknown {
       return { addsA, addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals("x") };
     }
     case "lastIndexOf": return deref(c.s).lastIndexOf(deref(c.t));
+    case "tokenizer": {
+      const st = new StringTokenizer(c.s, c.d);
+      const count = st.countTokens();
+      const tokens: number[][] = [];
+      while (st.hasMoreTokens()) tokens.push(units(st.nextToken()));
+      let after: string | null = null;
+      try {
+        st.nextToken();
+      } catch (e) {
+        const j = asJava(e);
+        if (j === null) throw e;
+        after = j.toString();
+      }
+      return { count, tokens, after };
+    }
     case "caseTable": return caseTable(c.which);
     case "toLowerCase": return units(javaToLowerCase(c.s));
     case "toUpperCase": return units(javaToUpperCase(c.s));

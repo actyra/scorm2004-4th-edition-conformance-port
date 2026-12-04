@@ -10,7 +10,7 @@
  * oracle's JVM, and records the same channels: ret / thr, System.out, java.util.logging records.
  */
 import { readFileSync } from "node:fs";
-import { JavaVector, asJava, setJavaProfile } from "../../src/java/runtime.ts";
+import { JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut } from "../../src/java/system.ts";
 import { Logger } from "../../src/java/logging.ts";
@@ -41,6 +41,8 @@ export interface Scenario {
 export interface StepRecord {
   ret?: unknown;
   thr?: string;
+  /** The step used a ref left unset by a step that threw, and was not run (oracle/call-oracle.js header). */
+  noRef?: boolean;
   out?: string;
   jul?: Record<string, unknown[]>;
 }
@@ -116,11 +118,24 @@ export function replay(scenario: Scenario): StepRecord[] {
     resetBundleCache();
     reinitializeClasses();
     const refs: Record<string, unknown> = {};
+    // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
+    const unset = new Set<string>();
+    const usesUnset = (s: Step): boolean => {
+      const names: (string | undefined)[] = [s.call, s.get, s.set];
+      for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.value !== undefined ? [s.value] : [])]) {
+        if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
+      }
+      return names.some((n) => n !== undefined && unset.has(n));
+    };
     const arg = (a: unknown): unknown => (a !== null && typeof a === "object" && "ref" in (a as object) ? refs[(a as { ref: string }).ref] : a);
     return scenario.steps.map((s) => {
       out = "";
       jul = [];
       const rec: StepRecord = {};
+      if (usesUnset(s)) {
+        if (s.as !== undefined) unset.add(s.as);
+        return { noRef: true };
+      }
       try {
         let v: unknown;
         let retDesc = "L";
@@ -164,7 +179,8 @@ export function replay(scenario: Scenario): StepRecord[] {
           }
         } else if (s.call !== undefined) {
           const target = refs[s.call] as Record<string, unknown>;
-          if (target === null) throw new TypeError("Cannot read properties of null (replay receiver)");
+          // As the oracle does (call-oracle.js step()): a call on null is a NullPointerException without a message.
+          if (target === null) throwJava("NullPointerException");
           const javaClass = javaClassOf(target);
           if (javaClass === undefined) throw new Error(`replay: ref ${s.call} is not a translated object`);
           retDesc = retDescriptor(s.desc!);
@@ -179,6 +195,7 @@ export function replay(scenario: Scenario): StepRecord[] {
         const j = asJava(e);
         if (j === null) throw e;
         rec.thr = j.toString();
+        if (s.as !== undefined) unset.add(s.as);
       }
       if (jul.length > 0) rec.jul = { main: jul };
       if (out !== "") rec.out = out;

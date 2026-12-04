@@ -1,0 +1,358 @@
+{
+  "plants": [
+    {
+      "name": "RequestDelimiter: a null value is accepted",
+      "file": "src/org/adl/datamodels/RequestDelimiter.ts",
+      "from": "if (string === null || string2 === null) {",
+      "to": "if (string === null) {"
+    },
+    {
+      "name": "RequestDelimiter: a blank name is accepted",
+      "file": "src/org/adl/datamodels/RequestDelimiter.ts",
+      "from": "if (string.length === 0) {",
+      "to": "if (string.length < 0) {"
+    },
+    {
+      "name": "RequestDelimiter: NPE message changed",
+      "file": "src/org/adl/datamodels/RequestDelimiter.ts",
+      "from": "\"Delimiter not specified\"",
+      "to": "\"Delimiter not given\""
+    },
+    {
+      "name": "RequestDelimiter.showDotNotation: name and value swapped",
+      "file": "src/org/adl/datamodels/RequestDelimiter.ts",
+      "from": "\"{\" + this.mName + \"=\" + this.mValue + \"}\"",
+      "to": "\"{\" + this.mValue + \"=\" + this.mName + \"}\""
+    },
+    {
+      "name": "RequestToken(String, false): CFR's rendering, a '{' token falls through to parseInt",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "      } else {\n        try {\n          parseJavaInt(string); // Integer.parseInt(string): the result is not used\n          try {",
+      "to": "      }\n      {\n        try {\n          parseJavaInt(string); // Integer.parseInt(string): the result is not used\n          try {"
+    },
+    {
+      "name": "RequestToken(String, true): a malformed delimiter propagates instead of being ignored",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "        try {\n          n = this.parseDelimiters(string);\n        } catch ($e) {\n          caught($e, \"IllegalArgumentException\");\n        }",
+      "to": "        n = this.parseDelimiters(string);"
+    },
+    {
+      "name": "RequestToken(String, true): the value keeps its delimiter text",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "string = javaSubstring(string, n);",
+      "to": "string = javaSubstring(string, 0);"
+    },
+    {
+      "name": "RequestToken(String, true): value token typed as element",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "      this.mType = 3;",
+      "to": "      this.mType = 1;"
+    },
+    {
+      "name": "createRequestToken case 4: the argument token keeps its text as value",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "        this.mType = n;\n        this.mValue = null;",
+      "to": "        this.mType = n;\n        this.mValue = string;"
+    },
+    {
+      "name": "createRequestToken case 0/1: an integer element name is accepted",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "throwJava(\"IllegalArgumentException\", \"Element name cannot be an integer\");",
+      "to": "throwJava(\"NumberFormatException\", \"x\");"
+    },
+    {
+      "name": "createRequestToken case 2: -1 is accepted as an index",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "if (n2 < 0) {",
+      "to": "if (n2 < -1) {"
+    },
+    {
+      "name": "createRequestToken default: message changed",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "\"Unknown token type\"",
+      "to": "\"Unknown type\""
+    },
+    {
+      "name": "parseDelimiters: the scan does not move past '}'",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "n4 = n2 + 1;",
+      "to": "n4 = n2;"
+    },
+    {
+      "name": "parseDelimiters: a delimiter without '=' is not a stop",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": ".indexOf(\"=\")) !== -1",
+      "to": ".indexOf(\"=\")) !== -2"
+    },
+    {
+      "name": "parseDelimiters: the rewrapped message is not RequestDelimiter's",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "throwJava(\"IllegalArgumentException\", exception.getMessage());",
+      "to": "throwJava(\"IllegalArgumentException\", \"bad delimiter\");"
+    },
+    {
+      "name": "getDelimiterIndex: off by one",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "        n = i;\n        break;",
+      "to": "        n = i + 1;\n        break;"
+    },
+    {
+      "name": "getDelimiterValueAt: a negative index returns null instead of throwing",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "if (this.mDelimiters !== null && n < this.mDelimiters.size()) {\n      const requestDelimiter = this.mDelimiters.elementAt(n);\n      string = requestDelimiter.getValue();",
+      "to": "if (this.mDelimiters !== null && n >= 0 && n < this.mDelimiters.size()) {\n      const requestDelimiter = this.mDelimiters.elementAt(n);\n      string = requestDelimiter.getValue();"
+    },
+    {
+      "name": "getDelimiterAt: bound includes size()",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "if (this.mDelimiters !== null && n < this.mDelimiters.size()) {\n      requestDelimiter = this.mDelimiters.elementAt(n);",
+      "to": "if (this.mDelimiters !== null && n <= this.mDelimiters.size()) {\n      requestDelimiter = this.mDelimiters.elementAt(n);"
+    },
+    {
+      "name": "DMRequest(S,Z,Z): admin and default-delimiter flags swapped",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "this.mAdmin = bl;\n      this.mDefDelimiters = bl2;",
+      "to": "this.mAdmin = bl2;\n      this.mDefDelimiters = bl;"
+    },
+    {
+      "name": "DMRequest(S,Z,Z): NPE message changed",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "\"Element name not specified\"",
+      "to": "\"Element not specified\""
+    },
+    {
+      "name": "DMRequest(S): not marked a GetValue request",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "    if (string !== null) {\n      this.mGetValue = true;\n      try {\n        this.parseElement(string);\n      } catch ($e) {\n        throw caught($e, \"NumberFormatException\");",
+      "to": "    if (string !== null) {\n      this.mGetValue = false;\n      try {\n        this.parseElement(string);\n      } catch ($e) {\n        throw caught($e, \"NumberFormatException\");"
+    },
+    {
+      "name": "DMRequest(S,S,Z): admin flag inverted",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "      this.mAdmin = bl;\n      try {",
+      "to": "      this.mAdmin = !bl;\n      try {"
+    },
+    {
+      "name": "parseElement: first token made as an element, not a data model",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "RequestToken.new$SI(string2, 0);",
+      "to": "RequestToken.new$SI(string2, 1);"
+    },
+    {
+      "name": "parseElement: later tokens parsed as values",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "RequestToken.new$SZ(string2, false);",
+      "to": "RequestToken.new$SZ(string2, true);"
+    },
+    {
+      "name": "parseElement: data-model message changed",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "\"Data Model improperly specified\"",
+      "to": "\"Data model improperly specified\""
+    },
+    {
+      "name": "parseElement: only NumberFormatException is rewrapped in the loop",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "        caught($e, \"IllegalArgumentException\");\n        throwJava(\"IllegalArgumentException\", \"Element improperly specified\");",
+      "to": "        caught($e, \"NumberFormatException\");\n        throwJava(\"IllegalArgumentException\", \"Element improperly specified\");"
+    },
+    {
+      "name": "parseValue: the value parsed as an element token",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "RequestToken.new$SZ(string, true);",
+      "to": "RequestToken.new$SZ(string, false);"
+    },
+    {
+      "name": "getNextToken: does not advance",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "      ++this.mCurToken;\n",
+      "to": ""
+    },
+    {
+      "name": "getToken: a negative index throws instead of returning null",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "if (this.mTokens !== null && n >= 0 && n < this.mTokens.size()) {",
+      "to": "if (this.mTokens !== null && n < this.mTokens.size()) {"
+    },
+    {
+      "name": "getCurToken: bound includes size()",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "    let requestToken: RequestToken | null = null;\n    if (this.mTokens !== null && this.mCurToken < this.mTokens.size()) {\n      requestToken = this.mTokens.elementAt(this.mCurToken);\n    }\n    return requestToken;",
+      "to": "    let requestToken: RequestToken | null = null;\n    if (this.mTokens !== null && this.mCurToken <= this.mTokens.size()) {\n      requestToken = this.mTokens.elementAt(this.mCurToken);\n    }\n    return requestToken;"
+    },
+    {
+      "name": "numTokens: off by one",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "n = this.mTokens.size();",
+      "to": "n = this.mTokens.size() - 1;"
+    },
+    {
+      "name": "isGetValueRequest: returns the admin flag",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "return this.mGetValue;",
+      "to": "return this.mAdmin;"
+    },
+    {
+      "name": "supplyDefaultDelimiters: inverted",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "return this.mDefDelimiters;",
+      "to": "return !this.mDefDelimiters;"
+    },
+    {
+      "name": "reset: restarts at 1",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "    if (this.mTokens !== null) {\n      this.mCurToken = 0;",
+      "to": "    if (this.mTokens !== null) {\n      this.mCurToken = 1;"
+    },
+    {
+      "name": "showDotNotation: element separator",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "string = string + \".\" + requestToken.getValue();",
+      "to": "string = string + \",\" + requestToken.getValue();"
+    },
+    {
+      "name": "showDotNotation: value separator",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "string = string + \",\";",
+      "to": "string = string + \"=\";"
+    },
+    {
+      "name": "showDotNotation case 4: delimiters not written (and no NPE without any)",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "for (n = 0; n < deref(vector).size(); ++n) {",
+      "to": "for (n = 0; n < 0; ++n) {"
+    },
+    {
+      "name": "DMElementDescriptor(S,V,I): the int sets mValueSPM",
+      "file": "src/org/adl/datamodels/DMElementDescriptor.ts",
+      "from": "this.mSPM = n;",
+      "to": "this.mValueSPM = n;"
+    },
+    {
+      "name": "DMElementDescriptor(S,S,I,V): the int sets mSPM",
+      "file": "src/org/adl/datamodels/DMElementDescriptor.ts",
+      "from": "    this.mValueSPM = n;\n",
+      "to": "    this.mSPM = n;\n"
+    },
+    {
+      "name": "DMElementDescriptor(S,V): children not stored",
+      "file": "src/org/adl/datamodels/DMElementDescriptor.ts",
+      "from": "    this.mChildren = vector;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "DMElementDescriptor(S,S,V): mIsReadable starts false",
+      "file": "src/org/adl/datamodels/DMElementDescriptor.ts",
+      "from": "init$SSO(string: string | null, string2: string | null, dMTypeValidator: DMTypeValidator | null): void {\n    // super(): java.lang.Object\n    this.mBinding = null;\n    this.mChildren = null;\n    this.mIsReadable = true;",
+      "to": "init$SSO(string: string | null, string2: string | null, dMTypeValidator: DMTypeValidator | null): void {\n    // super(): java.lang.Object\n    this.mBinding = null;\n    this.mChildren = null;\n    this.mIsReadable = false;"
+    },
+    {
+      "name": "DMElementDescriptor.clone: returns the same object",
+      "file": "src/org/adl/datamodels/DMElementDescriptor.ts",
+      "from": "return javaClone(this); // super.clone()",
+      "to": "return this; // super.clone()"
+    },
+    {
+      "name": "add: sums do not wrap at 32 bits",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "nArray[n3] = (nArray[n3] + nArray2[n]) | 0;",
+      "to": "nArray[n3] = nArray[n3] + nArray2[n];"
+    },
+    {
+      "name": "add: hundredths carry only above 100",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "if (nArray[6] > 99) {",
+      "to": "if (nArray[6] > 100) {"
+    },
+    {
+      "name": "add: seconds carry at 61",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "if (nArray[5] > 59) {",
+      "to": "if (nArray[5] > 60) {"
+    },
+    {
+      "name": "add: hours carry by 25",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "n2 = (nArray[3] / 24) | 0;",
+      "to": "n2 = (nArray[3] / 25) | 0;"
+    },
+    {
+      "name": "add: no 'T' for fractions alone",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "nArray[5] !== 0 || nArray[6] !== 0) {\n      string3 = string3 + \"T\";",
+      "to": "nArray[5] !== 0) {\n      string3 = string3 + \"T\";"
+    },
+    {
+      "name": "add: no leading 0 before a fraction",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "      if (nArray[5] === 0) {\n        string3 = string3 + \"0\";\n      }\n",
+      "to": ""
+    },
+    {
+      "name": "add: no padding of hundredths below 10",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "if (nArray[6] < 10) {",
+      "to": "if (nArray[6] < 1) {"
+    },
+    {
+      "name": "timeStringParse: a one-character string is parsed",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "if (string.length === 1 ||",
+      "to": "if (string.length === 0 ||"
+    },
+    {
+      "name": "timeStringParse: years land in months",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "nArray[0] = n;",
+      "to": "nArray[1] = n;"
+    },
+    {
+      "name": "timeStringParse: the '.' test reads the date part",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "if (string3!.indexOf(\".\") !== -1) {",
+      "to": "if (string2!.indexOf(\".\") !== -1) {"
+    },
+    {
+      "name": "timeStringParse: a one-digit fraction is not scaled",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "if (at(stringArray, 1)!.length === 1) {",
+      "to": "if (at(stringArray, 1)!.length === 2) {"
+    },
+    {
+      "name": "timeStringParse: every runtime exception is swallowed",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "      caught($e, \"NumberFormatException\");\n    }",
+      "to": "      caught($e, \"RuntimeException\");\n    }"
+    },
+    {
+      "name": "replay: a ref whose constructor threw is not marked unset",
+      "file": "test/lib/call-replay.ts",
+      "from": "        rec.thr = j.toString();\n        if (s.as !== undefined) unset.add(s.as);\n",
+      "to": "        rec.thr = j.toString();\n"
+    },
+    {
+      "name": "replay: a call on null is not a bare NullPointerException",
+      "file": "test/lib/call-replay.ts",
+      "from": "if (target === null) throwJava(\"NullPointerException\");",
+      "to": "if (target === null) throwJava(\"NullPointerException\", \"null receiver\");"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "DMTimeUtility.add: hundredths carry at >= 99 instead of > 99",
+      "reason": "At exactly 99 the carry body is a no-op: 99 / 100 is 0 seconds carried and 99 % 100 leaves 99. Every other value takes the same branch either way."
+    },
+    {
+      "name": "RequestToken.getValue: `mType !== -1` test dropped or changed",
+      "reason": "mType is -1 only while a constructor runs: createRequestToken either sets it or throws, and a constructor that throws yields no object, so no caller can see -1."
+    },
+    {
+      "name": "DMRequest.hasMoreTokens: `mCurToken !== -1` test dropped",
+      "reason": "Every constructor that returns has run parseElement, which sets mCurToken to 0; reset() sets 0 (mTokens is never null afterwards) and getNextToken only increments. A constructed DMRequest never has -1."
+    },
+    {
+      "name": "Any `catch (X e) { throw e; }` handler removed (RequestToken, DMRequest)",
+      "reason": "Rethrowing unchanged is not observable; oracle/plants/handlers.json plants these against test/handlers.test.ts, which reads the class files' exception tables."
+    }
+  ]
+}

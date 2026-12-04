@@ -65,7 +65,13 @@ for (const p of plants) {
     const at = out.match(/#\d+ .*/)?.[0] ?? "";
     const want = out.match(/want (.*)/)?.[1] ?? "";
     const got = out.match(/got {2}(.*)/)?.[1] ?? "";
-    console.log(`        ${at.slice(0, 140)}\n        want ${want.slice(0, 120)}\n        got  ${got.slice(0, 120)}`);
+    if (want === "" && got === "") {
+      // Not a replay diff (e.g. test/handlers.test.ts): the first line naming a unit, or the first error line.
+      const why = out.match(/^\s*(java:\S.*)$/m)?.[1] ?? out.match(/^\s*error: (.*)$/m)?.[1] ?? "";
+      console.log(`        ${why.slice(0, 200)}`);
+    } else {
+      console.log(`        ${at.slice(0, 140)}\n        want ${want.slice(0, 120)}\n        got  ${got.slice(0, 120)}`);
+    }
   }
 }
 process.exit(caughtAll ? 0 : 1);

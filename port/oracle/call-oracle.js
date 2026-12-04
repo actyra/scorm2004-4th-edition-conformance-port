@@ -14,6 +14,10 @@
  *   { vector: [...], as: "v" }   a new java.util.Vector holding the given values (strings, booleans,
  *        null, refs; a number has no parameter type to box it by, and is refused); recorded as {"vector": size}, since its toString would print
  *        the identity hashes of its elements
+ * A step whose "as" ref was not set because the step threw leaves that ref unset; any later step that uses
+ * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
+ * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
+ * on the result. Using a ref that no step ever named is still a harness error.
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, and {"ref": "x"} for an object saved by an earlier step.
@@ -208,6 +212,9 @@ function step(s, refs) {
     return vec;
   }
   var target = s.call !== undefined ? refs[s.call] : null;
+  // A call on a ref holding null is what Java code doing the same would get: a NullPointerException with
+  // no message (Java 8 has no helpful NPE messages).
+  if (s.call !== undefined && target === null) throw new java.lang.NullPointerException();
   var c = s.static !== undefined ? H.cls(s.static) : target.getClass();
   var m = null;
   for (var k = c; k !== null && m === null; k = k.getSuperclass()) {
@@ -223,6 +230,15 @@ function step(s, refs) {
   return m.invoke(target, javaArgs(s.args, mts, refs));
 }
 
+/** Whether a step names a ref left unset by a step that threw (see the header). */
+function usesUnset(s, unset) {
+  var names = [s.call, s.get, s.set];
+  (s.args || []).concat(s.vector || [], s.value !== undefined ? [s.value] : []).forEach(function (a) {
+    if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);
+  });
+  return names.some(function (n) { return n !== undefined && unset[n] === true; });
+}
+
 var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };
 for (var i = 0; i < scenarios.length; i++) {
   var sc = scenarios[i];
@@ -231,10 +247,16 @@ for (var i = 0; i < scenarios.length; i++) {
   var cap = sc.threads === true ? H.capture : H.captureLight;
   cap();
   var refs = {};
+  var unset = {};
   var results = [];
   for (var j = 0; j < sc.steps.length; j++) {
     var s = sc.steps[j];
     var rec = {};
+    if (usesUnset(s, unset)) {
+      if (s.as !== undefined) unset[s.as] = true;
+      results.push({ noRef: true });
+      continue;
+    }
     try {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
@@ -244,6 +266,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
       rec.thr = String(t.toString());
+      if (s.as !== undefined) unset[s.as] = true;
     }
     var ch = cap();
     if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;

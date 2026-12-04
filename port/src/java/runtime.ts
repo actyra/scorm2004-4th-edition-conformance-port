@@ -161,6 +161,14 @@ export function javaCharAt(s: string, i: number): string {
 }
 
 /** java.util.StringTokenizer with returnDelims=false: delimiters are a SET of chars; empty tokens never appear. */
+/**
+ * java.util.StringTokenizer(str, delims) without returned delimiters. The loop walks code points; Java
+ * walks UTF-16 units unless a delimiter is a supplementary character. For a delimiter set of BMP
+ * characters the two give the same tokens (a surrogate is never a BMP delimiter, and a lone one is its
+ * own step either way), and every set ADL passes is BMP: ".", ",", " ", "&", File.separator. Checked
+ * against the JVM by the jdk oracle's tokenizer cases. The (str, delims, true) form is a different
+ * constructor and is not ported.
+ */
 export class StringTokenizer {
   private readonly tokens: string[];
   private pos = 0;
@@ -353,6 +361,15 @@ export function javaRound(d: number): bigint {
  * NullPointerException for null, otherwise the value. Needed where a translation turns the call into an
  * operator that does not dereference (`deref(s) === x` for `s.equals(x)`), so Java's NPE is not lost.
  */
+/**
+ * Object.clone() on a class that implements Cloneable: a new object of the same runtime class whose fields
+ * hold the same values (a shallow copy; a Vector field is shared, not copied, as in Java). Translated
+ * fields are own enumerable properties, so Object.assign copies every one of them, private ones included.
+ */
+export function javaClone<T extends object>(o: T): T {
+  return Object.assign(Object.create(Object.getPrototypeOf(o) as object) as T, o);
+}
+
 export function deref<T>(v: T | null): T {
   if (v === null) throwJava("NullPointerException");
   return v;

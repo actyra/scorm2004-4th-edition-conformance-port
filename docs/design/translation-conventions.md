@@ -14,6 +14,29 @@ statement. Where a convention trades readability for that check, the check wins.
 - Java-semantics helpers: `port/src/java/`. Replaced browser/applet/JVM plumbing: interfaces in
   `port/src/host/`.
 
+**What is translated from.** The source text is CFR's (`port/decompiled/cfr/`); from 0.15.0 on,
+Vineflower's (`port/decompiled/vineflower/`) is read beside it, method by method. Where the two disagree
+about control flow, neither is taken on trust: `javap -c -p` on the class in `legacy/` decides, and the
+translation says so at the site with the bytecode offsets. CFR has been seen to drop a `goto`
+(`RequestToken(String, boolean)`, offset 39, which let a `{` token fall through to `parseInt`) and to
+leave out `catch (X e) { throw e; }` handlers.
+
+Two checks stand behind this, and they find different things:
+
+- `test/handlers.test.ts` reads every translated method's exception table and requires the same caught
+  classes in the translation. A missing, extra or wrong-class handler fails naming the method, so the
+  rethrow handlers CFR leaves out are translated (`catch ($e) { throw caught($e, "X"); }`) even though
+  they change nothing. The test does not see protected ranges or jumps.
+- A dropped jump, or a handler around the wrong statements, is found only by the replay (when a scenario
+  reaches it; the offset-39 defect was found that way) and by the cross-read above.
+
+Units translated before 0.15.0 were taken from CFR alone. They pass the handler test. CFR's labeled
+blocks (`block14:`, `break block14`) were where it went wrong in RequestToken, so they were the first
+place to look: the only earlier method with any, `InteractionValidator.validate`, was read against
+Vineflower in 0.15.0 and is equivalent case for case. That is a heuristic, not a proof that CFR restructures
+only where it writes a label. The other earlier methods have not been cross-read yet; that is an open
+item, not a finding.
+
 ## 2. Ledger tags
 
 Every translated member carries a tag on the line(s) directly above it, using the ledger's exact keys
@@ -159,6 +182,11 @@ the first one is met.
 |---|---|---|
 | C1 | `InteractionValidator.compare`: `(DMDelimiter) vector.elementAt(i)` (cases 2, 3, 6) | The only Vector ADL passes to `compare` is `SCORM_2004_DMElement.mDelimiters`, filled only with `new DMDelimiter(...)` (`decompiled/cfr/cmidatamodel/org/adl/datamodels/ieee/SCORM_2004_DMElement.java`, lines 57-61). Every other caller passes null. |
 | C2 | `ADLMessageCollection.getMessage`: `(LogMessage) this.mMessages.removeFirst()` | `mMessages` is private and filled only by `addMessage(LogMessage)`. |
+| C3 | `RequestToken.getDelimiterIndex/Value/ValueAt/At` and `DMRequest.showDotNotation`: `(RequestDelimiter)` on an element of `mDelimiters` (directly, or through `getDelimiters()`) | `mDelimiters` is private and filled only in `parseDelimiters` with `new RequestDelimiter(...)`. `getDelimiters()` hands the Vector out; its only callers in the eight ADL jars are `DMRequest.showDotNotation`'s two loops, which read it. The other nine jars in `lib/` are third-party and hold no ADL class. |
+| C4 | `DMRequest.getCurToken/getNextToken/getToken/showDotNotation`: `(RequestToken) this.mTokens.elementAt(i)` | `mTokens` is private and filled only in `parseElement` and `parseValue` with `new RequestToken(...)`. |
+
+Where the Vector is typed (`JavaVector<RequestToken>`), the translation has no `as` at all; the site is
+listed all the same, since the Java cast is what the type stands in for.
 
 `JavaLinkedList` and `JavaHashSet` (port/src/java/collections.ts) carry the members ADL uses of
 `LinkedList` (the message queue) and `HashSet<String>` (`InteractionValidator`'s choice sets). Both are
@@ -214,6 +242,13 @@ NaN as `null` (the record of a Java null) and `-0.0` as `0`.
 JDK classes a scenario needs as arguments (`new java.util.Vector()`) are constructed by their shim's
 `new$()`, registered under the JDK name. Only no-argument JDK constructors are supported; the replay
 refuses others rather than guess.
+
+A scenario may list calls on the result of a step that can throw. When that step throws, its `as` ref is
+left unset, and a later step that names the ref (as target, field holder or argument) is not run on
+either side and records `{"noRef": true}`. A ref that no step ever named is still a harness error. A call
+on a ref that holds **null** records what Java code making the call would get: a `NullPointerException`
+without a message (Java 8 has no helpful NPE messages). Both rules are in `oracle/call-oracle.js` and
+`test/lib/call-replay.ts`, and `oracle/plants/datamodel.json` plants a break in each.
 
 Three gates stand behind every translated class, and a class is not done until all three pass:
 
