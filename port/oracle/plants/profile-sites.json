@@ -1,0 +1,28 @@
+{
+  "plants": [
+    {
+      "name": "S8a: Java 8's d != '%' check applied in profile 6 too",
+      "file": "src/java/net/URI.ts",
+      "from": "      if (getJavaProfile() === \"8\" && d !== 0x25) return false;",
+      "to": "      if (d !== 0x25) return false;"
+    },
+    {
+      "name": "S8b: Java 8's c == 0 check applied in profile 6 too",
+      "file": "src/java/net/URI.ts",
+      "from": "  if (getJavaProfile() === \"8\" && c === 0)",
+      "to": "  if (c === 0)"
+    },
+    {
+      "name": "URIValidator.validate: blank test without trim() (a NUL then parses in profile 6: 0, not 406)",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "    if (javaTrim(string) === \"\") {",
+      "to": "    if (string === \"\") {"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "URIValidator.compare: either one of the two blank tests without trim()",
+      "reason": "Each argument has its own blank test, and a single mutant removes trim() from one of them. Profile 8: nothing trim() empties parses (no mask has a bit below '!', match rejects U+0000), so the URISyntaxException makes compare false as the blank test would. Profile 6: of the chars <= U+0020 only U+0000 passes (bit 0 of every escape-allowing mask is L_ESCAPED, site S8b), so a trim-blank string that parses is all NULs; an equal URI must have the same all-NUL path (the S8a escape branch compares hex digits, which never match a NUL), so the other argument is trim-blank too and the other, unmutated blank test returns false. Removing both at once would change compare(\"\\u0000\", \"\\u0000\") to true in profile 6; that is two mutants. Planted one at a time and run (port/.tools, 2026-12-04): both survive test/profile-sites.test.ts, which drives compare with NUL arguments in both profiles."
+    }
+  ]
+}

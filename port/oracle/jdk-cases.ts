@@ -12,6 +12,7 @@
  */
 import { readFileSync } from "node:fs";
 import { carriedLatin1 } from "../src/resources/carried.ts";
+import { URI_PAIRS, uriInputs } from "./uri-cases.ts";
 import b1 from "../src/resources/org/adl/util/messages.properties.ts";
 import b2 from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
 import b3 from "../src/resources/org/adl/testsuite/rte/lms/properties/Instructions.properties.ts";
@@ -62,13 +63,16 @@ export type JdkCase =
   /** Math.round(x) -> long; x as raw IEEE bits, the result as decimal text. */
   | { fn: "round"; x: string }
   /** Every non-identity mapping of a Java 8 case table, as [codePoint, utf16Units]. */
-  | { fn: "caseTable"; which: "charUpper" | "charLower" | "strUpper" | "strLower" | "getType" | "digit" }
+  | { fn: "caseTable"; which: "charUpper" | "charLower" | "strUpper" | "strLower" | "getType" | "digit" | "spaceIso" }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
   | { fn: "equalsIgnoreCase"; a: string | null; b: string | null }
   /** String.getBytes(charsetName) as signed bytes. */
   | { fn: "getBytes"; s: string | null; cs: string | null }
+  | { fn: "uri"; s: string | null }
+  | { fn: "uriEquals"; a: string; b: string }
+  | { fn: "uriMasks" }
   | { fn: "vector"; ops: [string, ...(string | number)[]][] };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
@@ -204,7 +208,7 @@ function* cases(): Generator<JdkCase> {
   // Case mapping. The four tables are Java's data; the strings below exercise what is not a table
   // lookup: code points (surrogate pairs, lone surrogates), U+0130, and final sigma, which Java decides
   // with a word BreakIterator and isCased (ConditionalSpecialCasing), not with Unicode's Final_Sigma rule.
-  for (const which of ["charUpper", "charLower", "strUpper", "strLower", "getType", "digit"] as const) yield { fn: "caseTable", which };
+  for (const which of ["charUpper", "charLower", "strUpper", "strLower", "getType", "digit", "spaceIso"] as const) yield { fn: "caseTable", which };
   const SIGMA_CONTEXT = [
     "", "A", "a", "1", " ", "'", ".", ":", "_", "-", "́", "­", "Σ", "ς", "ʰ", "א", "’", "ǅ",
     "𐐀", "·", "ͅ",
@@ -247,6 +251,12 @@ function* cases(): Generator<JdkCase> {
   yield { fn: "vector", ops: [["add", "a"], ["add", "b"], ["get", 1], ["get", 2], ["elementAt", 2], ["elementAt", -1], ["get", -1]] };
   yield { fn: "vector", ops: [["add", "a"], ["insertElementAt", "x", 3], ["insertElementAt", "y", 0], ["removeElementAt", 5], ["removeAt", 7], ["set", 4, "z"], ["setElementAt", "q", 9]] };
   yield { fn: "vector", ops: [["firstElement"], ["lastElement"], ["add", "a"], ["indexOf", "a"], ["indexOf", "b"], ["contains", "a"]] };
+
+  // java.net.URI (port/src/java/net/URI.ts): parse components or the URISyntaxException's parts, equals,
+  // and the character-class masks themselves (oracle/uri-cases.ts says how the inputs are made).
+  for (const s of uriInputs()) yield { fn: "uri", s };
+  for (const [a, b] of URI_PAIRS) yield { fn: "uriEquals", a, b };
+  yield { fn: "uriMasks" }; // the JVM side enumerates its own L_ / H_ fields
 }
 
 export function buildCases(): JdkCase[] {

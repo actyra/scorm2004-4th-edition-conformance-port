@@ -119,6 +119,90 @@
       "file": "src/java/charset.ts",
       "from": "  const key = charsetName.toLowerCase();",
       "to": "  const key = charsetName === \"UTF-16\" ? \"utf-16\" : charsetName;"
+    },
+    {
+      "name": "Character.isSpaceChar by the engine's \\p{Zs}\\p{Zl}\\p{Zp} (newer Unicode)",
+      "file": "src/java/casing.ts",
+      "from": "  return t === 12 || t === 13 || t === 14;",
+      "to": "  return /^[\\p{Zs}\\p{Zl}\\p{Zp}]$/u.test(String.fromCharCode(c));"
+    },
+    {
+      "name": "URI: an IPv4 byte of 256 accepted",
+      "file": "src/java/net/URI.ts",
+      "from": "if (parseJavaInt(this.substring(p, q)) > 255) return p;",
+      "to": "if (parseJavaInt(this.substring(p, q)) > 256) return p;"
+    },
+    {
+      "name": "URI: no fallback from a failed server authority to a registry name",
+      "file": "src/java/net/URI.ts",
+      "from": "      if (regChars) {\n",
+      "to": "      if (false) {\n"
+    },
+    {
+      "name": "URI: toLower does nothing (scheme, host and escape hex compared case-sensitively)",
+      "file": "src/java/net/URI.ts",
+      "from": "  if (c >= 0x41 && c <= 0x5a) return c + (0x61 - 0x41);",
+      "to": "  if (false) return c;"
+    },
+    {
+      "name": "URI.equals: Java 6's escape comparison under profile 8 (S8a check dropped)",
+      "file": "src/java/net/URI.ts",
+      "from": "      if (getJavaProfile() === \"8\" && d !== 0x25) return false;\n",
+      "to": ""
+    },
+    {
+      "name": "URI: U+0000 passes the masks under profile 8 (S8b check dropped)",
+      "file": "src/java/net/URI.ts",
+      "from": "  if (getJavaProfile() === \"8\" && c === 0)",
+      "to": "  if (false && c === 0)"
+    },
+    {
+      "name": "URI: '~' missing from the mark characters",
+      "file": "src/java/net/URI.ts",
+      "from": "const H_MARK = highMask(\"-_.!~*'()\");",
+      "to": "const H_MARK = highMask(\"-_.!*'()\");"
+    },
+    {
+      "name": "URI: IPv6 scope id not checked",
+      "file": "src/java/net/URI.ts",
+      "from": "          this.checkChars(r + 1, q, L_ALPHANUM, H_ALPHANUM, \"scope id\");\n",
+      "to": ""
+    },
+    {
+      "name": "URI: compressed IPv6 address with all 16 bytes accepted",
+      "file": "src/java/net/URI.ts",
+      "from": "    if (compressedZeros && this.ipv6byteCount === 16) this.fail(\"Malformed IPv6 address\", start);\n",
+      "to": ""
+    },
+    {
+      "name": "URI: a hostname's last label may start with a digit",
+      "file": "src/java/net/URI.ts",
+      "from": "    if (l > start && !match(this.charAt(l), L_ALPHA, H_ALPHA)) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "URI: an IPv4 address may be followed by anything, not only ':'",
+      "file": "src/java/net/URI.ts",
+      "from": "      if (this.charAt(p) !== 0x3a) {",
+      "to": "      if (false) {"
+    },
+    {
+      "name": "URI: H_LEFT_BRACKET (declared, used nowhere) holds ']' instead of '['",
+      "file": "src/java/net/URI.ts",
+      "from": "const H_LEFT_BRACKET = highMask(\"[\");",
+      "to": "const H_LEFT_BRACKET = highMask(\"]\");"
+    },
+    {
+      "name": "URI: H_DIGIT nonzero (a mask the parser reads only through ALPHANUM and SCHEME)",
+      "file": "src/java/net/URI.ts",
+      "from": "const H_DIGIT = 0n;",
+      "to": "const H_DIGIT = 1n;"
+    },
+    {
+      "name": "URISyntaxException message without \"index\"",
+      "file": "src/java/net/URI.ts",
+      "from": "      sb += \" at index \";",
+      "to": "      sb += \" at \";"
     }
   ],
   "equivalent": []

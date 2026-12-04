@@ -21,6 +21,17 @@ var Pattern = Java.type("java.util.regex.Pattern");
 var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
 var Throwable = Java.type("java.lang.Throwable");
 var System = Java.type("java.lang.System");
+var URI = Java.type("java.net.URI");
+var URISyntaxException = Java.type("java.net.URISyntaxException");
+
+// The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
+function uriParts(u) {
+  return {
+    scheme: js(u.getScheme()), ssp: js(u.getRawSchemeSpecificPart()), authority: js(u.getRawAuthority()),
+    userInfo: js(u.getRawUserInfo()), host: js(u.getHost()), port: u.getPort() | 0, path: js(u.getRawPath()),
+    query: js(u.getRawQuery()), fragment: js(u.getRawFragment()), opaque: u.isOpaque(),
+  };
+}
 
 var args = arguments;
 var cases = JSON.parse(String(new JString(Files.readAllBytes(Paths.get(args[1])), "UTF-8")));
@@ -91,6 +102,15 @@ function caseTable(which) {
       var ty = Character.getType(t) | 0;
       if (ty !== last) out.push([t, ty]);
       last = ty;
+    }
+    return out;
+  }
+  if (which === "spaceIso") {
+    // Character.isSpaceChar(char) and isISOControl(char) for every char where either is true.
+    for (var w = 0; w <= 0xffff; w++) {
+      var sp = Character["isSpaceChar(char)"](String.fromCharCode(w)) ? 1 : 0;
+      var ic = Character["isISOControl(char)"](String.fromCharCode(w)) ? 1 : 0;
+      if (sp || ic) out.push([w, sp, ic]);
     }
     return out;
   }
@@ -176,6 +196,41 @@ function run(c) {
     case "charAt": return String(call(M.charAt, new JString(c.s), java.lang.Integer.valueOf(c.i)));
     case "trim": return js(call(M.trim, new JString(c.s)));
     case "caseTable": return caseTable(c.which);
+    case "uri": {
+      var u;
+      try {
+        u = new URI(str(c.s));
+      } catch (e) {
+        // URISyntaxException: its parts as well as the message. Anything else (NPE, NumberFormatException)
+        // is recorded as {thr}, as for every other case.
+        if (e instanceof URISyntaxException) {
+          return { syntax: { reason: String(e.getReason()), index: e.getIndex() | 0, input: String(e.getInput()), message: String(e.toString()) } };
+        }
+        throw e;
+      }
+      return uriParts(u);
+    }
+    case "uriEquals": return new URI(c.a).equals(new URI(c.b));
+    case "uriMasks": {
+      // Every static long field named L_* or H_* that the JVM's URI declares, sorted by name: the
+      // set is the JDK's, not the port's, so a mask the port lacks (or adds) shows up as a mismatch.
+      var Modifier = Java.type("java.lang.reflect.Modifier");
+      var fields = URI.class.getDeclaredFields();
+      var names = [];
+      var byName = {};
+      for (var k = 0; k < fields.length; k++) {
+        var f = fields[k];
+        var name = String(f.getName());
+        if (!Modifier.isStatic(f.getModifiers()) || String(f.getType().getName()) !== "long" || !/^[LH]_/.test(name)) continue;
+        f.setAccessible(true);
+        names.push(name);
+        byName[name] = String(JLong.toString(f.getLong(null)));
+      }
+      names.sort();
+      var masks = {};
+      names.forEach(function (n) { masks[n] = byName[n]; });
+      return masks;
+    }
     case "toLowerCase": return units(call(M.toLowerCase, recv(c.s)));
     case "toUpperCase": return units(call(M.toUpperCase, recv(c.s)));
     case "equalsIgnoreCase": return call(M.equalsIgnoreCase, recv(c.a), str(c.b));

@@ -9,11 +9,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
+import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
 import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
-import { javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
+import { javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
 
 type Result = { ret: unknown } | { thr: string };
@@ -109,6 +110,20 @@ function run(c: JdkCase): unknown {
     case "toUpperCase": return units(javaToUpperCase(c.s));
     case "equalsIgnoreCase": return javaEqualsIgnoreCase(c.a, c.b);
     case "getBytes": return javaGetBytes(c.s, c.cs);
+    case "uri": {
+      let u: URI;
+      try {
+        u = URI.new$S(c.s);
+      } catch (e) {
+        if (e instanceof URISyntaxException) {
+          return { syntax: { reason: e.getReason(), index: e.getIndex(), input: e.getInput(), message: e.toString() } };
+        }
+        throw e;
+      }
+      return u.rawComponents();
+    }
+    case "uriEquals": return URI.new$S(c.a).equals(URI.new$S(c.b));
+    case "uriMasks": return Object.fromEntries(Object.keys(URI_MASKS).sort().map((n) => [n, BigInt.asIntN(64, URI_MASKS[n]).toString()]));
   }
 }
 
@@ -125,6 +140,14 @@ function caseTable(which: string): unknown[] {
       const t = javaGetType(cp);
       if (t !== last) out.push([cp, t]);
       last = t;
+    }
+    return out;
+  }
+  if (which === "spaceIso") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const sp = javaIsSpaceChar(c) ? 1 : 0;
+      const ic = javaIsISOControl(c) ? 1 : 0;
+      if (sp || ic) out.push([c, sp, ic]);
     }
     return out;
   }
@@ -203,6 +226,14 @@ for (const [fn, idx] of byFn) {
     assert.equal(listed, divergences.filter((d) => d.fn === fn).length, "every listed divergence is a case of this suite");
   });
 }
+
+test("URI: every reg_name char is a server char, so parseAuthority's registry-only branch is dead", () => {
+  // The masks themselves are checked against the JVM's fields by the uriMasks parity case.
+  for (const server of ["SERVER", "SERVER_PERCENT"]) {
+    assert.equal(URI_MASKS.L_REG_NAME & ~URI_MASKS[`L_${server}`], 0n, `L_REG_NAME has a char L_${server} lacks`);
+    assert.equal(URI_MASKS.H_REG_NAME & ~URI_MASKS[`H_${server}`], 0n, `H_REG_NAME has a char H_${server} lacks`);
+  }
+});
 
 test("patterns the shim refuses are not used by the SCO test, and are refused loudly", () => {
   const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", root), "utf8")) as { literals: { pattern: string; tests: string[] }[] };

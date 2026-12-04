@@ -22,8 +22,9 @@ from the JDK 6 sources named in each entry.
 | S4 | `Integer.parseInt("+1")`: an error before Java 7, `1` from Java 7 on. | `src/java/runtime.ts` `parseJavaInt` (and `parseJavaLong`) | Possibly. `parseInt` / `new Integer(String)` / `Integer.valueOf` appear in SCORTEDriver, SCORTETester, APIErrorManager, Children, Count, DateTimeValidator, IntRangeValidator, LangStringValidator, DMTimeUtility, SCORM_2004_DM, SCORM_2004_DMElement, SCORM_2004_NAV_DMElement, RequestToken (SCO slice). Whether learner-supplied text can reach one with a leading `+` is decided per call site during translation. | Java 6 (rejects `+`) |
 | S5 | Hexadecimal floating-point literals (`"0x1.8p1"`) in `Double.parseDouble`: accepted from Java 5. | `src/java/runtime.ts` `parseJavaDouble` | Same in profiles 6 and 8; differs only from profile `1.4`, which this port does not use. Listed so the 1.2 port's note about it is not misread as applying here. | accepted |
 | S6 | `Math.round(double)`: Java 5 and 6 define it as `(long)Math.floor(a + 0.5d)`, so `0.49999999999999994` rounds to 1 and an odd integer above 2^52 to the next one up (the `+ 0.5` itself rounds); Java 7 and later (JDK-6430675) round to the nearest long, ties toward positive infinity. | `src/java/runtime.ts` `javaRound` | Possibly. Only `RealRangeValidator.compare` calls it (ledger/jdk-surface.json: no other class refers to `java/lang/Math.round`), on `d * 1000000.0` for learner-supplied reals, after the `floor` comparison has already said "not equal". A value whose scaled form sits on one of the differing inputs is possible in principle. | Java 6 (`floor(a + 0.5)`) |
-
 | S7 | Character data. Java 6 implements Unicode 4.0, Java 8 Unicode 6.2, so `Character.getType`, `Character.digit` (and with it `Integer.parseInt` on non-ASCII digits) and the case tables behind `String.toLowerCase` / `toUpperCase` / `equalsIgnoreCase` differ for every character added or re-mapped in Unicode 4.1 to 6.2 (Georgian U+10A0..U+10C5 gained lowercase partners at U+2D00; Glagolitic, Latin Extended-C/D, ...). | `src/java/chardata.ts` (generated), `src/java/casing.ts` | Yes: about 20 ADL classes case-map text (ledger/jdk-surface.json), LangStringValidator on learner data. Its `validate` reaches `toLowerCase` only for characters whose UTF-16 bytes are all below 0x80 (its `getBytes("UTF-16")` filter); `compare` has no filter. | **Java 8 data in both profiles.** The Java 6 tables are not carried: see "Open". |
+| S8a | `URI.equals` on escaped text (`equal()`): where `s` has `%` and `t` has another char at the same index, Java 6 compares the rest of the string as if both held an escape, so `http://a/%41` equals `http://a/x41`; JDK 8u adds `if (d != '%') return false;`. | `src/java/net/URI.ts` `equal` | Yes: `URIValidator.compare`, on two learner-supplied identifiers that both parse. | Java 6 (no `d` check) |
+| S8b | `URI` parsing of U+0000: `match(c, lowMask, highMask)` tests `(1L << c) & lowMask`, and every escape-allowing mask has bit 0 set by `L_ESCAPED`, so Java 6 accepts a NUL wherever escapes are allowed (path, query, fragment, opaque part, user info, registry authority). JDK 8u adds `if (c == 0) return false;`. A NUL in a port does not fail in Java 6 either: the server parse fails and the authority falls back to a registry name, which allows escapes. | `src/java/net/URI.ts` `match` | Yes: `URIValidator.validate` and `compare`, on identifiers holding a NUL. | Java 6 (NUL accepted) |
 
 ### Note on Java 5
 
@@ -43,8 +44,24 @@ earlier record came back identical: the 10,281 JDK cases of 344fd11, the message
 byte, and the six validator scenarios of 621bc00. ADL ran in whatever locale its user had; a Turkish
 locale is a difference the port does not reproduce.
 
+### Note on S8's Java 6 source
+
+The Java 6 half of S8 is transcribed from OpenJDK 6 (`openjdk/jdk6` on GitHub, commit 3e49aa8763,
+`jdk/src/share/classes/java/net/URI.java`), not from a Sun JDK 6 update: Sun's 6u sources were never
+published. OpenJDK 6 was branched from a JDK 7 build, so a Sun 6u could in principle differ. Diffed
+with comments stripped, the two checks are the only code differences between that file and JDK 8u's in
+the methods the port carries (the constructor's parser and `equals`). The other differences are all in
+methods it does not carry: `create`'s exception wrapping, `hashCode` (8u normalizes escapes), and
+`appendSchemeSpecificPart` / `defineSchemeSpecificPart` (toString). Unrelated to the profile, and the
+same in both versions: an IPv4 address inside an IPv6 literal goes through `scanIPv4Address` without
+`parseIPv4Address`'s catch, so an over-long byte (`[::99999999999.1.1.1]`) throws
+`NumberFormatException` out of `new URI`, and out of `URIValidator.validate` and `compare`, which catch
+only `URISyntaxException`. The port reproduces that, and the `validators` scenario drives it.
+
 ## Open
 
+- **S8, unconfirmed against Sun JDK 6.** See the note above. Running the S8 pairs on a real Java 6
+  runtime would settle it; that needs the owner's say-so (a new dependency).
 - **S7, Java 6 character data.** The port carries Java 8's tables (`chardata.ts`, generated from the
   oracle), so profile 6 case-maps like Java 8. Carrying Java 6's would mean deriving them from the Unicode
   4.0 data files under Java 6's own generation rules (`GenerateCharacterData`), with no Java 6 runtime to

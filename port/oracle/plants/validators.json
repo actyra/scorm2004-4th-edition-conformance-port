@@ -251,9 +251,55 @@
       "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
       "from": "    if (string!.length > 250) {",
       "to": "    if (string!.length >= 250) {\n      string2 = javaSubstring(string!, 0, 249);\n    } else if (false) {"
+    },
+    {
+      "name": "URIValidator.validate: 9002 at the SPM itself (> becomes >=)",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "if (this.mSPM$$URIValidator > -1 && string.length > this.mSPM$$URIValidator) {",
+      "to": "if (this.mSPM$$URIValidator > -1 && string.length >= this.mSPM$$URIValidator) {"
+    },
+    {
+      "name": "URIValidator.validate: an SPM of 0 treated as no limit",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "if (this.mSPM$$URIValidator > -1 && string.length",
+      "to": "if (this.mSPM$$URIValidator > 0 && string.length"
+    },
+    {
+      "name": "URIValidator.trunc: an SPM of 0 truncates to nothing",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "if (this.mSPM$$URIValidator > 0 && string!.length",
+      "to": "if (this.mSPM$$URIValidator >= 0 && string!.length"
+    },
+    {
+      "name": "URIValidator.compare: equal whenever both parse",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "bl = uRI.equals(uRI2);",
+      "to": "bl = true;"
+    },
+    {
+      "name": "URIValidator.compare: catches every exception, not only URISyntaxException",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "        caught($e, \"URISyntaxException\");\n        bl = false;",
+      "to": "        caught($e, \"Exception\");\n        bl = false;"
+    },
+    {
+      "name": "URIValidator.validate: catches every exception, not only URISyntaxException",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "        caught($e, \"URISyntaxException\");\n        n = 406;",
+      "to": "        caught($e, \"Exception\");\n        n = 406;"
+    },
+    {
+      "name": "URIValidator.compare: text compared instead of URIs",
+      "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
+      "from": "bl = uRI.equals(uRI2);",
+      "to": "bl = string === string2;"
     }
   ],
   "equivalent": [
+    {
+      "name": "URIValidator.compare: blank test without trim() (string === \"\")",
+      "reason": "A string that trim() empties holds only chars <= U+0020, and in Java 8 none of them is legal anywhere in a URI (no mask has a bit below '!', and match rejects U+0000), so new URI throws URISyntaxException and compare returns false, as the blank test would. Equivalent under profile 6 as well, for a different reason (the other argument's blank test): see oracle/plants/profile-sites.json. Planted and run once (port/.tools, 2026-12-04): survives the 1857-call replay."
+    },
     {
       "name": "LangString.compare: private-use range widened to qaa..quz (compare's copy of the check)",
       "reason": "The q branch sets bl = string4.equals(string3), which is false whenever it is reached: equal lowercased subtags were already accepted by equalsIgnoreCase above. Without the q branch the table lookup runs, and it is false too: a widened code qu? that is in a table (que) has one offset there, so two different 3-letter codes never align. Planted and run once (port/.tools, 2026-12-04): survives the 447-call replay."
