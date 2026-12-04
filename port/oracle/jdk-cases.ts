@@ -89,7 +89,12 @@ export type JdkCase =
   | { fn: "linkedList"; ops: [string, ...string[]][] }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
   | { fn: "lastIndexOf"; s: string | null; t: string | null }
-  | { fn: "tokenizer"; s: string | null; d: string };
+  | { fn: "tokenizer"; s: string | null; d: string }
+  | { fn: "random"; seed: string; n: number }
+  | { fn: "seedUniquifier"; n: number }
+  | { fn: "containsKey"; keys: (string | number)[]; probe: string | number | null }
+  | { fn: "booleanValueOf"; s: string | null }
+  | { fn: "randomAbsRem"; seed: string; m: number; n: number };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
 export const REGEXES: readonly string[] = [
@@ -284,11 +289,35 @@ function* cases(): Generator<JdkCase> {
   for (const s of TOKENIZER_INPUTS) yield { fn: "tokenizer", s, d: "." };
   yield { fn: "tokenizer", s: "a.b,c d", d: ", " };
 
+  // java.util.Random (Children.getValue): the seed scramble and the LCG, from seeds across the long range.
+  for (const seed of ["0", "1", "-1", "42", "123456789", "25214903917", "281474976710655", "281474976710656", "8682522807148012", "9223372036854775807", "-9223372036854775808"]) {
+    yield { fn: "random", seed, n: 40 };
+  }
+  // Random.seedUniquifier: the JVM's value and how each new Random() advances it (checked in jdk-shim.test.ts).
+  yield { fn: "seedUniquifier", n: 6 };
+
   // java.net.URI (port/src/java/net/URI.ts): parse components or the URISyntaxException's parts, equals,
   // and the character-class masks themselves (oracle/uri-cases.ts says how the inputs are made).
   for (const s of uriInputs()) yield { fn: "uri", s };
   for (const [a, b] of URI_PAIRS) yield { fn: "uriEquals", a, b };
   yield { fn: "uriMasks" }; // the JVM side enumerates its own L_ / H_ fields
+
+  // Added for the navigation data model (phase1/dmcore), after every earlier case so their indices hold.
+  // Hashtable.containsKey on a default-capacity table (SCORM_2004_NAV_DMElement.getValue with mJump), present
+  // and absent keys, Integer against String, and a null key.
+  const keys = ["activity_1", "SCO-2", "", "x"];
+  for (const probe of ["activity_1", "SCO-2", "", "X", "activity_1 ", "nope", 7, null]) yield { fn: "containsKey", keys, probe };
+  yield { fn: "containsKey", keys: [7, 8], probe: 7 };
+  yield { fn: "containsKey", keys: [7, 8], probe: "7" };
+  // Boolean.valueOf(String) (SCORM_2004_NAV_DMElement.processRequest for _access): only "true" in any case.
+  for (const s of [null, "true", "TRUE", "True", "tRuE", "false", "FALSE", "", " true", "true ", "yes", "1", "t", "truex", "ＴＲＵＥ", "truе", "İtrue"]) {
+    yield { fn: "booleanValueOf", s };
+  }
+  // Children.getValue's index: Math.abs(random.nextInt() % size), where a negative nextInt gives a negative
+  // remainder; sizes 1 (where the remainder can be -0 in JavaScript), 2, 3, 4, 7 and 10.
+  for (const seed of ["0", "42", "-1", "123456789"]) {
+    for (const m of [1, 2, 3, 4, 7, 10]) yield { fn: "randomAbsRem", seed, m, n: 30 };
+  }
 }
 
 export function buildCases(): JdkCase[] {

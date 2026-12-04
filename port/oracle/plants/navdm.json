@@ -1,0 +1,206 @@
+{
+  "plants": [
+    {
+      "name": "SCORM_2004_NAV_DMElement.setValue: marks a delimiter seen (set true) instead of inserting false",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "vector.addAt(i, false); // add(int, new Boolean(false)): inserts, it does not replace",
+      "to": "vector.setElementAt(true, i);"
+    },
+    {
+      "name": "DMElement.getDotNotation: no \".n\" for a records element",
+      "file": "src/org/adl/datamodels/DMElement.ts",
+      "from": "string = string + \".n\";",
+      "to": "string = string + \"\";"
+    },
+    {
+      "name": "DMElement.doGeneralGet: not readable answers 404 instead of 405",
+      "file": "src/org/adl/datamodels/DMElement.ts",
+      "from": "n = 405;",
+      "to": "n = 404;"
+    },
+    {
+      "name": "DMElement.doGeneralGet: delimiters shown with the opposite default-delimiter flag",
+      "file": "src/org/adl/datamodels/DMElement.ts",
+      "from": "deref(dMDelimiter).getDotNotation(bl2)",
+      "to": "deref(dMDelimiter).getDotNotation(!bl2)"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.processRequest: 1007 and 1003 swapped",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "this.mDescription!.mMaximum ? 1007 : 1003;",
+      "to": "this.mDescription!.mMaximum ? 1003 : 1007;"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.processRequest: a missing dependency answers 409 instead of 408",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "if (dMElement2.isInitialized()) continue;\n                    n = 408;",
+      "to": "if (dMElement2.isInitialized()) continue;\n                    n = 409;"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.processRequest: _access reads the second part as readable",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "this.mDescription.mIsReadable = javaBooleanValueOf(at(stringArray, 0));",
+      "to": "this.mDescription.mIsReadable = javaBooleanValueOf(at(stringArray, 1));"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.processRequest: _access split on \"<\" instead of \"<>\"",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "javaSplit(deref(requestToken2.getValue()), \"<>\")",
+      "to": "javaSplit(deref(requestToken2.getValue()), \"<\")"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.getValue: a jump target found answers \"false\"",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "dMProcessingInfo!.mValue = bl5 ? \"true\" : \"false\";",
+      "to": "dMProcessingInfo!.mValue = bl5 ? \"false\" : \"true\";"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.getValue: a choice target tested with containsKey semantics inverted",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "as ADLTOC | null) !== null;",
+      "to": "as ADLTOC | null) === null;"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.setValue: the store-with-empty-value quirk tests \" \"",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "=== \"store\" && deref(deref(requestToken).getValue()) === \"\"",
+      "to": "=== \"store\" && deref(deref(requestToken).getValue()) === \" \""
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.equals: a delimiter default compared against the stored value instead",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "bl2 = bl2 && dMDelimiter.mDescription!.mDefault === requestDelimiter.getValue();",
+      "to": "bl2 = bl2 && dMDelimiter.mValue === requestDelimiter.getValue();"
+    },
+    {
+      "name": "SCORM_2004_NAV_DMElement.validate: delimiter validation result ignored",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.ts",
+      "from": "n2 = dMDelimiterDescriptor!.mValidator.validate(requestDelimiter.getValue());",
+      "to": "dMDelimiterDescriptor!.mValidator.validate(requestDelimiter.getValue());"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM.getNavRequest: exit maps to 9",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "n = 8;",
+      "to": "n = 9;"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM.getNavRequest: jump maps to 11",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "n = 10;",
+      "to": "n = 11;"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM: adl.data holds 251 records before 9002",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "DMElementDescriptor.new$SOI(\"data\", vector, 250)",
+      "to": "DMElementDescriptor.new$SOI(\"data\", vector, 251)"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM: store depends on \"ID\" instead of \"id\"",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "dMElementDescriptor.mDependentOn.add(\"id\");",
+      "to": "dMElementDescriptor.mDependentOn.add(\"ID\");"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM.setValue: marks set-by-SCO with the opposite flag",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "dMProcessingInfo.mElement!.setBySCO(bl);",
+      "to": "dMProcessingInfo.mElement!.setBySCO(!bl);"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM.terminate: leaves the request at exit",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "DMRequest.new$SSZ(\"adl.nav.request\", \"_none_\", true)",
+      "to": "DMRequest.new$SSZ(\"adl.nav.request\", \"exit\", true)"
+    },
+    {
+      "name": "SCORM_2004_NAV_DM.findElement: a SetValue request stopped at an argument token is not refused",
+      "file": "src/org/adl/datamodels/nav/SCORM_2004_NAV_DM.ts",
+      "from": "          } else if (requestToken.getType() === 4) {\n            n = 9000;\n            bl = true;\n          }\n        }\n        // The loop",
+      "to": "          } else if (requestToken.getType() === 4) {\n            bl = true;\n          }\n        }\n        // The loop"
+    },
+    {
+      "name": "Children.getValue: the separator test is the first index, not the empty text",
+      "file": "src/org/adl/datamodels/Children.ts",
+      "from": "      for (let i = 0; i < list.size(); ++i) {\n        if (info.mValue === \"\") {",
+      "to": "      for (let i = 0; i < list.size(); ++i) {\n        if (i === 0) {"
+    },
+    {
+      "name": "Children.getValue: the shuffle index without Math.abs",
+      "file": "src/org/adl/datamodels/Children.ts",
+      "from": "n2 = Math.abs(n % list.size());",
+      "to": "n2 = n % list.size();"
+    },
+    {
+      "name": "Children.equals: an entry already matched lets the search go on",
+      "file": "src/org/adl/datamodels/Children.ts",
+      "from": "if (bl2) break;",
+      "to": "if (bl2) continue;"
+    },
+    {
+      "name": "Children.equals: names compared without trim()",
+      "file": "src/org/adl/datamodels/Children.ts",
+      "from": "if (!(javaTrim(string) === javaTrim(deref(string2)))) continue;",
+      "to": "if (!(string === deref(string2))) continue;"
+    },
+    {
+      "name": "Count.equals: a number that does not parse matches",
+      "file": "src/org/adl/datamodels/Count.ts",
+      "from": "caught($e, \"NumberFormatException\");\n          n = 9502;",
+      "to": "caught($e, \"NumberFormatException\");\n          n = 9501;"
+    },
+    {
+      "name": "Count.getValue: off by one",
+      "file": "src/org/adl/datamodels/Count.ts",
+      "from": "String(this.mCount); // String.valueOf(int)",
+      "to": "String(this.mCount + 1); // String.valueOf(int)"
+    },
+    {
+      "name": "Version.validate: 2000 instead of 0",
+      "file": "src/org/adl/datamodels/ieee/Version.ts",
+      "from": "validate(requestToken: RequestToken | null): number {\n    return 0;",
+      "to": "validate(requestToken: RequestToken | null): number {\n    return 2000;"
+    },
+    {
+      "name": "ADLTOC.dumpState: a label loses a space",
+      "file": "src/org/adl/sequencer/ADLTOC.ts",
+      "from": "\"  ::--> Leaf?        \"",
+      "to": "\"  ::--> Leaf?       \""
+    },
+    {
+      "name": "ADLTOC: mIsSelectable starts false",
+      "file": "src/org/adl/sequencer/ADLTOC.ts",
+      "from": "this.mIsSelectable = true;",
+      "to": "this.mIsSelectable = false;"
+    },
+    {
+      "name": "ADLValidRequests: mContinue starts true",
+      "file": "src/org/adl/sequencer/ADLValidRequests.ts",
+      "from": "this.mContinue = false;",
+      "to": "this.mContinue = true;"
+    },
+    {
+      "name": "DMProcessingInfo: mInitialized starts true",
+      "file": "src/org/adl/datamodels/DMProcessingInfo.ts",
+      "from": "this.mInitialized = false;",
+      "to": "this.mInitialized = true;"
+    },
+    {
+      "name": "DebugIndicator: ON initialized true",
+      "file": "src/org/adl/util/debug/DebugIndicator.ts",
+      "from": "  static $clinit(): void {\n    DebugIndicator.ON = false;",
+      "to": "  static $clinit(): void {\n    DebugIndicator.ON = true;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "DMElement.equals(RequestToken) passing false to equals(RequestToken, boolean)",
+      "reason": "Equivalent only until SCORM_2004_DMElement is translated. Of the five equals(RequestToken, boolean) in cmidatamodel, only SCORM_2004_DMElement's reads the boolean (it validates the token only when true; decompiled/cfr, SCORM_2004_DMElement.java line 78); Count, Children, ieee.Version and SCORM_2004_NAV_DMElement ignore it, so no class translated so far can see the difference. Move this to the plants when SCORM_2004_DMElement is translated. Planted and seen to pass the replay (npm run plant, test/navdm.test.ts): in src/org/adl/datamodels/DMElement.ts, from `return this.equals$OZ(requestToken, true);` to `return this.equals$OZ(requestToken, false);`."
+    },
+    {
+      "name": "DataModel.equals(DMRequest) passing false to equals(DMRequest, boolean)",
+      "reason": "Equivalent only until SCORM_2004_DM is translated: SCORM_2004_NAV_DM.equals(DMRequest, boolean) never reads the boolean, while SCORM_2004_DM passes it on to SCORM_2004_DMElement.equals (decompiled/cfr, SCORM_2004_DM.java line 287). Move this to the plants then. Planted and seen to pass the replay (npm run plant, test/navdm.test.ts): in src/org/adl/datamodels/DataModel.ts, from `return this.equals$OZ(dMRequest, true);` to `return this.equals$OZ(dMRequest, false);`."
+    }
+  ]
+}

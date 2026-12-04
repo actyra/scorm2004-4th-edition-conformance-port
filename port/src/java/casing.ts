@@ -268,3 +268,12 @@ export function javaEqualsIgnoreCase(s: string | null, t: string | null): boolea
   }
   return true;
 }
+
+/**
+ * Boolean.valueOf(String) as Boolean.parseBoolean reads it: true only for "true" in any case
+ * ((s != null) && s.equalsIgnoreCase("true")); null and everything else is false. The boxed Boolean is
+ * the boolean itself here (ADL only unboxes it).
+ */
+export function javaBooleanValueOf(s: string | null): boolean {
+  return s !== null && javaEqualsIgnoreCase(s, "true");
+}

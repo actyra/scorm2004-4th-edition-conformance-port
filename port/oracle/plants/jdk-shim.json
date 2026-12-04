@@ -221,6 +221,24 @@
       "file": "src/java/Hashtable.ts",
       "from": "if (initialCapacity === 0) initialCapacity = 1;",
       "to": "initialCapacity = 11;"
+    },
+    {
+      "name": "Hashtable.containsKey: a null key answers false instead of NullPointerException",
+      "file": "src/java/Hashtable.ts",
+      "from": "return this.find(key) !== null;",
+      "to": "return key !== null && this.find(key) !== null;"
+    },
+    {
+      "name": "Boolean.valueOf(String): case-sensitive",
+      "file": "src/java/casing.ts",
+      "from": "return s !== null && javaEqualsIgnoreCase(s, \"true\");",
+      "to": "return s !== null && s === \"true\";"
+    },
+    {
+      "name": "Boolean.valueOf(String): trims first",
+      "file": "src/java/casing.ts",
+      "from": "return s !== null && javaEqualsIgnoreCase(s, \"true\");",
+      "to": "return s !== null && javaEqualsIgnoreCase(s.trim(), \"true\");"
     }
   ],
   "equivalent": []

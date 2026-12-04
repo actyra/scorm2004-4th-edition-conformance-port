@@ -508,7 +508,11 @@ export class JavaVector<T> {
   }
 }
 
-/** String.valueOf(Object) for values arriving from JavaScript through LiveConnect. */
+/**
+ * String.valueOf(Object) for a String: null becomes "null". Used for values arriving from JavaScript through
+ * LiveConnect, and where string concatenation (`+`) joins two Strings that may both be null, which JavaScript
+ * also writes as "null" but TypeScript will not type-check.
+ */
 export function javaValueOf(s: string | null): string {
   return s === null ? "null" : s;
 }

@@ -25,6 +25,8 @@ var Throwable = Java.type("java.lang.Throwable");
 var StringTokenizer = Java.type("java.util.StringTokenizer");
 var System = Java.type("java.lang.System");
 var URI = Java.type("java.net.URI");
+var JRandom = Java.type("java.util.Random");
+var JBoolean = Java.type("java.lang.Boolean");
 var URISyntaxException = Java.type("java.net.URISyntaxException");
 
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
@@ -274,6 +276,48 @@ function run(c) {
       return { addsA: addsA, addsB: addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals(new JString("x")) };
     }
     case "lastIndexOf": return call(M.lastIndexOf, recv(c.s), str(c.t));
+    case "random": {
+      // The scrambled seed is read back by reflection, as decimal text, so a long lost on its way in shows.
+      var r = new JRandom(JLong.valueOf(c.seed));
+      var sf = JRandom.class.getDeclaredField("seed");
+      sf.setAccessible(true);
+      var scrambled = String(sf.get(r).toString());
+      var ints = [];
+      for (var i = 0; i < c.n; i++) ints.push(r.nextInt());
+      return { scrambled: scrambled, ints: ints };
+    }
+    case "seedUniquifier": {
+      // The static AtomicLong before and after each of n constructions, as decimal text.
+      var uf = JRandom.class.getDeclaredField("seedUniquifier");
+      uf.setAccessible(true);
+      var al = uf.get(null);
+      var vals = [String(al.toString())];
+      for (var k = 0; k < c.n; k++) {
+        new JRandom();
+        vals.push(String(al.toString()));
+      }
+      return { values: vals };
+    }
+    case "containsKey": {
+      var hk = new Hashtable();
+      c.keys.forEach(function (k) { hk.put(typeof k === "number" ? Integer.valueOf(k | 0) : new JString(k), new JString("v")); });
+      var probe = c.probe === null ? null : typeof c.probe === "number" ? Integer.valueOf(c.probe | 0) : new JString(c.probe);
+      return hk.containsKey(probe);
+    }
+    case "booleanValueOf": return JBoolean.valueOf(str(c.s)).booleanValue();
+    case "randomAbsRem": {
+      var rr = new JRandom(JLong.valueOf(c.seed));
+      var picks = [];
+      // The remainder and abs are the JVM's, not Nashorn's double arithmetic: BigInteger.remainder has the sign of
+      // the dividend as int % does, and abs(int) is chosen explicitly.
+      var BigInteger = Java.type("java.math.BigInteger");
+      var absInt = java.lang.Math["abs(int)"];
+      for (var q = 0; q < c.n; q++) {
+        var rem = BigInteger.valueOf(rr.nextInt()).remainder(BigInteger.valueOf(c.m | 0)).intValue();
+        picks.push(absInt(rem));
+      }
+      return picks;
+    }
     case "tokenizer": {
       // Tokens as UTF-16 units (a lone surrogate survives), the count before any nextToken(), and what one
       // nextToken() past the end throws.

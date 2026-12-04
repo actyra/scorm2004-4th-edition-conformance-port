@@ -14,8 +14,9 @@ import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
 import { JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
+import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/java/Random.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
-import { javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
+import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
 
 type Result = { ret: unknown } | { thr: string };
@@ -134,6 +135,29 @@ function run(c: JdkCase): unknown {
       return { addsA, addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals("x") };
     }
     case "lastIndexOf": return deref(c.s).lastIndexOf(deref(c.t));
+    case "random": {
+      const r = new JavaRandom(BigInt(c.seed));
+      const scrambled = String((r as unknown as { seed: bigint }).seed);
+      const ints: number[] = [];
+      for (let i = 0; i < c.n; i++) ints.push(r.nextInt());
+      return { scrambled, ints };
+    }
+    case "seedUniquifier":
+      // The JVM's current value cannot be computed here; the test after the parity loop checks it.
+      return "checked separately";
+    case "containsKey": {
+      const h = new JavaHashtable<string | number | null, string>();
+      for (const k of c.keys) h.put(k, "v");
+      return h.containsKey(c.probe);
+    }
+    case "booleanValueOf": return javaBooleanValueOf(c.s);
+    case "randomAbsRem": {
+      // As Children.getValue writes it.
+      const r = new JavaRandom(BigInt(c.seed));
+      const picks: number[] = [];
+      for (let i = 0; i < c.n; i++) picks.push(Math.abs(r.nextInt() % c.m));
+      return picks;
+    }
     case "tokenizer": {
       const st = new StringTokenizer(c.s, c.d);
       const count = st.countTokens();
@@ -233,7 +257,29 @@ test("golden covers every case", () => {
 });
 
 const byFn = new Map<string, number[]>();
-cases.forEach((c, i) => byFn.set(c.fn, [...(byFn.get(c.fn) ?? []), i]));
+cases.forEach((c, i) => {
+  if (c.fn !== "seedUniquifier") byFn.set(c.fn, [...(byFn.get(c.fn) ?? []), i]);
+});
+
+/**
+ * Random.seedUniquifier against the JVM. Its current value depends on how many Randoms the JVM has made, so
+ * the golden holds the observed values: each must be the previous one times the port's multiplier, and the
+ * first must be reachable from the port's starting value (the JVM has made few Randoms by then).
+ */
+test("jdk parity: seedUniquifier (start value and multiplier)", () => {
+  const idx = cases.findIndex((c) => c.fn === "seedUniquifier");
+  assert.ok(idx >= 0, "no seedUniquifier case");
+  const values = ((golden.results[idx] as { ret: { values: string[] } }).ret.values).map((v) => BigInt(v));
+  assert.equal(values.length, (cases[idx] as { n: number }).n + 1);
+  for (let k = 1; k < values.length; k++) assert.equal(seedUniquifierStep(values[k - 1]), values[k], "step " + k);
+  let v = SEED_UNIQUIFIER_START;
+  let steps = 0;
+  while (v !== values[0] && steps < 100000) {
+    v = seedUniquifierStep(v);
+    steps++;
+  }
+  assert.equal(v, values[0], "the JVM value is not reachable from the port's start within 100000 steps");
+});
 
 /**
  * Cases where the shim knowingly differs from Java 8, each with its reason (scripts/list-divergences.ts).
