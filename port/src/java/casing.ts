@@ -186,8 +186,9 @@ function wordBoundaries(s: string): Set<number> {
  * following(i - 1) == i, and when i - 1 is the low half of a surrogate pair its backward state table
  * restarts mid-pair. Java then reports word boundaries just after some supplementary characters (it
  * lowercases "A𐐀Σ" with σ, yet "𐐀Σ" with ς). The port segments words by code point,
- * so it differs from Java for a capital sigma whose word scan crosses a supplementary character; the
- * cases are listed in test/jdk-shim.test.ts and nowhere else.
+ * so it differs from Java for a capital sigma whose word scan crosses a supplementary character. The
+ * cases are listed in oracle/known-divergences.json (written by scripts/list-divergences.ts), and
+ * test/jdk-shim.test.ts requires the mismatches to be exactly that list.
  */
 function isFinalCased(src: string, index: number, wordBoundary: Set<number>): boolean {
   let ch = 0;

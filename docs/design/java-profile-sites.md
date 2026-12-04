@@ -34,6 +34,15 @@ nothing in practice, because S1 has no callers. This is transcribed from source,
 Java 6 runtime is available here. A real Java 6 runtime would let the profile-6 half of every site be
 run instead of transcribed. That would be a new dependency, so it is the owner's decision.
 
+### Note on the oracle's locale
+
+`String.toLowerCase()` / `toUpperCase()` use the default locale (Turkish and Azeri map `I` and `i`
+differently), so the oracle's JVM is pinned to en_US (`oracle/run-oracle.ts`), and the port case-maps
+as en_US in every profile. The pin was added in 0.11.0. Re-recorded under it on 2026-12-04, every
+earlier record came back identical: the 10,281 JDK cases of 344fd11, the messages golden byte for
+byte, and the six validator scenarios of 621bc00. ADL ran in whatever locale its user had; a Turkish
+locale is a difference the port does not reproduce.
+
 ## Open
 
 - **S7, Java 6 character data.** The port carries Java 8's tables (`chardata.ts`, generated from the
@@ -54,7 +63,10 @@ run instead of transcribed. That would be a new dependency, so it is the owner's
   `LangStringValidator.compare` the lowered text is compared with `equalsIgnoreCase` (which folds σ and ς
   to Σ), with `equals` only against an ASCII `q??,` code, or looked up in the ASCII code tables; σ and ς
   are both non-ASCII and one unit long, so the difference cannot change a result. The `validators`
-  scenario holds such a pair (`"A𐐀Σ"`), and the replay equals Java.
+  scenario holds such a pair (`"A𐐀Σ"`), and the replay equals Java. That argument covers
+  LangStringValidator only: every other `toLowerCase` call site gets its own line here when its class is
+  translated, saying whether text with a capital sigma next to a supplementary character can reach it
+  and, if so, whether the lowered text can change a result.
 - **S4 in `LangStringValidator.compare`.** `Integer.parseInt` runs on a 3-character region subtag from
   learner data, so `"+12"` parses in Java 8 and fails in Java 6. The two paths then look up `".+12"`
   or `"+12,"` in `mISOCountries`, which holds neither (it contains no `+`), so both return false.
