@@ -48,15 +48,18 @@ var H = (function () {
   var U = unsafeField.get(null);
 
   // ---------------------------------------------------------------- class loading
+  // The <applet archive="..."> list of SCORTEInstructions.htm and Log.htm, in the plug-in's search order.
+  // xalan.jar and MetadataTest.jar are named there but were never shipped; java40.jar is replaced by the stub.
+  var ARCHIVE = "saxon8.jar,jdom.jar,xercesImpl.jar,xml-apis.jar,xmlParserAPIs.jar,xalan.jar,ant.jar,java40.jar," +
+    "debug.jar,util.jar,adlvalidator.jar,testsuiteutil.jar,ContentPackageTest.jar,MetadataTest.jar,SCOTest.jar," +
+    "cmidatamodel.jar,joda-time-1.1.jar,jaxen-1.1.1.jar";
   var jarUrls = null;
   function setLib(libDir) {
     var list = [];
-    var it = Files.newDirectoryStream(Paths.get(libDir), "*.jar").iterator();
-    while (it.hasNext()) {
-      var p = it.next();
-      if (String(p.getFileName()) !== "java40.jar") list.push(p);
-    }
-    list.sort(function (a, b) { return String(a.getFileName()) < String(b.getFileName()) ? -1 : 1; });
+    ARCHIVE.split(",").forEach(function (name) {
+      var p = Paths.get(libDir, name);
+      if (name !== "java40.jar" && Files.exists(p)) list.push(p);
+    });
     jarUrls = Java.to(list.map(function (p) { return p.toUri().toURL(); }), "java.net.URL[]");
   }
 

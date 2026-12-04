@@ -1,0 +1,158 @@
+/*
+ * Oracle: runs the JDK behaviors the port reproduces (port/src/java/) on the real Java 8 runtime.
+ *
+ *   node --experimental-strip-types oracle/run-oracle.ts jdk oracle/jdk-cases.json oracle/jdk-golden.json
+ *
+ * Each case's result is {ret} or {thr: "<Throwable.toString()>"}, so exception classes AND messages are
+ * compared. No ADL class is involved.
+ */
+var Files = Java.type("java.nio.file.Files");
+var Paths = Java.type("java.nio.file.Paths");
+var JString = Java.type("java.lang.String");
+var Integer = Java.type("java.lang.Integer");
+var JLong = Java.type("java.lang.Long");
+var JDouble = Java.type("java.lang.Double");
+var Hashtable = Java.type("java.util.Hashtable");
+var Vector = Java.type("java.util.Vector");
+var Properties = Java.type("java.util.Properties");
+var Pattern = Java.type("java.util.regex.Pattern");
+var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
+var Throwable = Java.type("java.lang.Throwable");
+var System = Java.type("java.lang.System");
+
+var args = arguments;
+var cases = JSON.parse(String(new JString(Files.readAllBytes(Paths.get(args[1])), "UTF-8")));
+
+function js(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "boolean" || typeof v === "number") return v;
+  return String(v);
+}
+
+function jarr(a) {
+  var out = [];
+  for (var i = 0; i < a.length; i++) out.push(String(a[i]));
+  return out;
+}
+
+function str(s) {
+  return s === null ? null : new JString(s);
+}
+
+/** A method receiver: calling a method on null is a NullPointerException in Java (Nashorn says TypeError). */
+var NPE = Java.type("java.lang.NullPointerException");
+function recv(s) {
+  if (s === null) throw new NPE();
+  return new JString(s);
+}
+
+/*
+ * Nashorn treats java.lang.String values as JavaScript strings, so s.split(...) / s.substring(...) /
+ * s.charAt(...) / s.trim() in this script would run JAVASCRIPT's methods. Every String method is therefore
+ * invoked through reflection on java.lang.String, which runs exactly the JDK code ADL's bytecode calls.
+ */
+var STR = JString.class;
+var INT = Java.type("int").class;
+function m(name, types) {
+  return STR.getMethod(name, Java.to(types, "java.lang.Class[]"));
+}
+var M = {
+  split1: m("split", [STR]), split2: m("split", [STR, INT]), replaceAll: m("replaceAll", [STR, STR]),
+  replaceFirst: m("replaceFirst", [STR, STR]), substring1: m("substring", [INT]), substring2: m("substring", [INT, INT]),
+  charAt: m("charAt", [INT]), trim: m("trim", []),
+};
+function call(method, target) {
+  try {
+    return method.invoke(target, Java.to(Array.prototype.slice.call(arguments, 2), "java.lang.Object[]"));
+  } catch (e) {
+    if (e instanceof Java.type("java.lang.reflect.InvocationTargetException")) throw e.getCause();
+    throw e;
+  }
+}
+
+function run(c) {
+  switch (c.fn) {
+    case "split": {
+      var s = recv(c.s);
+      return jarr(c.limit === undefined ? call(M.split1, s, c.re) : call(M.split2, s, c.re, java.lang.Integer.valueOf(c.limit)));
+    }
+    case "replaceAll": return js(call(M.replaceAll, recv(c.s), c.re, str(c.rep)));
+    case "replaceFirst": return js(call(M.replaceFirst, recv(c.s), c.re, str(c.rep)));
+    case "matches": return Pattern.compile(c.re).matcher(str(c.s)).matches();
+    case "hashtable": {
+      var h = new Hashtable();
+      c.ops.forEach(function (op) {
+        var key = typeof op[1] === "number" ? Integer.valueOf(op[1] | 0) : new JString(op[1]);
+        if (op[0] === "put") h.put(key, new JString(op[2]));
+        else h.remove(key);
+      });
+      var keys = [];
+      var e = h.keys();
+      while (e.hasMoreElements()) keys.push(js(e.nextElement()));
+      var vals = [];
+      e = h.elements();
+      while (e.hasMoreElements()) vals.push(js(e.nextElement()));
+      return { keys: keys, values: vals };
+    }
+    case "properties": {
+      var p = new Properties();
+      p.load(new ByteArrayInputStream(new JString(c.text).getBytes("ISO-8859-1")));
+      var out = [];
+      var it = p.stringPropertyNames().iterator();
+      while (it.hasNext()) {
+        var k = it.next();
+        out.push([String(k), String(p.getProperty(k))]);
+      }
+      out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+      return out;
+    }
+    case "parseInt": return Integer.parseInt(str(c.s));
+    case "parseLong": return String(JLong.parseLong(str(c.s)));
+    case "parseDouble": return String(JDouble.doubleToRawLongBits(JDouble.parseDouble(str(c.s)))); // exact bits
+    case "substring": return js(c.end === undefined ? call(M.substring1, new JString(c.s), java.lang.Integer.valueOf(c.begin)) : call(M.substring2, new JString(c.s), java.lang.Integer.valueOf(c.begin), java.lang.Integer.valueOf(c.end)));
+    case "charAt": return String(call(M.charAt, new JString(c.s), java.lang.Integer.valueOf(c.i)));
+    case "trim": return js(call(M.trim, new JString(c.s)));
+    case "vector": {
+      var v = new Vector();
+      var log = [];
+      c.ops.forEach(function (op) {
+        try {
+          var r;
+          switch (op[0]) {
+            case "add": r = v.add(new JString(op[1])); break;
+            case "get": r = v.get(op[1]); break;
+            case "elementAt": r = v.elementAt(op[1]); break;
+            case "insertElementAt": v.insertElementAt(new JString(op[1]), op[2]); r = null; break;
+            case "removeElementAt": v.removeElementAt(op[1]); r = null; break;
+            case "removeAt": r = v["remove(int)"](op[1]); break;
+            case "set": r = v.set(op[1], new JString(op[2])); break;
+            case "setElementAt": v.setElementAt(new JString(op[1]), op[2]); r = null; break;
+            case "firstElement": r = v.firstElement(); break;
+            case "lastElement": r = v.lastElement(); break;
+            case "indexOf": r = v.indexOf(new JString(op[1])); break;
+            case "contains": r = v.contains(new JString(op[1])); break;
+            default: throw new Error("bad vector op " + op[0]);
+          }
+          log.push({ ret: js(r) });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          log.push({ thr: String(e.toString()) });
+        }
+      });
+      return log;
+    }
+    default: throw new Error("unknown fn " + c.fn);
+  }
+}
+
+var results = cases.map(function (c) {
+  try {
+    return { ret: run(c) };
+  } catch (e) {
+    if (!(e instanceof Throwable)) throw e;
+    return { thr: String(e.toString()) };
+  }
+});
+Files.write(Paths.get(args[2]), new JString(JSON.stringify({ generator: "jdk-oracle.js", jvm: String(System.getProperty("java.version")), results: results }) + "\n").getBytes("UTF-8"));
+print("jdk-oracle: " + results.length + " cases");
+System.exit(0);

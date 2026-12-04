@@ -1,0 +1,129 @@
+/**
+ * java.util.Properties.load(InputStream) and the ResourceBundle lookups ADL makes over .properties files.
+ *
+ * load(InputStream) reads ISO-8859-1: one byte is one char (the carried files are bytes, decoded here as
+ * latin1). Logical lines join physical lines ending in an odd number of backslashes (leading whitespace
+ * of the continuation dropped). Lines whose first non-blank char is '#' or '!' are comments. The key ends
+ * at the first unescaped '=', ':' or blank; blanks, then one '=' or ':', then blanks are skipped before
+ * the value. Escapes: \t \n \r \f, \uXXXX (malformed -> IllegalArgumentException "Malformed \\uxxxx
+ * encoding."), any other \c is c. A later duplicate key replaces the earlier value.
+ */
+import { throwJava } from "./runtime.ts";
+
+function isBlank(c: string): boolean {
+  return c === " " || c === "\t" || c === "\f";
+}
+
+function unescape(s: string): string {
+  let out = "";
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c !== "\\") {
+      out += c;
+      continue;
+    }
+    const d = s[++i];
+    if (d === undefined) break; // a lone trailing backslash is dropped (it was a continuation at EOF)
+    if (d === "u") {
+      let v = 0;
+      for (let k = 0; k < 4; k++) {
+        const h = s[++i];
+        const n = h === undefined ? -1 : parseInt(h, 16);
+        if (Number.isNaN(n) || n < 0 || !/[0-9a-fA-F]/.test(h ?? "")) throwJava("IllegalArgumentException", "Malformed \\uxxxx encoding.");
+        v = (v << 4) + n;
+      }
+      out += String.fromCharCode(v);
+    } else if (d === "t") out += "\t";
+    else if (d === "r") out += "\r";
+    else if (d === "n") out += "\n";
+    else if (d === "f") out += "\f";
+    else out += d;
+  }
+  return out;
+}
+
+/** Logical lines of a properties text (comments and blank lines removed, continuations joined). */
+function logicalLines(text: string): string[] {
+  const physical = text.split(/\r\n|\r|\n/);
+  const out: string[] = [];
+  let i = 0;
+  while (i < physical.length) {
+    let line = physical[i++];
+    let start = 0;
+    while (start < line.length && isBlank(line[start])) start++;
+    if (start === line.length) continue;
+    if (line[start] === "#" || line[start] === "!") continue;
+    line = line.slice(start);
+    for (;;) {
+      let slashes = 0;
+      for (let k = line.length - 1; k >= 0 && line[k] === "\\"; k--) slashes++;
+      if (slashes % 2 === 0 || i >= physical.length) {
+        if (slashes % 2 === 1) line = line.slice(0, -1);
+        break;
+      }
+      let next = physical[i++];
+      let s = 0;
+      while (s < next.length && isBlank(next[s])) s++;
+      next = next.slice(s);
+      line = line.slice(0, -1) + next;
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+/** Properties.load over the text; entries keep first-insertion order (only lookups use them). */
+export function parseProperties(text: string): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const line of logicalLines(text)) {
+    let k = 0;
+    let precedingBackslash = false;
+    let hasSep = false;
+    while (k < line.length) {
+      const c = line[k];
+      if ((c === "=" || c === ":") && !precedingBackslash) {
+        hasSep = true;
+        break;
+      }
+      if (isBlank(c) && !precedingBackslash) break;
+      precedingBackslash = c === "\\" ? !precedingBackslash : false;
+      k++;
+    }
+    let v = hasSep ? k + 1 : k;
+    while (v < line.length) {
+      const c = line[v];
+      if (!isBlank(c)) {
+        if (!hasSep && (c === "=" || c === ":")) hasSep = true;
+        else break;
+      }
+      v++;
+    }
+    map.set(unescape(line.slice(0, k)), unescape(line.slice(v)));
+  }
+  return map;
+}
+
+/** PropertyResourceBundle over carried text: getString throws MissingResourceException like the JDK. */
+export class PropertyResourceBundle {
+  private readonly lookup: Map<string, string>;
+  private readonly baseName: string;
+  constructor(baseName: string, text: string) {
+    this.baseName = baseName;
+    this.lookup = parseProperties(text);
+  }
+  getString(key: string | null): string {
+    if (key === null) throwJava("NullPointerException");
+    const v = this.lookup.get(key);
+    if (v === undefined) {
+      throwJava("MissingResourceException", "Can't find resource for bundle java.util.PropertyResourceBundle, key " + key);
+    }
+    return v;
+  }
+  /** The keys, in no promised order (see LoggingMessages: its caller only tests membership). */
+  keySet(): string[] {
+    return [...this.lookup.keys()];
+  }
+  getBaseName(): string {
+    return this.baseName;
+  }
+}
