@@ -158,8 +158,24 @@ function* cases(): Generator<JdkCase> {
   for (const [s, b, e] of [["hello", 0, 5], ["hello", 1, 3], ["hello", -1, 2], ["hello", 2, 9], ["hello", 3, 2], ["hello", 5, 5], ["abc", 4, undefined], ["abc", -1, undefined]] as [string, number, number | undefined][]) {
     yield e === undefined ? { fn: "substring", s, begin: b } : { fn: "substring", s, begin: b, end: e };
   }
-  for (const [s, i] of [["abc", 0], ["abc", 3], ["abc", -1], ["", 0]] as [string, number][]) yield { fn: "charAt", s, i };
-  for (const s of ["", "  a  ", "\u0000x\u001f", "\u00a0x\u00a0", "\t\n x \r"]) yield { fn: "trim", s };
+  // charAt: both ends, past both ends, a surrogate pair (charAt sees UTF-16 units), the empty string.
+  for (const [s, i] of [["abc", 0], ["abc", 2], ["abc", 3], ["abc", -1], ["", 0], ["a\ud83d\ude00b", 1], ["a\ud83d\ude00b", 2], ["a\ud83d\ude00b", 4], ["abc", 2147483647]] as [string, number][]) {
+    yield { fn: "charAt", s, i };
+  }
+  // trim strips exactly the chars <= U+0020: every char from U+0000 to U+0040 on both ends and alone,
+  // and the spaces JavaScript's String.prototype.trim also strips (Java keeps them): NBSP, U+1680,
+  // U+2000..U+200A, U+2028/9, U+202F, U+205F, U+3000, BOM; plus NEL (U+0085), which neither strips.
+  for (const s of ["", "  a  ", "\u0000x\u001f", "\u00a0x\u00a0", "\t\n x \r", "\u0000 \u0000", " \u00a0 ", "a b"]) yield { fn: "trim", s };
+  for (let c = 0; c <= 0x40; c++) {
+    const ch = String.fromCharCode(c);
+    yield { fn: "trim", s: ch + "x" + ch };
+    yield { fn: "trim", s: ch };
+  }
+  for (const c of [0x85, 0xa0, 0x1680, 0x2000, 0x2005, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff, 0xd800, 0xdfff]) {
+    const ch = String.fromCharCode(c);
+    yield { fn: "trim", s: ch + "x" + ch };
+    yield { fn: "trim", s: " " + ch + " " };
+  }
 
   // Doubles where Java's total order and JavaScript's comparisons part: NaN (equal to itself, above
   // +Infinity), -0.0 below 0.0; plus ordinary values, both infinities, the extremes and a subnormal.

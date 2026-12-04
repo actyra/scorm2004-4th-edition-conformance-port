@@ -116,6 +116,28 @@ own oracle-checked tests.
 | `ResourceBundle` / `.properties` | `ResourceBundle.getBundle(name)` over the carried `.properties` text, parsed by Java's `Properties.load` rules (ISO-8859-1, `\uXXXX`, continuations). |
 | exception text (`"..." + e`) | `JavaException.toString()` gives `java.lang.X` or `java.lang.X: message`, as `Throwable.toString` does. |
 | `synchronized`, `wait/notify`, threads | See 5. |
+| `Math.round(double)` | `javaRound` (returns `bigint`; profile site S6). `(long) d` is `doubleToJavaLong` (NaN to 0, clamped). |
+| `s.equals(x)` written as an operator | `deref(s) === x`: `deref` keeps the NullPointerException the call would throw on a null receiver. Without it `null === x` is just `false`. |
+| `new String(s)` | `s` itself (`deref(s)` when `s` can be null). The copy differs from `s` only in identity; see "Reference identity" below. |
+
+**Reference identity.** A TypeScript string or number has no identity: `===` compares values. Java's
+`==` on a `String` or a boxed number compares references, so it can be false for equal text. Such a
+comparison is translated per site, from where its operands come from, never as `===`, and each site is
+listed here. To find them, search the CFR output (`npm run decompile`), which names a local by its
+type (`string2`, `stringArray`, `integer`) and keeps field names:
+
+```
+grep -rnP '\b(string\d*|stringArray\d*\[[^\]]*\])\s*[!=]=\s*(?!null\b)[\w"]|[\w")\]]\s*[!=]=\s*\b(string\d*|stringArray\d*\[[^\]]*\])(?!\s*\.)' port/decompiled/cfr --include=*.java
+grep -rnP '\.m[A-Z]\w*\s*[!=]=\s*(?!null\b|-?\d|true|false)[\w"]|[\w"]\s*[!=]=\s*\w+\.m[A-Z]\w*\b(?!\s*[.(\[])' port/decompiled/cfr --include=*.java
+grep -rnP '\b(integer\d*|long_\d*|double_\d*|float_\d*|short_\d*|character\d*|bool\d*|boolean_\d*)\s*[!=]=\s*(?!null\b)\w|\w\s*[!=]=\s*\b(integer\d*|long_\d*|double_\d*|character\d*)\b(?!\s*\.)' port/decompiled/cfr --include=*.java
+```
+
+Run on 2026-12-04, these found every other hit to be an `int` comparison and exactly two String sites:
+
+| Id | Site | Operands | Translation |
+|---|---|---|---|
+| R1 | `SCORTEDriver.PrivilegedFileInput.run`: `if (string == "") continue;` | `string` is `BufferedReader.readLine()`, a new String every time, never the interned `""`. | The test is always false: blank lines are *not* skipped. Translated as a commented `false`. |
+| R2 | `ContentPackageDriver.getObjectivesData`: `if (stringArray[i] == "") continue;` | Elements of `mObjectivesList.split(",")`. Every element is a new String, except that an input with no `,` comes back as itself, which is the interned `""` when `mObjectivesList` is that literal. | Decided from `mObjectivesList`'s assignments when the class is translated. |
 
 **Java profile.** The reference is the JRE ADL's readme names (Java 5.0 u10+ or Java 6 u1-7), profile
 `"6"`, the default. The oracle runs Java 8 (profile `"8"`). Every site where 6 and 8 differ is listed in

@@ -113,6 +113,66 @@
       "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
       "from": "          parseJavaDouble(string);\n          n = 0;",
       "to": "          parseJavaDouble(string);\n          n = 406;"
+    },
+    {
+      "name": "InteractionTrunc: guard looks for the separator [,] instead of the literal text \\[,\\]",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "string!.indexOf(string3) === -1",
+      "to": "string!.indexOf(\"[,]\") === -1"
+    },
+    {
+      "name": "InteractionTrunc: case 4 returns a short value instead of \"\"",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "        if (string!.length <= 250) break;",
+      "to": "        if (string!.length <= 250) { string2 = string!; break; }"
+    },
+    {
+      "name": "InteractionTrunc: case 7 appends instead of replacing",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "javaSubstring(at(stringArray, i), 0, 250) : at(stringArray, i);",
+      "to": "javaSubstring(at(stringArray, i), 0, 250) : string2 + at(stringArray, i);"
+    },
+    {
+      "name": "InteractionTrunc: case 2 without the NullPointerException for a missing language",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "          let string5: string | null = null;",
+      "to": "          let string5: string | null = \"\";"
+    },
+    {
+      "name": "InteractionTrunc: case 1 truncates at 249",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "javaSubstring(at(stringArray, i), 0, 250) : string2 + at(stringArray, i);",
+      "to": "javaSubstring(at(stringArray, i), 0, 249) : string2 + at(stringArray, i);"
+    },
+    {
+      "name": "InteractionTrunc: case 6 reads 124 pairs",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "        for (let i = 0; i < 125; ++i) {",
+      "to": "        for (let i = 0; i < 124; ++i) {"
+    },
+    {
+      "name": "InteractionTrunc: case 3 keeps 4001 characters",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "        if (string!.length > 4000) {",
+      "to": "        if (string!.length > 4001) {"
+    },
+    {
+      "name": "InteractionTrunc: case 2 language read from offset 5",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "javaSubstring(at(stringArray, i), 6, n2)",
+      "to": "javaSubstring(at(stringArray, i), 5, n2)"
+    },
+    {
+      "name": "InteractionTrunc: case 5 skips two characters of [.]",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "const string7 = javaSubstring(at(stringArray, i), n2 + 3,",
+      "to": "const string7 = javaSubstring(at(stringArray, i), n2 + 2,"
+    },
+    {
+      "name": "InteractionTrunc: unknown type returns the input instead of \"\"",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "    let string2: string = \"\";",
+      "to": "    let string2: string = string!;"
     }
   ],
   "equivalent": [
@@ -135,6 +195,14 @@
     {
       "name": "ResultValidator.compare(String,String,Vector): the super.compare call dropped",
       "reason": "super.compare is true only for two equal non-null strings, and compare(String,String) is then true as well: equal numerals give equal floors (NaN compares equal to NaN in Double.compare), equal non-numerals reach string.equals. For a null argument both paths throw the same NullPointerException from parseDouble."
+    },
+    {
+      "name": "InteractionTrunc.trunc: deref dropped from string.equals(\"\") in the guard",
+      "reason": "For a null string, null === \"\" is false and the next operand, string.indexOf(...), reads a property of null, which is the same NullPointerException; for a non-null string deref is the identity."
+    },
+    {
+      "name": "InteractionTrunc.trunc case 3: length > 4000 as length >= 4000",
+      "reason": "At exactly 4000 characters the mutant takes substring(0, 4000), which is the whole string: equal text, and the identity difference is never observed (translation-conventions.md 4, Reference identity: no ADL code compares trunc results by reference)."
     }
   ]
 }

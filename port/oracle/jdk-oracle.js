@@ -6,6 +6,8 @@
  * Each case's result is {ret} or {thr: "<Throwable.toString()>"}, so exception classes AND messages are
  * compared. No ADL class is involved.
  */
+load(__DIR__ + "jjs/wellformed.js");
+
 var Files = Java.type("java.nio.file.Files");
 var Paths = Java.type("java.nio.file.Paths");
 var JString = Java.type("java.lang.String");
@@ -163,6 +165,6 @@ var results = cases.map(function (c) {
     return { thr: String(e.toString()) };
   }
 });
-Files.write(Paths.get(args[2]), new JString(JSON.stringify({ generator: "jdk-oracle.js", jvm: String(System.getProperty("java.version")), results: results }) + "\n").getBytes("UTF-8"));
+Files.write(Paths.get(args[2]), new JString(wellFormedJson(JSON.stringify({ generator: "jdk-oracle.js", jvm: String(System.getProperty("java.version")), results: results })) + "\n").getBytes("UTF-8"));
 print("jdk-oracle: " + results.length + " cases");
 System.exit(0);

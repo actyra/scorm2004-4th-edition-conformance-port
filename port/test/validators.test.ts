@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import "../src/org/adl/datamodels/datatypes/DurationValidator.ts";
 import "../src/org/adl/datamodels/datatypes/IntRangeValidator.ts";
+import "../src/org/adl/datamodels/datatypes/InteractionTrunc.ts";
 import "../src/org/adl/datamodels/datatypes/RealRangeValidator.ts";
 import "../src/org/adl/datamodels/datatypes/ResultValidator.ts";
 import "../src/org/adl/datamodels/datatypes/SPMRangeValidator.ts";

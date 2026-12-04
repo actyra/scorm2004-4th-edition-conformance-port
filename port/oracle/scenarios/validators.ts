@@ -100,6 +100,42 @@ export const RESULT_INPUTS: (string | null)[] = [
   null, "", "passed", "Passed", "failed", "neutral", "unanticipated", "incorrect", "correct", "1", "-1.5", "1e3", "NaN", "Infinity", "0x10", "abc", " passed",
 ];
 
+/**
+ * InteractionTrunc.trunc inputs. LIT is the five characters \[,\] that trunc's guard looks for literally;
+ * SEP is "[,]", what the same text matches as a regex in split(). Lists are joined with SEP and carry LIT
+ * at the end of their last element (or the start of the first, where the last must stay empty), so they
+ * pass the guard without changing the element count or what the first element starts with.
+ */
+const LIT = "\\[,\\]";
+const SEP = "[,]";
+const LONG = "x".repeat(300);
+const list = (elems: string[], litFirst = false): string => (litFirst ? LIT + elems.join(SEP) : elems.join(SEP) + LIT);
+const range = (n: number, f: (i: number) => string): string[] => Array.from({ length: n }, (_, i) => f(i));
+export const TRUNC_INPUTS: (string | null)[] = [
+  null, "", "abc", "a[,]b", LIT, " " + LIT + " ", "\\[,\\]" + "a".repeat(260),
+  list(range(36, (i) => "e" + i)), // 36 plain elements
+  list(range(37, (i) => "e" + i)), // one more than cases 1, 5 and 7 read
+  list(range(35, (i) => "e" + i)), // one short
+  list(range(36, (i) => (i === 3 || i === 35 ? LONG : "e" + i))), // elements over 250
+  list([...range(34, (i) => "e" + i), "", ""], true), // trailing empty strings, dropped by split
+  list(range(10, (i) => "{lang=en}t" + i)), // case 2, ten language strings
+  list(range(10, (i) => "{lang=" + (i === 0 ? LONG : "fr") + "}" + (i === 1 ? LONG : "t" + i))), // long lang and text
+  list(range(9, (i) => "{lang=en}t" + i)), // case 2, one short
+  list(range(10, (i) => "{lang=en}t" + i), true), // case 2, first element no longer starts with {lang=
+  list(range(10, (i) => (i === 4 ? "{lang=en" : "{lang=en}t" + i))), // no closing brace: string5 stays null
+  list(range(10, (i) => (i === 0 ? "{lang=}" : "{lang=de}t" + i))), // empty lang
+  list(range(36, (i) => "a" + i + "[.]b" + i)), // case 5, 36 pairs
+  list(range(36, (i) => (i === 2 ? LONG + "[.]" + LONG : "a[.]b"))), // case 5, long parts
+  list(range(36, (i) => (i === 7 ? "nodot" : "a[.]b"))), // case 5, a pair without [.]
+  list(range(125, (i) => "a" + i + "[.]b" + i)), // case 6, 125 pairs
+  list(range(124, (i) => "a[.]b")), // case 6, one short
+  LIT + "y".repeat(3995), // case 3: exactly 4000
+  LIT + "y".repeat(3996), // case 3: 4001
+  LIT + "z".repeat(245), // case 4: exactly 250
+  LIT + "z".repeat(246), // case 4: 251
+];
+const TRUNC_TYPES = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
 const intRange = "org.adl.datamodels.datatypes.IntRangeValidator";
 const duration = "org.adl.datamodels.datatypes.DurationValidator";
 const realRange = "org.adl.datamodels.datatypes.RealRangeValidator";
@@ -214,6 +250,15 @@ export const scenarios: Scenario[] = [
       ...REAL_PAIRS.map(([a, b]) => ({ call: "v1", method: "compare", desc: COMPARE, args: [a, b, null] })),
       ...[["passed", "passed"], ["passed", "Passed"], ["passed", null]].map(([a, b]) => ({ call: "v1", method: "compare", desc: `(${S}${S})Z`, args: [a, b] })),
       ...["v0", "v1"].flatMap((r) => fields(r, ["mType"])),
+    ],
+  },
+  {
+    name: "org.adl.datamodels.datatypes.InteractionTrunc",
+    steps: [
+      { new: "org.adl.datamodels.datatypes.InteractionTrunc", desc: "()V", args: [] },
+      ...TRUNC_INPUTS.flatMap((s) =>
+        TRUNC_TYPES.map((n) => ({ static: "org.adl.datamodels.datatypes.InteractionTrunc", method: "trunc", desc: `(${S}I)${S}`, args: [s, n] })),
+      ),
     ],
   },
 ];
