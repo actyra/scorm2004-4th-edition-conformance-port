@@ -1,0 +1,49 @@
+NOTICE
+
+This repository contains two kinds of material under different terms.
+
+1. Material written for this project: everything outside legacy/, including the TypeScript port in
+   port/, the ledger, the tests, the oracle scripts and the documentation. Copyright (c) 2026 Actyra.
+   Released under the MIT License (see LICENSE).
+
+   The port reproduces the behavior and the messages of the ADL SCORM 2004 4th Edition Test Suite
+   Version 1.0 (Self Test). It was written by reading the original's Java classes (decompiled from the
+   jars in legacy/) and its JavaScript pages, and is checked against them by the oracle scripts in
+   port/oracle/. The message texts it reproduces, and the recorded outputs in port/oracle/, come from the
+   original software.
+
+2. The original ADL software in legacy/: the installer, its administrative image in legacy/extracted/
+   and the LMS test content packages. These are unmodified copies. ADL's terms for them are reproduced
+   below, copied from the original readme page licenseCopyright.html (markup removed, words unchanged).
+   The third-party jars in legacy/extracted/.../lib/ keep their own licenses.
+
+The ADL Initiative has been formally sunset ("The ADL Initiative has been formally sunset.",
+https://adlnet.github.io/dodireference/). These files are kept so the original remains available for
+verification and preservation. See legacy/README.md.
+
+----------------------------------------------------------------------------------------------------
+ADL readme, "Licenses and Copyrights" (legacy/extracted/PrimaryVolumePath/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/
+TestSuite/CTS_Readme/licenseCopyright.html)
+----------------------------------------------------------------------------------------------------
+
+Licenses and Copyrights
+ADL SCORM 2004 4th Edition Test Suite Version 1.0 Software
+The ADL SCORM 2004 4th Ed. Test Suite Version 1.0 Software is licensed under
+Creative Commons Attribution-Noncommercial-No Derivative Works 3.0 United States.
+The Advanced Distributed Learning Initiative allows you to:
+Share - to copy, distribute, display, and perform the work.
+Under the following conditions:
+Attribution. You must attribute the work in the manner specified by the author
+or licensor (but not in any way that suggests that they endorse you or your use
+of the work).
+Noncommercial. You may not use this work for commercial purposes.
+No Derivative Works. You may not alter, transform, or build upon this work.
+For any reuse or distribution, you must make clear to others the license terms of this
+work. The best way to do this is with a link to this web page.
+Any of the above conditions can be waived if you get permission from the copyright
+holder. Nothing in this license impairs or restricts the author's moral rights.
+Apache Software
+This product includes software developed by the Apache Software Foundation
+(http://www.apache.org)
+Refer to the Apache License Agreement below at
+http://www.apache.org/licenses/LICENSE-2.0.
