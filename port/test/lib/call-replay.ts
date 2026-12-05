@@ -29,6 +29,9 @@ export interface Step {
   value?: unknown;
   vector?: unknown[];
   hashtable?: [string, unknown][];
+  /** Element `index` of the array the ref holds (oracle/call-oracle.js header). */
+  element?: string;
+  index?: number;
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -71,6 +74,8 @@ function record(v: unknown, retDesc: string): unknown {
     return { double: dv.getBigInt64(0).toString() };
   }
   if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return v;
+  // As the oracle does: an array by its length; its elements are read with element steps.
+  if (Array.isArray(v)) return { array: v.length };
   const o = v as { hasMoreElements?: unknown; nextElement?: unknown; toString(): string };
   if (typeof o.hasMoreElements === "function" && typeof o.nextElement === "function") {
     const e = v as Enumeration<unknown>;
@@ -123,7 +128,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
-      const names: (string | undefined)[] = [s.call, s.get, s.set];
+      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element];
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -157,6 +162,13 @@ export function replay(scenario: Scenario): StepRecord[] {
           for (const x of s.vector) vec.add(arg(x));
           if (s.as !== undefined) refs[s.as] = vec;
           return { ret: { vector: vec.size() } };
+        } else if (s.element !== undefined) {
+          // As the oracle does: java.lang.reflect.Array.get on the ref; null is a NullPointerException.
+          const arr = refs[s.element];
+          if (arr === null) throwJava("NullPointerException");
+          if (!Array.isArray(arr)) throw new Error(`replay: ref ${s.element} is not an array`);
+          if (s.index! < 0 || s.index! >= arr.length) throw new Error(`replay: element step: index ${s.index} outside an array of ${arr.length}`);
+          v = arr[s.index!];
         } else if (s.hashtable !== undefined) {
           // A java.util.Hashtable of default capacity, the pairs put in order; recorded by its size, as the
           // oracle does. The oracle refuses number and null values, so a scenario's values are strings or refs.

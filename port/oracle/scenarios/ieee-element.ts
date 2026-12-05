@@ -205,6 +205,15 @@ function settingValues(): Scenario {
   // A URI: what the validator refuses is returned and the value stays.
   steps.push(leaf("u", "urn:x", "uv", "du"), element("du", null, "dm", "eu"));
   for (const v of ["urn:y", "a b", "", "{x=1}urn:z"]) steps.push(...setAndRead("eu", v));
+  // DMElement.equals(RequestToken) is equals(token, true). A vocabulary compares as plain strings, so with a
+  // stored word outside it (set with validation skipped) validating says 9502 where comparing says 9501.
+  steps.push(mk("org.adl.datamodels.datatypes.VocabularyValidator", "([Ljava/lang/String;)V", [["yes", "no"]], "voc"));
+  steps.push(leaf("w", "yes", "voc", "dw"), element("dw", null, "dm", "ew"));
+  for (const v of ["maybe", "yes", "no"]) {
+    const [t, ts] = token(v);
+    steps.push(ts, call("ew", "setValue", D.elSet, [ref(t), true]), call("ew", "equals", `(${L_RT})I`, [ref(t)]));
+    steps.push(call("ew", "equals", D.elEqualsZ, [ref(t), true]), call("ew", "equals", D.elEqualsZ, [ref(t), false]));
+  }
   // Read-only: 404 by the SCO, set when validation is skipped.
   steps.push(leaf("r", "ro", "uv", "dr"), set("dr", "mIsWriteable", false), element("dr", null, "dm", "er"));
   steps.push(...setAndRead("er", "urn:w"), ...setAndRead("er", "a b"));

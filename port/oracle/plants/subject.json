@@ -1,0 +1,293 @@
+{
+  "plants": [
+    {
+      "name": "VersionHandler: SCORM_VERSION text changed",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "\"2004 4<sup>th</sup> Edition\"",
+      "to": "\"2004 4th Edition\""
+    },
+    {
+      "name": "VersionHandler: TESTSUITE_VERSION text changed",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "\"Version 1.0\"",
+      "to": "\"Version 1.0.0\""
+    },
+    {
+      "name": "VersionHandler: TESTSUITE_DIR text changed",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "\"TestSuite\";",
+      "to": "\"Testsuite\";"
+    },
+    {
+      "name": "VersionHandler: CERT_STMT loses its auditor clause",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": " unless an ADL Certification Auditor conducted the test.\"",
+      "to": ".\""
+    },
+    {
+      "name": "VersionHandler: CERT_STMT_UTIL text changed",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "\"Successful outcome of this test does not constitute ADL Certification.\"",
+      "to": "\"Successful outcome of this test does not constitute ADL certification.\""
+    },
+    {
+      "name": "VersionHandler: VERSION_TYPE branches swapped",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "AuditorIndicator.ON ? \"Auditor Test\" : \"Self Test\"",
+      "to": "AuditorIndicator.ON ? \"Self Test\" : \"Auditor Test\""
+    },
+    {
+      "name": "VersionHandler: getJarVersion returns TESTSUITE_VERSION",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "return VersionHandler.VERSION_TYPE;",
+      "to": "return VersionHandler.TESTSUITE_VERSION;"
+    },
+    {
+      "name": "VersionHandler: getCertStmt returns CERT_STMT_UTIL",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "return VersionHandler.CERT_STMT;",
+      "to": "return VersionHandler.CERT_STMT_UTIL;"
+    },
+    {
+      "name": "VersionHandler: getTestsuiteDirectory returns SCORM_VERSION",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "return VersionHandler.TESTSUITE_DIR;",
+      "to": "return VersionHandler.SCORM_VERSION;"
+    },
+    {
+      "name": "UIMessageProcessor: BOTH is 3",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "static readonly BOTH: number = 0;",
+      "to": "static readonly BOTH: number = 3;"
+    },
+    {
+      "name": "UIMessageProcessor: SLOG is 1",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "static readonly SLOG: number = 2;",
+      "to": "static readonly SLOG: number = 1;"
+    },
+    {
+      "name": "UIMessageProcessor: request 0 skips the summary log",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "        deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(n2, string));\n        break;\n      }\n      case 1: {",
+      "to": "        break;\n      }\n      case 1: {"
+    },
+    {
+      "name": "UIMessageProcessor: request 1 falls through to the summary log",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "        DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(n2, string));\n        break;\n      }\n      case 2: {",
+      "to": "        DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(n2, string));\n      }\n      case 2: {"
+    },
+    {
+      "name": "UIMessageProcessor: request 2 goes to the detailed log",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "      case 2: {\n        deref(SummaryLogMessageCollection.getInstance())",
+      "to": "      case 2: {\n        (DetailedLogMessageCollection.getInstance())"
+    },
+    {
+      "name": "UIMessageProcessor: request 2 swaps type and text order (type fixed at 0)",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "      case 2: {\n        deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(n2, string));",
+      "to": "      case 2: {\n        deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(0, string));"
+    },
+    {
+      "name": "UIMessageProcessor: default case prints the type where the request goes",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "The log request received was: \" + n + \"",
+      "to": "The log request received was: \" + n2 + \""
+    },
+    {
+      "name": "UIMessageProcessor: default case drops the leading tab",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "writeLogEntry() - \\tError",
+      "to": "writeLogEntry() - Error"
+    },
+    {
+      "name": "UIMessageProcessor: default case prints null text as empty",
+      "file": "src/org/adl/logging/UIMessageProcessor.ts",
+      "from": "javaValueOf(string));",
+      "to": "(string ?? \"\"));"
+    },
+    {
+      "name": "TestSubjectData: mOSMsgType starts at 10",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "this.mOSMsgType = 13;",
+      "to": "this.mOSMsgType = 10;"
+    },
+    {
+      "name": "TestSubjectData: mBrowMsgType starts at 0",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "this.mBrowMsgType = 13;",
+      "to": "this.mBrowMsgType = 0;"
+    },
+    {
+      "name": "TestSubjectData: mVendor starts null",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "this.mVendor = \"\";",
+      "to": "this.mVendor = null;"
+    },
+    {
+      "name": "TestSubjectData: getInstance makes a new instance each time",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "return TestSubjectData.M_INSTANCE;",
+      "to": "return TestSubjectData.new$();"
+    },
+    {
+      "name": "TestSubjectData: setCurrentJRE sets the OS",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "this.mCurJRE = string;",
+      "to": "this.mCurOS = string;"
+    },
+    {
+      "name": "TestSubjectData: getBrowMsgType returns the JRE type",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "return this.mBrowMsgType;",
+      "to": "return this.mJREMsgType;"
+    },
+    {
+      "name": "TestSubjectData: setVersion ignored",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "this.mVersion = string;",
+      "to": "void string;"
+    },
+    {
+      "name": "TestSubjectData: detailed log header typed 13",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(10, Messages.getString$S(\"TestEnvInfo.header\")));",
+      "to": "DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(13, Messages.getString$S(\"TestEnvInfo.header\")));"
+    },
+    {
+      "name": "TestSubjectData: detailed log browser line typed with the OS type",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(this.mBrowMsgType, this.mCurBrow));",
+      "to": "DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(this.mOSMsgType, this.mCurBrow));"
+    },
+    {
+      "name": "TestSubjectData: detailed log date line uses the product kind",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(10, Messages.getString$SS(\"TestSubjectData.TIDDate\", this.mDate)));",
+      "to": "DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(10, Messages.getString$SS(\"TestSubjectData.TIDDate\", string)));"
+    },
+    {
+      "name": "TestSubjectData: detailed log loses its closing blank line",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "string, this.mVendor)));\n    DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(10, \"\"));\n",
+      "to": "string, this.mVendor)));\n"
+    },
+    {
+      "name": "TestSubjectData: summary log header typed 10",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(13, Messages.getString$S(\"TestEnvInfo.header\")));",
+      "to": "deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(10, Messages.getString$S(\"TestEnvInfo.header\")));"
+    },
+    {
+      "name": "TestSubjectData: summary log has no HR line",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "    deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(16, \"HR\"));\n",
+      "to": ""
+    },
+    {
+      "name": "TestSubjectData: summary log vendor line uses the version",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(10, Messages.getString$SSS(\"TestSubjectData.TIDVend\", string, this.mVendor)));",
+      "to": "deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(10, Messages.getString$SSS(\"TestSubjectData.TIDVend\", string, this.mVersion)));"
+    },
+    {
+      "name": "TestSubjectData: summary log product line swaps kind and product",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(10, Messages.getString$SSS(\"TestSubjectData.TIDProd\", string, this.mProduct)));",
+      "to": "deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(10, Messages.getString$SSS(\"TestSubjectData.TIDProd\", this.mProduct, string)));"
+    },
+    {
+      "name": "TestSubjectData: preliminary info ends with a type 10 learner header",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "LogMessage.new$IS(0, Messages.getString$S(\"LearnerInfo.header\"))",
+      "to": "LogMessage.new$IS(10, Messages.getString$S(\"LearnerInfo.header\"))"
+    },
+    {
+      "name": "TestSubjectData: preliminary info version line uses the vendor",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "      LogMessage.new$IS(10, Messages.getString$SSS(\"TestSubjectData.TIDVers\", string, this.mVersion)),",
+      "to": "      LogMessage.new$IS(10, Messages.getString$SSS(\"TestSubjectData.TIDVers\", string, this.mVendor)),"
+    },
+    {
+      "name": "TestSubjectData: preliminary info JRE line typed with the browser type",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "      LogMessage.new$IS(this.mJREMsgType, this.mCurJRE),",
+      "to": "      LogMessage.new$IS(this.mBrowMsgType, this.mCurJRE),"
+    },
+    {
+      "name": "TestSubjectData: preliminary info has 11 elements (no learner header)",
+      "file": "src/org/adl/testsuite/util/TestSubjectData.ts",
+      "from": "      LogMessage.new$IS(0, Messages.getString$S(\"LearnerInfo.header\")),\n",
+      "to": ""
+    },
+    {
+      "name": "ValidatorWriter: three or more parts log the first two",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "} else if (stringArray.length === 2) {",
+      "to": "} else if (stringArray.length >= 2) {"
+    },
+    {
+      "name": "ValidatorWriter: split keeps trailing empty parts",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "javaSplit(deref(string), \"~\")",
+      "to": "javaSplit(deref(string), \"~\", -1)"
+    },
+    {
+      "name": "ValidatorWriter: null text logs nothing",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "javaSplit(deref(string), \"~\")",
+      "to": "javaSplit(string ?? \"~\", \"~\")"
+    },
+    {
+      "name": "ValidatorWriter: two parts drop the test ID",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "LogMessage.new$ISS(n, stringArray[0], stringArray[1])",
+      "to": "LogMessage.new$IS(n, stringArray[0])"
+    },
+    {
+      "name": "ValidatorWriter: one part logged with type 0",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "LogMessage.new$IS(n, stringArray[0])",
+      "to": "LogMessage.new$IS(0, stringArray[0])"
+    },
+    {
+      "name": "ValidatorWriter: addDetailedLogMessage goes to the summary log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "    DetailedLogMessageCollection.getInstance().addMessage(logMessage);",
+      "to": "    deref(SummaryLogMessageCollection.getInstance()).addMessage(logMessage);"
+    },
+    {
+      "name": "ValidatorWriter: addSummaryLogMessage(LogMessage) goes to the detailed log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.ts",
+      "from": "  addSummaryLogMessage$O(logMessage: LogMessage | null): void {\n    deref(SummaryLogMessageCollection.getInstance())",
+      "to": "  addSummaryLogMessage$O(logMessage: LogMessage | null): void {\n    (DetailedLogMessageCollection.getInstance())"
+    },
+    {
+      "name": "harness (replay): array recorded with a wrong length",
+      "file": "test/lib/call-replay.ts",
+      "from": "if (Array.isArray(v)) return { array: v.length };",
+      "to": "if (Array.isArray(v)) return { array: v.length + 1 };"
+    },
+    {
+      "name": "harness (replay): element step reads the first element",
+      "file": "test/lib/call-replay.ts",
+      "from": "v = arr[s.index!];",
+      "to": "v = arr[0];"
+    },
+    {
+      "name": "harness (replay): element step ignores a null array",
+      "file": "test/lib/call-replay.ts",
+      "from": "const arr = refs[s.element];",
+      "to": "const arr = refs[s.element] ?? [];"
+    },
+    {
+      "name": "harness (replay): element on a null ref left unset (noRef rule skipped)",
+      "file": "test/lib/call-replay.ts",
+      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element];",
+      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set];"
+    }
+  ],
+  "equivalent": []
+}

@@ -195,10 +195,6 @@
   ],
   "equivalent": [
     {
-      "name": "DMElement.equals(RequestToken) passing false to equals(RequestToken, boolean)",
-      "reason": "Equivalent only until SCORM_2004_DMElement is translated. Of the five equals(RequestToken, boolean) in cmidatamodel, only SCORM_2004_DMElement's reads the boolean (it validates the token only when true; decompiled/cfr, SCORM_2004_DMElement.java line 78); Count, Children, ieee.Version and SCORM_2004_NAV_DMElement ignore it, so no class translated so far can see the difference. Move this to the plants when SCORM_2004_DMElement is translated. Planted and seen to pass the replay (npm run plant, test/navdm.test.ts): in src/org/adl/datamodels/DMElement.ts, from `return this.equals$OZ(requestToken, true);` to `return this.equals$OZ(requestToken, false);`."
-    },
-    {
       "name": "DataModel.equals(DMRequest) passing false to equals(DMRequest, boolean)",
       "reason": "Equivalent only until SCORM_2004_DM is translated: SCORM_2004_NAV_DM.equals(DMRequest, boolean) never reads the boolean, while SCORM_2004_DM passes it on to SCORM_2004_DMElement.equals (decompiled/cfr, SCORM_2004_DM.java line 287). Move this to the plants then. Planted and seen to pass the replay (npm run plant, test/navdm.test.ts): in src/org/adl/datamodels/DataModel.ts, from `return this.equals$OZ(dMRequest, true);` to `return this.equals$OZ(dMRequest, false);`."
     }
