@@ -34,6 +34,14 @@
  * null, and {"ref": "x"} for an object saved by an earlier step.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
  * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
+ * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
+ * whose toString (DateTime's ISO printer) is mostly outside the slice the port translates
+ * (docs/design/joda-slice.md); a scenario reads a Joda object's state with call or get steps instead.
+ * A scenario with "zone": "<tz id>" runs with that default zone: user.timezone and the JDK's default
+ * TimeZone are set before the scenario's class loader is made (so Joda's DateTimeZone initializer reads
+ * them) and restored after it. The id must be one the JDK knows: for an unknown id the JVM's own startup
+ * falls back to a zone taken from the machine, which no scenario can reproduce. Without "zone" the
+ * scenario runs in the zone run-oracle.ts pins (America/New_York).
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
@@ -65,7 +73,8 @@ function paramTypes(desc) {
     if (inner[i] === "L") {
       var end = inner.indexOf(";", i);
       var name = inner.substring(i + 1, end).replace(/\//g, ".");
-      t = name.indexOf("org.adl.") === 0 ? H.cls(name) : JClass.forName(name);
+      // ADL's and Joda's classes come from the scenario's loader (fresh statics); the JDK's from the JVM.
+      t = name.indexOf("org.adl.") === 0 || name.indexOf("org.joda.") === 0 ? H.cls(name) : JClass.forName(name);
       i = end + 1;
     } else {
       t = PRIM[inner[i]];
@@ -178,6 +187,8 @@ function ret(v) {
     return { enumeration: items };
   }
   if (c.isArray()) return { array: java.lang.reflect.Array.getLength(v) };
+  // Joda objects: recording runs none of their code (header).
+  if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
   // Object.toString() is "Class@<identity hash>", different on every run: recorded as <identity>.
   var own = c.getMethod("toString").getDeclaringClass() !== java.lang.Object.class;
   return { obj: n, str: own ? String(v.toString()) : "<identity>" };
@@ -276,9 +287,20 @@ function usesUnset(s, unset) {
   return names.some(function (n) { return n !== undefined && unset[n] === true; });
 }
 
+var TimeZone = Java.type("java.util.TimeZone");
+var pinnedZoneProperty = System.getProperty("user.timezone");
+var pinnedZone = TimeZone.getDefault();
+var knownZones = {};
+Java.from(TimeZone.getAvailableIDs()).forEach(function (id) { knownZones[String(id)] = true; });
+
 var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };
 for (var i = 0; i < scenarios.length; i++) {
   var sc = scenarios[i];
+  if (sc.zone !== undefined) {
+    if (knownZones[sc.zone] !== true) throw new Error(sc.name + ": zone " + sc.zone + " is not a JDK zone id");
+    System.setProperty("user.timezone", sc.zone);
+    TimeZone.setDefault(TimeZone.getTimeZone(sc.zone));
+  }
   H.freshLoader();
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
@@ -312,6 +334,10 @@ for (var i = 0; i < scenarios.length; i++) {
     results.push(rec);
   }
   out.scenarios.push({ name: sc.name, results: results });
+  if (sc.zone !== undefined) {
+    System.setProperty("user.timezone", pinnedZoneProperty);
+    TimeZone.setDefault(pinnedZone);
+  }
 }
 H.writeJson(args[2], out);
 H.log("call-oracle: " + out.scenarios.length + " scenarios");

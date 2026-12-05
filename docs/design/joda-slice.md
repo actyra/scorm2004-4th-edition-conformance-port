@@ -141,10 +141,14 @@ translated slice carries both files beside it.
    (`validate` only builds dates for years 1970 to 2038, so a jdk-oracle case covers every year and month).
    Done.
 3. PR #14: the slice in the ledger and the JDK gate (section 7). Done.
-4. Harness: the oracle routes `org.joda.*` to the scenario loader so scenarios can call Joda directly (100%
-   coverage of the translated slice needs branches `DateTimeValidator` alone cannot reach), and a
-   scenario-level zone (`user.timezone` and the JDK default zone set before the scenario's class loader is
-   made).
+4. PR #15, harness: parameter types named `org.joda.*` resolve in the scenario's class loader, so scenarios
+   call Joda directly (100% coverage of the translated slice needs branches `DateTimeValidator` alone
+   cannot reach); a Joda object is recorded as `{"obj", "str": "<joda>"}` on both sides, so recording never
+   runs Joda code; a scenario-level `zone` (`user.timezone` and the JDK default zone, set before the
+   scenario's class loader is made; unknown ids refused); the replay sets `user.timezone` likewise. The
+   class registry initializes a superclass first and never runs an inherited `$clinit`, and the cycle rules
+   are in translation-conventions.md section 4. `oracle/golden/joda-zone.json` records `DateTimeZone` ahead
+   of its translation (section 8). Done.
 5. The translation, in the order `npm run joda-slice -- --order` prints (section 7), then
    `DateTimeValidator`.
 
@@ -183,3 +187,28 @@ dependencies or in the same cycle after its supertypes, and that each cycle is s
 
 **Reading source.** `scripts/decompile.ts` now decompiles `joda-time-1.1.jar` too, with both CFR and
 Vineflower, into `decompiled/` (git-ignored), as for ADL's jars.
+
+## 8. The first closure, and the environment the slice reads
+
+**First closure.** Initializing `DateTimeZone` from nothing loads 13 classes: `DateTimeZone` and the
+`org.joda.time.tz` classes (the two providers and their interfaces, `ZoneInfoProvider`, `DateTimeZoneBuilder`
+and four of its nested classes, `CachedDateTimeZone` and its `Info`, `FixedDateTimeZone`), measured with
+`-verbose:class` in a fresh class loader. `ISOChronology.getInstanceUTC()` loads 55 and
+`ISODateTimeFormat.dateTimeParser()` 18. `DateTimeZone`'s members still reach the offset formatter, so its
+unit can only be complete with the rest of the cycle (R4); the zone golden is recorded now, so the
+translation has its target. `oracle/golden/joda-zone.json` (20 scenarios, deterministic on re-record):
+the default zone for 13 values of `user.timezone`, `forID` on 33 ids, `forOffsetMillis`, and
+`getOffsetFromLocal` around 2005's transitions in four zones, before 1970, and past the precalculated
+transitions. Facts it shows that the translation must reproduce: `forID` looks ids up case-insensitively
+(`ZoneInfoProvider` keeps a `TreeMap` ordered by `String.CASE_INSENSITIVE_ORDER`); `"+5"` and `"+24:00"` are
+refused but `"+05:30:15.250"` is read; `EST` resolves to `America/Indianapolis`; a default of `Asia/Kolkata`
+ends at UTC.
+
+**Environment.** Besides the zone (section 4), the slice reads:
+- locale data: `GJLocaleSymbols` reads `DateFormatSymbols` for the default locale (month, weekday, era and
+  AM/PM names) and `DateTimeParserBucket` reads `Locale.getDefault()`; `DateTimeZone.forTimeZone` reads
+  `TimeZone.getDisplayName()` (it is how `Asia/Kolkata` ends at UTC). The oracle pins en_US
+  (`run-oracle.ts`), so the shims carry the en_US values, with jdk-oracle evidence;
+- the clock: `DateTimeUtils.currentTimeMillis()` is reached, but only from paths that take "now" for a null
+  instant, which `DateTimeValidator` never passes. Its shim refuses ("not supported by the port"), so a
+  replay that reaches it fails instead of depending on the time it runs.

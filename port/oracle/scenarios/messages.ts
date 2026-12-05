@@ -34,6 +34,8 @@ export interface Step {
 export interface Scenario {
   name: string;
   steps: Step[];
+  /** Default zone (oracle/call-oracle.js header); a JDK zone id. */
+  zone?: string;
 }
 
 const S = "Ljava/lang/String;";

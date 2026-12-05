@@ -118,6 +118,23 @@ export class Messages {
   `VersionHandler` (reads `AuditorIndicator.ON`) and `ADLTOC` (reads `DebugIndicator.ON`) are the lazy
   classes so far. Nothing in the Test Suite's jars assigns either flag (grep over `decompiled/cfr`), but
   both are public and not final, and scenarios set them before and after the first use.
+  As the JVM does (JLS 12.4.2), `initClass(C)` marks `C`, initializes its translated superclass first, then
+  runs `C`'s own `$clinit`. A JavaScript class inherits its parent's statics, so the registry runs only an
+  own `$clinit`, never an inherited one; and `$lazyInit` is inherited too, so a subclass of a lazy class is
+  lazy, as it must be (an eager one would initialize its lazy parent when its module loads).
+- **Classes in a dependency cycle** (Joda's slice has one of 66 classes; `npm run joda-slice -- --order`).
+  ES modules evaluate a cycle in import order, so two things can meet a class whose module has not run
+  yet: an `extends` clause, and a static initializer that runs while the modules load. The rules, shown
+  with what breaks without each by `test/module-cycle.test.ts` on fixtures shaped like `DateTimeZone`
+  (whose initializer constructs its subclass `FixedDateTimeZone`):
+  - every class of the cycle that has a `$clinit` is lazy (`$lazyInit`), so no initializer runs while the
+    modules load; this is also Java's own first-use timing;
+  - the cycle has one barrel module that re-exports its modules in the order `--order` prints (each class
+    after its supertypes), and every module, inside the cycle or outside it, imports the cycle's classes
+    from the barrel, never from a member module;
+  - a public or package static field another class reads is a static getter that calls `initClass` (a read
+    is a use that initializes the class, as `getstatic` is), over a private `$`-prefixed field the class's
+    own code uses.
   A class with a static field that code assigns but no `<clinit>` (the field starts at the JVM default,
   as `LogFlagHandler.mSCORunning` does) still gets a `$clinit` that restores that default, so that
   `reinitializeClasses()` resets it as a fresh class loader would. That `$clinit` has no `@port` tag,

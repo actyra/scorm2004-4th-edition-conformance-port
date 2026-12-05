@@ -12,7 +12,10 @@
 import { readFileSync } from "node:fs";
 import { JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
-import { setSystemOut } from "../../src/java/system.ts";
+import { setSystemOut, setSystemProperty } from "../../src/java/system.ts";
+
+/** The zone oracle/run-oracle.ts pins for every recording. */
+const PINNED_ZONE = "America/New_York";
 import { Logger } from "../../src/java/logging.ts";
 import type { LogRecord } from "../../src/java/logging.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
@@ -42,6 +45,8 @@ export interface Step {
 export interface Scenario {
   name: string;
   steps: Step[];
+  /** Default zone for this scenario (oracle/call-oracle.js header); otherwise the pinned America/New_York. */
+  zone?: string;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -85,6 +90,8 @@ function record(v: unknown, retDesc: string): unknown {
   }
   const name = javaClassOf(v as object);
   if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
+  // As the oracle does: a Joda object is recorded without running its code.
+  if (name.startsWith("org.joda.")) return { obj: name, str: "<joda>" };
   // As the oracle does: a class that does not override toString() prints an identity hash.
   return { obj: name, str: o.toString === Object.prototype.toString ? "<identity>" : String(v) };
 }
@@ -128,6 +135,9 @@ export function replay(scenario: Scenario): StepRecord[] {
   };
   try {
     resetBundleCache();
+    // The scenario's default zone, set before the classes are initialized again: Joda's DateTimeZone
+    // initializer reads user.timezone, as the oracle's fresh class loader does.
+    setSystemProperty("user.timezone", scenario.zone ?? PINNED_ZONE);
     reinitializeClasses();
     const refs: Record<string, unknown> = {};
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).

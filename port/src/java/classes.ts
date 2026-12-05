@@ -27,17 +27,39 @@ export interface TranslatedClass {
 const registry = new Map<string, TranslatedClass>();
 const initialized = new Set<TranslatedClass>();
 
+/** The class's own static initializer. A JavaScript class inherits its parent's statics; Java's does not. */
+function ownClinit(c: TranslatedClass): (() => void) | undefined {
+  return Object.prototype.hasOwnProperty.call(c, "$clinit") ? c.$clinit : undefined;
+}
+
+/** The translated superclass of a translated class, if it has one (its prototype, when registered). */
+function superclassOf(c: TranslatedClass): TranslatedClass | undefined {
+  const p = Object.getPrototypeOf(c) as Partial<TranslatedClass> | null;
+  return p !== null && typeof p.$javaName === "string" && registry.get(p.$javaName) === p ? (p as TranslatedClass) : undefined;
+}
+
+/**
+ * Records a class and, unless it is lazy, initializes it. $lazyInit is a static, so a subclass of a lazy
+ * class inherits it and is lazy too, as it must be: initializing a class initializes its superclass first
+ * (JLS 12.4.2), so an eager subclass would initialize its lazy parent when its module loads.
+ */
 export function registerClass(c: TranslatedClass): void {
   if (registry.has(c.$javaName)) throw new Error(`class ${c.$javaName} registered twice`);
   registry.set(c.$javaName, c);
   if (c.$lazyInit !== true) initClass(c);
 }
 
-/** Initializes a class if it has not been yet (the JVM's first-use step); a no-op afterwards. */
+/**
+ * Initializes a class if it has not been yet (the JVM's first-use step); a no-op afterwards. As the JVM
+ * does (JLS 12.4.2), the class is marked first, then its superclass is initialized, then its own static
+ * initializer runs.
+ */
 export function initClass(c: TranslatedClass): void {
   if (initialized.has(c)) return;
   initialized.add(c);
-  c.$clinit?.();
+  const parent = superclassOf(c);
+  if (parent !== undefined) initClass(parent);
+  ownClinit(c)?.();
 }
 
 /** Re-runs every eager static initializer, in registration order, and resets every lazy class. */
@@ -46,7 +68,7 @@ export function reinitializeClasses(): void {
     if (c.$lazyInit === true) {
       initialized.delete(c);
     } else {
-      c.$clinit?.();
+      ownClinit(c)?.();
     }
   }
 }

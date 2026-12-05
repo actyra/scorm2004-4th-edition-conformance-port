@@ -33,9 +33,22 @@ export class PrintStream {
   }
 }
 
+/**
+ * System properties other than line.separator. Only user.timezone is set, by the host: Joda's DateTimeZone
+ * takes its default zone from it (docs/design/joda-slice.md section 4). The replay sets it to the zone the
+ * oracle recorded in; a property nobody set reads as null, as an unset Java property does.
+ */
+const properties = new Map<string, string>();
+
+/** Sets a system property, or removes it when value is null (System.setProperty / clearProperty). */
+export function setSystemProperty(name: string, value: string | null): void {
+  if (value === null) properties.delete(name);
+  else properties.set(name, value);
+}
+
 export const System = {
   out: new PrintStream(),
   getProperty(name: string): string | null {
-    return name === "line.separator" ? lineSeparator : null;
+    return name === "line.separator" ? lineSeparator : (properties.get(name) ?? null);
   },
 };
