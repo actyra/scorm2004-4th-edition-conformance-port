@@ -191,6 +191,12 @@
       "file": "src/org/adl/util/debug/DebugIndicator.ts",
       "from": "  static $clinit(): void {\n    DebugIndicator.ON = false;",
       "to": "  static $clinit(): void {\n    DebugIndicator.ON = true;"
+    },
+    {
+      "name": "ADLTOC: initialized when its module loads ($lazyInit removed)",
+      "file": "src/org/adl/sequencer/ADLTOC.ts",
+      "from": "  static readonly $lazyInit = true;\n",
+      "to": ""
     }
   ],
   "equivalent": [

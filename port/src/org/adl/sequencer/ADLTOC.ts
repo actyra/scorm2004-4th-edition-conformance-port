@@ -2,14 +2,16 @@
 // Translated from port/decompiled/cfr/cmidatamodel/org/adl/sequencer/ADLTOC.java (Vineflower's text is the
 // same).
 // implements java.io.Serializable: a marker interface with no members.
-// _Debug is copied from DebugIndicator.ON when the class initializes; see DebugIndicator.ts for why the
-// eager initialization here reads the same value Java's lazy one does.
+// _Debug is copied from DebugIndicator.ON when the class initializes. ON is a public static that code
+// outside the class may assign, so the class is initialized on first use, as Java does it ($lazyInit,
+// src/java/classes.ts); its only such use from outside is new$, which starts with initClass.
 import { DebugIndicator } from "../util/debug/DebugIndicator.ts";
 import { System } from "../../../java/system.ts";
-import { registerClass } from "../../../java/classes.ts";
+import { initClass, registerClass } from "../../../java/classes.ts";
 
 export class ADLTOC {
   static readonly $javaName: string = "org.adl.sequencer.ADLTOC";
+  static readonly $lazyInit = true;
 
   // @port java:org.adl.sequencer.ADLTOC#_Debug:Z
   private static _Debug: boolean = false;
@@ -57,6 +59,7 @@ export class ADLTOC {
     this.mID = null;
   }
   static new$(): ADLTOC {
+    initClass(ADLTOC);
     const o = new ADLTOC();
     o.init$();
     return o;

@@ -16,7 +16,7 @@ import { setSystemOut } from "../../src/java/system.ts";
 import { Logger } from "../../src/java/logging.ts";
 import type { LogRecord } from "../../src/java/logging.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
-import { classForName, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
+import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
 
@@ -93,10 +93,15 @@ function julEntry(r: LogRecord): unknown[] {
   return [r.loggerName, r.level.getName(), r.sourceClassName, r.sourceMethodName, r.message, r.parameters === null ? null : [...r.parameters]];
 }
 
-/** The class a name refers to, or a clear error naming what is missing. */
+/**
+ * The class a name refers to, or a clear error naming what is missing. Like the oracle's
+ * Class.forName(name, true, loader), naming a class in a step initializes it (a no-op for the classes
+ * initialized at registration; see src/java/classes.ts).
+ */
 function cls(name: string): Record<string, unknown> {
   const c = classForName(name);
   if (c === undefined) throw new Error(`replay: class ${name} is not translated (or its module was not imported)`);
+  initClass(c);
   return c as unknown as Record<string, unknown>;
 }
 

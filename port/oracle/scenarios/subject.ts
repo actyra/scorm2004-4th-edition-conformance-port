@@ -11,8 +11,10 @@
  * NoSuchElementException, which is recorded; hasMessages() is never called (on an empty queue it wait()s,
  * see src/java/monitor.ts). The array getPreliminaryInfo returns is read element by element (element steps).
  *
- * AuditorIndicator.ON is never written: VersionHandler reads it when the class initializes, which the port
- * does at registration and Java on first use (VersionHandler.ts says why the suite never notices).
+ * VersionHandler reads AuditorIndicator.ON when it initializes, at its first use in Java and in the port
+ * (src/java/classes.ts). The first scenario leaves ON alone (false, as everywhere in the suite); the
+ * "auditor" scenarios set it before the first use, made by a static method, by new and by reading a field,
+ * then set it back, which does not change the copy already made.
  */
 import type { Scenario, Step } from "./messages.ts";
 
@@ -86,6 +88,27 @@ function versionHandler(): Scenario {
   return { name: "VersionHandler", steps };
 }
 
+const AI = "org.adl.testsuite.util.AuditorIndicator";
+const getters = (): Step[] =>
+  ["getSCORMVersion", "getTestsuiteVersion", "getTestsuiteDirectory", "getJarVersion", "getCertStmt", "getCertStmtUtil"].map((m) => stat(VH, m, `()${S}`));
+
+function versionHandlerAuditor(): Scenario[] {
+  const on: Step = { set: AI, field: "ON", value: true };
+  const off: Step = { set: AI, field: "ON", value: false };
+  const jar = (): Step => stat(VH, "getJarVersion", `()${S}`);
+  // Each static method as the first use (a getter without its initClass would read the null default).
+  const byMethod: Scenario[] = getters().map((g, k) => ({
+    name: `VersionHandler, auditor: first use by ${g.method}`,
+    steps: [on, ...getters().slice(k), ...getters().slice(0, k), off, jar()],
+  }));
+  return [
+    ...byMethod,
+    { name: "VersionHandler, auditor: first use by new", steps: [on, mk(VH, "()V", [], "vh"), off, ...getters()] },
+    { name: "VersionHandler, auditor: first use by a field read", steps: [on, { get: VH, field: "VERSION_TYPE" }, off, jar()] },
+    { name: "VersionHandler, auditor: set after first use", steps: [jar(), on, ...getters(), { get: AI, field: "ON" }] },
+  ];
+}
+
 function subjectData(): Scenario {
   const steps: Step[] = [...logs, stat(TSD, "getInstance", `()${L(TSD)}`, [], "t"), ...readAll("t"), ...outputs("t", "LMS")];
   // Every field set, then read back through a second getInstance (the same instance).
@@ -154,7 +177,7 @@ function arraySteps(): Scenario {
 
 export function buildScenarios(): Scenario[] {
   seq = 0;
-  return [versionHandler(), subjectData(), uiMessages(), validatorWriter(), arraySteps()];
+  return [versionHandler(), ...versionHandlerAuditor(), subjectData(), uiMessages(), validatorWriter(), arraySteps()];
 }
 
 if (process.argv[1]?.replace(/\\/g, "/").endsWith("oracle/scenarios/subject.ts")) {

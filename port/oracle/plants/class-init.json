@@ -1,0 +1,71 @@
+{
+  "plants": [
+    {
+      "name": "class registry: registerClass initializes lazy classes too",
+      "file": "src/java/classes.ts",
+      "from": "  if (c.$lazyInit !== true) initClass(c);\n",
+      "to": "  initClass(c);\n"
+    },
+    {
+      "name": "VersionHandler: initialized when its module loads ($lazyInit removed)",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static readonly $lazyInit = true;\n",
+      "to": ""
+    },
+    {
+      "name": "ADLTOC: initialized when its module loads ($lazyInit removed)",
+      "file": "src/org/adl/sequencer/ADLTOC.ts",
+      "from": "  static readonly $lazyInit = true;\n",
+      "to": ""
+    },
+    {
+      "name": "VersionHandler: new$ does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static new$(): VersionHandler {\n    initClass(VersionHandler);\n",
+      "to": "  static new$(): VersionHandler {\n"
+    },
+    {
+      "name": "VersionHandler: getSCORMVersion does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static getSCORMVersion(): string | null {\n    initClass(VersionHandler);\n",
+      "to": "  static getSCORMVersion(): string | null {\n"
+    },
+    {
+      "name": "VersionHandler: getTestsuiteVersion does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static getTestsuiteVersion(): string | null {\n    initClass(VersionHandler);\n",
+      "to": "  static getTestsuiteVersion(): string | null {\n"
+    },
+    {
+      "name": "VersionHandler: getTestsuiteDirectory does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static getTestsuiteDirectory(): string | null {\n    initClass(VersionHandler);\n",
+      "to": "  static getTestsuiteDirectory(): string | null {\n"
+    },
+    {
+      "name": "VersionHandler: getJarVersion does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static getJarVersion(): string | null {\n    initClass(VersionHandler);\n",
+      "to": "  static getJarVersion(): string | null {\n"
+    },
+    {
+      "name": "VersionHandler: getCertStmt does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static getCertStmt(): string | null {\n    initClass(VersionHandler);\n",
+      "to": "  static getCertStmt(): string | null {\n"
+    },
+    {
+      "name": "VersionHandler: getCertStmtUtil does not initialize the class",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static getCertStmtUtil(): string | null {\n    initClass(VersionHandler);\n",
+      "to": "  static getCertStmtUtil(): string | null {\n"
+    },
+    {
+      "name": "ADLTOC: new$ does not initialize the class",
+      "file": "src/org/adl/sequencer/ADLTOC.ts",
+      "from": "  static new$(): ADLTOC {\n    initClass(ADLTOC);\n",
+      "to": "  static new$(): ADLTOC {\n"
+    }
+  ],
+  "equivalent": []
+}

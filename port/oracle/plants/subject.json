@@ -287,6 +287,30 @@
       "file": "test/lib/call-replay.ts",
       "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element];",
       "to": "const names: (string | undefined)[] = [s.call, s.get, s.set];"
+    },
+    {
+      "name": "VersionHandler: initialized when its module loads ($lazyInit removed)",
+      "file": "src/org/adl/testsuite/util/VersionHandler.ts",
+      "from": "  static readonly $lazyInit = true;\n",
+      "to": ""
+    },
+    {
+      "name": "harness (replay): naming a class in a step does not initialize it",
+      "file": "test/lib/call-replay.ts",
+      "from": "  initClass(c);\n  return c as unknown as Record<string, unknown>;",
+      "to": "  return c as unknown as Record<string, unknown>;"
+    },
+    {
+      "name": "class registry: reinitializeClasses leaves lazy classes initialized",
+      "file": "src/java/classes.ts",
+      "from": "      initialized.delete(c);\n",
+      "to": "      // reset skipped\n"
+    },
+    {
+      "name": "class registry: initClass runs $clinit on every use",
+      "file": "src/java/classes.ts",
+      "from": "  if (initialized.has(c)) return;\n",
+      "to": ""
     }
   ],
   "equivalent": []

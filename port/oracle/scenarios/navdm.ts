@@ -16,9 +16,9 @@
  * set up: records under a binding other than "data", an element with a maximum, children with a
  * dependency that is not a sibling, a "choice" element with children (so its value is never set).
  *
- * ADLTOC.dumpState is driven by setting ADLTOC._Debug, never DebugIndicator.ON: the port initializes
- * ADLTOC eagerly, Java on first use, so a scenario writing ON first would see the two read it at different
- * times (DebugIndicator.ts says why no ADL code can). Children with randomize on (what the data models
+ * ADLTOC.dumpState is driven both by setting ADLTOC._Debug and by setting DebugIndicator.ON before
+ * ADLTOC's first use (the scenario "ADLTOC reads DebugIndicator.ON at first use"): ADLTOC copies ON when it
+ * initializes, which Java and the port both do at first use (src/java/classes.ts). Children with randomize on (what the data models
  * use) record their value with canon "commaParts", and are given no "" child (its comma would depend on
  * the draw).
  */
@@ -358,6 +358,35 @@ function dataRecords(): Scenario {
   return { name: "nav model: adl.data records", steps };
 }
 
+/**
+ * When ADLTOC copies DebugIndicator.ON: at its first use, whichever use that is (new, or reading its
+ * static field), and only then. ON is set back to false at the end of each part, which does not change a
+ * copy already made.
+ */
+function tocFirstUse(): Scenario {
+  const steps: Step[] = [
+    set(DI, "ON", true),
+    mk(TOC, "()V", [], "t1"),
+    get(TOC, "_Debug"),
+    call("t1", "dumpState", "()V"),
+    set(DI, "ON", false),
+    mk(TOC, "()V", [], "t2"),
+    get(TOC, "_Debug"),
+    call("t2", "dumpState", "()V"),
+  ];
+  return { name: "ADLTOC reads DebugIndicator.ON at first use", steps };
+}
+
+function tocFirstUseByField(): Scenario {
+  const steps: Step[] = [set(DI, "ON", true), get(TOC, "_Debug"), set(DI, "ON", false), mk(TOC, "()V", [], "t"), call("t", "dumpState", "()V"), get(DI, "ON")];
+  return { name: "ADLTOC first used by reading its field", steps };
+}
+
+function tocSetAfterFirstUse(): Scenario {
+  const steps: Step[] = [mk(TOC, "()V", [], "t"), set(DI, "ON", true), get(TOC, "_Debug"), call("t", "dumpState", "()V"), mk(TOC, "()V", [], "u"), call("u", "dumpState", "()V")];
+  return { name: "DebugIndicator.ON set after ADLTOC's first use", steps };
+}
+
 function tocAndDebug(): Scenario {
   const fields = ["mTitle", "mDepth", "mCount", "mLeaf", "mParent", "mInChoice", "mIsEnabled", "mIsVisible", "mIsCurrent", "mIsSelectable", "mID"];
   const steps: Step[] = [
@@ -652,6 +681,9 @@ export function buildScenarios(): Scenario[] {
     validRequests(),
     dataRecords(),
     tocAndDebug(),
+    tocFirstUse(),
+    tocFirstUseByField(),
+    tocSetAfterFirstUse(),
     countElement(),
     versionElement(),
     childrenElement(),

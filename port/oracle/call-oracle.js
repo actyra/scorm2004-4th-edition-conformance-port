@@ -239,6 +239,10 @@ function step(s, refs) {
   if (s.element !== undefined) {
     var arr = refs[s.element];
     if (arr === null) throw new java.lang.NullPointerException();
+    // A harness error, not a recorded result: Array.getLength would throw IllegalArgumentException, which
+    // the step's catch would record as if ADL code had thrown it. (A Java String reaches a script as a JS
+    // string, so typeof also catches a ref that holds one.)
+    if (typeof arr !== "object" || !arr.getClass().isArray()) throw new Error("element step: ref " + s.element + " is not an array");
     var len = java.lang.reflect.Array.getLength(arr);
     if (s.index < 0 || s.index >= len) throw new Error("element step: index " + s.index + " outside an array of " + len);
     return java.lang.reflect.Array.get(arr, s.index);
