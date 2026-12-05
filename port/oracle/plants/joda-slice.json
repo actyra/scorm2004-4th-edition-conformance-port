@@ -1,0 +1,98 @@
+{
+  "plants": [
+    {
+      "name": "decoder: bipush read as 3 bytes",
+      "file": "scripts/lib/bytecode.ts",
+      "from": "  t[0x10] = 2; // bipush",
+      "to": "  t[0x10] = 3; // bipush"
+    },
+    {
+      "name": "decoder: switch operands not 4-byte aligned",
+      "file": "scripts/lib/bytecode.ts",
+      "from": "const base = pc + 1 + ((4 - ((pc + 1) % 4)) % 4);",
+      "to": "const base = pc + 1;"
+    },
+    {
+      "name": "decoder: invokeinterface read as 3 bytes",
+      "file": "scripts/lib/bytecode.ts",
+      "from": "  set(0xb9, 0xba, 5); // invokeinterface, invokedynamic",
+      "to": "  set(0xb9, 0xba, 3); // invokeinterface, invokedynamic"
+    },
+    {
+      "name": "class file: code array off by the max_stack/max_locals header",
+      "file": "scripts/lib/classfile.ts",
+      "from": "code = bytes.subarray(q + 4, q + 4 + v.getUint32(q));",
+      "to": "code = bytes.subarray(q, q + v.getUint32(q));"
+    },
+    {
+      "name": "slice: a class newly instantiated does not pick up earlier virtual calls",
+      "file": "scripts/joda-slice.ts",
+      "from": "    for (const v of virtualCalls) dispatch(v.cls, v.sig, c);",
+      "to": ""
+    },
+    {
+      "name": "slice: static initializers never reached",
+      "file": "scripts/joda-slice.ts",
+      "from": "      if (method(x, \"<clinit>()V\")) reach(x, \"<clinit>()V\");",
+      "to": ""
+    },
+    {
+      "name": "slice: superclass initializers not run",
+      "file": "scripts/joda-slice.ts",
+      "from": "    for (let x: string | null = c; x !== null && info.has(x); x = info.get(x)!.superName) {\n      if (initialized.has(x)) continue;",
+      "to": "    for (let x: string | null = c; x !== null && info.has(x); x = null) {\n      if (initialized.has(x)) continue;"
+    },
+    {
+      "name": "slice: invokespecial (constructors, super calls) not followed",
+      "file": "scripts/joda-slice.ts",
+      "from": "        if (r === null) throw new Error(`${c}#${s}: no method for invokespecial ${owner}.${ms}`);\n        reach(r, ms);",
+      "to": "        if (r === null) throw new Error(`${c}#${s}: no method for invokespecial ${owner}.${ms}`);"
+    },
+    {
+      "name": "slice: supertypes not added",
+      "file": "scripts/joda-slice.ts",
+      "from": "  for (const c of [...inSlice]) for (const x of supers(c)) if (info.has(x)) inSlice.add(x);",
+      "to": ""
+    },
+    {
+      "name": "JVM record: a run dropped",
+      "file": "scripts/joda-loaded.ts",
+      "from": "\"Australia/Lord_Howe\", ",
+      "to": ""
+    },
+    {
+      "name": "slice: JDK-declared dispatch and the JDK callbacks both dropped",
+      "file": "scripts/joda-slice.ts",
+      "from": "        if (op === OP.invokevirtual || op === OP.invokeinterface) virtual(dots(ref.owner.replace(/^\\[.*/, \"java/lang/Object\")), ref.name + ref.descriptor);\n        for (const [re, cbs] of CALLBACKS) if (re.test(ref.owner)) for (const [d, cs] of cbs) virtual(d, cs);\n",
+      "to": ""
+    },
+    {
+      "name": "slice: the JDK callbacks dropped",
+      "file": "scripts/joda-slice.ts",
+      "from": "        for (const [re, cbs] of CALLBACKS) if (re.test(ref.owner)) for (const [d, cs] of cbs) virtual(d, cs);\n",
+      "to": ""
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "decoder: wide iinc read as 4 bytes",
+      "reason": "None of the nine jars contains a wide instruction (counted with scripts/lib/bytecode.ts over every method: 0), so the length of wide iinc is never used. Planted and seen to pass (npm run plant, test/joda-slice.test.ts)."
+    },
+    {
+      "name": "decoder: ldc operand read as two bytes",
+      "reason": "The ldc operand is only used by the Class.forName rule in scripts/joda-slice.ts, which this jar never triggers (see that entry); the instruction's length is unaffected, so decoding stays aligned and the slice is byte-identical. Planted and seen to pass."
+    },
+    {
+      "name": "slice: virtual calls declared on JDK types not dispatched into Joda",
+      "reason": "Every Joda override such a call reaches (equals, hashCode, toString, compareTo) is also reached by a call Joda declares on its own types or by the modelled JDK callbacks: the slice is byte-identical without the rule. Dropped together with the callbacks, the slice changes and the check fails (plant \"JDK-declared dispatch and the JDK callbacks both dropped\"). Planted and seen to pass."
+    },
+    {
+      "name": "slice: Class.forName constants ignored",
+      "reason": "The eight String constants in reached and unreached Joda code that name org.joda are two system-property names (org.joda.time.DateTimeZone.Provider, .NameProvider), the CachedDateTimeZone.size property name, and five Java 1.4 class literals of interfaces (ReadableDuration, ReadableInstant, ReadableInterval, ReadablePartial, ReadablePeriod), which have no code to reach. The slice is byte-identical without the rule. It stays because a class literal of a concrete class would need it. Planted and seen to pass."
+    },
+    {
+      "name": "slice: the exception-message callback dropped",
+      "reason": "No Joda exception class in the slice overrides getMessage (IllegalFieldValueException builds its message in the constructor), so the seeded call reaches nothing: the slice is byte-identical. It stays so that an override would be reached. Planted and seen to pass."
+    }
+  ]
+}

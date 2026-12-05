@@ -16,6 +16,18 @@ export interface MemberInfo {
    * and for methods without code.
    */
   handlers: { startPc: number; endPc: number; handlerPc: number; catchType: string | null }[];
+  /** The method's bytecode (the Code attribute's code array), or null for fields and methods without code. */
+  code: Uint8Array | null;
+}
+
+/** Resolves the constant-pool indexes that instructions carry (see scripts/lib/bytecode.ts). */
+export interface ConstantPool {
+  /** Fieldref / Methodref / InterfaceMethodref at index i. */
+  memberRef(i: number): MemberRef | undefined;
+  /** Class constant at index i: its name with slashes (an array descriptor for array classes). */
+  className(i: number): string | undefined;
+  /** String constant at index i: its value. */
+  string(i: number): string | undefined;
 }
 
 export interface ClassInfo {
@@ -38,6 +50,7 @@ export interface ClassInfo {
    * InterfaceMethodref), sorted, unique. javac emits one only for a member the code actually uses.
    */
   memberRefs: MemberRef[];
+  pool: ConstantPool;
 }
 
 export interface MemberRef {
@@ -105,6 +118,10 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
   const stringIdx: number[] = [];
   /** Fieldref / Methodref / InterfaceMethodref: [tag, class index, name-and-type index]. */
   const memberRefIdx: [number, number, number][] = [];
+  /** The constant-pool index of each memberRefIdx entry, in the same order. */
+  const memberRefSelf: number[] = [];
+  /** String constants by their own index -> Utf8 index. */
+  const stringSelf = new Map<number, number>();
   /** NameAndType constants by their own index: [name index, descriptor index]. */
   const nameAndType = new Map<number, [number, number]>();
   for (let i = 1; i < n; i++) {
@@ -128,9 +145,12 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
       case 7:
         classIdx.push(u2());
         break;
-      case 8:
-        stringIdx.push(u2());
+      case 8: {
+        const s8 = u2();
+        stringIdx.push(s8);
+        stringSelf.set(i, s8);
         break;
+      }
       case 16:
         methodTypeDesc.push(u2());
         break;
@@ -139,6 +159,7 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
       case 11: {
         const cls = u2();
         memberRefIdx.push([tag, cls, u2()]);
+        memberRefSelf.push(i);
         break;
       }
       case 12: {
@@ -216,11 +237,13 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
       const name = str(u2());
       const descriptor = str(u2());
       const handlers: MemberInfo["handlers"] = [];
+      let code: Uint8Array | null = null;
       const synAttr = readAttrs((attr, start) => {
         if (attr !== "Code") return;
         // Code: max_stack u2, max_locals u2, code_length u4, code, exception_table_length u2, then
         // {start_pc, end_pc, handler_pc, catch_type} u2 each (JVMS 4.7.3).
         let q = start + 4;
+        code = bytes.subarray(q + 4, q + 4 + v.getUint32(q));
         q += 4 + v.getUint32(q);
         const n = v.getUint16(q);
         q += 2;
@@ -229,7 +252,7 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
           handlers.push({ startPc: v.getUint16(q), endPc: v.getUint16(q + 2), handlerPc: v.getUint16(q + 4), catchType: ct === 0 ? null : cpClassName.get(ct)! });
         }
       });
-      out.push({ name, descriptor, access: acc, synthetic: synAttr || (acc & ACC_SYNTHETIC) !== 0, handlers });
+      out.push({ name, descriptor, access: acc, synthetic: synAttr || (acc & ACC_SYNTHETIC) !== 0, handlers, code });
     }
     return out;
   };
@@ -255,13 +278,20 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
   refs.delete(self);
 
   const memberRefs = new Map<string, MemberRef>();
-  for (const [tag, clsIdx, natIdx] of memberRefIdx) {
+  const memberRefAt = new Map<number, MemberRef>();
+  for (const [k, [tag, clsIdx, natIdx]] of memberRefIdx.entries()) {
     const owner = cpClassName.get(clsIdx);
     const nat = nameAndType.get(natIdx);
     if (owner === undefined || nat === undefined) throw new Error(`member reference with a bad class or name-and-type index`);
     const r: MemberRef = { kind: tag === 9 ? "field" : tag === 10 ? "method" : "imethod", owner, name: str(nat[0]), descriptor: str(nat[1]) };
     memberRefs.set(`${r.kind} ${memberRefKey(r)}`, r);
+    memberRefAt.set(memberRefSelf[k], r);
   }
+  const pool: ConstantPool = {
+    memberRef: (i) => memberRefAt.get(i),
+    className: (i) => cpClassName.get(i),
+    string: (i) => (stringSelf.has(i) ? str(stringSelf.get(i)!) : undefined),
+  };
 
   return {
     name: self,
@@ -277,5 +307,6 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
     references: [...refs].sort(),
     strings: [...new Set(stringIdx.map(str))].sort(),
     memberRefs: [...memberRefs.keys()].sort().map((k) => memberRefs.get(k)!),
+    pool,
   };
 }
