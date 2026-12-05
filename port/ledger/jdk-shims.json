@@ -1,4 +1,5 @@
 {
+  "java/io/File.separator:Ljava/lang/String;": "io.JavaFile.separator, \"\\\\\" (the suite runs on Windows, as the oracle recorded it). Evidence: jdk-oracle:fileSeparator, and lastIndexOf on Windows paths; replay formatter.test.ts (link message types 17, 18, 19 and 24 keep the text after the last separator).",
   "java/io/PrintStream.println:(Ljava/lang/String;)V": "system.ts PrintStream.println (null prints \"null\", line separator \"\\r\\n\" by default). Evidence: replay messages.test.ts (LoggingMessages.printKeys output).",
   "java/lang/Boolean.<init>:(Z)V": "boxing: the boolean itself (new Boolean(b) in a Vector<Boolean>; ADL never compares two boxes by reference). Evidence: native; replay validators.test.ts (InteractionValidator types 2, 5, 6).",
   "java/lang/Boolean.booleanValue:()Z": "unboxing: the boolean itself. Evidence: native; replay validators.test.ts (InteractionValidator types 2, 5, 6).",
@@ -94,6 +95,9 @@
   "java/util/Vector.set:(ILjava/lang/Object;)Ljava/lang/Object;": "runtime.JavaVector.set (returns the old element). Evidence: jdk-oracle:vector.",
   "java/util/Vector.setElementAt:(Ljava/lang/Object;I)V": "runtime.JavaVector.setElementAt (ArrayIndexOutOfBoundsException \"i >= size\"). Evidence: jdk-oracle:vector (setElementAt past the end); replay navdm.test.ts, scenario Children (1038 steps).",
   "java/util/Vector.size:()I": "runtime.JavaVector.size. Evidence: jdk-oracle:vector (\"size\" op).",
+  "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V": "logging.Logger.entering: a FINER record, message \"ENTRY\", the given source class and method, no parameters. Evidence: replay formatter.test.ts (818 java.util.logging records compared field by field, including the entering record before a NullPointerException or ArrayIndexOutOfBoundsException).",
+  "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V": "logging.Logger.exiting: a FINER record, message \"RETURN\", the given source class and method, no parameters. Evidence: replay formatter.test.ts (818 java.util.logging records compared field by field; no exiting record when formatMessage throws).",
+  "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;": "logging.Logger.getLogger (one logger per name, configured level applied on creation). Evidence: replay formatter.test.ts (every formatMessage record carries the logger name org.adl.util.debug.testsuite, two formatters share it).",
   "java/util/regex/Matcher.matches:()Z": "regex.Matcher.matches (javaMatches). Evidence: jdk-oracle:matches.",
   "java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;": "regex.Pattern.compile (refuses constructs the port lacks). Evidence: jdk-oracle:matches; test jdk-shim.test.ts (refused patterns).",
   "java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;": "regex.Pattern.matcher (NPE on null, as Java). Evidence: jdk-oracle:matches."

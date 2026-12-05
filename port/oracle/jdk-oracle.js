@@ -276,6 +276,7 @@ function run(c) {
       return { addsA: addsA, addsB: addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals(new JString("x")) };
     }
     case "lastIndexOf": return call(M.lastIndexOf, recv(c.s), str(c.t));
+    case "fileSeparator": return String(java.io.File.separator);
     case "random": {
       // The scrambled seed is read back by reflection, as decimal text, so a long lost on its way in shows.
       var r = new JRandom(JLong.valueOf(c.seed));
