@@ -135,13 +135,51 @@ translated slice carries both files beside it.
 
 ## 6. Order of work
 
-1. This PR: the slice, its checks, and this note.
-2. Harness: the oracle routes `org.joda.*` to the scenario loader so scenarios can call Joda directly (100%
-   coverage of the translated slice needs branches `DateTimeValidator` alone cannot reach); a scenario-level
-   zone (`user.timezone` and the JDK default zone set before the scenario's class loader is made); the
-   oracle pins the zone for all other scenarios; ledger and `jdk-surface` checks extended to Joda units and
-   to the JDK members the slice uses (`jdkRefs` in `ledger/joda-slice.json`, 125 references).
-3. The `GregorianCalendar` shim (`validate` only builds dates for years 1970 to 2038, so a jdk-oracle case
-   can cover every year and month).
-4. The translation, bottom-up: the zone data reader and zone classes, chronology and fields, the formatter
-   and parser, then `DateTime`, then `DateTimeValidator`.
+1. PR #12: the slice, its checks, and this note. Done.
+2. PR #13: the oracle pins `user.timezone` to America/New_York for every recording; the long-instruction
+   helpers (`javaLongDiv`, `javaLongRem`, the three shifts, `javaLongToInt`); the `GregorianCalendar` shim
+   (`validate` only builds dates for years 1970 to 2038, so a jdk-oracle case covers every year and month).
+   Done.
+3. PR #14: the slice in the ledger and the JDK gate (section 7). Done.
+4. Harness: the oracle routes `org.joda.*` to the scenario loader so scenarios can call Joda directly (100%
+   coverage of the translated slice needs branches `DateTimeValidator` alone cannot reach), and a
+   scenario-level zone (`user.timezone` and the JDK default zone set before the scenario's class loader is
+   made).
+5. The translation, in the order `npm run joda-slice -- --order` prints (section 7), then
+   `DateTimeValidator`.
+
+## 7. The slice in the ledger, and the translation order
+
+`ledger/joda-slice.json` now carries, per class, the SHA-256 of the class file, the JDK members its reached
+methods use (`jdkRefs`; their union is the slice-wide list of 125) and the other slice classes it needs
+(`jodaDeps`: superclass and interfaces, the owners of the members its reached methods use, and the classes
+named by `new`, `checkcast`, `instanceof` and `anewarray`). `entryUnits` names the ADL unit the slice starts
+from (`DateTimeValidator`).
+
+**Ledger.** `loadLedger()` adds each slice class as a `java-class` unit with `library: "joda-time-1.1"`,
+only the slice's members (1,084), and the tests of `DateTimeValidator`. `ledger.json` itself is unchanged:
+it is ADL's code, regenerated from the eight ADL jars. The report counts the library on its own row
+(`library:joda-time-1.1`), so ADL's totals (`all`, `kind:java-class`, the per-test rows) mean what they meant
+before. Tagging a member the slice does not reach (e.g. `DateTime#toDateTimeISO()`, which the class declares)
+is an R1 error, like any unknown member. Consumers about ADL's own call sites (`jdk-surface.ts`,
+`regex-literals.ts`) skip library units; the exception-table test checks a library unit's listed members
+only.
+
+**JDK gate.** A started (translated) slice class must have every one of its `jdkRefs` in
+`ledger/jdk-shims.json`, and a shim entry may now be justified by the slice's references as well as ADL's.
+Until a Joda class is translated that gate runs over nothing, so a test checks it on `FormatUtils`: its
+reached methods use 11 JDK members, and the two not yet shimmed are `Math.log` and `String.concat`
+(measured). `Math.log` is floating point (Java allows it 1 ulp of error, as JavaScript does), so its shim
+needs jdk-oracle evidence across the values `calculateDigitCount` can pass.
+
+**Order.** `--order` prints the strongly connected components of the `jodaDeps` graph, each after every
+component it depends on (Tarjan). There are 25: 24 single classes (interfaces, `FormatUtils`, the unsupported
+fields, the literal and composite printers, the providers) and one cycle of 66 classes holding 12,060 of the
+13,599 instructions: `DateTimeZone`, `DateTime`, the chronologies, the fields, the formatter and parser, and
+the zone builder all reach one another. Inside a cycle only `extends` and `implements` must be ready when an
+ES module is evaluated (other references are resolved at call time), so the classes of a cycle are listed by
+inheritance depth within the slice, then by name. A test checks that every class comes after its
+dependencies or in the same cycle after its supertypes, and that each cycle is strongly connected.
+
+**Reading source.** `scripts/decompile.ts` now decompiles `joda-time-1.1.jar` too, with both CFR and
+Vineflower, into `decompiled/` (git-ignored), as for ADL's jars.

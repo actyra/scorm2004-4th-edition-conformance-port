@@ -41,6 +41,7 @@ const dynamic: (Site & { text: string })[] = [];
 const ledger = loadLedger();
 for (const u of ledger.units) {
   if (u.kind !== "java-class" || u.id.includes("$")) continue; // inner classes live in the outer file
+  if (u.library !== undefined) continue; // ADL's call sites only; a library slice's JDK use is in joda-slice.json
   const cls = u.id.slice("java:".length);
   const jar = u.locations[0].replace(/\.jar$/, "");
   const file = join(CFR, jar, ...cls.split(".")) + ".java";

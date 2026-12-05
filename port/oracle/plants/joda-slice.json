@@ -71,6 +71,42 @@
       "file": "scripts/joda-slice.ts",
       "from": "        for (const [re, cbs] of CALLBACKS) if (re.test(ref.owner)) for (const [d, cs] of cbs) virtual(d, cs);\n",
       "to": ""
+    },
+    {
+      "name": "class hash over the entry name",
+      "file": "scripts/joda-slice.ts",
+      "from": "createHash(\"sha256\").update(e.data)",
+      "to": "createHash(\"sha256\").update(e.name)"
+    },
+    {
+      "name": "per-class JDK references not recorded",
+      "file": "scripts/joda-slice.ts",
+      "from": "        classJdkRefs.get(c)!.add(k);\n",
+      "to": ""
+    },
+    {
+      "name": "member owners not dependencies",
+      "file": "scripts/joda-slice.ts",
+      "from": "      dep(c, owner);\n",
+      "to": ""
+    },
+    {
+      "name": "Tarjan: lowlink not propagated from a child",
+      "file": "scripts/joda-slice.ts",
+      "from": "        low.set(v, Math.min(low.get(v)!, low.get(w)!));\n",
+      "to": ""
+    },
+    {
+      "name": "order inside a cycle by name only",
+      "file": "scripts/joda-slice.ts",
+      "from": "depth(a) - depth(b) || ",
+      "to": ""
+    },
+    {
+      "name": "entry units: any org/ reference",
+      "file": "scripts/joda-slice.ts",
+      "from": "surface.units[id].some((k) => k.startsWith(\"org/joda/\"))",
+      "to": "surface.units[id].some((k) => k.startsWith(\"org/\"))"
     }
   ],
   "equivalent": [
@@ -93,6 +129,10 @@
     {
       "name": "slice: the exception-message callback dropped",
       "reason": "No Joda exception class in the slice overrides getMessage (IllegalFieldValueException builds its message in the constructor), so the seeded call reaches nothing: the slice is byte-identical. It stays so that an override would be reached. Planted and seen to pass."
+    },
+    {
+      "name": "superclass not a dependency",
+      "reason": "Equivalent on this jar: every slice class whose superclass is in the slice has a reached constructor, and that constructor invokespecial-calls the superclass constructor, which already makes the superclass a member-owner dependency. With the plant ledger/joda-slice.json regenerates byte-identically (measured). The explicit rule stays because it is the definition, not an accident of which constructors are reached."
     }
   ]
 }

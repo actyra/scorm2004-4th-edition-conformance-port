@@ -56,8 +56,35 @@ function walk(dir: string): string[] {
 
 const TAG = /@(port|port-host|port-inlined|port-resource)\s+(\S+)(?:\s+->\s+(.+?))?\s*(?:\*\/)?\s*$/;
 
+/**
+ * ledger.json (ADL's code) plus the library units: each class of ledger/joda-slice.json as a java-class
+ * unit with only the slice's members, marked library "joda-time-1.1", and assigned to the tests of the
+ * ADL units that call into Joda.
+ */
 export function loadLedger(): Ledger {
-  return JSON.parse(readFileSync(join(PORT_ROOT, "ledger/ledger.json"), "utf8")) as Ledger;
+  const ledger = JSON.parse(readFileSync(join(PORT_ROOT, "ledger/ledger.json"), "utf8")) as Ledger;
+  const slice = JSON.parse(readFileSync(join(PORT_ROOT, "ledger/joda-slice.json"), "utf8")) as {
+    entryUnits: string[];
+    classes: Record<string, { super: string | null; members: string[]; sha256: string }>;
+  };
+  const byId = new Map(ledger.units.map((u) => [u.id, u]));
+  const tests = [...new Set(slice.entryUnits.flatMap((id) => byId.get(id)?.tests ?? []))].sort();
+  for (const [name, c] of Object.entries(slice.classes)) {
+    ledger.units.push({
+      id: `java:${name}`,
+      kind: "java-class",
+      library: "joda-time-1.1",
+      tests,
+      sha256: c.sha256,
+      locations: ["joda-time-1.1.jar"],
+      superName: c.super,
+      members: c.members.map((key) => ({
+        key,
+        kind: !key.includes("(") ? "field" : key.startsWith("<init>(") ? "constructor" : key.startsWith("<clinit>(") ? "static-init" : "method",
+      })),
+    });
+  }
+  return ledger;
 }
 
 export function loadCompleted(): TestId[] {
@@ -151,7 +178,8 @@ export function summarize(ledger: Ledger, cov: Coverage): Row[] {
     return scopes.get(s)!;
   };
   for (const u of ledger.units) {
-    const keys = [`all`, `kind:${u.kind}`, ...(u.tests.length ? u.tests.map((t) => `test:${t}`) : ["test:shared"])];
+    // A library slice is counted on its own, not in ADL's totals.
+    const keys = u.library !== undefined ? [`library:${u.library}`] : [`all`, `kind:${u.kind}`, ...(u.tests.length ? u.tests.map((t) => `test:${t}`) : ["test:shared"])];
     for (const mm of u.members) {
       const mark = cov.marks.get(`${u.id}#${mm.key}`);
       for (const k of keys) {

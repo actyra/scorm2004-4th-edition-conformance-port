@@ -1,0 +1,53 @@
+{
+  "plants": [
+    {
+      "name": "library units get no tests",
+      "file": "ledger/check.ts",
+      "from": "      tests,\n      sha256: c.sha256,",
+      "to": "      tests: [],\n      sha256: c.sha256,"
+    },
+    {
+      "name": "library counted in ADL's all",
+      "file": "ledger/check.ts",
+      "from": "u.library !== undefined ? [`library:${u.library}`] :",
+      "to": "u.library !== undefined ? [`library:${u.library}`, \"all\"] :"
+    },
+    {
+      "name": "library counted as kind:java-class",
+      "file": "ledger/check.ts",
+      "from": "u.library !== undefined ? [`library:${u.library}`] :",
+      "to": "u.library !== undefined ? [`library:${u.library}`, `kind:${u.kind}`] :"
+    },
+    {
+      "name": "static initializer kind lost",
+      "file": "ledger/check.ts",
+      "from": "key.startsWith(\"<clinit>(\") ? \"static-init\"",
+      "to": "key.startsWith(\"<clinit>[\") ? \"static-init\""
+    },
+    {
+      "name": "field kind lost",
+      "file": "ledger/check.ts",
+      "from": "!key.includes(\"(\") ? \"field\"",
+      "to": "key.includes(\"[\") ? \"field\""
+    },
+    {
+      "name": "library units not marked",
+      "file": "ledger/check.ts",
+      "from": "      library: \"joda-time-1.1\",\n",
+      "to": ""
+    },
+    {
+      "name": "library units not loaded",
+      "file": "ledger/check.ts",
+      "from": "  for (const [name, c] of Object.entries(slice.classes)) {\n    ledger.units.push({",
+      "to": "  for (const [name, c] of Object.entries({} as typeof slice.classes)) {\n    ledger.units.push({"
+    },
+    {
+      "name": "ADL test count includes the library",
+      "file": "test/ledger.test.ts",
+      "from": "u.kind === \"java-class\" && u.library === undefined);\n  assert.equal(java.length, 200);",
+      "to": "u.kind === \"java-class\");\n  assert.equal(java.length, 200);"
+    }
+  ],
+  "equivalent": []
+}

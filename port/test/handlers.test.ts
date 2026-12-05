@@ -72,8 +72,11 @@ test("every translated method catches what its class file's exception table catc
       const bytes = entries.get(id.slice("java:".length).replace(/\./g, "/") + ".class");
       assert.ok(bytes, `${jar}: no class for ${id}`);
       const ts = translatedCatches(started.get(id)!, id);
+      // A library slice translates only its listed members; ADL units list every method.
+      const memberKeys = new Set(byId.get(id)!.members.map((mm) => mm.key));
       for (const m of parseClass(bytes).methods) {
         const key = `${m.name}${m.descriptor}`;
+        if (!memberKeys.has(key)) continue;
         const byHandler = new Map<number, string>();
         for (const h of m.handlers) if (h.catchType !== null) byHandler.set(h.handlerPc, h.catchType.slice(h.catchType.lastIndexOf("/") + 1));
         const expected = sorted([...byHandler.values()]);
