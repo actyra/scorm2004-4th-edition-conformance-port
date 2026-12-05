@@ -1,0 +1,6347 @@
+[
+ {
+  "name": "DurationFieldType: the twelve standard types",
+  "steps": [
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "millis",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "millis"
+   },
+   {
+    "call": "millis",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "millis",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "millis",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "millis",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "seconds",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "seconds"
+   },
+   {
+    "call": "seconds",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "seconds",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "seconds",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "seconds",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "minutes",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "minutes"
+   },
+   {
+    "call": "minutes",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "minutes",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "minutes",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "minutes",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "hours",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "hours"
+   },
+   {
+    "call": "hours",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "hours",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "hours",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "hours",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "halfdays",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "halfdays"
+   },
+   {
+    "call": "halfdays",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "halfdays",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "halfdays",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "halfdays",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "days",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "days"
+   },
+   {
+    "call": "days",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "days",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "days",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "days",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "weeks",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "weeks"
+   },
+   {
+    "call": "weeks",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "weeks",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "weeks",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "weeks",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "weekyears",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "weekyears"
+   },
+   {
+    "call": "weekyears",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "weekyears",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "weekyears",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "weekyears",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "months",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "months"
+   },
+   {
+    "call": "months",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "months",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "months",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "months",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "years",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "years"
+   },
+   {
+    "call": "years",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "years",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "years",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "years",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "centuries",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "centuries"
+   },
+   {
+    "call": "centuries",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "centuries",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "centuries",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "centuries",
+    "field": "iName"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "eras",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "eras"
+   },
+   {
+    "call": "eras",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "eras",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "eras",
+    "field": "iOrdinal"
+   },
+   {
+    "get": "eras",
+    "field": "iName"
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "MILLIS_TYPE",
+    "as": "f_MILLIS_TYPE"
+   },
+   {
+    "call": "f_MILLIS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "SECONDS_TYPE",
+    "as": "f_SECONDS_TYPE"
+   },
+   {
+    "call": "f_SECONDS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "MINUTES_TYPE",
+    "as": "f_MINUTES_TYPE"
+   },
+   {
+    "call": "f_MINUTES_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "HOURS_TYPE",
+    "as": "f_HOURS_TYPE"
+   },
+   {
+    "call": "f_HOURS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "HALFDAYS_TYPE",
+    "as": "f_HALFDAYS_TYPE"
+   },
+   {
+    "call": "f_HALFDAYS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "DAYS_TYPE",
+    "as": "f_DAYS_TYPE"
+   },
+   {
+    "call": "f_DAYS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "WEEKS_TYPE",
+    "as": "f_WEEKS_TYPE"
+   },
+   {
+    "call": "f_WEEKS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "WEEKYEARS_TYPE",
+    "as": "f_WEEKYEARS_TYPE"
+   },
+   {
+    "call": "f_WEEKYEARS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "MONTHS_TYPE",
+    "as": "f_MONTHS_TYPE"
+   },
+   {
+    "call": "f_MONTHS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "YEARS_TYPE",
+    "as": "f_YEARS_TYPE"
+   },
+   {
+    "call": "f_YEARS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "CENTURIES_TYPE",
+    "as": "f_CENTURIES_TYPE"
+   },
+   {
+    "call": "f_CENTURIES_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DurationFieldType",
+    "field": "ERAS_TYPE",
+    "as": "f_ERAS_TYPE"
+   },
+   {
+    "call": "f_ERAS_TYPE",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "UnsupportedDurationField: years, the cache, equals and every reached method",
+  "steps": [
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "years",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "t"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "months",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "other"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "a"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "b"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "other"
+     }
+    ],
+    "as": "m"
+   },
+   {
+    "new": "org.joda.time.field.UnsupportedDurationField",
+    "desc": "(Lorg/joda/time/DurationFieldType;)V",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "fresh"
+   },
+   {
+    "same": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "same": [
+     "a",
+     "fresh"
+    ]
+   },
+   {
+    "same": [
+     "a",
+     "m"
+    ]
+   },
+   {
+    "get": "a",
+    "field": "iType",
+    "as": "it"
+   },
+   {
+    "same": [
+     "it",
+     "t"
+    ]
+   },
+   {
+    "call": "it",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getType",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "isSupported",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "isPrecise",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getUnitMillis",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "add",
+    "desc": "(JI)J",
+    "args": [
+     0,
+     1
+    ]
+   },
+   {
+    "call": "a",
+    "method": "add",
+    "desc": "(JJ)J",
+    "args": [
+     1104537600000,
+     -86400000
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "b"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "fresh"
+     }
+    ]
+   },
+   {
+    "call": "fresh",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "a",
+    "method": "compareTo",
+    "desc": "(Ljava/lang/Object;)I",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "compareTo",
+    "desc": "(Ljava/lang/Object;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "fresh",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "UnsupportedDurationField: millis, the cache, equals and every reached method",
+  "steps": [
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "millis",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "t"
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "seconds",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "other"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "a"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "b"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "other"
+     }
+    ],
+    "as": "m"
+   },
+   {
+    "new": "org.joda.time.field.UnsupportedDurationField",
+    "desc": "(Lorg/joda/time/DurationFieldType;)V",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "fresh"
+   },
+   {
+    "same": [
+     "a",
+     "b"
+    ]
+   },
+   {
+    "same": [
+     "a",
+     "fresh"
+    ]
+   },
+   {
+    "same": [
+     "a",
+     "m"
+    ]
+   },
+   {
+    "get": "a",
+    "field": "iType",
+    "as": "it"
+   },
+   {
+    "same": [
+     "it",
+     "t"
+    ]
+   },
+   {
+    "call": "it",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getType",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "isSupported",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "isPrecise",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getUnitMillis",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "add",
+    "desc": "(JI)J",
+    "args": [
+     0,
+     1
+    ]
+   },
+   {
+    "call": "a",
+    "method": "add",
+    "desc": "(JJ)J",
+    "args": [
+     1104537600000,
+     -86400000
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "b"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "fresh"
+     }
+    ]
+   },
+   {
+    "call": "fresh",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "a",
+    "method": "compareTo",
+    "desc": "(Ljava/lang/Object;)I",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "compareTo",
+    "desc": "(Ljava/lang/Object;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "fresh",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "UnsupportedDurationField: a null type",
+  "steps": [
+   {
+    "get": "org.joda.time.field.UnsupportedDurationField",
+    "field": "cCache"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     null
+    ],
+    "as": "n"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     null
+    ],
+    "as": "n2"
+   },
+   {
+    "same": [
+     "n",
+     "n2"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "n2"
+     }
+    ]
+   },
+   {
+    "call": "n",
+    "method": "getType",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": []
+   },
+   {
+    "call": "n",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "n",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "n",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "n",
+    "method": "add",
+    "desc": "(JI)J",
+    "args": [
+     0,
+     0
+    ]
+   },
+   {
+    "call": "n",
+    "method": "add",
+    "desc": "(JJ)J",
+    "args": [
+     0,
+     0
+    ]
+   },
+   {
+    "call": "n",
+    "method": "isSupported",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "n",
+    "method": "getUnitMillis",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DurationFieldType",
+    "method": "years",
+    "desc": "()Lorg/joda/time/DurationFieldType;",
+    "args": [],
+    "as": "y"
+   },
+   {
+    "static": "org.joda.time.field.UnsupportedDurationField",
+    "method": "getInstance",
+    "desc": "(Lorg/joda/time/DurationFieldType;)Lorg/joda/time/field/UnsupportedDurationField;",
+    "args": [
+     {
+      "ref": "y"
+     }
+    ],
+    "as": "a"
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "n"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "FormatUtils.appendPaddedInteger(StringBuffer, int, int)",
+  "steps": [
+   {
+    "stringBuffer": "x",
+    "as": "b0"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b0"
+     },
+     0,
+     0
+    ]
+   },
+   {
+    "text": "b0"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b1"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b1"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "text": "b1"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b2"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b2"
+     },
+     0,
+     2
+    ]
+   },
+   {
+    "text": "b2"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b3"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b3"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "text": "b3"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b4"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b4"
+     },
+     0,
+     7
+    ]
+   },
+   {
+    "text": "b4"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b5"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b5"
+     },
+     0,
+     11
+    ]
+   },
+   {
+    "text": "b5"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b6"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b6"
+     },
+     0,
+     12
+    ]
+   },
+   {
+    "text": "b6"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b7"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b7"
+     },
+     5,
+     0
+    ]
+   },
+   {
+    "text": "b7"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b8"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b8"
+     },
+     5,
+     1
+    ]
+   },
+   {
+    "text": "b8"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b9"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b9"
+     },
+     5,
+     2
+    ]
+   },
+   {
+    "text": "b9"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b10"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b10"
+     },
+     5,
+     4
+    ]
+   },
+   {
+    "text": "b10"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b11"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b11"
+     },
+     5,
+     7
+    ]
+   },
+   {
+    "text": "b11"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b12"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b12"
+     },
+     5,
+     11
+    ]
+   },
+   {
+    "text": "b12"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b13"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b13"
+     },
+     5,
+     12
+    ]
+   },
+   {
+    "text": "b13"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b14"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b14"
+     },
+     9,
+     0
+    ]
+   },
+   {
+    "text": "b14"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b15"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b15"
+     },
+     9,
+     1
+    ]
+   },
+   {
+    "text": "b15"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b16"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b16"
+     },
+     9,
+     2
+    ]
+   },
+   {
+    "text": "b16"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b17"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b17"
+     },
+     9,
+     4
+    ]
+   },
+   {
+    "text": "b17"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b18"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b18"
+     },
+     9,
+     7
+    ]
+   },
+   {
+    "text": "b18"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b19"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b19"
+     },
+     9,
+     11
+    ]
+   },
+   {
+    "text": "b19"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b20"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b20"
+     },
+     9,
+     12
+    ]
+   },
+   {
+    "text": "b20"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b21"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b21"
+     },
+     10,
+     0
+    ]
+   },
+   {
+    "text": "b21"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b22"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b22"
+     },
+     10,
+     1
+    ]
+   },
+   {
+    "text": "b22"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b23"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b23"
+     },
+     10,
+     2
+    ]
+   },
+   {
+    "text": "b23"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b24"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b24"
+     },
+     10,
+     4
+    ]
+   },
+   {
+    "text": "b24"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b25"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b25"
+     },
+     10,
+     7
+    ]
+   },
+   {
+    "text": "b25"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b26"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b26"
+     },
+     10,
+     11
+    ]
+   },
+   {
+    "text": "b26"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b27"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b27"
+     },
+     10,
+     12
+    ]
+   },
+   {
+    "text": "b27"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b28"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b28"
+     },
+     42,
+     0
+    ]
+   },
+   {
+    "text": "b28"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b29"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b29"
+     },
+     42,
+     1
+    ]
+   },
+   {
+    "text": "b29"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b30"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b30"
+     },
+     42,
+     2
+    ]
+   },
+   {
+    "text": "b30"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b31"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b31"
+     },
+     42,
+     4
+    ]
+   },
+   {
+    "text": "b31"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b32"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b32"
+     },
+     42,
+     7
+    ]
+   },
+   {
+    "text": "b32"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b33"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b33"
+     },
+     42,
+     11
+    ]
+   },
+   {
+    "text": "b33"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b34"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b34"
+     },
+     42,
+     12
+    ]
+   },
+   {
+    "text": "b34"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b35"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b35"
+     },
+     99,
+     0
+    ]
+   },
+   {
+    "text": "b35"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b36"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b36"
+     },
+     99,
+     1
+    ]
+   },
+   {
+    "text": "b36"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b37"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b37"
+     },
+     99,
+     2
+    ]
+   },
+   {
+    "text": "b37"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b38"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b38"
+     },
+     99,
+     4
+    ]
+   },
+   {
+    "text": "b38"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b39"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b39"
+     },
+     99,
+     7
+    ]
+   },
+   {
+    "text": "b39"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b40"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b40"
+     },
+     99,
+     11
+    ]
+   },
+   {
+    "text": "b40"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b41"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b41"
+     },
+     99,
+     12
+    ]
+   },
+   {
+    "text": "b41"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b42"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b42"
+     },
+     100,
+     0
+    ]
+   },
+   {
+    "text": "b42"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b43"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b43"
+     },
+     100,
+     1
+    ]
+   },
+   {
+    "text": "b43"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b44"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b44"
+     },
+     100,
+     2
+    ]
+   },
+   {
+    "text": "b44"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b45"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b45"
+     },
+     100,
+     4
+    ]
+   },
+   {
+    "text": "b45"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b46"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b46"
+     },
+     100,
+     7
+    ]
+   },
+   {
+    "text": "b46"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b47"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b47"
+     },
+     100,
+     11
+    ]
+   },
+   {
+    "text": "b47"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b48"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b48"
+     },
+     100,
+     12
+    ]
+   },
+   {
+    "text": "b48"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b49"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b49"
+     },
+     999,
+     0
+    ]
+   },
+   {
+    "text": "b49"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b50"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b50"
+     },
+     999,
+     1
+    ]
+   },
+   {
+    "text": "b50"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b51"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b51"
+     },
+     999,
+     2
+    ]
+   },
+   {
+    "text": "b51"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b52"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b52"
+     },
+     999,
+     4
+    ]
+   },
+   {
+    "text": "b52"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b53"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b53"
+     },
+     999,
+     7
+    ]
+   },
+   {
+    "text": "b53"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b54"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b54"
+     },
+     999,
+     11
+    ]
+   },
+   {
+    "text": "b54"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b55"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b55"
+     },
+     999,
+     12
+    ]
+   },
+   {
+    "text": "b55"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b56"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b56"
+     },
+     1000,
+     0
+    ]
+   },
+   {
+    "text": "b56"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b57"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b57"
+     },
+     1000,
+     1
+    ]
+   },
+   {
+    "text": "b57"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b58"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b58"
+     },
+     1000,
+     2
+    ]
+   },
+   {
+    "text": "b58"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b59"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b59"
+     },
+     1000,
+     4
+    ]
+   },
+   {
+    "text": "b59"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b60"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b60"
+     },
+     1000,
+     7
+    ]
+   },
+   {
+    "text": "b60"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b61"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b61"
+     },
+     1000,
+     11
+    ]
+   },
+   {
+    "text": "b61"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b62"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b62"
+     },
+     1000,
+     12
+    ]
+   },
+   {
+    "text": "b62"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b63"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b63"
+     },
+     9999,
+     0
+    ]
+   },
+   {
+    "text": "b63"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b64"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b64"
+     },
+     9999,
+     1
+    ]
+   },
+   {
+    "text": "b64"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b65"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b65"
+     },
+     9999,
+     2
+    ]
+   },
+   {
+    "text": "b65"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b66"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b66"
+     },
+     9999,
+     4
+    ]
+   },
+   {
+    "text": "b66"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b67"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b67"
+     },
+     9999,
+     7
+    ]
+   },
+   {
+    "text": "b67"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b68"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b68"
+     },
+     9999,
+     11
+    ]
+   },
+   {
+    "text": "b68"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b69"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b69"
+     },
+     9999,
+     12
+    ]
+   },
+   {
+    "text": "b69"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b70"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b70"
+     },
+     10000,
+     0
+    ]
+   },
+   {
+    "text": "b70"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b71"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b71"
+     },
+     10000,
+     1
+    ]
+   },
+   {
+    "text": "b71"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b72"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b72"
+     },
+     10000,
+     2
+    ]
+   },
+   {
+    "text": "b72"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b73"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b73"
+     },
+     10000,
+     4
+    ]
+   },
+   {
+    "text": "b73"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b74"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b74"
+     },
+     10000,
+     7
+    ]
+   },
+   {
+    "text": "b74"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b75"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b75"
+     },
+     10000,
+     11
+    ]
+   },
+   {
+    "text": "b75"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b76"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b76"
+     },
+     10000,
+     12
+    ]
+   },
+   {
+    "text": "b76"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b77"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b77"
+     },
+     99999,
+     0
+    ]
+   },
+   {
+    "text": "b77"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b78"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b78"
+     },
+     99999,
+     1
+    ]
+   },
+   {
+    "text": "b78"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b79"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b79"
+     },
+     99999,
+     2
+    ]
+   },
+   {
+    "text": "b79"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b80"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b80"
+     },
+     99999,
+     4
+    ]
+   },
+   {
+    "text": "b80"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b81"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b81"
+     },
+     99999,
+     7
+    ]
+   },
+   {
+    "text": "b81"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b82"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b82"
+     },
+     99999,
+     11
+    ]
+   },
+   {
+    "text": "b82"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b83"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b83"
+     },
+     99999,
+     12
+    ]
+   },
+   {
+    "text": "b83"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b84"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b84"
+     },
+     100000,
+     0
+    ]
+   },
+   {
+    "text": "b84"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b85"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b85"
+     },
+     100000,
+     1
+    ]
+   },
+   {
+    "text": "b85"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b86"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b86"
+     },
+     100000,
+     2
+    ]
+   },
+   {
+    "text": "b86"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b87"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b87"
+     },
+     100000,
+     4
+    ]
+   },
+   {
+    "text": "b87"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b88"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b88"
+     },
+     100000,
+     7
+    ]
+   },
+   {
+    "text": "b88"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b89"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b89"
+     },
+     100000,
+     11
+    ]
+   },
+   {
+    "text": "b89"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b90"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b90"
+     },
+     100000,
+     12
+    ]
+   },
+   {
+    "text": "b90"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b91"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b91"
+     },
+     999999,
+     0
+    ]
+   },
+   {
+    "text": "b91"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b92"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b92"
+     },
+     999999,
+     1
+    ]
+   },
+   {
+    "text": "b92"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b93"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b93"
+     },
+     999999,
+     2
+    ]
+   },
+   {
+    "text": "b93"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b94"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b94"
+     },
+     999999,
+     4
+    ]
+   },
+   {
+    "text": "b94"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b95"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b95"
+     },
+     999999,
+     7
+    ]
+   },
+   {
+    "text": "b95"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b96"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b96"
+     },
+     999999,
+     11
+    ]
+   },
+   {
+    "text": "b96"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b97"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b97"
+     },
+     999999,
+     12
+    ]
+   },
+   {
+    "text": "b97"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b98"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b98"
+     },
+     1000000,
+     0
+    ]
+   },
+   {
+    "text": "b98"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b99"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b99"
+     },
+     1000000,
+     1
+    ]
+   },
+   {
+    "text": "b99"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b100"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b100"
+     },
+     1000000,
+     2
+    ]
+   },
+   {
+    "text": "b100"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b101"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b101"
+     },
+     1000000,
+     4
+    ]
+   },
+   {
+    "text": "b101"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b102"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b102"
+     },
+     1000000,
+     7
+    ]
+   },
+   {
+    "text": "b102"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b103"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b103"
+     },
+     1000000,
+     11
+    ]
+   },
+   {
+    "text": "b103"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b104"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b104"
+     },
+     1000000,
+     12
+    ]
+   },
+   {
+    "text": "b104"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b105"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b105"
+     },
+     9999999,
+     0
+    ]
+   },
+   {
+    "text": "b105"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b106"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b106"
+     },
+     9999999,
+     1
+    ]
+   },
+   {
+    "text": "b106"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b107"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b107"
+     },
+     9999999,
+     2
+    ]
+   },
+   {
+    "text": "b107"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b108"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b108"
+     },
+     9999999,
+     4
+    ]
+   },
+   {
+    "text": "b108"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b109"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b109"
+     },
+     9999999,
+     7
+    ]
+   },
+   {
+    "text": "b109"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b110"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b110"
+     },
+     9999999,
+     11
+    ]
+   },
+   {
+    "text": "b110"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b111"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b111"
+     },
+     9999999,
+     12
+    ]
+   },
+   {
+    "text": "b111"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b112"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b112"
+     },
+     10000000,
+     0
+    ]
+   },
+   {
+    "text": "b112"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b113"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b113"
+     },
+     10000000,
+     1
+    ]
+   },
+   {
+    "text": "b113"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b114"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b114"
+     },
+     10000000,
+     2
+    ]
+   },
+   {
+    "text": "b114"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b115"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b115"
+     },
+     10000000,
+     4
+    ]
+   },
+   {
+    "text": "b115"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b116"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b116"
+     },
+     10000000,
+     7
+    ]
+   },
+   {
+    "text": "b116"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b117"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b117"
+     },
+     10000000,
+     11
+    ]
+   },
+   {
+    "text": "b117"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b118"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b118"
+     },
+     10000000,
+     12
+    ]
+   },
+   {
+    "text": "b118"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b119"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b119"
+     },
+     123456789,
+     0
+    ]
+   },
+   {
+    "text": "b119"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b120"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b120"
+     },
+     123456789,
+     1
+    ]
+   },
+   {
+    "text": "b120"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b121"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b121"
+     },
+     123456789,
+     2
+    ]
+   },
+   {
+    "text": "b121"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b122"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b122"
+     },
+     123456789,
+     4
+    ]
+   },
+   {
+    "text": "b122"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b123"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b123"
+     },
+     123456789,
+     7
+    ]
+   },
+   {
+    "text": "b123"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b124"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b124"
+     },
+     123456789,
+     11
+    ]
+   },
+   {
+    "text": "b124"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b125"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b125"
+     },
+     123456789,
+     12
+    ]
+   },
+   {
+    "text": "b125"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b126"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b126"
+     },
+     999999999,
+     0
+    ]
+   },
+   {
+    "text": "b126"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b127"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b127"
+     },
+     999999999,
+     1
+    ]
+   },
+   {
+    "text": "b127"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b128"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b128"
+     },
+     999999999,
+     2
+    ]
+   },
+   {
+    "text": "b128"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b129"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b129"
+     },
+     999999999,
+     4
+    ]
+   },
+   {
+    "text": "b129"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b130"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b130"
+     },
+     999999999,
+     7
+    ]
+   },
+   {
+    "text": "b130"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b131"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b131"
+     },
+     999999999,
+     11
+    ]
+   },
+   {
+    "text": "b131"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b132"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b132"
+     },
+     999999999,
+     12
+    ]
+   },
+   {
+    "text": "b132"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b133"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b133"
+     },
+     1000000000,
+     0
+    ]
+   },
+   {
+    "text": "b133"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b134"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b134"
+     },
+     1000000000,
+     1
+    ]
+   },
+   {
+    "text": "b134"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b135"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b135"
+     },
+     1000000000,
+     2
+    ]
+   },
+   {
+    "text": "b135"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b136"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b136"
+     },
+     1000000000,
+     4
+    ]
+   },
+   {
+    "text": "b136"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b137"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b137"
+     },
+     1000000000,
+     7
+    ]
+   },
+   {
+    "text": "b137"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b138"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b138"
+     },
+     1000000000,
+     11
+    ]
+   },
+   {
+    "text": "b138"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b139"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b139"
+     },
+     1000000000,
+     12
+    ]
+   },
+   {
+    "text": "b139"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b140"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b140"
+     },
+     2147483647,
+     0
+    ]
+   },
+   {
+    "text": "b140"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b141"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b141"
+     },
+     2147483647,
+     1
+    ]
+   },
+   {
+    "text": "b141"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b142"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b142"
+     },
+     2147483647,
+     2
+    ]
+   },
+   {
+    "text": "b142"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b143"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b143"
+     },
+     2147483647,
+     4
+    ]
+   },
+   {
+    "text": "b143"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b144"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b144"
+     },
+     2147483647,
+     7
+    ]
+   },
+   {
+    "text": "b144"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b145"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b145"
+     },
+     2147483647,
+     11
+    ]
+   },
+   {
+    "text": "b145"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b146"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b146"
+     },
+     2147483647,
+     12
+    ]
+   },
+   {
+    "text": "b146"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b147"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b147"
+     },
+     -1,
+     0
+    ]
+   },
+   {
+    "text": "b147"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b148"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b148"
+     },
+     -1,
+     1
+    ]
+   },
+   {
+    "text": "b148"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b149"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b149"
+     },
+     -1,
+     2
+    ]
+   },
+   {
+    "text": "b149"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b150"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b150"
+     },
+     -1,
+     4
+    ]
+   },
+   {
+    "text": "b150"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b151"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b151"
+     },
+     -1,
+     7
+    ]
+   },
+   {
+    "text": "b151"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b152"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b152"
+     },
+     -1,
+     11
+    ]
+   },
+   {
+    "text": "b152"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b153"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b153"
+     },
+     -1,
+     12
+    ]
+   },
+   {
+    "text": "b153"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b154"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b154"
+     },
+     -9,
+     0
+    ]
+   },
+   {
+    "text": "b154"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b155"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b155"
+     },
+     -9,
+     1
+    ]
+   },
+   {
+    "text": "b155"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b156"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b156"
+     },
+     -9,
+     2
+    ]
+   },
+   {
+    "text": "b156"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b157"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b157"
+     },
+     -9,
+     4
+    ]
+   },
+   {
+    "text": "b157"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b158"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b158"
+     },
+     -9,
+     7
+    ]
+   },
+   {
+    "text": "b158"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b159"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b159"
+     },
+     -9,
+     11
+    ]
+   },
+   {
+    "text": "b159"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b160"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b160"
+     },
+     -9,
+     12
+    ]
+   },
+   {
+    "text": "b160"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b161"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b161"
+     },
+     -10,
+     0
+    ]
+   },
+   {
+    "text": "b161"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b162"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b162"
+     },
+     -10,
+     1
+    ]
+   },
+   {
+    "text": "b162"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b163"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b163"
+     },
+     -10,
+     2
+    ]
+   },
+   {
+    "text": "b163"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b164"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b164"
+     },
+     -10,
+     4
+    ]
+   },
+   {
+    "text": "b164"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b165"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b165"
+     },
+     -10,
+     7
+    ]
+   },
+   {
+    "text": "b165"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b166"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b166"
+     },
+     -10,
+     11
+    ]
+   },
+   {
+    "text": "b166"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b167"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b167"
+     },
+     -10,
+     12
+    ]
+   },
+   {
+    "text": "b167"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b168"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b168"
+     },
+     -42,
+     0
+    ]
+   },
+   {
+    "text": "b168"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b169"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b169"
+     },
+     -42,
+     1
+    ]
+   },
+   {
+    "text": "b169"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b170"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b170"
+     },
+     -42,
+     2
+    ]
+   },
+   {
+    "text": "b170"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b171"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b171"
+     },
+     -42,
+     4
+    ]
+   },
+   {
+    "text": "b171"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b172"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b172"
+     },
+     -42,
+     7
+    ]
+   },
+   {
+    "text": "b172"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b173"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b173"
+     },
+     -42,
+     11
+    ]
+   },
+   {
+    "text": "b173"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b174"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b174"
+     },
+     -42,
+     12
+    ]
+   },
+   {
+    "text": "b174"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b175"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b175"
+     },
+     -100,
+     0
+    ]
+   },
+   {
+    "text": "b175"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b176"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b176"
+     },
+     -100,
+     1
+    ]
+   },
+   {
+    "text": "b176"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b177"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b177"
+     },
+     -100,
+     2
+    ]
+   },
+   {
+    "text": "b177"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b178"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b178"
+     },
+     -100,
+     4
+    ]
+   },
+   {
+    "text": "b178"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b179"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b179"
+     },
+     -100,
+     7
+    ]
+   },
+   {
+    "text": "b179"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b180"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b180"
+     },
+     -100,
+     11
+    ]
+   },
+   {
+    "text": "b180"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b181"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b181"
+     },
+     -100,
+     12
+    ]
+   },
+   {
+    "text": "b181"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b182"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b182"
+     },
+     -10000,
+     0
+    ]
+   },
+   {
+    "text": "b182"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b183"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b183"
+     },
+     -10000,
+     1
+    ]
+   },
+   {
+    "text": "b183"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b184"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b184"
+     },
+     -10000,
+     2
+    ]
+   },
+   {
+    "text": "b184"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b185"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b185"
+     },
+     -10000,
+     4
+    ]
+   },
+   {
+    "text": "b185"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b186"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b186"
+     },
+     -10000,
+     7
+    ]
+   },
+   {
+    "text": "b186"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b187"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b187"
+     },
+     -10000,
+     11
+    ]
+   },
+   {
+    "text": "b187"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b188"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b188"
+     },
+     -10000,
+     12
+    ]
+   },
+   {
+    "text": "b188"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b189"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b189"
+     },
+     -1000000,
+     0
+    ]
+   },
+   {
+    "text": "b189"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b190"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b190"
+     },
+     -1000000,
+     1
+    ]
+   },
+   {
+    "text": "b190"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b191"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b191"
+     },
+     -1000000,
+     2
+    ]
+   },
+   {
+    "text": "b191"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b192"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b192"
+     },
+     -1000000,
+     4
+    ]
+   },
+   {
+    "text": "b192"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b193"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b193"
+     },
+     -1000000,
+     7
+    ]
+   },
+   {
+    "text": "b193"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b194"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b194"
+     },
+     -1000000,
+     11
+    ]
+   },
+   {
+    "text": "b194"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b195"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b195"
+     },
+     -1000000,
+     12
+    ]
+   },
+   {
+    "text": "b195"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b196"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b196"
+     },
+     -2147483647,
+     0
+    ]
+   },
+   {
+    "text": "b196"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b197"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b197"
+     },
+     -2147483647,
+     1
+    ]
+   },
+   {
+    "text": "b197"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b198"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b198"
+     },
+     -2147483647,
+     2
+    ]
+   },
+   {
+    "text": "b198"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b199"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b199"
+     },
+     -2147483647,
+     4
+    ]
+   },
+   {
+    "text": "b199"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b200"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b200"
+     },
+     -2147483647,
+     7
+    ]
+   },
+   {
+    "text": "b200"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b201"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b201"
+     },
+     -2147483647,
+     11
+    ]
+   },
+   {
+    "text": "b201"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b202"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b202"
+     },
+     -2147483647,
+     12
+    ]
+   },
+   {
+    "text": "b202"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b203"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b203"
+     },
+     -2147483648,
+     0
+    ]
+   },
+   {
+    "text": "b203"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b204"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b204"
+     },
+     -2147483648,
+     1
+    ]
+   },
+   {
+    "text": "b204"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b205"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b205"
+     },
+     -2147483648,
+     2
+    ]
+   },
+   {
+    "text": "b205"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b206"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b206"
+     },
+     -2147483648,
+     4
+    ]
+   },
+   {
+    "text": "b206"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b207"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b207"
+     },
+     -2147483648,
+     7
+    ]
+   },
+   {
+    "text": "b207"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b208"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b208"
+     },
+     -2147483648,
+     11
+    ]
+   },
+   {
+    "text": "b208"
+   },
+   {
+    "stringBuffer": "x",
+    "as": "b209"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     {
+      "ref": "b209"
+     },
+     -2147483648,
+     12
+    ]
+   },
+   {
+    "text": "b209"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     null,
+     5,
+     2
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendPaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;II)V",
+    "args": [
+     null,
+     -5,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "FormatUtils.appendUnpaddedInteger(StringBuffer, int)",
+  "steps": [
+   {
+    "stringBuffer": "",
+    "as": "b0"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b0"
+     },
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b0"
+     },
+     0
+    ]
+   },
+   {
+    "text": "b0"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b1"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b1"
+     },
+     5
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b1"
+     },
+     5
+    ]
+   },
+   {
+    "text": "b1"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b2"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b2"
+     },
+     9
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b2"
+     },
+     9
+    ]
+   },
+   {
+    "text": "b2"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b3"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b3"
+     },
+     10
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b3"
+     },
+     10
+    ]
+   },
+   {
+    "text": "b3"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b4"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b4"
+     },
+     42
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b4"
+     },
+     42
+    ]
+   },
+   {
+    "text": "b4"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b5"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b5"
+     },
+     99
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b5"
+     },
+     99
+    ]
+   },
+   {
+    "text": "b5"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b6"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b6"
+     },
+     100
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b6"
+     },
+     100
+    ]
+   },
+   {
+    "text": "b6"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b7"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b7"
+     },
+     999
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b7"
+     },
+     999
+    ]
+   },
+   {
+    "text": "b7"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b8"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b8"
+     },
+     1000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b8"
+     },
+     1000
+    ]
+   },
+   {
+    "text": "b8"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b9"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b9"
+     },
+     9999
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b9"
+     },
+     9999
+    ]
+   },
+   {
+    "text": "b9"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b10"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b10"
+     },
+     10000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b10"
+     },
+     10000
+    ]
+   },
+   {
+    "text": "b10"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b11"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b11"
+     },
+     99999
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b11"
+     },
+     99999
+    ]
+   },
+   {
+    "text": "b11"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b12"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b12"
+     },
+     100000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b12"
+     },
+     100000
+    ]
+   },
+   {
+    "text": "b12"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b13"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b13"
+     },
+     999999
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b13"
+     },
+     999999
+    ]
+   },
+   {
+    "text": "b13"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b14"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b14"
+     },
+     1000000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b14"
+     },
+     1000000
+    ]
+   },
+   {
+    "text": "b14"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b15"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b15"
+     },
+     9999999
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b15"
+     },
+     9999999
+    ]
+   },
+   {
+    "text": "b15"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b16"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b16"
+     },
+     10000000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b16"
+     },
+     10000000
+    ]
+   },
+   {
+    "text": "b16"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b17"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b17"
+     },
+     123456789
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b17"
+     },
+     123456789
+    ]
+   },
+   {
+    "text": "b17"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b18"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b18"
+     },
+     999999999
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b18"
+     },
+     999999999
+    ]
+   },
+   {
+    "text": "b18"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b19"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b19"
+     },
+     1000000000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b19"
+     },
+     1000000000
+    ]
+   },
+   {
+    "text": "b19"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b20"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b20"
+     },
+     2147483647
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b20"
+     },
+     2147483647
+    ]
+   },
+   {
+    "text": "b20"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b21"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b21"
+     },
+     -1
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b21"
+     },
+     -1
+    ]
+   },
+   {
+    "text": "b21"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b22"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b22"
+     },
+     -9
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b22"
+     },
+     -9
+    ]
+   },
+   {
+    "text": "b22"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b23"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b23"
+     },
+     -10
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b23"
+     },
+     -10
+    ]
+   },
+   {
+    "text": "b23"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b24"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b24"
+     },
+     -42
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b24"
+     },
+     -42
+    ]
+   },
+   {
+    "text": "b24"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b25"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b25"
+     },
+     -100
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b25"
+     },
+     -100
+    ]
+   },
+   {
+    "text": "b25"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b26"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b26"
+     },
+     -10000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b26"
+     },
+     -10000
+    ]
+   },
+   {
+    "text": "b26"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b27"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b27"
+     },
+     -1000000
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b27"
+     },
+     -1000000
+    ]
+   },
+   {
+    "text": "b27"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b28"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b28"
+     },
+     -2147483647
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b28"
+     },
+     -2147483647
+    ]
+   },
+   {
+    "text": "b28"
+   },
+   {
+    "stringBuffer": "",
+    "as": "b29"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b29"
+     },
+     -2147483648
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     {
+      "ref": "b29"
+     },
+     -2147483648
+    ]
+   },
+   {
+    "text": "b29"
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "appendUnpaddedInteger",
+    "desc": "(Ljava/lang/StringBuffer;I)V",
+    "args": [
+     null,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "name": "FormatUtils.parseTwoDigits",
+  "steps": [
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "2005-07-04",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "2005-07-04",
+     2
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "2005-07-04",
+     5
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "2005-07-04",
+     8
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "ab",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "1",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "12",
+     1
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "12",
+     -1
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     "",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "parseTwoDigits",
+    "desc": "(Ljava/lang/String;I)I",
+    "args": [
+     null,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "FormatUtils.createErrorMessage",
+  "steps": [
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-13-01",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-13-01",
+     -5
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-13-01",
+     5
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-13-01",
+     9
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-13-01",
+     10
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-13-01",
+     11
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "",
+     1
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 abcde",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 abcde",
+     1
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 abcdef",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 abcdef",
+     1
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 abcdef",
+     35
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 abcdef",
+     36
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 and a good deal of trailing text after it",
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 and a good deal of trailing text after it",
+     3
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 and a good deal of trailing text after it",
+     40
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 and a good deal of trailing text after it",
+     70
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 and a good deal of trailing text after it",
+     71
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005-07-04T12:30:45.123+05:30 and a good deal of trailing text after it",
+     2147483647
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "2005",
+     2147483647
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     null,
+     0
+    ]
+   },
+   {
+    "static": "org.joda.time.format.FormatUtils",
+    "method": "createErrorMessage",
+    "desc": "(Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     null,
+     0
+    ],
+    "as": "err"
+   },
+   {
+    "text": "err"
+   },
+   {
+    "same": [
+     "err",
+     "err"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DefaultNameProvider: constructor and createCache",
+  "steps": [
+   {
+    "new": "org.joda.time.tz.DefaultNameProvider",
+    "desc": "()V",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "iByLocaleCache"
+   },
+   {
+    "call": "p",
+    "method": "createCache",
+    "desc": "()Ljava/util/HashMap;",
+    "args": []
+   }
+  ]
+ }
+]

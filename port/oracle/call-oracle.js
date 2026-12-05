@@ -21,6 +21,14 @@
  *   { hashtable: [["key", value], ...], as: "h" }   a new java.util.Hashtable (default capacity), the pairs
  *        put in order; keys are strings, values strings or refs (no numbers or null: Hashtable refuses
  *        null, and a number has no type to box it by); recorded as {"hashtable": size}
+ *   { stringBuffer: "<text>", as: "b" }   a new java.lang.StringBuffer holding the text, for a method that
+ *        appends to a buffer its caller passes (Joda's FormatUtils and printers); recorded as
+ *        {"stringBuffer": "<text>"}
+ *   { text: "b" }   the current text of the StringBuffer the ref holds (any other ref is a harness error);
+ *        recorded as the string
+ *   { same: ["a", "b"] }   whether the two refs hold the same object (Java's ==), recorded as a boolean; a
+ *        ref holding a string or null is a harness error (a script sees a Java String as a JS string,
+ *        which === compares by content)
  *   { element: "a", index: n, as? }   element n of the array a step returned (an index outside the array is a
  *        harness error); recorded like any other value
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
@@ -147,6 +155,9 @@ function stepDescriptor(s, refs) {
   if (s.vector !== undefined) return "Ljava/util/Vector;";
   if (s.hashtable !== undefined) return "Ljava/util/Hashtable;";
   if (s.element !== undefined) return "Ljava/lang/Object;";
+  if (s.stringBuffer !== undefined) return "Ljava/lang/StringBuffer;";
+  if (s.text !== undefined) return "Ljava/lang/String;";
+  if (s.same !== undefined) return "Z";
   if (s.get !== undefined) {
     var holder = refs[s.get];
     return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
@@ -247,6 +258,24 @@ function step(s, refs) {
     });
     return ht;
   }
+  if (s.stringBuffer !== undefined) {
+    if (typeof s.stringBuffer !== "string") throw new Error("stringBuffer step: the initial text must be a string");
+    return new (Java.type("java.lang.StringBuffer"))(new JString(s.stringBuffer));
+  }
+  if (s.text !== undefined) {
+    var sbRef = refs[s.text];
+    if (sbRef === null || typeof sbRef !== "object" || !(sbRef instanceof Java.type("java.lang.StringBuffer"))) {
+      throw new Error("text step: ref " + s.text + " is not a StringBuffer");
+    }
+    return sbRef.toString();
+  }
+  if (s.same !== undefined) {
+    var sa = refs[s.same[0]];
+    var sbb = refs[s.same[1]];
+    if (sa === undefined || sbb === undefined) throw new Error("same step: unknown ref");
+    if (sa === null || sbb === null || typeof sa !== "object" || typeof sbb !== "object") throw new Error("same step: both refs must hold objects");
+    return sa === sbb;
+  }
   if (s.element !== undefined) {
     var arr = refs[s.element];
     if (arr === null) throw new java.lang.NullPointerException();
@@ -279,7 +308,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element];
+  var names = [s.call, s.get, s.set, s.element, s.text].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);
@@ -320,7 +349,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : retTyped(v, desc);
+      rec.ret = s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;

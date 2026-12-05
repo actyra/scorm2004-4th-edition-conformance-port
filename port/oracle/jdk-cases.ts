@@ -105,7 +105,13 @@ export type JdkCase =
   | { fn: "concat"; a: string; b: string | null }
   | { fn: "regionMatches"; s: string; ignoreCase: boolean; to: number; other: string | null; oo: number; len: number }
   | { fn: "stringHash"; s: string }
-  | { fn: "throwable"; cls: string; msg: string | null };
+  | { fn: "throwable"; cls: string; msg: string | null }
+  | { fn: "hashMap"; cap: number; ops: HashMapOp[] }
+  | { fn: "stringBuffer"; init?: string | null; ops: (["s", string | null] | ["c", number])[] };
+
+/** A HashMap key: a string, null, or {o: n}, the n-th fresh java.lang.Object of the case (identity). */
+export type HashMapKey = string | null | { o: number };
+export type HashMapOp = ["put", HashMapKey, string] | ["get", HashMapKey];
 
 export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i";
 
@@ -400,6 +406,25 @@ function* cases(): Generator<JdkCase> {
     "java.lang.ClassCastException", "java.lang.SecurityException", "java.lang.CloneNotSupportedException", "java.lang.InterruptedException",
     "java.io.IOException", "java.io.FileNotFoundException", "java.io.UnsupportedEncodingException", "java.lang.UnsupportedOperationException"];
   for (const cls of THROWABLES) for (const msg of [null, "", "years field is unsupported"]) yield { fn: "throwable", cls, msg };
+  // java.util.HashMap (Joda's UnsupportedDurationField / DefaultNameProvider caches): the (int)
+  // constructor at and below zero; put returning the previous value, get of an absent key, a null key,
+  // equal strings that are different objects in Java, and distinct objects (identity keys).
+  for (const cap of [-1, 0, 7]) yield { fn: "hashMap", cap, ops: [] };
+  yield {
+    fn: "hashMap", cap: 7, ops: [
+      ["get", "years"], ["put", "years", "a"], ["get", "years"], ["put", "years", "b"], ["get", "years"], ["get", "months"],
+      ["put", null, "n"], ["get", null], ["put", null, "m"], ["get", "null"],
+      ["put", { o: 0 }, "x"], ["get", { o: 0 }], ["get", { o: 1 }], ["put", { o: 1 }, "y"], ["get", { o: 1 }], ["get", { o: 0 }], ["put", { o: 0 }, "z"], ["get", { o: 0 }],
+    ],
+  };
+  // java.lang.StringBuffer passed between methods (FormatUtils, Joda's printers): both constructors
+  // (a null String is a NullPointerException), append(String) with null, append(char) of every kind of unit.
+  yield { fn: "stringBuffer", ops: [] };
+  yield { fn: "stringBuffer", init: null, ops: [] };
+  yield { fn: "stringBuffer", init: "", ops: [["s", "abc"], ["s", null], ["s", ""], ["c", 48], ["c", 45], ["c", 0], ["c", 0xe9], ["c", 0xd801], ["c", 0xdc00], ["c", 0xffff]] };
+  yield { fn: "stringBuffer", init: "Invalid format: ", ops: [["c", 34], ["s", "2005-13"], ["c", 34]] };
+  // The null text throws in the constructor, before any append (the ops would otherwise see a null buffer).
+  yield { fn: "stringBuffer", init: null, ops: [["s", "a"]] };
 }
 
 export function buildCases(): JdkCase[] {

@@ -21,6 +21,9 @@ import { javaGetBytes } from "../src/java/charset.ts";
 import { JavaFile } from "../src/java/io.ts";
 import { JavaGregorianCalendar } from "../src/java/calendar.ts";
 import { javaMathLog } from "../src/java/math.ts";
+import { JavaHashMap } from "../src/java/collections.ts";
+import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
+import type { HashMapKey } from "../oracle/jdk-cases.ts";
 import { JavaException, javaConcat, javaSuperclassName } from "../src/java/runtime.ts";
 import { javaRegionMatches } from "../src/java/casing.ts";
 import { javaHashCode } from "../src/java/Hashtable.ts";
@@ -197,6 +200,21 @@ function run(c: JdkCase): unknown {
       const chain: string[] = [];
       for (let sc = javaSuperclassName(simple); sc !== null; sc = javaSuperclassName(sc)) chain.push(sc);
       return { str: t.toString(), msg: t.getMessage(), chain };
+    }
+    case "hashMap": {
+      const hm = JavaHashMap.new$I(c.cap) as JavaHashMap<unknown, string>;
+      const objs: object[] = [];
+      const key = (k: HashMapKey): unknown => (k === null || typeof k === "string" ? k : (objs[k.o] ??= {}));
+      const log = c.ops.map((op) => (op[0] === "put" ? hm.put(key(op[1]), op[2]) : hm.get(key(op[1]))));
+      return { log, size: hm.size(), str: hm.size() === 0 ? hm.toString() : null };
+    }
+    case "stringBuffer": {
+      const sb = c.init === undefined ? JavaStringBuffer.new$() : JavaStringBuffer.new$S(c.init);
+      for (const op of c.ops) {
+        if (op[0] === "s") sb.append(op[1]);
+        else sb.appendChar(op[1]);
+      }
+      return units(sb.toString());
     }
     case "random": {
       const r = new JavaRandom(BigInt(c.seed));

@@ -22,6 +22,12 @@ export interface Step {
   value?: unknown;
   vector?: unknown[];
   hashtable?: [string, unknown][];
+  /** A new java.lang.StringBuffer holding the text (oracle/call-oracle.js header). */
+  stringBuffer?: string;
+  /** The current text of the StringBuffer the ref holds. */
+  text?: string;
+  /** Whether the two refs hold the same object (Java's ==). */
+  same?: [string, string];
   element?: string;
   index?: number;
   field?: string;

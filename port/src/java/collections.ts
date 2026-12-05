@@ -1,6 +1,7 @@
 /**
- * java.util.LinkedList and java.util.HashSet, as far as ADL's translated classes use them (ledger/jdk-shims.json
- * lists the members). Both are checked against the JVM by the jdk oracle ("linkedList" and "hashSet" cases).
+ * java.util.LinkedList and java.util.HashSet, as far as ADL's translated classes use them, and
+ * java.util.HashMap, as far as Joda-Time's do (ledger/jdk-shims.json lists the members). All three are
+ * checked against the JVM by the jdk oracle ("linkedList", "hashSet" and "hashMap" cases).
  */
 import { throwJava } from "./runtime.ts";
 import { registerClass } from "./classes.ts";
@@ -61,5 +62,52 @@ export class JavaHashSet {
   }
 }
 
+/**
+ * java.util.HashMap, as far as the translated Joda-Time classes use it: the (int) constructor, get and put.
+ * Keys are strings (compared by content, as String.equals does), null, or translated objects whose class
+ * does not override equals (compared by identity, as Object.equals does): Joda's caches are keyed by
+ * DurationFieldType and DateTimeFieldType, which do not. A key with an equals method of its own is refused,
+ * since its hashCode/equals contract is not modeled. Iteration order is never observed, so it is not
+ * modeled; toString() is Java's only for an empty map and refused otherwise. Evidence: jdk-oracle case
+ * "hashMap".
+ */
+export class JavaHashMap<K, V> {
+  static readonly $javaName: string = "java.util.HashMap";
+  /** HashMap(int initialCapacity): IllegalArgumentException("Illegal initial capacity: n") when negative. */
+  static new$I(initialCapacity: number): JavaHashMap<unknown, unknown> {
+    if (initialCapacity < 0) throwJava("IllegalArgumentException", "Illegal initial capacity: " + initialCapacity);
+    return new JavaHashMap<unknown, unknown>();
+  }
+
+  private items = new Map<K, V>();
+
+  private static checkKey(k: unknown): void {
+    if (k !== null && typeof k === "object" && typeof (k as { equals?: unknown }).equals === "function") {
+      throw new Error("JavaHashMap: a key whose class overrides equals is not modeled");
+    }
+  }
+  /** get(Object): the value, or null when the key is absent. */
+  get(k: K): V | null {
+    JavaHashMap.checkKey(k);
+    return this.items.has(k) ? (this.items.get(k) as V) : null;
+  }
+  /** put(K, V): the previous value, or null when the key was absent. */
+  put(k: K, v: V): V | null {
+    JavaHashMap.checkKey(k);
+    const prev = this.items.has(k) ? (this.items.get(k) as V) : null;
+    this.items.set(k, v);
+    return prev;
+  }
+  size(): number {
+    return this.items.size;
+  }
+  /** AbstractMap.toString() of an empty map, "{}"; a non-empty map is refused (its order is the hash order). */
+  toString(): string {
+    if (this.items.size > 0) throw new Error("JavaHashMap.toString of a non-empty map is not modeled");
+    return "{}";
+  }
+}
+
 registerClass(JavaLinkedList);
 registerClass(JavaHashSet);
+registerClass(JavaHashMap);
