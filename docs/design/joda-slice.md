@@ -76,9 +76,22 @@ dispatch is subsumed by the callbacks).
 
 **Limit.** `-verbose:class` reports classes, not methods, so the JVM check cannot show a member missing
 from a class already in the slice (the plant dropping the JDK callbacks changes only members, and only the
-"current" check catches it). The backstop for members is the translation itself: a translated member that
-calls a member outside the slice fails the typecheck, or fails the ledger check, because it has no
-translation to call.
+"current" check catches it). The translation backstops this only in part:
+
+- A call to a member that is missing and has no inherited implementation fails the typecheck: there is
+  nothing to call.
+- A missing **override** compiles. If the slice lacked, say, `ZonedChronology.equals` or a field class's
+  `getMaximumValue`, the translated code would quietly run the superclass's version. Only a replay
+  scenario that drives the dispatching call on an instance of the overriding class can show it.
+
+So the replay suites for the slice carry a coverage requirement beyond line coverage: every override in
+the slice (a reached method whose name and descriptor a reached superclass or interface also declares)
+must be reached through dynamic dispatch by some scenario, and the gate lists any that are not.
+
+The JDK callback rule matches by owner class (any `StringBuffer` method seeds every `toString` override).
+A tighter rule matching only `append(Object)`, `String.valueOf(Object)`, the Object-keyed methods of the
+hash collections and the sorting methods gives a byte-identical slice: the overrides it seeds are also
+reached by Joda's own calls. The broader rule stays.
 
 ## 4. What the translation must reproduce
 
@@ -104,6 +117,16 @@ translation to call.
   from its fields with a zero millisecond, and compares. The zone changes the outcome only where a local
   time falls in a DST gap (the rebuild throws, and `compare` returns false) or overlap, so the scenarios
   for DateTimeValidator must include such times in zones with DST.
+
+- **Java `long`.** 221 of the 751 reached methods do long arithmetic or take a long, among them 60
+  `lcmp`, 17 `ldiv`, 12 `lrem`, 35 `l2i` and 18 shift and bitwise operations (`lshl`, `lshr`, `lushr`,
+  `land`, `lor`, `lxor`: `CommonGJChronology.getMonthOfYear`, `CachedDateTimeZone.getInfo` and
+  `createInfo`, `DateTimeZoneBuilder.readMillis`, the `hashCode`s). The port's existing convention holds
+  (`bigint`, wrapped by `toJavaLong`; translation-conventions.md, and the oracle records a long as
+  `{"long": "<decimal>"}`, exact). The slice adds helpers for division and remainder (truncating toward
+  zero), the three shifts (count masked to 6 bits, `>>>` on the unsigned 64-bit value) and `(int)` of a
+  long, each proven by jdk-oracle cases at MIN, MAX, plus and minus 2^53 plus and minus 1, and negative
+  operands.
 
 ## 5. License
 
