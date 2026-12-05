@@ -269,6 +269,84 @@
       "file": "src/java/io.ts",
       "from": "  separator: \"\\\\\",",
       "to": "  separator: \"/\","
+    },
+    {
+      "name": "long div: zero divisor not ArithmeticException",
+      "file": "src/java/runtime.ts",
+      "from": "export function javaLongDiv(a: bigint, b: bigint): bigint {\n  if (b === 0n) throwJava(\"ArithmeticException\", \"/ by zero\");\n",
+      "to": "export function javaLongDiv(a: bigint, b: bigint): bigint {\n"
+    },
+    {
+      "name": "long div: MIN / -1 not wrapped",
+      "file": "src/java/runtime.ts",
+      "from": "  return toJavaLong(a / b);",
+      "to": "  return a / b;"
+    },
+    {
+      "name": "long rem: zero divisor message",
+      "file": "src/java/runtime.ts",
+      "from": "export function javaLongRem(a: bigint, b: bigint): bigint {\n  if (b === 0n) throwJava(\"ArithmeticException\", \"/ by zero\");",
+      "to": "export function javaLongRem(a: bigint, b: bigint): bigint {\n  if (b === 0n) throwJava(\"ArithmeticException\", \"% by zero\");"
+    },
+    {
+      "name": "long shl: count not masked",
+      "file": "src/java/runtime.ts",
+      "from": "  return toJavaLong(a << BigInt(n & 63));",
+      "to": "  return toJavaLong(a << BigInt(n & 127));"
+    },
+    {
+      "name": "long shl: result not wrapped",
+      "file": "src/java/runtime.ts",
+      "from": "  return toJavaLong(a << BigInt(n & 63));",
+      "to": "  return a << BigInt(n & 63);"
+    },
+    {
+      "name": "long shr: count masked to 5 bits",
+      "file": "src/java/runtime.ts",
+      "from": "  return a >> BigInt(n & 63);",
+      "to": "  return a >> BigInt(n & 31);"
+    },
+    {
+      "name": "long ushr: sign-extending",
+      "file": "src/java/runtime.ts",
+      "from": "  return toJavaLong(BigInt.asUintN(64, a) >> BigInt(n & 63));",
+      "to": "  return toJavaLong(a >> BigInt(n & 63));"
+    },
+    {
+      "name": "long l2i: unsigned low 32 bits",
+      "file": "src/java/runtime.ts",
+      "from": "  return Number(BigInt.asIntN(32, a));",
+      "to": "  return Number(BigInt.asUintN(32, a));"
+    },
+    {
+      "name": "long add/sub/mul: no 64-bit wrap",
+      "file": "src/java/runtime.ts",
+      "from": "export function toJavaLong(v: bigint): bigint {\n  return BigInt.asIntN(64, v);",
+      "to": "export function toJavaLong(v: bigint): bigint {\n  return v;"
+    },
+    {
+      "name": "calendar: day count of the month before",
+      "file": "src/java/calendar.ts",
+      "from": "d.setUTCFullYear(this.year, this.month + 1, 0);",
+      "to": "d.setUTCFullYear(this.year, this.month, 0);"
+    },
+    {
+      "name": "calendar: month overflow not carried into the year",
+      "file": "src/java/calendar.ts",
+      "from": "    this.year = y;\n    this.month = d.getUTCMonth();",
+      "to": "    this.year = year;\n    this.month = d.getUTCMonth();"
+    },
+    {
+      "name": "calendar: Julian leap rule (every fourth year)",
+      "file": "src/java/calendar.ts",
+      "from": "    return d.getUTCDate();\n",
+      "to": "    return this.month === 1 ? (this.year % 4 === 0 ? 29 : 28) : d.getUTCDate();\n"
+    },
+    {
+      "name": "calendar: 1583 itself refused",
+      "file": "src/java/calendar.ts",
+      "from": "if (!(y >= 1583))",
+      "to": "if (!(y > 1583))"
     }
   ],
   "equivalent": []

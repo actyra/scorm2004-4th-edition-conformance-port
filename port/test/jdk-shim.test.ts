@@ -19,8 +19,27 @@ import { PropertyResourceBundle, parseProperties } from "../src/java/properties.
 import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
 import { JavaFile } from "../src/java/io.ts";
+import { JavaGregorianCalendar } from "../src/java/calendar.ts";
+import { javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
+import type { LongOp } from "../oracle/jdk-cases.ts";
 
 type Result = { ret: unknown } | { thr: string };
+
+function longOp(op: LongOp, a: bigint, b: bigint): string {
+  const n = Number(b);
+  switch (op) {
+    case "add": return String(toJavaLong(a + b));
+    case "sub": return String(toJavaLong(a - b));
+    case "mul": return String(toJavaLong(a * b));
+    case "div": return String(javaLongDiv(a, b));
+    case "rem": return String(javaLongRem(a, b));
+    case "shl": return String(javaLongShl(a, n));
+    case "shr": return String(javaLongShr(a, n));
+    case "ushr": return String(javaLongUshr(a, n));
+    case "cmp": return String(a < b ? -1 : a === b ? 0 : 1);
+    case "l2i": return String(javaLongToInt(a));
+  }
+}
 
 const root = new URL("../oracle/", import.meta.url);
 const cases = JSON.parse(readFileSync(new URL("jdk-cases.json", root), "utf8")) as JdkCase[];
@@ -137,6 +156,8 @@ function run(c: JdkCase): unknown {
     }
     case "lastIndexOf": return deref(c.s).lastIndexOf(deref(c.t));
     case "fileSeparator": return JavaFile.separator;
+    case "long": return longOp(c.op, BigInt(c.a), BigInt(c.b));
+    case "calendarMax": return new JavaGregorianCalendar(c.y, c.m, c.d).getActualMaximum(c.field);
     case "random": {
       const r = new JavaRandom(BigInt(c.seed));
       const scrambled = String((r as unknown as { seed: bigint }).seed);
@@ -335,4 +356,12 @@ test("patterns the shim refuses are not used by the SCO test, and are refused lo
     assert.ok(!lit.tests.includes("sco"), `${p} is used by the SCO test but the shim refuses it`);
     assert.throws(() => javaSplit("x", p), /not supported by the port/);
   }
+});
+
+test("GregorianCalendar refuses what it does not model: dates before 1583 and fields other than DAY_OF_MONTH", () => {
+  assert.throws(() => new JavaGregorianCalendar(1582, 11, 31), /dates before 1583 are not supported by the port/);
+  assert.throws(() => new JavaGregorianCalendar(1583, -1, 1), /dates before 1583 are not supported by the port/);
+  assert.throws(() => new JavaGregorianCalendar(1583, 0, 0), /dates before 1583 are not supported by the port/);
+  assert.throws(() => new JavaGregorianCalendar(2005, 0, 1).getActualMaximum(6), /only DAY_OF_MONTH is supported by the port/);
+  assert.equal(new JavaGregorianCalendar(1583, 0, 1).getActualMaximum(JavaGregorianCalendar.DAY_OF_MONTH), 31);
 });
