@@ -239,6 +239,30 @@
       "file": "src/java/casing.ts",
       "from": "return s !== null && javaEqualsIgnoreCase(s, \"true\");",
       "to": "return s !== null && javaEqualsIgnoreCase(s.trim(), \"true\");"
+    },
+    {
+      "name": "Vector.removeElementAt: a negative index says the bare index",
+      "file": "src/java/runtime.ts",
+      "from": "if (i < 0) throwJava(\"ArrayIndexOutOfBoundsException\", \"Array index out of range: \" + i);",
+      "to": "this.neg(i);"
+    },
+    {
+      "name": "Vector.insertElementAt: a negative index says the bare index",
+      "file": "src/java/runtime.ts",
+      "from": "if (i < 0) throwJava(\"ArrayIndexOutOfBoundsException\"); // System.arraycopy: no message",
+      "to": "this.neg(i);"
+    },
+    {
+      "name": "Vector.removeElementAt: removes nothing",
+      "file": "src/java/runtime.ts",
+      "from": "\"Array index out of range: \" + i); // new ArrayIndexOutOfBoundsException(int)\n    this.items.splice(i, 1);",
+      "to": "\"Array index out of range: \" + i); // new ArrayIndexOutOfBoundsException(int)\n    this.items.splice(i, 0);"
+    },
+    {
+      "name": "Vector.insertElementAt: replaces instead of inserting",
+      "file": "src/java/runtime.ts",
+      "from": "// System.arraycopy: no message\n    this.items.splice(i, 0, v);",
+      "to": "// System.arraycopy: no message\n    this.items.splice(i, 1, v);"
     }
   ],
   "equivalent": []

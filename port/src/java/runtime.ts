@@ -387,8 +387,10 @@ export function javaEquals(a: unknown, b: unknown): boolean {
 /**
  * java.util.Vector with the JDK's bounds checks and exception messages (identical in Java 6 and 8):
  * get/set/remove(int) say "Array index out of range: i", elementAt/setElementAt/removeElementAt say
- * "i >= size", insertElementAt/add(int, E) say "i > size"; a negative index fails on the backing array,
- * whose message is the bare index.
+ * "i >= size", insertElementAt/add(int, E) say "i > size"; a negative index mostly fails on the backing
+ * array, whose message is the bare index. Two exceptions, recorded on Java 8 (jdk-oracle:vector):
+ * removeElementAt checks a negative index itself and throws ArrayIndexOutOfBoundsException(int), "Array
+ * index out of range: i"; insertElementAt (and add(int, E)) fails inside System.arraycopy, with no message.
  */
 export class JavaVector<T> {
   /** Registered (bottom of module) so call scenarios can construct one as `new java.util.Vector()`. */
@@ -458,7 +460,7 @@ export class JavaVector<T> {
   }
   insertElementAt(v: T, i: number): void {
     if (i > this.items.length) throwJava("ArrayIndexOutOfBoundsException", i + " > " + this.items.length);
-    this.neg(i);
+    if (i < 0) throwJava("ArrayIndexOutOfBoundsException"); // System.arraycopy: no message
     this.items.splice(i, 0, v);
   }
   addElement(v: T): void {
@@ -472,7 +474,7 @@ export class JavaVector<T> {
   }
   removeElementAt(i: number): void {
     if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", i + " >= " + this.items.length);
-    this.neg(i);
+    if (i < 0) throwJava("ArrayIndexOutOfBoundsException", "Array index out of range: " + i); // new ArrayIndexOutOfBoundsException(int)
     this.items.splice(i, 1);
   }
   /** remove(Object) */
