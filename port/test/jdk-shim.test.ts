@@ -20,6 +20,30 @@ import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqual
 import { javaGetBytes } from "../src/java/charset.ts";
 import { JavaFile } from "../src/java/io.ts";
 import { JavaGregorianCalendar } from "../src/java/calendar.ts";
+import { javaMathLog } from "../src/java/math.ts";
+import { JavaException, javaConcat, javaSuperclassName } from "../src/java/runtime.ts";
+import { javaRegionMatches } from "../src/java/casing.ts";
+import { javaHashCode } from "../src/java/Hashtable.ts";
+import { System as JavaSystem } from "../src/java/system.ts";
+
+/** MathOps.digitCountRuns on the port's side: FormatUtils' expression with javaMathLog, as runs. */
+function digitCountRuns(from: number, to: number): string {
+  const LOG_10 = javaMathLog(10);
+  const runs: string[] = [];
+  let last = -1;
+  let run = 0;
+  for (let v = from; v <= to; v++) {
+    const digits = Math.trunc(javaMathLog(v) / LOG_10) + 1;
+    if (digits !== last && run > 0) {
+      runs.push(`${last}:${run}`);
+      run = 0;
+    }
+    last = digits;
+    run++;
+  }
+  if (run > 0) runs.push(`${last}:${run}`);
+  return runs.join(",");
+}
 import { javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
 import type { LongOp } from "../oracle/jdk-cases.ts";
 
@@ -158,6 +182,22 @@ function run(c: JdkCase): unknown {
     case "fileSeparator": return JavaFile.separator;
     case "long": return longOp(c.op, BigInt(c.a), BigInt(c.b));
     case "calendarMax": return new JavaGregorianCalendar(c.y, c.m, c.d).getActualMaximum(c.field);
+    case "logBits": {
+      const dv = new DataView(new ArrayBuffer(8));
+      dv.setFloat64(0, javaMathLog(Number(c.s)));
+      return dv.getBigInt64(0).toString();
+    }
+    case "digitCountRuns": return digitCountRuns(c.from, c.to);
+    case "concat": return javaConcat(c.a, c.b);
+    case "regionMatches": return javaRegionMatches(c.s, c.ignoreCase, c.to, c.other, c.oo, c.len);
+    case "stringHash": return javaHashCode(c.s);
+    case "throwable": {
+      const simple = c.cls.slice(c.cls.lastIndexOf(".") + 1);
+      const t = new JavaException(simple, c.msg);
+      const chain: string[] = [];
+      for (let sc = javaSuperclassName(simple); sc !== null; sc = javaSuperclassName(sc)) chain.push(sc);
+      return { str: t.toString(), msg: t.getMessage(), chain };
+    }
     case "random": {
       const r = new JavaRandom(BigInt(c.seed));
       const scrambled = String((r as unknown as { seed: bigint }).seed);
@@ -364,4 +404,8 @@ test("GregorianCalendar refuses what it does not model: dates before 1583 and fi
   assert.throws(() => new JavaGregorianCalendar(1583, 0, 0), /dates before 1583 are not supported by the port/);
   assert.throws(() => new JavaGregorianCalendar(2005, 0, 1).getActualMaximum(6), /only DAY_OF_MONTH is supported by the port/);
   assert.equal(new JavaGregorianCalendar(1583, 0, 1).getActualMaximum(JavaGregorianCalendar.DAY_OF_MONTH), 31);
+});
+
+test("System.currentTimeMillis is refused: no path the Test Suite runs takes the current time", () => {
+  assert.throws(() => JavaSystem.currentTimeMillis(), /System.currentTimeMillis is not supported by the port/);
 });

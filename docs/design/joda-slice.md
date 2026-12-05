@@ -149,8 +149,14 @@ translated slice carries both files beside it.
    class registry initializes a superclass first and never runs an inherited `$clinit`, and the cycle rules
    are in translation-conventions.md section 4. `oracle/golden/joda-zone.json` records `DateTimeZone` ahead
    of its translation (section 8). Done.
-5. The translation, in the order `npm run joda-slice -- --order` prints (section 7), then
-   `DateTimeValidator`.
+5. PR #16, JDK shims with oracle evidence for the single-class components (section 9): `Math.log`,
+   `String.concat`, `String.regionMatches`, `String.hashCode`, `Character.toUpperCase`/`toLowerCase(char)`,
+   the no-message and message constructors of `IllegalArgumentException` and
+   `UnsupportedOperationException`, and the clock's refusal. Done.
+6. The translation, in the order `npm run joda-slice -- --order` prints (section 7), then
+   `DateTimeValidator`. The single classes' collection calls (`ArrayList`, `List`, `HashMap`) and
+   `StringBuffer.append(Object)` get their shim entries with the classes that use them, whose replay is
+   their evidence.
 
 ## 7. The slice in the ledger, and the translation order
 
@@ -171,16 +177,18 @@ only.
 
 **JDK gate.** A started (translated) slice class must have every one of its `jdkRefs` in
 `ledger/jdk-shims.json`, and a shim entry may now be justified by the slice's references as well as ADL's.
-Until a Joda class is translated that gate runs over nothing, so a test checks it on `FormatUtils`: its
-reached methods use 11 JDK members, and the two not yet shimmed are `Math.log` and `String.concat`
-(measured). `Math.log` is floating point (Java allows it 1 ulp of error, as JavaScript does), so its shim
-needs jdk-oracle evidence across the values `calculateDigitCount` can pass.
+Until a Joda class is translated that gate runs over nothing, so a test checks it on real classes. When the
+gate landed, `FormatUtils`' reached methods used 11 JDK members and the two not yet shimmed were `Math.log`
+and `String.concat` (measured); both have oracle evidence now (section 9), so the test asserts that
+`FormatUtils` needs nothing and that `DateTimeFormatterBuilder$Composite` still needs its four `List` calls.
 
 **Order.** `--order` prints the strongly connected components of the `jodaDeps` graph, each after every
-component it depends on (Tarjan). There are 25: 24 single classes (interfaces, `FormatUtils`, the unsupported
-fields, the literal and composite printers, the providers) and one cycle of 66 classes holding 12,060 of the
-13,599 instructions: `DateTimeZone`, `DateTime`, the chronologies, the fields, the formatter and parser, and
-the zone builder all reach one another. Inside a cycle only `extends` and `implements` must be ready when an
+component it depends on (Tarjan). There are 25: 23 single classes (interfaces, `FormatUtils`, the unsupported
+fields, the literal and composite printers, the providers), a cycle of two (`DurationFieldType` and its
+nested `StandardDurationFieldType`, which it constructs and which extends it) and a cycle of 66 classes
+holding 12,060 of the 13,599 instructions: `DateTimeZone`, `DateTime`, the chronologies, the fields, the
+formatter and parser, and the zone builder all reach one another. (An earlier version of this note said 24
+single classes; `--order` prints 23 and the cycle of two.) Inside a cycle only `extends` and `implements` must be ready when an
 ES module is evaluated (other references are resolved at call time), so the classes of a cycle are listed by
 inheritance depth within the slice, then by name. A test checks that every class comes after its
 dependencies or in the same cycle after its supertypes, and that each cycle is strongly connected.
@@ -212,3 +220,41 @@ ends at UTC.
 - the clock: `DateTimeUtils.currentTimeMillis()` is reached, but only from paths that take "now" for a null
   instant, which `DateTimeValidator` never passes. Its shim refuses ("not supported by the port"), so a
   replay that reaches it fails instead of depending on the time it runs.
+
+## 9. JDK shims for the single classes
+
+The 23 single classes use 18 JDK members the shims did not cover. Ten of them get entries in PR #16, each
+with jdk-oracle evidence (`oracle/jdk-cases.ts`, appended after every earlier case, so all 40,473 earlier
+records re-record byte-identically):
+
+- `Math.log` (`src/java/math.ts`), used only by `FormatUtils` to count an int's decimal digits as
+  `(int) (Math.log(value) / LOG_10) + 1` for values of 10000 or more. JavaScript's `Math.log` is **not**
+  bit-identical with Java 8's: case `logBits` (computed by the JVM in `oracle/stubs/portoracle/MathOps.java`,
+  since Nashorn would use its own arithmetic) records `LOG_10` and every int from 9700 to 10300, and six of
+  them differ by exactly one ulp (9855, 9986, 10014, 10040, 10084, 10233). They are listed in
+  `oracle/known-divergences.json`, and `scripts/list-divergences.ts` refuses any log divergence that is not
+  one ulp. What `FormatUtils` observes is the digit count, which can only change where the quotient is
+  within a few ulps of an integer, at a power of ten; case `digitCountRuns` computes it in the JVM for every
+  int within 10000 of each power of ten from 10^4 to 10^9 and the top 10001 ints (120,007 ints) and records
+  the runs. They are equal. They also show a Joda quirk the port keeps: 1,000,000 and 1,000,000,000 are
+  counted as 6 and 9 digits, because the quotient falls just short of the integer. Plants: a log rounded
+  differently (`log10(x) * LN10`) is caught by `logBits`, and a log 1e-15 high is caught by
+  `digitCountRuns` on its own (10000 counted as 4 digits).
+- `String.concat` (null argument: NullPointerException), `String.regionMatches(boolean, ...)` (68 cases:
+  case pairs, offsets and lengths at, past and below the bounds, a null argument), `String.hashCode`
+  (Joda's type names, overflow, non-ASCII), and `Character.toUpperCase`/`toLowerCase(char)` (already proven
+  on every char by `caseTable`).
+- The constructors of `IllegalArgumentException` and `UnsupportedOperationException`: case `throwable`
+  builds every exception class `runtime.ts` models that has a `(String)` constructor (21 classes) with no
+  message, an empty one and text, and records `toString()`, `getMessage()` and the superclass chain. That
+  evidence found two defects in the existing exception model, both fixed, with plants: an empty message was
+  read as no message (`"java.lang.X"` instead of `"java.lang.X: "`, and `getMessage()` null instead of
+  `""`), and `InternalError` was placed directly under `Error` instead of under `VirtualMachineError`. No
+  ADL replay changed with the fix.
+- `System.currentTimeMillis`: refused (section 8).
+
+The other eight, `ArrayList.<init>()`, `List.add`/`get`/`size`, `HashMap.<init>(int)`/`get`/`put` and
+`StringBuffer.append(Object)`, are plain collection and string calls whose behavior depends on how the
+translated classes use them (the maps are keyed by `DurationFieldType` and `DateTimeFieldType`, which do
+not override `equals` or `hashCode`, so by identity). Their entries land with those classes, whose replay
+is their evidence.

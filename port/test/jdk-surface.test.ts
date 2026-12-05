@@ -58,12 +58,16 @@ test("every JDK member a translated class of the Joda slice uses is covered in l
   assert.equal(problems.length, 0, `not in ledger/jdk-shims.json:\n${problems.join("\n")}`);
 });
 
-test("the Joda gate names what a class still needs: FormatUtils, were it started now, lacks Math.log and String.concat", () => {
-  // Until a Joda class is translated the gate above runs over nothing, so it is checked here on a real
-  // class: FormatUtils' reached methods use 11 JDK members, 9 of which the shims already cover (measured).
-  // Math.log is floating point (calculateDigitCount), so its shim will need oracle evidence of its own.
-  assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.FormatUtils"]).sort(), [
-    "java:org.joda.time.format.FormatUtils: java/lang/Math.log:(D)D",
-    "java:org.joda.time.format.FormatUtils: java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;",
+test("the Joda gate names what a class still needs: Composite lacks the List shims, FormatUtils nothing", () => {
+  // Until a Joda class is translated the gate above runs over nothing, so it is checked here on real
+  // classes. FormatUtils' last two gaps, Math.log and String.concat, have oracle evidence now
+  // (phase1/joda-jdk2); DateTimeFormatterBuilder$Composite's collection calls land with the class itself,
+  // whose replay is their evidence.
+  assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.FormatUtils"]), []);
+  assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.DateTimeFormatterBuilder$Composite"]).sort(), [
+    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/ArrayList.<init>:()V",
+    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/List.add:(Ljava/lang/Object;)Z",
+    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/List.get:(I)Ljava/lang/Object;",
+    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/List.size:()I",
   ]);
 });

@@ -270,6 +270,32 @@ export function javaEqualsIgnoreCase(s: string | null, t: string | null): boolea
 }
 
 /**
+ * s.regionMatches(ignoreCase, toffset, other, ooffset, len), as Java 8's String has it: false when either
+ * offset is negative or either region runs past its string (the bounds compared as longs, so no int
+ * overflow); a negative len compares nothing and is true once the offsets pass; units compared as
+ * equalsIgnoreCase compares them when ignoreCase is set. A null other is a NullPointerException.
+ */
+export function javaRegionMatches(s: string, ignoreCase: boolean, toffset: number, other: string | null, ooffset: number, len: number): boolean {
+  if (other === null) throwJava("NullPointerException");
+  if (ooffset < 0 || toffset < 0 || toffset > s.length - len || ooffset > other.length - len) return false;
+  let to = toffset;
+  let po = ooffset;
+  while (len-- > 0) {
+    const c1 = s.charCodeAt(to++);
+    const c2 = other.charCodeAt(po++);
+    if (c1 === c2) continue;
+    if (ignoreCase) {
+      const u1 = javaCharToUpperCase(c1);
+      const u2 = javaCharToUpperCase(c2);
+      if (u1 === u2) continue;
+      if (javaCharToLowerCase(u1) === javaCharToLowerCase(u2)) continue;
+    }
+    return false;
+  }
+  return true;
+}
+
+/**
  * Boolean.valueOf(String) as Boolean.parseBoolean reads it: true only for "true" in any case
  * ((s != null) && s.equalsIgnoreCase("true")); null and everything else is false. The boxed Boolean is
  * the boolean itself here (ADL only unboxes it).

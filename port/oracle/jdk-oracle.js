@@ -29,6 +29,7 @@ var JRandom = Java.type("java.util.Random");
 var JBoolean = Java.type("java.lang.Boolean");
 var URISyntaxException = Java.type("java.net.URISyntaxException");
 var LongOps = Java.type("portoracle.LongOps");
+var MathOps = Java.type("portoracle.MathOps");
 
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
 function uriParts(u) {
@@ -81,6 +82,7 @@ var M = {
   charAt: m("charAt", [INT]), trim: m("trim", []),
   toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
   getBytes: m("getBytes", [STR]), lastIndexOf: m("lastIndexOf", [STR]),
+  concat: m("concat", [STR]), regionMatches: m("regionMatches", [Java.type("boolean").class, INT, STR, INT, INT]), hashCode: m("hashCode", []),
 };
 var Character = Java.type("java.lang.Character");
 
@@ -280,6 +282,26 @@ function run(c) {
     case "fileSeparator": return String(java.io.File.separator);
     case "long": return String(LongOps.apply(c.op, c.a, c.b));
     case "calendarMax": return LongOps.calendarMax(c.y, c.m, c.d, c.field);
+    case "logBits": return String(MathOps.logBits(c.s));
+    case "digitCountRuns": return String(MathOps.digitCountRuns(c.from, c.to));
+    case "concat": return String(call(M.concat, recv(c.a), str(c.b)));
+    case "regionMatches": {
+      var I = java.lang.Integer;
+      return call(M.regionMatches, recv(c.s), java.lang.Boolean.valueOf(c.ignoreCase), I.valueOf(c.to), str(c.other), I.valueOf(c.oo), I.valueOf(c.len));
+    }
+    case "stringHash": return call(M.hashCode, recv(c.s)) | 0;
+    case "throwable": {
+      // Built by reflection, so the (String) constructor is the one called, with the message as given.
+      var K = java.lang.Class.forName(c.cls);
+      var t = c.msg === null ? K.getConstructor().newInstance() : K.getConstructor(Java.to([STR], "java.lang.Class[]")).newInstance(Java.to([c.msg], "java.lang.Object[]"));
+      var chain = [];
+      for (var sc = K.getSuperclass(); sc !== null; sc = sc.getSuperclass()) {
+        chain.push(String(sc.getSimpleName()));
+        if (String(sc.getName()) === "java.lang.Throwable") break;
+      }
+      var tm = t.getMessage();
+      return { str: String(t.toString()), msg: tm === null ? null : String(tm), chain: chain };
+    }
     case "random": {
       // The scrambled seed is read back by reflection, as decimal text, so a long lost on its way in shows.
       var r = new JRandom(JLong.valueOf(c.seed));

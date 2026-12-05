@@ -347,6 +347,54 @@
       "file": "src/java/calendar.ts",
       "from": "if (!(y >= 1583))",
       "to": "if (!(y > 1583))"
+    },
+    {
+      "name": "Math.log computed as log10(x) * LN10 (mathematically equal, rounded differently)",
+      "file": "src/java/math.ts",
+      "from": "  return Math.log(d);",
+      "to": "  return Math.log10(d) * Math.LN10;"
+    },
+    {
+      "name": "Math.log a hair high (1e-15), which moves FormatUtils' digit count at powers of ten",
+      "file": "src/java/math.ts",
+      "from": "  return Math.log(d);",
+      "to": "  return Math.log(d) + 1e-15;"
+    },
+    {
+      "name": "String.concat appending a null argument as \"null\" (no NullPointerException)",
+      "file": "src/java/runtime.ts",
+      "from": "export function javaConcat(s: string, t: string | null): string {\n  if (t === null) throwJava(\"NullPointerException\");\n  return s + t;",
+      "to": "export function javaConcat(s: string, t: string | null): string {\n  return s + t;"
+    },
+    {
+      "name": "String.regionMatches(ignoreCase) without the lower-case step after toUpperCase",
+      "file": "src/java/casing.ts",
+      "from": "      if (u1 === u2) continue;\n      if (javaCharToLowerCase(u1) === javaCharToLowerCase(u2)) continue;\n    }\n    return false;",
+      "to": "      if (u1 === u2) continue;\n    }\n    return false;"
+    },
+    {
+      "name": "String.regionMatches without its offset and length bounds check",
+      "file": "src/java/casing.ts",
+      "from": "  if (ooffset < 0 || toffset < 0 || toffset > s.length - len || ooffset > other.length - len) return false;\n",
+      "to": ""
+    },
+    {
+      "name": "System.currentTimeMillis answering with the wall clock instead of refusing",
+      "file": "src/java/system.ts",
+      "from": "  currentTimeMillis(): never {\n    throw new Error(",
+      "to": "  currentTimeMillis(): never {\n    if (Date.now() > 0) return Date.now() as never;\n    throw new Error("
+    },
+    {
+      "name": "Throwable: an empty message read as no message (toString without \": \", getMessage null)",
+      "file": "src/java/runtime.ts",
+      "from": "    this.javaMessage = message;",
+      "to": "    this.javaMessage = message === \"\" ? null : message;"
+    },
+    {
+      "name": "InternalError directly under Error (VirtualMachineError left out)",
+      "file": "src/java/runtime.ts",
+      "from": "  VirtualMachineError: \"Error\",\n  InternalError: \"VirtualMachineError\",",
+      "to": "  InternalError: \"Error\","
     }
   ],
   "equivalent": []

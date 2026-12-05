@@ -51,4 +51,12 @@ export const System = {
   getProperty(name: string): string | null {
     return name === "line.separator" ? lineSeparator : (properties.get(name) ?? null);
   },
+  /**
+   * Refused. Joda's DateTimeUtils.currentTimeMillis() is in the slice, but only paths that take "now" for
+   * a null instant reach it, and DateTimeValidator never passes one (docs/design/joda-slice.md section 8).
+   * A result that depended on the time it runs could not equal a recording, so reaching this is an error.
+   */
+  currentTimeMillis(): never {
+    throw new Error("System.currentTimeMillis is not supported by the port: no path the Test Suite runs takes the current time");
+  },
 };

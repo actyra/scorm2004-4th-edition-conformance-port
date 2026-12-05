@@ -99,7 +99,13 @@ export type JdkCase =
   /** One long instruction on the JVM (portoracle.LongOps); operands and result as decimal text. */
   | { fn: "long"; op: LongOp; a: string; b: string }
   /** new GregorianCalendar(y, m, d).getActualMaximum(field). */
-  | { fn: "calendarMax"; y: number; m: number; d: number; field: number };
+  | { fn: "calendarMax"; y: number; m: number; d: number; field: number }
+  | { fn: "logBits"; s: string }
+  | { fn: "digitCountRuns"; from: number; to: number }
+  | { fn: "concat"; a: string; b: string | null }
+  | { fn: "regionMatches"; s: string; ignoreCase: boolean; to: number; other: string | null; oo: number; len: number }
+  | { fn: "stringHash"; s: string }
+  | { fn: "throwable"; cls: string; msg: string | null };
 
 export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i";
 
@@ -346,6 +352,54 @@ function* cases(): Generator<JdkCase> {
     [1583, 0, 1], [1600, 1, 1], [1700, 1, 1], [1800, 1, 1], [1900, 1, 1], [2000, 1, 1], [2100, 1, 1], [2400, 1, 1], [9999, 11, 1], [100000, 1, 1]] as [number, number, number][]) {
     yield { fn: "calendarMax", y, m, d, field: 5 };
   }
+  // Added for the Joda singles (phase1/joda-jdk2), after every earlier case.
+  // Math.log: LOG_10 itself, then every int from 9700 to 10300, where V8's and HotSpot's logs are measured
+  // to differ by one ulp on some arguments (each such case is listed in known-divergences.json).
+  yield { fn: "logBits", s: "10.0" };
+  for (let v = 9700; v <= 10300; v++) yield { fn: "logBits", s: `${v}.0` };
+  // FormatUtils' digit count for every int within 10000 of each power of ten the int range has, the only
+  // places a one-ulp difference in the log can change it, and the top of the int range.
+  for (let k = 4; k <= 9; k++) {
+    const p = 10 ** k;
+    yield { fn: "digitCountRuns", from: Math.max(10000, p - 10000), to: Math.min(2147483647, p + 10000) };
+  }
+  yield { fn: "digitCountRuns", from: 2147473647, to: 2147483647 };
+  // String.concat (FormatUtils.createErrorMessage appends "...").
+  for (const [a, b] of [["", ""], ["abc", ""], ["", "..."], ["2005-07-04T12:30:45.123+05:30 and more text here", "..."], ["x", null]] as [string, string | null][]) yield { fn: "concat", a, b };
+  // String.regionMatches(ignoreCase, ...) (DateTimeFormatterBuilder.StringLiteral.parseInto): ASCII and
+  // non-ASCII case pairs (dotted and dotless i, sharp s, final and capital sigma, Kelvin sign, Turkish
+  // and Georgian letters), offsets and lengths at and past the bounds, negative ones, and a null other.
+  const RM: [string, number, string | null, number, number][] = [
+    ["Hello", 0, "hello", 0, 5], ["Hello", 0, "HELLO", 0, 5], ["Hello", 1, "ELL", 0, 3], ["Hello", 1, "ELLO!", 0, 5],
+    ["T", 0, "t", 0, 1], ["Z", 0, "z", 0, 1], ["x", 0, "Y", 0, 1], ["\u0130", 0, "i", 0, 1], ["\u0131", 0, "I", 0, 1], ["\u0130", 0, "\u0131", 0, 1],
+    ["\u00df", 0, "SS", 0, 1], ["\u00df", 0, "\u1e9e", 0, 1], ["\u03c2", 0, "\u03a3", 0, 1], ["\u03c3", 0, "\u03c2", 0, 1], ["\u212a", 0, "k", 0, 1], ["\u212a", 0, "K", 0, 1],
+    ["\u01c5", 0, "\u01c6", 0, 1], ["\u01c5", 0, "\u01c4", 0, 1], ["\u10a0", 0, "\u2d00", 0, 1], ["\u00b5", 0, "\u039c", 0, 1], ["\ud801\udc00", 0, "\ud801\udc28", 0, 2],
+    ["abc", 0, "abc", 0, 0], ["abc", 3, "", 0, 0], ["abc", 4, "", 0, 0], ["abc", -1, "abc", 0, 1], ["abc", 0, "abc", -1, 1], ["abc", 0, "abc", 0, -1], ["abc", 5, "abc", 0, -3],
+    ["abc", 0, "abc", 0, 4], ["abc", 2, "c", 0, 1], ["abc", 0, "abc", 0, 2147483647], ["abc", 0, "abc", 0, -2147483648], ["abc", 2147483647, "abc", 0, 1], ["abc", 0, null, 0, 1],
+  ];
+  for (const [s, to, other, oo, len] of RM) {
+    const u = (x: string): string => x.replace(/\\u([0-9a-f]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
+    for (const ignoreCase of [true, false]) yield { fn: "regionMatches", s: u(s), ignoreCase, to, other: other === null ? null : u(other), oo, len };
+  }
+  // String.hashCode (UnsupportedDurationField.hashCode hashes the type's name): Joda's field and duration
+  // type names, the empty string, long strings that overflow, non-ASCII and a surrogate pair.
+  for (const s of ["", "a", "eras", "centuries", "weekyears", "years", "months", "weeks", "days", "halfdays", "hours", "minutes", "seconds", "millis",
+    "era", "yearOfEra", "centuryOfEra", "yearOfCentury", "year", "dayOfYear", "monthOfYear", "dayOfMonth", "weekyearOfCentury", "weekyear", "weekOfWeekyear", "dayOfWeek",
+    "halfdayOfDay", "hourOfHalfday", "clockhourOfHalfday", "clockhourOfDay", "hourOfDay", "minuteOfDay", "minuteOfHour", "secondOfDay", "secondOfMinute", "millisOfDay", "millisOfSecond",
+    "The quick brown fox jumps over the lazy dog, again and again and again", "\u00e9t\u00e9", "\ud801\udc00x", "\uffff\uffff\uffff\uffff\uffff\uffff\uffff"]) {
+    yield { fn: "stringHash", s: s.replace(/\\u([0-9a-f]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16))) };
+  }
+  // Throwable.toString(), getMessage() and the superclass chain of every exception class runtime.ts
+  // models that has a (String) constructor, plus UnsupportedOperationException (Joda's unsupported
+  // fields), each built with no message (msg null: the no-argument constructor), an empty one and text.
+  // MissingResourceException, PatternSyntaxException and URISyntaxException have no (String)
+  // constructor and are left out.
+  const THROWABLES = ["java.lang.Exception", "java.lang.Error", "java.lang.InternalError", "java.lang.RuntimeException", "java.lang.IllegalArgumentException",
+    "java.lang.NumberFormatException", "java.lang.IllegalStateException", "java.lang.IndexOutOfBoundsException", "java.lang.ArrayIndexOutOfBoundsException",
+    "java.lang.StringIndexOutOfBoundsException", "java.util.NoSuchElementException", "java.lang.NullPointerException", "java.lang.ArithmeticException",
+    "java.lang.ClassCastException", "java.lang.SecurityException", "java.lang.CloneNotSupportedException", "java.lang.InterruptedException",
+    "java.io.IOException", "java.io.FileNotFoundException", "java.io.UnsupportedEncodingException", "java.lang.UnsupportedOperationException"];
+  for (const cls of THROWABLES) for (const msg of [null, "", "years field is unsupported"]) yield { fn: "throwable", cls, msg };
 }
 
 export function buildCases(): JdkCase[] {
