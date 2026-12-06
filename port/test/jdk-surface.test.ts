@@ -120,14 +120,24 @@ test("every translated Joda exception class has the jar's superclass and package
   assert.deepEqual(checked, ["org.joda.time.IllegalFieldValueException"]);
 });
 
-test("the Joda gate sees a class split across pull requests, by its member tags", () => {
-  // StandardDateTimeFieldType has every reached member but getField(Chronology), which comes with the
-  // chronologies: member tags only, no unit tag. The gate must still check it.
-  const id = "java:org.joda.time.DateTimeFieldType$StandardDateTimeFieldType";
+test("the Joda gate sees every class by its member tags, and no class of the slice is left split", () => {
+  // While the cycle was translated in batches, a class could be split across pull requests: member tags
+  // only, no unit tag (translation-conventions.md section 2), and the gate above read it by those tags.
+  // phase1/joda-core translated the last members, StandardDateTimeFieldType.getField among them: every
+  // class with a member tag now has its unit tag and every member the slice reaches for it.
   const tagged = jodaTagged();
-  const reached = slice.classes["org.joda.time.DateTimeFieldType$StandardDateTimeFieldType"].members;
-  assert.deepEqual(tagged.get(id)?.sort(), reached.filter((k) => !k.startsWith("getField(")).sort());
-  assert.ok(!measure(loadLedger()).unitsStarted.has(id), "a split class has no unit tag");
+  const started = measure(loadLedger()).unitsStarted;
+  const split: string[] = [];
+  for (const [id, keys] of tagged) {
+    const cls = id.slice("java:".length);
+    const reached = slice.classes[cls]?.members ?? [];
+    const missing = reached.filter((k) => !keys.includes(k));
+    if (!started.has(id) || missing.length > 0) split.push(`${cls}: unit tag ${started.has(id)}, ${missing.length} reached members untagged`);
+  }
+  assert.deepEqual(split, []);
+  assert.ok(tagged.size > 60, `the Joda classes were read (${tagged.size})`);
+  const last = "org.joda.time.DateTimeFieldType$StandardDateTimeFieldType";
+  assert.ok(tagged.get(`java:${last}`)!.some((k) => k.startsWith("getField(")), "the last split member is tagged");
 });
 
 test("the Joda gate reads JDK references member by member, so a split class is held to its translated members", () => {
@@ -147,16 +157,22 @@ test("the Joda gate reads JDK references member by member, so a split class is h
   assert.deepEqual([...all].sort(), [...whole].sort());
 });
 
-test("the Joda gate names what a class still needs: Composite lacks the List shims, FormatUtils nothing", () => {
-  // Until a Joda class is translated the gate above runs over nothing, so it is checked here on real
-  // classes. FormatUtils' last two gaps, Math.log and String.concat, have oracle evidence now
-  // (phase1/joda-jdk2); DateTimeFormatterBuilder$Composite's collection calls land with the class itself,
-  // whose replay is their evidence.
+test("the Joda gate names what a class still needs: FormatUtils nothing, Composite a withheld List shim", () => {
+  // Every Joda class is translated now, so the gate above passes; this shows it would still name a gap. FormatUtils'
+  // last two gaps, Math.log and String.concat, got oracle evidence in phase1/joda-jdk2. DateTimeFormatterBuilder$Composite's
+  // collection calls came with the class (phase1/joda-core); withholding one of their entries must make the gate
+  // name exactly that member for exactly that class.
   assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.FormatUtils"]), []);
-  assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.DateTimeFormatterBuilder$Composite"]).sort(), [
-    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/ArrayList.<init>:()V",
-    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/List.add:(Ljava/lang/Object;)Z",
-    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/List.get:(I)Ljava/lang/Object;",
-    "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: java/util/List.size:()I",
-  ]);
+  const key = "java/util/List.size:()I";
+  const saved = shims[key];
+  assert.ok(saved !== undefined, key + " is in ledger/jdk-shims.json");
+  delete shims[key];
+  try {
+    assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.DateTimeFormatterBuilder$Composite"]), [
+      "java:org.joda.time.format.DateTimeFormatterBuilder$Composite: " + key,
+    ]);
+  } finally {
+    shims[key] = saved;
+  }
+  assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.DateTimeFormatterBuilder$Composite"]), []);
 });

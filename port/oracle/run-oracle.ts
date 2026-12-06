@@ -26,7 +26,7 @@ const SUITE = resolve(PORT, "../legacy/extracted/PrimaryVolumePath/ADL/SCORM_200
 const JAVA8 = process.env.JAVA8_HOME ?? "C:\\Program Files\\Java\\jre1.8.0_491";
 const JAVAC = process.env.JAVAC ?? "javac";
 
-const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js" };
+const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js", zones: "jdk-zones.js" };
 
 function run(cmd: string, args: string[], env?: NodeJS.ProcessEnv): void {
   const r = spawnSync(cmd, args, { stdio: "inherit", env: env ?? process.env, maxBuffer: 1 << 30 });

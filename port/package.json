@@ -1,6 +1,6 @@
 {
   "name": "scorm2004-4th-edition-conformance",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "private": true,
   "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
   "type": "module",
@@ -25,7 +25,8 @@
     "joda-loaded": "node --experimental-strip-types --no-warnings scripts/joda-loaded.ts",
     "chardata": "node --experimental-strip-types --no-warnings scripts/gen-chardata.ts",
     "divergences": "node --experimental-strip-types --no-warnings scripts/list-divergences.ts",
-    "joda-member-order": "node --experimental-strip-types --no-warnings scripts/joda-member-order.ts"
+    "joda-member-order": "node --experimental-strip-types --no-warnings scripts/joda-member-order.ts",
+    "joda-cycle-barrel": "node --experimental-strip-types --no-warnings scripts/joda-cycle-barrel.ts"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

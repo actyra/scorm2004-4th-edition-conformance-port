@@ -19,10 +19,8 @@ import { throwJava } from "../../../../java/runtime.ts";
 import type { DateTimeField } from "../DateTimeField.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { DecoratedDateTimeField } from "./DecoratedDateTimeField.ts";
+import { DecoratedDateTimeField, FieldUtils, ScaledDurationField } from "../cycle.ts";
 import type { DividedDateTimeField } from "./DividedDateTimeField.ts";
-import { FieldUtils } from "./FieldUtils.ts";
-import { ScaledDurationField } from "./ScaledDurationField.ts";
 
 export class RemainderDateTimeField extends DecoratedDateTimeField {
   static override readonly $javaName: string = "org.joda.time.field.RemainderDateTimeField";

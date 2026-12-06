@@ -350,6 +350,61 @@ function run(c) {
       var lo2 = new java.util.Locale(str(c.lang2), str(c.country2));
       return { language: js(lo.getLanguage()), country: js(lo.getCountry()), str: js(lo.toString()), equals: lo.equals(lo2), isDefault: lo.equals(java.util.Locale.getDefault()) };
     }
+    case "dataInput": {
+      // A DataInputStream over the bytes, read op by op: z readBoolean, b readByte, ub readUnsignedByte,
+      // us readUnsignedShort, i readInt, l readLong (decimal text), utf readUTF (UTF-16 units). The values
+      // read, then what the first failing read threw, if one did; reading stops there.
+      var bytes = Java.to(c.bytes.map(function (x) { return x > 127 ? x - 256 : x; }), "byte[]");
+      var din = new java.io.DataInputStream(new java.io.ByteArrayInputStream(bytes));
+      var got = [];
+      for (var di = 0; di < c.ops.length; di++) {
+        var op = c.ops[di];
+        try {
+          if (op === "z") got.push(din.readBoolean());
+          else if (op === "b") got.push(din.readByte());
+          else if (op === "ub") got.push(din.readUnsignedByte());
+          else if (op === "us") got.push(din.readUnsignedShort());
+          else if (op === "i") got.push(din.readInt());
+          else if (op === "l") got.push(String(java.lang.Long.toString(din.readLong())));
+          else if (op === "utf") got.push(units(din.readUTF()));
+          else throw new Error("unknown dataInput op " + op);
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          got.push({ thr: String(e.toString()) });
+          break;
+        }
+      }
+      return got;
+    }
+    case "arraysBinarySearch": {
+      // Arrays.binarySearch(long[], long), the longs parsed from decimal text so none loses precision.
+      var LongArray = Java.type("long[]");
+      var sa = new LongArray(c.a.length);
+      for (var si = 0; si < c.a.length; si++) sa[si] = java.lang.Long.parseLong(c.a[si]);
+      return java.util.Arrays["binarySearch(long[],long)"](sa, java.lang.Long.parseLong(c.key)) | 0;
+    }
+    case "arraysEquals": {
+      // Arrays.equals on long[] / int[] / Object[], the overload named explicitly (null arguments).
+      var mk = function (v) {
+        if (v === null) return null;
+        var r;
+        if (c.kind === "J") {
+          r = new (Java.type("long[]"))(v.length);
+          for (var mi = 0; mi < v.length; mi++) r[mi] = java.lang.Long.parseLong(v[mi]);
+        } else if (c.kind === "I") {
+          r = new (Java.type("int[]"))(v.length);
+          for (var mj = 0; mj < v.length; mj++) r[mj] = v[mj] | 0;
+        } else {
+          r = new (Java.type("java.lang.Object[]"))(v.length);
+          for (var mk2 = 0; mk2 < v.length; mk2++) r[mk2] = v[mk2] === null ? null : new java.lang.String(v[mk2]);
+        }
+        return r;
+      };
+      var ex = mk(c.a);
+      var ey = c.same === true ? ex : mk(c.b);
+      var sig = c.kind === "J" ? "equals(long[],long[])" : c.kind === "I" ? "equals(int[],int[])" : "equals(java.lang.Object[],java.lang.Object[])";
+      return java.util.Arrays[sig](ex, ey);
+    }
     case "stringBuffer": {
       var sb;
       if (c.init === undefined) sb = new java.lang.StringBuffer();

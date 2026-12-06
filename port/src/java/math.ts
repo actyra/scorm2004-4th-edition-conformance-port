@@ -15,3 +15,22 @@
 export function javaMathLog(d: number): number {
   return Math.log(d);
 }
+
+/**
+ * java.lang.Math.abs(int): the argument negated when it is negative. Negating Integer.MIN_VALUE overflows,
+ * so Java returns Integer.MIN_VALUE itself (-2147483648), where JavaScript's Math.abs gives 2147483648.
+ * Joda-Time 1.1 reaches that case: BasicWeekyearDateTimeField.set passes Math.abs(year) to
+ * verifyValueBounds, and GJMonthOfYearDateTimeField.add(long, int) takes Math.abs of a month count that a
+ * caller can make Integer.MIN_VALUE.
+ */
+export function javaMathAbsInt(a: number): number {
+  return (a < 0 ? -a : a) | 0;
+}
+
+/**
+ * java.lang.Math.abs(long): the argument negated when it is negative, wrapped to 64 bits, so that
+ * Long.MIN_VALUE gives Long.MIN_VALUE, as in Java (GJMonthOfYearDateTimeField.add(long, long)).
+ */
+export function javaMathAbsLong(a: bigint): bigint {
+  return a < 0n ? BigInt.asIntN(64, -a) : a;
+}

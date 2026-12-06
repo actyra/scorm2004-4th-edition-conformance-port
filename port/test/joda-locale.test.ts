@@ -6,7 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import "../src/org/joda/time/chrono/GJLocaleSymbols.ts";
+import "../src/org/joda/time/cycle.ts"; // the Joda class cycle, in its order (src/org/joda/time/cycle.ts)
 import { JavaDateFormatSymbols, JavaLocale } from "../src/java/Locale.ts";
 import { diff, loadJson, replay } from "./lib/call-replay.ts";
 import type { Golden, Scenario } from "./lib/call-replay.ts";

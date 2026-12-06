@@ -55,9 +55,15 @@
  * (docs/design/joda-slice.md); a scenario reads a Joda object's state with call or get steps instead.
  * A scenario with "zone": "<tz id>" runs with that default zone: user.timezone and the JDK's default
  * TimeZone are set before the scenario's class loader is made (so Joda's DateTimeZone initializer reads
- * them) and restored after it. The id must be one the JDK knows: for an unknown id the JVM's own startup
- * falls back to a zone taken from the machine, which no scenario can reproduce. Without "zone" the
- * scenario runs in the zone run-oracle.ts pins (America/New_York).
+ * them) and restored after it. The id must be one Java 8's TimeZone.setDefaultZone can keep as the default
+ * and write to user.timezone: a JDK zone id, or a normalized custom id "GMT+hh:mm" / "GMT-hh:mm" (what it
+ * uses for a host zone it cannot map; TimeZone.getTimeZone(id).getID() gives the id back unchanged). Any
+ * other id would make setDefaultZone fall back to a zone taken from the machine, which no scenario can
+ * reproduce. Without "zone" the scenario runs in the zone run-oracle.ts pins (America/New_York).
+ * A scenario with "zone" may also give "userTimezone": "" to leave user.timezone empty, as Java 8 starts
+ * (src/java/TimeZone.ts): the default TimeZone is still the zone, and TimeZone.setDefault does not write
+ * the property, so Joda's initializer finds it empty, as on a host where nothing read the default zone
+ * before Joda's first use. No other value is accepted.
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
@@ -380,9 +386,12 @@ Java.from(TimeZone.getAvailableIDs()).forEach(function (id) { knownZones[String(
 var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };
 for (var i = 0; i < scenarios.length; i++) {
   var sc = scenarios[i];
+  if (sc.userTimezone !== undefined && sc.zone === undefined) throw new Error(sc.name + ": userTimezone needs a zone");
   if (sc.zone !== undefined) {
-    if (knownZones[sc.zone] !== true) throw new Error(sc.name + ": zone " + sc.zone + " is not a JDK zone id");
-    System.setProperty("user.timezone", sc.zone);
+    var custom = /^GMT[+-]\d\d:\d\d$/.test(sc.zone) && String(TimeZone.getTimeZone(sc.zone).getID()) === sc.zone;
+    if (knownZones[sc.zone] !== true && !custom) throw new Error(sc.name + ": zone " + sc.zone + " is neither a JDK zone id nor a normalized custom id");
+    if (sc.userTimezone !== undefined && sc.userTimezone !== "") throw new Error(sc.name + ": userTimezone may only be \"\"");
+    System.setProperty("user.timezone", sc.userTimezone !== undefined ? sc.userTimezone : sc.zone);
     TimeZone.setDefault(TimeZone.getTimeZone(sc.zone));
   }
   H.freshLoader();

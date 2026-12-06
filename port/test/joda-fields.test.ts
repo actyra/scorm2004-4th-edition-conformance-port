@@ -8,19 +8,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import "../src/org/joda/time/DurationFieldType.ts";
-import "../src/org/joda/time/DateTimeFieldType.ts";
-import "../src/org/joda/time/IllegalFieldValueException.ts";
-import "../src/org/joda/time/field/FieldUtils.ts";
-import "../src/org/joda/time/field/PreciseDurationField.ts";
-import "../src/org/joda/time/field/MillisDurationField.ts";
+import "../src/org/joda/time/cycle.ts"; // the Joda class cycle, in its order (src/org/joda/time/cycle.ts)
 import "../src/org/joda/time/field/UnsupportedDurationField.ts";
-import "../src/org/joda/time/field/ScaledDurationField.ts";
-import "../src/org/joda/time/field/PreciseDateTimeField.ts";
 import "../src/org/joda/time/field/UnsupportedDateTimeField.ts";
-import "../src/org/joda/time/field/OffsetDateTimeField.ts";
-import "../src/org/joda/time/field/DividedDateTimeField.ts";
-import "../src/org/joda/time/field/RemainderDateTimeField.ts";
-import "../src/org/joda/time/field/ZeroIsMaxDateTimeField.ts";
 import { diff, loadJson, replay } from "./lib/call-replay.ts";
 import type { Golden, Scenario } from "./lib/call-replay.ts";
 

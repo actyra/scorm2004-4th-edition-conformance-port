@@ -117,13 +117,25 @@ export type JdkCase =
   /** String.CASE_INSENSITIVE_ORDER.compare(a, b). */
   | { fn: "caseInsensitive"; a: string | null; b: string | null }
   /** new Locale(lang, country): language, country, toString, equals new Locale(lang2, country2), equals the default. */
-  | { fn: "locale"; lang: string | null; country: string; lang2: string; country2: string };
+  | { fn: "locale"; lang: string | null; country: string; lang2: string; country2: string }
+  /**
+   * A DataInputStream over bytes (0..255), read op by op (z boolean, b byte, ub unsigned byte, us unsigned
+   * short, i int, l long, utf readUTF): the values, then what the first failing read threw.
+   */
+  | { fn: "dataInput"; bytes: number[]; ops: string[] }
+  /** Arrays.binarySearch(long[] a, long key), longs as decimal text: the int result. */
+  | { fn: "arraysBinarySearch"; a: string[]; key: string }
+  /**
+   * Arrays.equals(x, y) on long[] (J, decimal text), int[] (I) or Object[] (O, distinct String objects or
+   * null), each array null or given; same: y is x itself.
+   */
+  | { fn: "arraysEquals"; kind: "J" | "I" | "O"; a: (string | number | null)[] | null; b: (string | number | null)[] | null; same?: boolean };
 
 /** A HashMap key: a string, null, or {o: n}, the n-th fresh java.lang.Object of the case (identity). */
 export type HashMapKey = string | null | { o: number };
 export type HashMapOp = ["put", HashMapKey, string] | ["get", HashMapKey];
 
-export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i";
+export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i" | "abs";
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
 export const REGEXES: readonly string[] = [
@@ -459,6 +471,56 @@ function* cases(): Generator<JdkCase> {
     ["he", "IL", "iw", "IL"], ["yi", "", "ji", ""], ["id", "ID", "in", "ID"], ["\\u00c9N", "US", "\\u00e9n", "US"], [null, "US", "en", "US"],
   ];
   for (const [lang, country, lang2, country2] of LOCALES) yield { fn: "locale", lang: u(lang), country: u(country)!, lang2: u(lang2)!, country2: u(country2)! };
+  // DataInputStream, as Joda's zone data reader uses it. A modified-UTF-8 string is its two-byte length
+  // then its bytes.
+  const utf = (...b: number[]) => [b.length >> 8, b.length & 0xff, ...b];
+  const DATA: [number[], string[]][] = [
+    // Every read at its edges, in one stream.
+    [[0x00, 0x01, 0x02, 0x7f, 0x80, 0xff, 0x00, 0xff, 0xff, 0x01, 0x02, 0x80, 0, 0, 0, 0xff, 0xff, 0xff, 0xfe, 0x80, 0, 0, 0, 0, 0, 0, 0, 0x7f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0, 0, 0, 0, 1],
+      ["z", "z", "z", "b", "b", "ub", "ub", "us", "us", "i", "i", "l", "l", "l"]],
+    // The stream ends before each read is complete.
+    [[], ["z"]], [[], ["b"]], [[], ["ub"]], [[0x12], ["us"]], [[1, 2, 3], ["i"]], [[1, 2, 3, 4, 5, 6, 7], ["l"]],
+    [[0x00], ["utf"]], [[0x00, 0x05, 0x61, 0x62, 0x63], ["utf"]], [[0x01, 0x02], ["ub", "ub", "ub"]],
+    // Modified UTF-8 that decodes.
+    [utf(), ["utf"]], [utf(0x61, 0x62, 0x63), ["utf"]], [utf(0xc3, 0xa9), ["utf"]], [utf(0xe2, 0x82, 0xac), ["utf"]],
+    [utf(0xc0, 0x80), ["utf"]], [utf(0x00), ["utf"]], [utf(0xed, 0xa0, 0x80, 0xed, 0xb0, 0x80), ["utf"]],
+    [utf(0x61, 0xc3, 0xa9, 0x62, 0xe2, 0x82, 0xac, 0x63), ["utf"]], [utf(0xc3, 0xa9, 0x61), ["utf"]],
+    [utf(0xdf, 0xbf, 0xef, 0xbf, 0xbf, 0x7f), ["utf"]],
+    [[...utf(0x41, 0x2f, 0x42), ...utf(0x55, 0x54, 0x43), 0x01, 0x02], ["utf", "utf", "us"]],
+    // Modified UTF-8 that does not.
+    [utf(0xc3, 0x41), ["utf"]], [utf(0xe2, 0x41, 0xac), ["utf"]], [utf(0xe2, 0x82, 0x41), ["utf"]], [utf(0xc3), ["utf"]],
+    [utf(0xe2, 0x82), ["utf"]], [utf(0x80), ["utf"]], [utf(0xf0, 0x9f, 0x98, 0x80), ["utf"]], [utf(0x61, 0x80), ["utf"]],
+    [utf(0x61, 0xb0, 0x62), ["utf"]], [utf(0x61, 0xc3, 0xa9, 0xff), ["utf"]],
+  ];
+  for (const [bytes, ops] of DATA) yield { fn: "dataInput", bytes, ops };
+
+  // Arrays, as DateTimeZoneBuilder$PrecalculatedZone uses them: binarySearch over sorted transitions (keys
+  // found, between, before the first, after the last, at the long extremes; empty, one, even and odd
+  // lengths; duplicates), and equals on each array kind.
+  const MIN = "-9223372036854775808";
+  const MAX = "9223372036854775807";
+  const SORTED: string[][] = [[], ["5"], ["-10", "0", "10", "20"], ["-10", "0", "10", "20", "30"], [MIN, "-1", "0", "1", MAX], ["1", "1", "1"], ["-1830383032000", "1000", "2000000000000"]];
+  for (const a of SORTED) {
+    const keys = new Set<string>([MIN, MAX, "0", "-11", "-10", "-5", "5", "10", "15", "20", "25", "30", "31", "1", "-1830383032000", "-1830383031999", "2000000000001"]);
+    for (const key of keys) yield { fn: "arraysBinarySearch", a, key };
+  }
+  const EQ: [JdkCase & { fn: "arraysEquals" }][] = [];
+  for (const [kind, x, y] of [
+    ["J", ["1", MIN, MAX], ["1", MIN, MAX]], ["J", ["1", "2"], ["1", "3"]], ["J", ["1"], ["1", "2"]], ["J", [], []],
+    ["I", [1, -2147483648, 2147483647], [1, -2147483648, 2147483647]], ["I", [1, 2], [2, 1]], ["I", [1, 2, 3], [1, 2]], ["I", [], []],
+    ["O", ["EST", null, "EDT"], ["EST", null, "EDT"]], ["O", ["EST", null], ["EST", "EDT"]], ["O", [null], [null]], ["O", ["a"], ["A"]], ["O", ["a", "b"], ["a"]],
+  ] as ["J" | "I" | "O", (string | number | null)[], (string | number | null)[]][]) {
+    EQ.push([{ fn: "arraysEquals", kind, a: x, b: y }]);
+  }
+  for (const kind of ["J", "I", "O"] as const) {
+    const one = kind === "I" ? [7] : ["7"];
+    EQ.push([{ fn: "arraysEquals", kind, a: null, b: null }], [{ fn: "arraysEquals", kind, a: null, b: one }], [{ fn: "arraysEquals", kind, a: one, b: null }], [{ fn: "arraysEquals", kind, a: one, b: null, same: true }]);
+  }
+  for (const [c] of EQ) yield c;
+  // Added for phase1/joda-core, after every earlier case: Math.abs(long) at the long edges (Joda's
+  // BaseGJChronology checks a year's magnitude with it). Long.MIN_VALUE has no positive counterpart and
+  // stays negative.
+  for (const a of edges) yield { fn: "long", op: "abs", a, b: "0" };
 }
 
 export function buildCases(): JdkCase[] {

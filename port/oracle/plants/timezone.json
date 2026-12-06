@@ -1,0 +1,94 @@
+{
+  "plants": [
+    {
+      "name": "TimeZoneNames: a name edited by hand",
+      "file": "src/java/TimeZoneNames.ts",
+      "from": "[\"Asia/Famagusta\", \"GMT+02:00\"],",
+      "to": "[\"Asia/Famagusta\", \"GMT+03:00\"],"
+    },
+    {
+      "name": "jdk-zone-names: ids Joda resolves are not filtered out",
+      "file": "scripts/jdk-zone-names.ts",
+      "from": " && !joda.has(id.toLowerCase()));",
+      "to": ");"
+    },
+    {
+      "name": "jdk-zone-names: ZoneInfoMap ids compared case-sensitively",
+      "file": "scripts/jdk-zone-names.ts",
+      "from": "const joda = new Set(jodaIds().map((s) => s.toLowerCase()));\n  return",
+      "to": "const joda = new Set(jodaIds());\n  return"
+    },
+    {
+      "name": "jdk-zone-names: getConvertedId's ids not filtered out",
+      "file": "scripts/jdk-zone-names.ts",
+      "from": "id !== \"UTC\" && !CONVERTED_IDS.includes(id) &&",
+      "to": "id !== \"UTC\" &&"
+    },
+    {
+      "name": "TimeZone: a custom id with one-digit hours accepted",
+      "file": "src/java/TimeZone.ts",
+      "from": "const CUSTOM_ID = /^GMT[+-](?!00:00$)\\d\\d:\\d\\d$/;",
+      "to": "const CUSTOM_ID = /^GMT[+-](?!00:00$)\\d?\\d:\\d\\d$/;"
+    },
+    {
+      "name": "TimeZone: any id answers with itself",
+      "file": "src/java/TimeZone.ts",
+      "from": "    throw new Error(`TimeZone.getDisplayName is not supported by the port for ${this.id}: Joda resolves it, or it is not a JDK zone id`);",
+      "to": "    return this.id;"
+    },
+    {
+      "name": "TimeZone: a zero-offset custom id accepted",
+      "file": "src/java/TimeZone.ts",
+      "from": "const CUSTOM_ID = /^GMT[+-](?!00:00$)\\d\\d:\\d\\d$/;",
+      "to": "const CUSTOM_ID = /^GMT[+-]\\d\\d:\\d\\d$/;"
+    },
+    {
+      "name": "TimeZone: getDefault returns the kept zone itself, not a clone",
+      "file": "src/java/TimeZone.ts",
+      "from": "    return new JavaTimeZone(JavaTimeZone.getDefaultRef().id);",
+      "to": "    return JavaTimeZone.getDefaultRef();"
+    },
+    {
+      "name": "TimeZone: the derived id is not written back to user.timezone",
+      "file": "src/java/TimeZone.ts",
+      "from": "    setSystemProperty(\"user.timezone\", zoneID);\n",
+      "to": ""
+    },
+    {
+      "name": "TimeZone: the host's zone wins over a set user.timezone",
+      "file": "src/java/TimeZone.ts",
+      "from": "    if (zoneID === null || zoneID === \"\") {",
+      "to": "    if (zoneID === null || zoneID === \"\" || hostZone !== null) {"
+    },
+    {
+      "name": "TimeZone: an empty user.timezone is taken as a zone id",
+      "file": "src/java/TimeZone.ts",
+      "from": "    if (zoneID === null || zoneID === \"\") {",
+      "to": "    if (zoneID === null) {"
+    },
+    {
+      "name": "TimeZone: the derived zone is not kept",
+      "file": "src/java/TimeZone.ts",
+      "from": "    JavaTimeZone.defaultTimeZone = tz;\n",
+      "to": ""
+    },
+    {
+      "name": "TimeZone: setDefault does nothing",
+      "file": "src/java/TimeZone.ts",
+      "from": "  static setDefault(zone: JavaTimeZone | null): void {\n    JavaTimeZone.defaultTimeZone = zone;",
+      "to": "  static setDefault(zone: JavaTimeZone | null): void {\n    void zone;"
+    },
+    {
+      "name": "System: user.timezone starts unset instead of empty",
+      "file": "src/java/system.ts",
+      "from": "const properties = new Map<string, string>([[\"user.timezone\", \"\"]]);",
+      "to": "const properties = new Map<string, string>();"
+    },
+    {
+      "name": "GregorianCalendar: the constructor does not read the default zone",
+      "file": "src/java/calendar.ts",
+      "from": "    JavaTimeZone.getDefaultRef(); // Calendar(): super(TimeZone.getDefaultRef(), ...)\n",
+      "to": ""
+    }
+  ]
+}

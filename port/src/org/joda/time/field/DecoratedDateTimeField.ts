@@ -11,7 +11,7 @@ import { throwJava } from "../../../../java/runtime.ts";
 import type { DateTimeField } from "../DateTimeField.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { BaseDateTimeField } from "./BaseDateTimeField.ts";
+import { BaseDateTimeField } from "../cycle.ts";
 
 export abstract class DecoratedDateTimeField extends BaseDateTimeField {
   static override readonly $javaName: string = "org.joda.time.field.DecoratedDateTimeField";

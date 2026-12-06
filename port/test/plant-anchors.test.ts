@@ -39,8 +39,12 @@ for (const f of files) {
         problems.push(`${p.name}: ${p.file} does not exist`);
         continue;
       }
-      const n = fs.readFileSync(target, "utf8").split(p.from).length - 1;
-      if (n !== 1) problems.push(`${p.name}: occurs ${n} times in ${p.file}`);
+      const text = fs.readFileSync(target, "utf8");
+      const n = text.split(p.from).length - 1;
+      // A working copy saved with CRLF (the repository is LF, .gitattributes) misses every multi-line
+      // anchor; say so instead of reporting the anchors as gone (phase1/joda-core: 25 at once).
+      const crlf = n === 0 && p.from.includes("\n") && text.includes("\r\n") ? ` (${p.file} has CRLF line endings; the repository's are LF)` : "";
+      if (n !== 1) problems.push(`${p.name}: occurs ${n} times in ${p.file}${crlf}`);
     }
     assert.deepEqual(problems, []);
   });

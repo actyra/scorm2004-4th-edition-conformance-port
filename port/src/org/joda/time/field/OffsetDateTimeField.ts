@@ -12,8 +12,7 @@ import { throwJava } from "../../../../java/runtime.ts";
 import type { DateTimeField } from "../DateTimeField.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { DecoratedDateTimeField } from "./DecoratedDateTimeField.ts";
-import { FieldUtils } from "./FieldUtils.ts";
+import { DecoratedDateTimeField, FieldUtils } from "../cycle.ts";
 
 const INT_MIN = -2147483648;
 const INT_MAX = 2147483647;

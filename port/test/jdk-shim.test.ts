@@ -18,17 +18,21 @@ import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/ja
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
 import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
-import { JavaFile } from "../src/java/io.ts";
+import { JavaByteInputStream, JavaDataInputStream, JavaFile } from "../src/java/io.ts";
 import { JavaGregorianCalendar } from "../src/java/calendar.ts";
-import { javaMathLog } from "../src/java/math.ts";
-import { JavaHashMap } from "../src/java/collections.ts";
+import { javaMathAbsLong, javaMathLog } from "../src/java/math.ts";
+import { JavaArrays, JavaHashMap } from "../src/java/collections.ts";
 import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
 import type { HashMapKey } from "../oracle/jdk-cases.ts";
 import { JavaException, javaConcat, javaIdentityHashCode, javaObjectHashCode, javaSuperclassName } from "../src/java/runtime.ts";
 import { javaCaseInsensitiveCompare, javaRegionMatches } from "../src/java/casing.ts";
 import { JavaDateFormatSymbols, JavaLocale } from "../src/java/Locale.ts";
 import { javaHashCode } from "../src/java/Hashtable.ts";
-import { System as JavaSystem } from "../src/java/system.ts";
+import { System as JavaSystem, setSystemProperty } from "../src/java/system.ts";
+
+// The jdk oracle's JVM runs with -Duser.timezone=America/New_York (oracle/run-oracle.ts), so its default zone
+// comes from the property. GregorianCalendar's constructor reads the default zone (src/java/calendar.ts).
+setSystemProperty("user.timezone", "America/New_York");
 
 /** MathOps.digitCountRuns on the port's side: FormatUtils' expression with javaMathLog, as runs. */
 function digitCountRuns(from: number, to: number): string {
@@ -66,6 +70,7 @@ function longOp(op: LongOp, a: bigint, b: bigint): string {
     case "ushr": return String(javaLongUshr(a, n));
     case "cmp": return String(a < b ? -1 : a === b ? 0 : 1);
     case "l2i": return String(javaLongToInt(a));
+    case "abs": return String(javaMathAbsLong(a));
   }
 }
 
@@ -214,6 +219,41 @@ function run(c: JdkCase): unknown {
       const hs: number[] = [];
       for (let i = 0; i < 2 * c.n; i++) hs.push(javaObjectHashCode({}));
       return hs;
+    }
+    case "dataInput": {
+      const din = JavaDataInputStream.new$O(new JavaByteInputStream(Uint8Array.from(c.bytes)));
+      const got: unknown[] = [];
+      for (const op of c.ops) {
+        try {
+          if (op === "z") got.push(din.readBoolean());
+          else if (op === "b") got.push(din.readByte());
+          else if (op === "ub") got.push(din.readUnsignedByte());
+          else if (op === "us") got.push(din.readUnsignedShort());
+          else if (op === "i") got.push(din.readInt());
+          else if (op === "l") got.push(din.readLong().toString());
+          else if (op === "utf") got.push(units(din.readUTF()));
+          else throw new Error(`unknown dataInput op ${op}`);
+        } catch (e) {
+          if (!(e instanceof JavaException)) throw e;
+          got.push({ thr: e.toString() });
+          break;
+        }
+      }
+      return got;
+    }
+    case "arraysBinarySearch":
+      return JavaArrays.binarySearch$AJJ(c.a.map((x) => BigInt(x)), BigInt(c.key));
+    case "arraysEquals": {
+      const mk = (v: (string | number | null)[] | null): unknown[] | null => {
+        if (v === null) return null;
+        if (c.kind === "J") return v.map((x) => BigInt(x as string));
+        return [...v];
+      };
+      const x = mk(c.a);
+      const y = c.same === true ? x : mk(c.b);
+      if (c.kind === "J") return JavaArrays.equals$AJAJ(x as bigint[] | null, y as bigint[] | null);
+      if (c.kind === "I") return JavaArrays.equals$AIAI(x as number[] | null, y as number[] | null);
+      return JavaArrays.equals$AOAO(x, y);
     }
     case "stringBuffer": {
       const sb = c.init === undefined ? JavaStringBuffer.new$() : JavaStringBuffer.new$S(c.init);

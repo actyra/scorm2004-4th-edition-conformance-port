@@ -15,8 +15,10 @@ import { AuditorIndicator } from "../src/org/adl/testsuite/util/AuditorIndicator
 import { VersionHandler } from "../src/org/adl/testsuite/util/VersionHandler.ts";
 import { DebugIndicator } from "../src/org/adl/util/debug/DebugIndicator.ts";
 import { ADLTOC } from "../src/org/adl/sequencer/ADLTOC.ts";
-import { setSystemOut } from "../src/java/system.ts";
+import { setSystemOut, setSystemProperty } from "../src/java/system.ts";
 import { reinitializeClasses } from "../src/java/classes.ts";
+import { JavaTimeZone } from "../src/java/TimeZone.ts";
+import { DateTimeZone, ISOChronology } from "../src/org/joda/time/cycle.ts";
 
 test("VersionHandler reads AuditorIndicator.ON at its first use, not when its module loads", () => {
   AuditorIndicator.ON = true;
@@ -24,6 +26,38 @@ test("VersionHandler reads AuditorIndicator.ON at its first use, not when its mo
   AuditorIndicator.ON = false;
   assert.equal(VersionHandler.getJarVersion(), "Auditor Test");
 });
+
+// Joda's DateTimeZone takes its default zone from user.timezone in its static initializer, which runs once.
+// The values are the original's: oracle/golden/joda-zone.json, "default zone: Europe/London" (getID gives
+// "Europe/London") and "default zone: Asia/Tokyo" ("Asia/Tokyo"). An embedder sets the property after the
+// modules load, so loading the Joda cycle must not run the initializer, and a second value set after the
+// first use must not change the default.
+test("DateTimeZone reads user.timezone at its first use, not when its module loads", () => {
+  setSystemProperty("user.timezone", "Europe/London");
+  assert.equal(DateTimeZone.getDefault()!.getID(), "Europe/London");
+  setSystemProperty("user.timezone", "Asia/Tokyo");
+  assert.equal(DateTimeZone.getDefault()!.getID(), "Europe/London");
+});
+
+// Each static member of DateTimeZone that initializes the class, and one first use through another class
+// (ISOChronology.getInstance() asks DateTimeZone for the default zone), after a fresh class loader.
+const ZONE_FIRST_USES: [string, () => unknown][] = [
+  ["the UTC field", () => DateTimeZone.UTC],
+  ["getDefault", () => DateTimeZone.getDefault()],
+  ["forID", () => DateTimeZone.forID("UTC")],
+  ["forOffsetMillis", () => DateTimeZone.forOffsetMillis(0)],
+  ["forTimeZone", () => DateTimeZone.forTimeZone(JavaTimeZone.getDefault())],
+  ["ISOChronology.getInstance", () => ISOChronology.getInstance$()],
+];
+for (const [name, use] of ZONE_FIRST_USES) {
+  test(`DateTimeZone first used by ${name} reads user.timezone then`, () => {
+    reinitializeClasses();
+    setSystemProperty("user.timezone", "Europe/London");
+    use();
+    setSystemProperty("user.timezone", "Asia/Tokyo");
+    assert.equal(DateTimeZone.getDefault()!.getID(), "Europe/London");
+  });
+}
 
 // Each static method and new$ as the first use, called directly as other translated code would call it
 // (the replay cannot show this: it initializes a class as soon as a step names it, as the oracle's

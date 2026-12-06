@@ -44,6 +44,8 @@ export interface Scenario {
   steps: Step[];
   /** Default zone (oracle/call-oracle.js header); a JDK zone id. */
   zone?: string;
+  /** user.timezone when it is not the zone's id: only "", as Java 8 starts (oracle/call-oracle.js header). */
+  userTimezone?: "";
 }
 
 const S = "Ljava/lang/String;";

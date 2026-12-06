@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut, setSystemProperty } from "../../src/java/system.ts";
+import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
 
 /** The zone oracle/run-oracle.ts pins for every recording. */
 const PINNED_ZONE = "America/New_York";
@@ -57,6 +58,8 @@ export interface Scenario {
   steps: Step[];
   /** Default zone for this scenario (oracle/call-oracle.js header); otherwise the pinned America/New_York. */
   zone?: string;
+  /** user.timezone for this scenario when it is not the zone's id: only "", as Java 8 starts (call-oracle.js). */
+  userTimezone?: "";
 }
 export interface StepRecord {
   ret?: unknown;
@@ -191,8 +194,15 @@ export function replay(scenario: Scenario): StepRecord[] {
   try {
     resetBundleCache();
     // The scenario's default zone, set before the classes are initialized again: Joda's DateTimeZone
-    // initializer reads user.timezone, as the oracle's fresh class loader does.
-    setSystemProperty("user.timezone", scenario.zone ?? PINNED_ZONE);
+    // initializer reads user.timezone, and falls back to TimeZone.getDefault(), as the oracle's fresh class
+    // loader does. The oracle sets the property (the zone's id, or "") and TimeZone.setDefault(zone). Here
+    // the zone is the host's and the kept default is dropped, so the first read derives it: the zone either
+    // way. One difference, which nothing recorded reads: with the property "", that first read writes the
+    // id into the port's property, where the oracle's stays "".
+    const zone = scenario.zone ?? PINNED_ZONE;
+    setSystemProperty("user.timezone", scenario.userTimezone ?? zone);
+    setHostZone(zone);
+    JavaTimeZone.setDefault(null);
     reinitializeClasses();
     const refs: Record<string, unknown> = {};
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).

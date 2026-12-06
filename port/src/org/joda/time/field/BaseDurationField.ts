@@ -6,7 +6,7 @@
 // getValueAsLong, getMillis(int|long) and getDifference. The abstract methods it leaves to its subclasses
 // are DurationField's declarations.
 import { registerClass } from "../../../../java/classes.ts";
-import { throwJava } from "../../../../java/runtime.ts";
+import { javaCheckCast, throwJava } from "../../../../java/runtime.ts";
 import { DurationField } from "../DurationField.ts";
 import type { DurationFieldType } from "../DurationFieldType.ts";
 
@@ -42,8 +42,8 @@ export abstract class BaseDurationField extends DurationField {
 
   // @port java:org.joda.time.field.BaseDurationField#compareTo(Ljava/lang/Object;)I
   override compareTo(durationField: unknown): number {
-    // (DurationField) durationField: cast site C10 (translation-conventions.md section 4, "Casts").
-    const otherField = durationField as DurationField | null;
+    // (DurationField) durationField: a checking cast, site C10 (translation-conventions.md section 4, "Casts").
+    const otherField = javaCheckCast(durationField, (v): v is DurationField => v instanceof DurationField, "org.joda.time.DurationField");
     const otherMillis = otherField!.getUnitMillis();
     const thisMillis = this.getUnitMillis();
     if (thisMillis === otherMillis) {

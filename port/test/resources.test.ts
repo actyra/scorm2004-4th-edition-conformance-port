@@ -18,8 +18,11 @@ const RES = new URL("../src/resources/", import.meta.url);
 const ledger = loadLedger(); // ADL's resources and the Joda zone data (ledger/joda-slice.json "resources")
 const units = ledger.units.filter((u) => u.kind === "resource");
 
-/** The only hand-written modules in src/resources/ (at its top level); everything else is generated. */
-const HAND_WRITTEN = ["carried.ts", "bundles.ts"];
+/**
+ * The modules in src/resources/ (at its top level) that are not one resource each: the two hand-written
+ * ones and the generated index. Everything else is one generated module per resource.
+ */
+const HAND_WRITTEN = ["carried.ts", "bundles.ts", "index.ts"];
 
 function modules(dir: string): string[] {
   const out: string[] = [];
@@ -37,6 +40,15 @@ const found = modules(root).map((p) => relative(root, p).split(sep).join("/").re
 test("one module per ledger resource unit, and no others", () => {
   const want = units.map((u) => u.id.slice("resource:".length)).sort();
   assert.deepEqual([...found].sort(), want);
+});
+
+test("the index holds every carried module under its jar path, and nothing else", async () => {
+  const { CARRIED } = (await import(pathToFileURL(join(root, "index.ts")).href)) as { CARRIED: ReadonlyMap<string, CarriedResource> };
+  assert.deepEqual([...CARRIED.keys()].sort(), units.map((u) => u.id.slice("resource:".length)).sort());
+  for (const [path, r] of CARRIED) {
+    const mod = (await import(pathToFileURL(join(root, ...path.split("/")) + ".ts").href)) as { default: CarriedResource };
+    assert.equal(r, mod.default, path);
+  }
 });
 
 for (const u of units) {

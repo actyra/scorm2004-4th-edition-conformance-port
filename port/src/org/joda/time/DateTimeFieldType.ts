@@ -7,20 +7,23 @@
 // are compile-time constants javac folded into their users (the literals 1..23 below).
 //
 // The abstract methods are the ones reached code calls through a DateTimeFieldType reference
-// (translation-conventions.md section 4): getDurationType and getRangeDurationType. The third such call,
-// getField(Chronology), is not declared yet: its one implementation, StandardDateTimeFieldType.getField,
-// switches over the Chronology's field accessors and comes with the chronologies (docs/design/joda-slice.md
-// section 11). Until then StandardDateTimeFieldType is split across pull requests: it has member tags only
-// (translation-conventions.md section 2), and the batch that translates getField declares it here and adds
-// the nested class's unit tag.
+// (translation-conventions.md section 4): getDurationType, getRangeDurationType and getField(Chronology),
+// whose one implementation, StandardDateTimeFieldType.getField, switches over the Chronology's field
+// accessors.
 //
 // The two classes form a cycle (the static initializer constructs the nested class, which extends the
-// outer one). Both live in this module, so it is not a cycle of modules (translation-conventions.md
-// section 4). The initializer reads DurationFieldType's statics, which this module imports, so
-// DurationFieldType registers, and re-initializes between scenarios, first; the class is initialized
-// eagerly, as DurationFieldType is.
+// outer one). Both live in this module, so that is not a cycle of modules (translation-conventions.md
+// section 4). getField calls DateTimeUtils, which puts the module in the Joda class cycle: it imports
+// DateTimeUtils from the barrel (src/org/joda/time/cycle.ts), and is listed there itself. The static
+// initializer reads only DurationFieldType's statics, which this module imports directly (DurationFieldType
+// is outside the cycle), so the class stays eager: DurationFieldType registers, and re-initializes between
+// scenarios, first.
 import { registerClass } from "../../../java/classes.ts";
+import { throwJava } from "../../../java/runtime.ts";
 import { DurationFieldType } from "./DurationFieldType.ts";
+import type { Chronology } from "./Chronology.ts";
+import type { DateTimeField } from "./DateTimeField.ts";
+import { DateTimeUtils } from "./cycle.ts";
 
 export abstract class DateTimeFieldType {
   static readonly $javaName: string = "org.joda.time.DateTimeFieldType";
@@ -230,6 +233,7 @@ export abstract class DateTimeFieldType {
 
   abstract getDurationType(): DurationFieldType | null;
   abstract getRangeDurationType(): DurationFieldType | null;
+  abstract getField(chronology: Chronology | null): DateTimeField | null;
 
   // @port java:org.joda.time.DateTimeFieldType#toString()Ljava/lang/String;
   // getName() is null only for a type built with a null name, and Joda 1.1 builds none: its only subclass is
@@ -239,6 +243,7 @@ export abstract class DateTimeFieldType {
   }
 }
 
+// @port java:org.joda.time.DateTimeFieldType$StandardDateTimeFieldType
 /** DateTimeFieldType.StandardDateTimeFieldType: private static, final in effect (no subclass). */
 export class DateTimeFieldType$StandardDateTimeFieldType extends DateTimeFieldType {
   static override readonly $javaName: string = "org.joda.time.DateTimeFieldType$StandardDateTimeFieldType";
@@ -271,6 +276,86 @@ export class DateTimeFieldType$StandardDateTimeFieldType extends DateTimeFieldTy
   // @port java:org.joda.time.DateTimeFieldType$StandardDateTimeFieldType#getRangeDurationType()Lorg/joda/time/DurationFieldType;
   override getRangeDurationType(): DurationFieldType | null {
     return this.iRangeType;
+  }
+
+  // @port java:org.joda.time.DateTimeFieldType$StandardDateTimeFieldType#getField(Lorg/joda/time/Chronology;)Lorg/joda/time/DateTimeField;
+  override getField(chronology: Chronology | null): DateTimeField | null {
+    chronology = DateTimeUtils.getChronology(chronology);
+    switch (this.iOrdinal) {
+      case 1: {
+        return chronology!.era();
+      }
+      case 2: {
+        return chronology!.yearOfEra();
+      }
+      case 3: {
+        return chronology!.centuryOfEra();
+      }
+      case 4: {
+        return chronology!.yearOfCentury();
+      }
+      case 5: {
+        return chronology!.year();
+      }
+      case 6: {
+        return chronology!.dayOfYear();
+      }
+      case 7: {
+        return chronology!.monthOfYear();
+      }
+      case 8: {
+        return chronology!.dayOfMonth();
+      }
+      case 9: {
+        return chronology!.weekyearOfCentury();
+      }
+      case 10: {
+        return chronology!.weekyear();
+      }
+      case 11: {
+        return chronology!.weekOfWeekyear();
+      }
+      case 12: {
+        return chronology!.dayOfWeek();
+      }
+      case 13: {
+        return chronology!.halfdayOfDay();
+      }
+      case 14: {
+        return chronology!.hourOfHalfday();
+      }
+      case 15: {
+        return chronology!.clockhourOfHalfday();
+      }
+      case 16: {
+        return chronology!.clockhourOfDay();
+      }
+      case 17: {
+        return chronology!.hourOfDay();
+      }
+      case 18: {
+        return chronology!.minuteOfDay();
+      }
+      case 19: {
+        return chronology!.minuteOfHour();
+      }
+      case 20: {
+        return chronology!.secondOfDay();
+      }
+      case 21: {
+        return chronology!.secondOfMinute();
+      }
+      case 22: {
+        return chronology!.millisOfDay();
+      }
+      case 23: {
+        return chronology!.millisOfSecond();
+      }
+      // The throw after the switch, as its default: the same control flow.
+      // Dead in the original: every StandardDateTimeFieldType is built in $clinit with one of the ordinals 1 to 23.
+      /* node:coverage ignore next */
+      default: throwJava("InternalError");
+    }
   }
 }
 

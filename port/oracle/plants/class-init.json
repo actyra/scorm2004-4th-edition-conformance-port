@@ -65,6 +65,48 @@
       "file": "src/org/adl/sequencer/ADLTOC.ts",
       "from": "  static new$(): ADLTOC {\n    initClass(ADLTOC);\n",
       "to": "  static new$(): ADLTOC {\n"
+    },
+    {
+      "name": "DateTimeZone: not lazy (caught at import: its initializer runs before FixedDateTimeZone's module has evaluated)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  static readonly $javaName: string = \"org.joda.time.DateTimeZone\";\n  static readonly $lazyInit = true;\n",
+      "to": "  static readonly $javaName: string = \"org.joda.time.DateTimeZone\";\n"
+    },
+    {
+      "name": "DateTimeZone: reading UTC does not initialize the class",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  static get UTC(): DateTimeZone {\n    initClass(DateTimeZone);\n",
+      "to": "  static get UTC(): DateTimeZone {\n"
+    },
+    {
+      "name": "DateTimeZone: getDefault does not initialize the class",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  static getDefault(): DateTimeZone | null {\n    initClass(DateTimeZone);\n",
+      "to": "  static getDefault(): DateTimeZone | null {\n"
+    },
+    {
+      "name": "DateTimeZone: forID does not initialize the class",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  static forID(id: string | null): DateTimeZone | null {\n    initClass(DateTimeZone);\n",
+      "to": "  static forID(id: string | null): DateTimeZone | null {\n"
+    },
+    {
+      "name": "DateTimeZone: forOffsetMillis does not initialize the class",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  static forOffsetMillis(millisOffset: number): DateTimeZone | null {\n    initClass(DateTimeZone);\n",
+      "to": "  static forOffsetMillis(millisOffset: number): DateTimeZone | null {\n"
+    },
+    {
+      "name": "DateTimeZone: forTimeZone does not initialize the class",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  static forTimeZone(zone: JavaTimeZone | null): DateTimeZone | null {\n    initClass(DateTimeZone);\n",
+      "to": "  static forTimeZone(zone: JavaTimeZone | null): DateTimeZone | null {\n"
+    },
+    {
+      "name": "DateTimeZone: initialized as soon as the Joda cycle has loaded (under the zone set then)",
+      "file": "src/org/joda/time/cycle.ts",
+      "from": "export * from \"./tz/ZoneInfoProvider.ts\";\n",
+      "to": "export * from \"./tz/ZoneInfoProvider.ts\";\nimport { DateTimeZone as PlantedZone } from \"./DateTimeZone.ts\";\nimport { initClass as plantedInit } from \"../../../java/classes.ts\";\nimport { setSystemProperty as plantedSet } from \"../../../java/system.ts\";\nplantedSet(\"user.timezone\", \"America/New_York\");\nplantedInit(PlantedZone);\n"
     }
   ],
   "equivalent": []

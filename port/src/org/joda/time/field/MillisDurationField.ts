@@ -10,9 +10,10 @@
 // MillisDurationField does not override equals or hashCode: two references are equal only when they are
 // the same object, INSTANCE.
 import { registerClass } from "../../../../java/classes.ts";
+import { javaCheckCast } from "../../../../java/runtime.ts";
 import { DurationField } from "../DurationField.ts";
 import { DurationFieldType } from "../DurationFieldType.ts";
-import { FieldUtils } from "./FieldUtils.ts";
+import { FieldUtils } from "../cycle.ts";
 
 export class MillisDurationField extends DurationField {
   static override readonly $javaName: string = "org.joda.time.field.MillisDurationField";
@@ -68,8 +69,8 @@ export class MillisDurationField extends DurationField {
 
   // @port java:org.joda.time.field.MillisDurationField#compareTo(Ljava/lang/Object;)I
   override compareTo(durationField: unknown): number {
-    // (DurationField) durationField: cast site C10 (translation-conventions.md section 4, "Casts").
-    const otherField = durationField as DurationField | null;
+    // (DurationField) durationField: a checking cast, site C10 (translation-conventions.md section 4, "Casts").
+    const otherField = javaCheckCast(durationField, (v): v is DurationField => v instanceof DurationField, "org.joda.time.DurationField");
     const otherMillis = otherField!.getUnitMillis();
     const thisMillis = this.getUnitMillis();
     if (thisMillis === otherMillis) {
