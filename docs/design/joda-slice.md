@@ -379,3 +379,61 @@ What Batch A settled, besides the translation:
 - **The oracle lost log records.** `LogManager` holds loggers weakly, and a collection could replace an ADL
   logger before ADL fetched it, without the capture handler. The harness now holds them (section 6,
   "Logging capture").
+
+## 12. Batch B: the date-time fields (phase1/joda-fields)
+
+Translated: `DateTimeField` (abstract, the declarations reached code calls through it),
+`DateTimeFieldType` with its static initializer, 23 accessors, `getName` and `toString`,
+`StandardDateTimeFieldType` (all but `getField`), `IllegalFieldValueException`,
+`FieldUtils.verifyValueBounds` x2, `BaseDateTimeField`, `PreciseDurationDateTimeField`,
+`PreciseDateTimeField`, `DecoratedDateTimeField`, `OffsetDateTimeField`, `DividedDateTimeField`,
+`RemainderDateTimeField`, `ZeroIsMaxDateTimeField` and `UnsupportedDateTimeField`.
+
+Replay: `test/joda-fields.test.ts`, 8 scenarios, 1,512 calls equal to the jar. Every translated line,
+branch and function is covered. Plants: 125 in `oracle/plants/joda-fields.json`, all caught, with 4
+equivalent mutants and their reasons. The changed oracle (Number boxing, the `double` step) reproduces
+every earlier golden byte for byte.
+
+**Split classes.** With `verifyValueBounds`, `FieldUtils` is complete and has its unit tag. Three classes
+are split now:
+
+- `StandardDateTimeFieldType` waits for `getField(Chronology)`, which needs the chronologies.
+- `BaseDateTimeField` waits for `remainder(long)`.
+- `PreciseDurationDateTimeField` waits for `set(long, int)` and `getMaximumValueForSet`.
+
+The last three members were translated and then held back, because every translated subclass overrides
+them. `GJEraDateTimeField` and `ImpreciseDateTimeField` inherit `remainder`, and the four chronology day
+and week fields inherit `set`. A replay can run these members only through those classes, so they come
+with them (translation-conventions.md section 2). The split-class test of the Joda JDK gate
+(`test/jdk-surface.test.ts`) now checks this structurally. It finds `StandardDateTimeFieldType` by its
+member tags, with no unit tag, and checks the per-member JDK reading on `FieldUtils` as a fixed case
+that does not depend on which class happens to be split.
+
+**Two test doubles.** No translated class is imprecise yet, and none is a supported field without a
+duration field, but the original accepts both and branches on them. The scenarios use a `double` step
+for each (translation-conventions.md section 6, "Test doubles"), checked through the golden: the JVM's
+own adapter records the `UnsupportedOperationException` that the TypeScript double has to match.
+
+What the scenarios had to be widened for. Each change came from planting a mutant that the first
+scenarios did not catch:
+
+- **Truncating instead of flooring.** Every negative bound and wrapped value first used was a multiple
+  of the divisor, and for those `/` and floor agree. Divisor 7 over -50..49 and -200..-101, and minute
+  37 (wrapped value -13), separate them.
+- **The `(int)` cast in `PreciseDateTimeField`.** A range of Long.MAX_VALUE units truncates to -1, which
+  only shows that the constructor throws. A range of 2^32 + 60 ms truncates to a valid 60, so
+  `getMaximumValue` answers 59, while `get` divides by the untruncated long and answers 15 at
+  2^32 + 59.
+- **`UnsupportedDateTimeField`'s cache reset.** Every scenario makes new `DateTimeFieldType` keys, so a
+  stale entry can never be hit by identity. The only trace of a missing `$clinit` reset is the map
+  itself, read at the start of the next scenario. Without the reset it is not empty, and the replay
+  refuses to print a non-empty `HashMap` (its order is the hash order). That refusal is how the plant is
+  caught. It is the one plant caught by a harness error instead of a record difference.
+- **Identity of a stored field.** `DividedDateTimeField.getDurationField` returning an equal new
+  `ScaledDurationField` on each call is caught only by the `same` step that compares it with the
+  `RemainderDateTimeField` built from it.
+
+Joda 1.1 behavior the golden keeps, each with a plant against it: `ZeroIsMaxDateTimeField`'s message
+spells "minumum". `DividedDateTimeField.remainder` is `set(instant, get(wrapped.remainder(instant)))`
+rather than `instant - roundFloor(instant)`. `OffsetDateTimeField`'s shifted bounds wrap as ints
+(offset Integer.MAX_VALUE over 0..59 gives a maximum of Integer.MIN_VALUE + 58).

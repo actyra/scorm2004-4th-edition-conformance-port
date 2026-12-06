@@ -97,21 +97,30 @@ test("every JDK member a translated member of the Joda slice uses is covered in 
   assert.equal(problems.length, 0, `not in ledger/jdk-shims.json:\n${problems.join("\n")}`);
 });
 
-test("the Joda gate covers a class split across pull requests, by the members it has translated", () => {
-  // FieldUtils has member tags only (its verifyValueBounds overloads come in a later batch): the gate must
-  // still see it, and hold it to its four overflow checks' references, not to the whole class's.
+test("the Joda gate sees a class split across pull requests, by its member tags", () => {
+  // StandardDateTimeFieldType has every reached member but getField(Chronology), which comes with the
+  // chronologies: member tags only, no unit tag. The gate must still check it.
+  const id = "java:org.joda.time.DateTimeFieldType$StandardDateTimeFieldType";
   const tagged = jodaTagged();
-  assert.deepEqual(tagged.get("java:org.joda.time.field.FieldUtils")?.sort(), ["safeAdd(II)I", "safeAdd(JJ)J", "safeMultiply(JJ)J", "safeToInt(J)I"]);
-  const id = "java:org.joda.time.field.FieldUtils";
-  const own = new Set(tagged.get(id)!.flatMap((k) => memberJdkRefs("org.joda.time.field.FieldUtils", k)));
+  const reached = slice.classes["org.joda.time.DateTimeFieldType$StandardDateTimeFieldType"].members;
+  assert.deepEqual(tagged.get(id)?.sort(), reached.filter((k) => !k.startsWith("getField(")).sort());
+  assert.ok(!measure(loadLedger()).unitsStarted.has(id), "a split class has no unit tag");
+});
+
+test("the Joda gate reads JDK references member by member, so a split class is held to its translated members", () => {
+  // Fixed on FieldUtils, whatever is split at the moment: its four overflow checks (the members PR #18
+  // translated before verifyValueBounds) refer to ArithmeticException(String) and StringBuffer.append(long),
+  // which the whole class's list has too, but not to new Integer(int), which only verifyValueBounds uses.
+  const cls = "org.joda.time.field.FieldUtils";
+  const four = ["safeAdd(II)I", "safeAdd(JJ)J", "safeMultiply(JJ)J", "safeToInt(J)I"];
+  const own = new Set(four.flatMap((k) => memberJdkRefs(cls, k)));
   assert.ok(own.has("java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V"));
   assert.ok(own.has("java/lang/StringBuffer.append:(J)Ljava/lang/StringBuffer;"));
-  // verifyValueBounds' own references are not the translated members' business yet.
-  const whole = new Set(slice.classes["org.joda.time.field.FieldUtils"].jdkRefs);
-  const later = [...whole].filter((k) => !own.has(k));
-  assert.ok(later.length > 0, "verifyValueBounds refers to JDK members the overflow checks do not");
+  assert.ok(!own.has("java/lang/Integer.<init>:(I)V"));
+  const whole = new Set(slice.classes[cls].jdkRefs);
+  assert.ok(whole.has("java/lang/Integer.<init>:(I)V"));
   // Per member, a whole class gives exactly the slice's per-class list.
-  const all = new Set(slice.classes["org.joda.time.field.FieldUtils"].members.flatMap((k) => memberJdkRefs("org.joda.time.field.FieldUtils", k)));
+  const all = new Set(slice.classes[cls].members.flatMap((k) => memberJdkRefs(cls, k)));
   assert.deepEqual([...all].sort(), [...whole].sort());
 });
 

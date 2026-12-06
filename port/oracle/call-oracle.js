@@ -37,10 +37,16 @@
  * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
  * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
  * on the result. Using a ref that no step ever named is still a harness error.
+ *   { double: "<name>", as: "d" }   a test double from DOUBLES below: a subclass of a Joda class made with
+ *        Nashorn's Java.extend, implementing only the methods listed (each function overrides every overload
+ *        of its name); every other abstract method throws UnsupportedOperationException. For inputs the
+ *        original accepts but no class translated so far can produce (translation-conventions.md section 6,
+ *        "Test doubles"); test/lib/doubles.ts defines the same doubles. Recorded as {"double": "<name>"}.
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
- * parameter. A long given as a number must be a safe integer (|v| < 2^53); past that JSON has already
+ * parameter. A number for a java.lang.Number parameter is boxed as an Integer, the one Number the reached
+ * code makes (FieldUtils.verifyValueBounds); a number that is not an int is a harness error. A long given as a number must be a safe integer (|v| < 2^53); past that JSON has already
  * rounded it, so it is a harness error and the long must be given as text.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
  * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
@@ -145,6 +151,10 @@ function put(a, i, v, type, refs) {
       case "short": case "java.lang.Short": Box.setShort(a, i, v | 0); return;
       case "byte": case "java.lang.Byte": Box.setByte(a, i, v | 0); return;
       case "int": case "java.lang.Integer": Box.setInt(a, i, v | 0); return;
+      case "java.lang.Number":
+        if (!(Math.floor(v) === v && v >= -2147483648 && v <= 2147483647)) throw new Error("call-oracle: Number argument " + v + " is not an int");
+        Box.setInt(a, i, v);
+        return;
       default: throw new Error("call-oracle: number argument for parameter type " + n);
     }
   }
@@ -179,6 +189,7 @@ function stepDescriptor(s, refs) {
   if (s.stringBuffer !== undefined) return "Ljava/lang/StringBuffer;";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
+  if (s.double !== undefined) return "Ljava/lang/Object;";
   if (s.get !== undefined) {
     var holder = refs[s.get];
     return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
@@ -239,6 +250,23 @@ function findField(c, name) {
   throw new Error("no field " + name + " on " + c.getName());
 }
 
+/** The test doubles a double step can make (header); test/lib/doubles.ts mirrors each one. */
+var DOUBLES = {
+  // A DurationField that is not precise: PreciseDurationDateTimeField and PreciseDateTimeField refuse one.
+  impreciseDurationField: { cls: "org.joda.time.DurationField", methods: { isPrecise: function () { return false; } } },
+  // A supported DateTimeField with values 0..99 and no duration field: DividedDateTimeField and
+  // RemainderDateTimeField then have no duration (range) field of their own.
+  unitlessDateTimeField: {
+    cls: "org.joda.time.DateTimeField",
+    methods: {
+      isSupported: function () { return true; },
+      getDurationField: function () { return null; },
+      getMinimumValue: function () { return 0; },
+      getMaximumValue: function () { return 99; },
+    },
+  },
+};
+
 function step(s, refs) {
   if (s.new !== undefined) {
     var ctor = H.cls(s.new).getDeclaredConstructor(Java.to(paramTypes(s.desc), "java.lang.Class[]"));
@@ -289,6 +317,12 @@ function step(s, refs) {
       throw new Error("text step: ref " + s.text + " is not a StringBuffer");
     }
     return sbRef.toString();
+  }
+  if (s.double !== undefined) {
+    var dbl = DOUBLES[s.double];
+    if (dbl === undefined) throw new Error("double step: unknown double " + s.double);
+    var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls(dbl.cls)));
+    return new Adapter(dbl.methods);
   }
   if (s.same !== undefined) {
     var sa = refs[s.same[0]];
@@ -370,7 +404,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : retTyped(v, desc);
+      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
