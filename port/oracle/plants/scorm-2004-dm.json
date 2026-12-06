@@ -1,0 +1,376 @@
+{
+  "plants": [
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#equals: equality (SCORM_2004_DM.ts line 313)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "  equals$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    const dMProcessingInfo = DMProcessingInfo.new$();\n    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo);\n    if (n === 0) {",
+      "to": "  equals$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    const dMProcessingInfo = DMProcessingInfo.new$();\n    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo);\n    if (n !== 0) {"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#getValue: equality (SCORM_2004_DM.ts line 336)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo2);\n    if (n === 0) {",
+      "to": "    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo2);\n    if (n !== 0) {"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#initialize: constant (SCORM_2004_DM.ts line 345)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "  initialize(): number {\n    return 0;",
+      "to": "  initialize(): number {\n    return 1;"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#setValue: equality (SCORM_2004_DM.ts line 358)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "  setValue$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    const dMProcessingInfo = DMProcessingInfo.new$();\n    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo);\n    if (n === 0) {",
+      "to": "  setValue$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    const dMProcessingInfo = DMProcessingInfo.new$();\n    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo);\n    if (n !== 0) {"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#terminate: equality (SCORM_2004_DM.ts line 416)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    n = this.getValue(dMRequest, dMProcessingInfo);\n    if (n === 0) {",
+      "to": "    n = this.getValue(dMRequest, dMProcessingInfo);\n    if (n !== 0) {"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#validate: equality (SCORM_2004_DM.ts line 500)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "  validate(dMRequest: DMRequest | null): number {\n    let n = 0;\n    const dMProcessingInfo = DMProcessingInfo.new$();\n    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo);\n    if (n === 0) {",
+      "to": "  validate(dMRequest: DMRequest | null): number {\n    let n = 0;\n    const dMProcessingInfo = DMProcessingInfo.new$();\n    n = this.findElement$$SCORM_2004_DM(dMRequest, dMProcessingInfo);\n    if (n !== 0) {"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#confirmUniqueness: constant (SCORM_2004_DM.ts line 511)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    let var4 = 0;",
+      "to": "    let var4 = 1;"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#confirmUniqueness: equality (SCORM_2004_DM.ts line 515)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      if (deref(var5).getType() === 2) {",
+      "to": "      if (deref(var5).getType() !== 2) {"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#findElement: constant (SCORM_2004_DM.ts line 584)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "  private findElement$$SCORM_2004_DM(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo): number {\n    let n = 0;",
+      "to": "  private findElement$$SCORM_2004_DM(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo): number {\n    let n = 1;"
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#findElement: equality (SCORM_2004_DM.ts line 586)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    if (requestToken !== null && requestToken.getType() === 1) {",
+      "to": "    if (requestToken === null && requestToken.getType() === 1) {"
+    },
+    {
+      "name": "org.adl.util.MessageCollection#hasMessages: constant (MessageCollection.ts line 130)",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    return MessageCollection.mAllMessages!.size() > 0;",
+      "to": "    return MessageCollection.mAllMessages!.size() > 1;"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: cmi.location SPM 1000 -> 999",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "DMElementDescriptor.new$SSIO(\"location\", null, 1000, SPMRangeValidator.new$I(1000));",
+      "to": "DMElementDescriptor.new$SSIO(\"location\", null, 999, SPMRangeValidator.new$I(999));"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: comments_from_lms.n.comment writable",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    dMElementDescriptor.mDelimiters.add(dMDelimiterDescriptor);\n    dMElementDescriptor.mIsWriteable = false;\n    vector.add(dMElementDescriptor);\n    dMElementDescriptor = DMElementDescriptor.new$SSIO(\"location\", null, 250",
+      "to": "    dMElementDescriptor.mDelimiters.add(dMDelimiterDescriptor);\n    vector.add(dMElementDescriptor);\n    dMElementDescriptor = DMElementDescriptor.new$SSIO(\"location\", null, 250"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: cmi.exit readable",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "VocabularyValidator.new$AS(stringArray4));\n    dMElementDescriptor.mIsReadable = false;",
+      "to": "VocabularyValidator.new$AS(stringArray4));"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: \"logout\" missing from cmi.exit's vocabulary",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "[\"time-out\", \"suspend\", \"logout\", \"normal\", \"\"]",
+      "to": "[\"time-out\", \"suspend\", \"normal\", \"\"]"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: interactions.n.objectives.n.id not unique",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    dMElementDescriptor.mIsUnique = true;\n    vector2.add(dMElementDescriptor);",
+      "to": "    vector2.add(dMElementDescriptor);"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: objectives.n.id not write-once",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    dMElementDescriptor.mWriteOnce = true;",
+      "to": "    dMElementDescriptor.mWriteOnce = false;"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: total_time default PT0S",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "DMElementDescriptor.new$SSO(\"total_time\", \"PT0H0M0S\", DurationValidator.new$());",
+      "to": "DMElementDescriptor.new$SSO(\"total_time\", \"PT0S\", DurationValidator.new$());"
+    },
+    {
+      "name": "SCORM_2004_DM#<init>: binding \"cmj\"",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    this.mBinding$$SCORM_2004_DM = \"cmi\";",
+      "to": "    this.mBinding$$SCORM_2004_DM = \"cmj\";"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: 1006 -> 1005",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "              n = 1006;",
+      "to": "              n = 1005;"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: the same id on the same record refused",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "getInternalValue()) === requestToken!.getValue()) {",
+      "to": "getInternalValue()) !== requestToken!.getValue()) {"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: 1009 -> 1008",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "              n = 1009;",
+      "to": "              n = 1008;"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: write-once test negated",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "!(deref((dMProcessingInfo.mElement as SCORM_2004_DMElement).getInternalValue()) === requestToken!.getValue())",
+      "to": "(deref((dMProcessingInfo.mElement as SCORM_2004_DMElement).getInternalValue()) === requestToken!.getValue())"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: a refused duplicate keeps its new record",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "              if (n !== 0 && dMProcessingInfo.mRecords !== null) {",
+      "to": "              if (n === 0 && dMProcessingInfo.mRecords !== null) {"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: a failed set keeps its new record",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "            if (dMProcessingInfo.mRecords !== null && n !== 0 && n !== 9002) {",
+      "to": "            if (dMProcessingInfo.mRecords !== null && n === 0 && n !== 9002) {"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: 9002 -> 9003 in the record test",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "n !== 0 && n !== 9002) {",
+      "to": "n !== 0 && n !== 9003) {"
+    },
+    {
+      "name": "SCORM_2004_DM#setValue: the SCO mark inverted",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "              dMProcessingInfo.mElement!.setBySCO(bl);",
+      "to": "              dMProcessingInfo.mElement!.setBySCO(!bl);"
+    },
+    {
+      "name": "SCORM_2004_DM#getValue: default delimiters never supplied",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "dMRequest!.isAdminRequest(), dMRequest!.supplyDefaultDelimiters(), dMProcessingInfo) : 9000;",
+      "to": "dMRequest!.isAdminRequest(), false, dMProcessingInfo) : 9000;"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: total_time replaced by session_time",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      string = DMTimeUtility.add(string3, string2);",
+      "to": "      string = string2;"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: session_time read without admin",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "DMRequest.new$SZZ(\"cmi.session_time\", true, false);",
+      "to": "DMRequest.new$SZZ(\"cmi.session_time\", false, false);"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: progress equal to the threshold is not completed",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      if (parseJavaDouble(string2) >= parseJavaDouble(string)) {\n        dMRequest = DMRequest.new$SSZ(\"cmi.completion_status\"",
+      "to": "      if (parseJavaDouble(string2) > parseJavaDouble(string)) {\n        dMRequest = DMRequest.new$SSZ(\"cmi.completion_status\""
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: progress below the threshold not incomplete",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      } else if (parseJavaDouble(string2) < parseJavaDouble(string)) {",
+      "to": "      } else if (parseJavaDouble(string2) > parseJavaDouble(string)) {"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: score equal to passing is failed",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "        if (parseJavaDouble(string2) >= parseJavaDouble(string)) {\n          dMRequest = DMRequest.new$SSZ(\"cmi.success_status\", \"passed\"",
+      "to": "        if (parseJavaDouble(string2) > parseJavaDouble(string)) {\n          dMRequest = DMRequest.new$SSZ(\"cmi.success_status\", \"passed\""
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: no score gives failed, not unknown",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "DMRequest.new$SSZ(\"cmi.success_status\", \"unknown\", true);",
+      "to": "DMRequest.new$SSZ(\"cmi.success_status\", \"failed\", true);"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: logout does not resume",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "dMProcessingInfo.mValue === \"logout\"",
+      "to": "dMProcessingInfo.mValue === \"normal\""
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: suspend sets entry ab-initio",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "DMRequest.new$SSZ(\"cmi.entry\", \"resume\", true);",
+      "to": "DMRequest.new$SSZ(\"cmi.entry\", \"ab-initio\", true);"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: session_time not re-created",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      this.mElements$$SCORM_2004_DM!.put(dMElementDescriptor.mBinding, sCORM_2004_DMElement);",
+      "to": "      void sCORM_2004_DMElement;"
+    },
+    {
+      "name": "SCORM_2004_DM#terminate: exit left as normal",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "DMRequest.new$SSZ(\"cmi.exit\", \"\", true);",
+      "to": "DMRequest.new$SSZ(\"cmi.exit\", \"normal\", true);"
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: index tokens counted as elements",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      if (deref(var10).getType() !== 2) {",
+      "to": "      if (deref(var10).getType() !== 1) {"
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: stops one index late",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "        if (++var9 === var4) {",
+      "to": "        if (var9++ === var4) {"
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: a match is not a duplicate",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "        if (var8 === 9501) {",
+      "to": "        if (var8 === 9502) {"
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: the value's delimiters dropped",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      var13 = var13 + deref(var15).showDotNotation();",
+      "to": "      var13 = var13 + \"\";"
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: scans the last record too",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "var33 < var29 - 1; var33++",
+      "to": "var33 < var29; var33++"
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: left paused",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "    MessageCollection.getInstance()!.pause(false);",
+      "to": "    MessageCollection.getInstance()!.pause(true);"
+    },
+    {
+      "name": "SCORM_2004_DM#findElement: unknown element 401 -> 402",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "      } else {\n        n = 401;",
+      "to": "      } else {\n        n = 402;"
+    },
+    {
+      "name": "SCORM_2004_DM#findElement: an element with children accepted",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": ".mChildren !== null) {\n      n = 401;",
+      "to": ".mChildren === null) {\n      n = 401;"
+    },
+    {
+      "name": "SCORM_2004_DM#findElement: a delimiter after the element ends a SetValue request",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DM.ts",
+      "from": "          } else if (requestToken.getType() === 4) {\n            n = 9000;\n            bl = true;\n          }\n        }\n        while",
+      "to": "          } else if (requestToken.getType() === 4) {\n            bl = true;\n          }\n        }\n        while"
+    },
+    {
+      "name": "MessageCollection#pause: inverted",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    this.mAccept = !bl;",
+      "to": "    this.mAccept = bl;"
+    },
+    {
+      "name": "MessageCollection#clear: leaves it paused",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    this.mAccept = true;\n    this.mMessages!.clear();",
+      "to": "    this.mAccept = false;\n    this.mMessages!.clear();"
+    },
+    {
+      "name": "MessageCollection#clear: keeps the messages",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    this.mAccept = true;\n    this.mMessages!.clear();",
+      "to": "    this.mAccept = true;"
+    },
+    {
+      "name": "MessageCollection#<init>: starts paused",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    this.mAccept = true;\n    this.mDetailedLogWriterIsWaiting = false;",
+      "to": "    this.mAccept = false;\n    this.mDetailedLogWriterIsWaiting = false;"
+    },
+    {
+      "name": "MessageCollection#add(LogMessage): drops the message",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    this.mMessages!.add(logMessage);",
+      "to": "    void logMessage;"
+    },
+    {
+      "name": "MessageCollection#add(Collection): paused returns true",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    let bl = false;\n    if (this.mAccept) {",
+      "to": "    let bl = true;\n    if (this.mAccept) {"
+    },
+    {
+      "name": "MessageCollection#addMessage: drops the message",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    MessageCollection.mAllMessages!.add(logMessage);",
+      "to": "    void logMessage;"
+    },
+    {
+      "name": "MessageCollection#size: always 0",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    return this.mMessages!.size();",
+      "to": "    return 0;"
+    },
+    {
+      "name": "MessageCollection#isEmpty: always false",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    return this.mMessages!.isEmpty();",
+      "to": "    return false;"
+    },
+    {
+      "name": "MessageCollection#getInstance: a new collection each time",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    return MessageCollection.mInstance;",
+      "to": "    return MessageCollection.new$();"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#<init>: constant (SCORM_2004_DM.ts line 74)",
+      "reason": "Changes only the descriptor's mValueSPM (the validator's SPM stays 4000). mValueSPM is read only under `this.mTruncSPM` (SCORM_2004_DMElement.ts lines 379 and 401, both exempted as dead), and no class in the jars sets mTruncSPM; the other occurrences are writes (grep of src and decompiled/cfr)."
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#equals: constant (SCORM_2004_DM.ts line 310)",
+      "reason": "A dead store: `let n = 0` is overwritten before any read, by `n = this.findElement(...)` (equals, getValue, setValue, validate; the statement between only makes a DMProcessingInfo) or by `n = this.getValue(...)` (terminate, which never reads n and returns 0)."
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#getValue: constant (SCORM_2004_DM.ts line 333)",
+      "reason": "A dead store: `let n = 0` is overwritten before any read, by `n = this.findElement(...)` (equals, getValue, setValue, validate; the statement between only makes a DMProcessingInfo) or by `n = this.getValue(...)` (terminate, which never reads n and returns 0)."
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#setValue: constant (SCORM_2004_DM.ts line 355)",
+      "reason": "A dead store: `let n = 0` is overwritten before any read, by `n = this.findElement(...)` (equals, getValue, setValue, validate; the statement between only makes a DMProcessingInfo) or by `n = this.getValue(...)` (terminate, which never reads n and returns 0)."
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#terminate: constant (SCORM_2004_DM.ts line 406)",
+      "reason": "A dead store: `let n = 0` is overwritten before any read, by `n = this.findElement(...)` (equals, getValue, setValue, validate; the statement between only makes a DMProcessingInfo) or by `n = this.getValue(...)` (terminate, which never reads n and returns 0)."
+    },
+    {
+      "name": "org.adl.datamodels.ieee.SCORM_2004_DM#validate: constant (SCORM_2004_DM.ts line 497)",
+      "reason": "A dead store: `let n = 0` is overwritten before any read, by `n = this.findElement(...)` (equals, getValue, setValue, validate; the statement between only makes a DMProcessingInfo) or by `n = this.getValue(...)` (terminate, which never reads n and returns 0)."
+    },
+    {
+      "name": "SCORM_2004_DM#confirmUniqueness: not paused while it runs (pause(true) at the start -> pause(false))",
+      "reason": "mAccept is read only by MessageCollection.add(Collection), which nothing between the two pause calls reaches (no class in the jars calls it at all: the only uses of MessageCollection are this pause pair and SCORTETester's size/get/clear), and the pause(false) at the end sets mAccept true either way."
+    }
+  ]
+}

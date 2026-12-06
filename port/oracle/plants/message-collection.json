@@ -1,0 +1,41 @@
+{
+  "plants": [
+    {
+      "name": "org.adl.util.MessageCollection#hasMessages: relational (MessageCollection.ts line 122)",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    if (MessageCollection.mAllMessages!.size() <= 0) {",
+      "to": "    if (MessageCollection.mAllMessages!.size() < 0) {"
+    },
+    {
+      "name": "MessageCollection#addMessage: notify() not called",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "      javaNotify(this); // this.notify()",
+      "to": "      // javaNotify(this);"
+    },
+    {
+      "name": "MessageCollection#addMessage: waiting flag not cleared",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "      javaNotify(this); // this.notify()\n      this.mDetailedLogWriterIsWaiting = false;",
+      "to": "      javaNotify(this); // this.notify()"
+    },
+    {
+      "name": "MessageCollection#addMessage: notify() before the message is queued",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    MessageCollection.mAllMessages!.add(logMessage);\n    if (this.mDetailedLogWriterIsWaiting) {\n      javaNotify(this); // this.notify()\n      this.mDetailedLogWriterIsWaiting = false;\n    }",
+      "to": "    if (this.mDetailedLogWriterIsWaiting) {\n      javaNotify(this); // this.notify()\n      this.mDetailedLogWriterIsWaiting = false;\n    }\n    MessageCollection.mAllMessages!.add(logMessage);"
+    },
+    {
+      "name": "MessageCollection#<init>: keeps the previous queue (mAllMessages ??= new LinkedList)",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "    MessageCollection.mAllMessages = new JavaLinkedList<LogMessage | null>();",
+      "to": "    MessageCollection.mAllMessages ??= new JavaLinkedList<LogMessage | null>();"
+    },
+    {
+      "name": "MessageCollection#hasMessages: does not mark the writer as waiting",
+      "file": "src/org/adl/util/MessageCollection.ts",
+      "from": "        this.mDetailedLogWriterIsWaiting = true;",
+      "to": "        this.mDetailedLogWriterIsWaiting = false;"
+    }
+  ],
+  "equivalent": []
+}
