@@ -447,3 +447,63 @@ Joda 1.1 behavior the golden keeps, each with a plant against it: `ZeroIsMaxDate
 spells "minumum". `DividedDateTimeField.remainder` is `set(instant, get(wrapped.remainder(instant)))`
 rather than `instant - roundFloor(instant)`. `OffsetDateTimeField`'s shifted bounds wrap as ints
 (offset Integer.MAX_VALUE over 0..59 gives a maximum of Integer.MIN_VALUE + 58).
+
+## 13. Batch C: GJLocaleSymbols (phase1/joda-zones)
+
+**Why this class, and why alone.** After Batch B, every class left in the cycle but one needs
+`DateTimeZone`'s static initializer. A zone object cannot be built without it, and neither can a
+chronology (`ISOChronology` reads `DateTimeZone.UTC`) or a parser bucket (`setZone` reads
+`DateTimeZone.UTC`). That initializer calls `forID` and `forTimeZone`, and through `parseOffset` they
+reach `ISOChronology` and the offset formatter (`DateTimeFormatterBuilder.appendTimeZoneOffset`,
+`DateTimeFormatter.parseMillis`, `DateTimeParserBucket`). A translation cannot hold back part of a member,
+so `DateTimeZone.$clinit` comes only with all of them. The one exception is `GJLocaleSymbols`, whose only
+Joda dependencies, `DateTimeFieldType` and `IllegalFieldValueException`, are already translated. It is
+the whole of Batch C and has its unit tag. Joda: 308 of 1,084 members (278 before).
+
+Only the parsing side is reached: `forLocale`, the four text-to-value methods, the constructor and its
+helpers. DateTimeValidator never prints a name, so the value-to-text methods and the length getters are
+not translated.
+
+**What it needed from the JDK.** A model of `java.util.Locale` (the two-string constructor, with Java 8's
+ASCII-only case change and the he/yi/id to iw/ji/in mapping) and `java.text.DateFormatSymbols`, which
+carries en_US and fr_FR only (src/java/Locale.ts). en_US is the oracle's default and all the Test Suite
+reaches. fr_FR is there so the constructor's other branch (`"en".equals(locale.getLanguage())` false: no
+BCE and CE) can be replayed; without it that branch could neither run nor be exempted, because it is not
+dead in the original. Java 8's fr_FR eras are `["BC", "ap. J.-C."]`, an oddity of the JRE's data that the
+port keeps. Also `TreeMap(Comparator)`, `WeakHashMap` and `WeakReference` (collections.ts),
+`String.CASE_INSENSITIVE_ORDER` (casing.ts) and `System.identityHashCode(null)` = 0 (runtime.ts).
+New jdk-oracle cases check the data and the comparator: "dateFormatSymbols", "caseInsensitive"
+(28 pairs, the exact int), "locale" (10) and "identityHashNull". The 41,269 earlier results of
+`oracle/jdk-golden.json` are unchanged.
+
+**Evidence.** `test/joda-locale.test.ts` replays 4 scenarios, 537 calls, equal to the jar:
+- the caches: one object for one Locale, for an equal Locale made separately, and for one given in the
+  other case; a different object for null (WeakHashMap's null key, whose symbols hold the default
+  Locale) and for fr_FR; the fast cache's slots before and after;
+- every element of the six realigned arrays and the six maximum lengths, for en_US, the default and fr_FR;
+- every name, short name and numeral, in three cases, with near misses, null, and the letters whose Java
+  folding differs from JavaScript's (dotless i, long s and dotted capital I match April, August and
+  September; the micro sign does not match M).
+
+Plants: 55 in `oracle/plants/joda-locale.json`, all caught, every first mismatch a record difference on
+the planted member, with 8 equivalent mutants. Each equivalent was planted and run against the whole
+suite before its reason was written. One of them (maxLength skipping the first name) holds only for
+the names the port carries, and its reason says so. Eleven more plants, on the comparator,
+`identityHashCode(null)`, the Locale model and the carried data, are in `oracle/plants/jdk-shim.json`,
+where the jdk-oracle cases catch them. Three of these (equals on the language only, the empty thirteenth
+month dropped, the language not lowercased) were first planted against the replay and missed or caught
+only by the port's own refusal: with the two carried Locales they cannot show through GJLocaleSymbols.
+Two scenario steps were removed for the same reason. `same` steps on the fast cache's slots refused a
+null slot as a harness error, which hid two plants' record differences, and the element steps record
+those slots anyway.
+
+**Not lazy yet.** The class is in the 66-class cycle, but no module of the cycle imports it yet, and its
+initializer makes an empty array and an empty map, so it is initialized when its module loads, as
+`DateTimeFieldType` is. The batch that imports it from inside the cycle makes it lazy
+(translation-conventions.md section 4).
+
+**What is left: one block.** The 776 remaining Joda members all sit behind `DateTimeZone.$clinit`, so
+they do not split into batches whose receivers can be built. Section 11's typed core (428 members, 36
+classes, about 6,200 instructions) is the smallest set that typechecks without stubs. So the next pull
+request translates the zones, chronologies and formatter together, much larger than the batches so far,
+with commits grouped by class so it can be reviewed in parts.

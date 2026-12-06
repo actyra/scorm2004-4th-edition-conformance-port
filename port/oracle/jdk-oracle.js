@@ -324,6 +324,32 @@ function run(c) {
       for (var ii = 0; ii < c.n; ii++) hs.push(System.identityHashCode(new java.lang.Object()) | 0);
       return hs;
     }
+    case "identityHashNull":
+      return System.identityHashCode(null) | 0;
+    case "dateFormatSymbols": {
+      // Every array GJLocaleSymbols reads, element by element (null entries kept as null).
+      var dfs = new java.text.DateFormatSymbols(new java.util.Locale(str(c.lang), str(c.country)));
+      var arr = function (a) {
+        var out = [];
+        for (var di = 0; di < a.length; di++) out.push(js(a[di]));
+        return out;
+      };
+      return {
+        eras: arr(dfs.getEras()), weekdays: arr(dfs.getWeekdays()), shortWeekdays: arr(dfs.getShortWeekdays()),
+        months: arr(dfs.getMonths()), shortMonths: arr(dfs.getShortMonths()), amPm: arr(dfs.getAmPmStrings()),
+      };
+    }
+    case "caseInsensitive":
+      // String.CASE_INSENSITIVE_ORDER.compare(a, b), the exact int (GJLocaleSymbols' TreeMaps use it).
+      return java.lang.String.CASE_INSENSITIVE_ORDER.compare(str(c.a), str(c.b)) | 0;
+    case "locale": {
+      // new Locale(language, country): what it keeps (Java 8 lowercases the language, uppercases the
+      // country and maps the old ISO codes he/yi/id to iw/ji/in), its toString, equals to a second Locale
+      // made from the other pair, and whether it equals the default Locale.
+      var lo = new java.util.Locale(str(c.lang), str(c.country));
+      var lo2 = new java.util.Locale(str(c.lang2), str(c.country2));
+      return { language: js(lo.getLanguage()), country: js(lo.getCountry()), str: js(lo.toString()), equals: lo.equals(lo2), isDefault: lo.equals(java.util.Locale.getDefault()) };
+    }
     case "stringBuffer": {
       var sb;
       if (c.init === undefined) sb = new java.lang.StringBuffer();

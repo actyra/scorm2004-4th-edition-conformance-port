@@ -24,8 +24,9 @@ import { javaMathLog } from "../src/java/math.ts";
 import { JavaHashMap } from "../src/java/collections.ts";
 import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
 import type { HashMapKey } from "../oracle/jdk-cases.ts";
-import { JavaException, javaConcat, javaObjectHashCode, javaSuperclassName } from "../src/java/runtime.ts";
-import { javaRegionMatches } from "../src/java/casing.ts";
+import { JavaException, javaConcat, javaIdentityHashCode, javaObjectHashCode, javaSuperclassName } from "../src/java/runtime.ts";
+import { javaCaseInsensitiveCompare, javaRegionMatches } from "../src/java/casing.ts";
+import { JavaDateFormatSymbols, JavaLocale } from "../src/java/Locale.ts";
 import { javaHashCode } from "../src/java/Hashtable.ts";
 import { System as JavaSystem } from "../src/java/system.ts";
 
@@ -264,6 +265,16 @@ function run(c: JdkCase): unknown {
     case "toLowerCase": return units(javaToLowerCase(c.s));
     case "toUpperCase": return units(javaToUpperCase(c.s));
     case "equalsIgnoreCase": return javaEqualsIgnoreCase(c.a, c.b);
+    case "caseInsensitive": return javaCaseInsensitiveCompare(c.a, c.b);
+    case "identityHashNull": return javaIdentityHashCode(null);
+    case "dateFormatSymbols": {
+      const d = JavaDateFormatSymbols.new$O(JavaLocale.new$SS(c.lang, c.country));
+      return { eras: d.getEras(), weekdays: d.getWeekdays(), shortWeekdays: d.getShortWeekdays(), months: d.getMonths(), shortMonths: d.getShortMonths(), amPm: d.getAmPmStrings() };
+    }
+    case "locale": {
+      const lo = JavaLocale.new$SS(c.lang, c.country);
+      return { language: lo.getLanguage(), country: lo.getCountry(), str: lo.toString(), equals: lo.equals(JavaLocale.new$SS(c.lang2, c.country2)), isDefault: lo.equals(JavaLocale.getDefault()) };
+    }
     case "getBytes": return javaGetBytes(c.s, c.cs);
     case "uri": {
       let u: URI;

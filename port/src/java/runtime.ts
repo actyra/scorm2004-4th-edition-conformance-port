@@ -443,6 +443,14 @@ export function deref<T>(v: T | null): T {
 export const JAVA_IDENTITY_HASH = 1;
 
 /**
+ * System.identityHashCode(o): JAVA_IDENTITY_HASH for every object, 0 for null (jdk-oracle cases
+ * "identityHash" and "identityHashNull").
+ */
+export function javaIdentityHashCode(o: object | null): number {
+  return o === null ? 0 : JAVA_IDENTITY_HASH;
+}
+
+/**
  * o.hashCode() as a virtual call on an object: its class's own hashCode() when the translation defines one,
  * otherwise Object's, the identity hash above. A null receiver is a NullPointerException, as the call is.
  * Strings and numbers are refused: their hashCode is String's or the box's, not this one.

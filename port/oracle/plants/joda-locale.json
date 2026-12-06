@@ -1,0 +1,368 @@
+{
+  "plants": [
+    {
+      "name": "GJLocaleSymbols.<clinit>: a fast cache of 65 slots",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "new Array<GJLocaleSymbols | null>(64)",
+      "to": "new Array<GJLocaleSymbols | null>(65)"
+    },
+    {
+      "name": "GJLocaleSymbols.forLocale: the slot masked with 0x3e (every Locale in slot 0)",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "javaIdentityHashCode(locale) & 0x3f;",
+      "to": "javaIdentityHashCode(locale) & 0x3e;"
+    },
+    {
+      "name": "GJLocaleSymbols.forLocale: the symbols not stored in the Locale-keyed cache",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "      GJLocaleSymbols.cCache!.put(locale, symbols);\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.forLocale: the fast cache never filled",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    aset(GJLocaleSymbols.cFastCache, index, symbols);\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.realignMonths: months not shifted to start at 1",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "aset(a, i, at(months, i - 1));",
+      "to": "aset(a, i, at(months, i));"
+    },
+    {
+      "name": "GJLocaleSymbols.realignMonths: slot 0 filled too",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    const a = new Array<string | null>(13).fill(null);\n    let i = 1;",
+      "to": "    const a = new Array<string | null>(13).fill(null);\n    let i = 0;"
+    },
+    {
+      "name": "GJLocaleSymbols.realignDaysOfWeek: Sunday (7) taken from slot 0",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "at(daysOfWeek, i < 7 ? i + 1 : 1)",
+      "to": "at(daysOfWeek, i < 7 ? i + 1 : 0)"
+    },
+    {
+      "name": "GJLocaleSymbols.realignDaysOfWeek: not realigned (Sunday first)",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "at(daysOfWeek, i < 7 ? i + 1 : 1)",
+      "to": "at(daysOfWeek, i)"
+    },
+    {
+      "name": "GJLocaleSymbols.addSymbols: null names not skipped",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "      if (symbol === null) continue;\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.addSymbols: the first name skipped",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    let i = symbols.length;\n    while (--i >= 0) {",
+      "to": "    let i = symbols.length;\n    while (--i > 0) {"
+    },
+    {
+      "name": "GJLocaleSymbols.addSymbols: each name mapped to the next value",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "map.put(symbol, at(integers, i));",
+      "to": "map.put(symbol, at(integers, i + 1));"
+    },
+    {
+      "name": "GJLocaleSymbols.addNumerals: the last numeral left out",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    while (i <= end) {",
+      "to": "    while (i < end) {"
+    },
+    {
+      "name": "GJLocaleSymbols.addNumerals: each numeral one more than its value",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "map.put(String(i), at(integers, i));",
+      "to": "map.put(String(i + 1), at(integers, i));"
+    },
+    {
+      "name": "GJLocaleSymbols.maxLength: one more than the longest",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "      max = len;\n",
+      "to": "      max = len + 1;\n"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: a null Locale not replaced by the default",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "      locale = JavaLocale.getDefault();\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the weekdays from the short names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "realignDaysOfWeek(dfs.getWeekdays())",
+      "to": "realignDaysOfWeek(dfs.getShortWeekdays())"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the short weekdays from the long names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "realignDaysOfWeek(dfs.getShortWeekdays())",
+      "to": "realignDaysOfWeek(dfs.getWeekdays())"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the months from the short names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMonths = GJLocaleSymbols.realignMonths(dfs.getMonths());",
+      "to": "this.iMonths = GJLocaleSymbols.realignMonths(dfs.getShortMonths());"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the short months from the long names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iShortMonths = GJLocaleSymbols.realignMonths(dfs.getShortMonths());",
+      "to": "this.iShortMonths = GJLocaleSymbols.realignMonths(dfs.getMonths());"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the AM/PM names from the eras",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iHalfday = dfs.getAmPmStrings();",
+      "to": "this.iHalfday = dfs.getEras();"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the eras from the AM/PM names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iEras = dfs.getEras();",
+      "to": "this.iEras = dfs.getAmPmStrings();"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the Integers one more than their index",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "aset(integers, i, i);",
+      "to": "aset(integers, i, i + 1);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: BCE and CE added for every language but English",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "if (\"en\" === locale.getLanguage()) {",
+      "to": "if (\"en\" !== locale.getLanguage()) {"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: BCE added for every language",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "if (\"en\" === locale.getLanguage()) {",
+      "to": "if (\"en\" === locale.getLanguage() || true) {"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: BCE mapped to 1",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iParseEras.put(\"BCE\", at(integers, 0));",
+      "to": "this.iParseEras.put(\"BCE\", at(integers, 1));"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: CE not added",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "      this.iParseEras.put(\"CE\", at(integers, 1));\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the long weekday names not parsed",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    GJLocaleSymbols.addSymbols(this.iParseDaysOfWeek, this.iDaysOfWeek, integers);\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the short weekday names not parsed",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    GJLocaleSymbols.addSymbols(this.iParseDaysOfWeek, this.iShortDaysOfWeek, integers);\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: weekday numerals 1 to 6",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "addNumerals(this.iParseDaysOfWeek, 1, 7, integers);",
+      "to": "addNumerals(this.iParseDaysOfWeek, 1, 6, integers);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: weekday numerals from 0",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "addNumerals(this.iParseDaysOfWeek, 1, 7, integers);",
+      "to": "addNumerals(this.iParseDaysOfWeek, 0, 7, integers);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the long month names not parsed",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    GJLocaleSymbols.addSymbols(this.iParseMonths, this.iMonths, integers);\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the short month names not parsed",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    GJLocaleSymbols.addSymbols(this.iParseMonths, this.iShortMonths, integers);\n",
+      "to": ""
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: month numerals 1 to 11",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "addNumerals(this.iParseMonths, 1, 12, integers);",
+      "to": "addNumerals(this.iParseMonths, 1, 11, integers);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the era maximum from the AM/PM names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMaxEraLength = GJLocaleSymbols.maxLength(this.iEras);",
+      "to": "this.iMaxEraLength = GJLocaleSymbols.maxLength(this.iHalfday);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the weekday maximum from the short names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMaxDayOfWeekLength = GJLocaleSymbols.maxLength(this.iDaysOfWeek);",
+      "to": "this.iMaxDayOfWeekLength = GJLocaleSymbols.maxLength(this.iShortDaysOfWeek);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the short weekday maximum from the long names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMaxShortDayOfWeekLength = GJLocaleSymbols.maxLength(this.iShortDaysOfWeek);",
+      "to": "this.iMaxShortDayOfWeekLength = GJLocaleSymbols.maxLength(this.iDaysOfWeek);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the month maximum from the short names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMaxMonthLength = GJLocaleSymbols.maxLength(this.iMonths);",
+      "to": "this.iMaxMonthLength = GJLocaleSymbols.maxLength(this.iShortMonths);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the short month maximum from the long names",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMaxShortMonthLength = GJLocaleSymbols.maxLength(this.iShortMonths);",
+      "to": "this.iMaxShortMonthLength = GJLocaleSymbols.maxLength(this.iMonths);"
+    },
+    {
+      "name": "GJLocaleSymbols.<init>: the AM/PM maximum from the eras",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "this.iMaxHalfdayLength = GJLocaleSymbols.maxLength(this.iHalfday);",
+      "to": "this.iMaxHalfdayLength = GJLocaleSymbols.maxLength(this.iEras);"
+    },
+    {
+      "name": "GJLocaleSymbols.eraTextToValue: refused as a monthOfYear",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.era(), text)",
+      "to": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.monthOfYear(), text)"
+    },
+    {
+      "name": "GJLocaleSymbols.eraTextToValue: looked up among the months",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "const era = this.iParseEras!.get(text);",
+      "to": "const era = this.iParseMonths!.get(text);"
+    },
+    {
+      "name": "GJLocaleSymbols.monthOfYearTextToValue: looked up among the weekdays",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "const month = this.iParseMonths!.get(text);",
+      "to": "const month = this.iParseDaysOfWeek!.get(text);"
+    },
+    {
+      "name": "GJLocaleSymbols.monthOfYearTextToValue: refused as a dayOfMonth",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.monthOfYear(), text)",
+      "to": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.dayOfMonth(), text)"
+    },
+    {
+      "name": "GJLocaleSymbols.dayOfWeekTextToValue: looked up among the months",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "const day = this.iParseDaysOfWeek!.get(text);",
+      "to": "const day = this.iParseMonths!.get(text);"
+    },
+    {
+      "name": "GJLocaleSymbols.dayOfWeekTextToValue: refused as a dayOfMonth",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.dayOfWeek(), text)",
+      "to": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.dayOfMonth(), text)"
+    },
+    {
+      "name": "GJLocaleSymbols.halfdayTextToValue: compared case-sensitively",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "if (!javaEqualsIgnoreCase(at(halfday, i), text)) continue;",
+      "to": "if (at(halfday, i) !== text) continue;"
+    },
+    {
+      "name": "GJLocaleSymbols.halfdayTextToValue: the text as the receiver (null throws)",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "if (!javaEqualsIgnoreCase(at(halfday, i), text)) continue;",
+      "to": "if (!javaEqualsIgnoreCase(text, at(halfday, i))) continue;"
+    },
+    {
+      "name": "GJLocaleSymbols.halfdayTextToValue: AM never matched",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "    let i = halfday.length;\n    while (--i >= 0) {",
+      "to": "    let i = halfday.length;\n    while (--i > 0) {"
+    },
+    {
+      "name": "GJLocaleSymbols.halfdayTextToValue: one more than the index",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "      return i;\n",
+      "to": "      return i + 1;\n"
+    },
+    {
+      "name": "GJLocaleSymbols.halfdayTextToValue: refused as an era",
+      "file": "src/org/joda/time/chrono/GJLocaleSymbols.ts",
+      "from": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.halfdayOfDay(), text)",
+      "to": "IllegalFieldValueException.new$DateTimeFieldTypeS(DateTimeFieldType.era(), text)"
+    },
+    {
+      "name": "TreeMap.put: a new key appended, not inserted in order",
+      "file": "src/java/collections.ts",
+      "from": "    const at = -i - 1;\n",
+      "to": "    const at = this.keys.length;\n"
+    },
+    {
+      "name": "WeakHashMap: an equal key not found (identity only)",
+      "file": "src/java/collections.ts",
+      "from": "(k === null ? ek === null : k === ek || javaEquals(k, ek))",
+      "to": "(k === null ? ek === null : k === ek)"
+    },
+    {
+      "name": "WeakHashMap: the null key never found",
+      "file": "src/java/collections.ts",
+      "from": "(k === null ? ek === null : k === ek || javaEquals(k, ek))",
+      "to": "(k === null ? false : k === ek || javaEquals(k, ek))"
+    },
+    {
+      "name": "Locale.getDefault: fr_FR",
+      "file": "src/java/Locale.ts",
+      "from": "private static readonly DEFAULT = new JavaLocale(\"en\", \"US\");",
+      "to": "private static readonly DEFAULT = new JavaLocale(\"fr\", \"FR\");"
+    },
+    {
+      "name": "DateFormatSymbols, fr_FR: the Java 8 era quirk corrected (av. J.-C.)",
+      "file": "src/java/Locale.ts",
+      "from": "eras: [\"BC\", \"ap. J.-C.\"],",
+      "to": "eras: [\"av. J.-C.\", \"ap. J.-C.\"],"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "TreeMap.find: the binary search turned the other way",
+      "reason": "put finds its insertion point with the same search, so the mutant keeps every map sorted in the reverse of the comparator's order and searches it in that order; get then finds exactly the keys it found before (the comparator is a total order, read either way). Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "WeakHashMap.put: a key already present added again in front instead of its value replaced",
+      "reason": "The one caller, GJLocaleSymbols.forLocale, puts a Locale only after get found nothing for it, so put never meets a key already present. Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "GJLocaleSymbols.forLocale: the fast cache never hit (identity check always false)",
+      "reason": "A fast-cache hit returns the symbols stored in that slot, whose iLocale is the very Locale asked for; the Locale-keyed cache, which the miss path reads, maps that Locale (and every Locale equal to it) to the same symbols, because the miss path stores into both caches the object it found or made. So a hit and a miss return the same object. Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "GJLocaleSymbols.maxLength: a name as long as the maximum so far also taken (< instead of <=)",
+      "reason": "Taking a length equal to the maximum so far sets max to the value it already has. Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "GJLocaleSymbols.maxLength: the first name not measured",
+      "reason": "Not equivalent in general, only for the names the port carries: slot 0 of every array maxLength measures is never longer than a later slot in en_US and fr_FR (the realigned weekdays and months hold null there; the eras are BC then AD, and BC then ap. J.-C.; the AM/PM names are two letters each). A Locale whose first era or first AM/PM name is the longest would show it, and the port refuses every other Locale (src/java/Locale.ts). Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "TreeMap.put: an equal key's value kept instead of replaced",
+      "reason": "Every name GJLocaleSymbols puts twice into one map is put with the same Integer both times: the long and short name of one month or weekday (May and May; mars, mai, juin and août), so keeping the first value or the second gives the same map. Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "TreeMap.put: the first key not compared with itself",
+      "reason": "Java's self-comparison only throws for a key the comparator refuses, here null, and GJLocaleSymbols never puts a null key (addSymbols skips null names; the numerals and BCE/CE are never null). Planted and run against the whole suite (npm test): nothing fails."
+    },
+    {
+      "name": "WeakReference.get: the referent lost (as if collected)",
+      "reason": "The one reader is the fast cache's identity check in GJLocaleSymbols.forLocale; with get() null it never hits, which the first equivalent above shows changes nothing. Planted and run against the whole suite (npm test): nothing fails."
+    }
+  ]
+}
