@@ -687,3 +687,34 @@ bugs included; a later version fixes them where necessary. Java 8 (the oracle's 
 original: where Java 6 and 8 differ in this slice, Java 8's recorded behavior is the reference, and no
 Java 6 check is needed. So the default zone is not a production choice: the port models what Java 8 does
 (above). The ClassCastException text of the C11 cast stays Java 8's.
+
+## 16. DateTimeValidator (phase1/datetime-validator)
+
+The slice's entry class is translated: src/org/adl/datamodels/datatypes/DateTimeValidator.ts, all 10
+members (the constructor, `compare`, `validate`, `mIncludeSubSecs` and the six bound constants). It is
+translated from Vineflower's text, not CFR's. CFR folds two index advances into conditions. After the
+seconds it shows `!bl && this.mIncludeSubSecs && (n2 += 2) != string.length()`, but the bytecode
+advances first, unconditionally (`javap -c`: `iinc 3, 2` at offset 589, before `getfield mIncludeSubSecs`).
+In CFR's order every time without sub-seconds would fail validation when `mIncludeSubSecs` is false. The
+golden shows `validate("2005-10-08T12:34:56")` returns 0 there, and the first replay of a CFR-faithful
+translation failed on exactly those calls. The offset's minutes have the same fold, which cannot change
+the result there; the translation follows the bytecode anyway.
+
+**Evidence.** test/datetime-validator.test.ts replays oracle/scenarios/datetime-validator.json, 6 scenarios
+and 703 calls, equal to the jars:
+- `validate`, with both constructors, over 140 inputs aimed at each step of the scan: the year and its
+  bounds, each separator, each field at and past its bounds, every month length and leap years
+  (`GregorianCalendar.getActualMaximum`), the sub-second count, the zone designator and the offset, and
+  `Integer.parseInt`'s own edges (a sign, Arabic-Indic and fullwidth digits);
+- `compare` under five default zones (America/New_York, UTC, Europe/London, Australia/Lord_Howe,
+  Asia/Kolkata), each pair in both orders. The pairs cover equal instants written differently, dropped
+  sub-seconds, week and ordinal dates, nulls and unparsable text, and 2005's DST gaps and overlaps in the
+  three zones that have them, Lord Howe's half-hour shift included.
+
+Coverage of the file is 100%, with no exemption. Plants: oracle/plants/datetime-validator.json, 29 plants,
+all caught, every first mismatch a record difference. Three come from scripts/propose-plants.mjs. The
+other 26 were written for this class: each bound, separator and catch, the constructor's argument, and
+CFR's order. 2 equivalents carry their reasons: an empty sub-second, and an offset of one digit. In both,
+the weakened guard is followed by a call that throws (`Integer.parseInt("")`, `substring` past the end),
+and the catch turns that into the same 406. ledger/jdk-shims.json gains the 10 Joda members the class
+calls, each pointing at its translation and this replay.
