@@ -107,6 +107,18 @@
       "file": "scripts/joda-slice.ts",
       "from": "surface.units[id].some((k) => k.startsWith(\"org/joda/\"))",
       "to": "surface.units[id].some((k) => k.startsWith(\"org/\"))"
+    },
+    {
+      "name": "resources: only the directory named itself, not its subdirectories",
+      "file": "scripts/joda-slice.ts",
+      "from": "(d) => d.length > 1 && file.name.startsWith(d)",
+      "to": "(d) => d.length > 1 && file.name.startsWith(d) && !file.name.slice(d.length).includes(\"/\")"
+    },
+    {
+      "name": "resources: hash over the entry name",
+      "file": "scripts/joda-slice.ts",
+      "from": "update(file.data)",
+      "to": "update(file.name)"
     }
   ],
   "equivalent": [

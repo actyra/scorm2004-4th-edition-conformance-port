@@ -70,8 +70,14 @@ test("planted: a test declared complete with open units is caught (R5)", () => {
 test("the Joda slice joins the ledger as library units, counted apart from ADL's code", async () => {
   const { summarize } = await import("../ledger/check.ts");
   const l = loadLedger();
-  const lib = l.units.filter((u) => u.library !== undefined);
+  const lib = l.units.filter((u) => u.library !== undefined && u.kind === "java-class");
   assert.equal(lib.length, 91);
+  // The zone data the slice can open joins as library resource units (ledger/joda-slice.json "resources").
+  const libRes = l.units.filter((u) => u.library !== undefined && u.kind === "resource");
+  assert.equal(libRes.length, 407);
+  assert.ok(libRes.every((u) => u.library === "joda-time-1.1" && u.id.startsWith("resource:org/joda/time/tz/data/") && u.locations[0] === "joda-time-1.1.jar"));
+  assert.ok(libRes.some((u) => u.id === "resource:org/joda/time/tz/data/ZoneInfoMap"));
+  assert.equal(l.units.filter((u) => u.library !== undefined).length, 91 + 407);
   assert.equal(lib.reduce((n, u) => n + u.members.length, 0), 1084);
   assert.ok(lib.every((u) => u.library === "joda-time-1.1" && u.kind === "java-class" && u.locations[0] === "joda-time-1.1.jar"));
   // Tests come from the ADL class that calls into Joda.
@@ -89,7 +95,7 @@ test("the Joda slice joins the ledger as library units, counted apart from ADL's
   assert.equal(lib.find((u) => u.id === "java:org.joda.time.DateTimeZone")!.members.find((m) => m.key === "cDefault:Lorg/joda/time/DateTimeZone;")?.kind, "field");
   // summarize(): the library has its own scope and leaves ADL's totals as ledger.json gives them.
   const rows = new Map(summarize(l, measure(l)).map((r) => [r.scope, r]));
-  assert.equal(rows.get("library:joda-time-1.1")?.total, 1084);
+  assert.equal(rows.get("library:joda-time-1.1")?.total, 1084 + 407);
   const adl = JSON.parse(readFileSync(LEDGER_PATH, "utf8")) as { units: { members: unknown[] }[] };
   assert.equal(rows.get("all")?.total, adl.units.reduce((n, u) => n + u.members.length, 0));
   assert.equal(rows.get("kind:java-class")?.total, 2687);

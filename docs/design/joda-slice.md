@@ -110,9 +110,9 @@ reached by Joda's own calls. The broader rule stays.
   host input in place of the JVM property, and the oracle must pin it (`-Duser.timezone`) so goldens do
   not depend on the recording machine. Until now `oracle/run-oracle.ts` has not pinned it, which was
   harmless only because no recorded class read the zone.
-- **The zone data.** `org/joda/time/tz/data/` holds 407 compiled zone files plus `ZoneInfoMap`. They are
-  carried byte-exact as resources (as ADL's properties files are), and the translated `ZoneInfoProvider`
-  reads them.
+- **The zone data.** `org/joda/time/tz/data/` holds 406 compiled zone files plus `ZoneInfoMap`, 407 entries.
+  They are carried byte-exact as resources (as ADL's properties files are; section 14), and the translated
+  `ZoneInfoProvider` reads them.
 - **Where the zone matters for ADL.** `compare` parses both strings into the default zone, rebuilds each
   from its fields with a zero millisecond, and compares. The zone changes the outcome only where a local
   time falls in a DST gap (the rebuild throws, and `compare` returns false) or overlap, so the scenarios
@@ -502,8 +502,28 @@ initializer makes an empty array and an empty map, so it is initialized when its
 `DateTimeFieldType` is. The batch that imports it from inside the cycle makes it lazy
 (translation-conventions.md section 4).
 
-**What is left: one block.** The 776 remaining Joda members all sit behind `DateTimeZone.$clinit`, so
-they do not split into batches whose receivers can be built. Section 11's typed core (428 members, 36
-classes, about 6,200 instructions) is the smallest set that typechecks without stubs. So the next pull
-request translates the zones, chronologies and formatter together, much larger than the batches so far,
-with commits grouped by class so it can be reviewed in parts.
+**What is left: one block.** Every remaining Joda member needs `DateTimeZone.$clinit` to build its
+receiver. The forward closure of `$clinit` in the run-time member graph (scripts/joda-member-order.ts,
+without `--typed`) holds 719 of the 776 remaining members, 9,810 instructions, and a batch must hold all
+of it: 100% coverage needs every branch and override a translated member can reach. The other 57 members
+(957 instructions) are outside the closure: the `ISODateTimeFormat` and `DateTimeFormatterBuilder`
+members the offset parser never uses, and `DateTime`, `AbstractDateTime` and the `BaseDateTime`
+constructors. They can follow in a pull request of their own. Section 11's 428-member typed core is
+smaller, but it measures what typechecks, not what coverage requires.
+
+## 14. The zone data carried (phase1/joda-tzdata)
+
+`ZoneInfoProvider` opens `<dir>/ZoneInfoMap` and `<dir>/<zone id>`, `<dir>` being the String constant
+"org/joda/time/tz/data" in `DateTimeZone.getDefaultProvider`. The slice builder now records, under
+`resources` in ledger/joda-slice.json, every jar entry under a directory (at any depth) that a String
+constant of a slice class names, with its SHA-256: the 407 entries of the zone data and nothing else. Which
+zone file opens depends on the host's zone, so all of them are in the slice.
+
+`loadLedger` adds them as resource units with `library: "joda-time-1.1"`. scripts/carry-resources.ts now
+reads the ledger through `loadLedger` and carries them as it carries ADL's resources: one module each
+under src/resources/org/joda/time/tz/data/, base64, with the jar's SHA-256. test/resources.test.ts decodes
+and re-hashes every one. The ledger report's `library:joda-time-1.1` row now counts the 1,084 members plus
+the 407 resources; members translated are still 308 of 1,084.
+
+Plants: joda-slice.json +2 (only the named directory, without its subdirectories; the hash taken over the
+entry name), ledger-library.json +2 (zone data units not added; not marked as library). All caught.

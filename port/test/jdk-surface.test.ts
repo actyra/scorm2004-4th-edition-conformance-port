@@ -80,7 +80,7 @@ function jodaShimGaps(ids: string[], members = new Map<string, string[]>()): str
 /** The Joda units with at least one member tag, each with its tagged members. */
 function jodaTagged(): Map<string, string[]> {
   const ledger = loadLedger();
-  const library = new Set(ledger.units.filter((u) => u.library !== undefined).map((u) => u.id));
+  const library = new Set(ledger.units.filter((u) => u.library !== undefined && u.kind === "java-class").map((u) => u.id));
   const out = new Map<string, string[]>();
   for (const key of measure(ledger).marks.keys()) {
     const h = key.indexOf("#");

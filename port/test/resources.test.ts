@@ -12,11 +12,10 @@ import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { carriedBytes, carriedLatin1 } from "../src/resources/carried.ts";
 import type { CarriedResource } from "../src/resources/carried.ts";
-import { LEDGER_PATH } from "../ledger/generate.ts";
-import type { Ledger } from "../ledger/generate.ts";
+import { loadLedger } from "../ledger/check.ts";
 
 const RES = new URL("../src/resources/", import.meta.url);
-const ledger = JSON.parse(readFileSync(LEDGER_PATH, "utf8")) as Ledger;
+const ledger = loadLedger(); // ADL's resources and the Joda zone data (ledger/joda-slice.json "resources")
 const units = ledger.units.filter((u) => u.kind === "resource");
 
 /** The only hand-written modules in src/resources/ (at its top level); everything else is generated. */

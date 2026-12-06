@@ -78,6 +78,13 @@ export interface Slice {
   classes: Record<string, SliceClass>;
   /** Every non-Joda member the reached Joda code refers to (jdk-surface key format) -> reached methods using it. */
   jdkRefs: Record<string, number>;
+  /**
+   * The jar's non-class entries the slice can open, path -> SHA-256: every entry under a directory (at any
+   * depth) that a String constant of a slice class names (`ZoneInfoProvider` opens `<dir>/ZoneInfoMap` and `<dir>/<zone
+   * id>`, with `<dir>` the constant "org/joda/time/tz/data" in `DateTimeZone.getDefaultProvider`). Which
+   * zone file opens depends on the host's zone, so the whole directory is in the slice. Sorted by path.
+   */
+  resources: Record<string, string>;
   totals: { classes: number; interfaces: number; members: number; methods: number; instructions: number; jarClasses: number; jarMethods: number; jarInstructions: number };
 }
 
@@ -329,6 +336,13 @@ export function buildSlice(): Slice {
     nInsns += insns;
   }
   const allMethods = [...info.values()].flatMap((i) => i.methods);
+  const dirs = new Set<string>();
+  for (const c of Object.keys(classes)) for (const s of info.get(c)!.strings) dirs.add(s.replace(/\/$/, "") + "/");
+  const resources: Record<string, string> = {};
+  const files = readZipSync(readFileSync(join(SUITE, "lib", JODA_JAR)), (n) => !n.endsWith(".class") && !n.endsWith("/"));
+  for (const file of files.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    if ([...dirs].some((d) => d.length > 1 && file.name.startsWith(d))) resources[file.name] = createHash("sha256").update(file.data).digest("hex");
+  }
   const sortedRefs: Record<string, number> = {};
   for (const k of [...jdkRefs.keys()].sort()) sortedRefs[k] = jdkRefs.get(k)!;
   return {
@@ -338,6 +352,7 @@ export function buildSlice(): Slice {
     entryUnits,
     classes,
     jdkRefs: sortedRefs,
+    resources,
     totals: {
       classes: Object.keys(classes).length,
       interfaces: Object.values(classes).filter((x) => x.interface).length,
