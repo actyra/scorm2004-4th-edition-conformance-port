@@ -107,7 +107,9 @@ export type JdkCase =
   | { fn: "stringHash"; s: string }
   | { fn: "throwable"; cls: string; msg: string | null }
   | { fn: "hashMap"; cap: number; ops: HashMapOp[] }
-  | { fn: "stringBuffer"; init?: string | null; ops: (["s", string | null] | ["c", number])[] };
+  | { fn: "stringBuffer"; init?: string | null; ops: (["s", string | null] | ["c", number])[] }
+  /** n fresh objects' Object.hashCode(), then n fresh objects' System.identityHashCode. */
+  | { fn: "identityHash"; n: number };
 
 /** A HashMap key: a string, null, or {o: n}, the n-th fresh java.lang.Object of the case (identity). */
 export type HashMapKey = string | null | { o: number };
@@ -425,6 +427,10 @@ function* cases(): Generator<JdkCase> {
   yield { fn: "stringBuffer", init: "Invalid format: ", ops: [["c", 34], ["s", "2005-13"], ["c", 34]] };
   // The null text throws in the constructor, before any append (the ops would otherwise see a null buffer).
   yield { fn: "stringBuffer", init: null, ops: [["s", "a"]] };
+  // Object.hashCode() and System.identityHashCode of fresh objects, under the oracle's -XX:hashCode=2
+  // (run-oracle.ts): every one is 1, the value runtime.JAVA_IDENTITY_HASH gives (Joda's
+  // PreciseDurationField and ScaledDurationField add their type's identity hash).
+  yield { fn: "identityHash", n: 5 };
 }
 
 export function buildCases(): JdkCase[] {

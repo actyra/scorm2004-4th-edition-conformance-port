@@ -1,0 +1,434 @@
+{
+  "plants": [
+    {
+      "name": "FieldUtils.safeAdd(II): no lower bound",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (total < INT_MIN || total > INT_MAX) {",
+      "to": "if (total > INT_MAX) {"
+    },
+    {
+      "name": "FieldUtils.safeAdd(II): no upper bound",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (total < INT_MIN || total > INT_MAX) {",
+      "to": "if (total < INT_MIN) {"
+    },
+    {
+      "name": "FieldUtils.safeAdd(II): message says minus",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "\"The calculation caused an overflow: \" + val1 + \" + \" + val2);\n    }\n    return Number(total);",
+      "to": "\"The calculation caused an overflow: \" + val1 + \" - \" + val2);\n    }\n    return Number(total);"
+    },
+    {
+      "name": "FieldUtils.safeAdd(JJ): the sum does not wrap",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "const total = toJavaLong(val1 + val2);",
+      "to": "const total = val1 + val2;"
+    },
+    {
+      "name": "FieldUtils.safeAdd(JJ): no positive-overflow check",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "    if (val1 > 0n && val2 > 0n && total < 0n) {\n      throwJava(\"ArithmeticException\", \"The calculation caused an overflow: \" + val1 + \" + \" + val2);\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "FieldUtils.safeAdd(JJ): no negative-overflow check",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "    if (val1 < 0n && val2 < 0n && total > 0n) {\n      throwJava(\"ArithmeticException\", \"The calculation caused an overflow: \" + val1 + \" + \" + val2);\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "FieldUtils.safeAdd(JJ): MIN + MIN (sum 0) caught, as Joda 1.1 does not",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "val1 < 0n && val2 < 0n && total > 0n",
+      "to": "val1 < 0n && val2 < 0n && total >= 0n"
+    },
+    {
+      "name": "FieldUtils.safeMultiply: no zero shortcut (0 / 0)",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "    if (val1 === 0n || val2 === 0n) {\n      return 0n;\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "FieldUtils.safeMultiply: the product does not wrap",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "const total = toJavaLong(val1 * val2);",
+      "to": "const total = val1 * val2;"
+    },
+    {
+      "name": "FieldUtils.safeMultiply: BigInt division (MIN / -1 does not wrap, so MIN * -1 is caught)",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (javaLongDiv(total, val2) !== val1) {",
+      "to": "if (total / val2 !== val1) {"
+    },
+    {
+      "name": "FieldUtils.safeMultiply: message says times as x",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "\" + val1 + \" * \" + val2",
+      "to": "\" + val1 + \" x \" + val2"
+    },
+    {
+      "name": "FieldUtils.safeToInt: MIN_VALUE refused",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (INT_MIN <= value && value <= INT_MAX) {",
+      "to": "if (INT_MIN < value && value <= INT_MAX) {"
+    },
+    {
+      "name": "FieldUtils.safeToInt: MAX_VALUE refused",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (INT_MIN <= value && value <= INT_MAX) {",
+      "to": "if (INT_MIN <= value && value < INT_MAX) {"
+    },
+    {
+      "name": "FieldUtils.safeToInt: message changed",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "\"Value cannot fit in an int: \"",
+      "to": "\"Value cannot fit an int: \""
+    },
+    {
+      "name": "BaseDurationField.<init>: a null type accepted",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "    if (type === null) {\n      throwJava(\"IllegalArgumentException\", \"The type must not be null\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "BaseDurationField.<init>: message changed",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "\"The type must not be null\"",
+      "to": "\"The type must be non-null\""
+    },
+    {
+      "name": "BaseDurationField.<init>: the type not kept",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "    this.iType$$BaseDurationField = type;\n",
+      "to": ""
+    },
+    {
+      "name": "BaseDurationField.getName: the field's own name",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "return this.iType$$BaseDurationField!.getName();",
+      "to": "return \"duration\";"
+    },
+    {
+      "name": "BaseDurationField.isSupported: false",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "  override isSupported(): boolean {\n    return true;",
+      "to": "  override isSupported(): boolean {\n    return false;"
+    },
+    {
+      "name": "BaseDurationField.compareTo: equal units compare 1",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "    if (thisMillis === otherMillis) {\n      return 0;",
+      "to": "    if (thisMillis === otherMillis) {\n      return 1;"
+    },
+    {
+      "name": "BaseDurationField.compareTo: order reversed",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "    if (thisMillis < otherMillis) {\n      return -1;",
+      "to": "    if (thisMillis > otherMillis) {\n      return -1;"
+    },
+    {
+      "name": "BaseDurationField.compareTo: null compares as 0 ms (no NullPointerException)",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "const otherMillis = otherField!.getUnitMillis();",
+      "to": "const otherMillis = otherField === null ? 0n : otherField.getUnitMillis();"
+    },
+    {
+      "name": "BaseDurationField.toString: other brackets",
+      "file": "src/org/joda/time/field/BaseDurationField.ts",
+      "from": "return \"DurationField[\" + String(this.getName()) + \"]\";",
+      "to": "return \"DurationField(\" + String(this.getName()) + \")\";"
+    },
+    {
+      "name": "PreciseDurationField.<init>: the unit not kept",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "    this.iUnitMillis = unitMillis;\n",
+      "to": ""
+    },
+    {
+      "name": "PreciseDurationField.isPrecise: false",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "  override isPrecise(): boolean {\n    return true;",
+      "to": "  override isPrecise(): boolean {\n    return false;"
+    },
+    {
+      "name": "PreciseDurationField.add(JI): value * unit does not wrap",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "const addition = toJavaLong(BigInt(value) * this.iUnitMillis);",
+      "to": "const addition = BigInt(value) * this.iUnitMillis;"
+    },
+    {
+      "name": "PreciseDurationField.add(JI): unchecked sum",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "    const addition = toJavaLong(BigInt(value) * this.iUnitMillis);\n    return FieldUtils.safeAdd$JJ(instant, addition);",
+      "to": "    const addition = toJavaLong(BigInt(value) * this.iUnitMillis);\n    return toJavaLong(instant + addition);"
+    },
+    {
+      "name": "PreciseDurationField.add(JJ): unchecked product",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "const addition = FieldUtils.safeMultiply(value, this.iUnitMillis);",
+      "to": "const addition = toJavaLong(value * this.iUnitMillis);"
+    },
+    {
+      "name": "PreciseDurationField.equals: the type not compared",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "return this.getType() === other.getType() && this.iUnitMillis === other.iUnitMillis;",
+      "to": "return this.iUnitMillis === other.iUnitMillis;"
+    },
+    {
+      "name": "PreciseDurationField.equals: the unit not compared",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "return this.getType() === other.getType() && this.iUnitMillis === other.iUnitMillis;",
+      "to": "return this.getType() === other.getType();"
+    },
+    {
+      "name": "PreciseDurationField.equals: any other object is equal",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "      return this.getType() === other.getType() && this.iUnitMillis === other.iUnitMillis;\n    }\n    return false;",
+      "to": "      return this.getType() === other.getType() && this.iUnitMillis === other.iUnitMillis;\n    }\n    return true;"
+    },
+    {
+      "name": "PreciseDurationField.hashCode: the high half not folded in",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "let hash = javaLongToInt(millis ^ javaLongUshr(millis, 32));",
+      "to": "let hash = javaLongToInt(millis);"
+    },
+    {
+      "name": "PreciseDurationField.hashCode: the type's hash not added",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "    hash = (hash + javaObjectHashCode(this.getType())) | 0;\n    return hash;",
+      "to": "    return hash;"
+    },
+    {
+      "name": "PreciseDurationField.hashCode: the sum does not wrap at int",
+      "file": "src/org/joda/time/field/PreciseDurationField.ts",
+      "from": "hash = (hash + javaObjectHashCode(this.getType())) | 0;",
+      "to": "hash = hash + javaObjectHashCode(this.getType());"
+    },
+    {
+      "name": "MillisDurationField.$clinit: INSTANCE not made",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "    MillisDurationField.INSTANCE = MillisDurationField.new$();\n",
+      "to": ""
+    },
+    {
+      "name": "MillisDurationField.getType: seconds",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "return DurationFieldType.millis();",
+      "to": "return DurationFieldType.seconds();"
+    },
+    {
+      "name": "MillisDurationField.isSupported: false",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "  override isSupported(): boolean {\n    return true;",
+      "to": "  override isSupported(): boolean {\n    return false;"
+    },
+    {
+      "name": "MillisDurationField.isPrecise: false",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "  override isPrecise(): boolean {\n    return true;",
+      "to": "  override isPrecise(): boolean {\n    return false;"
+    },
+    {
+      "name": "MillisDurationField.getUnitMillis: 2",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "    return 1n;",
+      "to": "    return 2n;"
+    },
+    {
+      "name": "MillisDurationField.add(JI): unchecked sum",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "return FieldUtils.safeAdd$JJ(instant, BigInt(value));",
+      "to": "return BigInt.asIntN(64, instant + BigInt(value));"
+    },
+    {
+      "name": "MillisDurationField.add(JJ): unchecked sum",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "    return FieldUtils.safeAdd$JJ(instant, value);\n  }",
+      "to": "    return BigInt.asIntN(64, instant + value);\n  }"
+    },
+    {
+      "name": "MillisDurationField.compareTo: order reversed",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "    if (thisMillis < otherMillis) {\n      return -1;",
+      "to": "    if (thisMillis > otherMillis) {\n      return -1;"
+    },
+    {
+      "name": "MillisDurationField.compareTo: equal units compare 1",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "    if (thisMillis === otherMillis) {\n      return 0;",
+      "to": "    if (thisMillis === otherMillis) {\n      return 1;"
+    },
+    {
+      "name": "MillisDurationField.compareTo: null compares as 0 ms",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "const otherMillis = otherField!.getUnitMillis();",
+      "to": "const otherMillis = otherField === null ? 0n : otherField.getUnitMillis();"
+    },
+    {
+      "name": "MillisDurationField.toString: other text",
+      "file": "src/org/joda/time/field/MillisDurationField.ts",
+      "from": "return \"DurationField[millis]\";",
+      "to": "return \"DurationField[ms]\";"
+    },
+    {
+      "name": "DecoratedDurationField.<init>: a null field accepted (NullPointerException later instead)",
+      "file": "src/org/joda/time/field/DecoratedDurationField.ts",
+      "from": "    if (field === null) {\n      throwJava(\"IllegalArgumentException\", \"The field must not be null\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "DecoratedDurationField.<init>: an unsupported field accepted",
+      "file": "src/org/joda/time/field/DecoratedDurationField.ts",
+      "from": "    if (!field.isSupported()) {\n      throwJava(\"IllegalArgumentException\", \"The field must be supported\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "DecoratedDurationField.<init>: checks in the other order (field before type)",
+      "file": "src/org/joda/time/field/DecoratedDurationField.ts",
+      "from": "    super.init$O(type);\n    if (field === null) {\n      throwJava(\"IllegalArgumentException\", \"The field must not be null\");\n    }",
+      "to": "    if (field === null) {\n      throwJava(\"IllegalArgumentException\", \"The field must not be null\");\n    }\n    super.init$O(type);"
+    },
+    {
+      "name": "DecoratedDurationField.getWrappedField: null",
+      "file": "src/org/joda/time/field/DecoratedDurationField.ts",
+      "from": "    return this.iField$$DecoratedDurationField;\n  }",
+      "to": "    return null;\n  }"
+    },
+    {
+      "name": "DecoratedDurationField.isPrecise: negated",
+      "file": "src/org/joda/time/field/DecoratedDurationField.ts",
+      "from": "return this.iField$$DecoratedDurationField!.isPrecise();",
+      "to": "return !this.iField$$DecoratedDurationField!.isPrecise();"
+    },
+    {
+      "name": "ScaledDurationField.<init>: scalar 0 accepted",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "if (scalar === 0 || scalar === 1) {",
+      "to": "if (scalar === 1) {"
+    },
+    {
+      "name": "ScaledDurationField.<init>: scalar 1 accepted",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "if (scalar === 0 || scalar === 1) {",
+      "to": "if (scalar === 0) {"
+    },
+    {
+      "name": "ScaledDurationField.<init>: the scalar not kept",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "    this.iScalar = scalar;\n",
+      "to": ""
+    },
+    {
+      "name": "ScaledDurationField.add(JI): not scaled",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "const scaled = BigInt(value) * BigInt(this.iScalar);",
+      "to": "const scaled = BigInt(value);"
+    },
+    {
+      "name": "ScaledDurationField.add(JJ): unchecked product",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "const scaled = FieldUtils.safeMultiply(value, BigInt(this.iScalar));",
+      "to": "const scaled = toJavaLong(value * BigInt(this.iScalar));"
+    },
+    {
+      "name": "ScaledDurationField.add(JJ): the wrapped field's add(JI)",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "    const scaled = FieldUtils.safeMultiply(value, BigInt(this.iScalar));\n    return this.getWrappedField()!.add$JJ(instant, scaled);",
+      "to": "    const scaled = FieldUtils.safeMultiply(value, BigInt(this.iScalar));\n    return this.getWrappedField()!.add$JI(instant, Number(BigInt.asIntN(32, scaled)));"
+    },
+    {
+      "name": "ScaledDurationField.getUnitMillis: does not wrap",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "return toJavaLong(this.getWrappedField()!.getUnitMillis() * BigInt(this.iScalar));",
+      "to": "return this.getWrappedField()!.getUnitMillis() * BigInt(this.iScalar);"
+    },
+    {
+      "name": "ScaledDurationField.equals: the wrapped fields not compared",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "return javaEquals(this.getWrappedField()!, other.getWrappedField()) && this.getType()",
+      "to": "return this.getType()"
+    },
+    {
+      "name": "ScaledDurationField.equals: wrapped fields by identity",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "return javaEquals(this.getWrappedField()!, other.getWrappedField()) && ",
+      "to": "return this.getWrappedField() === other.getWrappedField() && "
+    },
+    {
+      "name": "ScaledDurationField.equals: the type not compared",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "&& this.getType() === other.getType() && this.iScalar === other.iScalar;",
+      "to": "&& this.iScalar === other.iScalar;"
+    },
+    {
+      "name": "ScaledDurationField.equals: the scalar not compared",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "&& this.getType() === other.getType() && this.iScalar === other.iScalar;",
+      "to": "&& this.getType() === other.getType();"
+    },
+    {
+      "name": "ScaledDurationField.hashCode: the type's hash not added",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "    hash = (hash + javaObjectHashCode(this.getType())) | 0;\n    hash = (hash + javaObjectHashCode(this.getWrappedField())) | 0;",
+      "to": "    hash = (hash + javaObjectHashCode(this.getWrappedField())) | 0;"
+    },
+    {
+      "name": "ScaledDurationField.hashCode: the wrapped field's identity hash instead of its own",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "hash = (hash + javaObjectHashCode(this.getWrappedField())) | 0;",
+      "to": "hash = (hash + 1) | 0;"
+    },
+    {
+      "name": "ScaledDurationField.hashCode: the high half not folded in",
+      "file": "src/org/joda/time/field/ScaledDurationField.ts",
+      "from": "let hash = javaLongToInt(scalar ^ javaLongUshr(scalar, 32));",
+      "to": "let hash = javaLongToInt(scalar);"
+    },
+    {
+      "name": "runtime: identity hash 0",
+      "file": "src/java/runtime.ts",
+      "from": "export const JAVA_IDENTITY_HASH = 1;",
+      "to": "export const JAVA_IDENTITY_HASH = 0;"
+    },
+    {
+      "name": "runtime.javaObjectHashCode: a class's own hashCode ignored",
+      "file": "src/java/runtime.ts",
+      "from": "  if (typeof h === \"function\") return (h as () => number).call(o) | 0;\n  return JAVA_IDENTITY_HASH;",
+      "to": "  return JAVA_IDENTITY_HASH;"
+    },
+    {
+      "name": "replay: a {long} out of the long range accepted",
+      "file": "test/lib/call-replay.ts",
+      "from": "  if (BigInt.asIntN(64, v) !== v) throw new Error(",
+      "to": "  if (false) throw new Error("
+    },
+    {
+      "name": "replay: a long past 2^53 accepted as a number",
+      "file": "test/lib/call-replay.ts",
+      "from": "    if (!Number.isSafeInteger(a)) throw new Error(",
+      "to": "    if (false) throw new Error("
+    },
+    {
+      "name": "replay: a number for a long parameter passed as a number",
+      "file": "test/lib/call-replay.ts",
+      "from": "    return BigInt(a);\n  }\n  return a;",
+      "to": "    return a;\n  }\n  return a;"
+    },
+    {
+      "name": "replay: an unknown ref passed as undefined",
+      "file": "test/lib/call-replay.ts",
+      "from": "      if (!Object.prototype.hasOwnProperty.call(refs, name)) throw new Error(`replay: unknown ref ${name}`);\n",
+      "to": ""
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "PreciseDurationField.hashCode / ScaledDurationField.hashCode: >> instead of >>> 32",
+      "reason": "Only the low 32 bits of millis ^ (millis >>> 32) survive the (int) cast, and the low 32 bits of millis >> 32 and millis >>> 32 are the same (both are the high half of millis); the two shifts differ only in bits 32 to 63, which the cast drops."
+    },
+    {
+      "name": "DecoratedDurationField.isPrecise: true instead of the wrapped field's answer",
+      "reason": "Every DurationField a ScaledDurationField can wrap in this batch is precise: PreciseDurationField and MillisDurationField always are, and UnsupportedDurationField (precise too) is refused by the constructor. The imprecise fields (ImpreciseDateTimeField$LinkedDurationField, ZonedChronology$ZonedDurationField) come with the cycle's core, whose replay will tell the two apart."
+    }
+  ]
+}

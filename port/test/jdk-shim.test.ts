@@ -24,7 +24,7 @@ import { javaMathLog } from "../src/java/math.ts";
 import { JavaHashMap } from "../src/java/collections.ts";
 import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
 import type { HashMapKey } from "../oracle/jdk-cases.ts";
-import { JavaException, javaConcat, javaSuperclassName } from "../src/java/runtime.ts";
+import { JavaException, javaConcat, javaObjectHashCode, javaSuperclassName } from "../src/java/runtime.ts";
 import { javaRegionMatches } from "../src/java/casing.ts";
 import { javaHashCode } from "../src/java/Hashtable.ts";
 import { System as JavaSystem } from "../src/java/system.ts";
@@ -207,6 +207,12 @@ function run(c: JdkCase): unknown {
       const key = (k: HashMapKey): unknown => (k === null || typeof k === "string" ? k : (objs[k.o] ??= {}));
       const log = c.ops.map((op) => (op[0] === "put" ? hm.put(key(op[1]), op[2]) : hm.get(key(op[1]))));
       return { log, size: hm.size(), str: hm.size() === 0 ? hm.toString() : null };
+    }
+    case "identityHash": {
+      // Fresh objects of a class without a hashCode of its own (the replay's view of java.lang.Object).
+      const hs: number[] = [];
+      for (let i = 0; i < 2 * c.n; i++) hs.push(javaObjectHashCode({}));
+      return hs;
     }
     case "stringBuffer": {
       const sb = c.init === undefined ? JavaStringBuffer.new$() : JavaStringBuffer.new$S(c.init);

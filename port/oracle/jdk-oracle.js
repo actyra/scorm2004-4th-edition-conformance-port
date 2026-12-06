@@ -318,6 +318,12 @@ function run(c) {
       }
       return { log: hlog, size: hm.size() | 0, str: hm.size() === 0 ? String(hm.toString()) : null };
     }
+    case "identityHash": {
+      var hs = [];
+      for (var ih = 0; ih < c.n; ih++) hs.push(new java.lang.Object().hashCode() | 0);
+      for (var ii = 0; ii < c.n; ii++) hs.push(System.identityHashCode(new java.lang.Object()) | 0);
+      return hs;
+    }
     case "stringBuffer": {
       var sb;
       if (c.init === undefined) sb = new java.lang.StringBuffer();

@@ -431,6 +431,27 @@ export function deref<T>(v: T | null): T {
   return v;
 }
 
+/**
+ * Object.hashCode() for an object whose class does not override it (System.identityHashCode). Java leaves
+ * the value unspecified; HotSpot run with -XX:hashCode=2 gives every object 1, and the oracle records with
+ * that flag (oracle/run-oracle.ts), so 1 is a value the original itself produces. jdk-oracle case
+ * "identityHash" checks the flag's effect on the oracle's JVM.
+ */
+export const JAVA_IDENTITY_HASH = 1;
+
+/**
+ * o.hashCode() as a virtual call on an object: its class's own hashCode() when the translation defines one,
+ * otherwise Object's, the identity hash above. A null receiver is a NullPointerException, as the call is.
+ * Strings and numbers are refused: their hashCode is String's or the box's, not this one.
+ */
+export function javaObjectHashCode(o: object | null): number {
+  if (o === null) throwJava("NullPointerException");
+  if (typeof o !== "object") throw new Error("javaObjectHashCode: not an object: " + String(o));
+  const h = (o as { hashCode?: unknown }).hashCode;
+  if (typeof h === "function") return (h as () => number).call(o) | 0;
+  return JAVA_IDENTITY_HASH;
+}
+
 /** Java equals(): String/number by value, objects through their own equals() when they define one. */
 export function javaEquals(a: unknown, b: unknown): boolean {
   if (a === null || a === undefined) return b === null || b === undefined;

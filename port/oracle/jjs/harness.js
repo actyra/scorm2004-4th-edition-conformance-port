@@ -145,10 +145,21 @@ var H = (function () {
   var LOGGERS = ["org.adl.util.debug.testsuite", "org.adl.util.debug.sequencer", "org.adl.util.debug.samplerte",
     "org.adl.util.debug.validator", "org.adl.util.debug.datamodel", "org.adl.util.debug.misc"];
 
+  /**
+   * The configured loggers, held strongly. LogManager keeps a logger only through a weak reference: if a
+   * garbage collection ran between captureLogging() and ADL's own Logger.getLogger(name) (a field
+   * initializer such as XMLMessageFormatter's mLogger), ADL got a new logger at the default level with no
+   * capture handler, and its FINER records went unrecorded. That made goldens depend on GC timing: the
+   * formatter golden's first scenario lost all 756 of its jul records when it was regenerated.
+   */
+  var heldLoggers = [];
+
   /** Leaves exactly one handler, the capture, on each ADL logger (LogConfig.configure adds console/file ones). */
   function captureLogging() {
+    heldLoggers = [];
     LOGGERS.forEach(function (n) {
       var lg = Logger.getLogger(n);
+      heldLoggers.push(lg);
       var hs = lg.getHandlers();
       for (var i = 0; i < hs.length; i++) if (hs[i] !== capture) lg.removeHandler(hs[i]);
       if (lg.getHandlers().length === 0) lg.addHandler(capture);

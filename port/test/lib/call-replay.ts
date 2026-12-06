@@ -73,6 +73,47 @@ function retDescriptor(desc: string): string {
   return desc.slice(desc.indexOf(")") + 1);
 }
 
+/** The parameter descriptors of a method descriptor, in order: "(I[JLjava/lang/String;)V" gives I, [J, Ljava/lang/String;. */
+export function paramDescriptors(desc: string): string[] {
+  const out: string[] = [];
+  let i = 1;
+  while (desc[i] !== ")") {
+    const start = i;
+    while (desc[i] === "[") i++;
+    if (desc[i] === "L") i = desc.indexOf(";", i);
+    i++;
+    out.push(desc.slice(start, i));
+  }
+  return out;
+}
+
+/**
+ * A scenario argument for a parameter of descriptor d, converted as the oracle converts it (call-oracle.js
+ * put): a long is a bigint here, given either as a safe-integer number or as {"long": "<decimal>"}. The
+ * oracle's harness errors are repeated, so that a scenario either runs on both sides or on neither.
+ */
+function convertArg(a: unknown, d: string | undefined): unknown {
+  const isLongParam = d !== undefined && LONG_DESC.has(d);
+  if (a !== null && typeof a === "object" && "long" in (a as object)) {
+    const t = (a as { long: unknown }).long;
+    if (!isLongParam) throw new Error(`replay: {long} argument for parameter type ${d}`);
+    if (typeof t !== "string" || !/^-?[0-9]+$/.test(t)) throw new Error("replay: {long} argument must be decimal text");
+    return toJavaLongExact(t);
+  }
+  if (isLongParam && typeof a === "number") {
+    if (!Number.isSafeInteger(a)) throw new Error(`replay: long argument ${a} is not a safe integer; use {"long": "..."}`);
+    return BigInt(a);
+  }
+  return a;
+}
+
+/** The long a decimal text names, as Long.parseLong would read it; out of range is a harness error. */
+function toJavaLongExact(t: string): bigint {
+  const v = BigInt(t);
+  if (BigInt.asIntN(64, v) !== v) throw new Error(`replay: {long} argument ${t} is outside the long range`);
+  return v;
+}
+
 const DOUBLE_DESC = new Set(["D", "F", "Ljava/lang/Double;", "Ljava/lang/Float;"]);
 const LONG_DESC = new Set(["J", "Ljava/lang/Long;"]);
 
@@ -156,7 +197,13 @@ export function replay(scenario: Scenario): StepRecord[] {
       }
       return names.some((n) => n !== undefined && unset.has(n));
     };
-    const arg = (a: unknown): unknown => (a !== null && typeof a === "object" && "ref" in (a as object) ? refs[(a as { ref: string }).ref] : a);
+    const arg = (a: unknown): unknown => {
+      if (a === null || typeof a !== "object" || !("ref" in (a as object))) return a;
+      const name = (a as { ref: string }).ref;
+      // As the oracle does (call-oracle.js put): a ref no earlier step named is a harness error.
+      if (!Object.prototype.hasOwnProperty.call(refs, name)) throw new Error(`replay: unknown ref ${name}`);
+      return refs[name];
+    };
     return scenario.steps.map((s) => {
       out = "";
       jul = [];
@@ -168,7 +215,8 @@ export function replay(scenario: Scenario): StepRecord[] {
       try {
         let v: unknown;
         let retDesc = "L";
-        const args = (s.args ?? []).map(arg);
+        const pds = s.desc !== undefined ? paramDescriptors(s.desc) : [];
+        const args = (s.args ?? []).map((a, i) => arg(convertArg(a, pds[i])));
         if (s.new !== undefined) {
           const c = cls(s.new);
           // An ADL class's factory name comes from the table. A JDK shim class (no ledger unit) is only

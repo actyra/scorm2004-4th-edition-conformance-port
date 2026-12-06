@@ -58,8 +58,12 @@ function main(): void {
     // casing follows a non-Turkic locale; see docs/design/java-profile-sites.md). Time zone pinned too:
     // Joda-Time's DateTimeZone takes its default from user.timezone (docs/design/joda-slice.md section 4),
     // and the goldens were recorded in America/New_York before the pin. A scenario that needs another
-    // zone sets it itself.
-    run(jjs, ["-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
+    // zone sets it itself. Identity hash codes pinned: -XX:hashCode=2 makes HotSpot give every
+    // Object.hashCode() / System.identityHashCode() the value 1, which the port's javaIdentityHashCode
+    // returns too (Joda's PreciseDurationField.hashCode adds its DurationFieldType's identity hash). The
+    // value is unspecified by Java; 1 is one the JVM itself produces. Adding the flag changed no record of
+    // any earlier golden (docs/design/translation-conventions.md, "Identity hash codes").
+    run(jjs, ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), resolve(scenarios), raw],
       { ...process.env, SCORM4ED_TS10ST_HOME: home });
     const record = JSON.parse(readFileSync(raw, "utf8"));
