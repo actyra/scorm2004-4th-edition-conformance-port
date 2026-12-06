@@ -29,6 +29,18 @@
       "file": "test/jdk-surface.test.ts",
       "from": "const m = joda.get(cls)!.methods.find((x) => x.name + x.descriptor === key);",
       "to": "const m = joda.get(cls)!.methods[0];"
+    },
+    {
+      "name": "runtime HIERARCHY: IllegalFieldValueException under RuntimeException instead of IllegalArgumentException",
+      "file": "src/java/runtime.ts",
+      "from": "IllegalFieldValueException: \"IllegalArgumentException\",",
+      "to": "IllegalFieldValueException: \"RuntimeException\","
+    },
+    {
+      "name": "Joda exception check: a class whose superclass leaves the slice at a JDK exception not seen as a Throwable",
+      "file": "test/jdk-surface.test.ts",
+      "from": "!/(Exception|Error|Throwable)$/.test(top)",
+      "to": "!/(Error|Throwable)$/.test(top)"
     }
   ],
   "equivalent": [

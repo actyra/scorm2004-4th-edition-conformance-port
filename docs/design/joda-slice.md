@@ -390,9 +390,19 @@ Translated: `DateTimeField` (abstract, the declarations reached code calls throu
 `RemainderDateTimeField`, `ZeroIsMaxDateTimeField` and `UnsupportedDateTimeField`.
 
 Replay: `test/joda-fields.test.ts`, 8 scenarios, 1,512 calls equal to the jar. Every translated line,
-branch and function is covered. Plants: 125 in `oracle/plants/joda-fields.json`, all caught, with 4
-equivalent mutants and their reasons. The changed oracle (Number boxing, the `double` step) reproduces
-every earlier golden byte for byte.
+branch and function is covered. Plants: 125 in `oracle/plants/joda-fields.json`, all caught, with 3
+equivalent mutants and their reasons. The first mismatch of every plant was read. 124 are record
+differences on the planted member. For two of them ("the unit field not kept", "the range field not
+kept") the difference shows in a later scenario, because the `PreciseDateTimeField` scenario stops first
+at a `same` step that refuses the null ref. The 125th is the cache reset below. The changed oracle
+(Number boxing, the `double` step) reproduces every earlier golden byte for byte.
+
+A fourth candidate equivalent did not hold up: `IllegalFieldValueException` under `RuntimeException`
+in `runtime.ts`. No replay here could see it, because nothing in the batch catches
+`IllegalArgumentException`, and the whole suite passed with it planted. Rather than argue it away, a
+gate test now holds every translated Joda exception class's superclass and package to the class file
+(`test/jdk-surface.test.ts`). The mutant is a plant in `oracle/plants/joda-gate.json`, caught, together
+with a plant that hides an exception class from that test.
 
 **Split classes.** With `verifyValueBounds`, `FieldUtils` is complete and has its unit tag. Three classes
 are split now:

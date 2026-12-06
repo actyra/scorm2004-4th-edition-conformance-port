@@ -16,6 +16,7 @@ import { loadLedger, measure } from "../ledger/check.ts";
 import { SLICE_PATH, loadJodaClasses, type Slice } from "../scripts/joda-slice.ts";
 import { memberRefKey } from "../scripts/lib/classfile.ts";
 import { decode, OP } from "../scripts/lib/bytecode.ts";
+import { JavaException, javaSuperclassName } from "../src/java/runtime.ts";
 
 const surface = buildSurface();
 const shims = loadShims();
@@ -95,6 +96,28 @@ test("every JDK member a translated member of the Joda slice uses is covered in 
   const tagged = jodaTagged();
   const problems = jodaShimGaps([...tagged.keys()].sort(), tagged);
   assert.equal(problems.length, 0, `not in ledger/jdk-shims.json:\n${problems.join("\n")}`);
+});
+
+test("every translated Joda exception class has the jar's superclass and package in runtime.ts", () => {
+  // A translated library exception subclasses JavaException and is known to runtime.ts by two table
+  // entries (translation-conventions.md section 4): its superclass, which caught() follows, and its
+  // package, which toString() prints. Both are held here to the class file, via the slice.
+  const tagged = jodaTagged();
+  const checked: string[] = [];
+  for (const [cls, c] of Object.entries(slice.classes)) {
+    if (!tagged.has(`java:${cls}`)) continue;
+    // A Throwable: its superclass chain leaves the slice at a JDK exception class.
+    let top: string | null = c.super;
+    while (top !== null && slice.classes[top] !== undefined) top = slice.classes[top].super;
+    if (top === null || !/(Exception|Error|Throwable)$/.test(top)) continue;
+    const simple = cls.slice(cls.lastIndexOf(".") + 1);
+    const superSimple = c.super!.slice(c.super!.lastIndexOf(".") + 1);
+    assert.equal(javaSuperclassName(simple), superSimple, `${cls}: superclass`);
+    assert.equal(new JavaException(simple).toString(), cls, `${cls}: package`);
+    assert.equal(new JavaException(superSimple).toString(), c.super, `${cls}: the superclass's package`);
+    checked.push(cls);
+  }
+  assert.deepEqual(checked, ["org.joda.time.IllegalFieldValueException"]);
 });
 
 test("the Joda gate sees a class split across pull requests, by its member tags", () => {

@@ -763,10 +763,6 @@
     {
       "name": "IllegalFieldValueException.new$(4): a null type's name read as null instead of a NullPointerException",
       "reason": "init$ reads fieldType.getName() again for iFieldName, so a null type throws the same NullPointerException there, before any field the replay could read is set; the record is the same thrown NullPointerException."
-    },
-    {
-      "name": "runtime HIERARCHY: IllegalFieldValueException under RuntimeException instead of IllegalArgumentException",
-      "reason": "Nothing in this batch catches IllegalArgumentException (BaseDateTimeField.convertText catches NumberFormatException only), and a thrown exception is recorded by its own class name and message, so the superclass is not observable here. In the decompiled sources the Joda classes that catch IllegalArgumentException are DateTimeZone, Partial, CalendarConverter and DateTimeZoneBuilder (ADL's DMRequest and RequestToken too, which call no Joda code); DateTimeValidator, the ADL caller of Joda, catches Exception, which either superclass satisfies. A later batch that translates such a catch is where this entry becomes observable."
     }
   ]
 }

@@ -210,7 +210,7 @@ own oracle-checked tests.
 | `System.out.println` | `System.out.println` from port/src/java/system.ts (recorded by the replay; a host sink in production). |
 | `ResourceBundle` / `.properties` | `ResourceBundle.getBundle(name)` over the carried `.properties` text, parsed by Java's `Properties.load` rules (ISO-8859-1, `\uXXXX`, continuations). |
 | exception text (`"..." + e`) | `JavaException.toString()` gives `java.lang.X` or `java.lang.X: message`, as `Throwable.toString` does. |
-| a library exception class (`org.joda.time.IllegalFieldValueException extends IllegalArgumentException`) | A TypeScript class extending `JavaException`. Its private TypeScript `constructor(message)` is the Java `super(message)` call, so each `new$` factory computes the message first, as Java evaluates `super(...)`'s argument before the body runs. Then `init$...` sets the fields. `runtime.ts` gets two entries: `HIERARCHY` (its superclass, so that `caught(e, "IllegalArgumentException")` matches it) and `PACKAGE` (so that `toString` prints `org.joda.time.IllegalFieldValueException: ...`). |
+| a library exception class (`org.joda.time.IllegalFieldValueException extends IllegalArgumentException`) | A TypeScript class extending `JavaException`. Its private TypeScript `constructor(message)` is the Java `super(message)` call, so each `new$` factory computes the message first, as Java evaluates `super(...)`'s argument before the body runs. Then `init$...` sets the fields. `runtime.ts` gets two entries: `HIERARCHY` (its superclass, so that `caught(e, "IllegalArgumentException")` matches it) and `PACKAGE` (so that `toString` prints `org.joda.time.IllegalFieldValueException: ...`). `test/jdk-surface.test.ts` holds both entries of every translated Joda exception class to the jar's class file (through `ledger/joda-slice.json`), because no replay in the batch catches `IllegalArgumentException` and so none could see a wrong superclass. |
 | `java.lang.Number` parameters and fields, `new Integer(i)` | `number \| null`: the boxed Integer is the int itself (`ledger/jdk-shims.json`, `Integer.<init>(I)`). `String(n)` prints a non-null Number as `Integer.toString` does and null as `"null"`, as `StringBuffer.append(Object)` does. A scenario passes an int for a `Number` parameter, which the oracle boxes as an Integer (section 6). |
 | `synchronized`, `wait/notify`, threads | See 5. |
 | `Math.round(double)` | `javaRound` (returns `bigint`; profile site S6). `(long) d` is `doubleToJavaLong` (NaN to 0, clamped). |
@@ -414,9 +414,11 @@ is order-free.
 
 **Number arguments.** A `java.lang.Number` parameter (`IllegalFieldValueException`'s value and bounds)
 takes a JSON int, which the oracle boxes as an `Integer`: the one Number the reached code makes
-(`FieldUtils.verifyValueBounds`). A number that is not an int is a harness error on both sides;
-`test/joda-fields.test.ts` runs 1.5, 2^31, -2^31 - 1 and NaN through the replay, and both ends of the
-int range as values.
+(`FieldUtils.verifyValueBounds`). A number that is not an int is a harness error on both sides.
+`test/joda-fields.test.ts` runs 1.5, 2^31, -2^31 - 1 and NaN through the replay, with both ends of the
+int range as values. The oracle was run with throwaway scenarios: 1.5 and 2^31 stop it with
+`call-oracle: Number argument ... is not an int`, and the int ends record the same message the replay
+test expects. NaN has no JSON form, so it exists only on the replay side.
 
 **Test doubles.** Some inputs the original accepts cannot be made from translated code yet. For example,
 an imprecise `DurationField` comes only from chronologies. A `double` step (`{ double: "<name>", as: "d" }`)
@@ -430,7 +432,8 @@ golden, not against a reading of `Java.extend`'s documentation: the joda-fields 
 `unitlessDateTimeField` double, whose `get`, `set`, `roundFloor` and `remainder` reach the double's
 unlisted methods, and the JVM records `java.lang.UnsupportedOperationException` for each. A double stands
 in only for an argument. The code under test is always the translation's own class. An unknown double
-name is a harness error on both sides. Batch B has two doubles: `impreciseDurationField`, for the
+name is a harness error on both sides: the replay test runs one, and a throwaway oracle scenario stopped
+with `double step: unknown double noSuchDouble`. Batch B has two doubles: `impreciseDurationField`, for the
 constructors that refuse an imprecise unit or range, and `unitlessDateTimeField`, a supported field
 without a duration field, for the `DividedDateTimeField` and `RemainderDateTimeField` branches that
 then make no scaled field.
