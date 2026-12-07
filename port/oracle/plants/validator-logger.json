@@ -1,0 +1,404 @@
+{
+  "plants": [
+    {
+      "name": "new: linespace left null",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mLinespace = \"\";\n    this.mValidatorWriter = ValidatorWriter.new$();",
+      "to": "    this.mValidatorWriter = ValidatorWriter.new$();"
+    },
+    {
+      "name": "new: no writer",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mValidatorWriter = ValidatorWriter.new$();",
+      "to": "    this.mValidatorWriter = null;"
+    },
+    {
+      "name": "new(writer): linespace left null",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mLinespace = \"\";\n    this.mValidatorWriter = validatorMessageWriter;",
+      "to": "    this.mValidatorWriter = validatorMessageWriter;"
+    },
+    {
+      "name": "new(writer): the writer ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mValidatorWriter = validatorMessageWriter;",
+      "to": "    this.mValidatorWriter = ValidatorWriter.new$();"
+    },
+    {
+      "name": "log: the URL not stored",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mDetailedLogFileURL = string2;\n",
+      "to": ""
+    },
+    {
+      "name": "log: the URL stored after the header",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mDetailedLogFileURL = string2;\n    this.setSummaryHeader(string, bl);",
+      "to": "    this.setSummaryHeader(string, bl);\n    this.mDetailedLogFileURL = string2;"
+    },
+    {
+      "name": "log: the header after the walk",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.setSummaryHeader(string, bl);\n    list = deref(resultCollection).getPackageResultsCollection();\n    bl2 = this.logCheckerResults(list);",
+      "to": "    list = deref(resultCollection).getPackageResultsCollection();\n    bl2 = this.logCheckerResults(list);\n    this.setSummaryHeader(string, bl);"
+    },
+    {
+      "name": "log: the walk's verdict dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    bl2 = this.logCheckerResults(list);",
+      "to": "    this.logCheckerResults(list);"
+    },
+    {
+      "name": "log: the flag starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    let bl3 = false;",
+      "to": "    let bl3 = true;"
+    },
+    {
+      "name": "log: the URL logged as type 17",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      this.addSummaryLogMessage$IS(19, this.mDetailedLogFileURL + \"~ \");",
+      "to": "      this.addSummaryLogMessage$IS(17, this.mDetailedLogFileURL + \"~ \");"
+    },
+    {
+      "name": "log: the URL logged without its test ID",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      this.addSummaryLogMessage$IS(19, this.mDetailedLogFileURL + \"~ \");",
+      "to": "      this.addSummaryLogMessage$IS(19, this.mDetailedLogFileURL + \"\");"
+    },
+    {
+      "name": "log: no closing rule",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.addSummaryLogMessage$IS(9, Messages.getString$S(\"ContentPackageTester.36\"));\n    const logMessage",
+      "to": "    const logMessage"
+    },
+    {
+      "name": "log: SUBMANIFEST not read",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "getPackageResult(\"SUBMANIFEST\")).isTestStopped() ||",
+      "to": "getPackageResult(\"RESOURCE_HREF\")).isTestStopped() ||"
+    },
+    {
+      "name": "log: RESOURCE_HREF not read",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "|| deref(deref(resultCollection).getPackageResult(\"RESOURCE_HREF\")).isTestStopped()",
+      "to": "|| deref(deref(resultCollection).getPackageResult(\"SUBMANIFEST\")).isTestStopped()"
+    },
+    {
+      "name": "log: both stops needed",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": ".isTestStopped() || deref(deref(resultCollection)",
+      "to": ".isTestStopped() && deref(deref(resultCollection)"
+    },
+    {
+      "name": "log: a stop logged as type 4",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "? LogMessage.new$IS(26, Messages.getString$S(\"ContentPackageTester.46\"))",
+      "to": "? LogMessage.new$IS(4, Messages.getString$S(\"ContentPackageTester.46\"))"
+    },
+    {
+      "name": "log: passed and failed swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "(bl2 ? LogMessage.new$IS(2,",
+      "to": "(!bl2 ? LogMessage.new$IS(2,"
+    },
+    {
+      "name": "log: passed says failed",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "LogMessage.new$IS(2, Messages.getString$S(\"ContentPackageTester.96\"))",
+      "to": "LogMessage.new$IS(2, Messages.getString$S(\"ContentPackageTester.100\"))"
+    },
+    {
+      "name": "log: failed typed as passed",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "LogMessage.new$IS(3, Messages.getString$S(\"ContentPackageTester.100\"))",
+      "to": "LogMessage.new$IS(2, Messages.getString$S(\"ContentPackageTester.100\"))"
+    },
+    {
+      "name": "log: the outcome not logged",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.addDetailedLogMessage(logMessage);\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "md: the URL not stored",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.mDetailedLogFileURL = string;\n",
+      "to": ""
+    },
+    {
+      "name": "md: the URL stored before the list is read",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    list = deref(resultCollection).getPackageResultsCollection();\n    this.mDetailedLogFileURL = string;",
+      "to": "    this.mDetailedLogFileURL = string;\n    list = deref(resultCollection).getPackageResultsCollection();"
+    },
+    {
+      "name": "md: the walk skipped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.logCheckerResults(list);\n    this.addSummaryLogMessage$IS(18,",
+      "to": "    this.addSummaryLogMessage$IS(18,"
+    },
+    {
+      "name": "md: the URL logged as type 19",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.addSummaryLogMessage$IS(18,",
+      "to": "    this.addSummaryLogMessage$IS(19,"
+    },
+    {
+      "name": "md: the test ID not joined",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "this.mDetailedLogFileURL + \"~\" + string2);",
+      "to": "this.mDetailedLogFileURL + \"~\");"
+    },
+    {
+      "name": "walk: the verdict starts false",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    let bl2 = true;",
+      "to": "    let bl2 = false;"
+    },
+    {
+      "name": "walk: reads one past the end",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    for (let i = 0; i < deref(list2).size(); ++i) {",
+      "to": "    for (let i = 0; i <= deref(list2).size(); ++i) {"
+    },
+    {
+      "name": "walk: skips the first result",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    for (let i = 0; i < deref(list2).size(); ++i) {",
+      "to": "    for (let i = 1; i < deref(list2).size(); ++i) {"
+    },
+    {
+      "name": "walk: the result cast dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      result = javaCheckCast(deref(list2).get(i), isResult, \"org.adl.validator.util.Result\");",
+      "to": "      result = deref(list2).get(i) as Result | null;"
+    },
+    {
+      "name": "walk: every result passes",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      bl = deref(result).isPackageCheckerPassed();",
+      "to": "      bl = true;"
+    },
+    {
+      "name": "walk: the overall test inverted",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      if (!javaEquals(deref(deref(result).getOverallStatusMessage()), \"[]\")) {",
+      "to": "      if (javaEquals(deref(deref(result).getOverallStatusMessage()), \"[]\")) {"
+    },
+    {
+      "name": "walk: the overall list compared as text",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      if (!javaEquals(deref(deref(result).getOverallStatusMessage()), \"[]\")) {",
+      "to": "      if (String(deref(deref(result).getOverallStatusMessage())) !== \"[]\") {"
+    },
+    {
+      "name": "walk: overall messages read past the end",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        for (n = 0; n < deref(list3).size(); ++n) {\n          this.addSummaryLogMessage$O",
+      "to": "        for (n = 0; n <= deref(list3).size(); ++n) {\n          this.addSummaryLogMessage$O"
+    },
+    {
+      "name": "walk: overall messages to the detailed log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "          this.addSummaryLogMessage$O(this.convertToLogMessage(javaCheckCast(deref(list3).get(n), isValidatorMessage, \"org.adl.validator.util.ValidatorMessage\")));",
+      "to": "          this.addDetailedLogMessage(this.convertToLogMessage(javaCheckCast(deref(list3).get(n), isValidatorMessage, \"org.adl.validator.util.ValidatorMessage\")));"
+    },
+    {
+      "name": "walk: the overall message cast dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "          this.addSummaryLogMessage$O(this.convertToLogMessage(javaCheckCast(deref(list3).get(n), isValidatorMessage, \"org.adl.validator.util.ValidatorMessage\")));",
+      "to": "          this.addSummaryLogMessage$O(this.convertToLogMessage(deref(list3).get(n) as ValidatorMessage | null));"
+    },
+    {
+      "name": "walk: the skipped test inverted",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      if (!deref(result).isCheckerSkipped()) {",
+      "to": "      if (deref(result).isCheckerSkipped()) {"
+    },
+    {
+      "name": "walk: checker messages read from the overall list",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        list3 = deref(result).getPackageCheckerMessages();",
+      "to": "        list3 = deref(result).getOverallStatusMessage();"
+    },
+    {
+      "name": "walk: no leading space",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        this.addDetailedLogMessage(LogMessage.new$IS(9, this.mLinespace));\n        for (n = 0;",
+      "to": "        for (n = 0;"
+    },
+    {
+      "name": "walk: checker messages read past the end",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        for (n = 0; n < deref(list3).size(); ++n) {\n          this.addDetailedLogMessage",
+      "to": "        for (n = 0; n <= deref(list3).size(); ++n) {\n          this.addDetailedLogMessage"
+    },
+    {
+      "name": "walk: checker messages to the summary",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "          this.addDetailedLogMessage(this.convertToLogMessage(javaCheckCast(deref(list3).get(n), isValidatorMessage, \"org.adl.validator.util.ValidatorMessage\")));",
+      "to": "          this.addSummaryLogMessage$O(this.convertToLogMessage(javaCheckCast(deref(list3).get(n), isValidatorMessage, \"org.adl.validator.util.ValidatorMessage\")));"
+    },
+    {
+      "name": "walk: the checker message cast dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "          this.addDetailedLogMessage(this.convertToLogMessage(javaCheckCast(deref(list3).get(n), isValidatorMessage, \"org.adl.validator.util.ValidatorMessage\")));",
+      "to": "          this.addDetailedLogMessage(this.convertToLogMessage(deref(list3).get(n) as ValidatorMessage | null));"
+    },
+    {
+      "name": "walk: the closing lines on no messages",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        if (deref(list3).size() !== 0) {",
+      "to": "        if (deref(list3).size() === 0) {"
+    },
+    {
+      "name": "walk: no trailing space",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "          this.addDetailedLogMessage(LogMessage.new$IS(9, this.mLinespace));\n          this.addDetailedLogMessage(LogMessage.new$IS(9, Messages",
+      "to": "          this.addDetailedLogMessage(LogMessage.new$IS(9, Messages"
+    },
+    {
+      "name": "walk: no trailing rule",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "          this.addDetailedLogMessage(LogMessage.new$IS(9, Messages.getString$S(\"ContentPackageTester.36\")));\n",
+      "to": ""
+    },
+    {
+      "name": "walk: SUBMANIFEST matched without a stop",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "if ((deref(result).isTestStopped() && deref(deref(result).getPackageCheckerName()) === \"SUBMANIFEST\")",
+      "to": "if ((deref(deref(result).getPackageCheckerName()) === \"SUBMANIFEST\")"
+    },
+    {
+      "name": "walk: RESOURCE_HREF matched without a stop",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "|| (deref(result).isTestStopped() && deref(deref(result).getPackageCheckerName()) === \"RESOURCE_HREF\")",
+      "to": "|| (deref(deref(result).getPackageCheckerName()) === \"RESOURCE_HREF\")"
+    },
+    {
+      "name": "walk: SUBMANIFEST not matched",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "deref(deref(result).getPackageCheckerName()) === \"SUBMANIFEST\")",
+      "to": "deref(deref(result).getPackageCheckerName()) === \"MANIFEST\")"
+    },
+    {
+      "name": "walk: RESOURCE_HREF not matched",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "deref(deref(result).getPackageCheckerName()) === \"RESOURCE_HREF\")",
+      "to": "deref(deref(result).getPackageCheckerName()) === \"RESOURCE\")"
+    },
+    {
+      "name": "walk: a named stop logged as type 4",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        this.addSummaryLogMessage$IS(26, Messages.getString$S(\"ContentPackageTester.46\"));",
+      "to": "        this.addSummaryLogMessage$IS(4, Messages.getString$S(\"ContentPackageTester.46\"));"
+    },
+    {
+      "name": "walk: another stop not logged",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      } else if (deref(result).isTestStopped()) {",
+      "to": "      } else if (false) {"
+    },
+    {
+      "name": "walk: another stop logged as type 26",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "        this.addSummaryLogMessage$IS(4, Messages.getString$S(\"ContentPackageTester.46\"));",
+      "to": "        this.addSummaryLogMessage$IS(26, Messages.getString$S(\"ContentPackageTester.46\"));"
+    },
+    {
+      "name": "walk: the verdict is the last result's",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      bl2 = bl && bl2;",
+      "to": "      bl2 = bl;"
+    },
+    {
+      "name": "walk: the verdict is any result's",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "      bl2 = bl && bl2;",
+      "to": "      bl2 = bl || bl2;"
+    },
+    {
+      "name": "convert: the type dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    return LogMessage.new$IS(n, string);",
+      "to": "    return LogMessage.new$IS(0, string);"
+    },
+    {
+      "name": "convert: the text dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    return LogMessage.new$IS(n, string);",
+      "to": "    return LogMessage.new$IS(n, null);"
+    },
+    {
+      "name": "write: a summary message sent to the detailed log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    deref(this.mValidatorWriter).addSummaryLogMessage$O(logMessage);",
+      "to": "    deref(this.mValidatorWriter).addDetailedLogMessage(logMessage);"
+    },
+    {
+      "name": "write: a summary line's type dropped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    deref(this.mValidatorWriter).addSummaryLogMessage$IS(n, string);",
+      "to": "    deref(this.mValidatorWriter).addSummaryLogMessage$IS(0, string);"
+    },
+    {
+      "name": "write: a summary line with no writer ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    deref(this.mValidatorWriter).addSummaryLogMessage$IS(n, string);",
+      "to": "    this.mValidatorWriter?.addSummaryLogMessage$IS(n, string);"
+    },
+    {
+      "name": "write: a detailed message sent to the summary",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    deref(this.mValidatorWriter).addDetailedLogMessage(logMessage);",
+      "to": "    deref(this.mValidatorWriter).addSummaryLogMessage$O(logMessage);"
+    },
+    {
+      "name": "header: the type test inverted",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "deref(string) === \"contentaggregation\" ?",
+      "to": "deref(string) !== \"contentaggregation\" ?"
+    },
+    {
+      "name": "header: a null type not dereferenced",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "deref(string) === \"contentaggregation\" ?",
+      "to": "string === \"contentaggregation\" ?"
+    },
+    {
+      "name": "header: manifest and package swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    const string3 = bl ? \"Manifest\" : \"Content Package\";",
+      "to": "    const string3 = bl ? \"Content Package\" : \"Manifest\";"
+    },
+    {
+      "name": "header: the title typed as information",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.addSummaryLogMessage$IS(21, Messages",
+      "to": "    this.addSummaryLogMessage$IS(0, Messages"
+    },
+    {
+      "name": "header: the profile typed as a title",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.addSummaryLogMessage$IS(0, Messages.getString$SS(\"ContentPackageTester.63\", string2));",
+      "to": "    this.addSummaryLogMessage$IS(21, Messages.getString$SS(\"ContentPackageTester.63\", string2));"
+    },
+    {
+      "name": "header: the lines swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorLogger.ts",
+      "from": "    this.addSummaryLogMessage$IS(21, Messages.getString$SS(\"ContentPackageTester.62\", string3));\n    this.addSummaryLogMessage$IS(0, Messages.getString$SS(\"ContentPackageTester.63\", string2));",
+      "to": "    this.addSummaryLogMessage$IS(0, Messages.getString$SS(\"ContentPackageTester.63\", string2));\n    this.addSummaryLogMessage$IS(21, Messages.getString$SS(\"ContentPackageTester.62\", string3));"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "walk: the SUBMANIFEST name not dereferenced",
+      "reason": "The name is compared only when the result is stopped; a stopped result with no name then fails in the RESOURCE_HREF comparison, which dereferences the same null name, with the same NullPointerException and nothing logged in between. Planted, run: the stopped nameless result still records NullPointerException."
+    },
+    {
+      "name": "walk: the RESOURCE_HREF name not dereferenced",
+      "reason": "The RESOURCE_HREF comparison is reached on a stopped result only after the SUBMANIFEST comparison has dereferenced the same name, so a null name has already thrown NullPointerException there. Planted, run: the stopped nameless result still records NullPointerException."
+    }
+  ]
+}
