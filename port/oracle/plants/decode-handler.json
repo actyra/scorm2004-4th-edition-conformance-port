@@ -1,0 +1,208 @@
+{
+  "plants": [
+    {
+      "name": "init(SS): name and encoding swapped",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    this.setFileName(var1);\n    this.setEncoding(var2);\n  }\n  static new$SS",
+      "to": "    this.setFileName(var2);\n    this.setEncoding(var1);\n  }\n  static new$SS"
+    },
+    {
+      "name": "init(): name null, not empty",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    this.setFileName(\"\");",
+      "to": "    this.setFileName(null);"
+    },
+    {
+      "name": "init(): encoding UTF-16, not empty",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    this.setEncoding(\"\");",
+      "to": "    this.setEncoding(\"UTF-16\");"
+    },
+    {
+      "name": "setFileName: store dropped",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      this.mEncodedFileName = var1;\n",
+      "to": ""
+    },
+    {
+      "name": "setEncoding: store dropped",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      this.mEncoding = var1;\n",
+      "to": ""
+    },
+    {
+      "name": "getDecodedFileName: returns the encoded name",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    return this.mDecodedFileName;",
+      "to": "    return this.mEncodedFileName;"
+    },
+    {
+      "name": "decode: no decodeName",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    this.setEncoding(var2);\n    this.decodeName();\n    return this.getDecodedFileName();",
+      "to": "    this.setEncoding(var2);\n    return this.getDecodedFileName();"
+    },
+    {
+      "name": "decode: encoding not set",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    this.setFileName(var1);\n    this.setEncoding(var2);\n    this.decodeName();",
+      "to": "    this.setFileName(var1);\n    this.decodeName();"
+    },
+    {
+      "name": "decodeName: a leading % is not decoded",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    if (var1 > -1) {",
+      "to": "    if (var1 > 0) {"
+    },
+    {
+      "name": "decodeName: loop runs one past the end",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "for (let var11 = 0; var11 < var10; var11++) {",
+      "to": "for (let var11 = 0; var11 <= var10; var11++) {"
+    },
+    {
+      "name": "decodeName: length not reduced",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var10 -= 2;\n",
+      "to": ""
+    },
+    {
+      "name": "decodeName: the rest starts one char early",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var6 = javaSubstring(var8, var11 + 3, var8.length);",
+      "to": "          var6 = javaSubstring(var8, var11 + 2, var8.length);"
+    },
+    {
+      "name": "decodeName: pair not lower-cased",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var2 = javaToLowerCase(var2);\n",
+      "to": ""
+    },
+    {
+      "name": "decodeName: pair read as decimal",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "parseJavaIntRadix(var2, 16);",
+      "to": "parseJavaIntRadix(var2, 10);"
+    },
+    {
+      "name": "decodeName: escape replaced by nothing",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var7 = String.fromCharCode(var4);",
+      "to": "          var7 = \"\";"
+    },
+    {
+      "name": "decodeName: pieces joined in the wrong order",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var8 = var5 + var7 + var6;",
+      "to": "          var8 = var5 + var6 + var7;"
+    },
+    {
+      "name": "decodeName: no round trip through the decoder",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      var8 = javaNewString(var20, var9);\n",
+      "to": ""
+    },
+    {
+      "name": "decodeName: result not stored",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      this.mDecodedFileName = var8;\n",
+      "to": ""
+    },
+    {
+      "name": "decodeName: handler does not log",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      deref(this.mLogger).severe(\"UnsupportedEncodingException thrown while decoding the file path.\", at(\"decodeName\"));\n",
+      "to": ""
+    },
+    {
+      "name": "processWhitespace: null test inverted",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    if (var0 === null) {\n      return var0;",
+      "to": "    if (var0 !== null) {\n      return var0;"
+    },
+    {
+      "name": "processWhitespace: %20 kept",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      let var1 = javaReplaceAll(var0, \"%20\", \" \");",
+      "to": "      let var1 = var0;"
+    },
+    {
+      "name": "processWhitespace: no trim",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      var1 = javaTrim(var1);\n",
+      "to": ""
+    },
+    {
+      "name": "processWhitespace: one pass over double spaces",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      while (var1.indexOf(\"  \") !== -1) {",
+      "to": "      if (var1.indexOf(\"  \") !== -1) {"
+    },
+    {
+      "name": "encodeObjectiveID: U and L swapped",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      if (javaIsUpperCase(var3)) {\n        var1 = var1 + \"U\";\n      } else if (javaIsLowerCase(var3)) {\n        var1 = var1 + \"L\";",
+      "to": "      if (javaIsUpperCase(var3)) {\n        var1 = var1 + \"L\";\n      } else if (javaIsLowerCase(var3)) {\n        var1 = var1 + \"U\";"
+    },
+    {
+      "name": "encodeObjectiveID: lower case tested first",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      if (javaIsUpperCase(var3)) {\n        var1 = var1 + \"U\";\n      } else if (javaIsLowerCase(var3)) {",
+      "to": "      if (javaIsLowerCase(var3)) {\n        var1 = var1 + \"U\";\n      } else if (javaIsUpperCase(var3)) {"
+    },
+    {
+      "name": "encodeObjectiveID: other chars are L",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "      } else {\n        var1 = var1 + \"O\";",
+      "to": "      } else {\n        var1 = var1 + \"L\";"
+    },
+    {
+      "name": "encodeObjectiveID: separator changed",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    return var1 + \"~\" + var0;",
+      "to": "    return var1 + \"-\" + var0;"
+    },
+    {
+      "name": "decodeObjectiveID: key taken past the ~",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    const var1 = javaSubstring(deref(var0), 0, deref(var0).indexOf(\"~\"));",
+      "to": "    const var1 = javaSubstring(deref(var0), 0, deref(var0).indexOf(\"~\") + 1);"
+    },
+    {
+      "name": "decodeObjectiveID: value starts at the ~",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    const var2 = javaSubstring(deref(var0), deref(var0).indexOf(\"~\") + 1, deref(var0).length);",
+      "to": "    const var2 = javaSubstring(deref(var0), deref(var0).indexOf(\"~\"), deref(var0).length);"
+    },
+    {
+      "name": "decodeObjectiveID: length test inverted",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "    if (var1.length !== var2.length) {",
+      "to": "    if (var1.length === var2.length) {"
+    },
+    {
+      "name": "decodeObjectiveID: U lower-cases",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var3 = var3 + javaToUpperCase(var6);",
+      "to": "          var3 = var3 + javaToLowerCase(var6);"
+    },
+    {
+      "name": "decodeObjectiveID: L upper-cases",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "          var3 = var3 + javaToLowerCase(var6);\n        } else {",
+      "to": "          var3 = var3 + javaToUpperCase(var6);\n        } else {"
+    },
+    {
+      "name": "decodeObjectiveID: O drops the char",
+      "file": "src/org/adl/util/decode/decodeHandler.ts",
+      "from": "        } else {\n          var3 = var3 + var6;\n        }",
+      "to": "        } else {\n        }"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "decodeName: char not truncated to 16 bits",
+      "reason": "String.fromCharCode converts its argument with ToUint16, which is the same truncation as Java's (char) cast, so the & 0xffff before it changes no value (\"%-1\" gives U+FFFF either way). Planted and run: missed."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "plants": [
+    {
+      "name": "$clinit: instance not reset",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "  static $clinit(): void {\n    LaunchInfo.instance = null;\n  }",
+      "to": "  static $clinit(): void {\n  }"
+    },
+    {
+      "name": "getInstance: test inverted",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    if (LaunchInfo.instance === null) {",
+      "to": "    if (LaunchInfo.instance !== null) {"
+    },
+    {
+      "name": "getInstance: a new instance every call",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    if (LaunchInfo.instance === null) {\n      LaunchInfo.instance = LaunchInfo.new$();\n    }",
+      "to": "    LaunchInfo.instance = LaunchInfo.new$();"
+    },
+    {
+      "name": "init: no list",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    this.mSCOList = JavaArrayList.new$<LaunchInfo$LaunchItem>();\n",
+      "to": ""
+    },
+    {
+      "name": "getSCOList: null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    return this.mSCOList;",
+      "to": "    return null;"
+    },
+    {
+      "name": "addSCO: id and location swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "LaunchInfo$LaunchItem.new$OSS(this, var1, at(javaSplit(var2, \"[.]\"), 0))",
+      "to": "LaunchInfo$LaunchItem.new$OSS(this, at(javaSplit(var2, \"[.]\"), 0), var1)"
+    },
+    {
+      "name": "addSCO: the whole location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "LaunchInfo$LaunchItem.new$OSS(this, var1, at(javaSplit(var2, \"[.]\"), 0))",
+      "to": "LaunchInfo$LaunchItem.new$OSS(this, var1, var2)"
+    },
+    {
+      "name": "addSCO: split on any char",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "javaSplit(var2, \"[.]\")",
+      "to": "javaSplit(var2, \".\")"
+    },
+    {
+      "name": "addSCO: the piece after the first dot",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "javaSplit(var2, \"[.]\"), 0)",
+      "to": "javaSplit(var2, \"[.]\"), 1)"
+    },
+    {
+      "name": "addSCO: nothing added",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    return deref(this.mSCOList).add(LaunchInfo$LaunchItem.new$OSS(this, var1, at(javaSplit(var2, \"[.]\"), 0)));",
+      "to": "    LaunchInfo$LaunchItem.new$OSS(this, var1, at(javaSplit(var2, \"[.]\"), 0));\n    return true;"
+    },
+    {
+      "name": "getResourceID: no decodeName",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "      var4.decodeName();\n",
+      "to": ""
+    },
+    {
+      "name": "getResourceID: compares the location undecoded",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "      if (deref(var4.getDecodedFileName()) === var1) {",
+      "to": "      if (deref(var3.getLocation()) === var1) {"
+    },
+    {
+      "name": "getResourceID: returns the location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "      if (deref(var4.getDecodedFileName()) === var1) {\n        return var3.getResourceID();",
+      "to": "      if (deref(var4.getDecodedFileName()) === var1) {\n        return var3.getLocation();"
+    },
+    {
+      "name": "getResourceID: the last match wins",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "  getResourceID(var1: string | null): string | null {\n    for (const it = deref(this.mSCOList).iterator(); it.hasNext(); ) {\n      const var3 = it.next();\n      const var4 = decodeHandler.new$SS(var3.getLocation(), \"UTF-16\");\n      var4.decodeName();\n      if (deref(var4.getDecodedFileName()) === var1) {\n        return var3.getResourceID();\n      }\n    }\n\n    return \"\";",
+      "to": "  getResourceID(var1: string | null): string | null {\n    let found: string | null = \"\";\n    for (const it = deref(this.mSCOList).iterator(); it.hasNext(); ) {\n      const var3 = it.next();\n      const var4 = decodeHandler.new$SS(var3.getLocation(), \"UTF-16\");\n      var4.decodeName();\n      if (deref(var4.getDecodedFileName()) === var1) {\n        found = var3.getResourceID();\n      }\n    }\n\n    return found;"
+    },
+    {
+      "name": "getResourceID: not found is null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    return \"\";\n  }\n\n  // @port java:org.adl.testsuite.contentpackage.util.validator.LaunchInfo#getLaunchLine",
+      "to": "    return null;\n  }\n\n  // @port java:org.adl.testsuite.contentpackage.util.validator.LaunchInfo#getLaunchLine"
+    },
+    {
+      "name": "getLaunchLine: compares the location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "      if (deref(var3.getResourceID()) === var1) {\n        return var3.getLocation();",
+      "to": "      if (deref(var3.getLocation()) === var1) {\n        return var3.getLocation();"
+    },
+    {
+      "name": "getLaunchLine: returns the id",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "      if (deref(var3.getResourceID()) === var1) {\n        return var3.getLocation();",
+      "to": "      if (deref(var3.getResourceID()) === var1) {\n        return var3.getResourceID();"
+    },
+    {
+      "name": "getLaunchLine: a null id is not dereferenced",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "      if (deref(var3.getResourceID()) === var1) {",
+      "to": "      if (var3.getResourceID() === var1) {"
+    },
+    {
+      "name": "getLaunchLine: not found is null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    return \"\";\n  }\n\n  // @port java:org.adl.testsuite.contentpackage.util.validator.LaunchInfo#clearCollection",
+      "to": "    return null;\n  }\n\n  // @port java:org.adl.testsuite.contentpackage.util.validator.LaunchInfo#clearCollection"
+    },
+    {
+      "name": "clearCollection: does nothing",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "  clearCollection(): void {\n    LaunchInfo.instance = null;",
+      "to": "  clearCollection(): void {"
+    },
+    {
+      "name": "clearCollection: also empties the list",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "  clearCollection(): void {\n    LaunchInfo.instance = null;",
+      "to": "  clearCollection(): void {\n    this.mSCOList = JavaArrayList.new$<LaunchInfo$LaunchItem>();\n    LaunchInfo.instance = null;"
+    },
+    {
+      "name": "LaunchItem: id and location swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    this.mResourceID = var2;\n    this.mLocation = var3;",
+      "to": "    this.mResourceID = var3;\n    this.mLocation = var2;"
+    },
+    {
+      "name": "LaunchItem: id default not overwritten",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.ts",
+      "from": "    this.mResourceID = var2;\n",
+      "to": ""
+    },
+    {
+      "name": "javaStringValueOf: separator changed",
+      "file": "src/java/runtime.ts",
+      "from": "  return name + \"@\" + (javaObjectHashCode(o) >>> 0).toString(16);",
+      "to": "  return name + \"#\" + (javaObjectHashCode(o) >>> 0).toString(16);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "LaunchItem: id default dropped",
+      "reason": "The constructor stores \"\" in mResourceID (the field initializer) and then var2 two statements later; nothing between the two reads the field. Planted and run: missed."
+    },
+    {
+      "name": "LaunchItem: this$0 not stored",
+      "reason": "javac keeps the enclosing LaunchInfo in the private field this$0, but no code reads it: javap -c -p of LaunchInfo$LaunchItem shows only the field and the constructor's putfield, and LaunchInfo cannot see the private field. Planted and run: missed."
+    }
+  ]
+}

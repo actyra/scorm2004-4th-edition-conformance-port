@@ -122,6 +122,23 @@ function caseTable(which) {
     }
     return out;
   }
+  if (which === "isCase") {
+    // Character.isUpperCase(char) and isLowerCase(char) for every char where either is true.
+    for (var q = 0; q <= 0xffff; q++) {
+      var up = Character["isUpperCase(char)"](String.fromCharCode(q)) ? 1 : 0;
+      var low = Character["isLowerCase(char)"](String.fromCharCode(q)) ? 1 : 0;
+      if (up || low) out.push([q, up, low]);
+    }
+    return out;
+  }
+  if (which === "digit16") {
+    // Character.digit(char, 16) for every char, where it is not -1 (what Integer.parseInt(s, 16) calls).
+    for (var x = 0; x <= 0xffff; x++) {
+      var d16 = Character["digit(char,int)"](String.fromCharCode(x), 16) | 0;
+      if (d16 !== -1) out.push([x, d16]);
+    }
+    return out;
+  }
   if (which === "digit") {
     // Character.digit(char, 10) for every char, where it is not -1 (what Integer.parseInt calls).
     for (var u = 0; u <= 0xffff; u++) {
@@ -372,6 +389,37 @@ function run(c) {
         }
       });
       return llog;
+    }
+    case "newString": {
+      // The (byte[], String) constructor by name: with a null name Nashorn cannot choose the overload.
+      var nb = c.bytes === null ? null : Java.to(c.bytes.map(function (b) { return b > 127 ? b - 256 : b; }), "byte[]");
+      return units(new (JString["(byte[],java.lang.String)"])(nb, str(c.cs)));
+    }
+    case "parseIntRadix": return Integer["parseInt(java.lang.String,int)"](str(c.s), c.radix) | 0;
+    case "arrayListIter": {
+      var al = new (Java.type("java.util.ArrayList"))();
+      var it = null;
+      var alog = [];
+      c.ops.forEach(function (op) {
+        try {
+          var r = null;
+          switch (op[0]) {
+            case "add": r = al.add(new JString(op[1])); break;
+            case "it": it = al.iterator(); r = "it"; break;
+            case "hasNext": r = it.hasNext(); break;
+            case "next": r = js(it.next()); break;
+            case "str": r = js(al.toString()); break;
+            case "null": r = al.add(null); break;
+            case "self": r = al.add(al); break;
+            default: throw new Error("bad arrayListIter op " + op[0]);
+          }
+          alog.push({ ret: r });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          alog.push({ thr: String(e.toString()) });
+        }
+      });
+      return alog;
     }
     case "hashSet": {
       var sa = new HashSet();

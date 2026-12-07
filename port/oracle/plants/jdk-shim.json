@@ -769,6 +769,216 @@
       "to": "    if (false) throwJava(\"IOException\", \"Stream Closed\");"
     },
     {
+      "name": "utf16Decode: FF FE read as big-endian",
+      "file": "src/java/charset.ts",
+      "from": "      order = m === 0xfffe ? \"little\" : \"big\";",
+      "to": "      order = \"big\";"
+    },
+    {
+      "name": "utf16Decode: a reversed mark at the start is kept",
+      "file": "src/java/charset.ts",
+      "from": "      if (m === 0xfeff || m === 0xfffe) {",
+      "to": "      if (m === 0xfeff) {"
+    },
+    {
+      "name": "utf16Decode: a mark at the start is kept",
+      "file": "src/java/charset.ts",
+      "from": "      if (m === 0xfeff || m === 0xfffe) {",
+      "to": "      if (m === 0xfffe) {"
+    },
+    {
+      "name": "utf16Decode: UTF-16BE looks for a mark",
+      "file": "src/java/charset.ts",
+      "from": "  let order = marked ? \"none\" : \"big\";",
+      "to": "  let order = \"none\";"
+    },
+    {
+      "name": "utf16Decode: little-endian units read big-endian",
+      "file": "src/java/charset.ts",
+      "from": ": ((bytes[k + 1] & 0xff) << 8) | (bytes[k] & 0xff));",
+      "to": ": ((bytes[k] & 0xff) << 8) | (bytes[k + 1] & 0xff));"
+    },
+    {
+      "name": "utf16Decode: a reversed mark later is kept",
+      "file": "src/java/charset.ts",
+      "from": "    if (c === 0xfffe || (c >= 0xdc00 && c <= 0xdfff)) {",
+      "to": "    if (c >= 0xdc00 && c <= 0xdfff) {"
+    },
+    {
+      "name": "utf16Decode: a lone low surrogate is kept",
+      "file": "src/java/charset.ts",
+      "from": "    if (c === 0xfffe || (c >= 0xdc00 && c <= 0xdfff)) {",
+      "to": "    if (c === 0xfffe) {"
+    },
+    {
+      "name": "utf16Decode: a high surrogate before a non-low loses 2 bytes",
+      "file": "src/java/charset.ts",
+      "from": "      out += c2 >= 0xdc00 && c2 <= 0xdfff ? String.fromCharCode(c, c2) : \"\\ufffd\";\n      i += 4;",
+      "to": "      if (c2 >= 0xdc00 && c2 <= 0xdfff) {\n        out += String.fromCharCode(c, c2);\n        i += 4;\n      } else {\n        out += \"\\ufffd\";\n        i += 2;\n      }"
+    },
+    {
+      "name": "utf16Decode: a high surrogate at the end is replaced and skipped",
+      "file": "src/java/charset.ts",
+      "from": "      if (n - i < 4) break;",
+      "to": "      if (n - i < 4) { out += \"\\ufffd\"; i += 2; continue; }"
+    },
+    {
+      "name": "utf16Decode: bytes left at the end are dropped",
+      "file": "src/java/charset.ts",
+      "from": "  if (i < n) out += \"\\ufffd\";\n",
+      "to": ""
+    },
+    {
+      "name": "javaNewString: a null array is not refused first",
+      "file": "src/java/charset.ts",
+      "from": "  if (bytes === null) throwJava(\"NullPointerException\");\n  if (charsetName === null) throwJava(\"NullPointerException\", \"charsetName\");",
+      "to": "  if (charsetName === null) throwJava(\"NullPointerException\", \"charsetName\");\n  if (bytes === null) throwJava(\"NullPointerException\");"
+    },
+    {
+      "name": "javaNewString: null name message",
+      "file": "src/java/charset.ts",
+      "from": "throwJava(\"NullPointerException\", \"charsetName\");",
+      "to": "throwJava(\"NullPointerException\");"
+    },
+    {
+      "name": "javaNewString: an unknown name decodes as UTF-16",
+      "file": "src/java/charset.ts",
+      "from": "    if (KNOWN_UNCARRIED.includes(name)) throw new Error(`port: new String(byte[], \"${charsetName}\") is not carried yet`);\n    throwJava(\"UnsupportedEncodingException\", charsetName);\n  }\n  return cs.decode(bytes);",
+      "to": "    return CHARSETS[0].decode(bytes);\n  }\n  return cs.decode(bytes);"
+    },
+    {
+      "name": "javaNewString: the name is case-sensitive",
+      "file": "src/java/charset.ts",
+      "from": "  const name = charsetName.toLowerCase();",
+      "to": "  const name = charsetName;"
+    },
+    {
+      "name": "javaDigitRadix: no fullwidth capitals",
+      "file": "src/java/runtime.ts",
+      "from": "    else if (c >= 0xff21 && c <= 0xff3a) d = c - 0xff21 + 10;\n",
+      "to": ""
+    },
+    {
+      "name": "javaDigitRadix: no fullwidth small letters",
+      "file": "src/java/runtime.ts",
+      "from": "    else if (c >= 0xff41 && c <= 0xff5a) d = c - 0xff41 + 10;\n",
+      "to": ""
+    },
+    {
+      "name": "javaDigitRadix: no ASCII capitals",
+      "file": "src/java/runtime.ts",
+      "from": "    if (c >= 0x41 && c <= 0x5a) d = c - 0x41 + 10;\n    else if",
+      "to": "    if (false) d = c - 0x41 + 10;\n    else if"
+    },
+    {
+      "name": "javaDigitRadix: radix not checked",
+      "file": "src/java/runtime.ts",
+      "from": "  return d < radix ? d : -1;",
+      "to": "  return d;"
+    },
+    {
+      "name": "parseJavaIntRadix: lower radix bound 1",
+      "file": "src/java/runtime.ts",
+      "from": "  if (radix < 2) throwJava(",
+      "to": "  if (radix < 1) throwJava("
+    },
+    {
+      "name": "parseJavaIntRadix: upper radix bound 37",
+      "file": "src/java/runtime.ts",
+      "from": "  if (radix > 36) throwJava(",
+      "to": "  if (radix > 37) throwJava("
+    },
+    {
+      "name": "parseJavaIntRadix: negative limit not widened",
+      "file": "src/java/runtime.ts",
+      "from": "      negative = true;\n      limit = -2147483648;\n",
+      "to": "      negative = true;\n"
+    },
+    {
+      "name": "parseJavaIntRadix: + refused",
+      "file": "src/java/runtime.ts",
+      "from": "    } else if (first !== \"+\" || profile !== \"8\") {",
+      "to": "    } else {"
+    },
+    {
+      "name": "parseJavaIntRadix: a lone sign accepted",
+      "file": "src/java/runtime.ts",
+      "from": "    if (len === 1) throwJava(\"NumberFormatException\", bad);\n    i++;",
+      "to": "    i++;"
+    },
+    {
+      "name": "parseJavaIntRadix: limit not checked",
+      "file": "src/java/runtime.ts",
+      "from": "    if (result < limit + digit) throwJava(\"NumberFormatException\", bad);\n",
+      "to": ""
+    },
+    {
+      "name": "parseJavaIntRadix: sign of the result inverted",
+      "file": "src/java/runtime.ts",
+      "from": "  return negative ? result : 0 - result;",
+      "to": "  return negative ? 0 - result : result;"
+    },
+    {
+      "name": "javaStringValueOf: null text",
+      "file": "src/java/runtime.ts",
+      "from": "  if (o === null || o === undefined) return \"null\";",
+      "to": "  if (o === null || o === undefined) return \"\";"
+    },
+    {
+      "name": "javaIsUpperCase: no Other_Uppercase",
+      "file": "src/java/casing.ts",
+      "from": "  return javaGetType(c) === UPPERCASE_LETTER || otherUpper.has(c);",
+      "to": "  return javaGetType(c) === UPPERCASE_LETTER;"
+    },
+    {
+      "name": "javaIsLowerCase: no Other_Lowercase",
+      "file": "src/java/casing.ts",
+      "from": "  return javaGetType(c) === LOWERCASE_LETTER || otherLower.has(c);",
+      "to": "  return javaGetType(c) === LOWERCASE_LETTER;"
+    },
+    {
+      "name": "javaIsUpperCase: titlecase counted",
+      "file": "src/java/casing.ts",
+      "from": "  return javaGetType(c) === UPPERCASE_LETTER || otherUpper.has(c);",
+      "to": "  return javaGetType(c) === UPPERCASE_LETTER || javaGetType(c) === TITLECASE_LETTER || otherUpper.has(c);"
+    },
+    {
+      "name": "ArrayList.add: no modCount",
+      "file": "src/java/collections.ts",
+      "from": "    this.modCount++;\n    this.items.push(v);",
+      "to": "    this.items.push(v);"
+    },
+    {
+      "name": "iterator: no comodification check",
+      "file": "src/java/collections.ts",
+      "from": "        if (list.modCount !== expected) throwJava(\"ConcurrentModificationException\");\n",
+      "to": ""
+    },
+    {
+      "name": "iterator: no end check",
+      "file": "src/java/collections.ts",
+      "from": "        if (cursor >= list.items.length) throwJava(\"NoSuchElementException\");\n",
+      "to": ""
+    },
+    {
+      "name": "iterator: hasNext off by one",
+      "file": "src/java/collections.ts",
+      "from": "      hasNext: () => cursor !== list.items.length,",
+      "to": "      hasNext: () => cursor < list.items.length - 1,"
+    },
+    {
+      "name": "ArrayList.toString: separator without space",
+      "file": "src/java/collections.ts",
+      "from": "javaStringValueOf(e))).join(\", \") + \"]\";",
+      "to": "javaStringValueOf(e))).join(\",\") + \"]\";"
+    },
+    {
+      "name": "ArrayList.toString: itself printed as an element",
+      "file": "src/java/collections.ts",
+      "from": "((e as unknown) === this ? \"(this Collection)\" : javaStringValueOf(e))",
+      "to": "javaStringValueOf(e)"
+    },
+    {
       "name": "shim FileOutputStream: a 0-byte write after close throws",
       "file": "src/java/io.ts",
       "from": "    if (len === 0) return;\n",
@@ -791,6 +1001,14 @@
     {
       "name": "shim OutputStreamWriter: write(\"\") encodes",
       "reason": "The guard is Java's own (StreamEncoder.write returns at once for length 0), but without it the empty write changes nothing: with no held character, encode(\"\") returns before the byte order mark; with a held high surrogate, flushLeftover encodes it alone, finds it still at the end, holds it again and returns 0, and encode of the empty rest returns 0. Planted and run: missed."
+    },
+    {
+      "name": "parseJavaIntRadix: multmin not checked",
+      "reason": "Java needs the multmin test because result * radix can overflow an int. The port computes in doubles, exactly at these sizes, and any result below multmin gives result * radix <= (multmin - 1) * radix <= limit - 1, which the limit test after it rejects with the same message. Planted and run: missed."
+    },
+    {
+      "name": "iterator: end checked before comodification",
+      "reason": "The port's ArrayList has one structural change, add, which grows the list; so after any change since the iterator was made, the cursor is below the size and the end test cannot fail: the two tests never both fail, and their order is not observable. Planted and run: missed."
     }
   ]
 }

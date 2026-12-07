@@ -11,7 +11,7 @@ import { PropertyResourceBundle } from "../src/java/properties.ts";
 import { carriedLatin1 } from "../src/resources/carried.ts";
 import loggingRes from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
 import { javaSplit, javaReplaceAll } from "../src/java/regex.ts";
-import { asJava, javaRound, parseJavaInt } from "../src/java/runtime.ts";
+import { asJava, javaRound, parseJavaInt, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { URI } from "../src/java/net/URI.ts";
 import { URIValidator } from "../src/org/adl/datamodels/datatypes/URIValidator.ts";
 
@@ -66,6 +66,9 @@ test("site S3: replacement ending in a lone backslash or dollar: Java 6 StringIn
 test("site S4: Integer.parseInt accepts a leading '+' only from Java 7", () => {
   assert.equal(under("6", () => thrown(() => parseJavaInt("+1"))), 'java.lang.NumberFormatException: For input string: "+1"');
   assert.equal(under("8", () => thrown(() => parseJavaInt("+1"))), "ret 1");
+  // Integer.parseInt(s, radix), as decodeHandler.decodeName calls it on the two chars after a "%".
+  assert.equal(under("6", () => thrown(() => parseJavaIntRadix("+f", 16))), 'java.lang.NumberFormatException: For input string: "+f"');
+  assert.equal(under("8", () => thrown(() => parseJavaIntRadix("+f", 16))), "ret 15");
 });
 
 test("site S6: Math.round is floor(a + 0.5) in Java 6, correctly rounded from Java 7", () => {

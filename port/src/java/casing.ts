@@ -8,7 +8,7 @@
  * isFinalCased, isCased; sun/text/resources/BreakIteratorRules.java "WordBreakRules" (final sigma asks a
  * word BreakIterator where words begin).
  */
-import { CHAR_LOWER, CHAR_UPPER, STR_LOWER, STR_UPPER, TYPE_RUNS } from "./chardata.ts";
+import { CHAR_LOWER, CHAR_UPPER, OTHER_LOWER, OTHER_UPPER, STR_LOWER, STR_UPPER, TYPE_RUNS } from "./chardata.ts";
 import { throwJava } from "./runtime.ts";
 
 /** Character.getType constants used here. */
@@ -77,6 +77,19 @@ export function javaCharToUpperCase(c: number): number {
 /** Character.toLowerCase(char), as a UTF-16 unit. */
 export function javaCharToLowerCase(c: number): number {
   return charLower.get(c) ?? c;
+}
+
+const otherUpper = new Set(OTHER_UPPER);
+const otherLower = new Set(OTHER_LOWER);
+
+/** Character.isUpperCase(char): UPPERCASE_LETTER or Other_Uppercase (Java 8 data; jdk-oracle:caseTable isCase). */
+export function javaIsUpperCase(c: number): boolean {
+  return javaGetType(c) === UPPERCASE_LETTER || otherUpper.has(c);
+}
+
+/** Character.isLowerCase(char): LOWERCASE_LETTER or Other_Lowercase (Java 8 data; jdk-oracle:caseTable isCase). */
+export function javaIsLowerCase(c: number): boolean {
+  return javaGetType(c) === LOWERCASE_LETTER || otherLower.has(c);
 }
 
 /** String.codePointAt(i): a surrogate pair's code point, otherwise the unit itself. */

@@ -360,6 +360,13 @@ replay's runner matches it on every scenario (oracle/golden/cts-env.json).
 have. The oracle records System.out and java.util.logging, never System.err, so nothing compares it;
 test/detailed-log-writer-faults.test.ts checks the line that is written.
 
+**String.valueOf(Object).** `runtime.ts` `javaStringValueOf` is Java's text for an object: `"null"`, a
+String as itself, the object's own `toString()` when its translated class defines one, and otherwise
+`Object.toString()`, `<Java class name>@<hashCode() in hex>` (so `...$LaunchItem@1` under the oracle's
+pinned identity hash). Shims that print their elements use it (ArrayList's `toString`). A translation that
+joins an object into a string with `+` still gets JavaScript's `[object Object]`; such sites so far are
+dead in the original (DetailedLogWriter.addClosing's generic handler) and are listed where they occur.
+
 ## 5. Threads, applets, the browser
 
 - ADL's writer threads (`DetailedLogWriter`, `SummaryLogWriter`) only take messages off a queue and
