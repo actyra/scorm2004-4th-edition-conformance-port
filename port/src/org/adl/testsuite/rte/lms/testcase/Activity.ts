@@ -2,7 +2,8 @@
 // Translated from port/decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/Activity.java (Vineflower's
 // text is the same). One activity of an LMS test case: its name, the keys of its UI questions and answers, its
 // command keys and the instructions shown to the user. Serializable in the original (test cases are saved and
-// loaded); no serialization is translated yet.
+// loaded): src/java/ObjectInputStream.ts reads LMSTestCases.obj into this class by its field names (no
+// constructor runs).
 //
 // The field initializers run in both constructors before their bodies: "" for each string and a new
 // ArrayList for the command keys; the five-argument constructor then sets each field as given, null included.

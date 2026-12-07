@@ -35,6 +35,18 @@ export class JavaClassLoader {
   }
 }
 
+/**
+ * Class.getResourceAsStream(name) on the translated class with this binary name. Class.resolveName makes the
+ * name absolute: a name starting with "/" loses it; any other is put after the class's package as a path
+ * (a nested class's package is its outer class's, the part of the binary name before the last "."). Then the
+ * class's loader, the application class loader, looks it up. LMSInfo$PrivilegedReadFile opens
+ * "LMSTestCases.obj" this way.
+ */
+export function javaClassGetResourceAsStream(javaName: string, name: string): JavaByteInputStream | null {
+  const path = name.startsWith("/") ? name.substring(1) : javaName.substring(0, javaName.lastIndexOf(".") + 1).replace(/\./g, "/") + name;
+  return JavaClassLoader.APP.getResourceAsStream(path);
+}
+
 /** getClass().getClassLoader() of a translated object: the application class loader. */
 export function javaGetClassLoader(_o: object): JavaClassLoader {
   return JavaClassLoader.APP;

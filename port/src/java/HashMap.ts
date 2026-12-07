@@ -75,6 +75,35 @@ export class JavaHashMap<K, V> {
     return m;
   }
 
+  /**
+   * HashMap.readObject: the map a serialization stream's entries make, put in stream order. The stream's
+   * loadFactor and threshold fields and its bucket count come in as written. Java 8 (JDK 8 HashMap.readObject)
+   * ignores the bucket count and the threshold: the table is tableSizeFor((int)(mappings / lf + 1.0f)) (in
+   * float, at least 16), and each entry goes through putVal, appended at its chain's tail; no resize follows,
+   * since mappings < capacity * lf. Java 6 (JDK 6 HashMap.readObject) makes the table the stream's bucket
+   * count, keeps the stream's threshold, and puts each entry at its chain's head (putForCreate). Only the
+   * load factor 0.75 is modeled (the one the carried stream holds; resize8 assumes it), and a bucket count
+   * that is not a power of two is refused (HashMap only ever writes one).
+   */
+  static fromStream<K, V>(loadFactor: number, threshold: number, buckets: number, entries: readonly (readonly [K, V])[]): JavaHashMap<K, V> {
+    if (loadFactor !== 0.75) throw new Error("JavaHashMap.fromStream: only the load factor 0.75 is modeled");
+    if (getJavaProfile() === "8") {
+      const m = new JavaHashMap<K, V>();
+      if (entries.length > 0) {
+        const fc = Math.fround(Math.fround(entries.length / Math.fround(loadFactor)) + 1);
+        // The first put's resize8 allocates this capacity and sets the threshold to capacity * lf, as readObject does.
+        m.threshold = fc < 16 ? 16 : tableSizeFor(Math.trunc(fc));
+      }
+      for (const [k, v] of entries) m.put(k, v);
+      return m;
+    }
+    if (buckets < 1 || (buckets & (buckets - 1)) !== 0) throw new Error("JavaHashMap.fromStream: a bucket count that is not a power of two is not modeled");
+    const m = new JavaHashMap<K, V>(buckets);
+    m.threshold = threshold;
+    for (const [k, v] of entries) m.putForCreate(k, v);
+    return m;
+  }
+
   private spread(key: K): number {
     let h = javaHashCode(key);
     if (this.java8) return h ^ (h >>> 16);
@@ -202,7 +231,13 @@ export class JavaHashMap<K, V> {
     return null;
   }
 
+  /**
+   * get(Object): a null key is looked for in bucket 0 (Java 8: hash(null) is 0; Java 6: getForNullKey reads
+   * table[0]), where only a null key matches. put never stores a null key here (spread refuses it), so a
+   * null key always gives null; LMSInfo.getTestCase(null) asks it.
+   */
   get(key: K): V | null {
+    if (key === null) return null;
     const e = this.findNode(this.spread(key), key);
     return e === null ? null : e.value;
   }

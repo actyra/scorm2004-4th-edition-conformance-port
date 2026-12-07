@@ -533,6 +533,15 @@ export class JavaArrayList<T> {
   static new$<T>(): JavaArrayList<T> {
     return new JavaArrayList<T>();
   }
+  /**
+   * new ArrayList(Collection c): c's elements in c's iteration order (c.toArray()), with modCount 0, as a
+   * new list has. LMSInfo.getTestPackageNames copies a HashMap's key set, given here as its keys().
+   */
+  static fromCollection<T>(elements: readonly T[]): JavaArrayList<T> {
+    const l = new JavaArrayList<T>();
+    l.items = [...elements];
+    return l;
+  }
 
   private items: T[] = [];
   /** AbstractList.modCount: add counts as a structural change (ensureCapacityInternal). */

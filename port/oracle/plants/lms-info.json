@@ -1,0 +1,390 @@
+{
+  "plants": [
+    {
+      "name": "init: mCTSHome",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mCTSHome = \"SCORM4ED_TS10ST_HOME\";",
+      "to": "this.mCTSHome = \"SCORM4ED_TS10ST_HOMe\";"
+    },
+    {
+      "name": "init: mADLTitle",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mADLTitle = \"Advanced Distributed Learning (ADL)\";",
+      "to": "this.mADLTitle = \"Advanced Distributed Learning\";"
+    },
+    {
+      "name": "init: mCTSName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mCTSName = \"SCORM 2004 4<sup>th</sup> Edition Test Suite\";",
+      "to": "this.mCTSName = \"SCORM 2004 4th Edition Test Suite\";"
+    },
+    {
+      "name": "init: mCTSVersion",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mCTSVersion = \"Version 1.0\";",
+      "to": "this.mCTSVersion = \"Version 1.1\";"
+    },
+    {
+      "name": "init: mTestName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mTestName = \"LMS Compliance Test\";",
+      "to": "this.mTestName = \"LMS Conformance Test\";"
+    },
+    {
+      "name": "init: logger name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mLogger = Logger.getLogger(\"org.adl.util.debug.testsuite\");",
+      "to": "this.mLogger = Logger.getLogger(\"org.adl.util.debug\");"
+    },
+    {
+      "name": "init: mSelfAuditor",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mSelfAuditor = \"Self Test\";",
+      "to": "this.mSelfAuditor = \"Self-Test\";"
+    },
+    {
+      "name": "init: mHashName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mHashName = \"LMSTestCases.obj\";",
+      "to": "this.mHashName = \"LMSTestCases\";"
+    },
+    {
+      "name": "init: no map",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "this.mAvailableTestCases = this.getTCHash();",
+      "to": "this.getTCHash();"
+    },
+    {
+      "name": "getInstance: always new",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "if (LMSInfo.instance === null) {",
+      "to": "if (LMSInfo.instance === null || true) {"
+    },
+    {
+      "name": "getInstance: not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "      LMSInfo.instance = LMSInfo.new$();\n    }\n    return LMSInfo.instance;",
+      "to": "      return LMSInfo.new$();\n    }\n    return LMSInfo.instance;"
+    },
+    {
+      "name": "clinit: kept between scenarios",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  static $clinit(): void {\n    LMSInfo.instance = null;\n  }",
+      "to": "  static $clinit(): void {\n  }"
+    },
+    {
+      "name": "getTestCase: no resetState",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "    deref(lMSTestCase).resetState();\n    return lMSTestCase;",
+      "to": "    return lMSTestCase;"
+    },
+    {
+      "name": "getTestCase: null for a missing name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "    deref(lMSTestCase).resetState();\n    return lMSTestCase;",
+      "to": "    lMSTestCase?.resetState();\n    return lMSTestCase;"
+    },
+    {
+      "name": "getTestPackageNames: sorted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "return JavaArrayList.fromCollection(deref(this.mAvailableTestCases).keys());",
+      "to": "return JavaArrayList.fromCollection(deref(this.mAvailableTestCases).keys().sort());"
+    },
+    {
+      "name": "getCTSHome",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  getCTSHome(): string {\n    return \"SCORM4ED_TS10ST_HOME\";",
+      "to": "  getCTSHome(): string {\n    return \"SCORM4ED_TS10ST_HOMe\";"
+    },
+    {
+      "name": "getADLTitle",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  getADLTitle(): string {\n    return \"Advanced Distributed Learning (ADL)\";",
+      "to": "  getADLTitle(): string {\n    return \"Advanced Distributed Learning\";"
+    },
+    {
+      "name": "getCTSName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  getCTSName(): string {\n    return \"SCORM 2004 4<sup>th</sup> Edition Test Suite\";",
+      "to": "  getCTSName(): string {\n    return \"SCORM 2004 4th Edition Test Suite\";"
+    },
+    {
+      "name": "getCTSVersion",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  getCTSVersion(): string {\n    return \"Version 1.0\";",
+      "to": "  getCTSVersion(): string {\n    return \"Version 1.1\";"
+    },
+    {
+      "name": "getNumOfTestCases: +1",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "return deref(this.mAvailableTestCases).size();",
+      "to": "return deref(this.mAvailableTestCases).size() + 1;"
+    },
+    {
+      "name": "getSelfAuditor",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  getSelfAuditor(): string {\n    return \"Self Test\";",
+      "to": "  getSelfAuditor(): string {\n    return \"Self-Test\";"
+    },
+    {
+      "name": "getTestName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "  getTestName(): string {\n    return \"LMS Compliance Test\";",
+      "to": "  getTestName(): string {\n    return \"LMS Conformance Test\";"
+    },
+    {
+      "name": "getTCHash: no entering",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "    deref(this.mLogger).entering(\"LMSInfo\", \"getTCHash()\");\n",
+      "to": ""
+    },
+    {
+      "name": "getTCHash: entering method",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "entering(\"LMSInfo\", \"getTCHash()\")",
+      "to": "entering(\"LMSInfo\", \"getTCHash\")"
+    },
+    {
+      "name": "getTCHash: entering class",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "entering(\"LMSInfo\", \"getTCHash()\")",
+      "to": "entering(\"LMSInfo$PrivilegedReadFile\", \"getTCHash()\")"
+    },
+    {
+      "name": "getTCHash: no exiting",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "    deref(this.mLogger).exiting(\"LMSInfo\", \"getTCHash():right after call to AccessController method\");\n",
+      "to": ""
+    },
+    {
+      "name": "getTCHash: exiting text",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "exiting(\"LMSInfo\", \"getTCHash():right after call to AccessController method\")",
+      "to": "exiting(\"LMSInfo\", \"getTCHash()\")"
+    },
+    {
+      "name": "run: another resource",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "javaClassGetResourceAsStream(LMSInfo$PrivilegedReadFile.$javaName, \"LMSTestCases.obj\")",
+      "to": "javaClassGetResourceAsStream(LMSInfo$PrivilegedReadFile.$javaName, \"LMSTestCase.obj\")"
+    },
+    {
+      "name": "run: absolute name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "javaClassGetResourceAsStream(LMSInfo$PrivilegedReadFile.$javaName, \"LMSTestCases.obj\")",
+      "to": "javaClassGetResourceAsStream(LMSInfo$PrivilegedReadFile.$javaName, \"/LMSTestCases.obj\")"
+    },
+    {
+      "name": "run: null",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSInfo.ts",
+      "from": "      return objectInputStream.readObject();",
+      "to": "      objectInputStream.readObject();\n      return null;"
+    },
+    {
+      "name": "resolveName: no package",
+      "file": "src/java/ClassLoader.ts",
+      "from": "javaName.substring(0, javaName.lastIndexOf(\".\") + 1).replace(/\\./g, \"/\") + name",
+      "to": "name"
+    },
+    {
+      "name": "resolveName: dots kept",
+      "file": "src/java/ClassLoader.ts",
+      "from": "javaName.substring(0, javaName.lastIndexOf(\".\") + 1).replace(/\\./g, \"/\") + name",
+      "to": "javaName.substring(0, javaName.lastIndexOf(\".\") + 1) + name"
+    },
+    {
+      "name": "doPrivileged: null",
+      "file": "src/java/security.ts",
+      "from": "return deref(action).run();",
+      "to": "deref(action).run(); return null as T;"
+    },
+    {
+      "name": "fromCollection: reversed",
+      "file": "src/java/collections.ts",
+      "from": "l.items = [...elements];",
+      "to": "l.items = [...elements].reverse();"
+    },
+    {
+      "name": "fromCollection: empty",
+      "file": "src/java/collections.ts",
+      "from": "l.items = [...elements];",
+      "to": "l.items = [];"
+    },
+    {
+      "name": "fromStream: capacity doubled",
+      "file": "src/java/HashMap.ts",
+      "from": "m.threshold = fc < 16 ? 16 : tableSizeFor(Math.trunc(fc));",
+      "to": "m.threshold = fc < 16 ? 16 : 2 * tableSizeFor(Math.trunc(fc));"
+    },
+    {
+      "name": "fromStream: reverse order",
+      "file": "src/java/HashMap.ts",
+      "from": "        m.threshold = fc < 16 ? 16 : tableSizeFor(Math.trunc(fc));\n      }\n      for (const [k, v] of entries) m.put(k, v);",
+      "to": "        m.threshold = fc < 16 ? 16 : tableSizeFor(Math.trunc(fc));\n      }\n      for (const [k, v] of [...entries].reverse()) m.put(k, v);"
+    },
+    {
+      "name": "get: null key looked up",
+      "file": "src/java/HashMap.ts",
+      "from": "    if (key === null) return null;\n    const e = this.findNode",
+      "to": "    const e = this.findNode"
+    },
+    {
+      "name": "header: version 4 accepted",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "version !== 5",
+      "to": "version !== 4"
+    },
+    {
+      "name": "readObject: no references",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    if (tc === TC_REFERENCE) return this.reference();\n    if (tc === TC_STRING) return this.string();",
+      "to": "    if (tc === TC_STRING) return this.string();"
+    },
+    {
+      "name": "readObject: no long strings",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    if (tc === TC_LONGSTRING) return this.longString();\n",
+      "to": ""
+    },
+    {
+      "name": "longString: no handle",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    const s = this.in.readUTFBody(Number(utflen));\n    this.handles.push(s);",
+      "to": "    const s = this.in.readUTFBody(Number(utflen));"
+    },
+    {
+      "name": "reference: off by one",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "this.handles[this.in.readInt() - BASE_WIRE_HANDLE]",
+      "to": "this.handles[this.in.readInt() - BASE_WIRE_HANDLE + 1]"
+    },
+    {
+      "name": "string: no handle",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    const s = this.in.readUTF();\n    this.handles.push(s);\n    return s;\n  }\n\n  /** A field's",
+      "to": "    const s = this.in.readUTF();\n    return s;\n  }\n\n  /** A field's"
+    },
+    {
+      "name": "classDesc: no handle reserved",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    this.handles.push(null);\n    const name = this.in.readUTF();",
+      "to": "    const name = this.in.readUTF();"
+    },
+    {
+      "name": "classDesc: field type not read",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "      if (code === \"L\" || code === \"[\") this.typeString();\n      fields.push",
+      "to": "      fields.push"
+    },
+    {
+      "name": "object: handle after its fields",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    const o = new c();\n    this.handles.push(o);\n    const values = this.fieldValues(desc);",
+      "to": "    const o = new c();\n    const values = this.fieldValues(desc);\n    this.handles.push(o);"
+    },
+    {
+      "name": "object: fields not assigned",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "      o[f.name] = values.get(f.name);",
+      "to": "      if (f.code !== \"L\") o[f.name] = values.get(f.name);"
+    },
+    {
+      "name": "fields: objects before primitives",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    for (const f of desc.fields) {\n      if (f.code === \"Z\")",
+      "to": "    for (const f of desc.fields) if (f.code === \"L\" || f.code === \"[\") values.set(f.name, this.readObject());\n    for (const f of desc.fields) {\n      if (f.code === \"Z\")"
+    },
+    {
+      "name": "fields: int off by one",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "values.set(f.name, this.in.readInt());",
+      "to": "values.set(f.name, this.in.readInt() + 1);"
+    },
+    {
+      "name": "fields: float big-endian",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "getFloat32(0, true)",
+      "to": "getFloat32(0, false)"
+    },
+    {
+      "name": "blockInt: header length ignored",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "      this.blockLeft = this.in.readUnsignedByte();",
+      "to": "      this.in.readUnsignedByte();\n      this.blockLeft = 8;"
+    },
+    {
+      "name": "hashMap: key and value swapped",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "      const k = this.readObject();\n      entries.push([k, this.readObject()]);",
+      "to": "      const k = this.readObject();\n      const v = this.readObject();\n      entries.push([v, k]);"
+    },
+    {
+      "name": "hashMap: one mapping fewer",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "for (let i = 0; i < mappings; i++) {",
+      "to": "for (let i = 1; i < mappings; i++) {"
+    },
+    {
+      "name": "hashMap: buckets and mappings swapped",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    const buckets = this.blockInt();\n    const mappings = this.blockInt();",
+      "to": "    const mappings = this.blockInt();\n    const buckets = this.blockInt();"
+    },
+    {
+      "name": "arrayList: capacity not skipped",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "    this.blockInt();\n    const list = JavaArrayList.new$<unknown>();",
+      "to": "    const list = JavaArrayList.new$<unknown>();"
+    },
+    {
+      "name": "arrayList: one element fewer",
+      "file": "src/java/ObjectInputStream.ts",
+      "from": "for (let i = 0; i < size; i++) list.add(this.readObject());",
+      "to": "for (let i = 1; i < size; i++) list.add(this.readObject());"
+    },
+    {
+      "name": "readUTFBody: one byte short",
+      "file": "src/java/io.ts",
+      "from": "  readUTFBody(utflen: number): string {\n    const bytearr = new Uint8Array(utflen);",
+      "to": "  readUTFBody(utflen: number): string {\n    utflen = Math.max(0, utflen - 1);\n    const bytearr = new Uint8Array(utflen);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "getTCHash: exiting after doPrivileged",
+      "reason": "Nothing logs between the two places: run() logs only in its handlers, which are dead (the carried stream reads whole), and the reader logs nothing; so the records and their order are the same. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "resolveName: a leading slash kept",
+      "reason": "The one caller, LMSInfo$PrivilegedReadFile.run, passes \"LMSTestCases.obj\", with no leading slash, so the branch that drops one never runs (the plant \"run: absolute name\" shows the other branch is checked). Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "fromStream: capacity from the bucket count",
+      "reason": "In this stream every HashMap's bucket count equals the capacity Java 8 computes from its mapping count (the facts above), so the two give the same table. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "fromStream: at least 32",
+      "reason": "Only maps under 12 mappings take the 16 floor: the 187 instruction maps (the facts above), which are only read with get (LMSTestCase.getKey), and get finds a key whatever the capacity; the test case map, whose order is recorded, has 187 mappings and a capacity of 256. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "fromStream: default capacity",
+      "reason": "Starting at 16, the 187 puts resize the table to 256, the capacity readObject allocates at once; Java 8's resize keeps each chain's order when it splits it, so every key ends in the same bucket after the same keys either way, and the iteration order is the same. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "readObject: null is a string",
+      "reason": "The stream holds no null object value (the facts above): its TC_NULLs are all the empty superclass descriptors, which classDesc reads, not readObject. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "fields: boolean inverted",
+      "reason": "The stream's only boolean is LMSTestCase.mDone (the facts above), and the only way to a test case, LMSInfo.getTestCase, runs resetState first, which sets mDone to false (and mIndex and mAct afresh) before anything reads it. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "hashMap: handle not set",
+      "reason": "The stream holds no back reference to a HashMap (the facts above). Had it held one, the slot left at the INCOMPLETE marker would have been refused, so the miss itself shows there is none. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "arrayList: handle not set",
+      "reason": "The stream holds no back reference to an ArrayList (the facts above); as for the HashMap, a reference would have met the INCOMPLETE marker and been refused. Planted, run and missed 2026-12-07."
+    }
+  ]
+}

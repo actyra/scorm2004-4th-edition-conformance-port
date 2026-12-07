@@ -14,6 +14,7 @@ import { javaSplit, javaReplaceAll } from "../src/java/regex.ts";
 import { asJava, javaRound, parseJavaInt, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { URI } from "../src/java/net/URI.ts";
 import { URIValidator } from "../src/org/adl/datamodels/datatypes/URIValidator.ts";
+import { LMSInfo } from "../src/org/adl/testsuite/rte/lms/util/LMSInfo.ts";
 
 function under<T>(p: JavaProfile, f: () => T): T {
   setJavaProfile(p);
@@ -47,6 +48,28 @@ test("site S1: PropertyResourceBundle.getKeys order (LoggingMessages.printKeys/g
   const six = keys("6");
   const eight = keys("8");
   assert.equal(six.length, 72); // as many lines as the golden printKeys output (oracle/golden/messages.json)
+  assert.deepEqual([...six].sort(), [...eight].sort());
+  assert.notDeepEqual(six, eight);
+});
+
+function packageNames(p: JavaProfile): string[] {
+  return under(p, () => {
+    LMSInfo.$clinit();
+    try {
+      const l = LMSInfo.getInstance().getTestPackageNames();
+      const out: string[] = [];
+      for (let i = 0; i < l.size(); i++) out.push(l.get(i) as string);
+      return out;
+    } finally {
+      LMSInfo.$clinit();
+    }
+  });
+}
+
+test("site S1: LMSInfo.getTestPackageNames order (HashMap.readObject of LMSTestCases.obj) differs, same name set", () => {
+  const six = packageNames("6");
+  const eight = packageNames("8");
+  assert.equal(six.length, 187); // getNumOfTestCases in the golden (oracle/golden/lms-info.json)
   assert.deepEqual([...six].sort(), [...eight].sort());
   assert.notDeepEqual(six, eight);
 });

@@ -459,6 +459,17 @@ pinned identity hash). Shims that print their elements use it (ArrayList's `toSt
 joins an object into a string with `+` still gets JavaScript's `[object Object]`; such sites so far are
 dead in the original (DetailedLogWriter.addClosing's generic handler) and are listed where they occur.
 
+**Deserialization.** `src/java/ObjectInputStream.ts` reads one stream, the carried `LMSTestCases.obj`
+that LMSInfo loads, and nothing more general. Its four classes are pinned by name, serialVersionUID and
+flags (HashMap, ArrayList, LMSTestCase, Activity); any other class, and anything else a stream can hold
+that this one does not, is refused with a plain Error. A translated object is made as Java makes it: no
+constructor of its own runs (only Object's), so it is a plain `new C()` with the Java field defaults, and
+each field the stream's descriptor names is assigned by its Java name, which therefore must be the
+translation's property name (a missing one is refused). Handles follow the Java reader's order, so shared
+objects stay shared (an LMSTestCase's `mAct` is the same Activity as its list's first element). HashMap is
+rebuilt by `JavaHashMap.fromStream`, which follows the profile's `HashMap.readObject`: the iteration order
+of a deserialized map is not the writer's and differs between Java 6 and Java 8 (profile site S1).
+
 ## 5. Threads, applets, the browser
 
 - ADL's writer threads (`DetailedLogWriter`, `SummaryLogWriter`) only take messages off a queue and
