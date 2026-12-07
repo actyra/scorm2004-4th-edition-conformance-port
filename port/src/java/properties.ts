@@ -12,6 +12,7 @@ import { throwJava } from "./runtime.ts";
 import { JavaHashtable } from "./Hashtable.ts";
 import type { Enumeration } from "./Hashtable.ts";
 import { JavaHashMap } from "./HashMap.ts";
+import type { JavaLocale } from "./Locale.ts";
 
 function isBlank(c: string): boolean {
   return c === " " || c === "\t" || c === "\f";
@@ -168,10 +169,26 @@ export function registerBundleSources(map: Readonly<Record<string, string>>): vo
  * _en_US variants), so the lookup ends at the base bundle; a missing one throws as the JDK does.
  */
 export function getBundle(baseName: string): PropertyResourceBundle {
+  return baseBundle(baseName, "en_US");
+}
+
+/**
+ * ResourceBundle.getBundle(baseName, locale). Java 8's getBundleImpl throws NullPointerException for a null
+ * locale before it looks anything up. Otherwise the candidates are baseName_language_COUNTRY and
+ * baseName_language for the locale, then for the default locale, then the base bundle; ADL ships base
+ * bundles only (the ledger's resource units), so every lookup ends at the base bundle, the object
+ * getBundle(baseName) gives. A missing base bundle names the requested locale in its message.
+ */
+export function getBundleForLocale(baseName: string, locale: JavaLocale | null): PropertyResourceBundle {
+  if (locale === null) throwJava("NullPointerException");
+  return baseBundle(baseName, locale.toString());
+}
+
+function baseBundle(baseName: string, localeName: string): PropertyResourceBundle {
   let b = loaded.get(baseName);
   if (b === undefined) {
     const text = sources[baseName];
-    if (text === undefined) throwJava("MissingResourceException", "Can't find bundle for base name " + baseName + ", locale en_US");
+    if (text === undefined) throwJava("MissingResourceException", "Can't find bundle for base name " + baseName + ", locale " + localeName);
     b = new PropertyResourceBundle(baseName, text);
     loaded.set(baseName, b);
   }

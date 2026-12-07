@@ -1,0 +1,362 @@
+{
+  "plants": [
+    {
+      "name": "clinit: a bundle's name wrong",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "\"org.adl.testsuite.rte.lms.properties.commands\", \"org",
+      "to": "\"org.adl.testsuite.rte.lms.properties.command\", \"org"
+    },
+    {
+      "name": "clinit: Instructions not loaded",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "\"org.adl.testsuite.rte.lms.properties.Instructions\", ",
+      "to": ""
+    },
+    {
+      "name": "init: no locale map",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    this.mLocales = JavaHashMap.new$() as",
+      "to": "    void JavaHashMap.new$() as"
+    },
+    {
+      "name": "getInstance: a null locale",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "LMSMessages.getIt(JavaLocale.getDefault())",
+      "to": "LMSMessages.getIt(null)"
+    },
+    {
+      "name": "getInstance(Locale): the default instead",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    return LMSMessages.getIt(locale);",
+      "to": "    return LMSMessages.getIt(JavaLocale.getDefault());"
+    },
+    {
+      "name": "getIt: a new instance every time",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    if (LMSMessages.instance === null) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "getIt: the locale not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    LMSMessages.instance.setLocale(locale);\n",
+      "to": ""
+    },
+    {
+      "name": "setLocale: the locale not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    this.mCurrentLocale = locale;\n",
+      "to": ""
+    },
+    {
+      "name": "setLocale: the bundle map not looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    this.mCurrentBundleMap = deref(this.mLocales).get(locale); // (HashMap): site C23",
+      "to": "    void deref(this.mLocales).get(locale);"
+    },
+    {
+      "name": "getString: no load",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    if (this.mCurrentBundleMap === null) {\n      this.populatePropFiles();\n    }\n    return this.getFromResourceFile(string, string2);",
+      "to": "    return this.getFromResourceFile(string, string2);"
+    },
+    {
+      "name": "getString: category and key swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    return this.getFromResourceFile(string, string2);",
+      "to": "    return this.getFromResourceFile(string2, string);"
+    },
+    {
+      "name": "form 1: the value not passed",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3];",
+      "to": "    const stringArray: (string | null)[] = [];"
+    },
+    {
+      "name": "form 1: values as they are",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3];\n    return this.getString$SSASZ(string, string2, stringArray, false);",
+      "to": "    const stringArray: (string | null)[] = [string3];\n    return this.getString$SSASZ(string, string2, stringArray, true);"
+    },
+    {
+      "name": "form 2: values swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3, string4];\n    return this.getString$SSASZ(string, string2, stringArray, false);",
+      "to": "    const stringArray: (string | null)[] = [string4, string3];\n    return this.getString$SSASZ(string, string2, stringArray, false);"
+    },
+    {
+      "name": "form 2: values as they are",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3, string4];\n    return this.getString$SSASZ(string, string2, stringArray, false);",
+      "to": "    const stringArray: (string | null)[] = [string3, string4];\n    return this.getString$SSASZ(string, string2, stringArray, true);"
+    },
+    {
+      "name": "form 2 with a boolean: the boolean ignored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    return this.getString$SSASZ(string, string2, stringArray, bl);",
+      "to": "    return this.getString$SSASZ(string, string2, stringArray, false);"
+    },
+    {
+      "name": "form 2 with a boolean: the second value dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3, string4];\n    return this.getString$SSASZ(string, string2, stringArray, bl);",
+      "to": "    const stringArray: (string | null)[] = [string3];\n    return this.getString$SSASZ(string, string2, stringArray, bl);"
+    },
+    {
+      "name": "form 3: the third value dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3, string4, string5];",
+      "to": "    const stringArray: (string | null)[] = [string3, string4];"
+    },
+    {
+      "name": "form 3: values as they are",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3, string4, string5];\n    return this.getString$SSASZ(string, string2, stringArray, false);",
+      "to": "    const stringArray: (string | null)[] = [string3, string4, string5];\n    return this.getString$SSASZ(string, string2, stringArray, true);"
+    },
+    {
+      "name": "form int: the int moved",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "[string3, \"\" + n]",
+      "to": "[string3, \"\" + (n + 1)]"
+    },
+    {
+      "name": "form int: the string dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "[string3, \"\" + n]",
+      "to": "[\"\" + n]"
+    },
+    {
+      "name": "form int: values as they are",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    const stringArray: (string | null)[] = [string3, \"\" + n];\n    return this.getString$SSASZ(string, string2, stringArray, false);",
+      "to": "    const stringArray: (string | null)[] = [string3, \"\" + n];\n    return this.getString$SSASZ(string, string2, stringArray, true);"
+    },
+    {
+      "name": "array form: no load",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    let string3: string | null;\n    if (this.mCurrentBundleMap === null) {\n      this.populatePropFiles();\n    }",
+      "to": "    let string3: string | null;"
+    },
+    {
+      "name": "array form: the '!' test inverted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": " && !(string3 === \"!\" + string2 + \"!\")) {",
+      "to": " && string3 === \"!\" + string2 + \"!\") {"
+    },
+    {
+      "name": "array form: one value past the end",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "      for (let i = 0; i < deref(stringArray).length; ++i) {",
+      "to": "      for (let i = 0; i <= deref(stringArray).length; ++i) {"
+    },
+    {
+      "name": "array form: the first value skipped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "      for (let i = 0; i < deref(stringArray).length; ++i) {",
+      "to": "      for (let i = 1; i < deref(stringArray).length; ++i) {"
+    },
+    {
+      "name": "array form: the boolean inverted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        string4 = !bl ? LMSMessages.mkRegxReady(",
+      "to": "        string4 = bl ? LMSMessages.mkRegxReady("
+    },
+    {
+      "name": "array form: a null value skipped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        if (string4 === null) {\n          return \"\";\n        }",
+      "to": "        if (string4 === null) {\n          continue;\n        }"
+    },
+    {
+      "name": "array form: a null value gives null",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        if (string4 === null) {\n          return \"\";\n        }",
+      "to": "        if (string4 === null) {\n          return null;\n        }"
+    },
+    {
+      "name": "array form: 1000 chars kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        if (string4.length >= 1000) {",
+      "to": "        if (string4.length > 1000) {"
+    },
+    {
+      "name": "array form: 999 chars removed",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        if (string4.length >= 1000) {",
+      "to": "        if (string4.length >= 999) {"
+    },
+    {
+      "name": "array form: the notice changed",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "          string4 = \"[ Original value removed due to size ]\";",
+      "to": "          string4 = \"Original value removed due to size\";"
+    },
+    {
+      "name": "array form: pN off by one",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        string3 = javaReplaceAll(string3, \"p\" + (i + 1), string4);",
+      "to": "        string3 = javaReplaceAll(string3, \"p\" + i, string4);"
+    },
+    {
+      "name": "array form: the first match only",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        string3 = javaReplaceAll(string3, \"p\" + (i + 1), string4);",
+      "to": "        string3 = string3.replace(\"p\" + (i + 1), () => string4);"
+    },
+    {
+      "name": "array form: nothing put in",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        string3 = javaReplaceAll(string3, \"p\" + (i + 1), string4);",
+      "to": "        void string4;"
+    },
+    {
+      "name": "lookup: a null key not tested",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": " && string2 !== null && !(string2 === \"\") && (resourceBundle",
+      "to": " && !(string2 === \"\") && (resourceBundle"
+    },
+    {
+      "name": "lookup: an unknown category not tested",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "(resourceBundle = deref(this.mCurrentBundleMap).get(string)) !== null) {",
+      "to": "(resourceBundle = deref(this.mCurrentBundleMap).get(string)) !== undefined) {"
+    },
+    {
+      "name": "lookup: a missing key gives \"\"",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "      caught($e, \"MissingResourceException\");\n      return string2;",
+      "to": "      caught($e, \"MissingResourceException\");\n      return \"\";"
+    },
+    {
+      "name": "lookup: a missing key gives null",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "      caught($e, \"MissingResourceException\");\n      return string2;",
+      "to": "      caught($e, \"MissingResourceException\");\n      return null;"
+    },
+    {
+      "name": "lookup: nothing found gives null",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    let string3: string | null = \"\";\n    try {",
+      "to": "    let string3: string | null = null;\n    try {"
+    },
+    {
+      "name": "load: no new bundle map",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    this.mCurrentBundleMap = JavaHashMap.new$() as JavaHashMap<string | null, PropertyResourceBundle>;\n    for",
+      "to": "    for"
+    },
+    {
+      "name": "load: the map set after the bundles load",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    this.mCurrentBundleMap = JavaHashMap.new$() as JavaHashMap<string | null, PropertyResourceBundle>;\n    for (let i = 0; i < LMSMessages.BUNDLES.length; ++i) {\n      const string = deref(at(LMSMessages.BUNDLES, i));\n      const string2 = javaSubstring(string, string.lastIndexOf(\".\") + 1, string.length);\n      const resourceBundle = getBundleForLocale(string, this.mCurrentLocale);\n      this.mCurrentBundleMap.put(string2, resourceBundle);\n    }",
+      "to": "    const map = JavaHashMap.new$() as JavaHashMap<string | null, PropertyResourceBundle>;\n    for (let i = 0; i < LMSMessages.BUNDLES.length; ++i) {\n      const string = deref(at(LMSMessages.BUNDLES, i));\n      const string2 = javaSubstring(string, string.lastIndexOf(\".\") + 1, string.length);\n      const resourceBundle = getBundleForLocale(string, this.mCurrentLocale);\n      map.put(string2, resourceBundle);\n    }\n    this.mCurrentBundleMap = map;"
+    },
+    {
+      "name": "load: the last bundle not loaded",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    for (let i = 0; i < LMSMessages.BUNDLES.length; ++i) {",
+      "to": "    for (let i = 0; i < LMSMessages.BUNDLES.length - 1; ++i) {"
+    },
+    {
+      "name": "load: the '.' kept in the name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "string.lastIndexOf(\".\") + 1, string.length)",
+      "to": "string.lastIndexOf(\".\"), string.length)"
+    },
+    {
+      "name": "load: the default locale's bundles",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "getBundleForLocale(string, this.mCurrentLocale)",
+      "to": "getBundleForLocale(string, JavaLocale.getDefault())"
+    },
+    {
+      "name": "regx: '\\' not doubled",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        string = LMSMessages.replace(string, \"\\\\\", \"\\\\\\\\\");",
+      "to": "        void string;"
+    },
+    {
+      "name": "regx: '$' not escaped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "        string = LMSMessages.replace(string, \"$\", \"\\\\$\");",
+      "to": "        void string;"
+    },
+    {
+      "name": "regx: '$' escaped first",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "      if (string.indexOf(\"\\\\\") !== -1) {\n        string = LMSMessages.replace(string, \"\\\\\", \"\\\\\\\\\");\n      }\n      if (string.indexOf(\"$\") !== -1) {\n        string = LMSMessages.replace(string, \"$\", \"\\\\$\");\n      }",
+      "to": "      if (string.indexOf(\"$\") !== -1) {\n        string = LMSMessages.replace(string, \"$\", \"\\\\$\");\n      }\n      if (string.indexOf(\"\\\\\") !== -1) {\n        string = LMSMessages.replace(string, \"\\\\\", \"\\\\\\\\\");\n      }"
+    },
+    {
+      "name": "regx: null dereferenced",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "    if (string !== null) {\n      if (string.indexOf(\"\\\\\")",
+      "to": "    if (deref(string) !== null) {\n      if (string.indexOf(\"\\\\\")"
+    },
+    {
+      "name": "replace: the next search one char late",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "      n = n2 + string3.length;",
+      "to": "      n = n2 + string3.length + 1;"
+    },
+    {
+      "name": "replace: a char after the match dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSMessages.ts",
+      "from": "javaSubstring(string, n2 + string2.length, string.length)",
+      "to": "javaSubstring(string, n2 + string2.length + 1, string.length)"
+    },
+    {
+      "name": "getBundle(Locale): a null locale let through",
+      "file": "src/java/properties.ts",
+      "from": "  if (locale === null) throwJava(\"NullPointerException\");\n  return baseBundle(baseName, locale.toString());",
+      "to": "  return baseBundle(baseName, String(locale));"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "getInstance: another default locale",
+      "reason": "ADL ships only the three base bundles (the ledger's resource units), so getBundle(name, locale) gives the same base bundle for every non-null locale; which non-null locale getInstance() sets cannot change a string. Planted and run against test/lms-messages.test.ts: missed, while en_US, fr_FR and de_DE in the golden give the same strings."
+    },
+    {
+      "name": "setLocale: the bundle map always reloaded",
+      "reason": "mLocales is only a cache: a locale whose map is not found gets a new map on the next getString, filled with the same three bundle objects (properties.ts loads each base bundle once). Every string is the same; only the reload is extra. Planted and run: missed."
+    },
+    {
+      "name": "array form: null not tested",
+      "reason": "getFromResourceFile never returns null: it starts from \"\", takes a bundle's value (Properties values are never null) or, on MissingResourceException, string2, which is not null there because the lookup is only made for a non-null key. Planted and run: missed."
+    },
+    {
+      "name": "array form: the '!' test dropped",
+      "reason": "The test is true only when the lookup returns \"!\" + key + \"!\". A missing key gives the key itself, which is two chars shorter, an unknown category or empty key gives \"\", and no value of the three bundles starts with '!' (checked over all 189 entries). Planted and run: missed."
+    },
+    {
+      "name": "lookup: a null category not tested",
+      "reason": "With the test gone, a null category reaches the bundle map's get(null), which finds nothing (the map holds only the three names), so the lookup still gives \"\". Planted and run: missed (getString(null, \"tar\") in the golden is still \"\")."
+    },
+    {
+      "name": "lookup: an empty category not tested",
+      "reason": "With the test gone, \"\" reaches the bundle map's get(\"\"), which finds nothing, so the lookup still gives \"\". Planted and run: missed."
+    },
+    {
+      "name": "lookup: an empty key not tested",
+      "reason": "With the test gone, \"\" reaches ResourceBundle.getString(\"\"); none of the three bundles has an empty key, so it throws MissingResourceException, and the catch returns the key, which is \"\" again. Planted and run: missed."
+    },
+    {
+      "name": "load: not kept for the locale",
+      "reason": "As for the cache above: without the put, every setLocale finds no map and the next getString loads the same three bundles again. Planted and run: missed."
+    },
+    {
+      "name": "regx: the '\\' test dropped",
+      "reason": "replace(string, \"\\\\\", \"\\\\\\\\\") with no '\\' in the string finds nothing and returns it unchanged, so the indexOf test only skips a call that changes nothing. Planted and run: missed."
+    },
+    {
+      "name": "regx: the '$' test dropped",
+      "reason": "As for '\\': replace with no '$' in the string returns it unchanged. Planted and run: missed."
+    },
+    {
+      "name": "getBundle(Locale): the null test dropped",
+      "reason": "Without the test, locale!.toString() on null throws a JavaScript TypeError for reading a property of null, which runtime.ts (asJava) turns into the same NullPointerException with no message. Planted and run: missed (getInstance(null) then getString still throws NullPointerException)."
+    }
+  ]
+}

@@ -1,0 +1,2975 @@
+[
+ {
+  "name": "every key, the default locale",
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "I"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "T"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "C"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "GET"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "SET"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "GES"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "GLE"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "GeDi"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "COI"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "c"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CFLRNR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CFLMS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CHIL"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CNT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "COM"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LOC"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CDT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "E"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "X"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "INTR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "ID"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "OB"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "P"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "W"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "R"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LAT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "D"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LD"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LI"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LN"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LP"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "AL"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "LANG"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "DS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "AC"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "MAXTA"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "M"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "S"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "SCA"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "RW"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "MN"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "MX"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "SS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "PM"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "SPS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "ST"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "SD"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TLA"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "r"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "rv"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "comp"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "incomp"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "notatt"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "pass"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "fail"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "unk"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CDT.c"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "CDT.n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "E.a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "E.r"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "es"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "X.t"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "X.s"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "X.l"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.tf"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.c"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.f"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.lf"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.l"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.m"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.p"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.s"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TY.o"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "R.c"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "R.i"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "R.u"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "R.n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "M.b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "M.n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "M.r"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TLA.em"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TLA.cm"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TLA.enm"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "TLA.cnm"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "t"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "f"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "test"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "ill"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "less255"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "emptyCS"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "WOV"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "IlSt"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "ivd"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.c"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.p"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.ea"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.aa"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.sa"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "DA"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "STR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "N.j"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "userInteraction"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "login"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "purpose"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "testType"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "end"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "startTOC"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "purposeAPI"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "purposeDMI"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "purposeDMB"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "purposeSequence"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "purposeUInteraction"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "initChecks"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "initChecks+"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "manualTT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "autoTT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "uInteractionTT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "uiTT"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "endNormal"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "endUserInter"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "lastLeaf"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "exitPPCR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "exitXAR"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "APIt1"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "APIt2"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "DMIt1"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "DMIt2"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "DMIt3"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "DMIt4"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "DMBxAct"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "DMBx"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "TRIGExitAll"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "Choice"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "ChoiceExit"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "ContinueExitCM8"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "Exit"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "ExitCM09ba"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "SuspendCM09ca"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "Continue"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "Previous"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "OKEnd"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "HasEnded"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchCM5"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchCM10"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchCM11"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchCM16"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchOB3b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchRU13e"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchRU14a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchRU14b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchRU14c"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchRU14d"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "AutoTest"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RelaunchSX4a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "RootSX4b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "LaunchDDMb"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "ReLaunchDDMa"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "ReLaunchDDMb"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "b.continue"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "b.retry"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "b.save"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "b.abort"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "b.viewLog"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "continue.enabled"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "continue.disabled"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "previous.enabled"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "previous.disabled"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "toc.enabled"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "toc.enabled.selectable"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "toc.visible"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "ui.visible"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "click.button"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "nope"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "p1x"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "other",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     ""
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "!tar!"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     " tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands.properties",
+     "tar"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "the formatting forms",
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "a$b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "a\\b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "$1"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "\\"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "a\\$b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "a$$b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "a\\\\b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "$\\$"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "p2"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     ""
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar",
+     "T"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "V",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a$b",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\b",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "$1",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "\\",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\$b",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a$$b",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\\\b",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "$\\$",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "p2",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     null,
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "p2",
+     "p1"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "V",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "V",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a$b",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a$b",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "$1",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "$1",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "$",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "$",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "\\",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "\\",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\b",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\b",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\$b",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\$b",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "${x}",
+     "B",
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "${x}",
+     "B",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     null,
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     "$1",
+     "\\",
+     "C"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     null,
+     "B",
+     "C"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     "A",
+     "B",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     0
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     42
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     -7
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     2147483647
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "A",
+     -2147483648
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     null,
+     1
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a$b",
+     1
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "sequencingBehavior",
+     "a\\b",
+     1
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [],
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [
+      "one"
+     ],
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [
+      "1",
+      null,
+      "3"
+     ],
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [
+      "$1",
+      "2",
+      "3"
+     ],
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [
+      "a$b"
+     ],
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     null,
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "start",
+     [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "xp1y",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "p1p1",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "p1p2",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "other",
+     "title",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "title",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "other",
+     "title",
+     null,
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "missing",
+     null,
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "name": "locales",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "fr"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en"
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "(Ljava/util/Locale;)Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [
+     {
+      "ref": "fr"
+     }
+    ],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "V"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "(Ljava/util/Locale;)Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [
+     {
+      "ref": "en"
+     }
+    ],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "userinterface",
+     "toc.visible"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "(Ljava/util/Locale;)Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [
+     null
+    ],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "V"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "other",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "fr"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "(Ljava/util/Locale;)Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [
+     null
+    ],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "V"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "(Ljava/util/Locale;)Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [
+     null
+    ],
+    "as": "kept"
+   },
+   {
+    "call": "kept",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "call": "kept",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "kept",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "commands",
+     "tar"
+    ]
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "de",
+     "DE"
+    ],
+    "as": "de"
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSMessages",
+    "method": "getInstance",
+    "desc": "(Ljava/util/Locale;)Lorg/adl/testsuite/rte/lms/util/LMSMessages;",
+    "args": [
+     {
+      "ref": "de"
+     }
+    ],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getString",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "Instructions",
+     "title",
+     "V"
+    ]
+   }
+  ]
+ }
+]
