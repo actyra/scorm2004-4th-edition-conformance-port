@@ -1,0 +1,534 @@
+[
+  {
+    "name": "sources, logger names and messages",
+    "archive": "lms",
+    "clock": "1228694400000",
+    "steps": [
+      {
+        "new": "org.adl.util.debug.ADLSimpleFormatter",
+        "desc": "()V",
+        "args": [],
+        "as": "f"
+      },
+      {
+        "get": "f",
+        "field": "mLineSeparator"
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": "LMSInfo",
+          "sourceMethodName": "getTCHash()"
+        },
+        "as": "r0"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r0"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": "LMSInfo"
+        },
+        "as": "r1"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r1"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceMethodName": "getTCHash()"
+        },
+        "as": "r2"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r2"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r3"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r3"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": null,
+          "sourceMethodName": null
+        },
+        "as": "r4"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r4"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": "",
+          "sourceMethodName": ""
+        },
+        "as": "r5"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r5"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello"
+        },
+        "as": "r6"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r6"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": null
+        },
+        "as": "r7"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r7"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": ""
+        },
+        "as": "r8"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r8"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "hello",
+          "loggerName": "",
+          "sourceMethodName": "m"
+        },
+        "as": "r9"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r9"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "FINER",
+          "message": null,
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": "LMSInfo",
+          "sourceMethodName": "getTCHash()"
+        },
+        "as": "r10"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r10"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "FINER",
+          "message": "",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r11"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r11"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "SEVERE",
+          "message": "can't read {0} or '{1}'",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r12"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r12"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "WARNING",
+          "message": "line one\nline two\ttab éü 中",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": "a.b.C$D"
+        },
+        "as": "r13"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r13"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "every standard level",
+    "archive": "lms",
+    "clock": "1228694400000",
+    "steps": [
+      {
+        "new": "org.adl.util.debug.ADLSimpleFormatter",
+        "desc": "()V",
+        "args": [],
+        "as": "f"
+      },
+      {
+        "logRecord": {
+          "level": "OFF",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r14"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r14"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "SEVERE",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r15"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r15"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "WARNING",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r16"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r16"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "INFO",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r17"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r17"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "CONFIG",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r18"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r18"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "FINE",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r19"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r19"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "FINER",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r20"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r20"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "FINEST",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r21"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r21"
+          }
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "ALL",
+          "message": "m",
+          "loggerName": "org.adl.util.debug.testsuite"
+        },
+        "as": "r22"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r22"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "a record twice, a second formatter, a null record",
+    "archive": "lms",
+    "clock": "1228694400000",
+    "steps": [
+      {
+        "new": "org.adl.util.debug.ADLSimpleFormatter",
+        "desc": "()V",
+        "args": [],
+        "as": "f"
+      },
+      {
+        "new": "org.adl.util.debug.ADLSimpleFormatter",
+        "desc": "()V",
+        "args": [],
+        "as": "g"
+      },
+      {
+        "same": [
+          "f",
+          "g"
+        ]
+      },
+      {
+        "logRecord": {
+          "level": "CONFIG",
+          "message": "again",
+          "loggerName": "org.adl.util.debug.testsuite",
+          "sourceClassName": "X",
+          "sourceMethodName": "y"
+        },
+        "as": "r"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r"
+          }
+        ]
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r"
+          }
+        ]
+      },
+      {
+        "call": "g",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          {
+            "ref": "r"
+          }
+        ]
+      },
+      {
+        "get": "g",
+        "field": "mLineSeparator"
+      },
+      {
+        "call": "f",
+        "method": "format",
+        "desc": "(Ljava/util/logging/LogRecord;)Ljava/lang/String;",
+        "args": [
+          null
+        ]
+      }
+    ]
+  }
+]

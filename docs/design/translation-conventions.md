@@ -560,6 +560,14 @@ the Iterator an `Activity` hands out, and its scenarios make one from an ArrayLi
 Activity's list is an ArrayList). With `addTo` and the ArrayList, these are the JDK calls a scenario
 makes directly.
 
+A `logRecord` step (`{ logRecord: { level: "INFO", message: "m", loggerName?, sourceClassName?,
+sourceMethodName? }, as: "r" }`) builds `new LogRecord(Level.parse(level), message)` and calls a setter
+for each key given, recorded as `{"logRecord": true}`; it is how ADLSimpleFormatter's scenarios hand
+`format` a record. A key left out calls no setter: Java 8 then infers the source lazily from the first
+frame after a `java.util.logging.Logger` frame, and a record built by the script has none, so the source
+stays null on both sides. The constructor reads the clock (the record's millis), so such a scenario pins
+one. Parameters are not offered: no ADL call logs any.
+
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the
 element by its runtime type, as a returned `Object` would be, and can name it for later calls

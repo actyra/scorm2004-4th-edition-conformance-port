@@ -14,6 +14,7 @@
  * at Level.ALL), so both sides record everything the code logs, whatever the configuration prints.
  */
 import { parseProperties } from "./properties.ts";
+import { deref } from "./runtime.ts";
 
 export class Level {
   static readonly OFF = new Level("OFF", 2147483647);
@@ -65,13 +66,36 @@ export function sourceOf(cls: string): (method: string) => SourceRef {
 }
 
 export class LogRecord {
-  readonly loggerName: string;
+  static readonly $javaName: string = "java.util.logging.LogRecord";
+  loggerName: string | null;
   readonly level: Level;
-  readonly sourceClassName: string | null;
-  readonly sourceMethodName: string | null;
+  sourceClassName: string | null;
+  sourceMethodName: string | null;
   readonly message: string | null;
-  readonly parameters: readonly string[] | null;
-  constructor(loggerName: string, level: Level, sourceClassName: string | null, sourceMethodName: string | null, message: string | null, parameters: readonly string[] | null) {
+  parameters: readonly string[] | null;
+  /**
+   * new LogRecord(Level, String): no logger name, source or parameters. Java 8 checks the level first
+   * (level.getClass(): NullPointerException for a null one). Its getSourceClassName and
+   * getSourceMethodName infer a caller lazily, from the first frame after a java.util.logging.Logger frame,
+   * until a setter runs; a record built directly and handed to a formatter has no Logger frame below it, so
+   * it infers none and both stay null, as here. The harness's logRecord step builds records this way.
+   */
+  static new$OS(level: Level | null, msg: string | null): LogRecord {
+    return new LogRecord(null, deref(level), null, null, msg, null);
+  }
+  setLoggerName(name: string | null): void {
+    this.loggerName = name;
+  }
+  setSourceClassName(name: string | null): void {
+    this.sourceClassName = name;
+  }
+  setSourceMethodName(name: string | null): void {
+    this.sourceMethodName = name;
+  }
+  setParameters(parameters: readonly string[] | null): void {
+    this.parameters = parameters;
+  }
+  constructor(loggerName: string | null, level: Level, sourceClassName: string | null, sourceMethodName: string | null, message: string | null, parameters: readonly string[] | null) {
     this.loggerName = loggerName;
     this.level = level;
     this.sourceClassName = sourceClassName;
@@ -79,7 +103,7 @@ export class LogRecord {
     this.message = message;
     this.parameters = parameters;
   }
-  getLoggerName(): string {
+  getLoggerName(): string | null {
     return this.loggerName;
   }
   getLevel(): Level {
@@ -101,13 +125,32 @@ export class LogRecord {
 
 export abstract class Formatter {
   abstract format(r: LogRecord): string;
-  /** Formatter.formatMessage: the message, with {n} parameters substituted when the message has any. */
-  formatMessage(r: LogRecord): string {
-    const msg = r.getMessage() ?? "";
+  /**
+   * Formatter.formatMessage, as Java 8 has it for a record with no resource bundle (Logger.getLogger(name)
+   * gives none, and ADL names none): with no parameters, the message as it is, null included (the null
+   * makes no NullPointerException: the method returns before it looks into the message). A record with
+   * parameters goes through java.text.MessageFormat, which is not ported: no ADL call logs parameters
+   * (searched decompiled/cfr for log, logp, logrb and three-argument entering/exiting: every entering and
+   * exiting has two String arguments), so it is refused with a plain Error.
+   */
+  formatMessage(r: LogRecord): string | null {
+    const format = r.getMessage();
     const p = r.getParameters();
-    if (p === null || p.length === 0) return msg;
-    if (!/\{[0-3]/.test(msg)) return msg;
-    return msg.replace(/\{(\d+)\}/g, (all, n: string) => (Number(n) < p.length ? p[Number(n)] : all));
+    if (p === null || p.length === 0) return format;
+    throw new Error("Formatter.formatMessage of a record with parameters (java.text.MessageFormat) is not supported by the port");
+  }
+}
+
+/**
+ * java.util.logging.SimpleFormatter, as a superclass: ADLSimpleFormatter extends it and overrides format.
+ * Its own format (a timestamped two-line layout from the jdk.system.logger format property) is not ported;
+ * LogConfig sets it on a handler only when adllog.properties asks for timestamps, which the carried file
+ * does not.
+ */
+export class SimpleFormatter extends Formatter {
+  static readonly $javaName: string = "java.util.logging.SimpleFormatter";
+  format(_r: LogRecord): string {
+    throw new Error("SimpleFormatter.format is not supported by the port");
   }
 }
 

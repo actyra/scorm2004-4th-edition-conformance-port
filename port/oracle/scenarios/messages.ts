@@ -34,6 +34,8 @@ export interface Step {
   addTo?: string;
   /** iterator() of the java.util.List the ref holds, kept undrained for a later step (oracle/call-oracle.js header). */
   iterate?: string;
+  /** A new java.util.logging.LogRecord, the setters called for the keys given (oracle/call-oracle.js header). */
+  logRecord?: { level: string; message: string | null; loggerName?: string | null; sourceClassName?: string | null; sourceMethodName?: string | null };
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */

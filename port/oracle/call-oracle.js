@@ -43,6 +43,12 @@
  *   { iterate: "l", as: "it" }   iterator() of the java.util.List the ref holds (any other ref is a harness
  *        error), kept as it is for a later step to pass on (LMSParser takes the Iterator an Activity hands
  *        out); recorded as {"iterate": true}, not drained as an Iterator a step yields is
+ *   { logRecord: { level: "INFO", message: "<text>" | null, loggerName?, sourceClassName?,
+ *        sourceMethodName? }, as: "r" }   new java.util.logging.LogRecord(Level.parse(level), message), then
+ *        setLoggerName, setSourceClassName and setSourceMethodName for each key given (a string or null; a
+ *        key left out calls no setter, so the source stays uninferred: built here, with no Logger frame on
+ *        the stack, getSourceClassName and getSourceMethodName give null). The level is one of the nine
+ *        standard names; parameters are not offered (no ADL record has any). Recorded as {"logRecord": true}
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
  * elements are read with element steps. An Enumeration or an Iterator a step yields is drained and recorded
  * as {"enumeration": [items]} or {"iterator": [items]}, each item recorded like any value; a later step
@@ -287,6 +293,7 @@ function stepDescriptor(s, refs) {
   if (s.writeTo !== undefined) return "V";
   if (s.addTo !== undefined) return "Z";
   if (s.iterate !== undefined) return "Ljava/util/Iterator;";
+  if (s.logRecord !== undefined) return "Ljava/util/logging/LogRecord;";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
@@ -495,6 +502,23 @@ function step(s, refs) {
     wt.flush();
     return null;
   }
+  if (s.logRecord !== undefined) {
+    var lr = s.logRecord;
+    var LEVELS = ["OFF", "SEVERE", "WARNING", "INFO", "CONFIG", "FINE", "FINER", "FINEST", "ALL"];
+    if (lr === null || typeof lr !== "object") throw new Error("logRecord step: the record must be an object");
+    Object.keys(lr).forEach(function (k) {
+      if (["level", "message", "loggerName", "sourceClassName", "sourceMethodName"].indexOf(k) < 0) throw new Error("logRecord step: unknown key " + k);
+      if (k !== "level" && lr[k] !== null && typeof lr[k] !== "string") throw new Error("logRecord step: " + k + " must be a string or null");
+    });
+    if (LEVELS.indexOf(lr.level) < 0) throw new Error("logRecord step: the level must be a standard level name");
+    if (!("message" in lr)) throw new Error("logRecord step: the message is required (a string or null)");
+    var jstr = function (x) { return x === null ? null : new JString(x); };
+    var record = new (Java.type("java.util.logging.LogRecord"))(Java.type("java.util.logging.Level").parse(lr.level), jstr(lr.message));
+    if ("loggerName" in lr) record.setLoggerName(jstr(lr.loggerName));
+    if ("sourceClassName" in lr) record.setSourceClassName(jstr(lr.sourceClassName));
+    if ("sourceMethodName" in lr) record.setSourceMethodName(jstr(lr.sourceMethodName));
+    return record;
+  }
   if (s.iterate !== undefined) {
     var itl = refs[s.iterate];
     if (itl === null || typeof itl !== "object" || !(itl instanceof Java.type("java.util.List"))) {
@@ -672,7 +696,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : retTyped(v, desc);
+      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
