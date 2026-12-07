@@ -267,8 +267,8 @@
     {
       "name": "File.separator: \"/\" (jdk-oracle:fileSeparator)",
       "file": "src/java/io.ts",
-      "from": "  separator: \"\\\\\",",
-      "to": "  separator: \"/\","
+      "from": "  static readonly separator: string = \"\\\\\";",
+      "to": "  static readonly separator: string = \"/\";"
     },
     {
       "name": "long div: zero divisor not ArithmeticException",
@@ -545,12 +545,116 @@
       "file": "src/java/math.ts",
       "from": "  return a < 0n ? BigInt.asIntN(64, -a) : a;",
       "to": "  return a < 0n ? -a : a;"
+    },
+    {
+      "name": "shim File: \"/\" not a separator",
+      "file": "src/java/io.ts",
+      "from": "      if (c === \"/\") return JavaFile.normalizeFrom(path, n, prev === \"\\\\\" ? i - 1 : i);",
+      "to": ""
+    },
+    {
+      "name": "shim File: a run of \"\\\" kept",
+      "file": "src/java/io.ts",
+      "from": "      if (c === \"\\\\\" && prev === \"\\\\\" && i > 1) return JavaFile.normalizeFrom(path, n, i - 1);",
+      "to": ""
+    },
+    {
+      "name": "shim File: a colon past the drive kept",
+      "file": "src/java/io.ts",
+      "from": "      if (c === \":\" && i > 1) return JavaFile.normalizeFrom(path, n, 0);",
+      "to": ""
+    },
+    {
+      "name": "shim File: a trailing \"\\\" kept",
+      "file": "src/java/io.ts",
+      "from": "    if (prev === \"\\\\\") return JavaFile.normalizeFrom(path, n, n - 1);",
+      "to": ""
+    },
+    {
+      "name": "shim File: no fencepost reset",
+      "file": "src/java/io.ts",
+      "from": "const off = offIn < 3 ? 0 : offIn;",
+      "to": "const off = offIn;"
+    },
+    {
+      "name": "shim File: slashes before a drive kept",
+      "file": "src/java/io.ts",
+      "from": "      while (src < len && isSlash(path[src])) src++;\n      if (len - src >= 2",
+      "to": "      if (len - src >= 2"
+    },
+    {
+      "name": "shim File: a UNC name loses its first slash",
+      "file": "src/java/io.ts",
+      "from": "          src = 1;\n          sb += \"\\\\\";",
+      "to": "          src = 1;"
+    },
+    {
+      "name": "shim File: a root loses its slash",
+      "file": "src/java/io.ts",
+      "from": "if ((sn === 2 && sb[1] === \":\") || sn === 0 || (sn === 1 && isSlash(sb[0]))) sb += \"\\\\\";",
+      "to": "if (sn === 0) sb += \"\\\\\";"
+    },
+    {
+      "name": "shim File: getName ignores the prefix",
+      "file": "src/java/io.ts",
+      "from": "    if (index < this.prefixLength) return this.path.substring(this.prefixLength);\n",
+      "to": ""
+    },
+    {
+      "name": "shim File: a null path is the empty path",
+      "file": "src/java/io.ts",
+      "from": "    if (pathname === null) throwJava(\"NullPointerException\");\n    this.path = JavaFile.normalize(pathname);",
+      "to": "    this.path = JavaFile.normalize(pathname ?? \"\");"
+    },
+    {
+      "name": "shim PatternSyntaxException: index past the character",
+      "file": "src/java/regex.ts",
+      "from": "syntaxError(`Dangling meta character '${c}'`, p, i);",
+      "to": "syntaxError(`Dangling meta character '${c}'`, p, i + 1);"
+    },
+    {
+      "name": "shim PatternSyntaxException: \\n for the line separator",
+      "file": "src/java/regex.ts",
+      "from": "const nl = System.getProperty(\"line.separator\");",
+      "to": "const nl = \"\\n\";"
+    },
+    {
+      "name": "shim PatternSyntaxException: no caret line",
+      "file": "src/java/regex.ts",
+      "from": "p + nl + \" \".repeat(index) + \"^\"",
+      "to": "p"
+    },
+    {
+      "name": "shim PatternSyntaxException: only at the start",
+      "file": "src/java/regex.ts",
+      "from": "(i === 0 || (p[i - 1] !== \"^\" && p[i - 1] !== \"$\"))",
+      "to": "i === 0"
+    },
+    {
+      "name": "shim PatternSyntaxException: refused instead",
+      "file": "src/java/regex.ts",
+      "from": "if (c !== \"{\" && (i === 0 || (p[i - 1] !== \"^\" && p[i - 1] !== \"$\"))) syntaxError",
+      "to": "if (false) syntaxError"
+    },
+    {
+      "name": "shim Pattern.split: trailing empty strings kept",
+      "file": "src/java/regex.ts",
+      "from": "    return javaSplit(input, this.source);",
+      "to": "    return javaSplit(input, this.source, -1);"
     }
   ],
   "equivalent": [
     {
       "name": "Locale: a null language accepted (the explicit NullPointerException check removed)",
       "reason": "Without the check, a null language reaches asciiCase, whose first read of s.length on null is a JavaScript TypeError, which runtime.asJava turns into java.lang.NullPointerException with no message: the same exception the check throws, before anything else happens. Planted and run (test/jdk-shim.test.ts, the locale case with a null language): nothing fails."
+    },
+    {
+      "name": "shim File: a UNC prefix is one",
+      "reason": "A UNC prefix \"\\\\\" counted as 1 instead of 2: prefixLength is read only by getName, as \"index < prefixLength\". Every prefix but \"z:\" ends in \"\\\", so the last \"\\\" of the path is at or past the prefix's last character and getName takes the text after it with either length. The suite reaches no other File member that reads the prefix. Planted and run against jdk-oracle:fileName and filePath: missed."
+    },
+    {
+      "name": "shim File: z:\\ is a two-character prefix",
+      "reason": "A prefix \"z:\\\" counted as 2 instead of 3: prefixLength is read only by getName, as \"index < prefixLength\". Every prefix but \"z:\" ends in \"\\\", so the last \"\\\" of the path is at or past the prefix's last character and getName takes the text after it with either length. The suite reaches no other File member that reads the prefix. Planted and run against jdk-oracle:fileName and filePath: missed."
     }
   ]
 }

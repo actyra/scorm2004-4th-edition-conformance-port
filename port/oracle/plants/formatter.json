@@ -195,8 +195,8 @@
     {
       "name": "shim File.separator: \"/\"",
       "file": "src/java/io.ts",
-      "from": "  separator: \"\\\\\",",
-      "to": "  separator: \"/\","
+      "from": "  static readonly separator: string = \"\\\\\";",
+      "to": "  static readonly separator: string = \"/\";"
     },
     {
       "name": "shim Logger.entering: message \"ENTER\"",

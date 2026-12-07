@@ -19,6 +19,7 @@ import { PropertyResourceBundle, parseProperties } from "../src/java/properties.
 import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
 import { JavaByteInputStream, JavaDataInputStream, JavaFile } from "../src/java/io.ts";
+import { Pattern as JavaPattern } from "../src/java/regex.ts";
 import { JavaGregorianCalendar } from "../src/java/calendar.ts";
 import { javaMathAbsLong, javaMathLog } from "../src/java/math.ts";
 import { JavaArrays, JavaHashMap } from "../src/java/collections.ts";
@@ -168,6 +169,16 @@ function run(c: JdkCase): unknown {
     case "floor": return doubleBits(Math.floor(fromBits(c.x)));
     case "round": return javaRound(fromBits(c.x)).toString();
     case "vector": return vectorOps(c.ops);
+    case "fileName": return new JavaFile(c.path).getName();
+    case "filePath": return new JavaFile(c.path).getPath();
+    case "lmsLinkName": {
+      const name = new JavaFile(c.path).getName();
+      let out = name;
+      for (const piece of JavaPattern.compile(c.p).split(name)) out = javaReplaceAll(out, piece, "");
+      return out;
+    }
+    case "patternSplit": return JavaPattern.compile(c.p).split(c.s);
+    case "patternCompile": return JavaPattern.compile(c.p).pattern();
     case "execMissing": {
       // The host cannot start the program (src/java/process.ts): the runner returns null.
       setHostExec(() => null);

@@ -28,7 +28,8 @@ export abstract class MessageFormatter {
   abstract formatMessage(var1: LogMessage | null): string | null;
 
   // @port java:org.adl.logging.MessageFormatter#formatMessageText(Ljava/lang/String;)Ljava/lang/String;
-  protected formatMessageText(string: string | null): string | null {
+  // Java protected, which includes package access: XMLLogMessageProcessor calls it on its formatter.
+  formatMessageText(string: string | null): string | null {
     if (deref(string).indexOf("&") !== -1) {
       if (string === "&lt;HR&gt;") {
         return string;

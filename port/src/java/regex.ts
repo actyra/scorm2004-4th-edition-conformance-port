@@ -18,6 +18,7 @@
  * subject contains a surrogate pair (see assertBmp).
  */
 import { getJavaProfile, throwJava } from "./runtime.ts";
+import { System } from "./system.ts";
 
 const LINE_TERMINATORS = "\\n\\r\\u0085\\u2028\\u2029";
 const SPACE = " \\t\\n\\x0B\\f\\r";
@@ -29,6 +30,15 @@ interface Compiled {
 }
 
 const cache = new Map<string, Compiled>();
+
+/**
+ * java.util.regex.PatternSyntaxException, as Java 8's getMessage() builds it: the description, " near index
+ * <i>", then the pattern and a caret under index i, on lines joined by the system line separator.
+ */
+function syntaxError(desc: string, p: string, index: number): never {
+  const nl = System.getProperty("line.separator");
+  throwJava("PatternSyntaxException", desc + " near index " + index + nl + p + nl + " ".repeat(index) + "^");
+}
 
 function unsupported(p: string, why: string): never {
   throw new Error(`regex construct not supported by the port (${why}) in Java pattern ${JSON.stringify(p)}`);
@@ -120,8 +130,14 @@ function translate(p: string): Compiled {
       continue;
     }
     if (c === "*" || c === "+" || c === "?" || c === "{") {
-      // Every pattern in ADL's code is a constant that compiles; a syntax error here is a port defect.
-      if (!atomPending) unsupported(p, "quantifier without an atom");
+      if (!atomPending) {
+        // Java's parser reads "*", "+" or "?" where a new term starts (the pattern's start, after "(",
+        // "(?:" or "|", or after a quantifier) as an error. With no atom pending the previous token is one
+        // of those or an unescaped "^" / "$" anchor, which Java does quantify. HTMLMessageFormatter compiles
+        // pieces of a file name, so this is reachable; jdk-oracle case "patternCompile" holds the message.
+        if (c !== "{" && (i === 0 || (p[i - 1] !== "^" && p[i - 1] !== "$"))) syntaxError(`Dangling meta character '${c}'`, p, i);
+        unsupported(p, "quantifier without an atom");
+      }
       let q = c;
       let j = i + 1;
       if (c === "{") {
@@ -219,6 +235,11 @@ export class Pattern {
 
   pattern(): string {
     return this.source;
+  }
+
+  /** Pattern.split(input): String.split(regex) is defined as this call, with limit 0; null throws NPE. */
+  split(input: string | null): string[] {
+    return javaSplit(input, this.source);
   }
 
   /** Pattern.matcher(input): Java reads input.length() here, so null throws NullPointerException now. */

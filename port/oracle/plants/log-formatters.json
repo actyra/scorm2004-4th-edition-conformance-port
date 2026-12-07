@@ -1,0 +1,808 @@
+{
+  "plants": [
+    {
+      "name": "org.adl.logging.HTMLMessageFormatter#formatMessage: equality (HTMLMessageFormatter.ts line 91)",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "    if (deref(string).indexOf(\"file:///\") === -1 && deref(string).indexOf(\"********************\") === -1 && deref(string).indexOf(\"<br\") === -1 && deref(string).indexOf(\"<BR\") === -1 && deref(string).indexOf(\"<HR\") === -1 && deref(string).indexOf(\"<hr\") === -1 && deref(string).indexOf(\"&nbsp;\") === -1) {",
+      "to": "    if (deref(string).indexOf(\"file:///\") !== -1 && deref(string).indexOf(\"********************\") === -1 && deref(string).indexOf(\"<br\") === -1 && deref(string).indexOf(\"<BR\") === -1 && deref(string).indexOf(\"<HR\") === -1 && deref(string).indexOf(\"<hr\") === -1 && deref(string).indexOf(\"&nbsp;\") === -1) {"
+    },
+    {
+      "name": "org.adl.logging.HTMLMessageFormatter#formatMessage: constant (HTMLMessageFormatter.ts line 95)",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {",
+      "to": "      case 1: {"
+    },
+    {
+      "name": "org.adl.logging.XMLLogMessageProcessor#<init>: equality (XMLLogMessageProcessor.ts line 61)",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "    this.mStylesheet = deref(string) === \"Summary\" ? LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetSummary\") : LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetDetailed\");",
+      "to": "    this.mStylesheet = deref(string) !== \"Summary\" ? LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetSummary\") : LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetDetailed\");"
+    },
+    {
+      "name": "org.adl.logging.XMLLogMessageProcessor#formatMessage: equality (XMLLogMessageProcessor.ts line 80)",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "    if (deref(logMessage).getMessageType() === 18) {",
+      "to": "    if (deref(logMessage).getMessageType() !== 18) {"
+    },
+    {
+      "name": "org.adl.logging.XMLLogMessageProcessor#formatMessage: constant (XMLLogMessageProcessor.ts line 82)",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "        this.mRtnMsg = deref(this.mf).formatMessage(LogMessage.new$ISS(16, \"TH\", \"MD\"));",
+      "to": "        this.mRtnMsg = deref(this.mf).formatMessage(LogMessage.new$ISS(17, \"TH\", \"MD\"));"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: mInfoIcon reads warningIcon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mInfoIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.infoIcon\");",
+      "to": "this.mInfoIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.warningIcon\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: mWarningIcon reads passedIcon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mWarningIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.warningIcon\");",
+      "to": "this.mWarningIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.passedIcon\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: mPassedIcon reads failedIcon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mPassedIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.passedIcon\");",
+      "to": "this.mPassedIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.failedIcon\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: mFailedIcon reads terminateIcon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mFailedIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.failedIcon\");",
+      "to": "this.mFailedIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.terminateIcon\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: mTerminateIcon reads complianceIcon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mTerminateIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.terminateIcon\");",
+      "to": "this.mTerminateIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.complianceIcon\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: mCompIcon reads infoIcon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mCompIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.complianceIcon\");",
+      "to": "this.mCompIcon = LoggingMessages.getString$S(\"HTMLMessageFormatter.infoIcon\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: warning and error prefixes swapped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mWarnStr = LoggingMessages.getString$S(\"MessageFormatter.warningString\");",
+      "to": "this.mWarnStr = LoggingMessages.getString$S(\"MessageFormatter.errorString\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: error prefix is the warning's",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mErrorStr = LoggingMessages.getString$S(\"MessageFormatter.errorString\");",
+      "to": "this.mErrorStr = LoggingMessages.getString$S(\"MessageFormatter.warningString\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#<init>: no test home",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "this.mADLHome = CTSEnvironmentVariable.getCTSEnvironmentVariable();",
+      "to": "this.mADLHome = \"\";"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: the home keeps its backslashes",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "let string5: string | null = this.replace(this.mADLHome, \"\\\\\", \"/\");",
+      "to": "let string5: string | null = this.mADLHome;"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"file:///\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"file:///\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"********************\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"********************\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"<br\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"<br\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"<BR\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"<BR\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"<HR\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"<HR\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"<hr\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"<hr\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: \"&nbsp;\" does not skip the escape",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "deref(string).indexOf(\"&nbsp;\") === -1",
+      "to": "true"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: never escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      string = this.formatMessageText(string);\n    }\n    switch",
+      "to": "    }\n    switch"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: entering names formatMessage",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "entering(\"HTMLMessageFormatter\", \"formatMessage()\");",
+      "to": "entering(\"HTMLMessageFormatter\", \"formatMessage\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: exiting names formatMessage",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "exiting(\"HTMLMessageFormatter\", \"formatMessage()\");",
+      "to": "exiting(\"HTMLMessageFormatter\", \"formatMessage\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: finest text changed",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "finest(\"Formatted message is: \" + string6",
+      "to": "finest(\"Formatted message: \" + string6"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: finest source method changed",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "src(\"formatMessage\")",
+      "to": "src(\"formatMessage()\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.info\")",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.info\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");\n        }\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.info\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 1: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon)",
+      "to": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 1: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\")",
+      "to": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 1: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 1: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 1: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 1: {\n        string3 = this.mWarnStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mWarningIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 2: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon)",
+      "to": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 2: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\")",
+      "to": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 2: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 2: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 2: {\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 2: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 2: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mPassedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 3: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon)",
+      "to": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 3: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.fail\")",
+      "to": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 3: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 3: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 3: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.fail\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 3: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mFailedIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.fail\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 4: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon)",
+      "to": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 4: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.term\")",
+      "to": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 4: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 4: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 4: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.term\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 4: {\n        string3 = this.mErrorStr;\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.term\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 26: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon)",
+      "to": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 26: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.stop\")",
+      "to": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 26: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 26: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 26: {\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 26: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.stop\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 26: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mTerminateIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.stop\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 5: icon is the info icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon)",
+      "to": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mInfoIcon)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 5: label is other",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.conf\")",
+      "to": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.other\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 5: icon path not escaped",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5)",
+      "to": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", string5"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 5: no image path folder",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\")",
+      "to": "      case 5: {\n        string5 = String(string5) + \"/\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 5: the cell has no icon",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.conf\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)",
+      "to": "      case 5: {\n        string5 = String(string5) + LoggingMessages.getString$S(\"HTMLMessageFormatter.imgPath\") + String(this.mCompIcon);\n        string5 = LoggingMessages.getString$SS(\"HTMLMessageFormatter.imgElement\", this.formatMessageText(string5));\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.conf\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 1: no warning prefix",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 1: {\n        string3 = this.mWarnStr;",
+      "to": "      case 1: {\n        string3 = \"\";"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 3: no error prefix",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 3: {\n        string3 = this.mErrorStr;",
+      "to": "      case 3: {\n        string3 = \"\";"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 4: warning prefix",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 4: {\n        string3 = this.mErrorStr;",
+      "to": "      case 4: {\n        string3 = this.mWarnStr;"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: \\\\ kept",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = string;"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: \\\\ becomes \\",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"/\");",
+      "to": "      case 0: {\n        if (deref(string).indexOf(\"\\\\\\\\\") !== -1) {\n          string = this.replace(string, \"\\\\\\\\\", \"\\\\\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: type 7 goes to the default",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 7:\n",
+      "to": ""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: type 8 goes to the default",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 8:\n",
+      "to": ""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: type 22 goes to the default",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 22:\n",
+      "to": ""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: type 23 goes to the default",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 23: {\n        break;\n      }",
+      "to": "      case 99999: {\n        break;\n      }"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: type 26 falls into type 5",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "        string4 = LoggingMessages.getString$S(\"MessageFormatter.stop\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2);\n        break;",
+      "to": "        string4 = LoggingMessages.getString$S(\"MessageFormatter.stop\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2);"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 18: link text is scoLinkTxt",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 18: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.mdLinkTxt\"",
+      "to": "      case 18: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.scoLinkTxt\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 18: href keeps backslashes",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 18: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\")",
+      "to": "      case 18: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", string"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 18: the cell's first column is empty",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 18: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.mdLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 18: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.mdLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \"\", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 17: link text is cpLinkTxt",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 17: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.scoLinkTxt\"",
+      "to": "      case 17: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.cpLinkTxt\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 17: href keeps backslashes",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 17: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\")",
+      "to": "      case 17: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", string"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 17: the cell's first column is empty",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 17: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.scoLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 17: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.scoLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \"\", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 19: link text is manifestLinkTxt",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 19: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.cpLinkTxt\"",
+      "to": "      case 19: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.manifestLinkTxt\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 19: href keeps backslashes",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 19: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\")",
+      "to": "      case 19: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", string"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 19: the cell's first column is empty",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 19: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.cpLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 19: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.cpLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \"\", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 20: link text is mdLinkTxt",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 20: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.manifestLinkTxt\"",
+      "to": "      case 20: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.mdLinkTxt\""
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 20: href keeps backslashes",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 20: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\")",
+      "to": "      case 20: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", string"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 20: the cell's first column is empty",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 20: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.manifestLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 20: {\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$S(\"MessageFormatter.manifestLinkTxt\"));\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \"\", string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: the whole path, not the file name",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = deref(string7);"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: the file name after the last /",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = deref(string7).substring(deref(string7).lastIndexOf(\"/\") + 1);"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: two capitals are not a test ID",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\")",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1})-\\\\d{2}[a-z]{0,2}\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: one letter suffix only",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\")",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,1}\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: the last piece kept",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length - 1; ++i"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: the pieces removed literally",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = javaReplaceAll(string8, deref(at(stringArray, i)), \"\");",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = string8.split(deref(at(stringArray, i))).join(\"\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: only the first match of a piece removed",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = javaReplaceAll(string8, deref(at(stringArray, i)), \"\");",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = string8.replace(deref(at(stringArray, i)), \"\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: the link names the file",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = javaReplaceAll(string8, deref(at(stringArray, i)), \"\");\n        }\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$SS(\"MessageFormatter.lmsLinkTxt\", string8)",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = javaReplaceAll(string8, deref(at(stringArray, i)), \"\");\n        }\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\"), LoggingMessages.getString$SS(\"MessageFormatter.lmsLinkTxt\", string7)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 24: href keeps backslashes",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = javaReplaceAll(string8, deref(at(stringArray, i)), \"\");\n        }\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", this.replace(string, \"\\\\\", \"/\")",
+      "to": "      case 24: {\n        let string7 = string;\n        string7 = new JavaFile(string7).getName();\n        const pattern = Pattern.compile(\"([A-Z]{3})|([A-Z]{1,2})-\\\\d{2}[a-z]{0,2}\");\n        const stringArray = pattern.split(string7);\n        let string8 = string7;\n        for (let i = 0; i < stringArray.length; ++i) {\n          string8 = javaReplaceAll(string8, deref(at(stringArray, i)), \"\");\n        }\n        string2 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.ahrefElement\", string"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 15: label is sublogSubheading",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 15: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogHeading\")",
+      "to": "      case 15: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogSubheading\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 15: an icon cell",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 15: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogHeading\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 15: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogHeading\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 21: label is sublogHeading",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 21: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogSubheading\")",
+      "to": "      case 21: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogHeading\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 21: an icon cell",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 21: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogSubheading\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 21: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.sublogSubheading\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 13: label is warn",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 13: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\")",
+      "to": "      case 13: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 13: an icon cell",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 13: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 13: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 14: label is pass",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 14: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\")",
+      "to": "      case 14: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.pass\")"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 14: an icon cell",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "      case 14: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", \" \", string2)",
+      "to": "      case 14: {\n        string4 = LoggingMessages.getString$S(\"MessageFormatter.warn\");\n        string2 = LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", string4, string3, string);\n        string6 = LoggingMessages.getString$SSS(\"HTMLMessageFormatter.td\", string5, string2)"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: default: the HR test is case-insensitive",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "if (deref(string).indexOf(\"HR\") !== -1) {",
+      "to": "if (deref(string).toUpperCase().indexOf(\"HR\") !== -1) {"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: default: no hr cell",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "string6 = \"<td>\" + LoggingMessages.getString$S(\"HTMLMessageFormatter.hr\") + \"</td>\";",
+      "to": "string6 = LoggingMessages.getString$S(\"HTMLMessageFormatter.hr\");"
+    },
+    {
+      "name": "HTMLMessageFormatter#formatMessage: default: label is info",
+      "file": "src/org/adl/logging/HTMLMessageFormatter.ts",
+      "from": "LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", LoggingMessages.getString$S(\"MessageFormatter.other\"), string3, string);",
+      "to": "LoggingMessages.getString$SSSS(\"HTMLMessageFormatter.spanElement\", LoggingMessages.getString$S(\"MessageFormatter.info\"), string3, string);"
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: Summary compared ignoring case",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "deref(string) === \"Summary\"",
+      "to": "deref(string).toLowerCase() === \"summary\""
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: stylesheets swapped",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "? LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetSummary\") : LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetDetailed\")",
+      "to": "? LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetDetailed\") : LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlStylesheetSummary\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: a null name is not dereferenced",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "deref(string) === \"Summary\"",
+      "to": "string === \"Summary\""
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: no XML declaration",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LoggingMessages.getString$S(\"XMLLogMessageProcessor.xmlDeclaration\") + \"\\n\" + this.mStylesheet",
+      "to": "\"\\n\" + this.mStylesheet"
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: no stylesheet line",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "\"\\n\" + this.mStylesheet + \"\\n\"",
+      "to": "\"\\n\""
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: no root element",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LoggingMessages.getString$S(\"XMLLogMessageProcessor.openingRootElement\") + \"\\n\"",
+      "to": "\"\\n\""
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: the home not escaped",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "this.mf.formatMessageText(CTSEnvironmentVariable.getCTSEnvironmentVariable())",
+      "to": "CTSEnvironmentVariable.getCTSEnvironmentVariable()"
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: no final newline",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "CTSEnvironmentVariable.getCTSEnvironmentVariable())) + \"\\n\";",
+      "to": "CTSEnvironmentVariable.getCTSEnvironmentVariable()));"
+    },
+    {
+      "name": "XMLLogMessageProcessor#<init>: mRtnMsg starts null",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "    this.mRtnMsg = \"\";\n    this.mStylesheet = \"\";",
+      "to": "    this.mRtnMsg = null;\n    this.mStylesheet = \"\";"
+    },
+    {
+      "name": "XMLLogMessageProcessor#mLMSLinkFound starts true",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "private mLMSLinkFound: boolean = false;",
+      "to": "private mLMSLinkFound: boolean = true;"
+    },
+    {
+      "name": "XMLLogMessageProcessor#endFile: the opening element",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "getString$S(\"XMLLogMessageProcessor.closingRootElement\")",
+      "to": "getString$S(\"XMLLogMessageProcessor.openingRootElement\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#prepareFile: the stylesheet only",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "    return this.mXMLHeader;",
+      "to": "    return this.mStylesheet;"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: finest text changed",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "\"\\tmessageText is: \"",
+      "to": "\" messageText is: \""
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: finest source method changed",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "at(\"formatMessage\")",
+      "to": "at(\"formatMessage()\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: mRtnMsg not reset",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "    this.mRtnMsg = \"\";\n    if (",
+      "to": "    if ("
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the MD heading says SCO",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LogMessage.new$ISS(16, \"TH\", \"MD\")",
+      "to": "LogMessage.new$ISS(16, \"TH\", \"SCO\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: mMDLinkFound never set",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "        this.mMDLinkFound = true;\n",
+      "to": ""
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the SCO heading says LMS",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LogMessage.new$ISS(16, \"TH\", \"SCO\")",
+      "to": "LogMessage.new$ISS(16, \"TH\", \"LMS\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: mSCOLinkFound never set",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "        this.mSCOLinkFound = true;\n",
+      "to": ""
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the LMS heading says MD",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LogMessage.new$ISS(16, \"TH\", \"LMS\")",
+      "to": "LogMessage.new$ISS(16, \"TH\", \"MD\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: mLMSLinkFound never set",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "      this.mLMSLinkFound = true;\n",
+      "to": ""
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the MD heading on every metadata link",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "      if (!this.mMDLinkFound) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the SCO heading on every SCO link",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "      if (!this.mSCOLinkFound) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the LMS heading on every LMS link",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "getMessageType() === 24 && !this.mLMSLinkFound",
+      "to": "getMessageType() === 24"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the heading type is 15",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LogMessage.new$ISS(16, \"TH\", \"MD\")",
+      "to": "LogMessage.new$ISS(15, \"TH\", \"MD\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the heading's test ID",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "LogMessage.new$ISS(16, \"TH\", \"SCO\")",
+      "to": "LogMessage.new$ISS(16, \"TS\", \"SCO\")"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the heading after the message",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "return String(this.mRtnMsg) + String(deref(this.mf).formatMessage(logMessage));",
+      "to": "return String(deref(this.mf).formatMessage(logMessage)) + String(this.mRtnMsg);"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: the heading dropped",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "return String(this.mRtnMsg) + String(deref(this.mf).formatMessage(logMessage));",
+      "to": "return String(deref(this.mf).formatMessage(logMessage));"
+    },
+    {
+      "name": "XMLLogMessageProcessor#formatMessage: exiting before the work",
+      "file": "src/org/adl/logging/XMLLogMessageProcessor.ts",
+      "from": "    deref(this.mLogger).exiting(\"XMLLogMessageProcessor\", \"formatMessage\");\n    return",
+      "to": "    return"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "HTMLMessageFormatter#formatMessage case 0: the \\\\ test looks for one backslash",
+      "reason": "The test only guards replace(string, \"\\\\\\\\\", \"/\"), which changes nothing when the text holds no two backslashes in a row. Widening the test to one backslash runs that replace on texts with single backslashes only, where it finds nothing to replace; texts with two in a row pass both tests. Planted and run: missed."
+    }
+  ]
+}
