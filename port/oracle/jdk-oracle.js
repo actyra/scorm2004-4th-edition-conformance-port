@@ -34,6 +34,71 @@ var Clock = Java.type("portoracle.Clock");
 var JDate = Java.type("java.util.Date");
 var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
 var TimeZone = Java.type("java.util.TimeZone");
+var JFile = Java.type("java.io.File");
+
+/**
+ * Case fsOps: each op on a fresh temporary folder T (its canonical path), written "${T}" in paths and in the
+ * record. Ops: exists / isDirectory / mkdir / mkdirs / list / listFiles / canonical (getCanonicalPath) p; write p text (new FileOutputStream(
+ * new File(p)), write("_" + text bytes, 1, length), close); read p n (new FileInputStream(new File(p)), read(new
+ * byte[n]) until -1, or once when n is 0: the counts and the text read, then close); readClosed p (open, close,
+ * then read(byte[0]) and read(byte[4])); writeClosed p (open for write, close, then write(byte[0], 0, 0) and
+ * write(byte[1], 0, 1)). Each op records { ret } or { thr }. T is deleted after.
+ */
+function fsOps(ops) {
+  var tmp = String(Files.createTempDirectory("port-fs").toFile().getCanonicalPath());
+  var abs = function (s) { return str(s.split("${T}").join(tmp)); };
+  var rel = function (s) { return s === null ? null : String(s).split(tmp).join("${T}"); };
+  var FOS = Java.type("java.io.FileOutputStream")["(java.io.File)"];
+  var FIS = Java.type("java.io.FileInputStream")["(java.io.File)"];
+  var ascii = function (t) { return Java.to(t.split("").map(function (ch) { return ch.charCodeAt(0); }), "byte[]"); };
+  var out = ops.map(function (op) {
+    try {
+      var f = new JFile(abs(op[1]));
+      switch (op[0]) {
+        case "exists": return { ret: f.exists() };
+        case "isDirectory": return { ret: f.isDirectory() };
+        case "mkdir": return { ret: f.mkdir() };
+        case "mkdirs": return { ret: f.mkdirs() };
+        case "list": { var l = f.list(); return { ret: l === null ? null : Java.from(l).map(String) }; }
+        case "canonical": return { ret: rel(f.getCanonicalPath()) };
+        case "listFiles": { var lf = f.listFiles(); return { ret: lf === null ? null : Java.from(lf).map(function (x) { return rel(x.getPath()); }) }; }
+        case "write": { var w = new FOS(f); w.write(ascii("_" + op[2]), 1, op[2].length); w.close(); return { ret: "written" }; }
+        case "read": {
+          var r = new FIS(f);
+          var buf = new (Java.type("byte[]"))(op[2]);
+          var counts = [];
+          var text = "";
+          for (;;) {
+            var n = r.read(buf);
+            counts.push(n);
+            if (n <= 0) break;
+            for (var k = 0; k < n; k++) text += String.fromCharCode(buf[k] & 0xff);
+          }
+          r.close();
+          return { ret: { counts: counts, text: text } };
+        }
+        case "readClosed": {
+          var rc = new FIS(f);
+          rc.close();
+          var empty = rc.read(Java.to([], "byte[]"));
+          try { rc.read(Java.to([0, 0, 0, 0], "byte[]")); return { ret: ["read", empty] }; } catch (e2) { if (!(e2 instanceof Throwable)) throw e2; return { ret: [rel(e2.toString()), empty] }; }
+        }
+        case "writeClosed": {
+          var wc = new FOS(f);
+          wc.close();
+          var once = function (b, n) { try { wc.write(b, 0, n); return "written"; } catch (e3) { if (!(e3 instanceof Throwable)) throw e3; return rel(e3.toString()); } };
+          return { ret: [once(Java.to([], "byte[]"), 0), once(ascii("x"), 1)] };
+        }
+        default: throw new Error("bad fsOps op " + op[0]);
+      }
+    } catch (e) {
+      if (!(e instanceof Throwable)) throw e;
+      return { thr: rel(e.toString()) };
+    }
+  });
+  Files.walk(Paths.get(tmp)).sorted(java.util.Comparator.reverseOrder()).forEach(function (q) { Files.delete(q); });
+  return out;
+}
 
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
 function uriParts(u) {
@@ -400,6 +465,21 @@ function run(c) {
       return units(new (JString["(byte[],java.lang.String)"])(nb, str(c.cs)));
     }
     case "parseIntRadix": return Integer["parseInt(java.lang.String,int)"](str(c.s), c.radix) | 0;
+    case "fisOpen": {
+      var fis = new (Java.type("java.io.FileInputStream")["(java.io.File)"])(c.path === null ? null : new JFile(str(c.path)));
+      fis.close();
+      return "opened";
+    }
+    case "fileChild": {
+      var fc0 = new (JFile["(java.io.File,java.lang.String)"])(c.parent === null ? null : new JFile(str(c.parent)), str(c.child));
+      return [String(fc0.getPath()), fc0.getParent() === null ? null : String(fc0.getParent())];
+    }
+    case "fileParent": {
+      var fp = new JFile(str(c.path));
+      var pf = fp.getParentFile();
+      return [fp.getParent() === null ? null : String(fp.getParent()), pf === null ? null : String(pf.getPath()), pf === null || pf.getParent() === null ? null : String(pf.getParent())];
+    }
+    case "fsOps": return fsOps(c.ops);
     case "format": {
       // new SimpleDateFormat reads the clock (Calendar.getInstance): pinned, so nothing reads it unpinned.
       var keptZone = TimeZone.getDefault();
