@@ -251,6 +251,26 @@ function run(c) {
     case "compareDouble": return JDouble.compare(JDouble.longBitsToDouble(JLong.parseLong(c.a)), JDouble.longBitsToDouble(JLong.parseLong(c.b)));
     case "floor": return String(JDouble.doubleToRawLongBits(java.lang.Math.floor(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
     case "round": return String(java.lang.Long.toString(java.lang.Math.round(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
+    case "execMissing": {
+      try {
+        var p = java.lang.Runtime.getRuntime().exec(c.command);
+        p.destroy();
+        return "started";
+      } catch (e) {
+        if (!(e instanceof Throwable)) throw e;
+        return String(e.toString());
+      }
+    }
+    case "readLines": {
+      var br = new (Java.type("java.io.BufferedReader"))(new (Java.type("java.io.StringReader"))(c.text));
+      var lines = [];
+      for (var line = br.readLine(); ; line = br.readLine()) {
+        lines.push(line === null ? null : String(line));
+        if (line === null) break;
+      }
+      br.close();
+      return lines;
+    }
     case "linkedList": {
       var ll = new LinkedList();
       var llog = [];

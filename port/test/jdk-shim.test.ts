@@ -54,6 +54,7 @@ function digitCountRuns(from: number, to: number): string {
 }
 import { javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
 import type { LongOp } from "../oracle/jdk-cases.ts";
+import { JavaBufferedReader, JavaRuntime, setHostExec } from "../src/java/process.ts";
 
 type Result = { ret: unknown } | { thr: string };
 
@@ -167,6 +168,30 @@ function run(c: JdkCase): unknown {
     case "floor": return doubleBits(Math.floor(fromBits(c.x)));
     case "round": return javaRound(fromBits(c.x)).toString();
     case "vector": return vectorOps(c.ops);
+    case "execMissing": {
+      // The host cannot start the program (src/java/process.ts): the runner returns null.
+      setHostExec(() => null);
+      try {
+        JavaRuntime.getRuntime().exec(c.command);
+        return "started";
+      } catch (e) {
+        const j = asJava(e);
+        if (j === null) throw e;
+        return j.toString();
+      } finally {
+        setHostExec(null);
+      }
+    }
+    case "readLines": {
+      const br = new JavaBufferedReader({ text: c.text });
+      const lines: (string | null)[] = [];
+      for (let line = br.readLine(); ; line = br.readLine()) {
+        lines.push(line);
+        if (line === null) break;
+      }
+      br.close();
+      return lines;
+    }
     case "linkedList": {
       const ll = new JavaLinkedList<string>();
       return c.ops.map(([op, a]) => {

@@ -63,10 +63,54 @@ function main(): void {
     // returns too (Joda's PreciseDurationField.hashCode adds its DurationFieldType's identity hash). The
     // value is unspecified by Java; 1 is one the JVM itself produces. Adding the flag changed no record of
     // any earlier golden (docs/design/translation-conventions.md, "Identity hash codes").
-    run(jjs, ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
-      join(PORT, "oracle", script), "--", join(SUITE, "lib"), resolve(scenarios), raw],
-      { ...process.env, SCORM4ED_TS10ST_HOME: home });
-    const record = JSON.parse(readFileSync(raw, "utf8"));
+    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
+      join(PORT, "oracle", script), "--", join(SUITE, "lib"), scenarioFile, rawFile];
+    // The suite's two environment variables are pinned, so a golden does not depend on the recording
+    // machine (CTSEnvironmentVariable and EnvironmentVariable read them through cmd.exe):
+    // SCORM4ED_TS10ST_HOME is the test home, SCORM4ED_CTS10AT_HOME is unset. A call scenario may give
+    // "env": { NAME: value | null } to set (null: remove) variables for itself; "${HOME}" in a value is the
+    // test home. A JVM's environment is fixed when it starts, so the scenarios are run in groups, one jjs per
+    // distinct env, and their records put back in scenario order (call-oracle.js checks each scenario's env
+    // is the one its JVM has).
+    const baseEnv = (): NodeJS.ProcessEnv => {
+      // Windows names are case-insensitive: any spelling of either name already set is removed first.
+      const e: NodeJS.ProcessEnv = { ...process.env };
+      for (const k of Object.keys(e)) if (["SCORM4ED_TS10ST_HOME", "SCORM4ED_CTS10AT_HOME"].includes(k.toUpperCase())) delete e[k];
+      e.SCORM4ED_TS10ST_HOME = home;
+      return e;
+    };
+    let record: { scenarios: unknown[] };
+    if (which === "call") {
+      const all = JSON.parse(readFileSync(resolve(scenarios), "utf8")) as { env?: Record<string, string | null> }[];
+      const groups = new Map<string, number[]>();
+      all.forEach((sc, i) => {
+        const key = JSON.stringify(sc.env === undefined ? null : Object.entries(sc.env).sort());
+        groups.set(key, [...(groups.get(key) ?? []), i]);
+      });
+      const merged: unknown[] = new Array(all.length);
+      let head: Record<string, unknown> = {};
+      let g = 0;
+      for (const idx of groups.values()) {
+        const env = baseEnv();
+        for (const [k, v] of Object.entries(all[idx[0]].env ?? {})) {
+          for (const old of Object.keys(env)) if (old.toUpperCase() === k.toUpperCase()) delete env[old];
+          if (v !== null) env[k] = v.split("${HOME}").join(home);
+        }
+        const part = join(work, `scenarios-${g}.json`);
+        const partRaw = join(work, `raw-${g}.json`);
+        g++;
+        writeFileSync(part, JSON.stringify(idx.map((i) => all[i])));
+        run(jjs, jjsArgs(part, partRaw), env);
+        const r = JSON.parse(readFileSync(partRaw, "utf8")) as { scenarios: unknown[] } & Record<string, unknown>;
+        if (r.scenarios.length !== idx.length) throw new Error(`group ${g}: ${r.scenarios.length} records for ${idx.length} scenarios`);
+        idx.forEach((i, k) => (merged[i] = r.scenarios[k]));
+        head = r;
+      }
+      record = { ...head, scenarios: merged };
+    } else {
+      run(jjs, jjsArgs(resolve(scenarios), raw), baseEnv());
+      record = JSON.parse(readFileSync(raw, "utf8"));
+    }
     writeFileSync(golden, JSON.stringify(normalizeRecord(record, home)) + "\n");
     console.log("golden written to " + golden);
   } finally {

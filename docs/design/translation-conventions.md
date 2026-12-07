@@ -336,6 +336,23 @@ two boxes by reference.
 `"6"`, the default. The oracle runs Java 8 (profile `"8"`). Every site where 6 and 8 differ is listed in
 `docs/design/java-profile-sites.md` together with the decision made for it.
 
+**Host inputs.** What the original read from the machine it ran on is the host's, given to the port at a
+JDK boundary, never guessed by it. Three so far:
+
+| Input | Boundary | Host hook | Test replay |
+|---|---|---|---|
+| The default time zone | `TimeZone`'s native lookup | `setHostZone` (src/java/TimeZone.ts) | the pinned America/New_York, or the scenario's `zone` |
+| `os.name` | `System.getProperty` | `setSystemProperty("os.name", ...)` (src/java/system.ts); unset reads null | the scenario's `osName` |
+| What a command prints | `Runtime.exec(String)` | `setHostExec` (src/java/process.ts): the command string in, the decoded standard output out, or null when the program cannot be started (IOException) | test/lib/cmd-echo.ts, answering from the scenario's `env` |
+
+`CTSEnvironmentVariable` and `EnvironmentVariable` read an environment variable by running
+`cmd.exe /c echo %NAME%`. The boundary is `exec`, not the environment: the port runs the original's code,
+including its `os.name` test, its handling of `%NAME%` echoed back for an unset variable, and the
+NullPointerException when nothing is printed. It does not reproduce cmd.exe; what cmd.exe prints for a value
+with metacharacters or non-ASCII text is the host runner's to supply. The oracle runs one JVM per scenario
+environment, with both suite variables pinned (oracle/run-oracle.ts), and records the real cmd.exe; the
+replay's runner matches it on every scenario (oracle/golden/cts-env.json).
+
 ## 5. Threads, applets, the browser
 
 - ADL's writer threads (`DetailedLogWriter`, `SummaryLogWriter`) only take messages off a queue and
