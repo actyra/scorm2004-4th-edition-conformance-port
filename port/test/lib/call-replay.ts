@@ -25,6 +25,7 @@ import { MemoryFileSystem } from "./memory-fs.ts";
 const PINNED_ZONE = "America/New_York";
 import { Level, LogRecord, Logger } from "../../src/java/logging.ts";
 import { JavaAttributes } from "../../src/java/sax.ts";
+import { JavaApplet } from "../../src/java/applet.ts";
 import type { JavaIterator } from "../../src/java/collections.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
 import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
@@ -182,6 +183,9 @@ function toJavaLongExact(t: string): bigint {
 const DOUBLE_DESC = new Set(["D", "F", "Ljava/lang/Double;", "Ljava/lang/Float;"]);
 const LONG_DESC = new Set(["J", "Ljava/lang/Long;"]);
 
+/** Every applet a new step made with "as", by that name (call-oracle.js MADE_COMPONENTS). */
+const madeComponents = new WeakMap<object, string>();
+
 /** A step's value as the oracle records it (call-oracle.js retTyped): chosen by the declared type. */
 function record(v: unknown, retDesc: string): unknown {
   if (v === null || v === undefined) return null;
@@ -216,6 +220,11 @@ function record(v: unknown, retDesc: string): unknown {
   if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
   // As the oracle does: a Joda object is recorded without running its code.
   if (name.startsWith("org.joda.")) return { obj: name, str: "<joda>" };
+  // As the oracle does: an AWT component (the port models only java.applet.Applet) is recorded as <component>.
+  if (v instanceof JavaApplet) {
+    const made = madeComponents.get(v);
+    return { obj: name, str: made === undefined ? "<component>" : `<component ${made}>` };
+  }
   // As the oracle does: a class that does not override toString() prints an identity hash.
   return { obj: name, str: o.toString === Object.prototype.toString ? "<identity>" : String(v) };
 }
@@ -343,6 +352,8 @@ export function replay(scenario: Scenario): StepRecord[] {
           const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : jdkFactory!];
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
+          // As the oracle does: a component a new step made is recorded by the ref name it was made as.
+          if (v instanceof JavaApplet && s.as !== undefined) madeComponents.set(v, s.as);
         } else if (s.calls !== undefined) {
           // As the oracle does: the double's log as JSON text, emptied.
           v = jsObjectLog(refs[s.calls], s.calls);

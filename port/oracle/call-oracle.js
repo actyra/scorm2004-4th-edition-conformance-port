@@ -52,6 +52,10 @@
  *   { attributes: [["qName" | null, "value" | null], ...], as: "a" }   a new org.xml.sax.helpers.AttributesImpl with
  *        addAttribute("", qName, qName, "CDATA", value) for each pair in order, for a SAX callback's
  *        Attributes argument; recorded as {"attributes": count}
+ * A java.awt.Component a step yields (an Applet, which is a Panel) is recorded as {"obj": class, "str":
+ * "<component>"}: its toString counts components per JVM ("panel0", "panel1"). One a new step made with
+ * "as": "a1" is recorded as "<component a1>" wherever it comes back, so lookups and enumerations show
+ * which component they give.
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
  * elements are read with element steps. An Enumeration or an Iterator a step yields is drained and recorded
  * as {"enumeration": [items]} or {"iterator": [items]}, each item recorded like any value; a later step
@@ -352,6 +356,14 @@ function ret(v) {
   if (c.isArray()) return { array: java.lang.reflect.Array.getLength(v) };
   // Joda objects: recording runs none of their code (header).
   if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
+  // An AWT component (an Applet is a Panel): its toString names it with a counter per JVM ("panel0"), so
+  // it is recorded as <component>, or <component a1> when a new step made it as "a1" (header).
+  if (v instanceof java.awt.Component) {
+    for (var ci = 0; ci < MADE_COMPONENTS.length; ci++) {
+      if (MADE_COMPONENTS[ci][0] === v) return { obj: n, str: "<component " + MADE_COMPONENTS[ci][1] + ">" };
+    }
+    return { obj: n, str: "<component>" };
+  }
   // Object.toString() is "Class@<identity hash>", different on every run: recorded as <identity>.
   var own = c.getMethod("toString").getDeclaringClass() !== java.lang.Object.class;
   return { obj: n, str: own ? String(v.toString()) : "<identity>" };
@@ -372,6 +384,8 @@ function findField(c, name) {
 
 /** Every double a double step made, with its name: [object, name] pairs, for ret. */
 var MADE_DOUBLES = [];
+/** Every AWT component a new step made and named: [object, ref name] pairs, for ret. */
+var MADE_COMPONENTS = [];
 
 /** The test doubles a double step can make (header); test/lib/doubles.ts mirrors each one. */
 var DOUBLES = {
@@ -711,7 +725,8 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : retTyped(v, desc);
+      if (s.new !== undefined && s.as !== undefined && v instanceof java.awt.Component) MADE_COMPONENTS.push([v, s.as]);
+      rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;

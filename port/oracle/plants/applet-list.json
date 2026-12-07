@@ -1,0 +1,130 @@
+{
+  "plants": [
+    {
+      "name": "clinit: another logger",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "Logger.getLogger(\"org.adl.util.debug.testsuite\");",
+      "to": "Logger.getLogger(\"org.adl.util.debug\");"
+    },
+    {
+      "name": "clinit: capacity 16",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "AppletList.mApplets = new JavaHashtable<string | null, JavaApplet | null>();",
+      "to": "AppletList.mApplets = new JavaHashtable<string | null, JavaApplet | null>(16);"
+    },
+    {
+      "name": "register: no log",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mLogger).finest(\"registering Applet \" + javaValueOf(string), at(\"register\"));\n",
+      "to": ""
+    },
+    {
+      "name": "register: log at fine",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "deref(AppletList.mLogger).finest(\"registering Applet \"",
+      "to": "deref(AppletList.mLogger).fine(\"registering Applet \""
+    },
+    {
+      "name": "register: log after put",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mLogger).finest(\"registering Applet \" + javaValueOf(string), at(\"register\"));\n    deref(AppletList.mApplets).put(string, applet);",
+      "to": "    deref(AppletList.mApplets).put(string, applet);\n    deref(AppletList.mLogger).finest(\"registering Applet \" + javaValueOf(string), at(\"register\"));"
+    },
+    {
+      "name": "register: not kept",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mApplets).put(string, applet);\n",
+      "to": ""
+    },
+    {
+      "name": "register: first one kept",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mApplets).put(string, applet);",
+      "to": "    if (!deref(AppletList.mApplets).containsKey(string)) deref(AppletList.mApplets).put(string, applet);"
+    },
+    {
+      "name": "register: null applet skipped",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mApplets).put(string, applet);",
+      "to": "    if (applet !== null) deref(AppletList.mApplets).put(string, applet);"
+    },
+    {
+      "name": "remove: no log",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mLogger).finest(\"removing Applet \" + javaValueOf(string), at(\"remove\"));\n",
+      "to": ""
+    },
+    {
+      "name": "remove: logged as registering",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "\"removing Applet \"",
+      "to": "\"registering Applet \""
+    },
+    {
+      "name": "remove: nothing removed",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mApplets).remove(string);\n",
+      "to": ""
+    },
+    {
+      "name": "remove: null name skipped",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    deref(AppletList.mApplets).remove(string);",
+      "to": "    if (string !== null) deref(AppletList.mApplets).remove(string);"
+    },
+    {
+      "name": "getApplet: null name tolerated",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "javaCheckCast(deref(AppletList.mApplets).get(string), isApplet",
+      "to": "javaCheckCast(string === null ? null : deref(AppletList.mApplets).get(string), isApplet"
+    },
+    {
+      "name": "getApplet: always null",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    return applet;\n  }",
+      "to": "    return applet === null ? null : null;\n  }"
+    },
+    {
+      "name": "hasApplet: inverted",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    return deref(AppletList.mApplets).containsKey(string);",
+      "to": "    return !deref(AppletList.mApplets).containsKey(string);"
+    },
+    {
+      "name": "hasApplet: null name false",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    return deref(AppletList.mApplets).containsKey(string);",
+      "to": "    return string !== null && deref(AppletList.mApplets).containsKey(string);"
+    },
+    {
+      "name": "size: one more",
+      "file": "src/org/adl/testsuite/util/AppletList.ts",
+      "from": "    return deref(AppletList.mApplets).size();",
+      "to": "    return deref(AppletList.mApplets).size() + 1;"
+    },
+    {
+      "name": "remove: head of bucket kept",
+      "file": "src/java/Hashtable.ts",
+      "from": "        else this.table[index] = e.next;",
+      "to": "        else this.table[index] = e;"
+    },
+    {
+      "name": "remove: count kept",
+      "file": "src/java/Hashtable.ts",
+      "from": "        this.count--;\n        return e.value;",
+      "to": "        return e.value;"
+    },
+    {
+      "name": "remove: null key tolerated",
+      "file": "src/java/Hashtable.ts",
+      "from": "  remove(key: K): V | null {\n    if (key === null || key === undefined) throwJava(\"NullPointerException\");",
+      "to": "  remove(key: K): V | null {\n    if (key === null || key === undefined) return null;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "remove: returns null",
+      "reason": "Hashtable.remove's value is discarded by its only caller: AppletList.remove pops it (javap -c AppletList.remove, offset 32: pop), and ledger/jdk-surface.json lists no other ADL unit, translated or not, that references Hashtable.remove (checked 2026-12-07)."
+    }
+  ]
+}

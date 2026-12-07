@@ -499,6 +499,16 @@ of a deserialized map is not the writer's and differs between Java 6 and Java 8 
   scenarios never make it. test/monitor.test.ts checks the contract instead (the flag kept, the next
   `addMessage` waking once and after the message is queued, wakers per monitor), with
   oracle/plants/monitor.json proving that test discriminates.
+- **Applets.** `java.applet.Applet` is src/java/applet.ts's `JavaApplet`, a base class with nothing
+  visual: ADL's applets extend it and AppletList keeps instances of it. The visuals stay with the open UI
+  fidelity question, as the JSObject page host does. The original's Applet is a real `java.awt.Panel` in
+  the oracle's JVM (not headless), and its `toString()` counts panels per JVM
+  (`java.applet.Applet[panel0,0,0,0x0,invalid,layout=java.awt.FlowLayout]`, then `panel1`). No ADL code
+  turns an applet into a string (decompiled/cfr searched 2026-12-07: the `getApplet`/`getApplets` callers
+  and every string built in the five Applet subclasses), so only a recorder could see that text. Both
+  recorders write a `java.awt.Component` as `{"obj": class, "str": "<component>"}`, or `"<component a1>"`
+  for one a `new` step made as `"a1"`, so a lookup or an enumeration shows which applet it gave
+  (oracle/golden/applet-list.json). A fidelity limit of the same kind as the identity hash.
 - `SCORTETester`'s `Timer` thread (polling for Initialize until the time-out) becomes a host timer. Its
   loop body is translated as written.
 - `JSObject.getWindow(applet).call(name, args)` / `.eval(s)` becomes the page object the host provides

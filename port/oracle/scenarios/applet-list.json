@@ -1,0 +1,1203 @@
+[
+  {
+    "name": "register, look up, replace, remove",
+    "steps": [
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          "APIImplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "APIImplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "a1"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "a2"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "a3"
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "APIImplementation",
+          {
+            "ref": "a1"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          "APIImplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          "apiimplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "APIImplementation"
+        ],
+        "as": "g1"
+      },
+      {
+        "same": [
+          "g1",
+          "a1"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "apiimplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "logInterface",
+          {
+            "ref": "a2"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "LMSTestApplet",
+          {
+            "ref": "a3"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "APIImplementation"
+        ],
+        "as": "h0"
+      },
+      {
+        "same": [
+          "h0",
+          "a1"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "logInterface"
+        ],
+        "as": "h1"
+      },
+      {
+        "same": [
+          "h1",
+          "a2"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "LMSTestApplet"
+        ],
+        "as": "h2"
+      },
+      {
+        "same": [
+          "h2",
+          "a3"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "logInterface",
+          {
+            "ref": "a1"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "logInterface"
+        ],
+        "as": "r1"
+      },
+      {
+        "same": [
+          "r1",
+          "a1"
+        ]
+      },
+      {
+        "same": [
+          "r1",
+          "a2"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "logInterface"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          "logInterface"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "logInterface"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "logInterface"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "never registered"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "",
+          {
+            "ref": "a2"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          ""
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          ""
+        ],
+        "as": "e1"
+      },
+      {
+        "same": [
+          "e1",
+          "a2"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "APIImplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "LMSTestApplet"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          ""
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      }
+    ]
+  },
+  {
+    "name": "twelve names, past a rehash",
+    "steps": [
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m0"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m1"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m2"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m3"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m4"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m5"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m6"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m7"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m8"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m9"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m10"
+      },
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "m11"
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "APIImplementation",
+          {
+            "ref": "m0"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "logInterface",
+          {
+            "ref": "m1"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "LMSTestApplet",
+          {
+            "ref": "m2"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "a",
+          {
+            "ref": "m3"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "b",
+          {
+            "ref": "m4"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "c",
+          {
+            "ref": "m5"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "zz",
+          {
+            "ref": "m6"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "Aa",
+          {
+            "ref": "m7"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "BB",
+          {
+            "ref": "m8"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "",
+          {
+            "ref": "m9"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "applet10",
+          {
+            "ref": "m10"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "applet11",
+          {
+            "ref": "m11"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "APIImplementation"
+        ],
+        "as": "k0"
+      },
+      {
+        "same": [
+          "k0",
+          "m0"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "logInterface"
+        ],
+        "as": "k1"
+      },
+      {
+        "same": [
+          "k1",
+          "m1"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "LMSTestApplet"
+        ],
+        "as": "k2"
+      },
+      {
+        "same": [
+          "k2",
+          "m2"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "a"
+        ],
+        "as": "k3"
+      },
+      {
+        "same": [
+          "k3",
+          "m3"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "b"
+        ],
+        "as": "k4"
+      },
+      {
+        "same": [
+          "k4",
+          "m4"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "c"
+        ],
+        "as": "k5"
+      },
+      {
+        "same": [
+          "k5",
+          "m5"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "zz"
+        ],
+        "as": "k6"
+      },
+      {
+        "same": [
+          "k6",
+          "m6"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "Aa"
+        ],
+        "as": "k7"
+      },
+      {
+        "same": [
+          "k7",
+          "m7"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "BB"
+        ],
+        "as": "k8"
+      },
+      {
+        "same": [
+          "k8",
+          "m8"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          ""
+        ],
+        "as": "k9"
+      },
+      {
+        "same": [
+          "k9",
+          "m9"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "applet10"
+        ],
+        "as": "k10"
+      },
+      {
+        "same": [
+          "k10",
+          "m10"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          "applet11"
+        ],
+        "as": "k11"
+      },
+      {
+        "same": [
+          "k11",
+          "m11"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "applet11"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "applet10"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          ""
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "BB"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "Aa"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "zz"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "c"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "b"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "a"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "LMSTestApplet"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "logInterface"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          "APIImplementation"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      }
+    ]
+  },
+  {
+    "name": "nulls",
+    "steps": [
+      {
+        "new": "java.applet.Applet",
+        "desc": "()V",
+        "args": [],
+        "as": "a1"
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          null,
+          {
+            "ref": "a1"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "x",
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          null,
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          "x"
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "register",
+        "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+        "args": [
+          "x",
+          {
+            "ref": "a1"
+          }
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "remove",
+        "desc": "(Ljava/lang/String;)V",
+        "args": [
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplet",
+        "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+        "args": [
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "hasApplet",
+        "desc": "(Ljava/lang/String;)Z",
+        "args": [
+          null
+        ]
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "getApplets",
+        "desc": "()Ljava/util/Enumeration;",
+        "args": []
+      }
+    ]
+  },
+  {
+    "name": "the constructor",
+    "steps": [
+      {
+        "new": "org.adl.testsuite.util.AppletList",
+        "desc": "()V",
+        "args": [],
+        "as": "l"
+      },
+      {
+        "static": "org.adl.testsuite.util.AppletList",
+        "method": "size",
+        "desc": "()I",
+        "args": []
+      }
+    ]
+  }
+]
