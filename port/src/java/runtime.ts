@@ -437,6 +437,15 @@ const SPECIAL_RE = /^([+-]?)(NaN|Infinity)$/;
 const HEX_RE = /^([+-]?)0[xX]([0-9a-fA-F]*)(?:\.([0-9a-fA-F]*))?[pP]([+-]?\d+)[fFdD]?$/;
 
 /** String.trim(): strips every char <= U+0020 from both ends. */
+/**
+ * String.replace(char oldChar, char newChar): every occurrence of the one char, chars carried as one-unit
+ * strings (so a surrogate half matches alone, inside a pair too). Not a regex. The receiver is the caller's
+ * deref.
+ */
+export function javaReplaceChar(s: string, oldChar: string, newChar: string): string {
+  return s.split(oldChar).join(newChar);
+}
+
 export function javaTrim(s: string): string {
   let a = 0;
   let b = s.length;

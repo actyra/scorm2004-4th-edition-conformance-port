@@ -1,0 +1,1308 @@
+[
+ {
+  "name": "decode",
+  "steps": [
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abc",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%20b",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%41%42",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%e9",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%E9",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%c3%a9",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%4",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%zz",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%g0",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%-1",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%+1",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%2541",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%%41",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%d8",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%d8%3d",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%0",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "100%",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%7e%7E",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a+b",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%20%20",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a\ud83db",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\ude00%41",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "x😀y",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%d8\ude00",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\ud83d",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a\ud83db",
+     "UTF-16BE"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%41",
+     "UTF-16BE"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%41",
+     "utf-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%41",
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%41",
+     "nope"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%zz",
+     "nope"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "decode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a",
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "encode",
+  "steps": [
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abc",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "é",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "ÿ",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "aĀb",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "࿿",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "ሴ€",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "x😀y",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\ud83d",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\ude00",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a b%",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "é",
+     "UTF-16BE"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "é",
+     "nope"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "é",
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a",
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "escapeDirectories",
+  "steps": [
+   {
+    "new": "org.adl.validator.util.processor.URIHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/b/c"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a\\b\\c"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "/a/b"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a//b"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/b/"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/./b"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/../b"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/b/../c"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/b/../.."
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/.."
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ".."
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "../a"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "../../a"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/../../b"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "x/y/../../.."
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/../b/.."
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\\\\server\\share\\..\\f"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "/"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a/b/../c/"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "..\\a"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "escapeDirectories",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "wasRootExceeded",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the checks",
+  "steps": [
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "/"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a.htm/"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a."
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "dir\\a.htm"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "dir/a"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ".htm"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a.b.c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "dir.x/file"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "//"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "\\"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a.b."
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isValidExtension",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http:"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "https:x"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "https:"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "https"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "ftp:"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "ftp"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "ftps:"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "HTTP:x"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "file:"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http:/a"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "isURL",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "abc"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "{"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "}"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "^"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "%"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "`"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "~!@$*()"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "containsSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "{%"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a{b}c^d%e&f`g#h"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%7B"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "plain"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "^^"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "##"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "escapeSpecialCharacters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%20b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "  a  b  "
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%20%20%20b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a   b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\u0001a\u0001"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     " a "
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "﻿a﻿"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%20"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a\tb"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     " \t\n"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.URIHandler",
+    "method": "processWhitespace",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ }
+]

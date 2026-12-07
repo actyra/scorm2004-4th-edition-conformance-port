@@ -9,6 +9,8 @@
 // Run from port/: node scripts/plants-first-shims.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 const R = String.raw;
+// LinkedList.remove(int) repeats get's bounds check, so the get plants are anchored on get's first lines too.
+const GET = "  get(index: number): T {\n    const size = this.items.length;\n";
 const PH = "src/org/adl/validator/util/processor/ParameterHandler.ts";
 const SR = "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts";
 const CDL = "src/org/adl/logging/CurrentDetailedLog.ts";
@@ -223,10 +225,10 @@ const shimPlants = [
 `, ""),
   rx("class: the parent resumes inside the nested class", R`      j = sub.end;`, R`      j = sub.end - 1;`),
   rx("class: negation dropped", R`out += "[" + (cls.negated ? "^" : "") + cls.members + "]";`, R`out += "[" + cls.members + "]";`),
-  col("LinkedList.get: a negative index read", R`    if (index < 0 || index >= size) throwJava("IndexOutOfBoundsException", ` + "`Index: ${index}, Size: ${size}`" + R`);`, R`    if (index >= size) throwJava("IndexOutOfBoundsException", ` + "`Index: ${index}, Size: ${size}`" + R`);`),
-  col("LinkedList.get: a negative index fails as ArrayList's does", R`    if (index < 0 || index >= size) throwJava(`, R`    if (index < 0) throwJava("ArrayIndexOutOfBoundsException", String(index));
+  col("LinkedList.get: a negative index read", GET + R`    if (index < 0 || index >= size) throwJava("IndexOutOfBoundsException", ` + "`Index: ${index}, Size: ${size}`" + R`);`, GET + R`    if (index >= size) throwJava("IndexOutOfBoundsException", ` + "`Index: ${index}, Size: ${size}`" + R`);`),
+  col("LinkedList.get: a negative index fails as ArrayList's does", GET + R`    if (index < 0 || index >= size) throwJava(`, GET + R`    if (index < 0) throwJava("ArrayIndexOutOfBoundsException", String(index));
     if (index >= size) throwJava(`),
-  col("LinkedList.get: the last index refused", R`    if (index < 0 || index >= size) throwJava(`, R`    if (index < 0 || index >= size - 1) throwJava(`),
+  col("LinkedList.get: the last index refused", GET + R`    if (index < 0 || index >= size) throwJava(`, GET + R`    if (index < 0 || index >= size - 1) throwJava(`),
   col("LinkedList.get: counts as a change", R`    if (index < 0 || index >= size) throwJava("IndexOutOfBoundsException", ` + "`Index: ${index}, Size: ${size}`" + R`);
     return this.items[index];`, R`    if (index < 0 || index >= size) throwJava("IndexOutOfBoundsException", ` + "`Index: ${index}, Size: ${size}`" + R`);
     this.modCount++;

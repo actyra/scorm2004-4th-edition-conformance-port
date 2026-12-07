@@ -1,0 +1,166 @@
+{
+  "plants": [
+    {
+      "name": "new: no name",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "setPackageCheckerName(\"MANIFEST_AT_ROOT\");",
+      "to": "setPackageCheckerName(\"MANIFEST\");"
+    },
+    {
+      "name": "new: the root not dereferenced",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"rootDirectory\")))",
+      "to": "javaStringValueOf(CheckerStateData.getInstance().getObjectValue(\"rootDirectory\"))"
+    },
+    {
+      "name": "new: the file name not dereferenced",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"xmlFileName\")))",
+      "to": "javaStringValueOf(CheckerStateData.getInstance().getObjectValue(\"xmlFileName\"))"
+    },
+    {
+      "name": "new: a separator before the manifest's name",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "getObjectValue(\"rootDirectory\"))) + \"imsmanifest.xml\";",
+      "to": "getObjectValue(\"rootDirectory\"))) + \"\\\\imsmanifest.xml\";"
+    },
+    {
+      "name": "new: not decoded",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "    this.mIMSManifestFile$$IMSManifestAtRootChecker = URIHandler.decode(this.mIMSManifestFile$$IMSManifestAtRootChecker, \"UTF-16\");\n",
+      "to": ""
+    },
+    {
+      "name": "new: the file name read from the root",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "getObjectValue(\"xmlFileName\")",
+      "to": "getObjectValue(\"rootDirectory\")"
+    },
+    {
+      "name": "check: a null path not caught",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "    if (this.mIMSManifestFile$$IMSManifestAtRootChecker === null || this.mFileName === null) {",
+      "to": "    if (this.mFileName === null) {"
+    },
+    {
+      "name": "check: the XML error not reported",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XML\"));\n",
+      "to": ""
+    },
+    {
+      "name": "check: the XML error a warning",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "ValidatorMessage.new$IS(3, \"The error ocurred",
+      "to": "ValidatorMessage.new$IS(1, \"The error ocurred"
+    },
+    {
+      "name": "check: the XML error passes",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).setPackageCheckerPassed(false);\n      deref(this.mResult).setTestStopped(true);\n      return this.mResult;",
+      "to": "      deref(this.mResult).setTestStopped(true);\n      return this.mResult;"
+    },
+    {
+      "name": "check: the XML error does not stop",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).setTestStopped(true);\n      return this.mResult;",
+      "to": "      return this.mResult;"
+    },
+    {
+      "name": "check: skipped not cleared",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "    deref(this.mResult).setCheckerSkipped(false);\n",
+      "to": ""
+    },
+    {
+      "name": "check: imsmanifest.xml in any case",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "!(this.mFileName === \"imsmanifest.xml\")",
+      "to": "!(javaToLowerCase(this.mFileName) === \"imsmanifest.xml\")"
+    },
+    {
+      "name": "check: a .zip in upper case not seen",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "javaToLowerCase(this.mFileName).indexOf(\".zip\") === -1",
+      "to": "this.mFileName.indexOf(\".zip\") === -1"
+    },
+    {
+      "name": "check: every other name passes",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "!(this.mFileName === \"imsmanifest.xml\") && javaToLowerCase",
+      "to": "false && javaToLowerCase"
+    },
+    {
+      "name": "check: a .zip anywhere is no zip",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "javaToLowerCase(this.mFileName).indexOf(\".zip\") === -1",
+      "to": "!javaToLowerCase(this.mFileName).endsWith(\".zip\")"
+    },
+    {
+      "name": "check: the name warning not reported",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).addPackageCheckerMessage(ValidatorMessage.new$IS(1, string));\n",
+      "to": ""
+    },
+    {
+      "name": "check: the name warning a failure",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "ValidatorMessage.new$IS(1, string)",
+      "to": "ValidatorMessage.new$IS(3, string)"
+    },
+    {
+      "name": "check: existence inverted",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "    if (file.exists()) {",
+      "to": "    if (!file.exists()) {"
+    },
+    {
+      "name": "check: found does not set passed",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).setPackageCheckerPassed(true);\n",
+      "to": ""
+    },
+    {
+      "name": "check: found does not clear stopped",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).setTestStopped(false);\n    } else {",
+      "to": "    } else {"
+    },
+    {
+      "name": "check: missing passes",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "    } else {\n      deref(this.mResult).setPackageCheckerPassed(false);",
+      "to": "    } else {"
+    },
+    {
+      "name": "check: missing does not stop",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).setTestStopped(true);\n      string = \"The imsmanifest.xml",
+      "to": "      string = \"The imsmanifest.xml"
+    },
+    {
+      "name": "check: missing not in the overall status",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).addOverallStatusMessage(ValidatorMessage.new$IS(3, string));\n",
+      "to": ""
+    },
+    {
+      "name": "check: missing not in the checker's messages",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).addPackageCheckerMessage(ValidatorMessage.new$IS(3, string));\n",
+      "to": ""
+    },
+    {
+      "name": "check: missing a warning",
+      "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+      "from": "      deref(this.mResult).addPackageCheckerMessage(ValidatorMessage.new$IS(3, string));",
+      "to": "      deref(this.mResult).addPackageCheckerMessage(ValidatorMessage.new$IS(1, string));"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "check: a null file name not caught",
+      "reason": "mFileName is set only in the constructor, to the toString() of the stored value, which is never null (an unset value fails the constructor with NullPointerException first), and the field is private. Planted and run against test/ims-manifest-at-root-checker.test.ts: missed."
+    }
+  ]
+}

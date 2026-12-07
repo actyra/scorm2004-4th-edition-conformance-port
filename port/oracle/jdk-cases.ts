@@ -61,6 +61,8 @@ export type JdkCase =
   | { fn: "split"; s: string | null; re: string; limit?: number }
   | { fn: "replaceAll"; s: string | null; re: string; rep: string | null }
   | { fn: "replaceFirst"; s: string | null; re: string; rep: string | null }
+  /** String.replace(char, char), each char given as a one-unit string; a null receiver is NullPointerException. */
+  | { fn: "replaceChar"; s: string | null; from: string; to: string }
   | { fn: "matches"; s: string | null; re: string }
   | { fn: "hashtable"; cap?: number; ops: (["put", string | number, string] | ["remove", string | number])[] }
   | { fn: "properties"; text: string }
@@ -247,6 +249,16 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "replaceFirst", s: "a p1 b p1", re: "p1", rep };
   }
   yield { fn: "replaceAll", s: "a p1 b", re: "p1", rep: null };
+  // String.replace(char, char) (URIHandler.escapeDirectories turns File.separatorChar into '/'): no
+  // occurrence, one, several, adjacent, at both ends, the whole string, old equal to new, the empty string,
+  // a regex metacharacter (replace is not a regex), and a surrogate half alone and inside a pair.
+  for (const [s, from, to] of [
+    ["abc", "\\", "/"], ["a\\b", "\\", "/"], ["\\a\\\\b\\", "\\", "/"], ["\\\\\\", "\\", "/"], ["a/b", "/", "/"],
+    ["", "\\", "/"], ["a.b.c", ".", "-"], ["a$b", "$", "\\"], ["x😀\ud83dy", "\ud83d", "?"], ["aAa", "a", "b"],
+  ] as [string, string, string][]) {
+    yield { fn: "replaceChar", s, from, to };
+  }
+  yield { fn: "replaceChar", s: null, from: "\\", to: "/" };
 
   // Hashtable enumeration order: ADL's keys (data model names, applet names, error codes) and growth.
   const words = ["cmi", "adl", "nav", "APIImplementation", "logInterface", "SCO", "LMS", "Manifest"];
@@ -775,6 +787,23 @@ function* linkedListIteratorCases(): Generator<JdkCase> {
     [["add", "a"], ["add", "b"], ["get", "0"], ["get", "1"], ["get", "2"], ["get", "-1"], ["get", "2147483647"], ["get", "-2147483648"]],
     [["null"], ["self"], ["add", "c"], ["get", "0"], ["get", "2"], ["removeFirst"], ["get", "0"], ["get", "2"]],
     [["add", "a"], ["it"], ["get", "0"], ["hasNext"], ["next"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "linkedList", ops };
+  }
+  // remove(int) (URIHandler.escapeDirectories drops ".." and the name before it): an empty list, -1, size()
+  // and the int range's ends (checkElementIndex, nothing removed), the first, the last and a middle element
+  // (the rest move down, as get and str show), a null element and the list itself returned; a remove is a
+  // structural change, so an iterator made before it throws at next() (hasNext reads the new size), and a
+  // failed remove is not one.
+  for (const ops of [
+    [["remove", "0"], ["remove", "-1"], ["size"]],
+    [["add", "a"], ["add", "b"], ["add", "c"], ["add", "d"], ["remove", "4"], ["remove", "-1"], ["remove", "2147483647"], ["remove", "-2147483648"], ["size"], ["str"]],
+    [["add", "a"], ["add", "b"], ["add", "c"], ["add", "d"], ["remove", "0"], ["str"], ["remove", "2"], ["str"], ["remove", "0"], ["get", "0"], ["size"], ["remove", "0"], ["size"], ["remove", "0"]],
+    [["add", "a"], ["add", "b"], ["add", "c"], ["remove", "1"], ["get", "1"], ["str"]],
+    [["null"], ["self"], ["add", "c"], ["remove", "0"], ["remove", "0"], ["str"]],
+    [["add", "a"], ["add", "b"], ["it"], ["remove", "1"], ["hasNext"], ["next"]],
+    [["add", "a"], ["add", "b"], ["it"], ["next"], ["remove", "0"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["remove", "1"], ["hasNext"], ["next"], ["hasNext"]],
   ] as [string, ...string[]][][]) {
     yield { fn: "linkedList", ops };
   }

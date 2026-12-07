@@ -152,6 +152,7 @@ var M = {
   toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
   getBytes: m("getBytes", [STR]), lastIndexOf: m("lastIndexOf", [STR]),
   concat: m("concat", [STR]), regionMatches: m("regionMatches", [Java.type("boolean").class, INT, STR, INT, INT]), hashCode: m("hashCode", []),
+  replaceChar: m("replace", [Java.type("char").class, Java.type("char").class]),
 };
 var Character = Java.type("java.lang.Character");
 
@@ -256,6 +257,7 @@ function run(c) {
     }
     case "replaceAll": return js(call(M.replaceAll, recv(c.s), c.re, str(c.rep)));
     case "replaceFirst": return js(call(M.replaceFirst, recv(c.s), c.re, str(c.rep)));
+    case "replaceChar": return js(call(M.replaceChar, recv(c.s), Character["valueOf(char)"](c.from), Character["valueOf(char)"](c.to)));
     case "matches": return Pattern.compile(c.re).matcher(str(c.s)).matches();
     case "hashtable": {
       var h = c.cap === undefined ? new Hashtable() : new Hashtable(c.cap | 0);
@@ -461,6 +463,8 @@ function run(c) {
             case "null": r = ll.add(null); break;
             case "self": r = ll.add(ll); break;
             case "get": r = ll.get(parseInt(op[1], 10)); break;
+            // remove(int), not remove(Object): chosen by signature, as a JavaScript number could box.
+            case "remove": r = ll["remove(int)"](parseInt(op[1], 10)); break;
             default: throw new Error("bad linkedList op " + op[0]);
           }
           llog.push({ ret: js(r) });
