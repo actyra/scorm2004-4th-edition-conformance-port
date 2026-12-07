@@ -1,0 +1,35 @@
+{
+  "plants": [
+    {
+      "name": "closeFile: IOException reported as an Exception",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (isJava($e, \"IOException\")) {\n        deref(this.mLogger).severe(\"IOException occurred in LmsDetailedLogWriter.closeFile():\" + e, at(\"closeFile\"));",
+      "to": "      if (false) {\n        deref(this.mLogger).severe(\"IOException occurred in LmsDetailedLogWriter.closeFile():\" + e, at(\"closeFile\"));"
+    },
+    {
+      "name": "closeFile: IOException not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in LmsDetailedLogWriter.closeFile():\" + e);\n",
+      "to": ""
+    },
+    {
+      "name": "run: inner IOException's trace not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "+ this.mCurrentLogWriter);\n              e.printStackTrace();\n            } else {",
+      "to": "+ this.mCurrentLogWriter);\n            } else {"
+    },
+    {
+      "name": "run: inner Exception's trace not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "+ this.mCurrentLogWriter);\n              e.printStackTrace();\n            }\n          }\n        }",
+      "to": "+ this.mCurrentLogWriter);\n            }\n          }\n        }"
+    },
+    {
+      "name": "run: outer catch's trace not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception in LmsDetailedLogWriter.run() outer catch:\" + e);\n        e.printStackTrace();",
+      "to": "        System.out.println(\"Exception in LmsDetailedLogWriter.run() outer catch:\" + e);"
+    }
+  ],
+  "equivalent": []
+}

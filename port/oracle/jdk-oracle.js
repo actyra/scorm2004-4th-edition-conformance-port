@@ -439,6 +439,10 @@ function run(c) {
       br.close();
       return lines;
     }
+    case "arrayString": {
+      var arr = c.length === null ? null : java.lang.reflect.Array.newInstance(Java.type(c.cls).class, c.length | 0);
+      return String(java.util.Objects.toString(arr));
+    }
     case "linkedList": {
       var ll = new LinkedList();
       var lit = null;

@@ -577,6 +577,17 @@ export function javaStringValueOf(o: unknown): string {
   return name + "@" + (javaObjectHashCode(o) >>> 0).toString(16);
 }
 
+/**
+ * String.valueOf(Object) for an array whose elements are objects of the class named: "null" for null,
+ * otherwise Object.toString(), as arrays do not override it: the array class's name ("[L", the element
+ * class, ";"), "@" and the identity hash in hex (jdk-oracle case "arrayString"). LmsDetailedLogWriter.run()
+ * puts its OutputStreamWriter[] through string conversion this way.
+ */
+export function javaObjectArrayStringValueOf(a: readonly unknown[] | null, elementClass: string): string {
+  if (a === null) return "null";
+  return "[L" + elementClass + ";@" + (JAVA_IDENTITY_HASH >>> 0).toString(16);
+}
+
 /** Java equals(): String/number by value, objects through their own equals() when they define one. */
 export function javaEquals(a: unknown, b: unknown): boolean {
   if (a === null || a === undefined) return b === null || b === undefined;

@@ -127,6 +127,12 @@ export class Messages {
   `super.init$...` call, never through dispatch. The subclass declares the parameter as the union of both
   types and narrows it with `as` where it is used, and its header says so. A `super.init$OO(...)` call in
   the subclass still reaches the superclass's body.
+  A subclass also inherits its superclass's static `new$` factories, including ones for constructors it
+  does not have in Java (LmsDetailedLogWriter has no `new$()` or `new$O`, but DetailedLogWriter's are
+  reachable as `LmsDetailedLogWriter.new$()` and build a plain DetailedLogWriter). No translated code
+  calls them. A call scenario that named such a constructor would be refused by the JVM when it is
+  recorded, and the replay's object would then differ from the golden, so the mistake shows up as a
+  failed replay rather than passing unnoticed.
 - **Static initializers** (`<clinit>`) become one `static $clinit(): void` that assigns the static fields
   in source order (static fields are declared with Java defaults). The module ends with
   `registerClass(C)` (src/java/classes.ts), which runs `$clinit` once and records the class under its

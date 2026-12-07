@@ -1535,6 +1535,30 @@
       "file": "src/java/collections.ts",
       "from": "      parts.push(self ? \"(this Collection)\" : javaStringValueOf(e));",
       "to": "      parts.push(self ? \"(this Collection)\" : e === null ? \"\" : javaStringValueOf(e));"
+    },
+    {
+      "name": "array string: no identity hash",
+      "file": "src/java/runtime.ts",
+      "from": "  return \"[L\" + elementClass + \";@\" + (JAVA_IDENTITY_HASH >>> 0).toString(16);",
+      "to": "  return \"[L\" + elementClass + \";\";"
+    },
+    {
+      "name": "array string: null not named",
+      "file": "src/java/runtime.ts",
+      "from": "  if (a === null) return \"null\";\n  return \"[L\" + elementClass",
+      "to": "  return \"[L\" + elementClass"
+    },
+    {
+      "name": "array string: no L prefix",
+      "file": "src/java/runtime.ts",
+      "from": "  return \"[L\" + elementClass + \";@\"",
+      "to": "  return \"[\" + elementClass + \";@\""
+    },
+    {
+      "name": "array string: hash in decimal",
+      "file": "src/java/runtime.ts",
+      "from": "\";@\" + (JAVA_IDENTITY_HASH >>> 0).toString(16);",
+      "to": "\";@\" + String(JAVA_IDENTITY_HASH + 15);"
     }
   ],
   "equivalent": [
