@@ -1,0 +1,41 @@
+{
+  "plants": [
+    {
+      "name": "zone read at format, not kept",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    const local = new Date(Number(millis) + this.zone.getOffset(millis));",
+      "to": "    const local = new Date(Number(millis) + JavaTimeZone.getDefault().getOffset(millis));"
+    },
+    {
+      "name": "month names allowed",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "      if (!LETTERS.includes(c) || (c === \"M\" && n >= 3)) {",
+      "to": "      if (!LETTERS.includes(c)) {"
+    },
+    {
+      "name": "quotes copied",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "      if (c === \"'\") throw new Error(`SimpleDateFormat: quoted text in \"${pattern}\" is not supported by the port`);\n",
+      "to": ""
+    },
+    {
+      "name": "getOffset: no range check",
+      "file": "src/java/TimeZone.ts",
+      "from": "    if (date < BigInt(ZONE_RANGE_START) || date >= BigInt(ZONE_RANGE_END)) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "getOffset: the end of the range included",
+      "file": "src/java/TimeZone.ts",
+      "from": "date >= BigInt(ZONE_RANGE_END)) {",
+      "to": "date > BigInt(ZONE_RANGE_END)) {"
+    },
+    {
+      "name": "getOffset: an unknown zone is UTC",
+      "file": "src/java/TimeZone.ts",
+      "from": "    if (segs === undefined) throw new Error(`TimeZone.getOffset is not supported by the port for ${this.id}: its offsets are not carried (src/java/ZoneOffsets.ts)`);",
+      "to": "    if (segs === undefined) return 0;"
+    }
+  ],
+  "equivalent": []
+}

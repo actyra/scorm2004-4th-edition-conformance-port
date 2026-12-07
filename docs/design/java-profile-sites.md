@@ -67,6 +67,11 @@ only `URISyntaxException`. The port reproduces that, and the `validators` scenar
   4.0 data files under Java 6's own generation rules (`GenerateCharacterData`), with no Java 6 runtime to
   check the result against. Until then, profile 6 differs from real Java 6 only for characters assigned
   or re-mapped after Unicode 4.0.
+- **Zone offsets, Java 8's in both profiles.** SimpleDateFormat (LogFileGenerator's and LmsLogger's log
+  stamps) formats in the default zone with offsets from src/java/ZoneOffsets.ts, generated from Java 8's
+  TimeZone (oracle/jdk-zone-rules.js). A Java 6 runtime carries older tz data, so for a zone whose rules
+  changed after that data was released it can stamp a different local time (not checked: no Java 6 runtime
+  here), which shows in a log file's name and folder. Not a numbered site: no Java 6 data is carried to differ.
 - **Final sigma beside a supplementary character (Java 8 too).** `String.toLowerCase` asks a word
   `BreakIterator` whether a capital sigma ends a word. JDK 8u's `isBoundary(i)` is
   `following(i - 1) == i`; when `i - 1` is the low half of a surrogate pair, its backward state table

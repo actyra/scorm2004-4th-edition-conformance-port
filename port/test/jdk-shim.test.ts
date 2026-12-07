@@ -22,6 +22,8 @@ import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
 import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
 import { javaDigitRadix, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { JavaDate, setHostClock } from "../src/java/Date.ts";
+import { JavaSimpleDateFormat } from "../src/java/SimpleDateFormat.ts";
+import { JavaTimeZone, setHostZone } from "../src/java/TimeZone.ts";
 import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
 import type { JavaOutputStream } from "../src/java/io.ts";
 import { MemoryFileSystem } from "./lib/memory-fs.ts";
@@ -307,6 +309,19 @@ function run(c: JdkCase): unknown {
     }
     case "newString": return units(javaNewString(c.bytes === null ? null : c.bytes.map((b) => (b > 127 ? b - 256 : b)), c.cs));
     case "parseIntRadix": return parseJavaIntRadix(c.s, c.radix);
+    case "format": {
+      setHostZone(c.zone);
+      JavaTimeZone.setDefault(null);
+      const prop = JavaSystem.getProperty("user.timezone");
+      setSystemProperty("user.timezone", c.zone);
+      try {
+        return JavaSimpleDateFormat.new$S(c.pattern).format(c.ms === null ? null : JavaDate.new$J(BigInt(c.ms)));
+      } finally {
+        setSystemProperty("user.timezone", prop);
+        JavaTimeZone.setDefault(null);
+        setHostZone(null);
+      }
+    }
     case "clock": {
       if (c.read === "long") return String(JavaDate.new$J(BigInt(c.ms)).getTime());
       setHostClock(() => BigInt(c.ms));

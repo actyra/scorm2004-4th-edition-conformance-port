@@ -32,6 +32,8 @@ var LongOps = Java.type("portoracle.LongOps");
 var MathOps = Java.type("portoracle.MathOps");
 var Clock = Java.type("portoracle.Clock");
 var JDate = Java.type("java.util.Date");
+var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
+var TimeZone = Java.type("java.util.TimeZone");
 
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
 function uriParts(u) {
@@ -398,6 +400,21 @@ function run(c) {
       return units(new (JString["(byte[],java.lang.String)"])(nb, str(c.cs)));
     }
     case "parseIntRadix": return Integer["parseInt(java.lang.String,int)"](str(c.s), c.radix) | 0;
+    case "format": {
+      // new SimpleDateFormat reads the clock (Calendar.getInstance): pinned, so nothing reads it unpinned.
+      var keptZone = TimeZone.getDefault();
+      TimeZone.setDefault(TimeZone.getTimeZone(c.zone));
+      if (String(TimeZone.getDefault().getID()) !== c.zone) throw new Error("format: zone " + c.zone + " is not this runtime's");
+      System.setProperty(Clock.PROPERTY, "0");
+      try {
+        var sdf = new SimpleDateFormat(str(c.pattern));
+        // DateFormat.format(Date), the overload ADL calls: plain format(null) would pick Format.format(Object).
+        return String(sdf["format(java.util.Date)"](c.ms === null ? null : new JDate(JLong.parseLong(c.ms))));
+      } finally {
+        System.clearProperty(Clock.PROPERTY);
+        TimeZone.setDefault(keptZone);
+      }
+    }
     case "clock": {
       if (c.read === "long") return String(JLong.toString(new JDate(JLong.parseLong(c.ms)).getTime()));
       if (c.read !== "now") throw new Error("bad clock read " + c.read);

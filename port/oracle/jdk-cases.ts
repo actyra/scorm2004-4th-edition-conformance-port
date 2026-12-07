@@ -84,6 +84,8 @@ export type JdkCase =
   | { fn: "arrayListIter"; ops: [string, ...string[]][] }
   /** "now": new Date().getTime() with the oracle's clock pinned at ms; "long": new Date(ms).getTime(). ms and the result as decimal text. */
   | { fn: "clock"; read: "now" | "long"; ms: string }
+  /** With the default zone set to zone: new SimpleDateFormat(pattern).format(new Date(ms)); ms as decimal text, null for a null Date. */
+  | { fn: "format"; zone: string; pattern: string | null; ms: string | null }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
@@ -636,6 +638,39 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "clock", read: "now", ms };
     yield { fn: "clock", read: "long", ms };
   }
+  yield* formatCases();
+}
+
+/**
+ * SimpleDateFormat (src/java/SimpleDateFormat.ts) in every zone the port carries offsets for
+ * (oracle/jdk-zone-rules.json), and two custom zones: ADL's pattern at each recorded transition, 1 ms before
+ * and after (the repeated and the skipped hour); local midnight (kk prints 24); milliseconds 0, 7, 42 and 999;
+ * the range's ends and 2^31 seconds; 64 spread instants; other letter counts; and the two nulls.
+ */
+function* formatCases(): Generator<JdkCase> {
+  const rec = JSON.parse(readFileSync(new URL("./jdk-zone-rules.json", import.meta.url), "utf8")) as { start: number; end: number; zones: { id: string; segments: [number, number][] }[] };
+  const ADL = "yyyy-MM-dd_kk.mm.ssS";
+  const zones = [...rec.zones.map((z) => z.id), "GMT+05:30", "GMT-03:00"];
+  for (const zone of zones) {
+    const segs = rec.zones.find((z) => z.id === zone)?.segments ?? [[rec.start, 0]];
+    const at = new Set<number>();
+    for (const [s] of segs.slice(1)) for (const d of [-1, 0, 1]) at.add(s + d);
+    // 2012-06-15, local midnight in this zone: the UTC instant whose local time is 00:00 and 00:30.
+    const noonUtc = Date.UTC(2012, 5, 15, 12);
+    const off = [...segs].reverse().find(([s]) => s <= noonUtc)?.[1] ?? 0;
+    const custom = /^GMT([+-])(\d\d):(\d\d)$/.exec(zone);
+    const o = custom === null ? off : (custom[1] === "-" ? -1 : 1) * (Number(custom[2]) * 60 + Number(custom[3])) * 60000;
+    for (const m of [0, 30 * 60000, 23 * 3600000 + 59 * 60000 + 59999]) at.add(Date.UTC(2012, 5, 15) - o + m);
+    for (const ms of [0, 7, 42, 999]) at.add(Date.UTC(2005, 2, 1, 15, 4, 5) + ms);
+    for (const t of [rec.start, rec.start + 1, 2147483647000, 2147483648000, rec.end - 1]) at.add(t);
+    for (let k = 0; k < 64; k++) at.add(rec.start + Math.floor(((k * 2654435761) % 4096) / 4096 * (rec.end - rec.start)) + k * 37);
+    for (const t of [...at].sort((a, b) => a - b)) if (t >= rec.start && t < rec.end) yield { fn: "format", zone, pattern: ADL, ms: String(t) };
+  }
+  for (const pattern of ["y yy yyy yyyyy", "M MM d dd", "k kk m mm s ss", "S SS SSS SSSS", "yyyy.MM.dd-kk:mm:ss,SSS", ""]) {
+    for (const ms of ["0", "1104541199007", "1700000000042"]) yield { fn: "format", zone: "America/New_York", pattern, ms };
+  }
+  yield { fn: "format", zone: "America/New_York", pattern: null, ms: "0" };
+  yield { fn: "format", zone: "America/New_York", pattern: ADL, ms: null };
 }
 
 export function buildCases(): JdkCase[] {

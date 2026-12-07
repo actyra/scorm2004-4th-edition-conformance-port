@@ -1015,6 +1015,126 @@
       "to": ""
     },
     {
+      "name": "format: no zone offset",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    const local = new Date(Number(millis) + this.zone.getOffset(millis));",
+      "to": "    const local = new Date(Number(millis));"
+    },
+    {
+      "name": "format: offset subtracted",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    const local = new Date(Number(millis) + this.zone.getOffset(millis));",
+      "to": "    const local = new Date(Number(millis) - this.zone.getOffset(millis));"
+    },
+    {
+      "name": "format: offset taken at the local time",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    const local = new Date(Number(millis) + this.zone.getOffset(millis));",
+      "to": "    const local = new Date(Number(millis) + this.zone.getOffset(millis + BigInt(this.zone.getOffset(millis))));"
+    },
+    {
+      "name": "y: two letters keep the full year",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"y\": out += p.count === 2 ? pad(year % 100, 2) : pad(year, p.count); break;",
+      "to": "        case \"y\": out += pad(year, p.count); break;"
+    },
+    {
+      "name": "y: not padded",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"y\": out += p.count === 2 ? pad(year % 100, 2) : pad(year, p.count); break;",
+      "to": "        case \"y\": out += p.count === 2 ? pad(year % 100, 2) : String(year); break;"
+    },
+    {
+      "name": "M: zero-based",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"M\": out += pad(local.getUTCMonth() + 1, p.count); break;",
+      "to": "        case \"M\": out += pad(local.getUTCMonth(), p.count); break;"
+    },
+    {
+      "name": "k: midnight is 0",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"k\": out += pad(local.getUTCHours() === 0 ? 24 : local.getUTCHours(), p.count); break;",
+      "to": "        case \"k\": out += pad(local.getUTCHours(), p.count); break;"
+    },
+    {
+      "name": "d: not padded",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"d\": out += pad(local.getUTCDate(), p.count); break;",
+      "to": "        case \"d\": out += String(local.getUTCDate()); break;"
+    },
+    {
+      "name": "m: seconds",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"m\": out += pad(local.getUTCMinutes(), p.count); break;",
+      "to": "        case \"m\": out += pad(local.getUTCSeconds(), p.count); break;"
+    },
+    {
+      "name": "s: not padded",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        case \"s\": out += pad(local.getUTCSeconds(), p.count); break;",
+      "to": "        case \"s\": out += String(local.getUTCSeconds()); break;"
+    },
+    {
+      "name": "S: padded to 3",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        default: out += pad(local.getUTCMilliseconds(), p.count); break; // S",
+      "to": "        default: out += pad(local.getUTCMilliseconds(), 3); break; // S"
+    },
+    {
+      "name": "pad: on the right",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    const pad = (v: number, count: number): string => String(v).padStart(count, \"0\");",
+      "to": "    const pad = (v: number, count: number): string => String(v).padEnd(count, \"0\");"
+    },
+    {
+      "name": "literals dropped",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "        out += p.text;\n",
+      "to": ""
+    },
+    {
+      "name": "a run of one letter read as one letter",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "      while (pattern[i + n] === c) n++;\n",
+      "to": ""
+    },
+    {
+      "name": "null pattern not refused",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    if (pattern === null) throwJava(\"NullPointerException\");\n",
+      "to": "    if (pattern === null) pattern = \"\";\n"
+    },
+    {
+      "name": "null date not refused",
+      "file": "src/java/SimpleDateFormat.ts",
+      "from": "    if (date === null) throwJava(\"NullPointerException\");\n",
+      "to": "    if (date === null) date = JavaDate.new$J(0n);\n"
+    },
+    {
+      "name": "getOffset: custom sign ignored",
+      "file": "src/java/TimeZone.ts",
+      "from": "      const sign = this.id[3] === \"-\" ? -1 : 1;",
+      "to": "      const sign = 1;"
+    },
+    {
+      "name": "getOffset: custom minutes ignored",
+      "file": "src/java/TimeZone.ts",
+      "from": "Number(this.id.substring(4, 6)) * 60 + Number(this.id.substring(7, 9))",
+      "to": "Number(this.id.substring(4, 6)) * 60"
+    },
+    {
+      "name": "getOffset: the first segment always",
+      "file": "src/java/TimeZone.ts",
+      "from": "    return segs[lo][1];",
+      "to": "    return segs[0][1];"
+    },
+    {
+      "name": "getOffset: the segment after",
+      "file": "src/java/TimeZone.ts",
+      "from": "      if (segs[mid][0] <= t) lo = mid;",
+      "to": "      if (segs[mid][0] < t) lo = mid;"
+    },
+    {
       "name": "shim FileOutputStream: a 0-byte write after close throws",
       "file": "src/java/io.ts",
       "from": "    if (len === 0) return;\n",

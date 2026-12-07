@@ -30,6 +30,7 @@
  * host supplied an id that is neither a JDK id nor a normalized custom id.
  */
 import { JDK_ZONE_NAMES } from "./TimeZoneNames.ts";
+import { ZONE_OFFSETS, ZONE_RANGE_END, ZONE_RANGE_START } from "./ZoneOffsets.ts";
 import { System, setSystemProperty } from "./system.ts";
 
 /**
@@ -89,6 +90,33 @@ export class JavaTimeZone {
 
   getID(): string {
     return this.id;
+  }
+
+  /**
+   * getOffset(long): the zone's offset from UTC at that instant, in milliseconds, daylight saving included.
+   * A custom zone's is fixed by its id. Any other zone's comes from src/java/ZoneOffsets.ts, generated from
+   * Java 8's own TimeZone for the zones the port formats dates in, from 1970 to 2100; another zone, or an
+   * instant outside that range, is refused.
+   */
+  getOffset(date: bigint): number {
+    if (CUSTOM_ID.test(this.id)) {
+      const sign = this.id[3] === "-" ? -1 : 1;
+      return sign * (Number(this.id.substring(4, 6)) * 60 + Number(this.id.substring(7, 9))) * 60000;
+    }
+    const segs = ZONE_OFFSETS.get(this.id);
+    if (segs === undefined) throw new Error(`TimeZone.getOffset is not supported by the port for ${this.id}: its offsets are not carried (src/java/ZoneOffsets.ts)`);
+    if (date < BigInt(ZONE_RANGE_START) || date >= BigInt(ZONE_RANGE_END)) {
+      throw new Error(`TimeZone.getOffset is not supported by the port for ${date}: offsets are carried from 1970 to 2100 only`);
+    }
+    const t = Number(date);
+    let lo = 0;
+    let hi = segs.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if (segs[mid][0] <= t) lo = mid;
+      else hi = mid - 1;
+    }
+    return segs[lo][1];
   }
 
   /** getDisplayName(): the en_US long standard name of the zones Joda cannot resolve, or a custom zone's id. */
