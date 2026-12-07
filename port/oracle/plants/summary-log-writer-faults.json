@@ -1,0 +1,28 @@
+{
+  "plants": [
+    {
+      "name": "closeFile: no severe",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        deref(this.mLogger).severe(\"IOException occurred in SummaryLogWriter.closeFile():\" + e, at(\"closeFile\"));\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: no println",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in SummaryLogWriter.closeFile():\" + e);\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: println text",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "System.out.println(\"IOException occurred in SummaryLogWriter.closeFile():\" + e);",
+      "to": "System.out.println(\"IOException in SummaryLogWriter.closeFile():\" + e);"
+    },
+    {
+      "name": "closeFile: handler sets the flag",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in SummaryLogWriter.closeFile():\" + e);",
+      "to": "        System.out.println(\"IOException occurred in SummaryLogWriter.closeFile():\" + e);\n        SummaryLogWriter.mSummaryLogFileCreated = true;"
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "plants": [
+    {
+      "name": "clinit: file flag starts true",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    SummaryLogWriter.mSummaryLogFileCreated = false;\n    // Not in",
+      "to": "    SummaryLogWriter.mSummaryLogFileCreated = true;\n    // Not in"
+    },
+    {
+      "name": "fields: detailed processor",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "XMLLogMessageProcessor.new$S(\"Summary\")",
+      "to": "XMLLogMessageProcessor.new$S(\"Detailed\")"
+    },
+    {
+      "name": "fields: not running",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    this.mTestIsRunning = true;",
+      "to": "    this.mTestIsRunning = false;"
+    },
+    {
+      "name": "fields: no backlog",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    this.backlog = JavaLinkedList.new$() as JavaLinkedList<LogMessage | null>;",
+      "to": "    this.backlog = null;"
+    },
+    {
+      "name": "ctor: no entering",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"SummaryLogWriter\", \"SummaryLogWriter()\");\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: no exiting",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"SummaryLogWriter()\");\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: no start log",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      deref(this.mLogger).info(\"Starting SummaryLogWriterThread\", at(\"<init>\"));\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: thread every time",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    if (SummaryLogWriter.mSummaryLogWriterThread === null) {\n      deref(this.mLogger).info(\"Starting SummaryLogWriterThread\"",
+      "to": "    if (true) {\n      deref(this.mLogger).info(\"Starting SummaryLogWriterThread\""
+    },
+    {
+      "name": "ctor: thread named Lms",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "JavaRunnableThread.new$RunnableS(this, \"SummaryLogWriter\")",
+      "to": "JavaRunnableThread.new$RunnableS(this, \"LmsSummaryLogWriter\")"
+    },
+    {
+      "name": "ctor: another applet",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "AppletList.getApplet(\"logInterface\")",
+      "to": "AppletList.getApplet(\"APIImplementation\")"
+    },
+    {
+      "name": "ctor: no window",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      this.mJsroot = JSObject.getWindow(applet);\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: generator not kept",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      this.mLfg = logFileGenerator;\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: generator kept outside the test",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      this.mLfg = logFileGenerator;\n    }",
+      "to": "    }\n    this.mLfg = logFileGenerator;"
+    },
+    {
+      "name": "run: no entering",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"SummaryLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "run: no formatter made",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    if (this.mf === null) {\n      this.mf = HTMLMessageFormatter.new$();\n    }\n    this.loop(null);",
+      "to": "    this.loop(null);"
+    },
+    {
+      "name": "loop: locals not held",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      let { logMessage, string, n } = resuming ?? {",
+      "to": "      let { logMessage, string, n } = null ?? {"
+    },
+    {
+      "name": "loop: text starts empty-null",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "string: \"\" as string | null, n: -1 }",
+      "to": "string: null as string | null, n: -1 }"
+    },
+    {
+      "name": "loop: no HTML formatting",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          string = deref(this.mf).formatMessage(logMessage);\n",
+      "to": ""
+    },
+    {
+      "name": "loop: type 7 ignored",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "            if (n === 7) {\n              this.createSummaryLogFile",
+      "to": "            if (n === 70) {\n              this.createSummaryLogFile"
+    },
+    {
+      "name": "loop: type 7 with the message type",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "this.createSummaryLogFile(deref(logMessage).getMessageText());",
+      "to": "this.createSummaryLogFile(String(n));"
+    },
+    {
+      "name": "loop: type 7 also to the page",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "              this.createSummaryLogFile(deref(logMessage).getMessageText());\n              continue;",
+      "to": "              this.createSummaryLogFile(deref(logMessage).getMessageText());"
+    },
+    {
+      "name": "loop: no ENDLOG log",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "            deref(this.mLogger).finest(\"ENDLOG message received in SummaryLogWriter.run()\", at(\"run\"));\n",
+      "to": ""
+    },
+    {
+      "name": "loop: type 8 does not stop",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "            this.stopLogWritingThread();\n            continue block2;",
+      "to": "            continue block2;"
+    },
+    {
+      "name": "loop: type 8 keeps reading",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "            this.stopLogWritingThread();\n            continue block2;",
+      "to": "            this.stopLogWritingThread();\n            continue;"
+    },
+    {
+      "name": "loop: page gets the message text",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          objectArray[1] = string;",
+      "to": "          objectArray[1] = deref(logMessage).getMessageText();"
+    },
+    {
+      "name": "loop: page type off by one",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          objectArray[0] = String(deref(logMessage).getMessageType());",
+      "to": "          objectArray[0] = String(deref(logMessage).getMessageType() + 1);"
+    },
+    {
+      "name": "loop: another page function",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": ".call(\"writeLogEntry\", objectArray)",
+      "to": ".call(\"writeLog\", objectArray)"
+    },
+    {
+      "name": "loop: no page",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          deref(this.mJsroot).call(\"writeLogEntry\", objectArray);\n",
+      "to": ""
+    },
+    {
+      "name": "loop: page null-safe",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          deref(this.mJsroot).call(\"writeLogEntry\", objectArray);",
+      "to": "          this.mJsroot?.call(\"writeLogEntry\", objectArray);"
+    },
+    {
+      "name": "loop: file flag ignored",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          if (SummaryLogWriter.mSummaryLogFileCreated) {\n            this.writeToFile",
+      "to": "          if (this.fw !== null) {\n            this.writeToFile"
+    },
+    {
+      "name": "loop: no backlog",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "          deref(this.backlog).add(logMessage);\n",
+      "to": ""
+    },
+    {
+      "name": "loop: both file and backlog",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "            this.writeToFile(logMessage);\n            continue;",
+      "to": "            this.writeToFile(logMessage);"
+    },
+    {
+      "name": "handler: first line text",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "System.out.println(\"NullPointerException in SummaryLogWriter.run():\\n\" + e);",
+      "to": "System.out.println(\"NullPointerException in SummaryLogWriter.run(): \" + e);"
+    },
+    {
+      "name": "handler: msgText from the message",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "\"msgText is:\" + javaValueOf(string)",
+      "to": "\"msgText is:\" + javaValueOf(deref(logMessage).getMessageText())"
+    },
+    {
+      "name": "handler: null message tolerated",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "\"\\nmsgType is:\" + String(deref(logMessage).getMessageType()));",
+      "to": "\"\\nmsgType is:\" + String(logMessage?.getMessageType()));"
+    },
+    {
+      "name": "handler: no severe",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        deref(this.mLogger).severe(\"NullPointerException in SummaryLogWriter.run()\\nmsgType is: \"",
+      "to": "        deref(this.mLogger).fine(\"NullPointerException in SummaryLogWriter.run()\\nmsgType is: \""
+    },
+    {
+      "name": "handler: keeps running",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        this.mTestIsRunning = false;\n      }\n    }\n    this.addClosing();",
+      "to": "      }\n    }\n    this.addClosing();"
+    },
+    {
+      "name": "after loop: no closing",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    this.addClosing();\n    this.closeFile();\n    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"run()\");",
+      "to": "    this.closeFile();\n    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"run()\");"
+    },
+    {
+      "name": "after loop: no close",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    this.addClosing();\n    this.closeFile();\n    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"run()\");",
+      "to": "    this.addClosing();\n    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"run()\");"
+    },
+    {
+      "name": "after loop: no exiting",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "stop: still running",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "  protected stopLogWritingThread(): void {\n    this.mTestIsRunning = false;",
+      "to": "  protected stopLogWritingThread(): void {"
+    },
+    {
+      "name": "stop: no log",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).info(\"stopping SummaryLogWriter Thread\", at(\"stopLogWritingThread\"));\n",
+      "to": ""
+    },
+    {
+      "name": "writeToFile: no flush",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      deref(this.fw).write$S(string);\n      deref(this.fw).flush();",
+      "to": "      deref(this.fw).write$S(string);"
+    },
+    {
+      "name": "writeToFile: no severe",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      deref(this.mLogger).severe(\"IOException in SummaryLogWriter.writeToFile():\\n\" + e, at(\"writeToFile\"));\n",
+      "to": ""
+    },
+    {
+      "name": "writeToFile: no println",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      System.out.println(\"IOException in SummaryLogWriter.writeToFile():\\n\" + e);\n",
+      "to": ""
+    },
+    {
+      "name": "create: detailed name",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "getLogName(\"LMS\", string, false)",
+      "to": "getLogName(\"LMS\", string, true)"
+    },
+    {
+      "name": "create: SCO name",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "getLogName(\"LMS\", string, false)",
+      "to": "getLogName(\"SCO\", string, false)"
+    },
+    {
+      "name": "create: no header",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      deref(this.fw).write$S(deref(this.mLogMsgProc).prepareFile());\n",
+      "to": ""
+    },
+    {
+      "name": "create: whole backlog",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "i < deref(this.backlog).size() + 1;",
+      "to": "deref(this.backlog).size() > 0;"
+    },
+    {
+      "name": "create: backlog bound without + 1",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "i < deref(this.backlog).size() + 1;",
+      "to": "i < deref(this.backlog).size();"
+    },
+    {
+      "name": "create: backlog kept",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      this.backlog = null;\n",
+      "to": ""
+    },
+    {
+      "name": "create: flag not set",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      SummaryLogWriter.mSummaryLogFileCreated = true;\n",
+      "to": ""
+    },
+    {
+      "name": "create: no severe",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      deref(this.mLogger).severe(\"IOException in SummaryLogWriter.createSummaryLogFile():\\n\" + e, at(\"createSummaryLogFile\"));\n",
+      "to": ""
+    },
+    {
+      "name": "create: no println",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      System.out.println(\"IOException in SummaryLogWriter.createSummaryLogFile():\\n\" + e);\n",
+      "to": ""
+    },
+    {
+      "name": "create: flag set on failure",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "      System.out.println(\"IOException in SummaryLogWriter.createSummaryLogFile():\\n\" + e);",
+      "to": "      System.out.println(\"IOException in SummaryLogWriter.createSummaryLogFile():\\n\" + e);\n      SummaryLogWriter.mSummaryLogFileCreated = true;"
+    },
+    {
+      "name": "addClosing: no entering",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"SummaryLogWriter\", \"addClosing()\");\n",
+      "to": ""
+    },
+    {
+      "name": "addClosing: no closing written",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        this.fw.write$S(deref(this.mLogMsgProc).endFile());\n",
+      "to": ""
+    },
+    {
+      "name": "addClosing: no flush",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        this.fw.write$S(deref(this.mLogMsgProc).endFile());\n        this.fw.flush();",
+      "to": "        this.fw.write$S(deref(this.mLogMsgProc).endFile());"
+    },
+    {
+      "name": "addClosing: no severe",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        deref(this.mLogger).severe(\"IOException occurred in SummaryLogWriter.addClosing():\" + e, at(\"addClosing\"));\n",
+      "to": ""
+    },
+    {
+      "name": "addClosing: no println",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in SummaryLogWriter.addClosing():\" + e);\n",
+      "to": ""
+    },
+    {
+      "name": "addClosing: no exiting",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"SummaryLogWriter\", \"addClosing()\");\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: not closed",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "        this.fw.close();\n",
+      "to": ""
+    },
+    {
+      "name": "isLogFileCreated: inverted",
+      "file": "src/org/adl/logging/SummaryLogWriter.ts",
+      "from": "    return SummaryLogWriter.mSummaryLogFileCreated;",
+      "to": "    return !SummaryLogWriter.mSummaryLogFileCreated;"
+    },
+    {
+      "name": "Lms ctor G: generator not kept",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    this.mLfg = logFileGenerator;\n",
+      "to": ""
+    },
+    {
+      "name": "Lms ctor G: no thread",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    this.mLfg = logFileGenerator;\n    this.init();",
+      "to": "    this.mLfg = logFileGenerator;"
+    },
+    {
+      "name": "Lms ctor G: logs entering",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    super.init$();\n    this.mLfg = logFileGenerator;",
+      "to": "    super.init$();\n    deref(this.mLogger).entering(\"LmsSummaryLogWriter\", \"LmsSummaryLogWriter()\");\n    this.mLfg = logFileGenerator;"
+    },
+    {
+      "name": "Lms ctor W: no entering",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsSummaryLogWriter\", \"LmsSummaryLogWriter()\");\n    this.init();",
+      "to": "    this.init();"
+    },
+    {
+      "name": "Lms ctor W: writer not kept",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    this.fw = outputStreamWriter;\n",
+      "to": ""
+    },
+    {
+      "name": "Lms ctor W: no exiting",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"LmsSummaryLogWriter\", \"LmsSummaryLogWriter()\");\n",
+      "to": ""
+    },
+    {
+      "name": "Lms init: no start log",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "      deref(this.mLogger).info(\"Starting LmsSummaryLogWriterThread\", at(\"init\"));\n",
+      "to": ""
+    },
+    {
+      "name": "Lms init: thread named Summary",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "JavaRunnableThread.new$RunnableS(this, \"LmsSummaryLogWriter\")",
+      "to": "JavaRunnableThread.new$RunnableS(this, \"SummaryLogWriter\")"
+    },
+    {
+      "name": "Lms init: thread every time",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    if (SummaryLogWriter.mSummaryLogWriterThread === null) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "Lms run: no entering",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsSummaryLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "Lms loop: file named by the text",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "this.createSummaryLogFile(\"LMS\");",
+      "to": "this.createSummaryLogFile(deref(logMessage).getMessageText());"
+    },
+    {
+      "name": "Lms loop: type 7 written too",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "              this.createSummaryLogFile(\"LMS\");\n              continue;",
+      "to": "              this.createSummaryLogFile(\"LMS\");"
+    },
+    {
+      "name": "Lms loop: type 8 does not stop",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "            this.stopLogWritingThread();\n            continue block2;",
+      "to": "            continue block2;"
+    },
+    {
+      "name": "Lms loop: nothing written",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "          this.writeToFile(logMessage);\n",
+      "to": ""
+    },
+    {
+      "name": "Lms loop: written only with a file",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "          this.writeToFile(logMessage);",
+      "to": "          if (this.fw !== null) this.writeToFile(logMessage);"
+    },
+    {
+      "name": "Lms handler: first line text",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "System.out.println(\"NullPointerException in LmsSummaryLogWriter.run():\\n\" + e);",
+      "to": "System.out.println(\"NullPointerException in SummaryLogWriter.run():\\n\" + e);"
+    },
+    {
+      "name": "Lms handler: null message tolerated",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "\"\\nmsgType is:\" + String(deref(logMessage).getMessageType()));",
+      "to": "\"\\nmsgType is:\" + String(logMessage?.getMessageType()));"
+    },
+    {
+      "name": "Lms handler: msgText from the message",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "\"msgText is:\" + javaValueOf(string)",
+      "to": "\"msgText is:\" + javaValueOf(deref(logMessage).getMessageText())"
+    },
+    {
+      "name": "Lms handler: no severe",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "        deref(this.mLogger).severe(\"NullPointerException in LmsSummaryLogWriter.run()",
+      "to": "        deref(this.mLogger).fine(\"NullPointerException in LmsSummaryLogWriter.run()"
+    },
+    {
+      "name": "Lms handler: keeps running",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "        this.mTestIsRunning = false;\n      }\n    }\n    this.addClosing();",
+      "to": "      }\n    }\n    this.addClosing();"
+    },
+    {
+      "name": "Lms after loop: no closing",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    this.addClosing();\n    this.closeFile();",
+      "to": "    this.closeFile();"
+    },
+    {
+      "name": "Lms after loop: no exiting",
+      "file": "src/org/adl/logging/LmsSummaryLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"LmsSummaryLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "getWindow: always null",
+      "file": "src/java/JSObject.ts",
+      "from": "    return hostWindows(applet);",
+      "to": "    return hostWindows(applet) === null ? null : null;"
+    },
+    {
+      "name": "getWindow: the null applet's page for every applet",
+      "file": "src/java/JSObject.ts",
+      "from": "    return hostWindows(applet);",
+      "to": "    return hostWindows(null);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "ctor: no formatter",
+      "reason": "The constructor sets mf only when it starts the thread, and that thread runs run() on the same instance, which makes an HTMLMessageFormatter when mf is null (javap -c SummaryLogWriter.run, offsets 11-26); mf has no other reader (formatMessage in run's loop). HTMLMessageFormatter's constructor reads bundle strings and the test home and records nothing (no log record, no output; the oracle's run()-on-main scenario, which makes it in run(), shows none), so a formatter made in run() instead is the same. Planted, run and missed 2026-12-07."
+    }
+  ]
+}

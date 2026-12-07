@@ -1,0 +1,6751 @@
+[
+ {
+  "name": "page and file: no backlog, then the written messages to both",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "first test"
+    ],
+    "as": "m0"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m0"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "type 1 & <text>"
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "type 2"
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m2"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "type 3"
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m3"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     4,
+     "type 4"
+    ],
+    "as": "m4"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m4"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     5,
+     "type 5"
+    ],
+    "as": "m5"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m5"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m6"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m6"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after the end"
+    ],
+    "as": "m7"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m7"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "type 0 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m8"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m8"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "type 0 & <text>"
+    ],
+    "as": "m9"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m9"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m10"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m10"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 6 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m11"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m11"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     6,
+     "type 6 & <text>"
+    ],
+    "as": "m12"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m12"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m13"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m13"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 9 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m14"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m14"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     9,
+     "type 9 & <text>"
+    ],
+    "as": "m15"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m15"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m16"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m16"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 10 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m17"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m17"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     10,
+     "type 10 & <text>"
+    ],
+    "as": "m18"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m18"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m19"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m19"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 11 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m20"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m20"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     11,
+     "type 11 & <text>"
+    ],
+    "as": "m21"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m21"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m22"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m22"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 12 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m23"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m23"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     12,
+     "type 12 & <text>"
+    ],
+    "as": "m24"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m24"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m25"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m25"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 13 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m26"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m26"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     13,
+     "type 13 & <text>"
+    ],
+    "as": "m27"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m27"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m28"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m28"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 14 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m29"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m29"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     14,
+     "type 14 & <text>"
+    ],
+    "as": "m30"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m30"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m31"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m31"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 15 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m32"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m32"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     15,
+     "type 15 & <text>"
+    ],
+    "as": "m33"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m33"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m34"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m34"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 16 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m35"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m35"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     16,
+     "type 16 & <text>"
+    ],
+    "as": "m36"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m36"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m37"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m37"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 17 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m38"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m38"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     17,
+     "type 17 & <text>"
+    ],
+    "as": "m39"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m39"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m40"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m40"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 18 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m41"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m41"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     18,
+     "type 18 & <text>"
+    ],
+    "as": "m42"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m42"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m43"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m43"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 19 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m44"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m44"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     19,
+     "type 19 & <text>"
+    ],
+    "as": "m45"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m45"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m46"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m46"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 20 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m47"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m47"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     20,
+     "type 20 & <text>"
+    ],
+    "as": "m48"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m48"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m49"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m49"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 21 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m50"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m50"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     21,
+     "type 21 & <text>"
+    ],
+    "as": "m51"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m51"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m52"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m52"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 22 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m53"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m53"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     22,
+     "type 22 & <text>"
+    ],
+    "as": "m54"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m54"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m55"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m55"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 23 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m56"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m56"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     23,
+     "type 23 & <text>"
+    ],
+    "as": "m57"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m57"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m58"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m58"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 24 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m59"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m59"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     24,
+     "type 24 & <text>"
+    ],
+    "as": "m60"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m60"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m61"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m61"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 25 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m62"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m62"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     25,
+     "type 25 & <text>"
+    ],
+    "as": "m63"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m63"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m64"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m64"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 26 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m65"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m65"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     26,
+     "type 26 & <text>"
+    ],
+    "as": "m66"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m66"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m67"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m67"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "type 27 to the page and the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m68"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m68"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     27,
+     "type 27 & <text>"
+    ],
+    "as": "m69"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m69"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m70"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m70"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "backlog of 1 before the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 1 of 1"
+    ],
+    "as": "m71"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m71"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m72"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m72"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "after the file"
+    ],
+    "as": "m73"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m73"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m74"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m74"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "backlog of 2 before the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 1 of 2"
+    ],
+    "as": "m75"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m75"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "backlog 2 of 2"
+    ],
+    "as": "m76"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m76"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m77"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m77"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "after the file"
+    ],
+    "as": "m78"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m78"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m79"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m79"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "backlog of 3 before the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 1 of 3"
+    ],
+    "as": "m80"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m80"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "backlog 2 of 3"
+    ],
+    "as": "m81"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m81"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "backlog 3 of 3"
+    ],
+    "as": "m82"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m82"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m83"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m83"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "after the file"
+    ],
+    "as": "m84"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m84"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m85"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m85"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "backlog of 4 before the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 1 of 4"
+    ],
+    "as": "m86"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m86"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "backlog 2 of 4"
+    ],
+    "as": "m87"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m87"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "backlog 3 of 4"
+    ],
+    "as": "m88"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m88"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 4 of 4"
+    ],
+    "as": "m89"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m89"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m90"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m90"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "after the file"
+    ],
+    "as": "m91"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m91"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m92"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m92"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "backlog of 5 before the file",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 1 of 5"
+    ],
+    "as": "m93"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m93"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "backlog 2 of 5"
+    ],
+    "as": "m94"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m94"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "backlog 3 of 5"
+    ],
+    "as": "m95"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m95"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "backlog 4 of 5"
+    ],
+    "as": "m96"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m96"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "backlog 5 of 5"
+    ],
+    "as": "m97"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m97"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m98"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m98"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "after the file"
+    ],
+    "as": "m99"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m99"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m100"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m100"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "second type 7: the backlog is null",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the backlog"
+    ],
+    "as": "m101"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m101"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "first"
+    ],
+    "as": "m102"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m102"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the file"
+    ],
+    "as": "m103"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m103"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "second"
+    ],
+    "as": "m104"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m104"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "never read"
+    ],
+    "as": "m105"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m105"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "type 7 with a null name",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the backlog"
+    ],
+    "as": "m106"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m106"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     null
+    ],
+    "as": "m107"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m107"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "type 7 with no LogFileGenerator",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     null
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m108"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m108"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a folder the file cannot be made in: IOException, the backlog kept",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\missing\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the backlog"
+    ],
+    "as": "m109"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m109"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m110"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m110"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "still into the backlog"
+    ],
+    "as": "m111"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m111"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m112"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m112"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "no window: the page call is a NullPointerException",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m113"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m113"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "to no page"
+    ],
+    "as": "m114"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m114"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "no applet registered: the null applet's window",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": null,
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "to the page"
+    ],
+    "as": "m115"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m115"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m116"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m116"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "null message: the handler throws again and the thread dies",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m117"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m117"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "before"
+    ],
+    "as": "m118"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m118"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "never read"
+    ],
+    "as": "m119"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m119"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "after the close: writeToFile, addClosing and closeFile again",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m120"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m120"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m121"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m121"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "queued"
+    ],
+    "as": "m122"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m122"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "writeToFile",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m122"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "addClosing",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "closeFile",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "stopLogWritingThread",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "run() on the main thread, on a writer made without arguments",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "()V",
+    "as": "w",
+    "args": []
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m123"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m123"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "run",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "()V",
+    "as": "e",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "to no page"
+    ],
+    "as": "m124"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m124"
+     }
+    ]
+   },
+   {
+    "call": "e",
+    "method": "run",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "no generator"
+    ],
+    "as": "m125"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m125"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "()V",
+    "as": "f",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "run",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "f",
+    "field": "mTestIsRunning"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a second writer: no thread, no window",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m126"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m126"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "written once"
+    ],
+    "as": "m127"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m127"
+     }
+    ]
+   },
+   {
+    "call": "e",
+    "method": "writeToFile",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m127"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m128"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m128"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "a null text first: the handler prints the text local as it started",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     null
+    ],
+    "as": "m129"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m129"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a second writer's createSummaryLogFile: it has no LogFileGenerator",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "createSummaryLogFile",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "second"
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m130"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m130"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "an Lms writer's file sets the static flag for the page writer, whose own file is null",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "createSummaryLogFile",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "lms file"
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "to the page, then to no file"
+    ],
+    "as": "m131"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m131"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Lms: the file named LMS, then the written messages",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "ignored name"
+    ],
+    "as": "m132"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m132"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "type 1 & <text>"
+    ],
+    "as": "m133"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m133"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "type 2"
+    ],
+    "as": "m134"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m134"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m135"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m135"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after the end"
+    ],
+    "as": "m136"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m136"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Lms: a message with no file open is a NullPointerException",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "no file"
+    ],
+    "as": "m137"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m137"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "never read"
+    ],
+    "as": "m138"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m138"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Lms: type 7 with no LogFileGenerator",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     null
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m139"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m139"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Lms: the given writer",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "outputStreamWriter": "${FILES}\\given.xml",
+    "as": "o"
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     {
+      "ref": "o"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the given writer"
+    ],
+    "as": "m140"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m140"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "type 2"
+    ],
+    "as": "m141"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m141"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "addClosing",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m142"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m142"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogWriter",
+    "method": "isLogFileCreated",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Lms: a null given writer",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     null
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m143"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m143"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   }
+  ]
+ },
+ {
+  "name": "Lms: null message",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "x"
+    ],
+    "as": "m144"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m144"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "before"
+    ],
+    "as": "m145"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m145"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "shared thread: a SummaryLogWriter first, then an Lms writer",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "to the page"
+    ],
+    "as": "m146"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m146"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m147"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m147"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m148"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m148"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "shared thread: an Lms writer first, then a SummaryLogWriter",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "archive": "lms",
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "p"
+   },
+   {
+    "window": "a",
+    "page": "p"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "as": "g",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LmsSummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.SummaryLogWriter",
+    "desc": "(Lorg/adl/logging/LogFileGenerator;)V",
+    "args": [
+     {
+      "ref": "g"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "test"
+    ],
+    "as": "m149"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m149"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the file"
+    ],
+    "as": "m150"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m150"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "end"
+    ],
+    "as": "m151"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m151"
+     }
+    ]
+   },
+   {
+    "get": "w",
+    "field": "mTestIsRunning"
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ }
+]

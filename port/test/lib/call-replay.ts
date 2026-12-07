@@ -26,6 +26,8 @@ const PINNED_ZONE = "America/New_York";
 import { Level, LogRecord, Logger } from "../../src/java/logging.ts";
 import { JavaAttributes } from "../../src/java/sax.ts";
 import { JavaApplet } from "../../src/java/applet.ts";
+import { setHostWindows } from "../../src/java/JSObject.ts";
+import type { JSObject } from "../../src/java/JSObject.ts";
 import type { JavaIterator } from "../../src/java/collections.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
 import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
@@ -70,6 +72,9 @@ export interface Step {
   logRecord?: LogRecordSpec;
   /** A new SAX Attributes (AttributesImpl) holding the [qName, value] pairs (oracle/call-oracle.js header). */
   attributes?: [string | null, string | null][];
+  /** The applet ref (or null) whose window JSObject.getWindow gives as the page ref (oracle/call-oracle.js header). */
+  window?: string | null;
+  page?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -308,13 +313,16 @@ export function replay(scenario: Scenario): StepRecord[] {
     // The host clock, as the oracle pins its JVM's (oracle/agent/ClockAgent.java). The oracle refuses a scenario
     // that reads the clock unpinned, so here a read without one is a harness error too.
     setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));
+    // As the oracle's stub after its per-scenario reset: no windows, a null fallback.
+    const windows = new Map<unknown, JSObject>();
+    setHostWindows((applet) => windows.get(applet) ?? null);
     reinitializeClasses();
     const refs: Record<string, unknown> = {};
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
       const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.calls, ...(s.same ?? [])];
-      names.push(s.addTo, s.iterate);
+      names.push(s.addTo, s.iterate, s.window ?? undefined, s.page);
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -383,6 +391,18 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (s.as !== undefined) refs[s.as] = w;
           v = undefined;
           rec.ret = { outputStreamWriter: true };
+        } else if (s.window !== undefined) {
+          // As the oracle does: the page (a jsobject double) is the window getWindow gives that applet (or a
+          // null one); recorded as {"window": true}.
+          if ((s.window !== null && typeof s.window !== "string") || typeof s.page !== "string") {
+            throw new Error("replay: window step: window must be a ref name or null, and page a ref name");
+          }
+          const page = refs[s.page];
+          if (typeof page !== "object" || page === null || doubleNameOf(page) !== "jsobject") throw new Error(`replay: window step: page ${s.page} is not a jsobject double`);
+          if (s.window !== null && !Object.prototype.hasOwnProperty.call(refs, s.window)) throw new Error(`replay: window step: unknown ref ${s.window}`);
+          windows.set(s.window === null ? null : refs[s.window], page as JSObject);
+          v = undefined;
+          rec.ret = { window: true };
         } else if (s.attributes !== undefined) {
           // As the oracle does: an AttributesImpl with the pairs in order; recorded as {"attributes": count}.
           if (!Array.isArray(s.attributes)) throw new Error("replay: attributes step: the attributes must be an array of pairs");
@@ -510,7 +530,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = retDescriptor(s.desc!);
           v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
-        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined) {
+        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined && s.window === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
           rec.ret = record(v, retDesc);
         }
@@ -539,6 +559,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     setHostSchedule(null);
     setHostFileSystem(null);
     setHostClock(null);
+    setHostWindows(null);
     setJavaProfile("6");
   }
 }
