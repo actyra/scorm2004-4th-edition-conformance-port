@@ -9,7 +9,10 @@
  * listed value from each of its overloads, and anything else throws UnsupportedOperationException, so
  * whatever the translated code calls on a double behaves as the adapter would.
  */
-import { JavaException } from "../../src/java/runtime.ts";
+import { deref, JavaException } from "../../src/java/runtime.ts";
+import { System } from "../../src/java/system.ts";
+import type { LmsLoggerInterface } from "../../src/org/adl/logging/LmsLoggerInterface.ts";
+import type { LogMessage } from "../../src/org/adl/util/LogMessage.ts";
 import { DateTimeField } from "../../src/org/joda/time/DateTimeField.ts";
 import type { DateTimeFieldType } from "../../src/org/joda/time/DateTimeFieldType.ts";
 import { DurationField } from "../../src/org/joda/time/DurationField.ts";
@@ -111,6 +114,23 @@ class PackageCheckerDouble extends PackageChecker {
   }
 }
 
+/**
+ * lmsLogger: an org.adl.logging.LmsLoggerInterface whose addMessage prints the log name, the message's
+ * type and its text to System.out, as the oracle's does (call-oracle.js DOUBLES), so the step's captured
+ * output compares every message. viewCurrentLog and retry throw UnsupportedOperationException.
+ */
+class LmsLoggerDouble implements LmsLoggerInterface {
+  addMessage$SO(log: string | null, message: LogMessage | null): void {
+    System.out.println("addMessage " + log + " " + deref(message).getMessageType() + " " + deref(message).getMessageText());
+  }
+  viewCurrentLog(): string | null {
+    return adapterUnsupported();
+  }
+  retry(): boolean {
+    return adapterUnsupported();
+  }
+}
+
 type Text = string | null;
 const isText = (v: unknown): v is Text => v === null || typeof v === "string";
 
@@ -198,6 +218,11 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     return j;
   }
   if (step.answers !== undefined || step.otherwise !== undefined) throw new Error("replay: double step: answers and otherwise belong to the jsobject double only");
+  if (name === "lmsLogger") {
+    const l = new LmsLoggerDouble();
+    madeDoubles.set(l, name);
+    return l;
+  }
   if (name === "w3cNode") {
     const n = new W3CNodeDouble();
     madeDoubles.set(n, name);

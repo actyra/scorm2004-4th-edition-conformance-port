@@ -298,6 +298,12 @@ does not reach it, which shows that no reached call goes through `DurationField`
 `BaseDurationField` and `UnsupportedDurationField` declare their own. A concrete Java class that the slice
 never instantiates may be abstract here (`DecoratedDurationField`, `"instantiated": false`).
 
+**Boolean compound assignment.** Java's `bl &= f()` and `bl |= f()` on booleans do not short-circuit:
+`f()` runs whatever `bl` holds, and so does every message it logs. They are written
+`const r = f(); bl = bl && r;` (or `||`), never `bl = bl && f()`. When the right side has no effect (a
+local or a field read), `bl = bl && x` is the same and is used. First in `TestCaseEvaluator`, where
+`evaluateResults` judges every result after a failed one, and `objCompare` reads every objective.
+
 **Casts.** A checked reference cast `(T) x` throws `ClassCastException` when `x` is not a `T`; a
 TypeScript `x as T` checks nothing. A cast is translated as `as T` only where every value that can reach
 it is a `T` (or null, which every cast passes), shown from where the values come from, and each such site
@@ -321,6 +327,7 @@ the first one is met.
 | C22 | `SCOSession`: `(Boolean) this.mLms<Kind>Status.elementAt(n)` in `supportsDataTransfer`, `supportsStateManagement` and `isDataModelCompliant`; `SCOComplianceReporter.reportCompliance(boolean)`: `(String) vector.elementAt(n)` over `getDataTransferCalls()`, `getStateMgmtCalls()` and `getDataModelItems()` | The six status Vectors are private and filled only by the `set<Kind>Status(boolean)` methods, with `new Boolean(bl)`. The three Vectors the getters hand out are filled only by `setDataTransferCall`, `setStateMgmtCall` and `setDataModel`, with their `String` argument (null from the first two; `setDataModel(null)` throws first); the reporter is their only other user in the decompiled jars and only reads them. A `(String)` cast of null passes. |
 | C23 | `LMSMessages.setLocale`: `(HashMap) this.mLocales.get(locale)`; `LMSMessages.getFromResourceFile`: `(ResourceBundle) this.mCurrentBundleMap.get(string)` | Both maps are private. `mLocales` is filled only by `populatePropFiles`, with `mCurrentBundleMap`, which that method has just set to a new `HashMap`; `mCurrentBundleMap` is set only there and by `setLocale` (from `mLocales`), and filled only by `populatePropFiles`, with what `ResourceBundle.getBundle` returns. |
 | C24 | `Command.evaluate`: `objectArray[0].indexOf("-1")` and `(String) objectArray[n]` on its `Object[] objectArray = new String[2]` | The array is made as a `String[]` in `evaluate` and never leaves it except as the argument of `JSObject.call`; `evaluate` writes only `""`, the result of `parseForIndex` (a `String`) and substrings of a param into it. A page that stored something else into the array it was handed would make the cast fail; the port's only page, the jsobject test double, copies the array and writes nothing back, as the oracle's does. |
+| C25 | `TestCaseEvaluator`: `(FailedResult) mCurrRetResult` and `(SpecialResult) mCurrRetResult` in `evaluateCurrentResult`; `(DataModel) mDataModels.get(...)` in `addDM` and `getDataModel` | The two Result casts follow an `instanceof` test of the same field in the same condition chain. `mDataModels` is private and its only writer, `addDM`, puts the `DataModel` `DMFactory.createDM` returned. The cast of the expected Result to `SpecialResult` in the same branch can fail and goes through `javaCheckCast` (recorded: a plain expected Result throws `ClassCastException`). |
 
 Joda's casts (joda-time-1.1, the reached slice only). Two can fail, because the method is public and takes
 any Object, and a call scenario passes something else; they keep their exception through the checking
