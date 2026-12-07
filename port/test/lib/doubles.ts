@@ -14,6 +14,7 @@ import { DateTimeField } from "../../src/org/joda/time/DateTimeField.ts";
 import type { DateTimeFieldType } from "../../src/org/joda/time/DateTimeFieldType.ts";
 import { DurationField } from "../../src/org/joda/time/DurationField.ts";
 import type { DurationFieldType } from "../../src/org/joda/time/DurationFieldType.ts";
+import type { W3CNode } from "../../src/java/dom.ts";
 
 function adapterUnsupported(): never {
   throw new JavaException("UnsupportedOperationException");
@@ -95,13 +96,32 @@ class UnitlessDateTimeFieldDouble extends DateTimeField {
   }
 }
 
+/** w3cNode: an org.w3c.dom.Node that implements nothing (MetadataData only stores it). */
+class W3CNodeDouble implements W3CNode {
+  readonly $w3cNode = true as const;
+}
+
+/** Every double makeDouble made, with its name, so a step that returns one records it by name. */
+const madeDoubles = new WeakMap<object, string>();
+
+/** The name of the double o is, or undefined when o is not one. */
+export function doubleNameOf(o: object): string | undefined {
+  return madeDoubles.get(o);
+}
+
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
 export function makeDouble(name: string): object {
+  if (name === "w3cNode") {
+    const n = new W3CNodeDouble();
+    madeDoubles.set(n, name);
+    return n;
+  }
   let d: { init$(): void };
   if (name === "impreciseDurationField") d = new ImpreciseDurationFieldDouble() as unknown as { init$(): void };
   else if (name === "unitlessDateTimeField") d = new UnitlessDateTimeFieldDouble() as unknown as { init$(): void };
   else throw new Error(`replay: double step: unknown double ${name}`);
   // The Joda class's constructor, as the adapter's super() runs it.
   d.init$();
+  madeDoubles.set(d, name);
   return d;
 }

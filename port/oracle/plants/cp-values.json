@@ -1,0 +1,488 @@
+{
+  "plants": [
+    {
+      "name": "writer: summary list not made",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "    this.mSummaryMessages = JavaArrayList.new$<unknown>();\n",
+      "to": ""
+    },
+    {
+      "name": "writer: one list for both",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "    this.mDetailedMessages = JavaArrayList.new$<unknown>();",
+      "to": "    this.mDetailedMessages = this.mSummaryMessages;"
+    },
+    {
+      "name": "writer: text message on the detailed list",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "  override addSummaryLogMessage$IS(_n: number, string: string | null): void {\n    deref(this.mSummaryMessages).add(string);",
+      "to": "  override addSummaryLogMessage$IS(_n: number, string: string | null): void {\n    deref(this.mDetailedMessages).add(string);"
+    },
+    {
+      "name": "writer: text message passed to the shared log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "  override addSummaryLogMessage$IS(_n: number, string: string | null): void {\n    deref(this.mSummaryMessages).add(string);\n  }",
+      "to": "  override addSummaryLogMessage$IS(_n: number, string: string | null): void {\n    super.addSummaryLogMessage$IS(_n, string);\n  }"
+    },
+    {
+      "name": "writer: LogMessage summary on the detailed list",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "    deref(this.mSummaryMessages).add(logMessage);",
+      "to": "    deref(this.mDetailedMessages).add(logMessage);"
+    },
+    {
+      "name": "writer: LogMessage summary passed to the shared log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "  override addSummaryLogMessage$O(logMessage: LogMessage | null): void {\n    deref(this.mSummaryMessages).add(logMessage);\n  }",
+      "to": "  override addSummaryLogMessage$O(logMessage: LogMessage | null): void {\n    super.addSummaryLogMessage$O(logMessage);\n  }"
+    },
+    {
+      "name": "writer: detailed message on the summary list",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "    deref(this.mDetailedMessages).add(logMessage);",
+      "to": "    deref(this.mSummaryMessages).add(logMessage);"
+    },
+    {
+      "name": "writer: detailed message passed to the shared log",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "  override addDetailedLogMessage(logMessage: LogMessage | null): void {\n    deref(this.mDetailedMessages).add(logMessage);\n  }",
+      "to": "  override addDetailedLogMessage(logMessage: LogMessage | null): void {\n    super.addDetailedLogMessage(logMessage);\n  }"
+    },
+    {
+      "name": "writer: getSummaryLogMessages returns the detailed list",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "  protected getSummaryLogMessages(): JavaArrayList<unknown> | null {\n    return this.mSummaryMessages;",
+      "to": "  protected getSummaryLogMessages(): JavaArrayList<unknown> | null {\n    return this.mDetailedMessages;"
+    },
+    {
+      "name": "writer: getDetailedLogMessages returns the summary list",
+      "file": "src/org/adl/testsuite/contentpackage/util/logging/ValidatorMessageWriter.ts",
+      "from": "  protected getDetailedLogMessages(): JavaArrayList<unknown> | null {\n    return this.mDetailedMessages;",
+      "to": "  protected getDetailedLogMessages(): JavaArrayList<unknown> | null {\n    return this.mSummaryMessages;"
+    },
+    {
+      "name": "metadata: profile type starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mApplicationProfileType = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "metadata: location starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mLocation = \"\";\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "metadata: identifier starts empty",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mLocation = \"\";\n  }",
+      "to": "    this.mLocation = \"\";\n    this.mIdentifier = \"\";\n  }"
+    },
+    {
+      "name": "metadata: getApplicationProfileType returns the location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    return this.mApplicationProfileType;",
+      "to": "    return this.mLocation;"
+    },
+    {
+      "name": "metadata: getLocation returns the identifier",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "  getLocation(): string | null {\n    return this.mLocation;",
+      "to": "  getLocation(): string | null {\n    return this.mIdentifier;"
+    },
+    {
+      "name": "metadata: getRootLOMNode returns null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    return this.mRootLOMNode;",
+      "to": "    return null;"
+    },
+    {
+      "name": "metadata: getIdentifier returns the profile type",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    return this.mIdentifier;",
+      "to": "    return this.mApplicationProfileType;"
+    },
+    {
+      "name": "metadata: inline test inverted",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    if (this.getRootLOMNode() === null) {",
+      "to": "    if (this.getRootLOMNode() !== null) {"
+    },
+    {
+      "name": "metadata: inline always true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "      bl = false;\n",
+      "to": ""
+    },
+    {
+      "name": "metadata: setApplicationProfileType ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mApplicationProfileType = string;\n",
+      "to": ""
+    },
+    {
+      "name": "metadata: setLocation ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mLocation = string;\n",
+      "to": ""
+    },
+    {
+      "name": "metadata: setRootLOMNode ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mRootLOMNode = node;\n",
+      "to": ""
+    },
+    {
+      "name": "metadata: setIdentifier sets the location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataData.ts",
+      "from": "    this.mIdentifier = string;",
+      "to": "    this.mLocation = string;"
+    },
+    {
+      "name": "result: manifest outcome starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mManifestOutcome = false;\n    this.mMetadataOutcomes",
+      "to": "    this.mManifestOutcome = true;\n    this.mMetadataOutcomes"
+    },
+    {
+      "name": "result: outcome list not made",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mMetadataOutcomes = JavaArrayList.new$<unknown>();\n",
+      "to": ""
+    },
+    {
+      "name": "result: submanifest starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mSubmanifestReferenced = false;\n    this.mExternalFileReferenced = false;",
+      "to": "    this.mSubmanifestReferenced = true;\n    this.mExternalFileReferenced = false;"
+    },
+    {
+      "name": "result: external file starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mExternalFileReferenced = false;\n    this.mExecuteScoTesting = false;",
+      "to": "    this.mExternalFileReferenced = true;\n    this.mExecuteScoTesting = false;"
+    },
+    {
+      "name": "result: SCO testing starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mExecuteScoTesting = false;\n  }",
+      "to": "    this.mExecuteScoTesting = true;\n  }"
+    },
+    {
+      "name": "result: getManifestOutcome reads SCO testing",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    return this.mManifestOutcome;",
+      "to": "    return this.mExecuteScoTesting;"
+    },
+    {
+      "name": "result: setManifestOutcome ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mManifestOutcome = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "result: getMetadataOutcomes returns null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    return this.mMetadataOutcomes;",
+      "to": "    return null;"
+    },
+    {
+      "name": "result: setMetadataOutcomes ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mMetadataOutcomes = list;\n",
+      "to": ""
+    },
+    {
+      "name": "result: getSubmanifestReferenced reads external file",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    return this.mSubmanifestReferenced;",
+      "to": "    return this.mExternalFileReferenced;"
+    },
+    {
+      "name": "result: setSubmanifestReferenced ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mSubmanifestReferenced = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "result: getExternalFileReferenced reads submanifest",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    return this.mExternalFileReferenced;",
+      "to": "    return this.mSubmanifestReferenced;"
+    },
+    {
+      "name": "result: setExternalFileReferenced ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mExternalFileReferenced = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "result: getExecuteScoTesting reads manifest",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    return this.mExecuteScoTesting;",
+      "to": "    return this.mManifestOutcome;"
+    },
+    {
+      "name": "result: setExecuteScoTesting ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/ValidatorResult.ts",
+      "from": "    this.mExecuteScoTesting = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "util result: passed starts false",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mIsPackageCheckerPassed = true;\n",
+      "to": ""
+    },
+    {
+      "name": "util result: skipped starts true",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mIsCheckerSkipped = false;\n    this.mIsTestStopped = false;\n    this.mOverallStatusMessage",
+      "to": "    this.mIsCheckerSkipped = true;\n    this.mIsTestStopped = false;\n    this.mOverallStatusMessage"
+    },
+    {
+      "name": "util result: stopped starts true",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mIsTestStopped = false;\n    this.mOverallStatusMessage",
+      "to": "    this.mIsTestStopped = true;\n    this.mOverallStatusMessage"
+    },
+    {
+      "name": "util result: one list for both",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mPackageCheckerMessages = JavaArrayList.new$<ValidatorMessage | null>();",
+      "to": "    this.mPackageCheckerMessages = this.mOverallStatusMessage;"
+    },
+    {
+      "name": "util result: isCheckerSkipped reads stopped",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    return this.mIsCheckerSkipped;",
+      "to": "    return this.mIsTestStopped;"
+    },
+    {
+      "name": "util result: isPackageCheckerPassed always true",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    return this.mIsPackageCheckerPassed;",
+      "to": "    return true;"
+    },
+    {
+      "name": "util result: isTestStopped reads skipped",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    return this.mIsTestStopped;",
+      "to": "    return this.mIsCheckerSkipped;"
+    },
+    {
+      "name": "util result: getPackageCheckerMessages returns the overall list",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "  getPackageCheckerMessages(): JavaArrayList<ValidatorMessage | null> | null {\n    return this.mPackageCheckerMessages;",
+      "to": "  getPackageCheckerMessages(): JavaArrayList<ValidatorMessage | null> | null {\n    return this.mOverallStatusMessage;"
+    },
+    {
+      "name": "util result: getPackageCheckerName returns null",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    return this.mPackageCheckerName;",
+      "to": "    return null;"
+    },
+    {
+      "name": "util result: getOverallStatusMessage returns the checker list",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "  getOverallStatusMessage(): JavaArrayList<ValidatorMessage | null> | null {\n    return this.mOverallStatusMessage;",
+      "to": "  getOverallStatusMessage(): JavaArrayList<ValidatorMessage | null> | null {\n    return this.mPackageCheckerMessages;"
+    },
+    {
+      "name": "util result: setCheckerSkipped ignored",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mIsCheckerSkipped = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "util result: setPackageCheckerPassed ignored",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mIsPackageCheckerPassed = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "util result: setTestStopped ignored",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mIsTestStopped = bl;\n",
+      "to": ""
+    },
+    {
+      "name": "util result: a null message not dereferenced",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    if (deref(deref(validatorMessage).getMessageText()).indexOf(\"[\") !== -1",
+      "to": "    if (validatorMessage !== null && deref(deref(validatorMessage).getMessageText()).indexOf(\"[\") !== -1"
+    },
+    {
+      "name": "util result: a null text not dereferenced",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    if (deref(deref(validatorMessage).getMessageText()).indexOf(\"[\") !== -1",
+      "to": "    if ((deref(validatorMessage).getMessageText() ?? \"\").indexOf(\"[\") !== -1"
+    },
+    {
+      "name": "util result: rewrite at 1000 characters",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": ".length > 1000) {\n      deref(this.mPackageCheckerMessages)",
+      "to": ".length >= 1000) {\n      deref(this.mPackageCheckerMessages)"
+    },
+    {
+      "name": "util result: rewrite at 999 characters",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": ".length > 1000) {\n      deref(this.mPackageCheckerMessages)",
+      "to": ".length > 999) {\n      deref(this.mPackageCheckerMessages)"
+    },
+    {
+      "name": "util result: long messages not rewritten",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": ".length > 1000) {\n      deref(this.mPackageCheckerMessages)",
+      "to": ".length > 1000 && false) {\n      deref(this.mPackageCheckerMessages)"
+    },
+    {
+      "name": "util result: rewrite keeps the old text",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "this.processMessage(deref(validatorMessage).getMessageText())));",
+      "to": "deref(validatorMessage).getMessageText()));"
+    },
+    {
+      "name": "util result: rewrite takes type 0",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "ValidatorMessage.new$IS(deref(validatorMessage).getMessageType(),",
+      "to": "ValidatorMessage.new$IS(0,"
+    },
+    {
+      "name": "util result: rewritten message on the overall list",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      deref(this.mPackageCheckerMessages).add(ValidatorMessage.new$IS(",
+      "to": "      deref(this.mOverallStatusMessage).add(ValidatorMessage.new$IS("
+    },
+    {
+      "name": "util result: short message dropped",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    } else {\n      deref(this.mPackageCheckerMessages).add(validatorMessage);\n    }",
+      "to": "    } else {\n    }"
+    },
+    {
+      "name": "util result: overall message on the checker list",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    deref(this.mOverallStatusMessage).add(validatorMessage);",
+      "to": "    deref(this.mPackageCheckerMessages).add(validatorMessage);"
+    },
+    {
+      "name": "util result: setPackageCheckerName ignored",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    this.mPackageCheckerName = string;\n",
+      "to": ""
+    },
+    {
+      "name": "process: a null text not dereferenced",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    if (deref(string).indexOf(\"[\") !== -1) {",
+      "to": "    if (string !== null && string.indexOf(\"[\") !== -1) {"
+    },
+    {
+      "name": "process: bracket test inverted",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    if (deref(string).indexOf(\"[\") !== -1) {",
+      "to": "    if (deref(string).indexOf(\"[\") === -1) {"
+    },
+    {
+      "name": "process: the close bracket searched from the open one",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      const n2 = string2.indexOf(\"]\");",
+      "to": "      const n2 = string2.indexOf(\"]\", n);"
+    },
+    {
+      "name": "process: last close bracket",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      const n2 = string2.indexOf(\"]\");",
+      "to": "      const n2 = string2.lastIndexOf(\"]\");"
+    },
+    {
+      "name": "process: prefix keeps the bracket",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      const string3 = javaSubstring(string2, 0, n);",
+      "to": "      const string3 = javaSubstring(string2, 0, n + 1);"
+    },
+    {
+      "name": "process: value starts at the bracket",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      let string4 = javaSubstring(string2, n + 1, n2);",
+      "to": "      let string4 = javaSubstring(string2, n, n2);"
+    },
+    {
+      "name": "process: rest starts at the bracket",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      const string5 = javaSubstring(string2, n2 + 1, string2.length);",
+      "to": "      const string5 = javaSubstring(string2, n2, string2.length);"
+    },
+    {
+      "name": "process: substring bounds not checked",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      let string4 = javaSubstring(string2, n + 1, n2);",
+      "to": "      let string4 = string2.substring(n + 1, n2);"
+    },
+    {
+      "name": "process: limit at 1000",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      if (string4.length > 1000) {",
+      "to": "      if (string4.length >= 1000) {"
+    },
+    {
+      "name": "process: limit at 1001",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "      if (string4.length > 1000) {",
+      "to": "      if (string4.length > 1001) {"
+    },
+    {
+      "name": "process: replacement text",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "\"Original value removed due to size\"",
+      "to": "\"Original value removed\""
+    },
+    {
+      "name": "process: no recursion",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "javaValueOf(this.processMessage(string5))",
+      "to": "string5"
+    },
+    {
+      "name": "process: no bracket returns empty",
+      "file": "src/org/adl/validator/util/Result.ts",
+      "from": "    }\n    return string;\n  }",
+      "to": "    }\n    return \"\";\n  }"
+    },
+    {
+      "name": "double: w3cNode unknown",
+      "file": "test/lib/doubles.ts",
+      "from": "  if (name === \"w3cNode\") {",
+      "to": "  if (name === \"w3cNodes\") {"
+    },
+    {
+      "name": "double: w3cNode not registered",
+      "file": "test/lib/doubles.ts",
+      "from": "    madeDoubles.set(n, name);\n",
+      "to": ""
+    },
+    {
+      "name": "double: registered under another name",
+      "file": "test/lib/doubles.ts",
+      "from": "    madeDoubles.set(n, name);",
+      "to": "    madeDoubles.set(n, \"node\");"
+    },
+    {
+      "name": "harness: a returned double recorded as an object",
+      "file": "test/lib/call-replay.ts",
+      "from": "  if (dbl !== undefined) return { double: dbl };\n",
+      "to": ""
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "writer: the superclass constructor skipped",
+      "reason": "ValidatorWriter has no fields and its constructor is the implicit one, which only calls Object's (decompiled/cfr ValidatorWriter.java has no constructor); its translation's init$ is empty, so skipping it changes nothing. Planted and run: missed."
+    },
+    {
+      "name": "util result: rewrite without a bracket",
+      "reason": "With no \"[\" in the text, processMessage returns the text it was given, so the rewritten message is a new ValidatorMessage with the same type and text: ValidatorMessage has no setters (its constructor sets the type and text, and mTestID keeps \"\"), and it does not override equals, so only identity could tell the two apart. No caller of getPackageCheckerMessages compares messages by identity or looks one up in the list (grep of decompiled/cfr: ManifestTester and ValidatorLogger iterate and read getMessageType, getMessageText and toString; PackageProcessor copies each into a new message; no contains, indexOf, remove or identityHashCode on them). Planted and run: missed."
+    }
+  ]
+}
