@@ -15,6 +15,7 @@ import type { DateTimeFieldType } from "../../src/org/joda/time/DateTimeFieldTyp
 import { DurationField } from "../../src/org/joda/time/DurationField.ts";
 import type { DurationFieldType } from "../../src/org/joda/time/DurationFieldType.ts";
 import type { W3CNode } from "../../src/java/dom.ts";
+import { JSObject } from "../../src/java/JSObject.ts";
 import { PackageChecker } from "../../src/org/adl/validator/packagechecker/PackageChecker.ts";
 import type { Result } from "../../src/org/adl/validator/util/Result.ts";
 
@@ -110,6 +111,77 @@ class PackageCheckerDouble extends PackageChecker {
   }
 }
 
+type Text = string | null;
+const isText = (v: unknown): v is Text => v === null || typeof v === "string";
+
+/**
+ * jsobject: a netscape.javascript.JSObject that answers from the step's table, as the oracle's does
+ * (call-oracle.js jsObjectDouble): call(method, args) copies args, logs ["call", method, args] and takes the
+ * answer listed for the method and those args, or the step's otherwise; getMember(name) logs ["get", name]
+ * and returns the last answer. Every other method throws UnsupportedOperationException, as the adapter's.
+ */
+class JSObjectDouble extends JSObject {
+  readonly log: unknown[] = [];
+  private last: Text;
+  private readonly answers: ReadonlyMap<string, Text>;
+  private readonly otherwise: Text;
+  constructor(answers: ReadonlyMap<string, Text>, otherwise: Text) {
+    super();
+    this.answers = answers;
+    this.otherwise = otherwise;
+    this.last = otherwise;
+  }
+  override call(methodName: string | null, args: unknown[] | null): unknown {
+    const copy = args === null ? null : args.map((a) => (a === null ? null : String(a)));
+    this.log.push(["call", methodName, copy]);
+    const key = JSON.stringify([methodName, ...(copy ?? [])]);
+    this.last = this.answers.has(key) ? this.answers.get(key)! : this.otherwise;
+    return null;
+  }
+  override getMember(name: string | null): unknown {
+    this.log.push(["get", name]);
+    return this.last;
+  }
+  // JSObject.eval, the abstract page method, not the global eval: it evaluates nothing and throws, as the
+  // oracle's adapter does for any method the double does not list.
+  override eval(): unknown {
+    return adapterUnsupported();
+  }
+  override setMember(): void {
+    adapterUnsupported();
+  }
+  override removeMember(): void {
+    adapterUnsupported();
+  }
+  override getSlot(): unknown {
+    return adapterUnsupported();
+  }
+  override setSlot(): void {
+    adapterUnsupported();
+  }
+}
+
+function makeJSObject(step: { answers?: unknown; otherwise?: unknown }): JSObjectDouble {
+  const { answers, otherwise } = step;
+  if (!Array.isArray(answers) || !isText(otherwise)) throw new Error("replay: jsobject double: answers must be a list and otherwise a string or null");
+  const table = new Map<string, Text>();
+  for (const a of answers as unknown[]) {
+    if (!Array.isArray(a) || a.length !== 3 || typeof a[0] !== "string" || !Array.isArray(a[1]) || !(a[1] as unknown[]).every(isText) || !isText(a[2])) {
+      throw new Error("replay: jsobject double: each answer is [method, [args: strings or null], value: string or null]");
+    }
+    table.set(JSON.stringify([a[0], ...(a[1] as Text[])]), a[2]);
+  }
+  return new JSObjectDouble(table, otherwise);
+}
+
+/** The calls step: the log of the jsobject double a ref holds, as JSON text, emptied. */
+export function jsObjectLog(d: unknown, ref: string): string {
+  if (!(d instanceof JSObjectDouble)) throw new Error(`replay: calls step: ref ${ref} is not a jsobject double`);
+  const text = JSON.stringify(d.log);
+  d.log.length = 0;
+  return text;
+}
+
 /** Every double makeDouble made, with its name, so a step that returns one records it by name. */
 const madeDoubles = new WeakMap<object, string>();
 
@@ -119,7 +191,13 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown } = {}): object {
+  if (name === "jsobject") {
+    const j = makeJSObject(step);
+    madeDoubles.set(j, name);
+    return j;
+  }
+  if (step.answers !== undefined || step.otherwise !== undefined) throw new Error("replay: double step: answers and otherwise belong to the jsobject double only");
   if (name === "w3cNode") {
     const n = new W3CNodeDouble();
     madeDoubles.set(n, name);

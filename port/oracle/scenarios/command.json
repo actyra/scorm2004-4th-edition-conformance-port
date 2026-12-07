@@ -1,0 +1,3427 @@
+[
+ {
+  "name": "plain commands",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doInitialize",
+      [
+       "",
+       ""
+      ],
+      "true"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.location",
+       ""
+      ],
+      "here"
+     ],
+     [
+      "doSetValue",
+      [
+       "cmi.location",
+       "somewhere"
+      ],
+      "true"
+     ],
+     [
+      "doSetValue",
+      [
+       "cmi.suspend_data",
+       ""
+      ],
+      "false"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "?",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doInitialize"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doSetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doSetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doTerminate"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.location"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.location!somewhere"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.suspend_data!"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a!b!c"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "x"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res0"
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res0e0"
+   },
+   {
+    "call": "res0e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res0e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res0e1"
+   },
+   {
+    "call": "res0e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res0e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ],
+    "as": "res0e2"
+   },
+   {
+    "call": "res0e2",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e2",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res0e2",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     3
+    ],
+    "as": "res0e3"
+   },
+   {
+    "call": "res0e3",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e3",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res0e3",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     4
+    ],
+    "as": "res0e4"
+   },
+   {
+    "call": "res0e4",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e4",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e4",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res0e4",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     5
+    ],
+    "as": "res0e5"
+   },
+   {
+    "call": "res0e5",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e5",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0e5",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res0e5",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res0",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     6
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res1"
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res1e0"
+   },
+   {
+    "call": "res1e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res1e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res1e1"
+   },
+   {
+    "call": "res1e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res1e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ],
+    "as": "res1e2"
+   },
+   {
+    "call": "res1e2",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e2",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res1e2",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     3
+    ],
+    "as": "res1e3"
+   },
+   {
+    "call": "res1e3",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e3",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res1e3",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     4
+    ],
+    "as": "res1e4"
+   },
+   {
+    "call": "res1e4",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e4",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e4",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res1e4",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     5
+    ],
+    "as": "res1e5"
+   },
+   {
+    "call": "res1e5",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e5",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1e5",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res1e5",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res1",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     6
+    ]
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "no params, and more commands than params",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "",
+       ""
+      ],
+      "v"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "101"
+     ]
+    ],
+    "otherwise": "",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doCommit"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res2"
+   },
+   {
+    "call": "res2",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res2e0"
+   },
+   {
+    "call": "res2e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res2e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res2e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res2e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res2",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res2e1"
+   },
+   {
+    "call": "res2e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res2e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res2e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res2e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res2",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doCommit"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.mode"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "objectives and data looked up by id",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "3"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      "obj1"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.1.id"
+      ],
+      "obj2"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.2.id"
+      ],
+      "obj3"
+     ],
+     [
+      "doGetValue",
+      [
+       "adl.data._count"
+      ],
+      "2"
+     ],
+     [
+      "doGetValue",
+      [
+       "adl.data.0.id"
+      ],
+      "d1"
+     ],
+     [
+      "doGetValue",
+      [
+       "adl.data.1.id"
+      ],
+      "d2"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.1.score.raw",
+       ""
+      ],
+      "75"
+     ],
+     [
+      "doSetValue",
+      [
+       "adl.data.0.store",
+       "abc"
+      ],
+      "true"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "x",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doSetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&obj2&.score.raw"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "adl.data.&d1&.store!abc"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.mode"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&nope&.id"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res3"
+   },
+   {
+    "call": "res3",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res3e0"
+   },
+   {
+    "call": "res3e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res3e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res3e1"
+   },
+   {
+    "call": "res3e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res3e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ],
+    "as": "res3e2"
+   },
+   {
+    "call": "res3e2",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e2",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res3e2",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     3
+    ],
+    "as": "res3e3"
+   },
+   {
+    "call": "res3e3",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e3",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res3e3",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3e3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res3",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "the index carried into the next evaluate",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "3"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      "a"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.1.id"
+      ],
+      "b"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.2.id"
+      ],
+      "c"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "v",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.mode"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&c&.id"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res4"
+   },
+   {
+    "call": "res4",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res4e0"
+   },
+   {
+    "call": "res4e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res4e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res4e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res4e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res4",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res4e1"
+   },
+   {
+    "call": "res4e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res4e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res4e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res4e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res4",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res5"
+   },
+   {
+    "call": "res5",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res5e0"
+   },
+   {
+    "call": "res5e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res5e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res5e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res5e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res5",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res5e1"
+   },
+   {
+    "call": "res5e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res5e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res5e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res5e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res5",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.mode"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&nope&.id"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res6"
+   },
+   {
+    "call": "res6",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res6e0"
+   },
+   {
+    "call": "res6e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res6e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res6e1"
+   },
+   {
+    "call": "res6e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res6e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res6",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res7"
+   },
+   {
+    "call": "res7",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res7e0"
+   },
+   {
+    "call": "res7e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res7e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res7e1"
+   },
+   {
+    "call": "res7e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res7e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res7",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "counts that do not parse",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "x"
+     ],
+     [
+      "doGetValue",
+      [
+       "adl.data._count"
+      ],
+      null
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&a&.id"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "adl.data.&b&.store"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res8"
+   },
+   {
+    "call": "res8",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res8e0"
+   },
+   {
+    "call": "res8e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res8e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8e0",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res8e1"
+   },
+   {
+    "call": "res8e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res8e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res8",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "2"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      "a"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.1.id"
+      ],
+      null
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "",
+    "as": "q"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&b&.id"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "calls": "q"
+   }
+  ]
+ },
+ {
+  "name": "'&' and '-1' shapes",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "1"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      "o"
+     ],
+     [
+      "doGetValue",
+      [
+       "adl.data._count"
+      ],
+      "1"
+     ],
+     [
+      "doGetValue",
+      [
+       "adl.data.0.id"
+      ],
+      "d"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "v",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "call": "a",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "a",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.interactions.&x&.id"
+    ]
+   },
+   {
+    "call": "a",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res9"
+   },
+   {
+    "call": "res9",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res9e0"
+   },
+   {
+    "call": "res9e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res9e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res9e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res9e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res9",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "b"
+   },
+   {
+    "call": "b",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "b",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.data&x"
+    ]
+   },
+   {
+    "call": "b",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objective&o&"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.x-10"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.score.raw!-10"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a&b-1&c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res10"
+   },
+   {
+    "call": "res10",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res10e0"
+   },
+   {
+    "call": "res10e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res10e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e0",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res10e1"
+   },
+   {
+    "call": "res10e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res10e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ],
+    "as": "res10e2"
+   },
+   {
+    "call": "res10e2",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e2",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res10e2",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res10",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a&b-1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&o&.id"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res11"
+   },
+   {
+    "call": "res11",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res11e0"
+   },
+   {
+    "call": "res11e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res11e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res11e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res11e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res11",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "g",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&"
+    ]
+   },
+   {
+    "call": "g",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   }
+  ]
+ },
+ {
+  "name": "compareObjIds",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "2"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      "a"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.1.id"
+      ],
+      "b"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "compareObjIds"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.mode"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res12"
+   },
+   {
+    "call": "res12",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res12e0"
+   },
+   {
+    "call": "res12e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res12e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res12e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res12e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res12e0",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res12e0",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "res12e0",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "res12e0",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "res12",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res12e1"
+   },
+   {
+    "call": "res12e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res12e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res12e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res12e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res12",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "0"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "",
+    "as": "q"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "compareObjIds"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "q"
+     }
+    ],
+    "as": "res13"
+   },
+   {
+    "call": "res13",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res13e0"
+   },
+   {
+    "call": "res13e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res13e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res13e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res13e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res13e0",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res13e0",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "res13",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "x"
+     ]
+    ],
+    "otherwise": "",
+    "as": "r"
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "r"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      null
+     ]
+    ],
+    "otherwise": "",
+    "as": "s"
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "s"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "1"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      null
+     ]
+    ],
+    "otherwise": "",
+    "as": "t"
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "t"
+     }
+    ],
+    "as": "res14"
+   },
+   {
+    "call": "res14",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res14e0"
+   },
+   {
+    "call": "res14e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res14e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res14e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res14e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res14e0",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res14e0",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "res14e0",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "res14",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "calls": "t"
+   }
+  ]
+ },
+ {
+  "name": "no page",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doInitialize"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "compareObjIds"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doSetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.location!x"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.objectives.&o&.id"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     null
+    ],
+    "as": "res15"
+   },
+   {
+    "call": "res15",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "c",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "cmi.objectives.&o&.id"
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.objectives._count"
+      ],
+      "1"
+     ],
+     [
+      "doGetValue",
+      [
+       "cmi.objectives.0.id"
+      ],
+      "o"
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "v",
+    "as": "p"
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res16"
+   },
+   {
+    "call": "res16",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ],
+    "as": "res16e0"
+   },
+   {
+    "call": "res16e0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res16e0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     1
+    ],
+    "as": "res16e1"
+   },
+   {
+    "call": "res16e1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res16e1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e1",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res16e1",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "res16e1",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "res16",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     2
+    ],
+    "as": "res16e2"
+   },
+   {
+    "call": "res16e2",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e2",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res16e2",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     3
+    ],
+    "as": "res16e3"
+   },
+   {
+    "call": "res16e3",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e3",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16e3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "res16e3",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "res16",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     null
+    ],
+    "as": "res17"
+   },
+   {
+    "call": "res17",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     null
+    ],
+    "as": "res18"
+   },
+   {
+    "call": "res18",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "null answers, a null command, parseForIndex, the lists",
+  "archive": "lms",
+  "steps": [
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetValue",
+      [
+       "cmi.a",
+       ""
+      ],
+      null
+     ],
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      "0"
+     ]
+    ],
+    "otherwise": "v",
+    "as": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.a"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "double": "jsobject",
+    "answers": [
+     [
+      "doGetLastError",
+      [
+       "",
+       ""
+      ],
+      null
+     ]
+    ],
+    "otherwise": "v",
+    "as": "q"
+   },
+   {
+    "call": "c",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "calls": "q"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "doGetValue"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "e",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "cmi.objectives.&o&.id"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "plain"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "evaluate",
+    "desc": "(Lnetscape/javascript/JSObject;)Lorg/adl/testsuite/rte/lms/util/Results;",
+    "args": [
+     {
+      "ref": "p"
+     }
+    ],
+    "as": "res19"
+   },
+   {
+    "call": "res19",
+    "method": "getResult",
+    "desc": "(I)Lorg/adl/testsuite/rte/lms/util/Result;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "plain"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "cmi.data.&o&.x"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "parseForIndex",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "cmi.objectives.&o&.x"
+    ]
+   },
+   {
+    "calls": "p"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "g",
+    "method": "addCommand",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "g",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "call": "g",
+    "method": "addParams",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "2"
+    ]
+   },
+   {
+    "call": "g",
+    "method": "getCommList",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "getParamList",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "commandIterator",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   }
+  ]
+ }
+]

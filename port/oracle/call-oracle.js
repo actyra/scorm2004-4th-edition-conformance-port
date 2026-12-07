@@ -55,6 +55,13 @@
  *        original accepts but no class translated so far can produce (translation-conventions.md section 6,
  *        "Test doubles"); test/lib/doubles.ts defines the same doubles. Recorded as {"double": "<name>"},
  *        and so is a double any later step returns.
+ *   { double: "jsobject", answers: [[method, [args], value], ...], otherwise: value, as: "js" }
+ *        a netscape.javascript.JSObject (the boot class path stub) standing for the page an LMS test applet
+ *        scripts (jsObjectDouble below; test/lib/doubles.ts the same): call(method, args) takes as the
+ *        page's answer the value listed for that method and those args, or otherwise, and getMember gives the
+ *        last answer back. Args and values are strings or null.
+ *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
+ *        JSON text: ["call", method, [args]] (args copied when called) and ["get", name].
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
@@ -277,6 +284,7 @@ function stepDescriptor(s, refs) {
   if (s.writeTo !== undefined) return "V";
   if (s.addTo !== undefined) return "Z";
   if (s.text !== undefined) return "Ljava/lang/String;";
+  if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
   if (s.double !== undefined) return "Ljava/lang/Object;";
   if (s.get !== undefined) {
@@ -373,6 +381,47 @@ var DOUBLES = {
   },
 };
 
+/** Every jsobject double, with its state: [object, { answers, last, log }] pairs, for the calls step. */
+var JS_PAGES = [];
+
+/**
+ * The jsobject double (header): a netscape.javascript.JSObject (the boot class path stub) made with
+ * Java.extend. call(method, args) copies args (Command clears and reuses one array), logs
+ * ["call", method, args] and takes as the page's answer the value the step's answers table gives for the
+ * method and those args, or the step's otherwise; getMember(name) logs ["get", name] and returns the last
+ * answer. Answers are strings or null; every other JSObject method throws UnsupportedOperationException.
+ */
+function jsObjectDouble(s) {
+  var isText = function (v) { return v === null || typeof v === "string"; };
+  if (!Array.isArray(s.answers) || !isText(s.otherwise)) throw new Error("jsobject double: answers must be a list and otherwise a string or null");
+  var answers = {};
+  s.answers.forEach(function (a) {
+    if (!Array.isArray(a) || a.length !== 3 || typeof a[0] !== "string" || !Array.isArray(a[1]) || !a[1].every(isText) || !isText(a[2])) {
+      throw new Error("jsobject double: each answer is [method, [args: strings or null], value: string or null]");
+    }
+    answers[JSON.stringify([a[0]].concat(a[1]))] = a[2];
+  });
+  var state = { answers: answers, last: s.otherwise, log: [] };
+  var text = function (v) { return v === null ? null : String(v); };
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("netscape.javascript.JSObject")));
+  var made = new Adapter({
+    call: function (methodName, args) {
+      var copy = [];
+      if (args !== null) for (var k = 0; k < args.length; k++) copy.push(text(args[k]));
+      var m = text(methodName);
+      state.log.push(["call", m, args === null ? null : copy]);
+      var key = JSON.stringify([m].concat(copy));
+      state.last = Object.prototype.hasOwnProperty.call(state.answers, key) ? state.answers[key] : s.otherwise;
+      return null;
+    },
+    getMember: function (name) {
+      state.log.push(["get", text(name)]);
+      return state.last === null ? null : new JString(state.last);
+    },
+  });
+  return { made: made, state: state };
+}
+
 function step(s, refs) {
   if (s.new !== undefined) {
     var ctor = H.cls(s.new).getDeclaredConstructor(Java.to(paramTypes(s.desc), "java.lang.Class[]"));
@@ -462,6 +511,24 @@ function step(s, refs) {
     }
     return sbRef.toString();
   }
+  if (s.double === "jsobject") {
+    var page = jsObjectDouble(s);
+    MADE_DOUBLES.push([page.made, s.double]);
+    JS_PAGES.push([page.made, page.state]);
+    return page.made;
+  }
+  if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
+  if (s.calls !== undefined) {
+    var pageRef = refs[s.calls];
+    for (var pi = 0; pi < JS_PAGES.length; pi++) {
+      if (JS_PAGES[pi][0] === pageRef) {
+        var log = JSON.stringify(JS_PAGES[pi][1].log);
+        JS_PAGES[pi][1].log = [];
+        return log;
+      }
+    }
+    throw new Error("calls step: ref " + s.calls + " is not a jsobject double");
+  }
   if (s.double !== undefined) {
     var dbl = DOUBLES[s.double];
     if (dbl === undefined) throw new Error("double step: unknown double " + s.double);
@@ -509,7 +576,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo].concat(s.same || []);
+  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.calls].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);

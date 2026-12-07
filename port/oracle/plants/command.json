@@ -1,0 +1,412 @@
+{
+  "plants": [
+    {
+      "name": "init: index starts at 1",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    this.mObjIndex = 0;\n  }",
+      "to": "    this.mObjIndex = 1;\n  }"
+    },
+    {
+      "name": "addCommand: not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    deref(this.mCommands).add(string);",
+      "to": "    void string;"
+    },
+    {
+      "name": "addParams: not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    deref(this.mParams).add(string);",
+      "to": "    void string;"
+    },
+    {
+      "name": "addParams: added to the commands",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    deref(this.mParams).add(string);",
+      "to": "    deref(this.mCommands).add(string);"
+    },
+    {
+      "name": "text: null read as \"null\"",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    return javaStringValueOf(deref(o));",
+      "to": "    return javaStringValueOf(o);"
+    },
+    {
+      "name": "evaluate: the index reset per evaluate",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    const results = Results.new$();\n    this.mJSObject = jSObject;",
+      "to": "    const results = Results.new$();\n    this.mObjIndex = 0;\n    this.mJSObject = jSObject;"
+    },
+    {
+      "name": "evaluate: the page not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    this.mJSObject = jSObject;\n    bl = this.mJSObject === null;",
+      "to": "    bl = jSObject === null;"
+    },
+    {
+      "name": "evaluate: no page taken as a page",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    bl = this.mJSObject === null;",
+      "to": "    bl = false;"
+    },
+    {
+      "name": "evaluate: the last command skipped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    for (let i = 0; i < deref(this.mCommands).size(); ++i) {",
+      "to": "    for (let i = 0; i < deref(this.mCommands).size() - 1; ++i) {"
+    },
+    {
+      "name": "evaluate: args not cleared per command",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      for (n = 0; n < objectArray.length; ++n) {\n        objectArray[n] = \"\";\n      }\n      if (deref(this.mParams)",
+      "to": "      n = 0;\n      if (deref(this.mParams)"
+    },
+    {
+      "name": "evaluate: params read with none",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      if (deref(this.mParams).size() !== 0) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "evaluate: '!' not looked for",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        if (Command.text(deref(this.mParams).get(i)).indexOf(\"!\") > -1) {",
+      "to": "        if (false) {"
+    },
+    {
+      "name": "evaluate: the '!' kept in the param",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "deref(this.mParams).get(i)), 0, Command.text(deref(this.mParams).get(i)).indexOf(\"!\")));",
+      "to": "deref(this.mParams).get(i)), 0, Command.text(deref(this.mParams).get(i)).indexOf(\"!\") + 1));"
+    },
+    {
+      "name": "evaluate: the param before '!' not parsed",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "          objectArray[0] = this.parseForIndex(javaSubstring(",
+      "to": "          objectArray[0] = (javaSubstring("
+    },
+    {
+      "name": "evaluate: the value keeps the '!'",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "javaSubstring(Command.text(deref(this.mParams).get(i)), Command.text(deref(this.mParams).get(i)).indexOf(\"!\") + 1, Command.text(deref(this.mParams).get(i)).length);",
+      "to": "javaSubstring(Command.text(deref(this.mParams).get(i)), Command.text(deref(this.mParams).get(i)).indexOf(\"!\"), Command.text(deref(this.mParams).get(i)).length);"
+    },
+    {
+      "name": "evaluate: the value cut at the next '!'",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "javaSubstring(Command.text(deref(this.mParams).get(i)), Command.text(deref(this.mParams).get(i)).indexOf(\"!\") + 1, Command.text(deref(this.mParams).get(i)).length);",
+      "to": "javaSubstring(Command.text(deref(this.mParams).get(i)), Command.text(deref(this.mParams).get(i)).indexOf(\"!\") + 1, Command.text(deref(this.mParams).get(i)).lastIndexOf(\"!\") > Command.text(deref(this.mParams).get(i)).indexOf(\"!\") ? Command.text(deref(this.mParams).get(i)).lastIndexOf(\"!\") : Command.text(deref(this.mParams).get(i)).length);"
+    },
+    {
+      "name": "evaluate: a plain param not parsed",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "          objectArray[0] = this.parseForIndex(Command.text(deref(this.mParams).get(i)));",
+      "to": "          objectArray[0] = Command.text(deref(this.mParams).get(i));"
+    },
+    {
+      "name": "evaluate: compareObjIds not recognized",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      if (Command.text(deref(this.mCommands).get(i)) === \"compareObjIds\") {",
+      "to": "      if (Command.text(deref(this.mCommands).get(i)) === \"compareObjId\") {"
+    },
+    {
+      "name": "evaluate: compareObjIds run with no page",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        if (bl) continue;\n        results.addResult(this.compareObjIds());",
+      "to": "        results.addResult(this.compareObjIds());"
+    },
+    {
+      "name": "evaluate: compareObjIds' result dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        results.addResult(this.compareObjIds());",
+      "to": "        this.compareObjIds();"
+    },
+    {
+      "name": "evaluate: compareObjIds falls through",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        results.addResult(this.compareObjIds());\n        continue;",
+      "to": "        results.addResult(this.compareObjIds());"
+    },
+    {
+      "name": "evaluate: '-1' not looked for",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        if (deref(objectArray[0]).indexOf(\"-1\") > -1) { // (String): site C24",
+      "to": "        if (false) {"
+    },
+    {
+      "name": "evaluate: '-1' only at the start",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        if (deref(objectArray[0]).indexOf(\"-1\") > -1) { // (String): site C24",
+      "to": "        if (deref(objectArray[0]).indexOf(\"-1\") === 0) {"
+    },
+    {
+      "name": "evaluate: the failed id from the parsed param",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "          const string = this.extractObjectiveId(Command.text(deref(this.mParams).get(i)));",
+      "to": "          const string = this.extractObjectiveId(deref(objectArray[0]));"
+    },
+    {
+      "name": "evaluate: the failed message changed",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "FailedResult.new$S(\"Attempted to access an objective with the id \\\"\" + string",
+      "to": "FailedResult.new$S(\"Attempted to access objective with the id \\\"\" + string"
+    },
+    {
+      "name": "evaluate: the failed result dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "          results.addResult(FailedResult.new$S(",
+      "to": "          void (FailedResult.new$S("
+    },
+    {
+      "name": "evaluate: a failed command still called",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "was not found.\"));\n          continue;",
+      "to": "was not found.\"));"
+    },
+    {
+      "name": "evaluate: the command not called",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        deref(this.mJSObject).call(Command.text(deref(this.mCommands).get(i)), objectArray);",
+      "to": "        void objectArray;"
+    },
+    {
+      "name": "evaluate: the command's args not passed",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        deref(this.mJSObject).call(Command.text(deref(this.mCommands).get(i)), objectArray);",
+      "to": "        deref(this.mJSObject).call(Command.text(deref(this.mCommands).get(i)), [\"\", \"\"]);"
+    },
+    {
+      "name": "evaluate: lmsReturned misnamed",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "  private static readonly LMS_RETURNED: string = \"lmsReturned\";",
+      "to": "  private static readonly LMS_RETURNED: string = \"lmsreturned\";"
+    },
+    {
+      "name": "evaluate: args not cleared for the error",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        for (let j = 0; j < objectArray.length; ++j) {\n          objectArray[j] = \"\";\n        }",
+      "to": "        void 0;"
+    },
+    {
+      "name": "evaluate: the error not asked",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        deref(this.mJSObject).call(\"doGetLastError\", objectArray);",
+      "to": "        void 0;"
+    },
+    {
+      "name": "evaluate: the error asked by another name",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        deref(this.mJSObject).call(\"doGetLastError\", objectArray);",
+      "to": "        deref(this.mJSObject).call(\"doGetDiagnostic\", objectArray);"
+    },
+    {
+      "name": "evaluate: value and error swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        results.addResult(Result.new$SSI(string, string2, this.mObjIndex));",
+      "to": "        results.addResult(Result.new$SSI(string2, string, this.mObjIndex));"
+    },
+    {
+      "name": "evaluate: the index not carried",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        results.addResult(Result.new$SSI(string, string2, this.mObjIndex));",
+      "to": "        results.addResult(Result.new$SSI(string, string2, 0));"
+    },
+    {
+      "name": "evaluate: a result added twice",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        results.addResult(Result.new$SSI(string, string2, this.mObjIndex));\n        continue;",
+      "to": "        results.addResult(Result.new$SSI(string, string2, this.mObjIndex));\n        results.addResult(Result.new$SSI(string, string2, this.mObjIndex));\n        continue;"
+    },
+    {
+      "name": "evaluate: no page prints nothing",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      System.out.println(\"jscall: \" + Command.text(deref(this.mCommands).get(i)));",
+      "to": "      void 0;"
+    },
+    {
+      "name": "evaluate: no page prints no args",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        System.out.println(\"arg \" + n + \": \" + objectArray[n]); // (String): site C24",
+      "to": "        void 0;"
+    },
+    {
+      "name": "evaluate: no page prints one arg",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      for (n = 0; n < objectArray.length; ++n) {\n        System.out.println(",
+      "to": "      for (n = 0; n < objectArray.length - 1; ++n) {\n        System.out.println("
+    },
+    {
+      "name": "extract: '&' not looked for",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    if (string.indexOf(\"&\") > -1) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "extract: from the '&'",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      return javaSubstring(string, string.indexOf(\"&\") + 1, string.lastIndexOf(\"&\"));",
+      "to": "      return javaSubstring(string, string.indexOf(\"&\"), string.lastIndexOf(\"&\"));"
+    },
+    {
+      "name": "extract: to the end",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      return javaSubstring(string, string.indexOf(\"&\") + 1, string.lastIndexOf(\"&\"));",
+      "to": "      return javaSubstring(string, string.indexOf(\"&\") + 1, string.length);"
+    },
+    {
+      "name": "parse: looked up with no page",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    if (this.mJSObject !== null && deref(string).indexOf(\"&\") !== -1) {",
+      "to": "    if (deref(string).indexOf(\"&\") !== -1) {"
+    },
+    {
+      "name": "parse: '&' not needed",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    if (this.mJSObject !== null && deref(string).indexOf(\"&\") !== -1) {",
+      "to": "    if (this.mJSObject !== null) {"
+    },
+    {
+      "name": "parse: data not recognized",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      if (at(stringArray, 0).indexOf(\"data\") !== -1) {",
+      "to": "      if (at(stringArray, 0).indexOf(\"dat a\") !== -1) {"
+    },
+    {
+      "name": "parse: data's tail dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        return at(stringArray, 0) + this.findData(at(stringArray, 1)) + at(stringArray, 2);",
+      "to": "        return at(stringArray, 0) + this.findData(at(stringArray, 1));"
+    },
+    {
+      "name": "parse: objective not recognized",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      if (at(stringArray, 0).indexOf(\"objective\") !== -1) {",
+      "to": "      if (at(stringArray, 0).indexOf(\"objectives.x\") !== -1) {"
+    },
+    {
+      "name": "parse: objective's head dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        return at(stringArray, 0) + this.findObjective(at(stringArray, 1)) + at(stringArray, 2);",
+      "to": "        return this.findObjective(at(stringArray, 1)) + at(stringArray, 2);"
+    },
+    {
+      "name": "parse: objectives looked up as data",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "        return at(stringArray, 0) + this.findObjective(at(stringArray, 1))",
+      "to": "        return at(stringArray, 0) + this.findData(at(stringArray, 1))"
+    },
+    {
+      "name": "objective: the count asked by another name",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    const objectArray: string[] = [\"cmi.objectives._count\"];",
+      "to": "    const objectArray: string[] = [\"cmi.objectives.count\"];"
+    },
+    {
+      "name": "objective: a bad count not caught",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      n = parseJavaInt(Command.text(deref(this.mJSObject).getMember(Command.LMS_RETURNED)));\n    } catch ($e) {\n      caught($e, \"Exception\");\n    }\n    let n2 = -1;\n    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];",
+      "to": "      n = parseJavaInt(Command.text(deref(this.mJSObject).getMember(Command.LMS_RETURNED)));\n    } catch ($e) {\n      throw $e;\n    }\n    let n2 = -1;\n    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];"
+    },
+    {
+      "name": "objective: the id asked by another name",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];",
+      "to": "      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".ID\"];"
+    },
+    {
+      "name": "objective: the last id skipped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];",
+      "to": "    for (let i = 0; i < n - 1; ++i) {\n      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];"
+    },
+    {
+      "name": "objective: the last match kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];\n      deref(this.mJSObject).call(\"doGetValue\", objectArray2);\n      const string3 = Command.text(deref(this.mJSObject).getMember(Command.LMS_RETURNED));\n      if (!(string3 === string)) continue;\n      n2 = i;\n      break;",
+      "to": "      const objectArray2: string[] = [\"cmi.objectives.\" + i + \".id\"];\n      deref(this.mJSObject).call(\"doGetValue\", objectArray2);\n      const string3 = Command.text(deref(this.mJSObject).getMember(Command.LMS_RETURNED));\n      if (!(string3 === string)) continue;\n      n2 = i;"
+    },
+    {
+      "name": "objective: the index not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    this.mObjIndex = n2;\n    string2 = \"\" + n2;\n    return string2;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.util.Command#findData",
+      "to": "    string2 = \"\" + n2;\n    return string2;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.util.Command#findData"
+    },
+    {
+      "name": "data: the count asked by another name",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    const objectArray: string[] = [\"adl.data._count\"];",
+      "to": "    const objectArray: string[] = [\"adl.data.count\"];"
+    },
+    {
+      "name": "data: a bad count not caught",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      n = parseJavaInt(Command.text(deref(this.mJSObject).getMember(Command.LMS_RETURNED)));\n    } catch ($e) {\n      caught($e, \"Exception\");\n    }\n    let n2 = -1;\n    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"adl.data.\" + i + \".id\"];",
+      "to": "      n = parseJavaInt(Command.text(deref(this.mJSObject).getMember(Command.LMS_RETURNED)));\n    } catch ($e) {\n      throw $e;\n    }\n    let n2 = -1;\n    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"adl.data.\" + i + \".id\"];"
+    },
+    {
+      "name": "data: the id asked by another name",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      const objectArray2: string[] = [\"adl.data.\" + i + \".id\"];",
+      "to": "      const objectArray2: string[] = [\"adl.data.\" + i + \".ID\"];"
+    },
+    {
+      "name": "data: not found gives 0",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    let n2 = -1;\n    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"adl.data.\" + i + \".id\"];",
+      "to": "    let n2 = 0;\n    for (let i = 0; i < n; ++i) {\n      const objectArray2: string[] = [\"adl.data.\" + i + \".id\"];"
+    },
+    {
+      "name": "data: the index not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    this.mObjIndex = n2;\n    string2 = \"\" + n2;\n    return string2;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.util.Command#compareObjIds",
+      "to": "    string2 = \"\" + n2;\n    return string2;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.util.Command#compareObjIds"
+    },
+    {
+      "name": "compare: no ids asked",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    for (let i = 0; i < n; ++i) {\n      string = \"cmi.objectives.\" + i + \".id\";",
+      "to": "    for (let i = 0; i < 0; ++i) {\n      string = \"cmi.objectives.\" + i + \".id\";"
+    },
+    {
+      "name": "compare: an id not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      specialResult.addObj(string3);",
+      "to": "      void string3;"
+    },
+    {
+      "name": "compare: a bad count read as 0",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    const n = parseJavaInt(string2);",
+      "to": "    let n = 0;\n    try {\n      n = parseJavaInt(string2);\n    } catch ($e) {\n      caught($e, \"Exception\");\n    }"
+    },
+    {
+      "name": "compare: the id asked by another name",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "      string = \"cmi.objectives.\" + i + \".id\";",
+      "to": "      string = \"cmi.objectives.\" + i + \".identifier\";"
+    },
+    {
+      "name": "lists: the iterator over the params",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "    return deref(this.mCommands).iterator();",
+      "to": "    return deref(this.mParams).iterator();"
+    },
+    {
+      "name": "lists: the commands for the params",
+      "file": "src/org/adl/testsuite/rte/lms/util/Command.ts",
+      "from": "  getParamList(): JavaArrayList<unknown> | null {\n    return this.mParams;",
+      "to": "  getParamList(): JavaArrayList<unknown> | null {\n    return this.mCommands;"
+    },
+    {
+      "name": "jsobject double: args logged by reference",
+      "file": "test/lib/doubles.ts",
+      "from": "    const copy = args === null ? null : args.map((a) => (a === null ? null : String(a)));\n    this.log.push([\"call\", methodName, copy]);",
+      "to": "    const copy = args === null ? null : args.map((a) => (a === null ? null : String(a)));\n    this.log.push([\"call\", methodName, args]);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "evaluate: a trailing '!' read as a value",
+      "reason": "When the '!' is the param's last character, substring(indexOf('!') + 1, length) is already \"\", so taking the else branch gives the same value the then branch does; the original's test changes nothing it returns."
+    }
+  ]
+}

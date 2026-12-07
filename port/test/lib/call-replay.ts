@@ -31,7 +31,7 @@ import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
-import { doubleNameOf, makeDouble } from "./doubles.ts";
+import { doubleNameOf, jsObjectLog, makeDouble } from "./doubles.ts";
 
 export interface Step {
   new?: string;
@@ -63,6 +63,12 @@ export interface Step {
   index?: number;
   /** A test double by name (oracle/call-oracle.js header; test/lib/doubles.ts). */
   double?: string;
+  /** The jsobject double's answers: [method, args, value] (oracle/call-oracle.js header). */
+  answers?: unknown;
+  /** The jsobject double's answer for a call its answers do not list. */
+  otherwise?: unknown;
+  /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
+  calls?: string;
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -283,7 +289,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
-      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];
+      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.calls, ...(s.same ?? [])];
       names.push(s.addTo);
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
@@ -322,9 +328,13 @@ export function replay(scenario: Scenario): StepRecord[] {
           const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : jdkFactory!];
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
+        } else if (s.calls !== undefined) {
+          // As the oracle does: the double's log as JSON text, emptied.
+          v = jsObjectLog(refs[s.calls], s.calls);
+          retDesc = "Ljava/lang/String;";
         } else if (s.double !== undefined) {
           // As the oracle does: the double, recorded by its name, not as an object.
-          const d = makeDouble(s.double);
+          const d = makeDouble(s.double, s);
           if (s.as !== undefined) refs[s.as] = d;
           return { ret: { double: s.double } };
         } else if (s.vector !== undefined) {
