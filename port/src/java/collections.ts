@@ -7,7 +7,7 @@
 import { javaEquals, javaObjectHashCode, javaStringValueOf, throwJava } from "./runtime.ts";
 import { registerClass } from "./classes.ts";
 
-/** java.util.LinkedList: add, removeFirst, size. */
+/** java.util.LinkedList: add, removeFirst, size, toString, iterator. */
 export class JavaLinkedList<T> {
   static readonly $javaName: string = "java.util.LinkedList";
   static new$(): JavaLinkedList<unknown> {
@@ -15,16 +15,51 @@ export class JavaLinkedList<T> {
   }
 
   private items: T[] = [];
+  /** AbstractList.modCount: linkLast (add) and unlinkFirst (removeFirst) each count a structural change. */
+  private modCount = 0;
 
-  /** add(E): appends; always true. */
+  /** add(E): appends (linkLast, which counts the change); always true. */
   add(v: T): boolean {
     this.items.push(v);
+    this.modCount++;
     return true;
   }
   /** removeFirst(): NoSuchElementException (no message) when empty. */
   removeFirst(): T {
     if (this.items.length === 0) throwJava("NoSuchElementException");
+    this.modCount++;
     return this.items.shift() as T;
+  }
+  /**
+   * AbstractCollection.toString(): "[" and each element's String.valueOf, ", " between, "]"; the list itself
+   * as an element is "(this Collection)". The oracle records ADLMessageCollection's queue by it.
+   */
+  toString(): string {
+    const parts: string[] = [];
+    for (const e of this.items) {
+      const self = (e as unknown) === this;
+      parts.push(self ? "(this Collection)" : javaStringValueOf(e));
+    }
+    return "[" + parts.join(", ") + "]";
+  }
+  /**
+   * iterator(): AbstractSequentialList.iterator() is listIterator(0), a LinkedList.ListItr. hasNext() is
+   * nextIndex < size(); next() checks the list's modCount first (ConcurrentModificationException), then
+   * hasNext() (NoSuchElementException, no message). With every structural change refused first, reading by
+   * index gives the nodes ListItr walks. Activity.getCommandsKey hands it out.
+   */
+  iterator(): JavaIterator<T> {
+    const list = this;
+    const expected = this.modCount;
+    let nextIndex = 0;
+    return {
+      hasNext: () => nextIndex < list.items.length,
+      next: () => {
+        if (expected !== list.modCount) throwJava("ConcurrentModificationException");
+        if (!(nextIndex < list.items.length)) throwJava("NoSuchElementException");
+        return list.items[nextIndex++];
+      },
+    };
   }
   size(): number {
     return this.items.length;

@@ -1,7 +1,8 @@
 /*
  * Shared jjs (Nashorn, Java 8) harness for the oracles that run the ORIGINAL ADL classes.
  *
- * Isolation: every scenario gets a fresh URLClassLoader over legacy/.../lib/*.jar (java40.jar excluded),
+ * Isolation: every scenario gets a fresh URLClassLoader over legacy/.../lib's jars (java40.jar excluded), in
+ * the order of the SCO test pages' applet archive list or, for an "lms" scenario, the LMS test applet's,
  * so every static field of every ADL class starts from its class initializer, exactly as in a freshly
  * launched browser JVM. There is no hand-written list of statics to reset, so none can be missed. The ADL
  * jars must therefore NOT be on jjs's own classpath (parent-first delegation would share them).
@@ -55,21 +56,32 @@ var H = (function () {
   var ARCHIVE = "saxon8.jar,jdom.jar,xercesImpl.jar,xml-apis.jar,xmlParserAPIs.jar,xalan.jar,ant.jar,java40.jar," +
     "debug.jar,util.jar,adlvalidator.jar,testsuiteutil.jar,ContentPackageTest.jar,MetadataTest.jar,SCOTest.jar," +
     "cmidatamodel.jar,joda-time-1.1.jar,jaxen-1.1.1.jar";
+  // The LMS test's applet (TestSuite/LMSRTE/LMSControls.htm) loads its own list, in this order.
+  var LMS_ARCHIVE = "debug.jar,util.jar,testsuiteutil.jar,java40.jar,cmidatamodel.jar,LMSTest.jar,joda-time-1.1.jar";
   var jarUrls = null;
-  function setLib(libDir) {
+  var lmsJarUrls = null;
+  function urls(libDir, archive) {
     var list = [];
-    ARCHIVE.split(",").forEach(function (name) {
+    archive.split(",").forEach(function (name) {
       var p = Paths.get(libDir, name);
       if (name !== "java40.jar" && Files.exists(p)) list.push(p);
     });
-    jarUrls = Java.to(list.map(function (p) { return p.toUri().toURL(); }), "java.net.URL[]");
+    return Java.to(list.map(function (p) { return p.toUri().toURL(); }), "java.net.URL[]");
+  }
+  function setLib(libDir) {
+    jarUrls = urls(libDir, ARCHIVE);
+    lmsJarUrls = urls(libDir, LMS_ARCHIVE);
   }
 
   var loader = null;
   var types = {};
-  /** New loader for a new scenario. Its parent, the application loader, has no ADL jars on it. */
-  function freshLoader() {
-    loader = new URLClassLoader(jarUrls, ClassLoader.getSystemClassLoader());
+  /**
+   * New loader for a new scenario. Its parent, the application loader, has no ADL jars on it. archive "lms"
+   * loads the LMS test applet's list; anything else but undefined is a harness error.
+   */
+  function freshLoader(archive) {
+    if (archive !== undefined && archive !== "lms") throw new Error("unknown archive " + archive);
+    loader = new URLClassLoader(archive === "lms" ? lmsJarUrls : jarUrls, ClassLoader.getSystemClassLoader());
     types = {};
   }
   function cls(name) {

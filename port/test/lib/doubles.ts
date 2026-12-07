@@ -15,6 +15,8 @@ import type { DateTimeFieldType } from "../../src/org/joda/time/DateTimeFieldTyp
 import { DurationField } from "../../src/org/joda/time/DurationField.ts";
 import type { DurationFieldType } from "../../src/org/joda/time/DurationFieldType.ts";
 import type { W3CNode } from "../../src/java/dom.ts";
+import { PackageChecker } from "../../src/org/adl/validator/packagechecker/PackageChecker.ts";
+import type { Result } from "../../src/org/adl/validator/util/Result.ts";
 
 function adapterUnsupported(): never {
   throw new JavaException("UnsupportedOperationException");
@@ -101,6 +103,13 @@ class W3CNodeDouble implements W3CNode {
   readonly $w3cNode = true as const;
 }
 
+/** packageChecker: a PackageChecker whose check() returns null (PackageChecker declares no other method). */
+class PackageCheckerDouble extends PackageChecker {
+  override check(): Result | null {
+    return null;
+  }
+}
+
 /** Every double makeDouble made, with its name, so a step that returns one records it by name. */
 const madeDoubles = new WeakMap<object, string>();
 
@@ -119,8 +128,9 @@ export function makeDouble(name: string): object {
   let d: { init$(): void };
   if (name === "impreciseDurationField") d = new ImpreciseDurationFieldDouble() as unknown as { init$(): void };
   else if (name === "unitlessDateTimeField") d = new UnitlessDateTimeFieldDouble() as unknown as { init$(): void };
+  else if (name === "packageChecker") d = new PackageCheckerDouble() as unknown as { init$(): void };
   else throw new Error(`replay: double step: unknown double ${name}`);
-  // The Joda class's constructor, as the adapter's super() runs it.
+  // The superclass's constructor, as the adapter's super() runs it.
   d.init$();
   madeDoubles.set(d, name);
   return d;

@@ -1469,6 +1469,72 @@
       "file": "test/lib/memory-fs.ts",
       "from": "    const body = /^[A-Za-z]:/.test(path) ? path.substring(2) : path;",
       "to": "    const body = path;"
+    },
+    {
+      "name": "linked list: add not counted as a change",
+      "file": "src/java/collections.ts",
+      "from": "    this.items.push(v);\n    this.modCount++;\n",
+      "to": ""
+    },
+    {
+      "name": "linked list: removeFirst not counted as a change",
+      "file": "src/java/collections.ts",
+      "from": "    this.modCount++;\n    return this.items.shift() as T;",
+      "to": "    return this.items.shift() as T;"
+    },
+    {
+      "name": "linked list: removeFirst counted before the empty check",
+      "file": "src/java/collections.ts",
+      "from": "    if (this.items.length === 0) throwJava(\"NoSuchElementException\");\n    this.modCount++;\n    return this.items.shift() as T;",
+      "to": "    this.modCount++;\n    if (this.items.length === 0) throwJava(\"NoSuchElementException\");\n    return this.items.shift() as T;"
+    },
+    {
+      "name": "linked list: iterator's change check dropped",
+      "file": "src/java/collections.ts",
+      "from": "        if (expected !== list.modCount) throwJava(\"ConcurrentModificationException\");\n",
+      "to": ""
+    },
+    {
+      "name": "linked list: iterator's end checked before the change",
+      "file": "src/java/collections.ts",
+      "from": "        if (expected !== list.modCount) throwJava(\"ConcurrentModificationException\");\n        if (!(nextIndex < list.items.length)) throwJava(\"NoSuchElementException\");",
+      "to": "        if (!(nextIndex < list.items.length)) throwJava(\"NoSuchElementException\");\n        if (expected !== list.modCount) throwJava(\"ConcurrentModificationException\");"
+    },
+    {
+      "name": "linked list: iterator's end not checked",
+      "file": "src/java/collections.ts",
+      "from": "        if (!(nextIndex < list.items.length)) throwJava(\"NoSuchElementException\");\n",
+      "to": ""
+    },
+    {
+      "name": "linked list: hasNext checks for a change",
+      "file": "src/java/collections.ts",
+      "from": "      hasNext: () => nextIndex < list.items.length,\n      next: () => {\n        if (expected !== list.modCount)",
+      "to": "      hasNext: () => {\n        if (expected !== list.modCount) throwJava(\"ConcurrentModificationException\");\n        return nextIndex < list.items.length;\n      },\n      next: () => {\n        if (expected !== list.modCount)"
+    },
+    {
+      "name": "linked list: hasNext off by one",
+      "file": "src/java/collections.ts",
+      "from": "      hasNext: () => nextIndex < list.items.length,\n      next: () => {\n        if (expected !== list.modCount)",
+      "to": "      hasNext: () => nextIndex <= list.items.length,\n      next: () => {\n        if (expected !== list.modCount)"
+    },
+    {
+      "name": "linked list: toString's self not named",
+      "file": "src/java/collections.ts",
+      "from": "      parts.push(self ? \"(this Collection)\" : javaStringValueOf(e));",
+      "to": "      parts.push(javaStringValueOf(self ? \"self\" : e));"
+    },
+    {
+      "name": "linked list: toString's separator without a space",
+      "file": "src/java/collections.ts",
+      "from": "    return \"[\" + parts.join(\", \") + \"]\";",
+      "to": "    return \"[\" + parts.join(\",\") + \"]\";"
+    },
+    {
+      "name": "linked list: toString's null as empty",
+      "file": "src/java/collections.ts",
+      "from": "      parts.push(self ? \"(this Collection)\" : javaStringValueOf(e));",
+      "to": "      parts.push(self ? \"(this Collection)\" : e === null ? \"\" : javaStringValueOf(e));"
     }
   ],
   "equivalent": [

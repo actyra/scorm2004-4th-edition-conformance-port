@@ -25,6 +25,7 @@ import { MemoryFileSystem } from "./memory-fs.ts";
 const PINNED_ZONE = "America/New_York";
 import { Logger } from "../../src/java/logging.ts";
 import type { LogRecord } from "../../src/java/logging.ts";
+import type { JavaIterator } from "../../src/java/collections.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
 import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
@@ -80,6 +81,8 @@ export interface Scenario {
   env?: Record<string, string | null>;
   /** Its own folder, "${FILES}" in arguments, and each step's file deltas (oracle/call-oracle.js header). */
   files?: true;
+  /** "lms": the LMS test applet's jars (oracle/call-oracle.js header); the replay ignores it. */
+  archive?: "lms";
   /** Folders ("a/b/": null) and ASCII files ("a/b.txt": text) made in that folder before anything is recorded. */
   seed?: Record<string, string | null>;
   /** Started threads run to the end after each step (the oracle's quiescence); otherwise none may start. */
@@ -174,6 +177,14 @@ function record(v: unknown, retDesc: string): unknown {
     const items: unknown[] = [];
     while (e.hasMoreElements()) items.push(record(e.nextElement(), "L"));
     return { enumeration: items };
+  }
+  // As the oracle does: an Iterator is drained and recorded by its items.
+  const it = v as { hasNext?: unknown; next?: unknown };
+  if (typeof it.hasNext === "function" && typeof it.next === "function") {
+    const i = v as JavaIterator<unknown>;
+    const items: unknown[] = [];
+    while (i.hasNext()) items.push(record(i.next(), "L"));
+    return { iterator: items };
   }
   // As the oracle does: a test double handed back is recorded by its name.
   const dbl = doubleNameOf(v as object);

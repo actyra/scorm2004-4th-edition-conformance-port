@@ -589,7 +589,14 @@ then make no scaled field. A third, `w3cNode`, implements `org.w3c.dom.Node` wit
 `MetadataData`, which stores its root LOM node and hands it back without calling it (on the
 TypeScript side `src/java/dom.ts` has only a marker type for `Node`). A step that returns a double, as
 `getRootLOMNode` does, records it as `{"double": "<name>"}` too, on both sides, since the adapter's class
-name is Nashorn's and has no counterpart in the translation.
+name is Nashorn's and has no counterpart in the translation. A fourth, `packageChecker`, subclasses the
+abstract `PackageChecker` with a `check()` that returns null, so its constructor and `mResult` field run
+before any checker is translated.
+
+A scenario with `"archive": "lms"` loads the jars the LMS test applet loads (`TestSuite/LMSRTE/LMSControls.htm`:
+debug, util, testsuiteutil, cmidatamodel, LMSTest and joda-time, in that order) instead of the SCO test
+pages' list, so an LMS-side class is recorded with the classes it can reach in the LMS test, and a class
+it cannot reach there does not load. The replay has one translation per class name and ignores it.
 
 Four gates stand behind every translated class, and a class is not done until all four pass:
 

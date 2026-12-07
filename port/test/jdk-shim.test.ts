@@ -361,6 +361,7 @@ function run(c: JdkCase): unknown {
     }
     case "linkedList": {
       const ll = new JavaLinkedList<string>();
+      let lit: JavaIterator<string> | null = null;
       return c.ops.map(([op, a]) => {
         try {
           let r: unknown;
@@ -368,6 +369,12 @@ function run(c: JdkCase): unknown {
             case "add": r = ll.add(a as string); break;
             case "removeFirst": r = ll.removeFirst(); break;
             case "size": r = ll.size(); break;
+            case "it": lit = ll.iterator(); r = "it"; break;
+            case "hasNext": r = lit!.hasNext(); break;
+            case "next": r = lit!.next(); break;
+            case "str": r = ll.toString(); break;
+            case "null": r = ll.add(null as unknown as string); break;
+            case "self": r = ll.add(ll as unknown as string); break;
             default: throw new Error("bad op " + op);
           }
           return { ret: r };
