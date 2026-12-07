@@ -397,13 +397,29 @@ the host is what Java 8 hands its native code: `getBooleanAttributes`, `createDi
 extracted from its rt.jar (see "What is translated from" for why `-cp rt.jar` is not enough):
 `resolve` neither trims a trailing separator nor keeps a drive ("C:") relative, and `isInvalid` rejects
 only a NUL unless `jdk.io.File.enableADS` is "false". The jdk-oracle cases `fileChild` (88), `fileParent`
-(14) and `fisOpen` (11) hold the Java side to the JVM's; `fsOps` (4 sequences of 73 operations on a fresh
+(14) and `fisOpen` (11) hold the Java side to the JVM's; `fsOps` (18 sequences of 212 operations on a fresh
 temporary folder, written `${T}`) holds the Java side and test/lib/memory-fs.ts together to the JVM on
 NTFS: names matched without case but kept as made (the canonical path spells each existing name as made,
 and a rewritten file keeps its name), a listing in NTFS's order, `..` resolved by name, the reasons an open
 fails, reads in pieces, and a write of 0 bytes after close, which Java 8 lets pass. The
 memory file system refuses any shape the oracle did not record (a drive-relative path, a name ending in a
 dot or space, a file used as a folder) rather than guess Windows' answer.
+
+**Names Windows forbids.** LogFileGenerator puts a test's name into a folder name, and its `encode` keeps
+`< > " | ? *` while a name like "http:x" keeps its colon, so those names reach the file system. Seven `fsOps`
+sequences (one per character, 106 operations) record what Java 8 does with them on NTFS: nothing exists or
+lists, no folder is made, and an open fails with "The filename, directory name, or volume label syntax is
+incorrect". The canonical path differs by character and place: as given for `< > "` anywhere and for `:` or
+`|` in the last name; an IOException with that same message for `:` or `|` in an earlier name; and an
+IOException for `?` or `*` anywhere, whose message is not repeatable (one run recorded the syntax message,
+the next "Invalid argument", for the same operation; oracle/probes/wildcard-canonical-probe.js), so no case
+records it. The consequence that does repeat is `mkdirs`: it makes the missing parents of a last name with
+`< > " : |`, and nothing for `?` or `*`. A colon in the last name of an open is an NTFS alternate data stream
+(oracle/probes/ads-probe.js: writing "w:x.txt" makes a file "w"); the memory file system refuses that, and
+the cases leave it out. Seven more sequences (33 operations) open such names below a folder that is missing,
+as LogFileGenerator's copies do when `mkdirs` made nothing for a "?" in the test folder's name: Windows
+reports the missing folder first ("The system cannot find the path specified") for every character but a
+`:` in an earlier name, which fails with the syntax message wherever it sits.
 
 **printStackTrace.** `Throwable.printStackTrace()` writes `toString()` to System.err, without the
 `\tat ...` frames: they name the JVM's call stack (class, method, source line), which the port does not

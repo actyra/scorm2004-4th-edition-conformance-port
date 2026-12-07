@@ -15,22 +15,34 @@
  *   mkdirs "SUB\x\y" makes "Sub\x\y", and the canonical path of "sub\X\new.txt" is "Sub\x\new.txt".
  * - A listing is in NTFS's order: names compared code unit by code unit after upcasing a-z, so "_u" follows
  *   "c.TXT" and "10.txt" precedes "9.txt" (fsOps).
- * - Opening fails with Windows' reasons: a name holding "?" or "*" (fisOpen): "The filename, directory name,
- *   or volume label syntax is incorrect"; a UNC server it does not know: "The network path was not found";
+ * - Opening fails with Windows' reasons: a name Windows forbids (below): "The filename, directory name, or
+ *   volume label syntax is incorrect"; a UNC server it does not know: "The network path was not found";
  *   a folder: "Access is denied"; a missing folder on the way: "The system cannot find the path specified";
- *   a missing file, for reading: "The system cannot find the file specified". Windows' other forbidden
- *   names (< > " | and a ":" past the drive, which in the last name opens an alternate data stream on
- *   NTFS) were not recorded, and are refused.
+ *   a missing file, for reading: "The system cannot find the file specified".
+ * - Names Windows forbids (holding < > : " | ? *, a ":" counted past the drive) answer as fsOps recorded them
+ *   on NTFS, wherever the name sits: nothing exists or lists there, no folder is made, and an open fails with
+ *   the syntax reason above, unless a folder before that name is missing: then the open fails as any open
+ *   below a missing folder does ("The system cannot find the path specified"; fsOps "q\r?s\t.txt" and
+ *   "u\v?w.txt", q and u missing), for every one of the characters but a ":" in a name before the last, which
+ *   fails with the syntax reason wherever it sits. The canonical path is the path as given (existing names
+ *   spelled as made), except that a ":" or "|" in a name before the last fails with an IOException of that
+ *   same reason, and a "?" or "*" anywhere with IOException "Invalid argument". No record holds that last
+ *   exception: its message is not repeatable on the JVM (oracle/probes/wildcard-canonical-probe.js), so fsOps
+ *   has no canonical op for those two characters, and File.mkdirs, the one route ADL has there, discards it.
+ *   Refused: a ":" in the last name of an open, or where the name before the colon exists (an NTFS alternate
+ *   data stream: fsOps wrote "w:x.txt" and made a file "w"), and a forbidden name in a path that also holds
+ *   "." or "..".
  * - The empty path names nothing (fsOps: exists("") is false on Java 8); every other use of it is refused.
  * Each open handle reads or writes from where it last did, as a Windows handle does. Opening an existing file
  * for writing empties it and keeps its name as made (fsOps: "F.txt" rewritten as "f.TXT" stays "F.txt").
  */
 import type { HostFileSystem } from "../../src/java/io.ts";
+import { throwJava } from "../../src/java/runtime.ts";
 
-/** Wildcards: Windows refuses a name holding one (fisOpen "?.xml" and "a*b.xml"). */
+/** The characters Windows forbids in a name (a ":" counted past the drive). */
+const FORBIDDEN = /[<>:"|?*]/;
+/** Of those, the wildcards. */
 const WILDCARDS = /[?*]/;
-/** Windows' other forbidden name characters; with a ":" past the drive, not recorded here. */
-const UNRECORDED = /[<>"|]/;
 const SYNTAX = "The filename, directory name, or volume label syntax is incorrect";
 
 /** One file or folder: its name as made, where it is (as first named), and a file's bytes. */
@@ -72,6 +84,7 @@ export class MemoryFileSystem implements HostFileSystem {
 
   attributes(path: string): "file" | "directory" | null {
     if (path === "") return null;
+    if (this.forbidden(path) !== null) return null;
     this.refuseUnrecorded(path, "attributes");
     const a = this.abs(path);
     if (a.names.length === 0 && this.isDriveRoot(a.root)) return "directory";
@@ -79,6 +92,7 @@ export class MemoryFileSystem implements HostFileSystem {
   }
 
   createDirectory(path: string): boolean {
+    if (this.forbidden(path) !== null) return false;
     this.refuseUnrecorded(path, "createDirectory");
     const a = this.abs(path);
     if (a.names.length === 0 || this.entries.has(MemoryFileSystem.key(a))) return false;
@@ -90,6 +104,7 @@ export class MemoryFileSystem implements HostFileSystem {
   }
 
   list(path: string): string[] | null {
+    if (this.forbidden(path) !== null) return null;
     this.refuseUnrecorded(path, "list");
     const a = this.abs(path);
     const key = MemoryFileSystem.key(a);
@@ -111,8 +126,14 @@ export class MemoryFileSystem implements HostFileSystem {
   }
 
   canonicalize(path: string): string {
-    this.refuseUnrecorded(path, "canonicalize");
     if (/^[a-z]:/.test(path)) throw new Error(`MemoryFileSystem: a lower-case drive letter is not a recorded shape: ${path}`);
+    const bad = this.forbidden(path);
+    if (bad !== null) {
+      if (bad.wildcard) throwJava("IOException", "Invalid argument");
+      if (bad.beforeLast) throwJava("IOException", SYNTAX);
+      return this.spell(this.abs(path));
+    }
+    this.refuseUnrecorded(path, "canonicalize");
     const a = this.abs(path);
     const out = this.spell(a);
     return a.names.length === 0 && this.isDriveRoot(a.root) ? out + "\\" : out;
@@ -188,16 +209,59 @@ export class MemoryFileSystem implements HostFileSystem {
     return handle;
   }
 
-  /** The reasons Windows gives before it looks for the file: a wildcard in a name, an unknown UNC server. */
+  /** The reasons Windows gives before it looks for the file: a name it forbids, an unknown UNC server. */
   private openRefusal(path: string): string | null {
-    const drive = /^[A-Za-z]:/.test(path) ? 2 : 0;
-    if (UNRECORDED.test(path) || path.indexOf(":", drive) >= 0) throw new Error(`MemoryFileSystem: a name Windows forbids is not a recorded shape: ${JSON.stringify(path)}`);
-    if (WILDCARDS.test(path)) return SYNTAX;
+    const bad = this.forbidden(path);
+    if (bad !== null) {
+      if (bad.lastColon) throw new Error(`MemoryFileSystem: an NTFS alternate data stream is not modeled: ${JSON.stringify(path)}`);
+      if (!bad.colonBeforeLast && this.missingBeforeForbidden(path)) return "The system cannot find the path specified";
+      return SYNTAX;
+    }
     if (path.startsWith("\\\\") && !this.knowsServer(path)) return "The network path was not found";
     return null;
   }
 
-  /** Bad names and unknown servers outside an open: the oracle recorded no answer for them. */
+  /**
+   * null when no name in the path holds a character Windows forbids (the header); otherwise whether one is a
+   * wildcard, whether a ":" or "|" sits in a name before the last, whether a ":" does, and whether the last
+   * name holds a ":".
+   * Refuses the shapes fsOps did not record: "." or ".." in the path, and a ":" in the last name where the
+   * name before the colon exists.
+   */
+  private forbidden(path: string): { wildcard: boolean; beforeLast: boolean; colonBeforeLast: boolean; lastColon: boolean } | null {
+    const body = /^[A-Za-z]:/.test(path) ? path.substring(2) : path;
+    if (!FORBIDDEN.test(body)) return null;
+    const names = body.split("\\");
+    if (names.includes(".") || names.includes("..")) throw new Error(`MemoryFileSystem: a forbidden name with "." or ".." is not a recorded shape: ${JSON.stringify(path)}`);
+    const last = names[names.length - 1];
+    const lastColon = last.includes(":");
+    if (lastColon) {
+      const stem = last.substring(0, last.indexOf(":"));
+      const base = path.substring(0, path.length - last.length) + stem;
+      if (stem === "" || this.forbidden(base) !== null || this.entries.has(MemoryFileSystem.key(this.abs(base)))) {
+        throw new Error(`MemoryFileSystem: a ":" in the last name where the name before it exists (an NTFS alternate data stream) is not a recorded shape: ${JSON.stringify(path)}`);
+      }
+    }
+    const before = names.slice(0, -1);
+    return { wildcard: WILDCARDS.test(body), beforeLast: before.some((n) => /[:|]/.test(n)), colonBeforeLast: before.some((n) => n.includes(":")), lastColon };
+  }
+
+  /**
+   * Whether a folder before the first name holding a character Windows forbids is missing (the header). A file
+   * standing there as a folder was not recorded.
+   */
+  private missingBeforeForbidden(path: string): boolean {
+    const a = this.abs(path);
+    const first = a.names.findIndex((n) => FORBIDDEN.test(n));
+    for (let i = 1; i <= first; i++) {
+      const e = this.entries.get(MemoryFileSystem.key({ root: a.root, names: a.names.slice(0, i) }));
+      if (e === undefined) return true;
+      if (e.kind !== "directory") throw new Error(`MemoryFileSystem: a file used as a folder is not a recorded shape: ${path}`);
+    }
+    return false;
+  }
+
+  /** Unknown servers outside an open: the oracle recorded no answer for them. */
   private refuseUnrecorded(path: string, what: string): void {
     if (path === "" || this.openRefusal(path) !== null) throw new Error(`MemoryFileSystem: ${what} of ${JSON.stringify(path)} is not a recorded shape`);
   }

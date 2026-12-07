@@ -1379,6 +1379,96 @@
       "file": "test/lib/memory-fs.ts",
       "from": "kind: \"file\", bytes: new Uint8Array(0) });",
       "to": "kind: \"file\", bytes: e?.kind === \"file\" ? e.bytes : new Uint8Array(0) });"
+    },
+    {
+      "name": "memory fs: a forbidden name exists",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    if (this.forbidden(path) !== null) return null;\n    this.refuseUnrecorded(path, \"attributes\");",
+      "to": "    if (this.forbidden(path) !== null) return \"directory\";\n    this.refuseUnrecorded(path, \"attributes\");"
+    },
+    {
+      "name": "memory fs: a folder made with a forbidden name",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    if (this.forbidden(path) !== null) return false;\n    this.refuseUnrecorded(path, \"createDirectory\");",
+      "to": "    if (this.forbidden(path) !== null) return true;\n    this.refuseUnrecorded(path, \"createDirectory\");"
+    },
+    {
+      "name": "memory fs: a forbidden name lists as an empty folder",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    if (this.forbidden(path) !== null) return null;\n    this.refuseUnrecorded(path, \"list\");",
+      "to": "    if (this.forbidden(path) !== null) return [];\n    this.refuseUnrecorded(path, \"list\");"
+    },
+    {
+      "name": "memory fs: a wildcard path canonicalized",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      if (bad.wildcard) throwJava(\"IOException\", \"Invalid argument\");\n",
+      "to": ""
+    },
+    {
+      "name": "memory fs: a colon or bar before the last name canonicalized",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      if (bad.beforeLast) throwJava(\"IOException\", SYNTAX);\n",
+      "to": ""
+    },
+    {
+      "name": "memory fs: a forbidden last name fails to canonicalize",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      return this.spell(this.abs(path));\n    }\n    this.refuseUnrecorded(path, \"canonicalize\");",
+      "to": "      throwJava(\"IOException\", SYNTAX);\n    }\n    this.refuseUnrecorded(path, \"canonicalize\");"
+    },
+    {
+      "name": "memory fs: an open of a forbidden name allowed",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      return SYNTAX;\n    }",
+      "to": "      return null;\n    }"
+    },
+    {
+      "name": "memory fs: a bar before the last name not counted",
+      "file": "test/lib/memory-fs.ts",
+      "from": "beforeLast: before.some((n) => /[:|]/.test(n))",
+      "to": "beforeLast: before.some((n) => /[:]/.test(n))"
+    },
+    {
+      "name": "memory fs: a missing folder before a forbidden name not reported",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      if (!bad.colonBeforeLast && this.missingBeforeForbidden(path)) return \"The system cannot find the path specified\";\n",
+      "to": ""
+    },
+    {
+      "name": "memory fs: a colon before the last name reported as a missing folder",
+      "file": "test/lib/memory-fs.ts",
+      "from": "if (!bad.colonBeforeLast && this.missingBeforeForbidden(path))",
+      "to": "if (this.missingBeforeForbidden(path))"
+    },
+    {
+      "name": "memory fs: a bar before the last name counted as a colon",
+      "file": "test/lib/memory-fs.ts",
+      "from": "colonBeforeLast: before.some((n) => n.includes(\":\"))",
+      "to": "colonBeforeLast: before.some((n) => /[:|]/.test(n))"
+    },
+    {
+      "name": "memory fs: the folder just above a forbidden name not checked",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    for (let i = 1; i <= first; i++) {",
+      "to": "    for (let i = 1; i < first; i++) {"
+    },
+    {
+      "name": "memory fs: \"<\" counted as a wildcard",
+      "file": "test/lib/memory-fs.ts",
+      "from": "const WILDCARDS = /[?*]/;",
+      "to": "const WILDCARDS = /[?*<]/;"
+    },
+    {
+      "name": "memory fs: a quote not forbidden",
+      "file": "test/lib/memory-fs.ts",
+      "from": "const FORBIDDEN = /[<>:\"|?*]/;",
+      "to": "const FORBIDDEN = /[<>:|?*]/;"
+    },
+    {
+      "name": "memory fs: the drive's colon counted as forbidden",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    const body = /^[A-Za-z]:/.test(path) ? path.substring(2) : path;",
+      "to": "    const body = path;"
     }
   ],
   "equivalent": [
