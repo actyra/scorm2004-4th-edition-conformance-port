@@ -1,0 +1,202 @@
+{
+  "plants": [
+    {
+      "name": "init: no list",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "    this.mMessageList = JavaArrayList.new$<ValidatorMessage>();",
+      "to": ""
+    },
+    {
+      "name": "start: another element",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "deref(string3) === \"svrl:successful-assert\"",
+      "to": "deref(string3) === \"svrl:failed-assert\""
+    },
+    {
+      "name": "start: case ignored",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "deref(string3) === \"svrl:successful-assert\"",
+      "to": "deref(string3).toLowerCase() === \"svrl:successful-assert\""
+    },
+    {
+      "name": "start: local name",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "deref(string3) === \"svrl:successful-assert\"",
+      "to": "deref(_string2) === \"successful-assert\""
+    },
+    {
+      "name": "start: null qName tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "deref(string3) === \"svrl:successful-assert\"",
+      "to": "string3 === \"svrl:successful-assert\""
+    },
+    {
+      "name": "start: null attributes read",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": " && attributes !== null) {",
+      "to": ") {"
+    },
+    {
+      "name": "start: one attribute fewer",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "for (let i = 0; i < n; i++) {",
+      "to": "for (let i = 0; i < n - 1; i++) {"
+    },
+    {
+      "name": "start: first attribute only",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "for (let i = 0; i < n; i++) {",
+      "to": "for (let i = 0; i < Math.min(n, 1); i++) {"
+    },
+    {
+      "name": "start: break, not continue",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "if (deref(attributes.getQName(i)) !== \"result\") continue;",
+      "to": "if (deref(attributes.getQName(i)) !== \"result\") break;"
+    },
+    {
+      "name": "start: any attribute",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "if (deref(attributes.getQName(i)) !== \"result\") continue;",
+      "to": "void deref(attributes.getQName(i));"
+    },
+    {
+      "name": "start: null attribute name tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "if (deref(attributes.getQName(i)) !== \"result\") continue;",
+      "to": "if (attributes.getQName(i) !== \"result\") continue;"
+    },
+    {
+      "name": "start: another separator",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "javaSplit(deref(attributes.getValue(i)), \"~\")",
+      "to": "javaSplit(deref(attributes.getValue(i)), \"!\")"
+    },
+    {
+      "name": "start: trailing empties kept",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "javaSplit(deref(attributes.getValue(i)), \"~\")",
+      "to": "javaSplit(deref(attributes.getValue(i)), \"~\", -1)"
+    },
+    {
+      "name": "start: at most two parts",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "javaSplit(deref(attributes.getValue(i)), \"~\")",
+      "to": "javaSplit(deref(attributes.getValue(i)), \"~\", 2)"
+    },
+    {
+      "name": "start: null value tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "javaSplit(deref(attributes.getValue(i)), \"~\")",
+      "to": "javaSplit(attributes.getValue(i) ?? \"\", \"~\")"
+    },
+    {
+      "name": "start: parts swapped",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "ValidatorMessage.findMessageType(at(stringArray, 0)), at(stringArray, 1)",
+      "to": "ValidatorMessage.findMessageType(at(stringArray, 1)), at(stringArray, 0)"
+    },
+    {
+      "name": "start: missing text tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "ValidatorMessage.findMessageType(at(stringArray, 0)), at(stringArray, 1)",
+      "to": "ValidatorMessage.findMessageType(at(stringArray, 0)), stringArray[1] ?? null"
+    },
+    {
+      "name": "start: type fixed",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "ValidatorMessage.findMessageType(at(stringArray, 0))",
+      "to": "ValidatorMessage.findMessageType(\"INFO\")"
+    },
+    {
+      "name": "start: not added",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "    deref(this.mMessageList).add(ValidatorMessage",
+      "to": "    void (ValidatorMessage"
+    },
+    {
+      "name": "getResultMessages: a copy",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "    return this.mMessageList;",
+      "to": "    const c = JavaArrayList.new$<ValidatorMessage>(); const it = deref(this.mMessageList).iterator(); while (it.hasNext()) c.add(it.next()); return c;"
+    },
+    {
+      "name": "warning: null tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "  warning(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  warning(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
+    },
+    {
+      "name": "error: null tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "  error(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  error(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
+    },
+    {
+      "name": "fatalError: null tolerated",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
+    },
+    {
+      "name": "fatalError: rethrown",
+      "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
+      "from": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    throw deref(sAXParseException);"
+    },
+    {
+      "name": "Attributes: count one fewer",
+      "file": "src/java/sax.ts",
+      "from": "    return this.items.length;\n  }\n  getQName",
+      "to": "    return Math.max(0, this.items.length - 1);\n  }\n  getQName"
+    },
+    {
+      "name": "Attributes: value of the next",
+      "file": "src/java/sax.ts",
+      "from": "this.items[index][1] : null;",
+      "to": "(this.items[index + 1] ?? this.items[index])[1] : null;"
+    },
+    {
+      "name": "toString: separator before publicId",
+      "file": "src/java/sax.ts",
+      "from": "buf += \"publicId: \" + this.publicId;",
+      "to": "buf += \"; publicId: \" + this.publicId;"
+    },
+    {
+      "name": "toString: no systemId",
+      "file": "src/java/sax.ts",
+      "from": "    if (this.systemId !== null) buf += \"; systemId: \" + this.systemId;\n",
+      "to": ""
+    },
+    {
+      "name": "toString: lineNumber 0 hidden",
+      "file": "src/java/sax.ts",
+      "from": "if (this.lineNumber !== -1)",
+      "to": "if (this.lineNumber > 0)"
+    },
+    {
+      "name": "toString: columnNumber 0 hidden",
+      "file": "src/java/sax.ts",
+      "from": "if (this.columnNumber !== -1)",
+      "to": "if (this.columnNumber > 0)"
+    },
+    {
+      "name": "toString: message without separator",
+      "file": "src/java/sax.ts",
+      "from": "if (message !== null) buf += \"; \" + message;",
+      "to": "if (message !== null) buf += \": \" + message;"
+    },
+    {
+      "name": "Locator constructor: line 0",
+      "file": "src/java/sax.ts",
+      "from": "return new JavaSAXParseException(message, null, null, -1, -1);",
+      "to": "return new JavaSAXParseException(message, null, null, 0, -1);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "warning: not printed",
+      "reason": "printStackTrace writes only to System.err, which neither the oracle nor the replay records (translation-conventions.md section 4 \"printStackTrace\"); the call's other effects (none) and its NullPointerException on null are kept, and the same plant on error and fatalError would miss for the same reason."
+    }
+  ]
+}

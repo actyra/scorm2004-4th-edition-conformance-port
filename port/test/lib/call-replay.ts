@@ -24,6 +24,7 @@ import { MemoryFileSystem } from "./memory-fs.ts";
 /** The zone oracle/run-oracle.ts pins for every recording. */
 const PINNED_ZONE = "America/New_York";
 import { Level, LogRecord, Logger } from "../../src/java/logging.ts";
+import { JavaAttributes } from "../../src/java/sax.ts";
 import type { JavaIterator } from "../../src/java/collections.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
 import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
@@ -66,6 +67,8 @@ export interface Step {
   iterate?: string;
   /** A new java.util.logging.LogRecord with the setters for the keys given (oracle/call-oracle.js header). */
   logRecord?: LogRecordSpec;
+  /** A new SAX Attributes (AttributesImpl) holding the [qName, value] pairs (oracle/call-oracle.js header). */
+  attributes?: [string | null, string | null][];
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -369,6 +372,18 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (s.as !== undefined) refs[s.as] = w;
           v = undefined;
           rec.ret = { outputStreamWriter: true };
+        } else if (s.attributes !== undefined) {
+          // As the oracle does: an AttributesImpl with the pairs in order; recorded as {"attributes": count}.
+          if (!Array.isArray(s.attributes)) throw new Error("replay: attributes step: the attributes must be an array of pairs");
+          for (const qv of s.attributes) {
+            if (!Array.isArray(qv) || qv.length !== 2 || (qv[0] !== null && typeof qv[0] !== "string") || (qv[1] !== null && typeof qv[1] !== "string")) {
+              throw new Error("replay: attributes step: each pair must be [qName or null, value or null]");
+            }
+          }
+          const atts = new JavaAttributes(s.attributes.map(([q, x]) => [q, x] as const));
+          if (s.as !== undefined) refs[s.as] = atts;
+          v = undefined;
+          rec.ret = { attributes: atts.getLength() };
         } else if (s.logRecord !== undefined) {
           // As the oracle does: new LogRecord(Level.parse(level), message), then a setter for each key given;
           // recorded as {"logRecord": true}.
@@ -484,7 +499,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = retDescriptor(s.desc!);
           v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
-        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined) {
+        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
           rec.ret = record(v, retDesc);
         }

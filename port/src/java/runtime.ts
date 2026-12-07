@@ -68,6 +68,9 @@ const HIERARCHY: Record<string, string> = {
   UnsupportedEncodingException: "IOException",
   // Translated library classes that extend a JDK exception (their modules subclass JavaException).
   IllegalFieldValueException: "IllegalArgumentException",
+  // org.xml.sax (src/java/sax.ts).
+  SAXException: "Exception",
+  SAXParseException: "SAXException",
 };
 
 /** The simple name of an exception class's superclass, following the table above; null for Throwable. */
@@ -91,6 +94,8 @@ const PACKAGE: Record<string, string> = {
   UTFDataFormatException: "java.io",
   UnsupportedEncodingException: "java.io",
   IllegalFieldValueException: "org.joda.time",
+  SAXException: "org.xml.sax",
+  SAXParseException: "org.xml.sax",
 };
 
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */
