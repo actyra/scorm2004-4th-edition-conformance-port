@@ -16,6 +16,9 @@ import { setSystemOut, setSystemProperty } from "../../src/java/system.ts";
 import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
 import { setHostExec } from "../../src/java/process.ts";
 import { cmdEchoRunner } from "./cmd-echo.ts";
+import { JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../../src/java/io.ts";
+import { currentJavaThreadName, setHostSchedule } from "../../src/java/threads.ts";
+import { MemoryFileSystem } from "./memory-fs.ts";
 
 /** The zone oracle/run-oracle.ts pins for every recording. */
 const PINNED_ZONE = "America/New_York";
@@ -39,6 +42,12 @@ export interface Step {
   hashtable?: [string, unknown][];
   /** A new java.lang.StringBuffer holding the text (oracle/call-oracle.js header). */
   stringBuffer?: string;
+  /** new OutputStreamWriter(new FileOutputStream(path), "UTF-16") (oracle/call-oracle.js header). */
+  outputStreamWriter?: string;
+  /** close() on the OutputStreamWriter a ref holds. */
+  closeWriter?: string;
+  /** write(value) then flush() on the OutputStreamWriter a ref holds. */
+  writeTo?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -66,6 +75,10 @@ export interface Scenario {
   osName?: string | null;
   /** Environment variables for this scenario's JVM (run-oracle.ts); the command runner answers from them. */
   env?: Record<string, string | null>;
+  /** Its own folder, "${FILES}" in arguments, and each step's file deltas (oracle/call-oracle.js header). */
+  files?: true;
+  /** Started threads run to the end after each step (the oracle's quiescence); otherwise none may start. */
+  threads?: true;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -74,6 +87,7 @@ export interface StepRecord {
   noRef?: boolean;
   out?: string;
   jul?: Record<string, unknown[]>;
+  files?: Record<string, string>;
 }
 export interface Golden {
   scenarios: { name: string; results: StepRecord[] }[];
@@ -189,14 +203,28 @@ function method(javaClass: string, key: string, receiver: Record<string, unknown
 export function replay(scenario: Scenario): StepRecord[] {
   setJavaProfile("8");
   let out = "";
-  let jul: unknown[] = [];
+  // Records by thread name, in the order each thread first logs, as the oracle groups them.
+  let jul: Record<string, unknown[]> = {};
   setSystemOut((t) => {
     out += t;
   });
   const prevSink = Logger.recordSink;
   Logger.recordSink = (r) => {
-    jul.push(julEntry(r));
+    (jul[currentJavaThreadName()] ??= []).push(julEntry(r));
   };
+  // Started threads' work, run after each step until none is left: the oracle waits after each step until
+  // the writer threads are parked in wait() with nothing queued.
+  const tasks: (() => void)[] = [];
+  setHostSchedule((t) => {
+    if (scenario.threads !== true) throw new Error(`replay: ${scenario.name} starts a thread but is not threads: true`);
+    tasks.push(t);
+  });
+  const settle = (): void => {
+    while (tasks.length > 0) tasks.shift()!();
+  };
+  const fs = scenario.files === true ? new MemoryFileSystem([FILES]) : null;
+  setHostFileSystem(fs);
+  const seen = new Map<string, string>();
   try {
     resetBundleCache();
     // The scenario's default zone, set before the classes are initialized again: Joda's DateTimeZone
@@ -217,7 +245,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
-      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];
+      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -232,7 +260,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     };
     return scenario.steps.map((s) => {
       out = "";
-      jul = [];
+      jul = {};
       const rec: StepRecord = {};
       if (usesUnset(s)) {
         if (s.as !== undefined) unset.add(s.as);
@@ -273,6 +301,28 @@ export function replay(scenario: Scenario): StepRecord[] {
           const sb = JavaStringBuffer.new$S(s.stringBuffer);
           if (s.as !== undefined) refs[s.as] = sb;
           return { ret: { stringBuffer: sb.toString() } };
+        } else if (s.outputStreamWriter !== undefined) {
+          // As the oracle does: a UTF-16 writer on a new file; recorded as {"outputStreamWriter": true}.
+          if (typeof s.outputStreamWriter !== "string") throw new Error("replay: outputStreamWriter step: the path must be a string");
+          const w = JavaOutputStreamWriter.new$OS(JavaFileOutputStream.new$S(s.outputStreamWriter), "UTF-16");
+          if (s.as !== undefined) refs[s.as] = w;
+          v = undefined;
+          rec.ret = { outputStreamWriter: true };
+        } else if (s.writeTo !== undefined) {
+          // As the oracle does: write then flush on a writer ref; recorded as ret null.
+          const w = refs[s.writeTo];
+          if (!(w instanceof JavaOutputStreamWriter)) throw new Error(`replay: writeTo step: ref ${s.writeTo} is not an OutputStreamWriter`);
+          if (typeof s.value !== "string") throw new Error("replay: writeTo step: the value must be a string");
+          w.write$S(s.value);
+          w.flush();
+          retDesc = "V";
+          v = null;
+        } else if (s.closeWriter !== undefined) {
+          const w = refs[s.closeWriter];
+          if (!(w instanceof JavaOutputStreamWriter)) throw new Error(`replay: closeWriter step: ref ${s.closeWriter} is not an OutputStreamWriter`);
+          w.close();
+          retDesc = "V";
+          v = null;
         } else if (s.text !== undefined) {
           // As the oracle does: the current text of a StringBuffer ref; any other ref is a harness error.
           const sb = refs[s.text];
@@ -333,8 +383,10 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = retDescriptor(s.desc!);
           v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
-        if (s.as !== undefined) refs[s.as] = v;
-        rec.ret = record(v, retDesc);
+        if (s.outputStreamWriter === undefined) {
+          if (s.as !== undefined) refs[s.as] = v;
+          rec.ret = record(v, retDesc);
+        }
         // As the oracle does (call-oracle.js header): order-free comparison of an unseeded shuffle.
         if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
       } catch (e) {
@@ -343,15 +395,91 @@ export function replay(scenario: Scenario): StepRecord[] {
         rec.thr = j.toString();
         if (s.as !== undefined) unset.add(s.as);
       }
-      if (jul.length > 0) rec.jul = { main: jul };
+      settle();
+      if (Object.keys(jul).length > 0) rec.jul = jul;
       if (out !== "") rec.out = out;
+      if (fs !== null) {
+        const files = fileDeltas(fs, seen);
+        if (Object.keys(files).length > 0) rec.files = files;
+      }
       return rec;
     });
   } finally {
     setSystemOut(() => {});
     Logger.recordSink = prevSink;
+    setHostSchedule(null);
+    setHostFileSystem(null);
     setJavaProfile("6");
   }
+}
+
+/** The folder a "files": true scenario writes in, as the replay names it (the oracle writes its own back as this). */
+const FILES = "${FILES}";
+
+/**
+ * The oracle's harness fileDeltas() over the in-memory files: for each file under ${FILES} whose text changed
+ * since the last step, the text it gained (or "<rewritten>" and the whole text when it no longer starts with
+ * the old one); images, stylesheets and scripts as "<copied N bytes>" once. Paths are relative, with "/",
+ * in the order Files.walk lists them on NTFS (each folder's entries by name, case ignored, depth first).
+ */
+function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<string, string> {
+  const prefix = FILES + "\\";
+  const rels = [...fs.files.keys()].filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length));
+  const key = (r: string): string[] => r.toUpperCase().split("\\");
+  rels.sort((a, b) => {
+    const x = key(a);
+    const y = key(b);
+    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+    return x.length - y.length;
+  });
+  const out: Record<string, string> = {};
+  for (const r of rels) {
+    const rel = r.replace(/\\/g, "/");
+    const bytes = fs.files.get(prefix + r)!;
+    if (/\.(gif|jpg|png|xsl|css|js)$/i.test(rel)) {
+      if (!seen.has(rel)) {
+        seen.set(rel, "copied");
+        out[rel] = `<copied ${bytes.length} bytes>`;
+      }
+      continue;
+    }
+    const text = decodeFile(bytes);
+    const prev = seen.get(rel) ?? "";
+    if (text !== prev) {
+      out[rel] = text.startsWith(prev) ? text.substring(prev.length) : "<rewritten>" + text;
+      seen.set(rel, text);
+    }
+  }
+  return out;
+}
+
+/**
+ * The harness's decode(): UTF-16 when the bytes start with a byte order mark (Java's UTF_16 decoder: the
+ * mark gives the order and is dropped, an unpaired surrogate or a last odd byte becomes U+FFFD), else UTF-8.
+ */
+function decodeFile(b: Uint8Array): string {
+  const be = b.length >= 2 && b[0] === 0xfe && b[1] === 0xff;
+  const le = b.length >= 2 && b[0] === 0xff && b[1] === 0xfe;
+  if (!be && !le) {
+    if (b.some((x) => x >= 0x80)) throw new Error("replay: a file without a byte order mark holds non-ASCII bytes; decoding it is not modeled");
+    return String.fromCharCode(...b);
+  }
+  const units: number[] = [];
+  for (let i = 2; i + 1 < b.length; i += 2) units.push(be ? (b[i] << 8) | b[i + 1] : (b[i + 1] << 8) | b[i]);
+  let text = "";
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i];
+    if (u >= 0xd800 && u <= 0xdbff && i + 1 < units.length && units[i + 1] >= 0xdc00 && units[i + 1] <= 0xdfff) {
+      text += String.fromCharCode(u, units[i + 1]);
+      i++;
+    } else if (u >= 0xd800 && u <= 0xdfff) {
+      text += "\ufffd";
+    } else {
+      text += String.fromCharCode(u);
+    }
+  }
+  if ((b.length - 2) % 2 === 1) text += "\ufffd";
+  return text;
 }
 
 export function loadJson<T>(url: URL): T {

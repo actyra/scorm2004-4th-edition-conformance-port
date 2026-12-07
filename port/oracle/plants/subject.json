@@ -285,8 +285,8 @@
     {
       "name": "harness (replay): element on a null ref left unset (noRef rule skipped)",
       "file": "test/lib/call-replay.ts",
-      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];",
-      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.text, ...(s.same ?? [])];"
+      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];",
+      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];"
     },
     {
       "name": "VersionHandler: initialized when its module loads ($lazyInit removed)",

@@ -24,6 +24,12 @@ export interface Step {
   hashtable?: [string, unknown][];
   /** A new java.lang.StringBuffer holding the text (oracle/call-oracle.js header). */
   stringBuffer?: string;
+  /** new OutputStreamWriter(new FileOutputStream(path), "UTF-16") (oracle/call-oracle.js header). */
+  outputStreamWriter?: string;
+  /** close() on the OutputStreamWriter the ref holds. */
+  closeWriter?: string;
+  /** write(value) then flush() on the OutputStreamWriter the ref holds. */
+  writeTo?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -50,6 +56,10 @@ export interface Scenario {
   osName?: string | null;
   /** Environment variables of the scenario's JVM, null for absent (oracle/run-oracle.ts). */
   env?: Record<string, string | null>;
+  /** A folder of its own, "${FILES}" in arguments, and each step's file deltas (oracle/call-oracle.js header). */
+  files?: true;
+  /** Captured with the wait for ADL's writer threads (oracle/call-oracle.js header). */
+  threads?: true;
 }
 
 const S = "Ljava/lang/String;";

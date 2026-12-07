@@ -1,0 +1,52 @@
+{
+  "plants": [
+    {
+      "name": "prepareFile: IOException does not stop the writer",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        e.printStackTrace();\n        this.mTestIsRunning = false;\n        // Dead in the original: prepareFile()",
+      "to": "        e.printStackTrace();\n        // Dead in the original: prepareFile()"
+    },
+    {
+      "name": "prepareFile: IOException println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in DetailedLogWriter.prepareFile():\" + e);",
+      "to": "        System.out.println(\"IOException occurred in DetailedLogWriter.prepareFile(): \" + e);"
+    },
+    {
+      "name": "prepareFile: IOException handler prints no trace",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in DetailedLogWriter.prepareFile():\" + e);\n        e.printStackTrace();\n",
+      "to": "        System.out.println(\"IOException occurred in DetailedLogWriter.prepareFile():\" + e);\n"
+    },
+    {
+      "name": "closeFile: IOException println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in DetailedLogWriter.closeFile():\" + e);",
+      "to": "        System.out.println(\"IOException occurred in DetailedLogWriter.closeFile(): \" + e);"
+    },
+    {
+      "name": "closeFile: the slot cleared before the close",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n      }\n      if (this.mCurrentLogWriter === 1) {\n        deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n        this.mCurrentLogWriter = 0;",
+      "to": "      const w = deref(this.mLogFile)[this.mCurrentLogWriter];\n      if (this.mCurrentLogWriter === 1) {\n        deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n        this.mCurrentLogWriter = 0;\n      }\n      if (w !== null) w.close();\n      if (false) {\n        deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n        this.mCurrentLogWriter = 0;"
+    },
+    {
+      "name": "printStackTrace: prints nothing",
+      "file": "src/java/runtime.ts",
+      "from": "    System.err.println(this.toString());",
+      "to": ""
+    },
+    {
+      "name": "threads: an exception leaving run() is not reported",
+      "file": "src/java/threads.ts",
+      "from": "      System.err.print(`Exception in thread \"${this.name}\" `);\n",
+      "to": ""
+    },
+    {
+      "name": "threads: a null name is accepted",
+      "file": "src/java/threads.ts",
+      "from": "    if (name === null) throwJava(\"NullPointerException\", \"name cannot be null\");\n",
+      "to": ""
+    }
+  ]
+}

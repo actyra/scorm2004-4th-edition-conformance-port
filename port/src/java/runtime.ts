@@ -20,6 +20,7 @@ import { javaClassOf, registerClass } from "./classes.ts";
 // casing.ts imports throwJava from this module. The cycle is safe: neither module calls into the other
 // while it is being evaluated, only later from functions.
 import { javaGetType } from "./casing.ts";
+import { System } from "./system.ts";
 
 
 export type JavaProfile = "1.4" | "6" | "8";
@@ -120,6 +121,14 @@ export class JavaException extends Error {
   override toString(): string {
     const name = (PACKAGE[this.javaClass] ?? "java.lang") + "." + this.javaClass;
     return this.javaMessage === null ? name : name + ": " + this.javaMessage;
+  }
+  /**
+   * Throwable.printStackTrace(): toString() on System.err, without the "\tat ..." frames, which name the
+   * JVM's call stack and cannot be reproduced. A fidelity limit, recorded in translation-conventions.md
+   * section 4 "printStackTrace": the oracle never records System.err, so nothing compares it.
+   */
+  printStackTrace(): void {
+    System.err.println(this.toString());
   }
 }
 

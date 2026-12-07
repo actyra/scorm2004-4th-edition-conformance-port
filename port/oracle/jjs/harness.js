@@ -180,18 +180,31 @@ var H = (function () {
 
   // ---------------------------------------------------------------- quiescence
   var writerThreads = [];
+  /** The current loader's writer threads (statics of DetailedLogWriter / SummaryLogWriter), null when not made. */
+  var detailedWriter = null;
+  var summaryWriter = null;
   /** Registers the current loader's writer threads (statics of DetailedLogWriter / SummaryLogWriter). */
   function trackWriters() {
     writerThreads = [];
-    var d = getStatic("org.adl.logging.DetailedLogWriter", "DetailedLogWriterThread");
-    var s = getStatic("org.adl.logging.SummaryLogWriter", "mSummaryLogWriterThread");
-    if (d !== null) writerThreads.push(d);
-    if (s !== null) writerThreads.push(s);
+    detailedWriter = getStatic("org.adl.logging.DetailedLogWriter", "DetailedLogWriterThread");
+    summaryWriter = getStatic("org.adl.logging.SummaryLogWriter", "mSummaryLogWriterThread");
+    if (detailedWriter !== null) writerThreads.push(detailedWriter);
+    if (summaryWriter !== null) writerThreads.push(summaryWriter);
   }
+  /** Whether a writer thread can still take messages: made, started, not ended. */
+  function draining(t) {
+    if (t === null) return false;
+    var st = t.getState();
+    return st !== ThreadState.NEW && st !== ThreadState.TERMINATED;
+  }
+  /**
+   * The message queues some writer can still drain. A queue whose writer was never made or started, or has
+   * left run(), stays as it is: waiting for it to empty could only time out.
+   */
   function collections() {
     var out = [];
-    try { out.push(type("org.adl.logging.DetailedLogMessageCollection").getInstance()); } catch (e) {}
-    try { out.push(type("org.adl.logging.SummaryLogMessageCollection").getInstance()); } catch (e) {}
+    if (draining(detailedWriter)) try { out.push(type("org.adl.logging.DetailedLogMessageCollection").getInstance()); } catch (e) {}
+    if (draining(summaryWriter)) try { out.push(type("org.adl.logging.SummaryLogMessageCollection").getInstance()); } catch (e) {}
     return out;
   }
   function parked(t) {
@@ -227,8 +240,9 @@ var H = (function () {
   // ---------------------------------------------------------------- files
   var home = null;
   var seen = {};
+  /** The folder whose files fileDeltas() reports; null: none. */
   function setHome(dir) {
-    home = Paths.get(dir);
+    home = dir === null ? null : Paths.get(dir);
     seen = {};
   }
   function decode(bytes) {

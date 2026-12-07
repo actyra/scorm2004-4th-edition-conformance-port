@@ -18,7 +18,9 @@ import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/ja
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
 import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
-import { JavaByteInputStream, JavaDataInputStream, JavaFile } from "../src/java/io.ts";
+import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
+import type { JavaOutputStream } from "../src/java/io.ts";
+import { MemoryFileSystem } from "./lib/memory-fs.ts";
 import { Pattern as JavaPattern } from "../src/java/regex.ts";
 import { JavaGregorianCalendar } from "../src/java/calendar.ts";
 import { javaMathAbsLong, javaMathLog } from "../src/java/math.ts";
@@ -58,6 +60,22 @@ import type { LongOp } from "../oracle/jdk-cases.ts";
 import { JavaBufferedReader, JavaRuntime, setHostExec } from "../src/java/process.ts";
 
 type Result = { ret: unknown } | { thr: string };
+
+/** java.io.ByteArrayOutputStream, for case "osw": the bytes written so far. */
+class ByteSink implements JavaOutputStream {
+  bytes: number[] = [];
+  write$BII(b: Uint8Array, off: number, len: number): void {
+    for (let i = off; i < off + len; i++) this.bytes.push(b[i]);
+  }
+  flush(): void {}
+  close(): void {}
+}
+
+/** jdk-oracle.js bytesSummary: "<length>:<hex>", or "<length>:..<hex of the last 8 bytes>" past 40 bytes. */
+function bytesSummary(b: number[]): string {
+  const from = b.length > 40 ? b.length - 8 : 0;
+  return b.length + ":" + (from > 0 ? ".." : "") + b.slice(from).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
 
 function longOp(op: LongOp, a: bigint, b: bigint): string {
   const n = Number(b);
@@ -171,6 +189,67 @@ function run(c: JdkCase): unknown {
     case "vector": return vectorOps(c.ops);
     case "fileName": return new JavaFile(c.path).getName();
     case "filePath": return new JavaFile(c.path).getPath();
+    case "osw": {
+      const sink = new ByteSink();
+      const osw = JavaOutputStreamWriter.new$OS(sink, "UTF-16");
+      return c.ops.map((op) => {
+        try {
+          switch (op[0]) {
+            case "w": osw.write$S(op[1] as string | null); break;
+            case "r": osw.write$S((op[1] as string).repeat(op[2] as number)); break;
+            case "f": osw.flush(); break;
+            case "c": osw.close(); break;
+            default: throw new Error("bad osw op " + op[0]);
+          }
+          return { ret: bytesSummary(sink.bytes) };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { thr: j.toString() };
+        }
+      });
+    }
+    case "fosOpen": {
+      // The oracle opens in its working folder, where none of these names exists.
+      setHostFileSystem(new MemoryFileSystem());
+      try {
+        JavaFileOutputStream.new$S(c.path).close();
+        return "opened";
+      } finally {
+        setHostFileSystem(null);
+      }
+    }
+    case "oswNew": {
+      try {
+        JavaOutputStreamWriter.new$OS(c.out ? new ByteSink() : null, c.cs);
+        return "made";
+      } catch (e) {
+        const j = asJava(e);
+        if (j === null) throw e;
+        return j.toString();
+      }
+    }
+    case "fosClosed": {
+      setHostFileSystem(new MemoryFileSystem(["tmp"]));
+      try {
+        const fc = JavaFileOutputStream.new$S("tmp\\port-fos.bin");
+        return c.ops.map((op) => {
+          try {
+            if (op === "c") fc.close();
+            else if (op === "f") fc.flush();
+            else if (op === "e") fc.write$BII(new Uint8Array(0), 0, 0);
+            else fc.write$BII(Uint8Array.of(65), 0, 1);
+            return "ok";
+          } catch (e) {
+            const j = asJava(e);
+            if (j === null) throw e;
+            return j.toString();
+          }
+        });
+      } finally {
+        setHostFileSystem(null);
+      }
+    }
     case "lmsLinkName": {
       const name = new JavaFile(c.path).getName();
       let out = name;

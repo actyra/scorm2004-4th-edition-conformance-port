@@ -12,6 +12,8 @@
  * where DetailedLogWriter is translated.
  */
 
+import { noteJavaWait } from "./threads.ts";
+
 const wakers = new WeakMap<object, () => void>();
 
 /** Registers (or with null, removes) what notify() on this monitor wakes: the host's drain scheduler. */
@@ -20,9 +22,9 @@ export function onJavaNotify(monitor: object, waker: (() => void) | null): void 
   else wakers.set(monitor, waker);
 }
 
-/** this.wait(): returns at once (see above). */
+/** this.wait(): returns at once (see above), noting the monitor for the thread that waits (threads.ts). */
 export function javaWait(monitor: object): void {
-  void monitor;
+  noteJavaWait(monitor);
 }
 
 /** this.notify(): calls the registered waker, if any. */

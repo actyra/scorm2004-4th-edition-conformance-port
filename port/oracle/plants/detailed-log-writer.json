@@ -1,0 +1,332 @@
+{
+  "plants": [
+    {
+      "name": "init(S): thread test inverted",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"DetailedLogWriter\", \"DetailedLogWriter(S)\");\n    if (DetailedLogWriter.DetailedLogWriterThread === null) {",
+      "to": "    deref(this.mLogger).entering(\"DetailedLogWriter\", \"DetailedLogWriter(S)\");\n    if (DetailedLogWriter.DetailedLogWriterThread !== null) {"
+    },
+    {
+      "name": "init(S): a null name is not dereferenced",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      if (!(deref(string) === \"\")) {",
+      "to": "      if (!(string === \"\")) {"
+    },
+    {
+      "name": "init(S): empty-name test inverted",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      if (!(deref(string) === \"\")) {",
+      "to": "      if (deref(string) === \"\") {"
+    },
+    {
+      "name": "init(S): the second constructor queues type 1, not 7",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "addMessage(LogMessage.new$IS(7, string));",
+      "to": "addMessage(LogMessage.new$IS(1, string));"
+    },
+    {
+      "name": "init(S): the second constructor queues nothing",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      deref(DetailedLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(7, string));\n",
+      "to": ""
+    },
+    {
+      "name": "init(S): thread started before the file is opened",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      if (!(deref(string) === \"\")) {\n        this.initializeDetailedFile(string);\n      }\n      DetailedLogWriter.DetailedLogWriterThread.start();",
+      "to": "      DetailedLogWriter.DetailedLogWriterThread.start();\n      if (!(deref(string) === \"\")) {\n        this.initializeDetailedFile(string);\n      }"
+    },
+    {
+      "name": "init(S): info text changed",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    if (DetailedLogWriter.DetailedLogWriterThread === null) {\n      deref(this.mLogger).info(\"Starting DetailedLogWriterThread\", at(\"<init>\"));\n      DetailedLogWriter.DetailedLogWriterThread = JavaRunnableThread.new$RunnableS(this, \"DetailedLogWriter\");\n      if",
+      "to": "    if (DetailedLogWriter.DetailedLogWriterThread === null) {\n      deref(this.mLogger).info(\"Starting DetailedLogWriter thread\", at(\"<init>\"));\n      DetailedLogWriter.DetailedLogWriterThread = JavaRunnableThread.new$RunnableS(this, \"DetailedLogWriter\");\n      if"
+    },
+    {
+      "name": "init(S): thread named differently",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      DetailedLogWriter.DetailedLogWriterThread = JavaRunnableThread.new$RunnableS(this, \"DetailedLogWriter\");\n      if",
+      "to": "      DetailedLogWriter.DetailedLogWriterThread = JavaRunnableThread.new$RunnableS(this, \"DetailedLogWriterThread\");\n      if"
+    },
+    {
+      "name": "init(OSW): the writer is not stored",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      deref(this.mLogFile)[this.mCurrentLogWriter] = outputStreamWriter;\n",
+      "to": ""
+    },
+    {
+      "name": "init(OSW): thread test inverted",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"DetailedLogWriter\", \"DetailedLogWriter(OSW)\");\n    if (DetailedLogWriter.DetailedLogWriterThread === null) {",
+      "to": "    deref(this.mLogger).entering(\"DetailedLogWriter\", \"DetailedLogWriter(OSW)\");\n    if (DetailedLogWriter.DetailedLogWriterThread !== null) {"
+    },
+    {
+      "name": "init(OSW): exiting source changed",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"DetailedLogWriter\", \"DetailedLogWriter(OSW)\");",
+      "to": "    deref(this.mLogger).exiting(\"DetailedLogWriter\", \"DetailedLogWriter(S)\");"
+    },
+    {
+      "name": "addClosing: no flush",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(deref(this.mLogMsgProc).endFile());\n        deref(deref(this.mLogFile)[this.mCurrentLogWriter]).flush();\n",
+      "to": "        deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(deref(this.mLogMsgProc).endFile());\n"
+    },
+    {
+      "name": "addClosing: writes the header instead of the closing",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "write$S(deref(this.mLogMsgProc).endFile());",
+      "to": "write$S(deref(this.mLogMsgProc).prepareFile());"
+    },
+    {
+      "name": "addClosing: IOException println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in DetailedLogWriter.addClosing():\" + e);",
+      "to": "        System.out.println(\"IOException occurred in DetailedLogWriter.addClosing(): \" + e);"
+    },
+    {
+      "name": "addClosing: IOException handler logs nothing",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        deref(this.mLogger).severe(\"IOException occurred in DetailedLogWriter.addClosing():\" + e, at(\"addClosing\"));\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: the second writer test inverted",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      if (this.mCurrentLogWriter === 1) {",
+      "to": "      if (this.mCurrentLogWriter === 0) {"
+    },
+    {
+      "name": "closeFile: stays on the second writer",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n        this.mCurrentLogWriter = 0;\n",
+      "to": "        deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n"
+    },
+    {
+      "name": "closeFile: the first slot is kept",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      } else {\n        deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n      }\n    } catch ($e) {",
+      "to": "      } else {\n      }\n    } catch ($e) {"
+    },
+    {
+      "name": "closeFile: no close",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: info source changed",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "closing file: \" + this.mDetailedFileName, at(\"closeFile\"));",
+      "to": "closing file: \" + this.mDetailedFileName, at(\"addClosing\"));"
+    },
+    {
+      "name": "initializeDetailedFile: the name is not stored",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    this.mDetailedFileName = string;\n",
+      "to": ""
+    },
+    {
+      "name": "initializeDetailedFile: no header",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      this.prepareFile();\n",
+      "to": ""
+    },
+    {
+      "name": "initializeDetailedFile: IOException does not stop the writer",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        e.printStackTrace();\n        this.mTestIsRunning = false;\n      } else {\n        deref(this.mLogger).severe(\"Exception occurred in DetailedLogWriter.initializeDetailedFile():\"",
+      "to": "        e.printStackTrace();\n      } else {\n        deref(this.mLogger).severe(\"Exception occurred in DetailedLogWriter.initializeDetailedFile():\""
+    },
+    {
+      "name": "initializeDetailedFile: other Exception does not stop the writer",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception occurred in DetailedLogWriter.initializeDetailedFile():\" + e);\n        e.printStackTrace();\n        this.mTestIsRunning = false;\n",
+      "to": "        System.out.println(\"Exception occurred in DetailedLogWriter.initializeDetailedFile():\" + e);\n        e.printStackTrace();\n"
+    },
+    {
+      "name": "initializeDetailedFile: IOException println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in DetailedLogWriter.initializeDetailedFile(): \" + e);",
+      "to": "        System.out.println(\"IOException occurred in DetailedLogWriter.initializeDetailedFile():\" + e);"
+    },
+    {
+      "name": "initializeSubLog: no switch to the second writer",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    if (this.mCurrentLogWriter === 0) {\n      this.mCurrentLogWriter = 1;\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "isRunning: always true",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    return this.mTestIsRunning;",
+      "to": "    return true;"
+    },
+    {
+      "name": "run: entering not logged",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"DetailedLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "loop: type 8 written as a message",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "            if (n !== 7 && n !== 8) {",
+      "to": "            if (n !== 7) {"
+    },
+    {
+      "name": "loop: a message with no log open is written",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "              if (deref(this.mLogFile)[this.mCurrentLogWriter] === null) continue;\n",
+      "to": ""
+    },
+    {
+      "name": "loop: no flush after a message",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(deref(this.mLogMsgProc).formatMessage(logMessage));\n              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).flush();\n",
+      "to": "              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(deref(this.mLogMsgProc).formatMessage(logMessage));\n"
+    },
+    {
+      "name": "loop: type 8 closes without the closing",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "              this.addClosing();\n              this.closeFile();\n              continue;",
+      "to": "              this.closeFile();\n              continue;"
+    },
+    {
+      "name": "loop: type 7 opens in the current writer",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "            this.initializeSubLog(string);",
+      "to": "            this.initializeDetailedFile(string);"
+    },
+    {
+      "name": "loop: inner IOException println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "              System.out.println(\"An IOException occurred in DetailedLogWriter.run() inner catch: \" + e",
+      "to": "              System.out.println(\"An IOException occurred in DetailedLogWriter.run() inner catch:\" + e"
+    },
+    {
+      "name": "loop: inner Exception println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "              System.out.println(\"An Exception occurred in DetailedLogWriter.run() inner catch:\" + e",
+      "to": "              System.out.println(\"An Exception occurred in DetailedLogWriter.run() inner catch: \" + e"
+    },
+    {
+      "name": "loop: inner handler reports the text before the message's",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "          string = deref(logMessage).getMessageText();\n",
+      "to": "          string = \"\";\n"
+    },
+    {
+      "name": "loop: a resume tests mTestIsRunning",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    while (resuming || this.mTestIsRunning) {",
+      "to": "    while (this.mTestIsRunning) {"
+    },
+    {
+      "name": "loop: drain leaves the loop when the queue is empty",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        parkCurrentJavaThread(() => this.loop(true));\n        return;\n",
+      "to": "        this.mTestIsRunning = false;\n        break;\n"
+    },
+    {
+      "name": "loop: outer catch does not stop",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        e.printStackTrace();\n        this.mTestIsRunning = false;\n      }\n    }\n    try {",
+      "to": "        e.printStackTrace();\n        resuming = false;\n        return;\n      }\n    }\n    try {"
+    },
+    {
+      "name": "loop: outer catch println text",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception in DetailedLogWriter.run() outer catch:\" + e);",
+      "to": "        System.out.println(\"Exception in DetailedLogWriter.run() outer catch: \" + e);"
+    },
+    {
+      "name": "loop: no flush after the loop",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    try {\n      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).flush();\n    } catch ($e) {\n      caught($e, \"Exception\");",
+      "to": "    try {\n    } catch ($e) {\n      caught($e, \"Exception\");"
+    },
+    {
+      "name": "loop: flush handler arms swapped",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"IOException occurred in DetailedLogWriter.run() when attempting to flush after stopping thread\");",
+      "to": "        System.out.println(\"Exception occurred in DetailedLogWriter.run() when attempting to flush after stopping thread\");"
+    },
+    {
+      "name": "loop: flush Exception handler prints nothing",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception occurred in DetailedLogWriter.run() when attempting to flush after stopping thread\");\n",
+      "to": ""
+    },
+    {
+      "name": "loop: no closing after the loop",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        this.addClosing();\n        this.closeFile();\n      }\n    }\n    deref(this.mLogger).exiting(\"DetailedLogWriter\", \"run()\");",
+      "to": "    }\n    deref(this.mLogger).exiting(\"DetailedLogWriter\", \"run()\");"
+    },
+    {
+      "name": "loop: exiting not logged",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"DetailedLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "loop: severe source is loop",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "\"Exception in DetailedLogWriter.run() outer catch:\" + e, at(\"run\"));",
+      "to": "\"Exception in DetailedLogWriter.run() outer catch:\" + e, at(\"loop\"));"
+    },
+    {
+      "name": "stopLogWritingThread: does not clear mTestIsRunning",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    this.mTestIsRunning = false;\n    deref(this.mLogger).info(\"stopping DetailedLogWriter Thread\"",
+      "to": "    deref(this.mLogger).info(\"stopping DetailedLogWriter Thread\""
+    },
+    {
+      "name": "prepareFile: no flush",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(deref(this.mLogMsgProc).prepareFile());\n      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).flush();\n",
+      "to": "      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(deref(this.mLogMsgProc).prepareFile());\n"
+    },
+    {
+      "name": "fields: the processor is not Detailed",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    this.mLogMsgProc = XMLLogMessageProcessor.new$S(\"Detailed\");",
+      "to": "    this.mLogMsgProc = XMLLogMessageProcessor.new$S(\"Summary\");"
+    },
+    {
+      "name": "fields: mTestIsRunning starts false",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    this.mTestIsRunning = true;",
+      "to": "    this.mTestIsRunning = false;"
+    },
+    {
+      "name": "$clinit: the thread is kept between loaders",
+      "file": "src/org/adl/logging/DetailedLogWriter.ts",
+      "from": "    DetailedLogWriter.DetailedLogWriterThread = null;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "threads: start runs inside the caller",
+      "file": "src/java/threads.ts",
+      "from": "    hostSchedule(() => this.runAs(task));",
+      "to": "    this.runAs(task);"
+    },
+    {
+      "name": "threads: the current thread is not set while a task runs",
+      "file": "src/java/threads.ts",
+      "from": "    current = this;\n",
+      "to": ""
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "initializeDetailedFile: returns the argument",
+      "reason": "initializeDetailedFile sets mDetailedFileName to the argument before its try, and nothing it runs (the FileOutputStream, the OutputStreamWriter, prepareFile, the handlers) writes the field again, so the returned field and the argument are the same string. Planted and run: missed."
+    },
+    {
+      "name": "threads: a notify wakes the parked thread twice",
+      "reason": "The waker stays registered after it fires, but ADLMessageCollection calls notify() only while mLogWriterIsWaiting is set, and only the writer sets it, in the hasMessages() call that makes it park again, which registers a new waker for the same queue in place of the old one. So the old waker is never called a second time. Planted and run: missed."
+    }
+  ]
+}

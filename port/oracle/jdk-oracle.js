@@ -154,6 +154,14 @@ function call(method, target) {
   }
 }
 
+/** A byte array as "<length>:<hex>", or "<length>:..<hex of the last 8 bytes>" when longer than 40 bytes. */
+function bytesSummary(b) {
+  var from = b.length > 40 ? b.length - 8 : 0;
+  var h = "";
+  for (var i = from; i < b.length; i++) h += ((b[i] & 255) < 16 ? "0" : "") + (b[i] & 255).toString(16);
+  return b.length + ":" + (from > 0 ? ".." : "") + h;
+}
+
 function run(c) {
   switch (c.fn) {
     case "split": {
@@ -261,6 +269,65 @@ function run(c) {
       var out = name;
       for (var k = 0; k < pieces.length; k++) out = out.replaceAll(pieces[k], "");
       return String(out);
+    }
+    case "osw": {
+      var baos = new java.io.ByteArrayOutputStream();
+      var osw = new java.io.OutputStreamWriter(baos, "UTF-16");
+      var olog = [];
+      c.ops.forEach(function (op) {
+        try {
+          switch (op[0]) {
+            case "w": osw["write(java.lang.String)"](str(op[1])); break;
+            case "r": osw["write(java.lang.String)"](new JString(new Array(op[2] + 1).join(op[1]))); break;
+            case "f": osw.flush(); break;
+            case "c": osw.close(); break;
+            default: throw new Error("bad osw op " + op[0]);
+          }
+          olog.push({ ret: bytesSummary(baos.toByteArray()) });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          olog.push({ thr: String(e.toString()) });
+        }
+      });
+      return olog;
+    }
+    case "fosOpen": {
+      var fos = new (Java.type("java.io.FileOutputStream")["(java.lang.String)"])(str(c.path));
+      fos.close();
+      return "opened";
+    }
+    case "oswNew": {
+      try {
+        // The (OutputStream, String) constructor by name: with a null name Nashorn cannot choose the overload.
+        new (Java.type("java.io.OutputStreamWriter")["(java.io.OutputStream,java.lang.String)"])(c.out ? new (Java.type("java.io.ByteArrayOutputStream"))() : null, c.cs);
+        return "made";
+      } catch (e) {
+        if (!(e instanceof Throwable)) throw e;
+        return String(e.toString());
+      }
+    }
+    case "fosClosed": {
+      // A temporary file, deleted after: the case only needs an open stream.
+      var tmp = java.io.File.createTempFile("port-fos", ".bin");
+      try {
+        var fc = new (Java.type("java.io.FileOutputStream")["(java.io.File)"])(tmp);
+        var outcomes = [];
+        c.ops.forEach(function (op) {
+          try {
+            if (op === "c") fc.close();
+            else if (op === "f") fc.flush();
+            else if (op === "e") fc["write(byte[],int,int)"](Java.to([], "byte[]"), 0, 0);
+            else fc["write(byte[],int,int)"](Java.to([65], "byte[]"), 0, 1);
+            outcomes.push("ok");
+          } catch (e) {
+            if (!(e instanceof Throwable)) throw e;
+            outcomes.push(String(e.toString()));
+          }
+        });
+        return outcomes;
+      } finally {
+        tmp.delete();
+      }
     }
     case "patternCompile":
       return String(java.util.regex.Pattern.compile(c.p).pattern());
