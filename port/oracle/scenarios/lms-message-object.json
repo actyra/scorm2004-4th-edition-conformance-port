@@ -1,0 +1,543 @@
+[
+ {
+  "name": "every constructor and what it leaves",
+  "archive": "lms",
+  "steps": [
+   {
+    "clock": "1234567890123"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "doSetValue",
+     "cmi.location"
+    ],
+    "as": "a"
+   },
+   {
+    "call": "a",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "a",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "b"
+   },
+   {
+    "call": "b",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "b",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "commit",
+     true
+    ],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "c",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     false
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "terminate"
+    ],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "e",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "f",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Command",
+    "desc": "()V",
+    "args": [],
+    "as": "cmd"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Lorg/adl/testsuite/rte/lms/util/Command;)V",
+    "args": [
+     {
+      "ref": "cmd"
+     }
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "g",
+    "field": "mTimestamp"
+   },
+   {
+    "call": "g",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": [],
+    "as": "gv"
+   },
+   {
+    "same": [
+     "gv",
+     "cmd"
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Lorg/adl/testsuite/rte/lms/util/Command;)V",
+    "args": [
+     null
+    ],
+    "as": "h"
+   },
+   {
+    "call": "h",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "h",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Results",
+    "desc": "()V",
+    "args": [],
+    "as": "res"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Lorg/adl/testsuite/rte/lms/util/Results;)V",
+    "args": [
+     {
+      "ref": "res"
+     }
+    ],
+    "as": "i"
+   },
+   {
+    "call": "i",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "i",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "i",
+    "field": "mTimestamp"
+   },
+   {
+    "call": "i",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": [],
+    "as": "iv"
+   },
+   {
+    "same": [
+     "iv",
+     "res"
+    ]
+   },
+   {
+    "same": [
+     "iv",
+     "cmd"
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Lorg/adl/testsuite/rte/lms/util/Results;)V",
+    "args": [
+     null
+    ],
+    "as": "j"
+   },
+   {
+    "call": "j",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "j",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "j",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "j",
+    "field": "mTimestamp"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "send",
+     {
+      "ref": "cmd"
+     }
+    ],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "k",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "k",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "k",
+    "field": "mTimestamp"
+   },
+   {
+    "get": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "field": "serialVersionUID"
+   }
+  ]
+ },
+ {
+  "name": "the clock is read when the message is made",
+  "archive": "lms",
+  "steps": [
+   {
+    "clock": "0"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "zero"
+    ],
+    "as": "a"
+   },
+   {
+    "clock": "-1"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "minus",
+     true
+    ],
+    "as": "b"
+   },
+   {
+    "clock": "9223372036854775807"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "max",
+     "v"
+    ],
+    "as": "c"
+   },
+   {
+    "clock": "-9223372036854775808"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.comm.LMSMessageObject",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "min"
+    ],
+    "as": "d"
+   },
+   {
+    "clock": "42"
+   },
+   {
+    "call": "a",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "a",
+    "field": "mTimestamp"
+   },
+   {
+    "call": "b",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "b",
+    "field": "mTimestamp"
+   },
+   {
+    "call": "c",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "c",
+    "field": "mTimestamp"
+   },
+   {
+    "call": "d",
+    "method": "getFunction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getValue",
+    "desc": "()Ljava/lang/Object;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getTimestamp",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mTimestamp"
+   }
+  ]
+ }
+]

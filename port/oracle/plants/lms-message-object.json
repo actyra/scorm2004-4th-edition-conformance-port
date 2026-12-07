@@ -1,0 +1,113 @@
+{
+  "plants": [
+    {
+      "name": "serialVersionUID: moved",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "serialVersionUID: bigint = 2n;",
+      "to": "serialVersionUID: bigint = 1n;"
+    },
+    {
+      "name": "init: the value not kept",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.mValue = object;\n    this.mFunction = string;",
+      "to": "    this.mFunction = string;"
+    },
+    {
+      "name": "init: the function not kept",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.mValue = object;\n    this.mFunction = string;",
+      "to": "    this.mValue = object;"
+    },
+    {
+      "name": "init: the function as the value",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.mValue = object;\n    this.mFunction = string;",
+      "to": "    this.mValue = string;\n    this.mFunction = string;"
+    },
+    {
+      "name": "init: the clock not read",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.mTimestamp = JavaDate.new$().getTime();",
+      "to": "    void JavaDate;"
+    },
+    {
+      "name": "init: the clock one off",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.mTimestamp = JavaDate.new$().getTime();",
+      "to": "    this.mTimestamp = JavaDate.new$().getTime() + 1n;"
+    },
+    {
+      "name": "boolean: the boolean inverted",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(string, String(bl)); // Boolean.toString(boolean)",
+      "to": "    this.init$SObject(string, String(!bl)); // Boolean.toString(boolean)"
+    },
+    {
+      "name": "boolean: the function dropped",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(string, String(bl)); // Boolean.toString(boolean)",
+      "to": "    this.init$SObject(\"\", String(bl)); // Boolean.toString(boolean)"
+    },
+    {
+      "name": "boolean: kept as a boolean",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(string, String(bl)); // Boolean.toString(boolean)",
+      "to": "    this.init$SObject(string, bl); // Boolean.toString(boolean)"
+    },
+    {
+      "name": "string: null for the value",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(string, \"\");",
+      "to": "    this.init$SObject(string, null);"
+    },
+    {
+      "name": "string: the function dropped",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(string, \"\");",
+      "to": "    this.init$SObject(\"\", \"\");"
+    },
+    {
+      "name": "command: null for the function",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(\"\", command);",
+      "to": "    this.init$SObject(null, command);"
+    },
+    {
+      "name": "command: not kept",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(\"\", command);",
+      "to": "    this.init$SObject(\"\", null);"
+    },
+    {
+      "name": "results: null for the function",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(\"\", results);",
+      "to": "    this.init$SObject(null, results);"
+    },
+    {
+      "name": "results: not kept",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "    this.init$SObject(\"\", results);",
+      "to": "    this.init$SObject(\"\", null);"
+    },
+    {
+      "name": "getFunction: the value",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "  getFunction(): string | null {\n    return this.mFunction;",
+      "to": "  getFunction(): string | null {\n    return this.mValue as string | null;"
+    },
+    {
+      "name": "getTimestamp: zero",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "  getTimestamp(): bigint {\n    return this.mTimestamp;",
+      "to": "  getTimestamp(): bigint {\n    return 0n;"
+    },
+    {
+      "name": "getValue: the function",
+      "file": "src/org/adl/testsuite/rte/lms/comm/LMSMessageObject.ts",
+      "from": "  getValue(): unknown {\n    return this.mValue;",
+      "to": "  getValue(): unknown {\n    return this.mFunction;"
+    }
+  ],
+  "equivalent": []
+}
