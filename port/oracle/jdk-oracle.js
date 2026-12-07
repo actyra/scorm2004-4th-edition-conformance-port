@@ -465,6 +465,7 @@ function run(c) {
       return units(new (JString["(byte[],java.lang.String)"])(nb, str(c.cs)));
     }
     case "parseIntRadix": return Integer["parseInt(java.lang.String,int)"](str(c.s), c.radix) | 0;
+    case "intToString": return String(Integer["toString(int,int)"](c.i, c.radix));
     case "fisOpen": {
       var fis = new (Java.type("java.io.FileInputStream")["(java.io.File)"])(c.path === null ? null : new JFile(str(c.path)));
       fis.close();
@@ -539,6 +540,8 @@ function run(c) {
     }
     case "lastIndexOf": return call(M.lastIndexOf, recv(c.s), str(c.t));
     case "fileSeparator": return String(java.io.File.separator);
+    // Nashorn hands a Java char over as a one-character string.
+    case "fileSeparatorChar": return String(java.io.File.separatorChar);
     case "long": return String(LongOps.apply(c.op, c.a, c.b));
     case "calendarMax": return LongOps.calendarMax(c.y, c.m, c.d, c.field);
     case "logBits": return String(MathOps.logBits(c.s));

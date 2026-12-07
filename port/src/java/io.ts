@@ -27,6 +27,8 @@ const isLetter = (c: string): boolean => (c >= "a" && c <= "z") || (c >= "A" && 
  */
 export class JavaFile {
   static readonly separator: string = "\\";
+  /** File.separatorChar, a char: carried as its one-character string, as the port carries chars. */
+  static readonly separatorChar: string = "\\";
   private readonly path: string;
   private readonly prefixLength: number;
 

@@ -81,7 +81,10 @@
  * A scenario with "files": true gets a new, empty folder of its own under -Dscorm.files: "${FILES}" in any
  * string argument or path stands for it, each step records the text its files gained ("files":
  * { "<relative path>": "<text added>" }, decoded as UTF-16 when the file starts with a byte order mark),
- * and the folder's path is written back as "${FILES}" in the records.
+ * and the folders it gained ("dirs": [relative paths in Files.walk's order], only when there are any), and the
+ * folder's path is written back as "${FILES}" in the records. Its "seed": { "<relative path>": "<ASCII
+ * text>" | null } is made in that folder before anything is captured, so no step records it: a path ending in
+ * "/" with null is a folder, any other path a file holding the text; parents are made as needed.
  * A scenario with "clock": "<millis>" (decimal text) runs with the oracle's clock pinned there: System property
  * portoracle.clock, which portoracle.Clock answers to java.util.Date(), the Calendar paths that take "now" and
  * every ADL class (oracle/agent/ClockAgent.java); cleared after the scenario. A scenario that reads that clock
@@ -196,6 +199,24 @@ function put(a, i, v, type, refs) {
 
 /** The scenario's own folder ("files": true), or null. */
 var filesDir = null;
+/** Makes a scenario's seed in its folder (header): "a/b/" null a folder, "a/b.txt" "text" a file of ASCII text. */
+function seedFiles(dir, seed, name) {
+  Object.keys(seed).forEach(function (rel) {
+    var v = seed[rel];
+    var folder = /\/$/.test(rel);
+    if (folder !== (v === null)) throw new Error(name + ": seed " + rel + ": a folder ends in / with null, a file is text");
+    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\n]/.test(v))) throw new Error(name + ": seed " + rel + ": a file's text must be printable ASCII or newlines");
+    if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(name + ": seed " + rel + ": a relative path with / between plain names");
+    var p = Paths.get(dir + "\\" + rel.replace(/\/$/, "").replace(/\//g, "\\"));
+    if (folder) {
+      Files.createDirectories(p);
+    } else {
+      Files.createDirectories(p.getParent());
+      Files.write(p, new java.lang.String(v).getBytes("US-ASCII"));
+    }
+  });
+}
+
 /** s with "${FILES}" replaced by the scenario's folder. */
 function withFiles(s) {
   if (s.indexOf("${FILES}") < 0) return s;
@@ -494,8 +515,11 @@ for (var i = 0; i < scenarios.length; i++) {
   if (sc.files === true) {
     filesDir = String(Files.createTempDirectory(Paths.get(System.getProperty("scorm.files")), "s"));
     H.setHome(filesDir);
+    if (sc.seed !== undefined) seedFiles(filesDir, sc.seed, sc.name);
   } else if (sc.files !== undefined) {
     throw new Error(sc.name + ": files must be true when given");
+  } else if (sc.seed !== undefined) {
+    throw new Error(sc.name + ": a seed needs files: true");
   }
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
   var unpinnedBefore = Clock.unpinnedReads();
@@ -530,6 +554,7 @@ for (var i = 0; i < scenarios.length; i++) {
     if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;
     if (ch.out !== "") rec.out = ch.out;
     if (Object.keys(ch.files).length > 0) rec.files = ch.files;
+    if (ch.dirs.length > 0) rec.dirs = ch.dirs;
     results.push(rec);
   }
   System.clearProperty(Clock.PROPERTY);

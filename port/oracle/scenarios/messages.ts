@@ -34,6 +34,8 @@ export interface Step {
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
   same?: [string, string];
+  /** Pins the clock from this step on, decimal milliseconds (oracle/call-oracle.js header). */
+  clock?: string;
   element?: string;
   index?: number;
   /** A test double by name (oracle/call-oracle.js header, DOUBLES; test/lib/doubles.ts). */
@@ -60,6 +62,10 @@ export interface Scenario {
   files?: true;
   /** Captured with the wait for ADL's writer threads (oracle/call-oracle.js header). */
   threads?: true;
+  /** The pinned clock, decimal milliseconds (oracle/call-oracle.js header). */
+  clock?: string;
+  /** Folders ("a/" null) and ASCII files made in the scenario's folder before any step (oracle/call-oracle.js header). */
+  seed?: Record<string, string | null>;
 }
 
 const S = "Ljava/lang/String;";

@@ -80,6 +80,8 @@ export interface Scenario {
   env?: Record<string, string | null>;
   /** Its own folder, "${FILES}" in arguments, and each step's file deltas (oracle/call-oracle.js header). */
   files?: true;
+  /** Folders ("a/b/": null) and ASCII files ("a/b.txt": text) made in that folder before anything is recorded. */
+  seed?: Record<string, string | null>;
   /** Started threads run to the end after each step (the oracle's quiescence); otherwise none may start. */
   threads?: true;
   /** The host clock, decimal milliseconds (the oracle pins its JVM's clock there); otherwise new Date() refuses. */
@@ -93,6 +95,8 @@ export interface StepRecord {
   out?: string;
   jul?: Record<string, unknown[]>;
   files?: Record<string, string>;
+  /** The folders a step made under ${FILES}, relative with "/", in Files.walk's order. */
+  dirs?: string[];
 }
 export interface Golden {
   scenarios: { name: string; results: StepRecord[] }[];
@@ -230,6 +234,16 @@ export function replay(scenario: Scenario): StepRecord[] {
   const fs = scenario.files === true ? new MemoryFileSystem([FILES]) : null;
   setHostFileSystem(fs);
   const seen = new Map<string, string>();
+  const seenDirs = new Set<string>();
+  if (scenario.seed !== undefined) {
+    if (fs === null) throw new Error(`replay: ${scenario.name}: a seed needs files: true`);
+    seedFiles(fs, scenario.seed, scenario.name);
+  }
+  // As the oracle's first capture, before any step: the seed is the starting state, not a step's output.
+  if (fs !== null) {
+    fileDeltas(fs, seen);
+    dirDeltas(fs, seenDirs);
+  }
   try {
     resetBundleCache();
     // The scenario's default zone, set before the classes are initialized again: Joda's DateTimeZone
@@ -414,6 +428,8 @@ export function replay(scenario: Scenario): StepRecord[] {
       if (fs !== null) {
         const files = fileDeltas(fs, seen);
         if (Object.keys(files).length > 0) rec.files = files;
+        const dirs = dirDeltas(fs, seenDirs);
+        if (dirs.length > 0) rec.dirs = dirs;
       }
       return rec;
     });
@@ -424,6 +440,50 @@ export function replay(scenario: Scenario): StepRecord[] {
     setHostFileSystem(null);
     setHostClock(null);
     setJavaProfile("6");
+  }
+}
+
+/** Paths relative to ${FILES} ("\\" between names) in Files.walk's order on NTFS: depth first, names upcased. */
+function walkOrder(rels: string[]): string[] {
+  const key = (r: string): string[] => r.toUpperCase().split("\\");
+  return rels.sort((a, b) => {
+    const x = key(a);
+    const y = key(b);
+    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+    return x.length - y.length;
+  });
+}
+
+/** The oracle's harness dirDeltas(): the folders under ${FILES} not seen before, relative with "/". */
+function dirDeltas(fs: MemoryFileSystem, seen: Set<string>): string[] {
+  const prefix = FILES + "\\";
+  const out: string[] = [];
+  for (const r of walkOrder(fs.dirs.filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length)))) {
+    const rel = r.replace(/\\/g, "/");
+    if (!seen.has(rel)) {
+      seen.add(rel);
+      out.push(rel);
+    }
+  }
+  return out;
+}
+
+/** The oracle's seedFiles() (call-oracle.js header), through the memory file system, with the same checks. */
+function seedFiles(fs: MemoryFileSystem, seed: Record<string, string | null>, name: string): void {
+  for (const [rel, v] of Object.entries(seed)) {
+    const folder = rel.endsWith("/");
+    if (folder !== (v === null)) throw new Error(`replay: ${name}: seed ${rel}: a folder ends in / with null, a file is text`);
+    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\n]/.test(v))) throw new Error(`replay: ${name}: seed ${rel}: a file's text must be printable ASCII or newlines`);
+    if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(`replay: ${name}: seed ${rel}: a relative path with / between plain names`);
+    const names = rel.replace(/\/$/, "").split("/");
+    const dirs = folder ? names : names.slice(0, -1);
+    for (let i = 1; i <= dirs.length; i++) fs.createDirectory([FILES, ...dirs.slice(0, i)].join("\\"));
+    if (!folder) {
+      const opened = fs.openForWrite([FILES, ...names].join("\\"));
+      if (!("handle" in opened)) throw new Error(`replay: ${name}: seed ${rel}: ${opened.reason}`);
+      fs.write(opened.handle, Uint8Array.from(v as string, (c) => c.charCodeAt(0)));
+      fs.close(opened.handle);
+    }
   }
 }
 
@@ -445,14 +505,7 @@ const FILES = "${FILES}";
  */
 function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<string, string> {
   const prefix = FILES + "\\";
-  const rels = [...fs.files.keys()].filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length));
-  const key = (r: string): string[] => r.toUpperCase().split("\\");
-  rels.sort((a, b) => {
-    const x = key(a);
-    const y = key(b);
-    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
-    return x.length - y.length;
-  });
+  const rels = walkOrder([...fs.files.keys()].filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length)));
   const out: Record<string, string> = {};
   for (const r of rels) {
     const rel = r.replace(/\\/g, "/");

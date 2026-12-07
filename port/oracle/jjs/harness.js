@@ -240,10 +240,28 @@ var H = (function () {
   // ---------------------------------------------------------------- files
   var home = null;
   var seen = {};
-  /** The folder whose files fileDeltas() reports; null: none. */
+  var seenDirs = {};
+  /** The folder whose files fileDeltas() and folders dirDeltas() report; null: none. */
   function setHome(dir) {
     home = dir === null ? null : Paths.get(dir);
     seen = {};
+    seenDirs = {};
+  }
+  /** The folders under the home made since the last call, relative with "/", in Files.walk's order. */
+  function dirDeltas() {
+    var out = [];
+    if (home === null || !Files.exists(home)) return out;
+    var it = Files.walk(home).iterator();
+    while (it.hasNext()) {
+      var p = it.next();
+      if (!Files.isDirectory(p) || p.equals(home)) continue;
+      var rel = String(home.relativize(p)).replace(/\\/g, "/");
+      if (!(rel in seenDirs)) {
+        seenDirs[rel] = true;
+        out.push(rel);
+      }
+    }
+    return out;
   }
   function decode(bytes) {
     if (bytes.length >= 2 && ((bytes[0] & 255) === 0xfe && (bytes[1] & 255) === 0xff || (bytes[0] & 255) === 0xff && (bytes[1] & 255) === 0xfe)) {
@@ -293,7 +311,7 @@ var H = (function () {
   /** Everything produced since the previous capture(), after waiting for the writer threads. */
   function capture_() {
     var quiet = quiesce();
-    var rec = { page: group(pageQ), jul: group(julQ), out: takeOut(), files: fileDeltas() };
+    var rec = { page: group(pageQ), jul: group(julQ), out: takeOut(), files: fileDeltas(), dirs: dirDeltas() };
     if (!quiet) rec.quiescenceTimeout = true;
     return rec;
   }
@@ -317,7 +335,7 @@ var H = (function () {
   function captureLight() {
     var running = adlThreads();
     if (running.length > 0) throw new Error("captureLight: ADL threads are running (" + running.join(", ") + "); use capture()");
-    return { page: group(pageQ), jul: group(julQ), out: takeOut(), files: fileDeltas() };
+    return { page: group(pageQ), jul: group(julQ), out: takeOut(), files: fileDeltas(), dirs: dirDeltas() };
   }
 
   /** Java Throwable -> recorded class name (java.lang / java.util prefixes dropped, as the 1.2 oracle did). */
