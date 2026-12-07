@@ -1,0 +1,58 @@
+{
+  "plants": [
+    {
+      "name": "new: MetadataData's fields not set",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "    super.init$();\n    this.mIdentifiers",
+      "to": "    this.mIdentifiers"
+    },
+    {
+      "name": "new: no set",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "    this.mIdentifiers = JavaHashSet.new$();",
+      "to": "    this.mIdentifiers = null;"
+    },
+    {
+      "name": "new: another location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "    super.setLocation(\"\");",
+      "to": "    super.setLocation(\"x\");"
+    },
+    {
+      "name": "ids: a null identifier read as \"null\"",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "      string2 = deref(iterator.next());",
+      "to": "      string2 = String(iterator.next());"
+    },
+    {
+      "name": "ids: no separator",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "        string = string + string2 + \", \";",
+      "to": "        string = string + string2;"
+    },
+    {
+      "name": "ids: a comma without a space",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "        string = string + string2 + \", \";",
+      "to": "        string = string + string2 + \",\";"
+    },
+    {
+      "name": "ids: a separator after the last",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "      string = string + string2;\n    }",
+      "to": "      string = string + string2 + \", \";\n    }"
+    },
+    {
+      "name": "add: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/MetadataLaunchData.ts",
+      "from": "    deref(this.mIdentifiers).add(string);",
+      "to": "    void string;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "new: the location set to \"\" again dropped",
+      "reason": "MetadataData() has just set the location to \"\", and nothing runs between it and the second setLocation(\"\"). Planted, run: getLocation still gives \"\"."
+    }
+  ]
+}

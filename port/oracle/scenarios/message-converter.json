@@ -1,0 +1,986 @@
+[
+ {
+  "name": "every kind of line",
+  "steps": [
+   {
+    "new": "org.adl.util.MessageConverter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "C:\\logs\\"
+    ],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<header type=\"head\">Test Title</header>"
+    ],
+    "as": "m0"
+   },
+   {
+    "call": "m0",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m0",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m0",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<header type=\"warn\">Careful</header>"
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "m1",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m1",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m1",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<header type=\"info\">Note</header>"
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "m2",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m2",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m2",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<header type=\"other\">Unknown</header>"
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "m3",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m3",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m3",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"warn\">w</message>"
+    ],
+    "as": "m4"
+   },
+   {
+    "call": "m4",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m4",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m4",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"other\">&lt;HR&gt;</message>"
+    ],
+    "as": "m5"
+   },
+   {
+    "call": "m5",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m5",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m5",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"info\">i</message>"
+    ],
+    "as": "m6"
+   },
+   {
+    "call": "m6",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m6",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m6",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"information\">longer</message>"
+    ],
+    "as": "m7"
+   },
+   {
+    "call": "m7",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m7",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m7",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"pass\">p</message>"
+    ],
+    "as": "m8"
+   },
+   {
+    "call": "m8",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m8",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m8",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"fail\">f</message>"
+    ],
+    "as": "m9"
+   },
+   {
+    "call": "m9",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m9",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m9",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"terminate\">t</message>"
+    ],
+    "as": "m10"
+   },
+   {
+    "call": "m10",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m10",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m10",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"info\">says type=\"warn\"</message>"
+    ],
+    "as": "m11"
+   },
+   {
+    "call": "m11",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m11",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m11",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"info\"></message>"
+    ],
+    "as": "m12"
+   },
+   {
+    "call": "m12",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m12",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m12",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"info\" a=\">\">x</message>"
+    ],
+    "as": "m13"
+   },
+   {
+    "call": "m13",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m13",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m13",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"LMS\" name=\"RTE-1\">sub.xml</link>"
+    ],
+    "as": "m14"
+   },
+   {
+    "call": "m14",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m14",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m14",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"SCO\" name=\"SCO-2\">sco.xml</link>"
+    ],
+    "as": "m15"
+   },
+   {
+    "call": "m15",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m15",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m15",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link name=\"X\" type=\"LMS\">f.xml</link>"
+    ],
+    "as": "m16"
+   },
+   {
+    "call": "m16",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m16",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m16",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"LMS\" name=\"\">empty.xml</link>"
+    ],
+    "as": "m17"
+   },
+   {
+    "call": "m17",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m17",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m17",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<other type=\"TH\">SCO</other>"
+    ],
+    "as": "m18"
+   },
+   {
+    "call": "m18",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m18",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m18",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<other type=\"retry\">again</other>"
+    ],
+    "as": "m19"
+   },
+   {
+    "call": "m19",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m19",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m19",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<other>no type</other>"
+    ],
+    "as": "m20"
+   },
+   {
+    "call": "m20",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m20",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m20",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"LMSX\" name=\"a\">f.xml</link>"
+    ],
+    "as": "m21"
+   },
+   {
+    "call": "m21",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m21",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m21",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"LMS\" name=\"A\">x\">y</link>"
+    ],
+    "as": "m22"
+   },
+   {
+    "call": "m22",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m22",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m22",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<other type=\"TH\" id=\"x\">t</other>"
+    ],
+    "as": "m23"
+   },
+   {
+    "call": "m23",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m23",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m23",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "lines that fail",
+  "steps": [
+   {
+    "new": "org.adl.util.MessageConverter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "C:\\logs\\"
+    ],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"info\">no end"
+    ],
+    "as": "m24"
+   },
+   {
+    "call": "m24",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m24",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m24",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<header>no type, no end"
+    ],
+    "as": "m25"
+   },
+   {
+    "call": "m25",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m25",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m25",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"LMS\">no name</link>"
+    ],
+    "as": "m26"
+   },
+   {
+    "call": "m26",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m26",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m26",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link>bare</link>"
+    ],
+    "as": "m27"
+   },
+   {
+    "call": "m27",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m27",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m27",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<other no quote</other>"
+    ],
+    "as": "m28"
+   },
+   {
+    "call": "m28",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m28",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m28",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<foo>bar</foo>"
+    ],
+    "as": "m29"
+   },
+   {
+    "call": "m29",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m29",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m29",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     ""
+    ],
+    "as": "m30"
+   },
+   {
+    "call": "m30",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m30",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m30",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     null
+    ],
+    "as": "m31"
+   },
+   {
+    "call": "m31",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m31",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m31",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"pass\">after the failures</message>"
+    ],
+    "as": "m32"
+   },
+   {
+    "call": "m32",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m32",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m32",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a null log folder",
+  "steps": [
+   {
+    "new": "org.adl.util.MessageConverter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<link type=\"LMS\" name=\"RTE-1\">sub.xml</link>"
+    ],
+    "as": "m33"
+   },
+   {
+    "call": "m33",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m33",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m33",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "convertToLogMessage",
+    "desc": "(Ljava/lang/String;)Lorg/adl/util/LogMessage;",
+    "args": [
+     "<message type=\"info\">i</message>"
+    ],
+    "as": "m34"
+   },
+   {
+    "call": "m34",
+    "method": "getMessageType",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m34",
+    "method": "getMessageText",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m34",
+    "method": "getTestID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ }
+]

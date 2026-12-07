@@ -1,0 +1,499 @@
+[
+ {
+  "name": "the constructor and the inherited values",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "getIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "isInlineMetadata",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "getIdentifiers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "meta.xml"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "setApplicationProfileType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "adlreg"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "identifiers in the set's order",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "only"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getIdentifiers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "n"
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ITEM-3"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ITEM-1"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ITEM-2"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "RES-1"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "Aa"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "BB"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ITEM-1"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "z"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "getIdentifiers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id0"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id1"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id2"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id3"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id4"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id5"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id6"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id7"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id8"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id9"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id10"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id11"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id12"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id13"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id14"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id15"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id16"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id17"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id18"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id19"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id20"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id21"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id22"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id23"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id24"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id25"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id26"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id27"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id28"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "id29"
+    ]
+   },
+   {
+    "call": "k",
+    "method": "getIdentifiers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a null identifier",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "getIdentifiers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "o"
+   },
+   {
+    "call": "o",
+    "method": "addIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "o",
+    "method": "getIdentifiers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ }
+]

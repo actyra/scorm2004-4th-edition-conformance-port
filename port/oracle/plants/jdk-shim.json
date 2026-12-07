@@ -399,8 +399,8 @@
     {
       "name": "HashMap(int): a negative capacity accepted",
       "file": "src/java/collections.ts",
-      "from": "    if (initialCapacity < 0) throwJava(\"IllegalArgumentException\", \"Illegal initial capacity: \" + initialCapacity);\n    return new JavaHashMap<unknown, unknown>();",
-      "to": "    return new JavaHashMap<unknown, unknown>();"
+      "from": "    if (initialCapacity < 0) throwJava(\"IllegalArgumentException\", \"Illegal initial capacity: \" + initialCapacity);\n    const m = new JavaHashMap<unknown, unknown>();",
+      "to": "    const m = new JavaHashMap<unknown, unknown>();"
     },
     {
       "name": "HashMap(int): IllegalArgumentException for capacity 0 as well",
@@ -417,14 +417,14 @@
     {
       "name": "HashMap.put: returns the new value, not the previous one",
       "file": "src/java/collections.ts",
-      "from": "    this.items.set(k, v);\n    return prev;",
-      "to": "    this.items.set(k, v);\n    return prev === null ? null : v;"
+      "from": "      this.layout.added(k, this.size());\n    }\n    return prev;",
+      "to": "      this.layout.added(k, this.size());\n    }\n    return prev === null ? null : v;"
     },
     {
       "name": "HashMap.put: keeps the first value for a key (no replace)",
       "file": "src/java/collections.ts",
-      "from": "    this.items.set(k, v);\n    return prev;",
-      "to": "    if (!this.items.has(k)) this.items.set(k, v);\n    return prev;"
+      "from": "    this.items.set(k, v);\n    if (!had) {",
+      "to": "    if (!had) this.items.set(k, v);\n    if (!had) {"
     },
     {
       "name": "StringBuffer(String): a null argument read as empty",
@@ -1661,6 +1661,156 @@
       "file": "src/java/collections.ts",
       "from": "      if (o === null ? e === null : javaEquals(o, e)) return true;\n    }",
       "to": "      if (o === null ? e === null : javaEquals(o, e)) return true;\n      break;\n    }"
+    },
+    {
+      "name": "hash order: no spread of the high bits",
+      "file": "src/java/collections.ts",
+      "from": "    return h ^ (h >>> 16);",
+      "to": "    return h;"
+    },
+    {
+      "name": "hash order: null hashed as \"null\"",
+      "file": "src/java/collections.ts",
+      "from": "    const h = k === null ? 0 : stringHashCode(k);",
+      "to": "    const h = stringHashCode(k === null ? \"null\" : k);"
+    },
+    {
+      "name": "hash order: a first table of 32",
+      "file": "src/java/collections.ts",
+      "from": "      newCap = 16;\n      newThr = 12;",
+      "to": "      newCap = 32;\n      newThr = 24;"
+    },
+    {
+      "name": "hash order: thresholds doubled below 16 too",
+      "file": "src/java/collections.ts",
+      "from": "      if (oldCap >= 16) newThr = oldThr * 2;",
+      "to": "      if (oldCap >= 1) newThr = oldThr * 2;"
+    },
+    {
+      "name": "hash order: the threshold rounded",
+      "file": "src/java/collections.ts",
+      "from": "    if (newThr === 0) newThr = Math.trunc(newCap * 0.75);",
+      "to": "    if (newThr === 0) newThr = Math.round(newCap * 0.75);"
+    },
+    {
+      "name": "hash order: HashMap(n) as HashMap()",
+      "file": "src/java/collections.ts",
+      "from": "    m.layout = new JavaHashLayout(tableSizeFor(initialCapacity));\n",
+      "to": ""
+    },
+    {
+      "name": "hash order: HashMap(n) starts at n",
+      "file": "src/java/collections.ts",
+      "from": "    m.layout = new JavaHashLayout(tableSizeFor(initialCapacity));",
+      "to": "    m.layout = new JavaHashLayout(Math.max(initialCapacity, 1));"
+    },
+    {
+      "name": "hash order: tableSizeFor one size too big",
+      "file": "src/java/collections.ts",
+      "from": "  return n < 0 ? 1 : n >= 1073741824 ? 1073741824 : n + 1;",
+      "to": "  return n < 0 ? 1 : n >= 1073741824 ? 1073741824 : 2 * (n + 1);"
+    },
+    {
+      "name": "hash order: a new key first in its bucket",
+      "file": "src/java/collections.ts",
+      "from": "    bucket.push(k);\n    if (before >= 8) {",
+      "to": "    bucket.unshift(k);\n    if (before >= 8) {"
+    },
+    {
+      "name": "hash order: no treeifyBin resize",
+      "file": "src/java/collections.ts",
+      "from": "      if (this.buckets.length < 64) this.resize();\n      else this.treeified = true;",
+      "to": "      if (this.buckets.length >= 64) this.treeified = true;"
+    },
+    {
+      "name": "hash order: treeifyBin at eight",
+      "file": "src/java/collections.ts",
+      "from": "    if (before >= 8) {",
+      "to": "    if (before >= 7) {"
+    },
+    {
+      "name": "hash order: a resize at the threshold",
+      "file": "src/java/collections.ts",
+      "from": "    if (size > this.threshold) this.resize();",
+      "to": "    if (size >= this.threshold) this.resize();"
+    },
+    {
+      "name": "hash order: a resize reverses each bucket",
+      "file": "src/java/collections.ts",
+      "from": "    for (const bucket of this.buckets) for (const k of bucket) next[",
+      "to": "    for (const bucket of this.buckets) for (const k of [...bucket].reverse()) next["
+    },
+    {
+      "name": "hash order: iterated from the last bucket",
+      "file": "src/java/collections.ts",
+      "from": "    return this.buckets.flat();",
+      "to": "    return [...this.buckets].reverse().flat();"
+    },
+    {
+      "name": "hash order: other key classes not refused",
+      "file": "src/java/collections.ts",
+      "from": "    if (k !== null && typeof k !== \"string\") {\n      this.modeled = false;\n      return;\n    }",
+      "to": "    if (k !== null && typeof k !== \"string\") {\n      return;\n    }"
+    },
+    {
+      "name": "hash order: tree bins not refused",
+      "file": "src/java/collections.ts",
+      "from": "    if (this.treeified) throw new Error(\"HashMap iteration order of a tree bin is not modeled\");\n",
+      "to": ""
+    },
+    {
+      "name": "iterator: no ConcurrentModificationException",
+      "file": "src/java/collections.ts",
+      "from": "    if (this.modCount() !== this.expected) throwJava(\"ConcurrentModificationException\");\n",
+      "to": ""
+    },
+    {
+      "name": "iterator: no NoSuchElementException",
+      "file": "src/java/collections.ts",
+      "from": "    if (this.i >= this.keys.length) throwJava(\"NoSuchElementException\");\n",
+      "to": ""
+    },
+    {
+      "name": "iterator: the end checked before the change",
+      "file": "src/java/collections.ts",
+      "from": "    if (this.modCount() !== this.expected) throwJava(\"ConcurrentModificationException\");\n    if (this.i >= this.keys.length) throwJava(\"NoSuchElementException\");",
+      "to": "    if (this.i >= this.keys.length) throwJava(\"NoSuchElementException\");\n    if (this.modCount() !== this.expected) throwJava(\"ConcurrentModificationException\");"
+    },
+    {
+      "name": "iterator: hasNext one past the end",
+      "file": "src/java/collections.ts",
+      "from": "    return this.i < this.keys.length;\n  }\n  next(): T {\n    if (this.modCount()",
+      "to": "    return this.i <= this.keys.length;\n  }\n  next(): T {\n    if (this.modCount()"
+    },
+    {
+      "name": "HashSet.add: not a change",
+      "file": "src/java/collections.ts",
+      "from": "    this.items.add(v);\n    this.modCount++;",
+      "to": "    this.items.add(v);"
+    },
+    {
+      "name": "HashSet.add: an element already there added again",
+      "file": "src/java/collections.ts",
+      "from": "  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;\n    this.items.add(v);",
+      "to": "  add(v: string | null): boolean {\n    const had = this.items.has(v);\n    this.items.add(v);\n    if (had) { this.layout.added(v, this.items.size); return false; }"
+    },
+    {
+      "name": "HashMap.put: a new key not a change",
+      "file": "src/java/collections.ts",
+      "from": "    if (!had) {\n      this.modCount++;",
+      "to": "    if (!had) {"
+    },
+    {
+      "name": "HashMap.put: a value replaced counts as a change",
+      "file": "src/java/collections.ts",
+      "from": "    if (!had) {\n      this.modCount++;\n      this.layout.added(k, this.size());\n    }",
+      "to": "    this.modCount++;\n    if (!had) {\n      this.layout.added(k, this.size());\n    }"
+    },
+    {
+      "name": "HashMap.put: a key with its own equals not placed",
+      "file": "src/java/collections.ts",
+      "from": "      this.valued.push({ key: k, hash: javaObjectHashCode(k as object), value: v });\n      this.modCount++;\n      this.layout.added(k, this.size());",
+      "to": "      this.valued.push({ key: k, hash: javaObjectHashCode(k as object), value: v });\n      this.modCount++;"
     }
   ],
   "equivalent": [
@@ -1715,6 +1865,10 @@
     {
       "name": "ArrayList.contains: identity",
       "reason": "The argument is a String or null (SpecialResult.contains(String)), and JavaScript strings compare by content with ===, as String.equals does; an element of another class is unequal either way. A later caller passing another class must be checked when it is translated (ledger/jdk-shims.json says so). Planted, run: every contains case keeps its result."
+    },
+    {
+      "name": "hash order: thresholds never doubled",
+      "reason": "From a capacity of 16 on, the threshold is always three quarters of the capacity (16 and 12 by default; tableSizeFor's capacity with its threshold computed; every smaller table computes its own), so doubling it gives what the computation gives. Planted, run: every hashOrder case keeps its order."
     }
   ]
 }

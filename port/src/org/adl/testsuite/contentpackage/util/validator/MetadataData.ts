@@ -20,7 +20,7 @@ export class MetadataData {
   private mIdentifier: string | null = null;
 
   // @port java:org.adl.testsuite.contentpackage.util.validator.MetadataData#<init>()V
-  private init$(): void {
+  protected init$(): void {
     // super(): java.lang.Object
     this.mApplicationProfileType = "";
     this.mLocation = "";

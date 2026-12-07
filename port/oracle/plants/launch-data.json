@@ -1,0 +1,590 @@
+{
+  "plants": [
+    {
+      "name": "new: mPrevious starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mPrevious = false;\n",
+      "to": "    this.mPrevious = true;\n"
+    },
+    {
+      "name": "new: mContinue starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mContinue = false;\n",
+      "to": "    this.mContinue = true;\n"
+    },
+    {
+      "name": "new: mExit starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mExit = false;\n",
+      "to": "    this.mExit = true;\n"
+    },
+    {
+      "name": "new: mExitAll starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mExitAll = false;\n",
+      "to": "    this.mExitAll = true;\n"
+    },
+    {
+      "name": "new: mAbandon starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mAbandon = false;\n",
+      "to": "    this.mAbandon = true;\n"
+    },
+    {
+      "name": "new: mSuspendAll starts true",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mSuspendAll = false;\n",
+      "to": "    this.mSuspendAll = true;\n"
+    },
+    {
+      "name": "new: mOrganizationIdentifier starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mOrganizationIdentifier = \"\";\n",
+      "to": "    this.mOrganizationIdentifier = null;\n"
+    },
+    {
+      "name": "new: mItemIdentifier starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mItemIdentifier = \"\";\n",
+      "to": "    this.mItemIdentifier = null;\n"
+    },
+    {
+      "name": "new: mResourceIdentifier starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mResourceIdentifier = \"\";\n",
+      "to": "    this.mResourceIdentifier = null;\n"
+    },
+    {
+      "name": "new: mManifestXMLBase starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mManifestXMLBase = \"\";\n",
+      "to": "    this.mManifestXMLBase = null;\n"
+    },
+    {
+      "name": "new: mResourcesXMLBase starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mResourcesXMLBase = \"\";\n",
+      "to": "    this.mResourcesXMLBase = null;\n"
+    },
+    {
+      "name": "new: mResourceXMLBase starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mResourceXMLBase = \"\";\n",
+      "to": "    this.mResourceXMLBase = null;\n"
+    },
+    {
+      "name": "new: mParameters starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mParameters = \"\";\n",
+      "to": "    this.mParameters = null;\n"
+    },
+    {
+      "name": "new: mPersistState starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mPersistState = \"\";\n",
+      "to": "    this.mPersistState = null;\n"
+    },
+    {
+      "name": "new: mLocation starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mLocation = \"\";\n",
+      "to": "    this.mLocation = null;\n"
+    },
+    {
+      "name": "new: mSCORMType starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mSCORMType = \"\";\n",
+      "to": "    this.mSCORMType = null;\n"
+    },
+    {
+      "name": "new: mItemTitle starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mItemTitle = \"\";\n",
+      "to": "    this.mItemTitle = null;\n"
+    },
+    {
+      "name": "new: mDataFromLMS starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mDataFromLMS = \"\";\n",
+      "to": "    this.mDataFromLMS = null;\n"
+    },
+    {
+      "name": "new: mTimeLimitAction starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mTimeLimitAction = \"\";\n",
+      "to": "    this.mTimeLimitAction = null;\n"
+    },
+    {
+      "name": "new: mMinNormalizedMeasure starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mMinNormalizedMeasure = \"\";\n",
+      "to": "    this.mMinNormalizedMeasure = null;\n"
+    },
+    {
+      "name": "new: mAttemptAbsoluteDurationLimit starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mAttemptAbsoluteDurationLimit = \"\";\n",
+      "to": "    this.mAttemptAbsoluteDurationLimit = null;\n"
+    },
+    {
+      "name": "new: mCompletionThreshold starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mCompletionThreshold = \"\";\n",
+      "to": "    this.mCompletionThreshold = null;\n"
+    },
+    {
+      "name": "new: mObjectivesList starts null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mObjectivesList = \"\";\n",
+      "to": "    this.mObjectivesList = null;\n"
+    },
+    {
+      "name": "new: no data map list",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mDataMapDataList = JavaArrayList.new$<unknown>();",
+      "to": "    this.mDataMapDataList = null;"
+    },
+    {
+      "name": "setOrganizationIdentifier: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setOrganizationIdentifier(string: string | null): void {\n    this.mOrganizationIdentifier = string;",
+      "to": "  setOrganizationIdentifier(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setItemIdentifier: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setItemIdentifier(string: string | null): void {\n    this.mItemIdentifier = string;",
+      "to": "  setItemIdentifier(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setResourceIdentifier: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setResourceIdentifier(string: string | null): void {\n    this.mResourceIdentifier = string;",
+      "to": "  setResourceIdentifier(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setManifestXMLBase: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setManifestXMLBase(string: string | null): void {\n    this.mManifestXMLBase = string;",
+      "to": "  setManifestXMLBase(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setResourcesXMLBase: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setResourcesXMLBase(string: string | null): void {\n    this.mResourcesXMLBase = string;",
+      "to": "  setResourcesXMLBase(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setResourceXMLBase: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setResourceXMLBase(string: string | null): void {\n    this.mResourceXMLBase = string;",
+      "to": "  setResourceXMLBase(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setParameters: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setParameters(string: string | null): void {\n    this.mParameters = string;",
+      "to": "  setParameters(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setPersistState: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setPersistState(string: string | null): void {\n    this.mPersistState = string;",
+      "to": "  setPersistState(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setLocation: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setLocation(string: string | null): void {\n    this.mLocation = string;",
+      "to": "  setLocation(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setSCORMType: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setSCORMType(string: string | null): void {\n    this.mSCORMType = string;",
+      "to": "  setSCORMType(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setItemTitle: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setItemTitle(string: string | null): void {\n    this.mItemTitle = string;",
+      "to": "  setItemTitle(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setDataFromLMS: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setDataFromLMS(string: string | null): void {\n    this.mDataFromLMS = string;",
+      "to": "  setDataFromLMS(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setTimeLimitAction: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setTimeLimitAction(string: string | null): void {\n    this.mTimeLimitAction = string;",
+      "to": "  setTimeLimitAction(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setMinNormalizedMeasure: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setMinNormalizedMeasure(string: string | null): void {\n    this.mMinNormalizedMeasure = string;",
+      "to": "  setMinNormalizedMeasure(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setAttemptAbsoluteDurationLimit: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setAttemptAbsoluteDurationLimit(string: string | null): void {\n    this.mAttemptAbsoluteDurationLimit = string;",
+      "to": "  setAttemptAbsoluteDurationLimit(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setCompletionThreshold: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setCompletionThreshold(string: string | null): void {\n    this.mCompletionThreshold = string;",
+      "to": "  setCompletionThreshold(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setObjectivesList: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setObjectivesList(string: string | null): void {\n    this.mObjectivesList = string;",
+      "to": "  setObjectivesList(string: string | null): void {\n    void string;"
+    },
+    {
+      "name": "setPrevious: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setPrevious(bl: boolean): void {\n    this.mPrevious = bl;",
+      "to": "  setPrevious(bl: boolean): void {\n    void bl;"
+    },
+    {
+      "name": "setContinue: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setContinue(bl: boolean): void {\n    this.mContinue = bl;",
+      "to": "  setContinue(bl: boolean): void {\n    void bl;"
+    },
+    {
+      "name": "setExit: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setExit(bl: boolean): void {\n    this.mExit = bl;",
+      "to": "  setExit(bl: boolean): void {\n    void bl;"
+    },
+    {
+      "name": "setExitAll: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setExitAll(bl: boolean): void {\n    this.mExitAll = bl;",
+      "to": "  setExitAll(bl: boolean): void {\n    void bl;"
+    },
+    {
+      "name": "setAbandon: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setAbandon(bl: boolean): void {\n    this.mAbandon = bl;",
+      "to": "  setAbandon(bl: boolean): void {\n    void bl;"
+    },
+    {
+      "name": "setSuspendAll: ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  setSuspendAll(bl: boolean): void {\n    this.mSuspendAll = bl;",
+      "to": "  setSuspendAll(bl: boolean): void {\n    void bl;"
+    },
+    {
+      "name": "getOrganizationIdentifier: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getOrganizationIdentifier(): string | null {\n    return this.mOrganizationIdentifier;",
+      "to": "  getOrganizationIdentifier(): string | null {\n    return this.mItemIdentifier;"
+    },
+    {
+      "name": "getItemIdentifier: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getItemIdentifier(): string | null {\n    return this.mItemIdentifier;",
+      "to": "  getItemIdentifier(): string | null {\n    return this.mResourceIdentifier;"
+    },
+    {
+      "name": "getResourceIdentifier: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getResourceIdentifier(): string | null {\n    return this.mResourceIdentifier;",
+      "to": "  getResourceIdentifier(): string | null {\n    return this.mManifestXMLBase;"
+    },
+    {
+      "name": "getManifestXMLBase: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getManifestXMLBase(): string | null {\n    return this.mManifestXMLBase;",
+      "to": "  getManifestXMLBase(): string | null {\n    return this.mResourcesXMLBase;"
+    },
+    {
+      "name": "getResourcesXMLBase: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getResourcesXMLBase(): string | null {\n    return this.mResourcesXMLBase;",
+      "to": "  getResourcesXMLBase(): string | null {\n    return this.mResourceXMLBase;"
+    },
+    {
+      "name": "getResourceXMLBase: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getResourceXMLBase(): string | null {\n    return this.mResourceXMLBase;",
+      "to": "  getResourceXMLBase(): string | null {\n    return this.mParameters;"
+    },
+    {
+      "name": "getParameters: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getParameters(): string | null {\n    return this.mParameters;",
+      "to": "  getParameters(): string | null {\n    return this.mPersistState;"
+    },
+    {
+      "name": "getPersistState: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getPersistState(): string | null {\n    return this.mPersistState;",
+      "to": "  getPersistState(): string | null {\n    return this.mLocation;"
+    },
+    {
+      "name": "getLocation: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getLocation(): string | null {\n    return this.mLocation;",
+      "to": "  getLocation(): string | null {\n    return this.mSCORMType;"
+    },
+    {
+      "name": "getSCORMType: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getSCORMType(): string | null {\n    return this.mSCORMType;",
+      "to": "  getSCORMType(): string | null {\n    return this.mItemTitle;"
+    },
+    {
+      "name": "getItemTitle: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getItemTitle(): string | null {\n    return this.mItemTitle;",
+      "to": "  getItemTitle(): string | null {\n    return this.mDataFromLMS;"
+    },
+    {
+      "name": "getDataFromLMS: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getDataFromLMS(): string | null {\n    return this.mDataFromLMS;",
+      "to": "  getDataFromLMS(): string | null {\n    return this.mTimeLimitAction;"
+    },
+    {
+      "name": "getTimeLimitAction: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getTimeLimitAction(): string | null {\n    return this.mTimeLimitAction;",
+      "to": "  getTimeLimitAction(): string | null {\n    return this.mMinNormalizedMeasure;"
+    },
+    {
+      "name": "getMinNormalizedMeasure: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getMinNormalizedMeasure(): string | null {\n    return this.mMinNormalizedMeasure;",
+      "to": "  getMinNormalizedMeasure(): string | null {\n    return this.mAttemptAbsoluteDurationLimit;"
+    },
+    {
+      "name": "getAttemptAbsoluteDurationLimit: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getAttemptAbsoluteDurationLimit(): string | null {\n    return this.mAttemptAbsoluteDurationLimit;",
+      "to": "  getAttemptAbsoluteDurationLimit(): string | null {\n    return this.mCompletionThreshold;"
+    },
+    {
+      "name": "getCompletionThreshold: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getCompletionThreshold(): string | null {\n    return this.mCompletionThreshold;",
+      "to": "  getCompletionThreshold(): string | null {\n    return this.mObjectivesList;"
+    },
+    {
+      "name": "getObjectivesList: another field",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getObjectivesList(): string | null {\n    return this.mObjectivesList;",
+      "to": "  getObjectivesList(): string | null {\n    return this.mOrganizationIdentifier;"
+    },
+    {
+      "name": "getPrevious: negated",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getPrevious(): boolean {\n    return this.mPrevious;",
+      "to": "  getPrevious(): boolean {\n    return !this.mPrevious;"
+    },
+    {
+      "name": "getContinue: negated",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getContinue(): boolean {\n    return this.mContinue;",
+      "to": "  getContinue(): boolean {\n    return !this.mContinue;"
+    },
+    {
+      "name": "getExit: negated",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getExit(): boolean {\n    return this.mExit;",
+      "to": "  getExit(): boolean {\n    return !this.mExit;"
+    },
+    {
+      "name": "getExitAll: negated",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getExitAll(): boolean {\n    return this.mExitAll;",
+      "to": "  getExitAll(): boolean {\n    return !this.mExitAll;"
+    },
+    {
+      "name": "getAbandon: negated",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getAbandon(): boolean {\n    return this.mAbandon;",
+      "to": "  getAbandon(): boolean {\n    return !this.mAbandon;"
+    },
+    {
+      "name": "getSuspendAll: negated",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "  getSuspendAll(): boolean {\n    return this.mSuspendAll;",
+      "to": "  getSuspendAll(): boolean {\n    return !this.mSuspendAll;"
+    },
+    {
+      "name": "xmlbase: a null manifest part read as \"null\"",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    const stringBuffer = JavaStringBuffer.new$S(this.mManifestXMLBase);",
+      "to": "    const stringBuffer = JavaStringBuffer.new$S(String(this.mManifestXMLBase));"
+    },
+    {
+      "name": "xmlbase: the buffer compared by its text (first)",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    if (!(javaEquals(stringBuffer, \"\") || deref(this.mResourcesXMLBase) === \"\"",
+      "to": "    if (!(stringBuffer.toString() === \"\" || deref(this.mResourcesXMLBase) === \"\""
+    },
+    {
+      "name": "xmlbase: the buffer compared by its text (second)",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    if (!(javaEquals(stringBuffer, \"\") || deref(this.mResourceXMLBase) === \"\"",
+      "to": "    if (!(stringBuffer.toString() === \"\" || deref(this.mResourceXMLBase) === \"\""
+    },
+    {
+      "name": "xmlbase: a null resources part not dereferenced",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourcesXMLBase) === \"\"",
+      "to": "this.mResourcesXMLBase === \"\""
+    },
+    {
+      "name": "xmlbase: a null resource part not dereferenced",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourceXMLBase) === \"\"",
+      "to": "this.mResourceXMLBase === \"\""
+    },
+    {
+      "name": "xmlbase: an empty resources part gets a slash",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourcesXMLBase) === \"\" ||",
+      "to": "false ||"
+    },
+    {
+      "name": "xmlbase: an empty resource part gets a slash",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourceXMLBase) === \"\" ||",
+      "to": "false ||"
+    },
+    {
+      "name": "xmlbase: a second slash after the manifest part",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourcesXMLBase) === \"\" || stringBuffer.toString().endsWith(\"/\"))) {",
+      "to": "deref(this.mResourcesXMLBase) === \"\")) {"
+    },
+    {
+      "name": "xmlbase: a second slash after the resources part",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourceXMLBase) === \"\" || stringBuffer.toString().endsWith(\"/\"))) {",
+      "to": "deref(this.mResourceXMLBase) === \"\")) {"
+    },
+    {
+      "name": "xmlbase: the resources part left out",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    stringBuffer.append(this.mResourcesXMLBase);\n",
+      "to": ""
+    },
+    {
+      "name": "xmlbase: the resource part left out",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    stringBuffer.append(this.mResourceXMLBase);\n",
+      "to": ""
+    },
+    {
+      "name": "xmlbase: a backslash for the slash",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "deref(this.mResourcesXMLBase) === \"\" || stringBuffer.toString().endsWith(\"/\"))) {\n      stringBuffer.append(\"/\");",
+      "to": "deref(this.mResourcesXMLBase) === \"\" || stringBuffer.toString().endsWith(\"/\"))) {\n      stringBuffer.append(\"\\\\\");"
+    },
+    {
+      "name": "launch: no slash after the xml:base",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    if (!(string3 === \"\") && !string3.endsWith(\"/\")) {\n      string3 = string3 + \"/\";",
+      "to": "    if (!(string3 === \"\") && !string3.endsWith(\"/\")) {\n      string3 = string3 + \"\";"
+    },
+    {
+      "name": "launch: a slash after an empty xml:base",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    if (!(string3 === \"\") && !string3.endsWith(\"/\")) {",
+      "to": "    if (!string3.endsWith(\"/\")) {"
+    },
+    {
+      "name": "launch: one leading separator stripped",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "      while (deref(string2).startsWith(\"?\") || deref(string2).startsWith(\"&\")) {",
+      "to": "      if (deref(string2).startsWith(\"?\") || deref(string2).startsWith(\"&\")) {"
+    },
+    {
+      "name": "launch: a leading '&' kept",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": " || deref(string2).startsWith(\"&\")) {",
+      "to": ") {"
+    },
+    {
+      "name": "launch: a fragment treated as a query",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "      if (deref(string2).startsWith(\"#\")) {",
+      "to": "      if (deref(string2).startsWith(\"##\")) {"
+    },
+    {
+      "name": "launch: the fragment kept after a '#' location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "        if (deref(string).indexOf(\"#\") !== -1) {\n          return decodeHandler2.decode(string3 + string, \"UTF-16\");",
+      "to": "        if (deref(string).indexOf(\"#\") !== -1) {\n          return decodeHandler2.decode(string3 + string, \"UTF-16\") + string2;"
+    },
+    {
+      "name": "launch: the fragment dropped after any location",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "        return String(decodeHandler2.decode(string3 + string, \"UTF-16\")) + string2;\n      }",
+      "to": "        return String(decodeHandler2.decode(string3 + string, \"UTF-16\"));\n      }"
+    },
+    {
+      "name": "launch: '&' and '?' swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "javaConcat(deref(string), \"&\") : javaConcat(deref(string), \"?\")",
+      "to": "javaConcat(deref(string), \"?\") : javaConcat(deref(string), \"&\")"
+    },
+    {
+      "name": "launch: no separator before the parameters",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "      string = deref(string).indexOf(\"?\") !== -1 ? javaConcat(deref(string), \"&\") : javaConcat(deref(string), \"?\");\n",
+      "to": ""
+    },
+    {
+      "name": "launch: the parameters decoded too",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    return String(decodeHandler2.decode(string3 + string, \"UTF-16\")) + string2;\n  }",
+      "to": "    return String(decodeHandler2.decode(string3 + string + string2, \"UTF-16\"));\n  }"
+    },
+    {
+      "name": "launch: not decoded",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    return String(decodeHandler2.decode(string3 + string, \"UTF-16\")) + string2;\n  }",
+      "to": "    return string3 + string + string2;\n  }"
+    },
+    {
+      "name": "launch: the xml:base left out",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    return String(decodeHandler2.decode(string3 + string, \"UTF-16\")) + string2;\n  }",
+      "to": "    return String(decodeHandler2.decode(string, \"UTF-16\")) + string2;\n  }"
+    },
+    {
+      "name": "datamap: get gives null",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    return this.mDataMapDataList;",
+      "to": "    return null;"
+    },
+    {
+      "name": "datamap: set ignored",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/LaunchData.ts",
+      "from": "    this.mDataMapDataList = list;",
+      "to": "    void list;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "new: another logger",
+      "reason": "LaunchData makes mLogger and never logs through it, and Logger.getLogger records nothing, so the logger's name is not observable. Planted, run: every step keeps its result and no record appears."
+    },
+    {
+      "name": "launch: a null parameter text not dereferenced",
+      "reason": "A null parameter text then passes the emptiness test, and the loop's first startsWith dereferences it at once: the same NullPointerException, with nothing done in between. Planted, run: the null-parameters step still throws NullPointerException."
+    }
+  ]
+}
