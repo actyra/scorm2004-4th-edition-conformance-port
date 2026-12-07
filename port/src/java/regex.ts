@@ -4,10 +4,10 @@
  *
  * A Java pattern is translated to an equivalent JavaScript RegExp only for the subset of the Java dialect
  * whose meaning is certain: literals, escaped metacharacters, \d \D \w \W \s \S, character classes with
- * ranges and negation, groups (capturing and (?:...)), alternation, greedy and reluctant quantifiers,
- * ^ and $. Anything else (possessive quantifiers, lookaround, flags, \p{...}, class intersections, back
- * references, ...) is refused with a plain Error: that is a gap in the port, never Java behavior, and it
- * fails loudly instead of matching differently.
+ * ranges and negation, nested classes (Java's union; see translateClass), groups (capturing and (?:...)),
+ * alternation, greedy and reluctant quantifiers, ^ and $. Anything else (possessive quantifiers,
+ * lookaround, flags, \p{...}, class intersections, back references, ...) is refused with a plain Error: that
+ * is a gap in the port, never Java behavior, and it fails loudly instead of matching differently.
  *
  * Dialect differences handled in the translation:
  *   .   Java excludes \n \r \u0085    ; JavaScript does not exclude \u0085.
@@ -44,6 +44,71 @@ function unsupported(p: string, why: string): never {
   throw new Error(`regex construct not supported by the port (${why}) in Java pattern ${JSON.stringify(p)}`);
 }
 
+/**
+ * The character class that starts at p[i] ("["): its members as JavaScript class text, whether it is
+ * negated, and the index after its "]". A nested class is Java's union ("[a[b-d]]" is a, b, c or d) and is
+ * flattened into its parent's members; ParameterHandler's URI pattern is built from three of them. So that
+ * flattening cannot join a member to its neighbor, a literal '-' is written "\-"; '-' is a range only
+ * between two single characters, and before a nested class it is a literal, as Java's range() reads it
+ * ("[a-[x]]" is a, '-' or x). A literal '^' needs no escape: it can come first in the flattened class only
+ * as a negated class's own '^' or a negated nested class's, and the second is refused. A negated class that
+ * holds a nested class, and a negated nested class, are refused: Java 8 negates only the members outside
+ * the nested classes (a bug Java 9 changed), and nothing ADL compiles needs either.
+ */
+function translateClass(p: string, i: number): { members: string; negated: boolean; end: number } {
+  let j = i + 1;
+  let negated = false;
+  if (p[j] === "^") {
+    negated = true;
+    j++;
+  }
+  let members = "";
+  let first = true;
+  let hasNested = false;
+  let rangeStart = false; // the last member was a single character a '-' can make a range from
+  let rangeEnd = false; // the last member was a range's '-': the next character ends the range
+  for (;;) {
+    const e = p[j];
+    if (e === undefined) unsupported(p, "unclosed character class");
+    if (e === "]" && first) unsupported(p, "']' as first class member");
+    if (e === "]") break;
+    if (e === "&" && p[j + 1] === "&") unsupported(p, "class intersection");
+    if (e === "[") {
+      const sub = translateClass(p, j);
+      if (sub.negated) unsupported(p, "negated nested class");
+      members += sub.members;
+      hasNested = true;
+      j = sub.end;
+      rangeStart = false;
+    } else if (e === "\\") {
+      const d = p[j + 1];
+      if (d === undefined) unsupported(p, "dangling escape in class");
+      if ("dDwWsS".includes(d) && rangeEnd) unsupported(p, "a range ending in \\" + d);
+      if ("dDwW".includes(d)) members += "\\" + d;
+      else if (d === "s") members += SPACE;
+      else if (/[A-Za-z0-9]/.test(d) && !"tnrf".includes(d)) unsupported(p, "escape \\" + d + " in class");
+      else members += "\\" + d;
+      rangeStart = !rangeEnd && !"dDwWs".includes(d);
+      j += 2;
+    } else if (e === "-" && rangeStart && p[j + 1] !== "]" && p[j + 1] !== "[" && p[j + 1] !== undefined) {
+      members += "-";
+      rangeStart = false;
+      rangeEnd = true;
+      j++;
+      first = false;
+      continue;
+    } else {
+      members += e === "-" ? "\\-" : e;
+      rangeStart = !rangeEnd;
+      j++;
+    }
+    rangeEnd = false;
+    first = false;
+  }
+  if (negated && hasNested) unsupported(p, "negated class with a nested class");
+  return { members, negated, end: j + 1 };
+}
+
 /** Translates a Java pattern (the supported subset) to JavaScript RegExp source. */
 function translate(p: string): Compiled {
   const hit = cache.get(p);
@@ -72,35 +137,9 @@ function translate(p: string): Compiled {
       continue;
     }
     if (c === "[") {
-      let j = i + 1;
-      let cls = "[";
-      if (p[j] === "^") {
-        cls += "^";
-        j++;
-      }
-      let first = true;
-      for (;;) {
-        const e = p[j];
-        if (e === undefined) unsupported(p, "unclosed character class");
-        if (e === "]" && first) unsupported(p, "']' as first class member");
-        if (e === "]") break;
-        if (e === "[" || (e === "&" && p[j + 1] === "&")) unsupported(p, "nested class or intersection");
-        if (e === "\\") {
-          const d = p[j + 1];
-          if (d === undefined) unsupported(p, "dangling escape in class");
-          if ("dDwW".includes(d)) cls += "\\" + d;
-          else if (d === "s") cls += SPACE;
-          else if (/[A-Za-z0-9]/.test(d) && !"tnrf".includes(d)) unsupported(p, "escape \\" + d + " in class");
-          else cls += "\\" + d;
-          j += 2;
-        } else {
-          cls += e; // '-' ranges and a non-leading '^' mean the same in both dialects
-          j++;
-        }
-        first = false;
-      }
-      out += cls + "]";
-      i = j + 1;
+      const cls = translateClass(p, i);
+      out += "[" + (cls.negated ? "^" : "") + cls.members + "]";
+      i = cls.end;
       atomPending = true;
       continue;
     }

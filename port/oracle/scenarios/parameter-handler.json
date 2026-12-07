@@ -1,0 +1,756 @@
+[
+ {
+  "name": "checkParameters and removeParameters",
+  "steps": [
+   {
+    "new": "org.adl.validator.util.processor.ParameterHandler",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "   "
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "\t"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#abc"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#a b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#%2F"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#%zz"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#x|y"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#(2)"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#a/b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#~"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "##"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#a#b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b&c=d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b&c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b#frag"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b#fr ag"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b#"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?&a=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b&"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a="
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a==b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b=c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a b=c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b&c=d#bad frag"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b&c=d#ok"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?&"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?#x"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=%41"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b&&c=d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c=d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b#frag"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b#bad frag"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c=d#bad frag"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "&&"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&&c=d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a b=c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b#"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "x#y#z"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "="
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&=c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "~=1"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=~"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b=c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a==b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a="
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c=d&e=f"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=(2)"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "cmi.core=1"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b/c"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#a=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#a*b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#a.b_c-d!e'f"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b#c#d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=~&c=d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=~&c=d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b#c#d"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "#XYZ"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=Q"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c=d#ok"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c=d#"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b=~"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b=~"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "?a=b=c#x#y"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "checkParameters",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a=b&c=d=e#x#y"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "page.htm"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "page.htm?a=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "page.htm#top"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "page.htm?a=b#top"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "page.htm#top?a=b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "??"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "#"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "##"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "?x"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "#x"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a??b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a##b"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.processor.ParameterHandler",
+    "method": "removeParameters",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ }
+]

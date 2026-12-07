@@ -460,6 +460,7 @@ function run(c) {
             case "str": r = ll.toString(); break;
             case "null": r = ll.add(null); break;
             case "self": r = ll.add(ll); break;
+            case "get": r = ll.get(parseInt(op[1], 10)); break;
             default: throw new Error("bad linkedList op " + op[0]);
           }
           llog.push({ ret: js(r) });
@@ -532,6 +533,8 @@ function run(c) {
             case "str": r = js(al.toString()); break;
             case "null": r = al.add(null); break;
             case "self": r = al.add(al); break;
+            case "contains": r = al.contains(new JString(op[1])); break;
+            case "containsNull": r = al.contains(null); break;
             default: throw new Error("bad arrayListIter op " + op[0]);
           }
           alog.push({ ret: r });

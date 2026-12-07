@@ -1,0 +1,148 @@
+{
+  "plants": [
+    {
+      "name": "new: a summary processor",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "XMLLogMessageProcessor.new$S(\"Detailed\")",
+      "to": "XMLLogMessageProcessor.new$S(\"Summary\")"
+    },
+    {
+      "name": "view: another logger",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "Logger.getLogger(\"org.adl.util.debug.testsuite\")",
+      "to": "Logger.getLogger(\"org.adl.util.debug\")"
+    },
+    {
+      "name": "view: no entering record",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    deref(this.mLogger).entering(\"CurrentDetailedLog\", \"viewLog()\");\n",
+      "to": ""
+    },
+    {
+      "name": "view: no finer record",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    deref(this.mLogger).finer(\"size of msgs collection is: \" + deref(linkedList).size(), at(\"viewLog\"));\n",
+      "to": "    deref(linkedList).size();\n"
+    },
+    {
+      "name": "view: the size not dereferenced",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "\"size of msgs collection is: \" + deref(linkedList).size()",
+      "to": "\"size of msgs collection is: \" + linkedList?.size()"
+    },
+    {
+      "name": "view: no info record",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    deref(this.mLogger).info(\"value of currentLog is: \" + string2, at(\"viewLog\"));\n",
+      "to": ""
+    },
+    {
+      "name": "view: the info record at fine",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    deref(this.mLogger).info(\"value of currentLog is: \"",
+      "to": "    deref(this.mLogger).fine(\"value of currentLog is: \""
+    },
+    {
+      "name": "view: a separator added",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    const string2 = string + \"currentLog.xml\";",
+      "to": "    const string2 = string + \"\\\\currentLog.xml\";"
+    },
+    {
+      "name": "view: written as UTF-8",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "JavaFileOutputStream.new$File(file), \"UTF-16\")",
+      "to": "JavaFileOutputStream.new$File(file), \"UTF-8\")"
+    },
+    {
+      "name": "view: no prologue",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "      outputStreamWriter.write$S(deref(this.proc).prepareFile());\n",
+      "to": ""
+    },
+    {
+      "name": "view: the loop starts at 1",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "for (let i = 0; i < deref(linkedList).size(); ++i)",
+      "to": "for (let i = 1; i < deref(linkedList).size(); ++i)"
+    },
+    {
+      "name": "view: the loop runs one past",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "for (let i = 0; i < deref(linkedList).size(); ++i)",
+      "to": "for (let i = 0; i <= deref(linkedList).size(); ++i)"
+    },
+    {
+      "name": "view: type 7 written",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "if (deref(javaCheckCast(deref(linkedList).get(i), isLogMessage, \"org.adl.util.LogMessage\")).getMessageType() === 7) continue;",
+      "to": "if (deref(javaCheckCast(deref(linkedList).get(i), isLogMessage, \"org.adl.util.LogMessage\")).getMessageType() === 7) {}"
+    },
+    {
+      "name": "view: type 8 left out",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "getMessageType() === 7) continue;",
+      "to": "getMessageType() === 8) continue;"
+    },
+    {
+      "name": "view: the first cast dropped",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "deref(javaCheckCast(deref(linkedList).get(i), isLogMessage, \"org.adl.util.LogMessage\")).getMessageType() === 7",
+      "to": "(deref(linkedList).get(i) as LogMessage).getMessageType() === 7"
+    },
+    {
+      "name": "view: the first message written each time",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "formatMessage(javaCheckCast(deref(linkedList).get(i),",
+      "to": "formatMessage(javaCheckCast(deref(linkedList).get(0),"
+    },
+    {
+      "name": "view: no closing element",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "      outputStreamWriter.write$S(deref(this.proc).endFile());\n",
+      "to": ""
+    },
+    {
+      "name": "view: not flushed",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "      outputStreamWriter.flush();\n",
+      "to": ""
+    },
+    {
+      "name": "view: every exception caught",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "      caught($e, \"IOException\");\n",
+      "to": ""
+    },
+    {
+      "name": "view: no severe record",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "      deref(this.mLogger).severe(\"IOException occurred in CurrentDetailedLog()\", at(\"viewLog\"));\n",
+      "to": ""
+    },
+    {
+      "name": "view: the IOException thrown on",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "      caught($e, \"IOException\");\n",
+      "to": "      caught($e, \"IOException\");\n      throw $e;\n"
+    },
+    {
+      "name": "view: no exiting record",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    deref(this.mLogger).exiting(\"CurrentDetailedLog\", \"viewLog()\");\n",
+      "to": ""
+    },
+    {
+      "name": "view: the name returned as given",
+      "file": "src/org/adl/logging/CurrentDetailedLog.ts",
+      "from": "    return file.getPath();",
+      "to": "    return string2;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "view: the message not cast",
+      "reason": "The type test just before casts the same element first, so an element that is not a LogMessage has already thrown ClassCastException there, and a null element has passed both casts and failed on getMessageType. Planted, run: the String element still throws ClassCastException at the first cast."
+    }
+  ]
+}

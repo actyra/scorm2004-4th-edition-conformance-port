@@ -1,0 +1,326 @@
+{
+  "plants": [
+    {
+      "name": "pattern: no upper case",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mUnreservedValues = \"[0-9a-zA-Z]\";",
+      "to": "ParameterHandler.mUnreservedValues = \"[0-9a-z]\";"
+    },
+    {
+      "name": "pattern: no '!' mark",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mMark = \"[-_.!*'()]\";",
+      "to": "ParameterHandler.mMark = \"[-_.*'()]\";"
+    },
+    {
+      "name": "pattern: no '-' mark",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mMark = \"[-_.!*'()]\";",
+      "to": "ParameterHandler.mMark = \"[_.!*'()]\";"
+    },
+    {
+      "name": "pattern: no '%'",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mEscaped = \"[%[[0-9a-fA-F](2)]]\";",
+      "to": "ParameterHandler.mEscaped = \"[[[0-9a-fA-F](2)]]\";"
+    },
+    {
+      "name": "pattern: no '|' between the classes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mUnreservedValues + \"|\" + ParameterHandler.mMark + \"|\" + ParameterHandler.mEscaped",
+      "to": "ParameterHandler.mUnreservedValues + ParameterHandler.mMark + ParameterHandler.mEscaped"
+    },
+    {
+      "name": "pattern: '+' for '*'",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mEscaped + \"]*\";",
+      "to": "ParameterHandler.mEscaped + \"]+\";"
+    },
+    {
+      "name": "pattern: one character only",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.mEscaped + \"]*\";",
+      "to": "ParameterHandler.mEscaped + \"]\";"
+    },
+    {
+      "name": "check: null passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (string === null) {\n      return false;",
+      "to": "    if (string === null) {\n      return true;"
+    },
+    {
+      "name": "check: blank text passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (javaTrim(string) === \"\") {\n      return false;",
+      "to": "    if (javaTrim(string) === \"\") {\n      return true;"
+    },
+    {
+      "name": "check: blank test dropped",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (javaTrim(string) === \"\") {\n      return false;\n    }",
+      "to": ""
+    },
+    {
+      "name": "check: the '#' kept on the fragment",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      bl = ParameterHandler.checkPoundSyntax(javaSubstring(string, 1));\n    } else if",
+      "to": "      bl = ParameterHandler.checkPoundSyntax(javaSubstring(string, 0));\n    } else if"
+    },
+    {
+      "name": "check: '?' not recognized",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    } else if (string.startsWith(\"?\")) {",
+      "to": "    } else if (string.startsWith(\"??\")) {"
+    },
+    {
+      "name": "check: the '?' kept on the query",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      bl = ParameterHandler.checkQuestionMarkSyntax(javaSubstring(string, 1));",
+      "to": "      bl = ParameterHandler.checkQuestionMarkSyntax(javaSubstring(string, 0));"
+    },
+    {
+      "name": "check: the first '#' taken",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      let n = -1;\n      n = string.lastIndexOf(\"#\");",
+      "to": "      let n = -1;\n      n = string.indexOf(\"#\");"
+    },
+    {
+      "name": "check: the fragment's '#' dropped",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "        const object = javaSubstring(string, n);\n        string = javaSubstring(string, 0, n);",
+      "to": "        const object = javaSubstring(string, n + 1);\n        string = javaSubstring(string, 0, n);"
+    },
+    {
+      "name": "check: the fragment left on the pairs",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "        string = javaSubstring(string, 0, n);\n        // Dead",
+      "to": "        // Dead"
+    },
+    {
+      "name": "check: the fragment's verdict ignored",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "        if (!(object === \"\")) { bl = ParameterHandler.validateCrossHatch(object) && bl; }\n      }\n      const object = new StringTokenizer(string, \"&\");\n      if (object.countTokens() === 1) {\n        const string2",
+      "to": "        if (!(object === \"\")) { ParameterHandler.validateCrossHatch(object); }\n      }\n      const object = new StringTokenizer(string, \"&\");\n      if (object.countTokens() === 1) {\n        const string2"
+    },
+    {
+      "name": "check: one pair read as several",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      if (object.countTokens() === 1) {\n        const string2",
+      "to": "      if (object.countTokens() === 0) {\n        const string2"
+    },
+    {
+      "name": "check: several pairs read as one",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      if (object.countTokens() === 1) {\n        const string2",
+      "to": "      if (object.countTokens() >= 1) {\n        const string2"
+    },
+    {
+      "name": "check: one pair keeps the fragment's verdict",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "        bl = ParameterHandler.performEqualSplit(string2);",
+      "to": "        bl = ParameterHandler.performEqualSplit(string2) && bl;"
+    },
+    {
+      "name": "check: a pair's verdict ignored",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "            bl = ParameterHandler.performEqualSplit(string3) && bl;",
+      "to": "            ParameterHandler.performEqualSplit(string3);"
+    },
+    {
+      "name": "check: a pair's verdict replaces the rest",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "            bl = ParameterHandler.performEqualSplit(string3) && bl;",
+      "to": "            bl = ParameterHandler.performEqualSplit(string3);"
+    },
+    {
+      "name": "check: a pair with no '=' passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "          bl = false;\n          break;",
+      "to": "          break;"
+    },
+    {
+      "name": "query: the first '#' taken",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    let n = -1;\n    n = string.lastIndexOf(\"#\");",
+      "to": "    let n = -1;\n    n = string.indexOf(\"#\");"
+    },
+    {
+      "name": "query: the fragment's '#' dropped",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      const object = javaSubstring(string, n);\n      string = javaSubstring(string, 0, n);\n      // Dead",
+      "to": "      const object = javaSubstring(string, n + 1);\n      string = javaSubstring(string, 0, n);\n      // Dead"
+    },
+    {
+      "name": "query: the fragment left on the pairs",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      string = javaSubstring(string, 0, n);\n      // Dead",
+      "to": "      // Dead"
+    },
+    {
+      "name": "query: the fragment's verdict ignored",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      if (!(object === \"\")) { bl = ParameterHandler.validateCrossHatch(object) && bl; }\n    }",
+      "to": "      if (!(object === \"\")) { ParameterHandler.validateCrossHatch(object); }\n    }"
+    },
+    {
+      "name": "query: one pair read as several",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (object.countTokens() === 1) {\n      bl = string.indexOf",
+      "to": "    if (object.countTokens() === 0) {\n      bl = string.indexOf"
+    },
+    {
+      "name": "query: several pairs read as one",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (object.countTokens() === 1) {\n      bl = string.indexOf",
+      "to": "    if (object.countTokens() >= 1) {\n      bl = string.indexOf"
+    },
+    {
+      "name": "query: one pair drops the fragment's verdict",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      bl = string.indexOf(\"=\") === -1 ? false : ParameterHandler.performEqualSplit(string) && bl;",
+      "to": "      bl = string.indexOf(\"=\") === -1 ? false : ParameterHandler.performEqualSplit(string);"
+    },
+    {
+      "name": "query: a pair's verdict ignored",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "          bl = ParameterHandler.performEqualSplit(string2) && bl;",
+      "to": "          ParameterHandler.performEqualSplit(string2);"
+    },
+    {
+      "name": "query: a pair with no '=' passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "        bl = false;\n        break;\n      }\n    }\n    return bl;\n  }\n\n  // @port java:org.adl.validator.util.processor.ParameterHandler#performEqualSplit",
+      "to": "        break;\n      }\n    }\n    return bl;\n  }\n\n  // @port java:org.adl.validator.util.processor.ParameterHandler#performEqualSplit"
+    },
+    {
+      "name": "split: one part read as two",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (stringArray.length > 1) {",
+      "to": "    if (stringArray.length >= 1) {"
+    },
+    {
+      "name": "split: an empty name passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      if (at(stringArray, 0) === \"\") {\n        bl = false;",
+      "to": "      if (at(stringArray, 0) === \"\") {\n        bl = true;"
+    },
+    {
+      "name": "split: the name not matched",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "        bl = javaMatches(deref(ParameterHandler.mPattern), at(stringArray, 0)) && bl;",
+      "to": "        bl = true;"
+    },
+    {
+      "name": "split: an empty value passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "      bl = at(stringArray, 1) === \"\" ? false :",
+      "to": "      bl = at(stringArray, 1) === \"\" ? bl :"
+    },
+    {
+      "name": "split: the value not matched",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "javaMatches(deref(ParameterHandler.mPattern), at(stringArray, 1)) && bl;",
+      "to": "bl;"
+    },
+    {
+      "name": "split: the value's verdict replaces the name's",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "javaMatches(deref(ParameterHandler.mPattern), at(stringArray, 1)) && bl;",
+      "to": "javaMatches(deref(ParameterHandler.mPattern), at(stringArray, 1));"
+    },
+    {
+      "name": "split: the third part read as the value",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "javaMatches(deref(ParameterHandler.mPattern), at(stringArray, 1)) && bl;",
+      "to": "javaMatches(deref(ParameterHandler.mPattern), stringArray[stringArray.length - 1]) && bl;"
+    },
+    {
+      "name": "split: one part passes",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    } else {\n      bl = false;\n    }\n    return bl;",
+      "to": "    } else {\n      bl = true;\n    }\n    return bl;"
+    },
+    {
+      "name": "fragment: the '#' kept",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "ParameterHandler.checkPoundSyntax(javaSubstring(string, 1)) : false;",
+      "to": "ParameterHandler.checkPoundSyntax(string) : false;"
+    },
+    {
+      "name": "remove: '#' looked for first",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "string2 = deref(string).indexOf(\"?\") !== -1 ? at(javaSplit(string, \"[?]\"), 0) : (deref(string).indexOf(\"#\") !== -1 ? at(javaSplit(string, \"#\"), 0) : deref(string));",
+      "to": "string2 = deref(string).indexOf(\"#\") !== -1 ? at(javaSplit(string, \"#\"), 0) : (deref(string).indexOf(\"?\") !== -1 ? at(javaSplit(string, \"[?]\"), 0) : deref(string));"
+    },
+    {
+      "name": "remove: the text after '?' kept",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "at(javaSplit(string, \"[?]\"), 0)",
+      "to": "at(javaSplit(string, \"[?]\"), 1)"
+    },
+    {
+      "name": "remove: the text after '#' kept",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "at(javaSplit(string, \"#\"), 0)",
+      "to": "at(javaSplit(string, \"#\"), 1)"
+    },
+    {
+      "name": "remove: split as JavaScript splits ('?')",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "at(javaSplit(string, \"[?]\"), 0)",
+      "to": "at(deref(string).split(\"?\"), 0)"
+    },
+    {
+      "name": "remove: split as JavaScript splits ('#')",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "at(javaSplit(string, \"#\"), 0)",
+      "to": "at(deref(string).split(\"#\"), 0)"
+    },
+    {
+      "name": "remove: '#' left in",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "(deref(string).indexOf(\"#\") !== -1 ? at(javaSplit(string, \"#\"), 0) : deref(string))",
+      "to": "deref(string)"
+    },
+    {
+      "name": "remove: null returned as null",
+      "file": "src/org/adl/validator/util/processor/ParameterHandler.ts",
+      "from": "    if (javaEquals(deref(string), null)) return null;",
+      "to": "    if (string === null) return null;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "pattern: no digits",
+      "reason": "The escape class [%[[0-9a-fA-F](2)]] holds 0-9 as well, and the pattern is the union of the three classes, so dropping the digits from the first changes no character the whole class allows. Planted, run: every digit in the scenarios still passes."
+    },
+    {
+      "name": "pattern: no '(2)'",
+      "reason": "'(' and ')' are in the mark class and '2' in both other classes, so the union allows the same characters without them. Planted, run: \"#(2)\" and \"a=(2)\" still pass."
+    },
+    {
+      "name": "check: not trimmed",
+      "reason": "Text that trims to \"\" but is not \"\" is only characters up to U+0020: it starts with neither '#' nor '?', has no '#', is one '&' token with no '=', and performEqualSplit fails it as one part, as the blank test does. Planted, run: the blank inputs still fail."
+    },
+    {
+      "name": "check: '#' not recognized",
+      "reason": "Text starting with one '#' then goes to the plain branch: its last '#' starts the fragment, so text with one '#' leaves no pairs and the verdict is the fragment's, which is checkPoundSyntax of the same text. With another '#', the first token starts with '#' and fails as a pair, as the '#' fails the pattern in checkPoundSyntax. \"##\" still starts with \"##\". Planted, run: every '#' input keeps its verdict."
+    },
+    {
+      "name": "check: a pair with no '=' split anyway",
+      "reason": "performEqualSplit of a token with no '=' gives one part and false, the value the skipped branch sets; the next statement after the plant's split is the && with that false, and later tokens only && into it. Planted, run: \"a=b&c\" still fails."
+    },
+    {
+      "name": "check: the walk goes on past a pair with no '='",
+      "reason": "Once bl is false, every later token's verdict is joined with && bl, so walking on cannot make it true, and performEqualSplit cannot throw on a token. Planted, run: \"a=b&c\" still fails."
+    },
+    {
+      "name": "query: one pair with no '=' split anyway",
+      "reason": "performEqualSplit of text with no '=' gives one part and returns false, the value the skipped test gives. Planted, run: \"?a\" still fails."
+    },
+    {
+      "name": "split: on '=' and the rest kept",
+      "reason": "JavaScript's split keeps the trailing empty strings Java's drops: a name with nothing after the '=' then has an empty second part and fails as Java's single part does, and after a non-empty value only the first two parts are read. Leading empty strings are kept by both. Planted, run: \"a=\", \"a==b\" and \"=b\" keep their verdicts."
+    }
+  ]
+}

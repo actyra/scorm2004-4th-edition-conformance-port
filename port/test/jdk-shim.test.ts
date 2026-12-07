@@ -377,6 +377,12 @@ function run(c: JdkCase): unknown {
             case "str": r = ll.toString(); break;
             case "null": r = ll.add(null as unknown as string); break;
             case "self": r = ll.add(ll as unknown as string); break;
+            case "get": {
+              // As the oracle records (js): an object, here the list itself, by its text.
+              const g: unknown = ll.get(Number.parseInt(a as string, 10));
+              r = g !== null && typeof g === "object" ? String(g) : g;
+              break;
+            }
             default: throw new Error("bad op " + op);
           }
           return { ret: r };
@@ -454,6 +460,8 @@ function run(c: JdkCase): unknown {
             case "str": r = al.toString(); break;
             case "null": r = al.add(null as unknown as string); break;
             case "self": r = al.add(al as unknown as string); break;
+            case "contains": r = al.contains(a as string); break;
+            case "containsNull": r = al.contains(null); break;
             default: throw new Error("bad op " + op);
           }
           return { ret: r };
@@ -771,6 +779,19 @@ test("patterns the shim refuses are not used by the SCO test, and are refused lo
     assert.ok(!lit.tests.includes("sco"), `${p} is used by the SCO test but the shim refuses it`);
     assert.throws(() => javaSplit("x", p), /not supported by the port/);
   }
+});
+
+test("nested character classes the shim cannot flatten are refused, each for its own reason", () => {
+  // Java 8 negates only the members outside a nested class, and a range cannot end in a class escape: none of these
+  // has a flat JavaScript equivalent, and no ADL pattern uses one.
+  const refused: [string, string][] = [
+    ["[^a[b]]", "negated class with a nested class"],
+    ["[a[^b]]", "negated nested class"],
+    ["[a-\\d]", "a range ending in \\d"],
+    ["[a&&b]", "class intersection"],
+    ["[a[b]", "unclosed character class"],
+  ];
+  for (const [p, why] of refused) assert.throws(() => javaSplit("x", p), new RegExp(`not supported by the port \\(${why.replace(/\\/g, "\\\\")}\\)`), p);
 });
 
 test("GregorianCalendar refuses what it does not model: dates before 1583 and fields other than DAY_OF_MONTH", () => {
