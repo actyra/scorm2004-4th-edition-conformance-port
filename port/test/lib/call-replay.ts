@@ -54,6 +54,8 @@ export interface Step {
   writeTo?: string;
   /** add(value) on the java.util.List a ref holds (oracle/call-oracle.js header). */
   addTo?: string;
+  /** iterator() of the java.util.List a ref holds, kept undrained (oracle/call-oracle.js header). */
+  iterate?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -290,7 +292,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
       const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.calls, ...(s.same ?? [])];
-      names.push(s.addTo);
+      names.push(s.addTo, s.iterate);
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -357,6 +359,15 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (s.as !== undefined) refs[s.as] = w;
           v = undefined;
           rec.ret = { outputStreamWriter: true };
+        } else if (s.iterate !== undefined) {
+          // As the oracle does: iterator() of a list ref (a list shim: one with iterator), kept undrained;
+          // recorded as {"iterate": true}.
+          const l = refs[s.iterate] as { iterator?: unknown } | null | undefined;
+          if (l === null || typeof l !== "object" || typeof l.iterator !== "function") throw new Error(`replay: iterate step: ref ${s.iterate} is not a java.util.List`);
+          const it = (l.iterator as () => unknown).call(l);
+          if (s.as !== undefined) refs[s.as] = it;
+          v = undefined;
+          rec.ret = { iterate: true };
         } else if (s.writeTo !== undefined) {
           // As the oracle does: write then flush on a writer ref; recorded as ret null.
           const w = refs[s.writeTo];
@@ -445,7 +456,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = retDescriptor(s.desc!);
           v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
-        if (s.outputStreamWriter === undefined) {
+        if (s.outputStreamWriter === undefined && s.iterate === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
           rec.ret = record(v, retDesc);
         }

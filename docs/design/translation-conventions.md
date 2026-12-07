@@ -537,10 +537,17 @@ values' identity hashes. For the same reason no scenario records a Hashtable a m
 holds: it reads it through the class's own lookups instead.
 
 An `addTo` step (`{ addTo: "l", value: "text" }`, or a ref as the value) calls `add` on a `java.util.List`
-a ref holds, and is recorded as the boolean `add` returns. It is the one JDK method a scenario calls
-directly, and only to put into a list a class hands out (`Results.getResults()`,
-`ResultCollection.getPackageResultsCollection()`) what the class's own typed methods would refuse, so that
-the casts the class makes when it reads the list back are exercised.
+a ref holds, and is recorded as the boolean `add` returns. A scenario calls it to put into a list a class
+hands out (`Results.getResults()`, `ResultCollection.getPackageResultsCollection()`) what the class's own
+typed methods would refuse, so that the casts the class makes when it reads the list back are exercised,
+and to fill a `java.util.ArrayList` it made with a `new` step.
+
+An `iterate` step (`{ iterate: "l", as: "it" }`) calls `iterator()` on a `java.util.List` a ref holds and
+keeps the Iterator for a later step to pass on, recorded as `{"iterate": true}`. An Iterator a method
+returns is drained when it is recorded, so it cannot be passed on; `LMSParser(Iterator, Command)` takes
+the Iterator an `Activity` hands out, and its scenarios make one from an ArrayList of command keys (an
+Activity's list is an ArrayList). With `addTo` and the ArrayList, these are the JDK calls a scenario
+makes directly.
 
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the
