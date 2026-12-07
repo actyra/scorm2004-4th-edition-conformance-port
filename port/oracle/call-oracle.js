@@ -27,6 +27,7 @@
  *   { outputStreamWriter: "<path>", as: "w" }   new OutputStreamWriter(new FileOutputStream(path), "UTF-16"), for
  *        DetailedLogWriter(OutputStreamWriter); recorded as {"outputStreamWriter": true}
  *   { closeWriter: "w" }   close() on the OutputStreamWriter the ref holds; recorded as ret null
+ *   { clock: "<millis>" }   pins the clock from this step on (as a scenario's "clock" does); recorded as ret null
  *   { writeTo: "w", value: "<text>" }   write(text) then flush() on the OutputStreamWriter the ref holds, to show
  *        whether a writer a class was given is still open; recorded as ret null
  *   { text: "b" }   the current text of the StringBuffer the ref holds (any other ref is a harness error);
@@ -81,6 +82,10 @@
  * string argument or path stands for it, each step records the text its files gained ("files":
  * { "<relative path>": "<text added>" }, decoded as UTF-16 when the file starts with a byte order mark),
  * and the folder's path is written back as "${FILES}" in the records.
+ * A scenario with "clock": "<millis>" (decimal text) runs with the oracle's clock pinned there: System property
+ * portoracle.clock, which portoracle.Clock answers to java.util.Date(), the Calendar paths that take "now" and
+ * every ADL class (oracle/agent/ClockAgent.java); cleared after the scenario. A scenario that reads that clock
+ * while nothing pins it is a harness error, since its record would differ on every run.
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
@@ -128,6 +133,7 @@ function paramTypes(desc) {
 }
 
 var Box = Java.type("portoracle.Box");
+var Clock = Java.type("portoracle.Clock");
 
 /**
  * Stores scenario value v into the Java Object[] a at i, boxed for the parameter type (portoracle.Box:
@@ -235,6 +241,7 @@ function stepDescriptor(s, refs) {
   if (s.stringBuffer !== undefined) return "Ljava/lang/StringBuffer;";
   if (s.outputStreamWriter !== undefined) return "Ljava/io/OutputStreamWriter;";
   if (s.closeWriter !== undefined) return "V";
+  if (s.clock !== undefined) return "V";
   if (s.writeTo !== undefined) return "V";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
@@ -375,6 +382,10 @@ function step(s, refs) {
     wt.flush();
     return null;
   }
+  if (s.clock !== undefined) {
+    pinClock(s.clock, "clock step");
+    return null;
+  }
   if (s.closeWriter !== undefined) {
     var wRef = refs[s.closeWriter];
     if (wRef === null || typeof wRef !== "object" || !(wRef instanceof Java.type("java.io.OutputStreamWriter"))) {
@@ -443,6 +454,12 @@ function usesUnset(s, unset) {
   return names.some(function (n) { return n !== undefined && unset[n] === true; });
 }
 
+/** Pins the oracle's clock (portoracle.Clock) at the given decimal milliseconds. */
+function pinClock(ms, what) {
+  if (typeof ms !== "string" || !/^-?\d+$/.test(ms)) throw new Error(what + ": the clock must be decimal milliseconds as text");
+  System.setProperty(Clock.PROPERTY, ms);
+}
+
 var TimeZone = Java.type("java.util.TimeZone");
 var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
@@ -480,6 +497,8 @@ for (var i = 0; i < scenarios.length; i++) {
   } else if (sc.files !== undefined) {
     throw new Error(sc.name + ": files must be true when given");
   }
+  if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
+  var unpinnedBefore = Clock.unpinnedReads();
   H.freshLoader();
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
@@ -513,6 +532,8 @@ for (var i = 0; i < scenarios.length; i++) {
     if (Object.keys(ch.files).length > 0) rec.files = ch.files;
     results.push(rec);
   }
+  System.clearProperty(Clock.PROPERTY);
+  if (Clock.unpinnedReads() !== unpinnedBefore) throw new Error(sc.name + ": reads the clock while nothing pins it (give the scenario a clock)");
   out.scenarios.push({ name: sc.name, results: unFiles(results) });
   if (filesDir !== null) {
     H.setHome(null);

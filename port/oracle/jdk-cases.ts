@@ -82,6 +82,8 @@ export type JdkCase =
   | { fn: "parseIntRadix"; s: string | null; radix: number }
   /** ArrayList: "add" x, "it" (a new iterator), "hasNext", "next", "str" (toString), "null" (add(null)), "self" (add(the list)); each op's outcome. */
   | { fn: "arrayListIter"; ops: [string, ...string[]][] }
+  /** "now": new Date().getTime() with the oracle's clock pinned at ms; "long": new Date(ms).getTime(). ms and the result as decimal text. */
+  | { fn: "clock"; read: "now" | "long"; ms: string }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
@@ -628,6 +630,12 @@ function* cases(): Generator<JdkCase> {
   for (const ops of [[["str"]], [["add", "a"], ["str"], ["add", ""], ["add", "b c"], ["str"]]] as [string, ...string[]][][]) yield { fn: "arrayListIter", ops };
   // A null element, and the list as its own element (AbstractCollection.toString's two special cases).
   for (const ops of [[["null"], ["str"]], [["add", "a"], ["self"], ["null"], ["str"]], [["self"], ["str"]]] as [string, ...string[]][][]) yield { fn: "arrayListIter", ops };
+  // The clock (src/java/Date.ts): new Date() reads the pinned clock (oracle/agent/ClockAgent.java), new Date(long)
+  // keeps any long; both through getTime(). Before the epoch, 2^53 and beyond, and the long range's ends.
+  for (const ms of ["0", "-1", "1234567890123", "1700000000007", "9007199254740993", "9223372036854775807", "-9223372036854775808"]) {
+    yield { fn: "clock", read: "now", ms };
+    yield { fn: "clock", read: "long", ms };
+  }
 }
 
 export function buildCases(): JdkCase[] {

@@ -75,12 +75,14 @@ export const System = {
     return name === "line.separator" ? lineSeparator : (properties.get(name) ?? null);
   },
   /**
-   * Refused. Joda's DateTimeUtils.currentTimeMillis() is in the slice, but only paths that take "now" for
-   * a null instant reach it, and DateTimeValidator never passes one (docs/design/joda-slice.md section 8).
-   * A result that depended on the time it runs could not equal a recording, so reaching this is an error.
+   * Refused. The time is a host input (src/java/Date.ts setHostClock), and the one ADL class that calls this
+   * directly, SCORTETester (ledger/jdk-surface.json; oracle/probes/clock-probe.js), is not translated yet;
+   * when it is, this reads the host clock as new Date() does. Joda's DateTimeUtils.currentTimeMillis() is in
+   * the slice, but only paths that take "now" for a null instant reach it, and DateTimeValidator never passes
+   * one (docs/design/joda-slice.md section 8). Reaching this is an error.
    */
   currentTimeMillis(): never {
-    throw new Error("System.currentTimeMillis is not supported by the port: no path the Test Suite runs takes the current time");
+    throw new Error("System.currentTimeMillis is not supported by the port: new Date() reads the host clock (setHostClock); no translated class calls this directly");
   },
 };
 

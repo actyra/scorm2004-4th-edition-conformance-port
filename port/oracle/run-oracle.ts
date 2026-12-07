@@ -4,15 +4,17 @@
  *   node --experimental-strip-types oracle/run-oracle.ts sco <scenarios.json> <golden.json>
  *
  * Needs a Java 8 runtime with jjs (JAVA8_HOME, default C:\Program Files\Java\jre1.8.0_491) and a JDK whose
- * javac accepts --release 8 (JAVAC, default: javac on PATH) to build the JSObject stub.
+ * javac accepts --release 8 (JAVAC, default: javac on PATH) to build the stubs, and that JDK's jar tool (JAR,
+ * default: jar on PATH) to pack the clock agent.
  *
  * Steps, all deterministic:
- *  1. compile oracle/stubs/netscape/javascript/JSObject.java into .tools/oracle-stubs (boot classpath, so it
- *     wins over the JRE's plugin.jar copy; see the stub's header);
+ *  1. compile oracle/stubs/netscape/javascript/JSObject.java and oracle/stubs/portoracle/*.java into
+ *     .tools/oracle-stubs (boot classpath, so the JSObject stub wins over the JRE's plugin.jar copy; see its
+ *     header), and oracle/agent/ClockAgent.java into .tools/oracle-agent/clock-agent.jar (-javaagent);
  *  2. build a throw-away test home: config/ and TestSuite/{xsl,images} copied from legacy/ (what
  *     LogConfig and LogFileGenerator read), with SCORM4ED_TS10ST_HOME pointing at it;
  *  3. run jjs, which writes the raw record;
- *  4. normalize machine-specific text (the home path, wall-clock timestamps) and write the golden file.
+ *  4. normalize machine-specific text (the home path) and write the golden file.
  * The raw record keeps the real home path; it stays in the temp folder and is never committed.
  */
 import { spawnSync } from "node:child_process";
@@ -25,6 +27,7 @@ const PORT = resolve(import.meta.dirname, "..");
 const SUITE = resolve(PORT, "../legacy/extracted/PrimaryVolumePath/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST");
 const JAVA8 = process.env.JAVA8_HOME ?? "C:\\Program Files\\Java\\jre1.8.0_491";
 const JAVAC = process.env.JAVAC ?? "javac";
+const JAR = process.env.JAR ?? "jar";
 
 const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js", zones: "jdk-zones.js" };
 
@@ -32,6 +35,23 @@ function run(cmd: string, args: string[], env?: NodeJS.ProcessEnv): void {
   const r = spawnSync(cmd, args, { stdio: "inherit", env: env ?? process.env, maxBuffer: 1 << 30 });
   if (r.error) throw r.error;
   if (r.status !== 0) throw new Error(`${cmd} exited with ${r.status}`);
+}
+
+/**
+ * Compiles oracle/agent/ClockAgent.java (against the stubs, for portoracle.Clock) and packs it with a
+ * manifest naming its premain and allowing retransformation: .tools/oracle-agent/clock-agent.jar.
+ */
+function buildClockAgent(stubs: string): string {
+  const dir = join(PORT, ".tools", "oracle-agent");
+  const classes = join(dir, "classes");
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(classes, { recursive: true });
+  run(JAVAC, ["--release", "8", "-nowarn", "-cp", stubs, "-d", classes, join(PORT, "oracle/agent/ClockAgent.java")]);
+  const manifest = join(dir, "MANIFEST.MF");
+  writeFileSync(manifest, "Premain-Class: portoracle.agent.ClockAgent\nCan-Retransform-Classes: true\n");
+  const jar = join(dir, "clock-agent.jar");
+  run(JAR, ["--create", "--file", jar, "--manifest", manifest, "-C", classes, "."]);
+  return jar;
 }
 
 function main(): void {
@@ -43,7 +63,8 @@ function main(): void {
   }
   const stubs = join(PORT, ".tools", "oracle-stubs");
   mkdirSync(stubs, { recursive: true });
-  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java"), join(PORT, "oracle/stubs/portoracle/MathOps.java")]);
+  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java"), join(PORT, "oracle/stubs/portoracle/MathOps.java"), join(PORT, "oracle/stubs/portoracle/Clock.java")]);
+  const agentJar = buildClockAgent(stubs);
 
   const work = mkdtempSync(join(tmpdir(), "scorm2004-oracle-"));
   const home = join(work, "home");
@@ -66,7 +87,9 @@ function main(): void {
     // scorm.files: where a "files": true call scenario gets its own folder (call-oracle.js).
     const filesRoot = join(work, "files");
     mkdirSync(filesRoot, { recursive: true });
-    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
+    // The clock agent: System.currentTimeMillis() in java.util.Date, the Calendar "now" paths and ADL's
+    // classes answers the time a scenario pins (oracle/agent/ClockAgent.java, portoracle.Clock).
+    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-javaagent:" + agentJar, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), scenarioFile, rawFile];
     // The suite's two environment variables are pinned, so a golden does not depend on the recording
     // machine (CTSEnvironmentVariable and EnvironmentVariable read them through cmd.exe):

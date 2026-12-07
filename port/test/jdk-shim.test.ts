@@ -21,6 +21,7 @@ import { javaGetBytes, javaNewString } from "../src/java/charset.ts";
 import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
 import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
 import { javaDigitRadix, parseJavaIntRadix } from "../src/java/runtime.ts";
+import { JavaDate, setHostClock } from "../src/java/Date.ts";
 import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
 import type { JavaOutputStream } from "../src/java/io.ts";
 import { MemoryFileSystem } from "./lib/memory-fs.ts";
@@ -306,6 +307,15 @@ function run(c: JdkCase): unknown {
     }
     case "newString": return units(javaNewString(c.bytes === null ? null : c.bytes.map((b) => (b > 127 ? b - 256 : b)), c.cs));
     case "parseIntRadix": return parseJavaIntRadix(c.s, c.radix);
+    case "clock": {
+      if (c.read === "long") return String(JavaDate.new$J(BigInt(c.ms)).getTime());
+      setHostClock(() => BigInt(c.ms));
+      try {
+        return String(JavaDate.new$().getTime());
+      } finally {
+        setHostClock(null);
+      }
+    }
     case "arrayListIter": {
       const al = JavaArrayList.new$<string>();
       let it: JavaIterator<string> | null = null;
@@ -646,6 +656,16 @@ test("GregorianCalendar refuses what it does not model: dates before 1583 and fi
   assert.equal(new JavaGregorianCalendar(1583, 0, 1).getActualMaximum(JavaGregorianCalendar.DAY_OF_MONTH), 31);
 });
 
-test("System.currentTimeMillis is refused: no path the Test Suite runs takes the current time", () => {
+test("System.currentTimeMillis is refused (no translated class calls it), and new Date() reads only the host clock", () => {
   assert.throws(() => JavaSystem.currentTimeMillis(), /System.currentTimeMillis is not supported by the port/);
+  setHostClock(null);
+  assert.throws(() => JavaDate.new$(), /new Date\(\) is not supported by the port without a host clock/);
+  let reads = 0;
+  setHostClock(() => BigInt(++reads));
+  try {
+    assert.equal(JavaDate.new$().getTime(), 1n);
+    assert.equal(JavaDate.new$().getTime(), 2n); // read once per new Date(), never cached
+  } finally {
+    setHostClock(null);
+  }
 });

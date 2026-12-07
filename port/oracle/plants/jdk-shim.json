@@ -979,6 +979,42 @@
       "to": "javaStringValueOf(e)"
     },
     {
+      "name": "new Date(): the epoch, not the host clock",
+      "file": "src/java/Date.ts",
+      "from": "    return new JavaDate(hostClock());",
+      "to": "    return new JavaDate(0n);"
+    },
+    {
+      "name": "new Date(): no refusal without a host clock",
+      "file": "src/java/Date.ts",
+      "from": "    if (hostClock === null) throw new Error(\"new Date() is not supported by the port without a host clock (setHostClock)\");\n",
+      "to": "    if (hostClock === null) return new JavaDate(0n);\n"
+    },
+    {
+      "name": "new Date(): the clock read once and kept",
+      "file": "src/java/Date.ts",
+      "from": "  static new$(): JavaDate {\n",
+      "to": "  private static kept: bigint | null = null;\n  static new$(): JavaDate {\n    if (hostClock !== null && JavaDate.kept !== null) return new JavaDate(JavaDate.kept);\n    if (hostClock !== null) JavaDate.kept = hostClock();\n"
+    },
+    {
+      "name": "new Date(long): the argument dropped",
+      "file": "src/java/Date.ts",
+      "from": "    return new JavaDate(date);",
+      "to": "    return new JavaDate(0n);"
+    },
+    {
+      "name": "getTime(): through a double",
+      "file": "src/java/Date.ts",
+      "from": "    return this.fastTime;",
+      "to": "    return BigInt(Number(this.fastTime));"
+    },
+    {
+      "name": "setHostClock: ignored",
+      "file": "src/java/Date.ts",
+      "from": "  hostClock = clock;\n",
+      "to": ""
+    },
+    {
       "name": "shim FileOutputStream: a 0-byte write after close throws",
       "file": "src/java/io.ts",
       "from": "    if (len === 0) return;\n",
