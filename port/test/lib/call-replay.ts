@@ -52,6 +52,8 @@ export interface Step {
   clock?: string;
   /** write(value) then flush() on the OutputStreamWriter a ref holds. */
   writeTo?: string;
+  /** add(value) on the java.util.List a ref holds (oracle/call-oracle.js header). */
+  addTo?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -282,6 +284,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
       const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];
+      names.push(s.addTo);
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -353,6 +356,14 @@ export function replay(scenario: Scenario): StepRecord[] {
           w.flush();
           retDesc = "V";
           v = null;
+        } else if (s.addTo !== undefined) {
+          // As the oracle does: add(value) on a list ref (a list shim: one with add); recorded as its boolean.
+          const l = refs[s.addTo] as { add?: unknown } | null | undefined;
+          if (l === null || typeof l !== "object" || typeof l.add !== "function") throw new Error(`replay: addTo step: ref ${s.addTo} is not a java.util.List`);
+          const isRef = s.value !== null && typeof s.value === "object" && "ref" in (s.value as object);
+          if (typeof s.value !== "string" && !isRef) throw new Error("replay: addTo step: the value must be a string or a ref");
+          v = (l.add as (x: unknown) => boolean).call(l, arg(s.value));
+          retDesc = "Z";
         } else if (s.clock !== undefined) {
           // As the oracle does: the clock is pinned from this step on; recorded as ret null.
           setHostClock(pinnedClock(s.clock));

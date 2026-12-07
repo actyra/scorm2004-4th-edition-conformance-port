@@ -30,6 +30,8 @@ export interface Step {
   closeWriter?: string;
   /** write(value) then flush() on the OutputStreamWriter the ref holds. */
   writeTo?: string;
+  /** add(value) on the java.util.List the ref holds: a string or a ref (oracle/call-oracle.js header). */
+  addTo?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */

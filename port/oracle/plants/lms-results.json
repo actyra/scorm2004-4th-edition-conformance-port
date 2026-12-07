@@ -1,0 +1,416 @@
+{
+  "plants": [
+    {
+      "name": "case: done starts true",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mDone = false;\n    this.mName = \"\";",
+      "to": "    this.mDone = true;\n    this.mName = \"\";"
+    },
+    {
+      "name": "case: name starts null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mName = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "case: index starts at 0",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mIndex = -1;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.testcase.LMSTestCase#<init>()V",
+      "to": "    this.mIndex = 0;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.testcase.LMSTestCase#<init>()V"
+    },
+    {
+      "name": "case: the no-argument constructor skips the initializers",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  private init$(): void {\n    // super(): java.lang.Object\n    this.fields();",
+      "to": "  private init$(): void {\n    // super(): java.lang.Object"
+    },
+    {
+      "name": "case: the three-argument constructor skips the initializers",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "list: LMSTestCaseList | null): void {\n    // super(): java.lang.Object\n    this.fields();",
+      "to": "list: LMSTestCaseList | null): void {\n    // super(): java.lang.Object"
+    },
+    {
+      "name": "case: name not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mName = string;\n",
+      "to": ""
+    },
+    {
+      "name": "case: map not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mInstructionsKey = map;\n",
+      "to": ""
+    },
+    {
+      "name": "case: list not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mActivities = list;\n",
+      "to": ""
+    },
+    {
+      "name": "case: the first activity not taken",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mActivities = list;\n    this.nextActivity();",
+      "to": "    this.mActivities = list;"
+    },
+    {
+      "name": "case: getName returns the activity's name",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    return this.mName;",
+      "to": "    return deref(this.mAct).getName();"
+    },
+    {
+      "name": "case: getInstructionsUIR reads start",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsUIR(): string | null {\n    return this.getKey(\"UserInterAct\");",
+      "to": "  getInstructionsUIR(): string | null {\n    return this.getKey(\"start\");"
+    },
+    {
+      "name": "case: getInstructionsStart reads purpose",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsStart(): string | null {\n    return this.getKey(\"start\");",
+      "to": "  getInstructionsStart(): string | null {\n    return this.getKey(\"purpose\");"
+    },
+    {
+      "name": "case: getInstructionsPurpose reads RTDInit",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsPurpose(): string | null {\n    return this.getKey(\"purpose\");",
+      "to": "  getInstructionsPurpose(): string | null {\n    return this.getKey(\"RTDInit\");"
+    },
+    {
+      "name": "case: getInstructionsRTDInit reads seqInfo",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsRTDInit(): string | null {\n    return this.getKey(\"RTDInit\");",
+      "to": "  getInstructionsRTDInit(): string | null {\n    return this.getKey(\"seqInfo\");"
+    },
+    {
+      "name": "case: getInstructionsSeqInfo reads TT",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsSeqInfo(): string | null {\n    return this.getKey(\"seqInfo\");",
+      "to": "  getInstructionsSeqInfo(): string | null {\n    return this.getKey(\"TT\");"
+    },
+    {
+      "name": "case: getInstructionsTestType reads end",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsTestType(): string | null {\n    return this.getKey(\"TT\");",
+      "to": "  getInstructionsTestType(): string | null {\n    return this.getKey(\"end\");"
+    },
+    {
+      "name": "case: getInstructionsEnd reads UserInterAct",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getInstructionsEnd(): string | null {\n    return this.getKey(\"end\");",
+      "to": "  getInstructionsEnd(): string | null {\n    return this.getKey(\"UserInterAct\");"
+    },
+    {
+      "name": "case: getActivityName returns the questions key",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    return deref(this.mAct).getName();",
+      "to": "    return deref(this.mAct).getUIQuestionsKey();"
+    },
+    {
+      "name": "case: getUIQuestionsKey returns the answers",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  getUIQuestionsKey(): string | null {\n    return deref(this.mAct).getUIQuestionsKey();",
+      "to": "  getUIQuestionsKey(): string | null {\n    return deref(this.mAct).getUIAnswers();"
+    },
+    {
+      "name": "case: getCommandsKey returns null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    return deref(this.mAct).getCommandsKey();",
+      "to": "    return null;"
+    },
+    {
+      "name": "case: getUIAnswers returns the name",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    return deref(this.mAct).getUIAnswers();\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.testcase.LMSTestCase#nextActivity()V",
+      "to": "    return deref(this.mAct).getName();\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.testcase.LMSTestCase#nextActivity()V"
+    },
+    {
+      "name": "case: getCurrentUserInstructions does not move on",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    const string = deref(this.mAct).getCurrentUserInstructions();\n    this.nextActivity();",
+      "to": "    const string = deref(this.mAct).getCurrentUserInstructions();"
+    },
+    {
+      "name": "case: getCurrentUserInstructions moves on first",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    const string = deref(this.mAct).getCurrentUserInstructions();\n    this.nextActivity();",
+      "to": "    this.nextActivity();\n    const string = deref(this.mAct).getCurrentUserInstructions();"
+    },
+    {
+      "name": "case: the index not stepped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mIndex = (this.mIndex + 1) | 0;\n",
+      "to": ""
+    },
+    {
+      "name": "case: the index does not wrap",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mIndex = (this.mIndex + 1) | 0;",
+      "to": "    this.mIndex = this.mIndex + 1;"
+    },
+    {
+      "name": "case: a negative index not done",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    if (this.mIndex < 0 || this.mIndex >= deref(this.mActivities).size()) {",
+      "to": "    if (this.mIndex >= deref(this.mActivities).size()) {"
+    },
+    {
+      "name": "case: the last activity counted as past the end",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    if (this.mIndex < 0 || this.mIndex >= deref(this.mActivities).size()) {",
+      "to": "    if (this.mIndex < 0 || this.mIndex >= deref(this.mActivities).size() - 1) {"
+    },
+    {
+      "name": "case: past the end not done",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "      this.mDone = true;\n      this.mAct = Activity.new$();",
+      "to": "      this.mAct = Activity.new$();"
+    },
+    {
+      "name": "case: past the end keeps the last activity",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "      this.mDone = true;\n      this.mAct = Activity.new$();",
+      "to": "      this.mDone = true;"
+    },
+    {
+      "name": "case: the activity cast dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "      this.mAct = javaCheckCast(deref(this.mActivities).get(this.mIndex), isActivity, \"org.adl.testsuite.rte.lms.testcase.Activity\");",
+      "to": "      this.mAct = deref(this.mActivities).get(this.mIndex) as Activity;"
+    },
+    {
+      "name": "case: reset keeps the index",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  resetState(): void {\n    this.mIndex = -1;\n",
+      "to": "  resetState(): void {\n"
+    },
+    {
+      "name": "case: reset keeps done",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mIndex = -1;\n    this.mDone = false;\n    this.nextActivity();",
+      "to": "    this.mIndex = -1;\n    this.nextActivity();"
+    },
+    {
+      "name": "case: reset takes no activity",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    this.mDone = false;\n    this.nextActivity();",
+      "to": "    this.mDone = false;"
+    },
+    {
+      "name": "case: a missing key read as null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "=== null ? \"\" :",
+      "to": "=== null ? null :"
+    },
+    {
+      "name": "case: isDone always false",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "    return this.mDone;",
+      "to": "    return false;"
+    },
+    {
+      "name": "case: setIsDone does nothing",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/LMSTestCase.ts",
+      "from": "  setIsDone(): void {\n    this.mDone = true;",
+      "to": "  setIsDone(): void {"
+    },
+    {
+      "name": "results: list not made",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "    this.mResults = JavaArrayList.new$<unknown>();\n",
+      "to": ""
+    },
+    {
+      "name": "results: addResult adds nothing",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "    deref(this.mResults).add(result);\n",
+      "to": ""
+    },
+    {
+      "name": "results: iterator over a new list",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "    return deref(this.mResults).iterator();",
+      "to": "    return JavaArrayList.new$<unknown>().iterator();"
+    },
+    {
+      "name": "results: getResults hands out a new list",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "  getResults(): JavaArrayList<unknown> | null {\n    return this.mResults;",
+      "to": "  getResults(): JavaArrayList<unknown> | null {\n    return JavaArrayList.new$<unknown>();"
+    },
+    {
+      "name": "results: getResult one further",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "  getResult(n: number): Result | null {\n    return javaCheckCast(deref(this.mResults).get(n),",
+      "to": "  getResult(n: number): Result | null {\n    return javaCheckCast(deref(this.mResults).get(n + 1),"
+    },
+    {
+      "name": "results: getResult's cast dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "  getResult(n: number): Result | null {\n    return javaCheckCast(deref(this.mResults).get(n), isResult, RESULT);",
+      "to": "  getResult(n: number): Result | null {\n    return deref(this.mResults).get(n) as Result | null;"
+    },
+    {
+      "name": "results: the last value read first",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "get(deref(this.mResults).size() - 1), isResult, RESULT)).getValue();",
+      "to": "get(0), isResult, RESULT)).getValue();"
+    },
+    {
+      "name": "results: the last value read as the error code",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "get(deref(this.mResults).size() - 1), isResult, RESULT)).getValue();",
+      "to": "get(deref(this.mResults).size() - 1), isResult, RESULT)).getErrorCode();"
+    },
+    {
+      "name": "results: the value by index read as the error code",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "  getResultsValue$I(n: number): string | null {\n    return deref(javaCheckCast(deref(this.mResults).get(n), isResult, RESULT)).getValue();",
+      "to": "  getResultsValue$I(n: number): string | null {\n    return deref(javaCheckCast(deref(this.mResults).get(n), isResult, RESULT)).getErrorCode();"
+    },
+    {
+      "name": "results: the last error code read first",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "get(deref(this.mResults).size() - 1), isResult, RESULT)).getErrorCode();",
+      "to": "get(0), isResult, RESULT)).getErrorCode();"
+    },
+    {
+      "name": "results: the last error code read as the value",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "get(deref(this.mResults).size() - 1), isResult, RESULT)).getErrorCode();",
+      "to": "get(deref(this.mResults).size() - 1), isResult, RESULT)).getValue();"
+    },
+    {
+      "name": "results: the error code by index read as the value",
+      "file": "src/org/adl/testsuite/rte/lms/util/Results.ts",
+      "from": "  getResultsErrorCode$I(n: number): string | null {\n    return deref(javaCheckCast(deref(this.mResults).get(n), isResult, RESULT)).getErrorCode();",
+      "to": "  getResultsErrorCode$I(n: number): string | null {\n    return deref(javaCheckCast(deref(this.mResults).get(n), isResult, RESULT)).getValue();"
+    },
+    {
+      "name": "failed: super() skipped",
+      "file": "src/org/adl/testsuite/rte/lms/util/FailedResult.ts",
+      "from": "    super.init$();\n",
+      "to": ""
+    },
+    {
+      "name": "failed: message not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/FailedResult.ts",
+      "from": "    this.failureMessage = string;\n",
+      "to": ""
+    },
+    {
+      "name": "failed: code not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/FailedResult.ts",
+      "from": "    this.mErrorCode = \"-999\";\n",
+      "to": ""
+    },
+    {
+      "name": "failed: code set before super()",
+      "file": "src/org/adl/testsuite/rte/lms/util/FailedResult.ts",
+      "from": "    super.init$();\n    this.failureMessage = string;\n    this.mErrorCode = \"-999\";",
+      "to": "    this.mErrorCode = \"-999\";\n    super.init$();\n    this.failureMessage = string;"
+    },
+    {
+      "name": "failed: getMessage returns the error code",
+      "file": "src/org/adl/testsuite/rte/lms/util/FailedResult.ts",
+      "from": "    return this.failureMessage;",
+      "to": "    return this.mErrorCode;"
+    },
+    {
+      "name": "collection: list not made",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "    this.mPackageResultsCollection = JavaArrayList.new$<unknown>();\n",
+      "to": ""
+    },
+    {
+      "name": "collection: hands out a new list",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "  getPackageResultsCollection(): JavaArrayList<unknown> | null {\n    return this.mPackageResultsCollection;",
+      "to": "  getPackageResultsCollection(): JavaArrayList<unknown> | null {\n    return JavaArrayList.new$<unknown>();"
+    },
+    {
+      "name": "collection: not found is null",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "    let result: Result | null = Result.new$();",
+      "to": "    let result: Result | null = null;"
+    },
+    {
+      "name": "collection: the last match, not the first",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      result = result2;\n      break;",
+      "to": "      result = result2;"
+    },
+    {
+      "name": "collection: match inverted",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      if (!(deref(deref(result2).getPackageCheckerName()) === string)) continue;",
+      "to": "      if (deref(deref(result2).getPackageCheckerName()) === string) continue;"
+    },
+    {
+      "name": "collection: a result without a name compared as null",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      if (!(deref(deref(result2).getPackageCheckerName()) === string)) continue;",
+      "to": "      if (!(deref(result2).getPackageCheckerName() === string)) continue;"
+    },
+    {
+      "name": "collection: the result cast dropped",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      const result2 = javaCheckCast(deref(this.mPackageResultsCollection).get(i), isResult, RESULT);",
+      "to": "      const result2 = deref(this.mPackageResultsCollection).get(i) as Result | null;"
+    },
+    {
+      "name": "collection: addPackageResult adds nothing",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "    deref(this.mPackageResultsCollection).add(result);\n",
+      "to": ""
+    },
+    {
+      "name": "collection: all passed starts false",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "    let bl = true;",
+      "to": "    let bl = false;"
+    },
+    {
+      "name": "collection: a failure not recorded",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      bl = false;\n",
+      "to": ""
+    },
+    {
+      "name": "collection: all passed reads past a failure",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      bl = false;\n      break;",
+      "to": "      bl = false;"
+    },
+    {
+      "name": "collection: a null result counted as passed",
+      "file": "src/org/adl/validator/util/ResultCollection.ts",
+      "from": "      if (deref(javaCheckCast(deref(this.mPackageResultsCollection).get(i), isResult, RESULT)).isPackageCheckerPassed()) continue;",
+      "to": "      if (javaCheckCast(deref(this.mPackageResultsCollection).get(i), isResult, RESULT)?.isPackageCheckerPassed() ?? true) continue;"
+    },
+    {
+      "name": "harness: addTo adds nothing",
+      "file": "test/lib/call-replay.ts",
+      "from": "          v = (l.add as (x: unknown) => boolean).call(l, arg(s.value));",
+      "to": "          v = true;"
+    },
+    {
+      "name": "harness: addTo records nothing",
+      "file": "test/lib/call-replay.ts",
+      "from": "          v = (l.add as (x: unknown) => boolean).call(l, arg(s.value));\n          retDesc = \"Z\";",
+      "to": "          (l.add as (x: unknown) => boolean).call(l, arg(s.value));\n          v = null;\n          retDesc = \"V\";"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "case: the value cast dropped",
+      "reason": "getKey reads the map twice and casts both reads: the first read's cast, in the null test, still runs, on the same value (nothing changes the map between the reads), so a value that is not a String throws the same ClassCastException before the second read is reached. Planted, run: the scenario with a non-String value still records the ClassCastException."
+    },
+    {
+      "name": "results: a null last result read as empty",
+      "reason": "Without deref, the call on a null result is JavaScript's null property read, whose TypeError runtime.asJava turns into Java's NullPointerException, the exception deref throws: the replay records the same thing. Planted, run: the null-result scenario still records NullPointerException."
+    }
+  ]
+}

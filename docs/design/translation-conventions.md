@@ -279,6 +279,16 @@ golden were regenerated with it and compared byte for byte (2026-12-05). Where a
 something other than a value (a hash map's bucket, `GJLocaleSymbols`' fast cache slot), 1 is still a
 choice the JVM can make, so the port follows a run the original could have had.
 
+**Exception messages and HotSpot's fast throw.** Compiled code that throws an implicit exception often
+(an array index out of bounds, a null dereference, a failed cast) may be recompiled by HotSpot to throw a
+preallocated exception that has no message. Whether that happens depends on what the JIT compiled before,
+not on the code: in lms-results.json (#39), before the pin, `ArrayList.get(-1)` gave
+`ArrayIndexOutOfBoundsException: -1` early in a run and no message ten steps later. `oracle/run-oracle.ts`
+records every golden with `-XX:-OmitStackTraceInFastThrow`, so every such exception keeps the message the
+interpreter gives it, and the port always gives that message. Adding the flag changed no record of any
+earlier golden: all 32 call goldens and the jdk golden were re-recorded with it and compared byte for byte
+(2026-12-07).
+
 **Abstract methods of a partly reached class.** A Joda abstract class declares, in TypeScript, the
 abstract methods that reached code calls through a reference of its type. Such a call reaches the method
 in every instantiated subclass (ledger/joda-slice.json), so each concrete translated subclass has it
@@ -515,6 +525,12 @@ String keys and String or ref values (a number has no type to box it by, and nul
 `put` refuses it). It is recorded as `{"hashtable": size}`, since `Hashtable.toString` prints the
 values' identity hashes. For the same reason no scenario records a Hashtable a method returns or a field
 holds: it reads it through the class's own lookups instead.
+
+An `addTo` step (`{ addTo: "l", value: "text" }`, or a ref as the value) calls `add` on a `java.util.List`
+a ref holds, and is recorded as the boolean `add` returns. It is the one JDK method a scenario calls
+directly, and only to put into a list a class hands out (`Results.getResults()`,
+`ResultCollection.getPackageResultsCollection()`) what the class's own typed methods would refuse, so that
+the casts the class makes when it reads the list back are exercised.
 
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the

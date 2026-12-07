@@ -83,13 +83,19 @@ function main(): void {
     // Object.hashCode() / System.identityHashCode() the value 1, which the port's javaIdentityHashCode
     // returns too (Joda's PreciseDurationField.hashCode adds its DurationFieldType's identity hash). The
     // value is unspecified by Java; 1 is one the JVM itself produces. Adding the flag changed no record of
-    // any earlier golden (docs/design/translation-conventions.md, "Identity hash codes").
+    // any earlier golden (docs/design/translation-conventions.md, "Identity hash codes"). Exception messages
+    // pinned: -XX:-OmitStackTraceInFastThrow stops HotSpot from replacing an implicit exception that
+    // compiled code throws often (an array index out of bounds, a null dereference, a failed cast) with a
+    // preallocated one that has no message. Whether that happens depends on what the JIT compiled before, so
+    // it is not behavior of the code: without the flag, ArrayList.get(-1) gave "-1" early in a run and no
+    // message later in the same run (lms-results.json, #39). Adding the flag changed no record of any
+    // earlier golden (re-recorded and compared byte for byte when it was added).
     // scorm.files: where a "files": true call scenario gets its own folder (call-oracle.js).
     const filesRoot = join(work, "files");
     mkdirSync(filesRoot, { recursive: true });
     // The clock agent: System.currentTimeMillis() in java.util.Date, the Calendar "now" paths and ADL's
     // classes answers the time a scenario pins (oracle/agent/ClockAgent.java, portoracle.Clock).
-    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-javaagent:" + agentJar, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
+    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-XX:-OmitStackTraceInFastThrow", "-J-Xbootclasspath/p:" + stubs, "-J-javaagent:" + agentJar, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), scenarioFile, rawFile];
     // The suite's two environment variables are pinned, so a golden does not depend on the recording
     // machine (CTSEnvironmentVariable and EnvironmentVariable read them through cmd.exe):
