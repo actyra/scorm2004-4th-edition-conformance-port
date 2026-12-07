@@ -1,0 +1,2078 @@
+[
+ {
+  "name": "the shared instance, its values and the package list",
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s2"
+   },
+   {
+    "same": [
+     "s",
+     "s2"
+    ]
+   },
+   {
+    "get": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "field": "instance"
+   },
+   {
+    "call": "s",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "commit",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setLMSName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "LMS"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setLMSVersion",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "1.0"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setLMSVendor",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "Vendor"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL1Name",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "Learner One"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL1ID",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "L1"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL2Name",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "Learner Two"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL2ID",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "L2"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDetailedFileURI",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///detailed.htm"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDetailedFileLastModified",
+    "desc": "(J)V",
+    "args": [
+     {
+      "long": "1234567890123"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setObjName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "obj"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s",
+    "method": "setLMSName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setObjName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDetailedFileURI",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDetailedFileLastModified",
+    "desc": "(J)V",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s",
+    "method": "setPackagesToRun",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "p1",
+      "p2",
+      null
+     ]
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setIndex",
+    "desc": "(I)V",
+    "args": [
+     10
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setIndex",
+    "desc": "(I)V",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setPackagesToRun",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     []
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setIndex",
+    "desc": "(I)V",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setPackagesToRun",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the overall status and the enrollment flags",
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "setOverallStatus",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setL1EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setL1EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL2EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setL2EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setOverallStatus",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setOverallStatus",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "s",
+    "field": "mOverallStatus"
+   },
+   {
+    "call": "s",
+    "method": "resetState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "t"
+   },
+   {
+    "same": [
+     "s",
+     "t"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "t",
+    "method": "setOverallStatus",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "t",
+    "method": "setL1EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "t",
+    "method": "setL2EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "t",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "mementos",
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "setLMSName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-LMS"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setLMSVersion",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-1.0"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setLMSVendor",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-Vendor"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL1Name",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-Learner One"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL1ID",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-L1"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL2Name",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-Learner Two"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setL2ID",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-L2"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDetailedFileURI",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///m-detailed.htm"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDetailedFileLastModified",
+    "desc": "(J)V",
+    "args": [
+     {
+      "long": "1234567890123"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setObjName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m-obj"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setPackagesToRun",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "a",
+      "b",
+      "c"
+     ]
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setL1EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setOverallStatus",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getMementoOfSessionState",
+    "desc": "()Ljava/lang/Object;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "memIndex"
+   },
+   {
+    "get": "m",
+    "field": "memLMSName"
+   },
+   {
+    "get": "m",
+    "field": "memL1EnrollSuccess"
+   },
+   {
+    "get": "m",
+    "field": "memL2EnrollSuccess"
+   },
+   {
+    "get": "m",
+    "field": "memOverallStatus"
+   },
+   {
+    "get": "m",
+    "field": "memDetailedFileLastModified"
+   },
+   {
+    "get": "m",
+    "field": "memCurrentPackagesToRun"
+   },
+   {
+    "get": "m",
+    "field": "this$0"
+   },
+   {
+    "call": "s",
+    "method": "resetState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s2"
+   },
+   {
+    "same": [
+     "s",
+     "s2"
+    ]
+   },
+   {
+    "call": "s2",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s2",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s2",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s3"
+   },
+   {
+    "same": [
+     "s3",
+     "s2"
+    ]
+   },
+   {
+    "same": [
+     "s3",
+     "s"
+    ]
+   },
+   {
+    "call": "s3",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s3",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s3",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s3",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s3",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s4"
+   },
+   {
+    "call": "s4",
+    "method": "getNumOfChosenPackages",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s4",
+    "method": "getCurrentPackage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s4",
+    "method": "wasLastTest",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s4",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s4",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s4",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     "x"
+    ]
+   },
+   {
+    "call": "s4",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s4",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "s4"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s5"
+   },
+   {
+    "same": [
+     "s4",
+     "s5"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getMementoOfSessionState",
+    "desc": "()Ljava/lang/Object;",
+    "args": [],
+    "as": "m2"
+   },
+   {
+    "call": "s5",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m2"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s6"
+   },
+   {
+    "call": "s6",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s6",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s6",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s6",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.LMSSession$LMSSessionMemento",
+    "desc": "(Lorg/adl/testsuite/rte/lms/util/LMSSession;)V",
+    "args": [
+     {
+      "ref": "s6"
+     }
+    ],
+    "as": "m3"
+   },
+   {
+    "get": "m3",
+    "field": "memIndex"
+   },
+   {
+    "get": "m3",
+    "field": "memL1EnrollSuccess"
+   },
+   {
+    "get": "m3",
+    "field": "memL2EnrollSuccess"
+   },
+   {
+    "get": "m3",
+    "field": "memOverallStatus"
+   },
+   {
+    "get": "m3",
+    "field": "memLMSName"
+   },
+   {
+    "get": "m3",
+    "field": "memDetailedFileLastModified"
+   },
+   {
+    "call": "m3",
+    "method": "getState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s7"
+   },
+   {
+    "call": "s7",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getLMSVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getLMSVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getL1Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getL1ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getL2Name",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getL2ID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getDetailedFileURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getObjName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getDetailedFileLastModified",
+    "desc": "()J",
+    "args": []
+   },
+   {
+    "get": "s7",
+    "field": "mOverallStatus"
+   },
+   {
+    "get": "s7",
+    "field": "mCurrentPackagesToRun"
+   },
+   {
+    "call": "s7",
+    "method": "getTestCase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s7",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m3",
+    "method": "setState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "m3",
+    "field": "memIndex"
+   },
+   {
+    "get": "m3",
+    "field": "memLMSName"
+   },
+   {
+    "call": "s7",
+    "method": "setLMSName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "changed"
+    ]
+   },
+   {
+    "call": "m3",
+    "method": "getState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s8"
+   },
+   {
+    "call": "s8",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s8",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.LMSSession$LMSSessionMemento",
+    "desc": "(Lorg/adl/testsuite/rte/lms/util/LMSSession;)V",
+    "args": [
+     null
+    ],
+    "as": "m4"
+   },
+   {
+    "call": "m4",
+    "method": "setState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "m4",
+    "method": "getState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s9"
+   },
+   {
+    "call": "s9",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s9",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s9",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setLMSName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "s-later"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getMementoOfSessionState",
+    "desc": "()Ljava/lang/Object;",
+    "args": [],
+    "as": "m5"
+   },
+   {
+    "call": "s9",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m5"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s10"
+   },
+   {
+    "call": "s10",
+    "method": "getLMSName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s10",
+    "method": "resetState",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s11"
+   },
+   {
+    "call": "s11",
+    "method": "getMementoOfSessionState",
+    "desc": "()Ljava/lang/Object;",
+    "args": [],
+    "as": "m6"
+   },
+   {
+    "get": "m6",
+    "field": "memL1EnrollSuccess"
+   },
+   {
+    "get": "m6",
+    "field": "memL2EnrollSuccess"
+   },
+   {
+    "call": "s11",
+    "method": "setL1EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s11",
+    "method": "setL2EnrollSuccess",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s11",
+    "method": "setSessionStateFromMemento",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m6"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.rte.lms.util.LMSSession",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/rte/lms/util/LMSSession;",
+    "args": [],
+    "as": "s12"
+   },
+   {
+    "call": "s12",
+    "method": "getL1EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s12",
+    "method": "getL2EnrollSuccess",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s12",
+    "method": "getOverallStatus",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ }
+]
