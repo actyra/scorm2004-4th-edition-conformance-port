@@ -13595,13 +13595,16 @@
    "initialized": true,
    "members": [
     "<init>(Lorg/apache/xerces/util/SecuritySupport12;)V",
+    "run()Ljava/lang/Object;",
     "this$0:Lorg/apache/xerces/util/SecuritySupport12;"
    ],
    "declared": 3,
-   "instructions": 6,
+   "instructions": 15,
    "sha256": "25b80a19bfd6ef5b1e69e309f652f54e1966a42a36538ec722a26c3f7e030de0",
    "jdkRefs": [
-    "java/lang/Object.<init>:()V"
+    "java/lang/Object.<init>:()V",
+    "java/lang/Thread.currentThread:()Ljava/lang/Thread;",
+    "java/lang/Thread.getContextClassLoader:()Ljava/lang/ClassLoader;"
    ],
    "deps": []
   },
@@ -13616,14 +13619,16 @@
    "initialized": true,
    "members": [
     "<init>(Lorg/apache/xerces/util/SecuritySupport12;Ljava/lang/String;)V",
+    "run()Ljava/lang/Object;",
     "this$0:Lorg/apache/xerces/util/SecuritySupport12;",
     "val$propName:Ljava/lang/String;"
    ],
    "declared": 4,
-   "instructions": 9,
+   "instructions": 13,
    "sha256": "e9b25abb36a8a3136552738408487583cd42114a4bae557c33f7260967cc1835",
    "jdkRefs": [
-    "java/lang/Object.<init>:()V"
+    "java/lang/Object.<init>:()V",
+    "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;"
    ],
    "deps": []
   },
@@ -13638,13 +13643,15 @@
    "initialized": true,
    "members": [
     "<init>(Lorg/apache/xerces/util/SecuritySupport12;Ljava/io/File;)V",
+    "run()Ljava/lang/Object;",
     "this$0:Lorg/apache/xerces/util/SecuritySupport12;",
     "val$file:Ljava/io/File;"
    ],
    "declared": 4,
-   "instructions": 9,
+   "instructions": 15,
    "sha256": "9f610e59e85465f929519cc5dc31583f5f777a182e1a902a591e9b2bfb95182e",
    "jdkRefs": [
+    "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
     "java/lang/Object.<init>:()V"
    ],
    "deps": []
@@ -13660,14 +13667,17 @@
    "initialized": true,
    "members": [
     "<init>(Lorg/apache/xerces/util/SecuritySupport12;Ljava/lang/ClassLoader;Ljava/lang/String;)V",
+    "run()Ljava/lang/Object;",
     "this$0:Lorg/apache/xerces/util/SecuritySupport12;",
     "val$cl:Ljava/lang/ClassLoader;",
     "val$name:Ljava/lang/String;"
    ],
    "declared": 5,
-   "instructions": 12,
+   "instructions": 28,
    "sha256": "10ef905044683c2879a9b92c184455fecd19d57851e277a6a71525f6fea08453",
    "jdkRefs": [
+    "java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+    "java/lang/ClassLoader.getSystemResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
     "java/lang/Object.<init>:()V"
    ],
    "deps": []
@@ -16744,7 +16754,7 @@
   "java/io/File.separator:Ljava/lang/String;": 2,
   "java/io/File.separatorChar:C": 1,
   "java/io/File.toString:()Ljava/lang/String;": 1,
-  "java/io/FileInputStream.<init>:(Ljava/io/File;)V": 2,
+  "java/io/FileInputStream.<init>:(Ljava/io/File;)V": 3,
   "java/io/IOException.<init>:(Ljava/lang/String;)V": 2,
   "java/io/InputStream.<init>:()V": 1,
   "java/io/InputStream.close:()V": 4,
@@ -16793,8 +16803,8 @@
   "java/lang/Class.getName:()Ljava/lang/String;": 12,
   "java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z": 5,
   "java/lang/Class.newInstance:()Ljava/lang/Object;": 4,
-  "java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;": 1,
-  "java/lang/ClassLoader.getSystemResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;": 1,
+  "java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;": 2,
+  "java/lang/ClassLoader.getSystemResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;": 2,
   "java/lang/ClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;": 2,
   "java/lang/ClassNotFoundException.getMessage:()Ljava/lang/String;": 3,
   "java/lang/CloneNotSupportedException.toString:()Ljava/lang/String;": 1,
@@ -16894,9 +16904,11 @@
   "java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V": 138,
   "java/lang/System.currentTimeMillis:()J": 1,
   "java/lang/System.err:Ljava/io/PrintStream;": 13,
-  "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;": 4,
+  "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;": 5,
   "java/lang/System.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": 1,
   "java/lang/System.out:Ljava/io/PrintStream;": 1,
+  "java/lang/Thread.currentThread:()Ljava/lang/Thread;": 1,
+  "java/lang/Thread.getContextClassLoader:()Ljava/lang/ClassLoader;": 1,
   "java/lang/Throwable.getLocalizedMessage:()Ljava/lang/String;": 1,
   "java/lang/Throwable.getMessage:()Ljava/lang/String;": 26,
   "java/lang/Throwable.printStackTrace:()V": 1,
@@ -17182,9 +17194,9 @@
   "xercesImpl.jar": {
    "classes": 409,
    "interfaces": 72,
-   "members": 4449,
-   "methods": 2798,
-   "instructions": 120671,
+   "members": 4453,
+   "methods": 2802,
+   "instructions": 120706,
    "jarClasses": 646,
    "jarInstructions": 171040
   },

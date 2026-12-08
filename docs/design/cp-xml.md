@@ -56,7 +56,7 @@ Xerces that JDOM made. JDOM is reported apart.
 | Run | Classes (interfaces) | Methods | Bytecode instructions |
 |---|---|---|---|
 | Whole xercesImpl.jar | 646 analysed (649 in the jar) | 6,189 | 171,040 |
-| **Xerces slice (#87)** | **409 (72)** | **2,798** | **120,671** |
+| **Xerces slice (#87; #93 added 4 methods)** | **409 (72)** | **2,802** | **120,706** |
 | Loaded by the original over the 188 packages, verifier off / on (#87) | 292 / 348 | | |
 | JDOM, walked with it (#87) | 49 of 76 (4) | 390 | 12,114 |
 | For scale: the Joda slice | 91 (6) | 751 | 13,599 |
@@ -366,11 +366,19 @@ schema validation, comes last.
      the slice's per-class references, which reach past the SAX parse (the byte readers' InputStream calls,
      SAX1's DocumentHandler, URL for external entities), 101 of 176 not shimmed. (`ledger/jdk-surface.json`
      lists ADL's own references, not Xerces's; #90 named it here by mistake.)
-   - before (b), which members each class contributes: the slice's members come from the whole CP test's
-     entry points, schema validation included, and the coverage gate would need Java 8 scenarios for every
-     branch of every member translated. Java 8's hprof agent (`-agentlib:hprof=cpu=times`, in this JRE)
-     counts every method the SAX parse executes; that record decides the members. (`-XX:+LogTouchedMethods`
-     is not in 8u491.)
+   - before (b), which members each class contributes (#93): the slice's members come from the whole CP
+     test's entry points, schema validation included, and the coverage gate would need Java 8 scenarios for
+     every branch of every member translated. `scripts/sax-touched.ts` records the methods the SAX parse
+     executes: `oracle/SaxParseDriver.java` (compiled for Java 8) runs the parse as `oracle/sax-loaded.js`
+     does, PackageProcessor's path included, under `oracle/XercesTouched.java`, a JDI tracer on a newer JDK
+     that sets a breakpoint on each Xerces method as its class is prepared and deletes it on the first hit.
+     `oracle/sax-touched.json`: 476 methods in 82 classes, keyed as the slice keys them; the other 33 of the
+     115 classes are interfaces with no code. (hprof could not do this: it cannot run under Nashorn, and on a
+     plain driver it names methods without their signatures and drops those below its time cutoff;
+     `-XX:+LogTouchedMethods` is not in 8u491.) The record found the slice unsound: AccessController runs
+     the action it is given, and the slice did not hold SecuritySupport12's four `run()` methods;
+     `scripts/xerces-slice.ts` now has that callback. The record says which methods ran, not which branches:
+     the branches of a translated method the corpus does not take still need recorded Java 8 scenarios.
    - (b) the leaves, each driven by call scenarios recorded on Java 8: XMLChar over every code point,
      XMLMessageFormatter over every key of XMLMessages.properties and a missing one, SymbolTable,
      XMLString, XMLStringBuffer, QName, XMLErrorReporter, XMLParseException;
@@ -404,7 +412,7 @@ Steps 2 and 6 to 7 are each likely several PRs.
   license is to be checked before either is translated. Step 2 needs neither.
 
 - **Size.** Option A is the largest piece of the port. The slice holds 409 Xerces classes, 72 of them type
-  only, with 120,671 instructions. Of these, 292 classes load in the original's run with the verifier off.
+  only, with 120,706 instructions. Of these, 292 classes load in the original's run with the verifier off.
   If the user prefers B for Xerces (a corpus-proven validator, uncounted), steps 2, 3, 6 and 7 change.
 - **Licensing, settled in #89.** The repository is public, and a translation of Xerces is a derivative work
   of it.

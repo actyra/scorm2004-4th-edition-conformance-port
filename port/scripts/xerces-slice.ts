@@ -57,6 +57,9 @@ const CALLBACKS: [RegExp, [string, string][]][] = [
   [/^java\/util\/(HashMap|Hashtable|HashSet|TreeMap|TreeSet|WeakHashMap|Map|Set)$/, [["java.lang.Object", "hashCode()I"], ["java.lang.Object", "equals(Ljava/lang/Object;)Z"], ["java.lang.Comparable", "compareTo(Ljava/lang/Object;)I"], ["java.util.Comparator", "compare(Ljava/lang/Object;Ljava/lang/Object;)I"]]],
   [/^java\/util\/(Arrays|Collections)$/, [["java.lang.Comparable", "compareTo(Ljava/lang/Object;)I"], ["java.util.Comparator", "compare(Ljava/lang/Object;Ljava/lang/Object;)I"]]],
   [/^java\/lang\/(StringBuffer|StringBuilder|String)$/, [["java.lang.Object", "toString()Ljava/lang/String;"]]],
+  // AccessController.doPrivileged runs the action it is given. Missed until #93: the JDI record of the SAX parse
+  // (oracle/sax-touched.json) showed SecuritySupport12's four actions run, and the slice did not hold them.
+  [/^java\/security\/AccessController$/, [["java.security.PrivilegedAction", "run()Ljava/lang/Object;"], ["java.security.PrivilegedExceptionAction", "run()Ljava/lang/Object;"]]],
 ];
 
 /** JDK methods that make the class a META-INF/services entry names, and that entry. */

@@ -2,7 +2,7 @@
  "format": 1,
  "generator": "scripts/sax-jdk.ts (oracle/sax-loaded.json, ledger/xerces-slice.json, ledger/jdk-shims.json)",
  "classes": 115,
- "referenced": 176,
+ "referenced": 178,
  "missing": {
   "java/io/EOFException.<init>:()V": [
    "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
@@ -75,6 +75,9 @@
   "java/lang/System.err:Ljava/io/PrintStream;": [
    "org.apache.xerces.impl.dtd.DTDGrammar",
    "org.apache.xerces.impl.dtd.XMLDTDValidator"
+  ],
+  "java/lang/Thread.getContextClassLoader:()Ljava/lang/ClassLoader;": [
+   "org.apache.xerces.util.SecuritySupport12$1"
   ],
   "java/lang/Throwable.getMessage:()Ljava/lang/String;": [
    "org.apache.xerces.parsers.AbstractSAXParser",
