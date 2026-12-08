@@ -653,6 +653,38 @@ function* cases(): Generator<JdkCase> {
   yield* formatCases();
   yield* fileCases();
   yield* logFileGeneratorCases();
+  yield* linkedListIteratorCases();
+}
+
+/**
+ * LinkedList's iterator (Activity.getCommandsKey over ADLMessageCollection's list): the end, an empty list, and
+ * each structural change after the iterator was made (add, removeFirst), with hasNext before and after.
+ */
+function* linkedListIteratorCases(): Generator<JdkCase> {
+  for (const ops of [
+    [["add", "a"], ["add", "b"], ["it"], ["hasNext"], ["next"], ["hasNext"], ["next"], ["hasNext"], ["next"]],
+    [["it"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["add", "b"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["next"], ["add", "b"], ["hasNext"], ["next"]],
+    [["add", "a"], ["add", "b"], ["it"], ["next"], ["removeFirst"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["removeFirst"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["next"], ["it"], ["next"], ["next"]],
+    [["removeFirst"], ["it"], ["hasNext"], ["add", "a"], ["it"], ["next"], ["size"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "linkedList", ops };
+  }
+  // toString (the oracle records ADLMessageCollection's queue by it): empty, strings, a null element, the
+  // list as its own element, and after removeFirst.
+  for (const ops of [
+    [["str"]],
+    [["add", "a"], ["str"], ["add", ""], ["add", "b c"], ["str"], ["removeFirst"], ["str"]],
+    [["null"], ["str"], ["add", "a"], ["self"], ["str"]],
+    [["self"], ["str"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "linkedList", ops };
+  }
+  // A removeFirst that fails on an empty list is not a change: the iterator made before it still answers.
+  yield { fn: "linkedList", ops: [["it"], ["removeFirst"], ["hasNext"], ["next"]] };
 }
 
 /**

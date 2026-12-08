@@ -1,0 +1,867 @@
+[
+ {
+  "name": "Activity defaults and the five-argument constructor",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.rte.lms.testcase.Activity",
+    "desc": "()V",
+    "args": [],
+    "as": "a"
+   },
+   {
+    "call": "a",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getUIQuestionsKey",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getUIAnswers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getCurrentUserInstructions",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "dc"
+   },
+   {
+    "get": "dc",
+    "field": "mMessages",
+    "as": "v"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "cmd.one"
+    ],
+    "as": "c1"
+   },
+   {
+    "call": "dc",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "c1"
+     }
+    ]
+   },
+   {
+    "call": "dc",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.testcase.Activity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V",
+    "args": [
+     "Act 1",
+     "Q.key",
+     "A.key",
+     {
+      "ref": "v"
+     },
+     "Do this"
+    ],
+    "as": "b"
+   },
+   {
+    "call": "b",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getUIQuestionsKey",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getUIAnswers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "getCurrentUserInstructions",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.testcase.Activity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "v"
+     },
+     null
+    ],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getUIQuestionsKey",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getUIAnswers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getCurrentUserInstructions",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.testcase.Activity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V",
+    "args": [
+     "",
+     "",
+     "",
+     null,
+     ""
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getUIQuestionsKey",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getUIAnswers",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getCurrentUserInstructions",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "get": "a",
+    "field": "mCommandsKey"
+   },
+   {
+    "get": "d",
+    "field": "mCommandsKey"
+   }
+  ]
+ },
+ {
+  "name": "Activity reads its command list live",
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "dc"
+   },
+   {
+    "get": "dc",
+    "field": "mMessages",
+    "as": "l"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "first"
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "dc",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.testcase.Activity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V",
+    "args": [
+     "n",
+     "q",
+     "u",
+     {
+      "ref": "l"
+     },
+     "i"
+    ],
+    "as": "a"
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "second"
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "dc",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m2"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     null
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "dc",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m3"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "dc",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": [],
+    "as": "i1"
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": [],
+    "as": "i2"
+   },
+   {
+    "same": [
+     "i1",
+     "i2"
+    ]
+   },
+   {
+    "call": "dc",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "call": "dc",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "call": "a",
+    "method": "getCommandsKey",
+    "desc": "()Ljava/util/Iterator;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "lms Result constructors",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "()V",
+    "args": [],
+    "as": "r0"
+   },
+   {
+    "call": "r0",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r0",
+    "field": "mValue"
+   },
+   {
+    "get": "r0",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r0",
+    "field": "mType"
+   },
+   {
+    "get": "r0",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "true",
+     "0"
+    ],
+    "as": "r1"
+   },
+   {
+    "call": "r1",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r1",
+    "field": "mValue"
+   },
+   {
+    "get": "r1",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r1",
+    "field": "mType"
+   },
+   {
+    "get": "r1",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "r2"
+   },
+   {
+    "call": "r2",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r2",
+    "field": "mValue"
+   },
+   {
+    "get": "r2",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r2",
+    "field": "mType"
+   },
+   {
+    "get": "r2",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "v",
+     "201",
+     "Initialize"
+    ],
+    "as": "r3"
+   },
+   {
+    "call": "r3",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r3",
+    "field": "mValue"
+   },
+   {
+    "get": "r3",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r3",
+    "field": "mType"
+   },
+   {
+    "get": "r3",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "",
+     "",
+     null
+    ],
+    "as": "r4"
+   },
+   {
+    "call": "r4",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r4",
+    "field": "mValue"
+   },
+   {
+    "get": "r4",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r4",
+    "field": "mType"
+   },
+   {
+    "get": "r4",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;I)V",
+    "args": [
+     "x",
+     "403",
+     7
+    ],
+    "as": "r5"
+   },
+   {
+    "call": "r5",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r5",
+    "field": "mValue"
+   },
+   {
+    "get": "r5",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r5",
+    "field": "mType"
+   },
+   {
+    "get": "r5",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;I)V",
+    "args": [
+     null,
+     "",
+     -1
+    ],
+    "as": "r6"
+   },
+   {
+    "call": "r6",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r6",
+    "field": "mValue"
+   },
+   {
+    "get": "r6",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r6",
+    "field": "mType"
+   },
+   {
+    "get": "r6",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;I)V",
+    "args": [
+     "",
+     null,
+     2147483647
+    ],
+    "as": "r7"
+   },
+   {
+    "call": "r7",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r7",
+    "field": "mValue"
+   },
+   {
+    "get": "r7",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r7",
+    "field": "mType"
+   },
+   {
+    "get": "r7",
+    "field": "mIndex"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.Result",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;I)V",
+    "args": [
+     "0",
+     "0",
+     0
+    ],
+    "as": "r8"
+   },
+   {
+    "call": "r8",
+    "method": "getValue",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "getErrorCode",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "getType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "getIndex",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r8",
+    "field": "mValue"
+   },
+   {
+    "get": "r8",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r8",
+    "field": "mType"
+   },
+   {
+    "get": "r8",
+    "field": "mIndex"
+   }
+  ]
+ },
+ {
+  "name": "PackageChecker through a subclass double",
+  "steps": [
+   {
+    "double": "packageChecker",
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "mResult"
+   },
+   {
+    "call": "p",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "double": "packageChecker",
+    "as": "q"
+   },
+   {
+    "same": [
+     "p",
+     "q"
+    ]
+   },
+   {
+    "get": "q",
+    "field": "mResult"
+   }
+  ]
+ }
+]

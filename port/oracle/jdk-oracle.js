@@ -441,6 +441,7 @@ function run(c) {
     }
     case "linkedList": {
       var ll = new LinkedList();
+      var lit = null;
       var llog = [];
       c.ops.forEach(function (op) {
         try {
@@ -449,6 +450,12 @@ function run(c) {
             case "add": r = ll.add(new JString(op[1])); break;
             case "removeFirst": r = ll.removeFirst(); break;
             case "size": r = ll.size(); break;
+            case "it": lit = ll.iterator(); r = "it"; break;
+            case "hasNext": r = lit.hasNext(); break;
+            case "next": r = lit.next(); break;
+            case "str": r = ll.toString(); break;
+            case "null": r = ll.add(null); break;
+            case "self": r = ll.add(ll); break;
             default: throw new Error("bad linkedList op " + op[0]);
           }
           llog.push({ ret: js(r) });

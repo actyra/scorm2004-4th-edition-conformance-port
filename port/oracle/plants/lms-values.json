@@ -1,0 +1,233 @@
+{
+  "plants": [
+    {
+      "name": "activity: name starts null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mName = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "activity: questions key starts null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mUIQuestionsKey = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "activity: answers start null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mUIAnswers = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "activity: command list not made",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mCommandsKey = JavaArrayList.new$<unknown>();\n",
+      "to": ""
+    },
+    {
+      "name": "activity: instructions start null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mCurrentUserInstructions = \"\";\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "activity: field initializers skipped by the default constructor",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    // super(): java.lang.Object\n    this.fields();\n  }\n  static new$(): Activity {",
+      "to": "    // super(): java.lang.Object\n  }\n  static new$(): Activity {"
+    },
+    {
+      "name": "activity: name not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mName = string;\n",
+      "to": ""
+    },
+    {
+      "name": "activity: questions key set from the answers",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mUIQuestionsKey = string2;",
+      "to": "    this.mUIQuestionsKey = string3;"
+    },
+    {
+      "name": "activity: answers not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mUIAnswers = string3;\n",
+      "to": ""
+    },
+    {
+      "name": "activity: command list not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mCommandsKey = list;\n",
+      "to": ""
+    },
+    {
+      "name": "activity: instructions not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    this.mCurrentUserInstructions = string4;\n",
+      "to": ""
+    },
+    {
+      "name": "activity: getName returns the instructions",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    return this.mName;",
+      "to": "    return this.mCurrentUserInstructions;"
+    },
+    {
+      "name": "activity: getUIQuestionsKey returns the answers",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    return this.mUIQuestionsKey;",
+      "to": "    return this.mUIAnswers;"
+    },
+    {
+      "name": "activity: getUIAnswers returns the questions key",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    return this.mUIAnswers;",
+      "to": "    return this.mUIQuestionsKey;"
+    },
+    {
+      "name": "activity: getCurrentUserInstructions returns the name",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    return this.mCurrentUserInstructions;\n  }\n}",
+      "to": "    return this.mName;\n  }\n}"
+    },
+    {
+      "name": "activity: command list read as a copy made once",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    const iterator = deref(this.mCommandsKey).iterator();",
+      "to": "    const copy = JavaArrayList.new$<unknown>();\n    for (const it = deref(this.mCommandsKey).iterator(); it.hasNext(); ) copy.add(it.next());\n    this.mCommandsKey = copy;\n    const iterator = copy.iterator();"
+    },
+    {
+      "name": "activity: a null command list read as empty",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/Activity.ts",
+      "from": "    const iterator = deref(this.mCommandsKey).iterator();",
+      "to": "    const iterator = (this.mCommandsKey ?? JavaArrayList.new$<unknown>()).iterator();"
+    },
+    {
+      "name": "lms result: index starts 1",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "  private fields(): void {\n    this.mIndex = 0;",
+      "to": "  private fields(): void {\n    this.mIndex = 1;"
+    },
+    {
+      "name": "lms result: no-argument value null",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.fields();\n    this.mValue = \"\";\n",
+      "to": "    this.fields();\n"
+    },
+    {
+      "name": "lms result: no-argument error code null",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.mErrorCode = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "lms result: no-argument type empty",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.mErrorCode = \"\";\n  }",
+      "to": "    this.mErrorCode = \"\";\n    this.mType = \"\";\n  }"
+    },
+    {
+      "name": "lms result: (S,S) value and code swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "  private init$SS(string: string | null, string2: string | null): void {\n    // super(): java.lang.Object\n    this.fields();\n    this.mValue = string;\n    this.mErrorCode = string2;",
+      "to": "  private init$SS(string: string | null, string2: string | null): void {\n    // super(): java.lang.Object\n    this.fields();\n    this.mValue = string2;\n    this.mErrorCode = string;"
+    },
+    {
+      "name": "lms result: (S,S,S) type not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.mType = string3;\n",
+      "to": ""
+    },
+    {
+      "name": "lms result: (S,S,S) value not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "  private init$SSS(string: string | null, string2: string | null, string3: string | null): void {\n    // super(): java.lang.Object\n    this.fields();\n    this.mValue = string;\n",
+      "to": "  private init$SSS(string: string | null, string2: string | null, string3: string | null): void {\n    // super(): java.lang.Object\n    this.fields();\n"
+    },
+    {
+      "name": "lms result: (S,S,S) error code not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.mErrorCode = string2;\n    this.mType = string3;",
+      "to": "    this.mType = string3;"
+    },
+    {
+      "name": "lms result: (S,S,I) index not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.mIndex = n;\n",
+      "to": ""
+    },
+    {
+      "name": "lms result: (S,S,I) index set before the initializer",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "  private init$SSI(string: string | null, string2: string | null, n: number): void {\n    // super(): java.lang.Object\n    this.fields();\n    this.mValue = string;\n    this.mErrorCode = string2;\n    this.mIndex = n;",
+      "to": "  private init$SSI(string: string | null, string2: string | null, n: number): void {\n    // super(): java.lang.Object\n    this.mIndex = n;\n    this.fields();\n    this.mValue = string;\n    this.mErrorCode = string2;"
+    },
+    {
+      "name": "lms result: (S,S,I) value not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "  private init$SSI(string: string | null, string2: string | null, n: number): void {\n    // super(): java.lang.Object\n    this.fields();\n    this.mValue = string;\n",
+      "to": "  private init$SSI(string: string | null, string2: string | null, n: number): void {\n    // super(): java.lang.Object\n    this.fields();\n"
+    },
+    {
+      "name": "lms result: (S,S,I) error code not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    this.mErrorCode = string2;\n    this.mIndex = n;",
+      "to": "    this.mIndex = n;"
+    },
+    {
+      "name": "lms result: getValue returns the error code",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    return this.mValue;",
+      "to": "    return this.mErrorCode;\n  }\n  private unusedValue(): string | null {\n    return this.mValue;"
+    },
+    {
+      "name": "lms result: getErrorCode returns the value",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "  getErrorCode(): string | null {\n    return this.mErrorCode;",
+      "to": "  getErrorCode(): string | null {\n    return this.mValue;"
+    },
+    {
+      "name": "lms result: getType returns null",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    return this.mType;",
+      "to": "    return null;"
+    },
+    {
+      "name": "lms result: getIndex returns 0",
+      "file": "src/org/adl/testsuite/rte/lms/util/Result.ts",
+      "from": "    return this.mIndex;",
+      "to": "    return 0;"
+    },
+    {
+      "name": "package checker: mResult starts set",
+      "file": "src/org/adl/validator/packagechecker/PackageChecker.ts",
+      "from": "  protected mResult: Result | null = null;",
+      "to": "  protected mResult: Result | null = {} as Result;"
+    },
+    {
+      "name": "double: packageChecker unknown",
+      "file": "test/lib/doubles.ts",
+      "from": "  else if (name === \"packageChecker\")",
+      "to": "  else if (name === \"packageCheckers\")"
+    },
+    {
+      "name": "double: packageChecker's check returns a value",
+      "file": "test/lib/doubles.ts",
+      "from": "  override check(): Result | null {\n    return null;",
+      "to": "  override check(): Result | null {\n    return {} as Result;"
+    },
+    {
+      "name": "harness: an Iterator not recorded by its items",
+      "file": "test/lib/call-replay.ts",
+      "from": "  if (typeof it.hasNext === \"function\" && typeof it.next === \"function\") {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "harness: an Iterator's items recorded raw",
+      "file": "test/lib/call-replay.ts",
+      "from": "    while (i.hasNext()) items.push(record(i.next(), \"L\"));",
+      "to": "    while (i.hasNext()) items.push(i.next());"
+    }
+  ],
+  "equivalent": []
+}

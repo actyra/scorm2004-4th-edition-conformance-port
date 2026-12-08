@@ -60,6 +60,8 @@ export interface Scenario {
   env?: Record<string, string | null>;
   /** A folder of its own, "${FILES}" in arguments, and each step's file deltas (oracle/call-oracle.js header). */
   files?: true;
+  /** "lms": the LMS test applet's jars (oracle/call-oracle.js header); the replay ignores it. */
+  archive?: "lms";
   /** Captured with the wait for ADL's writer threads (oracle/call-oracle.js header). */
   threads?: true;
   /** The pinned clock, decimal milliseconds (oracle/call-oracle.js header). */

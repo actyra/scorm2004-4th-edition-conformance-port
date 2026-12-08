@@ -38,7 +38,9 @@
  *   { element: "a", index: n, as? }   element n of the array a step returned (an index outside the array is a
  *        harness error); recorded like any other value
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
- * elements are read with element steps.
+ * elements are read with element steps. An Enumeration or an Iterator a step yields is drained and recorded
+ * as {"enumeration": [items]} or {"iterator": [items]}, each item recorded like any value; a later step
+ * that uses it sees it drained, on both sides.
  * A step whose "as" ref was not set because the step threw leaves that ref unset; any later step that uses
  * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
  * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
@@ -91,6 +93,10 @@
  * portoracle.clock, which portoracle.Clock answers to java.util.Date(), the Calendar paths that take "now" and
  * every ADL class (oracle/agent/ClockAgent.java); cleared after the scenario. A scenario that reads that clock
  * while nothing pins it is a harness error, since its record would differ on every run.
+ * A scenario with "archive": "lms" loads the ADL jars the LMS test applet loads (TestSuite/LMSRTE/
+ * LMSControls.htm: debug, util, testsuiteutil, cmidatamodel, LMSTest and joda-time, in that order) instead of
+ * the SCO test pages' list (oracle/jjs/harness.js); classes found in neither list do not load. The replay has
+ * one translation per class name and ignores it.
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
@@ -310,6 +316,12 @@ function ret(v) {
     while (v.hasMoreElements()) items.push(ret(v.nextElement()));
     return { enumeration: items };
   }
+  // An Iterator (Activity.getCommandsKey) is drained the same way: its toString is an identity hash.
+  if (v instanceof java.util.Iterator) {
+    var its = [];
+    while (v.hasNext()) its.push(ret(v.next()));
+    return { iterator: its };
+  }
   if (c.isArray()) return { array: java.lang.reflect.Array.getLength(v) };
   // Joda objects: recording runs none of their code (header).
   if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
@@ -339,6 +351,9 @@ var DOUBLES = {
   // An org.w3c.dom.Node that implements nothing: MetadataData stores its root LOM node and hands it back
   // without calling it.
   w3cNode: { cls: "org.w3c.dom.Node", methods: {} },
+  // A PackageChecker (abstract; no checker is translated yet) whose check() returns null: for the
+  // constructor and the mResult field.
+  packageChecker: { cls: "org.adl.validator.packagechecker.PackageChecker", methods: { check: function () { return null; } } },
   // A DurationField that is not precise: PreciseDurationDateTimeField and PreciseDateTimeField refuse one.
   impreciseDurationField: { cls: "org.joda.time.DurationField", methods: { isPrecise: function () { return false; } } },
   // A supported DateTimeField with values 0..99 and no duration field: DividedDateTimeField and
@@ -535,7 +550,7 @@ for (var i = 0; i < scenarios.length; i++) {
   }
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
   var unpinnedBefore = Clock.unpinnedReads();
-  H.freshLoader();
+  H.freshLoader(sc.archive);
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
   cap();
