@@ -1,0 +1,2708 @@
+{
+ "format": 1,
+ "source": "lib/rt.jar of jre1.8.0_491 (scripts/jdk-xml-model.ts)",
+ "rtJarSha256": "9d7af56b0ac7ba5d0a8c022cc9a8924e1d4dc1cbb4e380559d6389e269dd501f",
+ "supers": {
+  "java.applet.Applet": [
+   "java.awt.Panel"
+  ],
+  "java.awt.Component": [
+   "java.lang.Object",
+   "java.awt.image.ImageObserver",
+   "java.awt.MenuContainer",
+   "java.io.Serializable"
+  ],
+  "java.awt.Container": [
+   "java.awt.Component"
+  ],
+  "java.awt.Frame": [
+   "java.awt.Window",
+   "java.awt.MenuContainer"
+  ],
+  "java.awt.MenuContainer": [
+   "java.lang.Object"
+  ],
+  "java.awt.Panel": [
+   "java.awt.Container",
+   "javax.accessibility.Accessible"
+  ],
+  "java.awt.Window": [
+   "java.awt.Container",
+   "javax.accessibility.Accessible"
+  ],
+  "java.awt.image.ImageObserver": [
+   "java.lang.Object"
+  ],
+  "java.io.BufferedInputStream": [
+   "java.io.FilterInputStream"
+  ],
+  "java.io.BufferedOutputStream": [
+   "java.io.FilterOutputStream"
+  ],
+  "java.io.BufferedReader": [
+   "java.io.Reader"
+  ],
+  "java.io.BufferedWriter": [
+   "java.io.Writer"
+  ],
+  "java.io.ByteArrayOutputStream": [
+   "java.io.OutputStream"
+  ],
+  "java.io.Closeable": [
+   "java.lang.Object",
+   "java.lang.AutoCloseable"
+  ],
+  "java.io.DataInput": [
+   "java.lang.Object"
+  ],
+  "java.io.DataOutput": [
+   "java.lang.Object"
+  ],
+  "java.io.EOFException": [
+   "java.io.IOException"
+  ],
+  "java.io.File": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Comparable"
+  ],
+  "java.io.FileInputStream": [
+   "java.io.InputStream"
+  ],
+  "java.io.FileNotFoundException": [
+   "java.io.IOException"
+  ],
+  "java.io.FileOutputStream": [
+   "java.io.OutputStream"
+  ],
+  "java.io.FileReader": [
+   "java.io.InputStreamReader"
+  ],
+  "java.io.FileWriter": [
+   "java.io.OutputStreamWriter"
+  ],
+  "java.io.FilterInputStream": [
+   "java.io.InputStream"
+  ],
+  "java.io.FilterOutputStream": [
+   "java.io.OutputStream"
+  ],
+  "java.io.Flushable": [
+   "java.lang.Object"
+  ],
+  "java.io.IOException": [
+   "java.lang.Exception"
+  ],
+  "java.io.InputStream": [
+   "java.lang.Object",
+   "java.io.Closeable"
+  ],
+  "java.io.InputStreamReader": [
+   "java.io.Reader"
+  ],
+  "java.io.InvalidObjectException": [
+   "java.io.ObjectStreamException"
+  ],
+  "java.io.ObjectInput": [
+   "java.lang.Object",
+   "java.io.DataInput",
+   "java.lang.AutoCloseable"
+  ],
+  "java.io.ObjectInputStream": [
+   "java.io.InputStream",
+   "java.io.ObjectInput",
+   "java.io.ObjectStreamConstants"
+  ],
+  "java.io.ObjectOutput": [
+   "java.lang.Object",
+   "java.io.DataOutput",
+   "java.lang.AutoCloseable"
+  ],
+  "java.io.ObjectOutputStream": [
+   "java.io.OutputStream",
+   "java.io.ObjectOutput",
+   "java.io.ObjectStreamConstants"
+  ],
+  "java.io.ObjectStreamConstants": [
+   "java.lang.Object"
+  ],
+  "java.io.ObjectStreamException": [
+   "java.io.IOException"
+  ],
+  "java.io.OutputStream": [
+   "java.lang.Object",
+   "java.io.Closeable",
+   "java.io.Flushable"
+  ],
+  "java.io.OutputStreamWriter": [
+   "java.io.Writer"
+  ],
+  "java.io.PrintStream": [
+   "java.io.FilterOutputStream",
+   "java.lang.Appendable",
+   "java.io.Closeable"
+  ],
+  "java.io.PrintWriter": [
+   "java.io.Writer"
+  ],
+  "java.io.PushbackInputStream": [
+   "java.io.FilterInputStream"
+  ],
+  "java.io.Reader": [
+   "java.lang.Object",
+   "java.lang.Readable",
+   "java.io.Closeable"
+  ],
+  "java.io.Serializable": [
+   "java.lang.Object"
+  ],
+  "java.io.StringReader": [
+   "java.io.Reader"
+  ],
+  "java.io.StringWriter": [
+   "java.io.Writer"
+  ],
+  "java.io.UTFDataFormatException": [
+   "java.io.IOException"
+  ],
+  "java.io.UnsupportedEncodingException": [
+   "java.io.IOException"
+  ],
+  "java.io.Writer": [
+   "java.lang.Object",
+   "java.lang.Appendable",
+   "java.io.Closeable",
+   "java.io.Flushable"
+  ],
+  "java.lang.AbstractStringBuilder": [
+   "java.lang.Object",
+   "java.lang.Appendable",
+   "java.lang.CharSequence"
+  ],
+  "java.lang.Appendable": [
+   "java.lang.Object"
+  ],
+  "java.lang.ArrayIndexOutOfBoundsException": [
+   "java.lang.IndexOutOfBoundsException"
+  ],
+  "java.lang.AutoCloseable": [
+   "java.lang.Object"
+  ],
+  "java.lang.Boolean": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Comparable"
+  ],
+  "java.lang.CharSequence": [
+   "java.lang.Object"
+  ],
+  "java.lang.Character": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Comparable"
+  ],
+  "java.lang.Class": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.reflect.GenericDeclaration",
+   "java.lang.reflect.Type",
+   "java.lang.reflect.AnnotatedElement"
+  ],
+  "java.lang.ClassCastException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.ClassLoader": [
+   "java.lang.Object"
+  ],
+  "java.lang.ClassNotFoundException": [
+   "java.lang.ReflectiveOperationException"
+  ],
+  "java.lang.CloneNotSupportedException": [
+   "java.lang.Exception"
+  ],
+  "java.lang.Cloneable": [
+   "java.lang.Object"
+  ],
+  "java.lang.Comparable": [
+   "java.lang.Object"
+  ],
+  "java.lang.Double": [
+   "java.lang.Number",
+   "java.lang.Comparable"
+  ],
+  "java.lang.Error": [
+   "java.lang.Throwable"
+  ],
+  "java.lang.Exception": [
+   "java.lang.Throwable"
+  ],
+  "java.lang.ExceptionInInitializerError": [
+   "java.lang.LinkageError"
+  ],
+  "java.lang.Float": [
+   "java.lang.Number",
+   "java.lang.Comparable"
+  ],
+  "java.lang.IllegalAccessException": [
+   "java.lang.ReflectiveOperationException"
+  ],
+  "java.lang.IllegalArgumentException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.IllegalStateException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.IncompatibleClassChangeError": [
+   "java.lang.LinkageError"
+  ],
+  "java.lang.IndexOutOfBoundsException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.InstantiationException": [
+   "java.lang.ReflectiveOperationException"
+  ],
+  "java.lang.Integer": [
+   "java.lang.Number",
+   "java.lang.Comparable"
+  ],
+  "java.lang.InternalError": [
+   "java.lang.VirtualMachineError"
+  ],
+  "java.lang.InterruptedException": [
+   "java.lang.Exception"
+  ],
+  "java.lang.Iterable": [
+   "java.lang.Object"
+  ],
+  "java.lang.LinkageError": [
+   "java.lang.Error"
+  ],
+  "java.lang.Long": [
+   "java.lang.Number",
+   "java.lang.Comparable"
+  ],
+  "java.lang.Math": [
+   "java.lang.Object"
+  ],
+  "java.lang.NoClassDefFoundError": [
+   "java.lang.LinkageError"
+  ],
+  "java.lang.NoSuchMethodError": [
+   "java.lang.IncompatibleClassChangeError"
+  ],
+  "java.lang.NoSuchMethodException": [
+   "java.lang.ReflectiveOperationException"
+  ],
+  "java.lang.NullPointerException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.Number": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.lang.NumberFormatException": [
+   "java.lang.IllegalArgumentException"
+  ],
+  "java.lang.Object": [
+   null
+  ],
+  "java.lang.Process": [
+   "java.lang.Object"
+  ],
+  "java.lang.Readable": [
+   "java.lang.Object"
+  ],
+  "java.lang.ReflectiveOperationException": [
+   "java.lang.Exception"
+  ],
+  "java.lang.Runnable": [
+   "java.lang.Object"
+  ],
+  "java.lang.Runtime": [
+   "java.lang.Object"
+  ],
+  "java.lang.RuntimeException": [
+   "java.lang.Exception"
+  ],
+  "java.lang.SecurityException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.String": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Comparable",
+   "java.lang.CharSequence"
+  ],
+  "java.lang.StringBuffer": [
+   "java.lang.AbstractStringBuilder",
+   "java.io.Serializable",
+   "java.lang.CharSequence"
+  ],
+  "java.lang.StringIndexOutOfBoundsException": [
+   "java.lang.IndexOutOfBoundsException"
+  ],
+  "java.lang.System": [
+   "java.lang.Object"
+  ],
+  "java.lang.Thread": [
+   "java.lang.Object",
+   "java.lang.Runnable"
+  ],
+  "java.lang.Throwable": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.lang.UnknownError": [
+   "java.lang.VirtualMachineError"
+  ],
+  "java.lang.UnsupportedOperationException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.lang.VirtualMachineError": [
+   "java.lang.Error"
+  ],
+  "java.lang.reflect.AccessibleObject": [
+   "java.lang.Object",
+   "java.lang.reflect.AnnotatedElement"
+  ],
+  "java.lang.reflect.AnnotatedElement": [
+   "java.lang.Object"
+  ],
+  "java.lang.reflect.Constructor": [
+   "java.lang.reflect.Executable"
+  ],
+  "java.lang.reflect.Executable": [
+   "java.lang.reflect.AccessibleObject",
+   "java.lang.reflect.Member",
+   "java.lang.reflect.GenericDeclaration"
+  ],
+  "java.lang.reflect.GenericDeclaration": [
+   "java.lang.Object",
+   "java.lang.reflect.AnnotatedElement"
+  ],
+  "java.lang.reflect.InvocationTargetException": [
+   "java.lang.ReflectiveOperationException"
+  ],
+  "java.lang.reflect.Member": [
+   "java.lang.Object"
+  ],
+  "java.lang.reflect.Method": [
+   "java.lang.reflect.Executable"
+  ],
+  "java.lang.reflect.Modifier": [
+   "java.lang.Object"
+  ],
+  "java.lang.reflect.Type": [
+   "java.lang.Object"
+  ],
+  "java.math.BigDecimal": [
+   "java.lang.Number",
+   "java.lang.Comparable"
+  ],
+  "java.math.BigInteger": [
+   "java.lang.Number",
+   "java.lang.Comparable"
+  ],
+  "java.net.HttpURLConnection": [
+   "java.net.URLConnection"
+  ],
+  "java.net.InetAddress": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.net.InetSocketAddress": [
+   "java.net.SocketAddress"
+  ],
+  "java.net.MalformedURLException": [
+   "java.io.IOException"
+  ],
+  "java.net.ServerSocket": [
+   "java.lang.Object",
+   "java.io.Closeable"
+  ],
+  "java.net.Socket": [
+   "java.lang.Object",
+   "java.io.Closeable"
+  ],
+  "java.net.SocketAddress": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.net.URI": [
+   "java.lang.Object",
+   "java.lang.Comparable",
+   "java.io.Serializable"
+  ],
+  "java.net.URL": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.net.URLConnection": [
+   "java.lang.Object"
+  ],
+  "java.net.URLEncoder": [
+   "java.lang.Object"
+  ],
+  "java.net.UnknownHostException": [
+   "java.io.IOException"
+  ],
+  "java.rmi.RemoteException": [
+   "java.io.IOException"
+  ],
+  "java.security.AccessController": [
+   "java.lang.Object"
+  ],
+  "java.security.PrivilegedAction": [
+   "java.lang.Object"
+  ],
+  "java.security.PrivilegedActionException": [
+   "java.lang.Exception"
+  ],
+  "java.security.PrivilegedExceptionAction": [
+   "java.lang.Object"
+  ],
+  "java.sql.SQLException": [
+   "java.lang.Exception",
+   "java.lang.Iterable"
+  ],
+  "java.text.CharacterIterator": [
+   "java.lang.Object",
+   "java.lang.Cloneable"
+  ],
+  "java.text.DateFormat": [
+   "java.text.Format"
+  ],
+  "java.text.Format": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Cloneable"
+  ],
+  "java.text.MessageFormat": [
+   "java.text.Format"
+  ],
+  "java.text.SimpleDateFormat": [
+   "java.text.DateFormat"
+  ],
+  "java.util.AbstractCollection": [
+   "java.lang.Object",
+   "java.util.Collection"
+  ],
+  "java.util.AbstractList": [
+   "java.util.AbstractCollection",
+   "java.util.List"
+  ],
+  "java.util.AbstractMap": [
+   "java.lang.Object",
+   "java.util.Map"
+  ],
+  "java.util.AbstractSequentialList": [
+   "java.util.AbstractList"
+  ],
+  "java.util.AbstractSet": [
+   "java.util.AbstractCollection",
+   "java.util.Set"
+  ],
+  "java.util.ArrayList": [
+   "java.util.AbstractList",
+   "java.util.List",
+   "java.util.RandomAccess",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.Calendar": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Cloneable",
+   "java.lang.Comparable"
+  ],
+  "java.util.Collection": [
+   "java.lang.Object",
+   "java.lang.Iterable"
+  ],
+  "java.util.Collections": [
+   "java.lang.Object"
+  ],
+  "java.util.ConcurrentModificationException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.util.Date": [
+   "java.lang.Object",
+   "java.io.Serializable",
+   "java.lang.Cloneable",
+   "java.lang.Comparable"
+  ],
+  "java.util.Deque": [
+   "java.lang.Object",
+   "java.util.Queue"
+  ],
+  "java.util.Dictionary": [
+   "java.lang.Object"
+  ],
+  "java.util.Enumeration": [
+   "java.lang.Object"
+  ],
+  "java.util.GregorianCalendar": [
+   "java.util.Calendar"
+  ],
+  "java.util.HashMap": [
+   "java.util.AbstractMap",
+   "java.util.Map",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.HashSet": [
+   "java.util.AbstractSet",
+   "java.util.Set",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.Hashtable": [
+   "java.util.Dictionary",
+   "java.util.Map",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.Iterator": [
+   "java.lang.Object"
+  ],
+  "java.util.LinkedHashSet": [
+   "java.util.HashSet",
+   "java.util.Set",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.LinkedList": [
+   "java.util.AbstractSequentialList",
+   "java.util.List",
+   "java.util.Deque",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.List": [
+   "java.lang.Object",
+   "java.util.Collection"
+  ],
+  "java.util.ListIterator": [
+   "java.lang.Object",
+   "java.util.Iterator"
+  ],
+  "java.util.Locale": [
+   "java.lang.Object",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.Map": [
+   "java.lang.Object"
+  ],
+  "java.util.MissingResourceException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.util.NoSuchElementException": [
+   "java.lang.RuntimeException"
+  ],
+  "java.util.Properties": [
+   "java.util.Hashtable"
+  ],
+  "java.util.Queue": [
+   "java.lang.Object",
+   "java.util.Collection"
+  ],
+  "java.util.Random": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.util.RandomAccess": [
+   "java.lang.Object"
+  ],
+  "java.util.ResourceBundle": [
+   "java.lang.Object"
+  ],
+  "java.util.Set": [
+   "java.lang.Object",
+   "java.util.Collection"
+  ],
+  "java.util.Stack": [
+   "java.util.Vector"
+  ],
+  "java.util.StringTokenizer": [
+   "java.lang.Object",
+   "java.util.Enumeration"
+  ],
+  "java.util.Vector": [
+   "java.util.AbstractList",
+   "java.util.List",
+   "java.util.RandomAccess",
+   "java.lang.Cloneable",
+   "java.io.Serializable"
+  ],
+  "java.util.logging.ConsoleHandler": [
+   "java.util.logging.StreamHandler"
+  ],
+  "java.util.logging.FileHandler": [
+   "java.util.logging.StreamHandler"
+  ],
+  "java.util.logging.Formatter": [
+   "java.lang.Object"
+  ],
+  "java.util.logging.Handler": [
+   "java.lang.Object"
+  ],
+  "java.util.logging.Level": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.util.logging.LogManager": [
+   "java.lang.Object"
+  ],
+  "java.util.logging.LogRecord": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.util.logging.Logger": [
+   "java.lang.Object"
+  ],
+  "java.util.logging.SimpleFormatter": [
+   "java.util.logging.Formatter"
+  ],
+  "java.util.logging.StreamHandler": [
+   "java.util.logging.Handler"
+  ],
+  "java.util.regex.MatchResult": [
+   "java.lang.Object"
+  ],
+  "java.util.regex.Matcher": [
+   "java.lang.Object",
+   "java.util.regex.MatchResult"
+  ],
+  "java.util.regex.Pattern": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "java.util.zip.ZipException": [
+   "java.io.IOException"
+  ],
+  "javax.accessibility.Accessible": [
+   "java.lang.Object"
+  ],
+  "javax.swing.JComponent": [
+   "java.awt.Container",
+   "java.io.Serializable",
+   "javax.swing.TransferHandler$HasGetTransferHandler"
+  ],
+  "javax.swing.JFileChooser": [
+   "javax.swing.JComponent",
+   "javax.accessibility.Accessible"
+  ],
+  "javax.swing.JFrame": [
+   "java.awt.Frame",
+   "javax.swing.WindowConstants",
+   "javax.accessibility.Accessible",
+   "javax.swing.RootPaneContainer",
+   "javax.swing.TransferHandler$HasGetTransferHandler"
+  ],
+  "javax.swing.JOptionPane": [
+   "javax.swing.JComponent",
+   "javax.accessibility.Accessible"
+  ],
+  "javax.swing.JPanel": [
+   "javax.swing.JComponent",
+   "javax.accessibility.Accessible"
+  ],
+  "javax.swing.RootPaneContainer": [
+   "java.lang.Object"
+  ],
+  "javax.swing.TransferHandler$HasGetTransferHandler": [
+   "java.lang.Object"
+  ],
+  "javax.swing.UIManager": [
+   "java.lang.Object",
+   "java.io.Serializable"
+  ],
+  "javax.swing.UnsupportedLookAndFeelException": [
+   "java.lang.Exception"
+  ],
+  "javax.swing.WindowConstants": [
+   "java.lang.Object"
+  ],
+  "javax.xml.parsers.DocumentBuilder": [
+   "java.lang.Object"
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory": [
+   "java.lang.Object"
+  ],
+  "javax.xml.parsers.ParserConfigurationException": [
+   "java.lang.Exception"
+  ],
+  "javax.xml.parsers.SAXParser": [
+   "java.lang.Object"
+  ],
+  "javax.xml.parsers.SAXParserFactory": [
+   "java.lang.Object"
+  ],
+  "javax.xml.transform.Result": [
+   "java.lang.Object"
+  ],
+  "javax.xml.transform.Source": [
+   "java.lang.Object"
+  ],
+  "javax.xml.transform.Templates": [
+   "java.lang.Object"
+  ],
+  "javax.xml.transform.Transformer": [
+   "java.lang.Object"
+  ],
+  "javax.xml.transform.TransformerException": [
+   "java.lang.Exception"
+  ],
+  "javax.xml.transform.TransformerFactory": [
+   "java.lang.Object"
+  ],
+  "javax.xml.transform.sax.SAXResult": [
+   "java.lang.Object",
+   "javax.xml.transform.Result"
+  ],
+  "javax.xml.transform.sax.SAXSource": [
+   "java.lang.Object",
+   "javax.xml.transform.Source"
+  ],
+  "javax.xml.transform.stream.StreamSource": [
+   "java.lang.Object",
+   "javax.xml.transform.Source"
+  ],
+  "org.w3c.dom.Attr": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.CDATASection": [
+   "java.lang.Object",
+   "org.w3c.dom.Text"
+  ],
+  "org.w3c.dom.CharacterData": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.Comment": [
+   "java.lang.Object",
+   "org.w3c.dom.CharacterData"
+  ],
+  "org.w3c.dom.DOMException": [
+   "java.lang.RuntimeException"
+  ],
+  "org.w3c.dom.DOMImplementation": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.Document": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.DocumentFragment": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.DocumentType": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.Element": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.Entity": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.EntityReference": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.NamedNodeMap": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.Node": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.NodeList": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.Notation": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.ProcessingInstruction": [
+   "java.lang.Object",
+   "org.w3c.dom.Node"
+  ],
+  "org.w3c.dom.Text": [
+   "java.lang.Object",
+   "org.w3c.dom.CharacterData"
+  ],
+  "org.w3c.dom.events.DocumentEvent": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.events.Event": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.events.EventException": [
+   "java.lang.RuntimeException"
+  ],
+  "org.w3c.dom.events.EventListener": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.events.EventTarget": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.events.MutationEvent": [
+   "java.lang.Object",
+   "org.w3c.dom.events.Event"
+  ],
+  "org.w3c.dom.html.HTMLAnchorElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLAppletElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLAreaElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLBRElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLBaseElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLBaseFontElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLBodyElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLButtonElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLCollection": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.html.HTMLDListElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLDOMImplementation": [
+   "java.lang.Object",
+   "org.w3c.dom.DOMImplementation"
+  ],
+  "org.w3c.dom.html.HTMLDirectoryElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLDivElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLDocument": [
+   "java.lang.Object",
+   "org.w3c.dom.Document"
+  ],
+  "org.w3c.dom.html.HTMLElement": [
+   "java.lang.Object",
+   "org.w3c.dom.Element"
+  ],
+  "org.w3c.dom.html.HTMLFieldSetElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLFontElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLFormElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLFrameElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLFrameSetElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLHRElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLHeadElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLHeadingElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLHtmlElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLIFrameElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLImageElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLInputElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLIsIndexElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLLIElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLLabelElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLLegendElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLLinkElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLMapElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLMenuElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLMetaElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLModElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLOListElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLObjectElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLOptGroupElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLOptionElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLParagraphElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLParamElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLPreElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLQuoteElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLScriptElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLSelectElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLStyleElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTableCaptionElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTableCellElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTableColElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTableElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTableRowElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTableSectionElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTextAreaElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLTitleElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.html.HTMLUListElement": [
+   "java.lang.Object",
+   "org.w3c.dom.html.HTMLElement"
+  ],
+  "org.w3c.dom.ls.DOMImplementationLS": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.ranges.DocumentRange": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.ranges.Range": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.ranges.RangeException": [
+   "java.lang.RuntimeException"
+  ],
+  "org.w3c.dom.traversal.DocumentTraversal": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.traversal.NodeFilter": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.traversal.NodeIterator": [
+   "java.lang.Object"
+  ],
+  "org.w3c.dom.traversal.TreeWalker": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.AttributeList": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.Attributes": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.ContentHandler": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.DTDHandler": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.DocumentHandler": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.EntityResolver": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.ErrorHandler": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.InputSource": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.Locator": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.Parser": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.SAXException": [
+   "java.lang.Exception"
+  ],
+  "org.xml.sax.SAXNotRecognizedException": [
+   "org.xml.sax.SAXException"
+  ],
+  "org.xml.sax.SAXNotSupportedException": [
+   "org.xml.sax.SAXException"
+  ],
+  "org.xml.sax.SAXParseException": [
+   "org.xml.sax.SAXException"
+  ],
+  "org.xml.sax.XMLFilter": [
+   "java.lang.Object",
+   "org.xml.sax.XMLReader"
+  ],
+  "org.xml.sax.XMLReader": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.ext.DeclHandler": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.ext.LexicalHandler": [
+   "java.lang.Object"
+  ],
+  "org.xml.sax.helpers.AttributesImpl": [
+   "java.lang.Object",
+   "org.xml.sax.Attributes"
+  ],
+  "org.xml.sax.helpers.DefaultHandler": [
+   "java.lang.Object",
+   "org.xml.sax.EntityResolver",
+   "org.xml.sax.DTDHandler",
+   "org.xml.sax.ContentHandler",
+   "org.xml.sax.ErrorHandler"
+  ],
+  "org.xml.sax.helpers.LocatorImpl": [
+   "java.lang.Object",
+   "org.xml.sax.Locator"
+  ],
+  "org.xml.sax.helpers.XMLFilterImpl": [
+   "java.lang.Object",
+   "org.xml.sax.XMLFilter",
+   "org.xml.sax.EntityResolver",
+   "org.xml.sax.DTDHandler",
+   "org.xml.sax.ContentHandler",
+   "org.xml.sax.ErrorHandler"
+  ],
+  "org.xml.sax.helpers.XMLReaderFactory": [
+   "java.lang.Object"
+  ],
+  "sun.security.action.GetPropertyAction": [
+   "java.lang.Object",
+   "java.security.PrivilegedAction"
+  ]
+ },
+ "apiClasses": [
+  "org.w3c.dom.Attr",
+  "org.w3c.dom.CDATASection",
+  "org.w3c.dom.CharacterData",
+  "org.w3c.dom.Comment",
+  "org.w3c.dom.DOMConfiguration",
+  "org.w3c.dom.DOMError",
+  "org.w3c.dom.DOMErrorHandler",
+  "org.w3c.dom.DOMException",
+  "org.w3c.dom.DOMImplementation",
+  "org.w3c.dom.DOMImplementationList",
+  "org.w3c.dom.DOMImplementationSource",
+  "org.w3c.dom.DOMLocator",
+  "org.w3c.dom.DOMStringList",
+  "org.w3c.dom.Document",
+  "org.w3c.dom.DocumentFragment",
+  "org.w3c.dom.DocumentType",
+  "org.w3c.dom.Element",
+  "org.w3c.dom.Entity",
+  "org.w3c.dom.EntityReference",
+  "org.w3c.dom.NameList",
+  "org.w3c.dom.NamedNodeMap",
+  "org.w3c.dom.Node",
+  "org.w3c.dom.NodeList",
+  "org.w3c.dom.Notation",
+  "org.w3c.dom.ProcessingInstruction",
+  "org.w3c.dom.Text",
+  "org.w3c.dom.TypeInfo",
+  "org.w3c.dom.UserDataHandler",
+  "org.w3c.dom.bootstrap.DOMImplementationRegistry",
+  "org.w3c.dom.bootstrap.DOMImplementationRegistry$1",
+  "org.w3c.dom.bootstrap.DOMImplementationRegistry$2",
+  "org.w3c.dom.bootstrap.DOMImplementationRegistry$3",
+  "org.w3c.dom.bootstrap.DOMImplementationRegistry$4",
+  "org.w3c.dom.css.CSS2Properties",
+  "org.w3c.dom.css.CSSCharsetRule",
+  "org.w3c.dom.css.CSSFontFaceRule",
+  "org.w3c.dom.css.CSSImportRule",
+  "org.w3c.dom.css.CSSMediaRule",
+  "org.w3c.dom.css.CSSPageRule",
+  "org.w3c.dom.css.CSSPrimitiveValue",
+  "org.w3c.dom.css.CSSRule",
+  "org.w3c.dom.css.CSSRuleList",
+  "org.w3c.dom.css.CSSStyleDeclaration",
+  "org.w3c.dom.css.CSSStyleRule",
+  "org.w3c.dom.css.CSSStyleSheet",
+  "org.w3c.dom.css.CSSUnknownRule",
+  "org.w3c.dom.css.CSSValue",
+  "org.w3c.dom.css.CSSValueList",
+  "org.w3c.dom.css.Counter",
+  "org.w3c.dom.css.DOMImplementationCSS",
+  "org.w3c.dom.css.DocumentCSS",
+  "org.w3c.dom.css.ElementCSSInlineStyle",
+  "org.w3c.dom.css.RGBColor",
+  "org.w3c.dom.css.Rect",
+  "org.w3c.dom.css.ViewCSS",
+  "org.w3c.dom.events.DocumentEvent",
+  "org.w3c.dom.events.Event",
+  "org.w3c.dom.events.EventException",
+  "org.w3c.dom.events.EventListener",
+  "org.w3c.dom.events.EventTarget",
+  "org.w3c.dom.events.MouseEvent",
+  "org.w3c.dom.events.MutationEvent",
+  "org.w3c.dom.events.UIEvent",
+  "org.w3c.dom.html.HTMLAnchorElement",
+  "org.w3c.dom.html.HTMLAppletElement",
+  "org.w3c.dom.html.HTMLAreaElement",
+  "org.w3c.dom.html.HTMLBRElement",
+  "org.w3c.dom.html.HTMLBaseElement",
+  "org.w3c.dom.html.HTMLBaseFontElement",
+  "org.w3c.dom.html.HTMLBodyElement",
+  "org.w3c.dom.html.HTMLButtonElement",
+  "org.w3c.dom.html.HTMLCollection",
+  "org.w3c.dom.html.HTMLDListElement",
+  "org.w3c.dom.html.HTMLDOMImplementation",
+  "org.w3c.dom.html.HTMLDirectoryElement",
+  "org.w3c.dom.html.HTMLDivElement",
+  "org.w3c.dom.html.HTMLDocument",
+  "org.w3c.dom.html.HTMLElement",
+  "org.w3c.dom.html.HTMLFieldSetElement",
+  "org.w3c.dom.html.HTMLFontElement",
+  "org.w3c.dom.html.HTMLFormElement",
+  "org.w3c.dom.html.HTMLFrameElement",
+  "org.w3c.dom.html.HTMLFrameSetElement",
+  "org.w3c.dom.html.HTMLHRElement",
+  "org.w3c.dom.html.HTMLHeadElement",
+  "org.w3c.dom.html.HTMLHeadingElement",
+  "org.w3c.dom.html.HTMLHtmlElement",
+  "org.w3c.dom.html.HTMLIFrameElement",
+  "org.w3c.dom.html.HTMLImageElement",
+  "org.w3c.dom.html.HTMLInputElement",
+  "org.w3c.dom.html.HTMLIsIndexElement",
+  "org.w3c.dom.html.HTMLLIElement",
+  "org.w3c.dom.html.HTMLLabelElement",
+  "org.w3c.dom.html.HTMLLegendElement",
+  "org.w3c.dom.html.HTMLLinkElement",
+  "org.w3c.dom.html.HTMLMapElement",
+  "org.w3c.dom.html.HTMLMenuElement",
+  "org.w3c.dom.html.HTMLMetaElement",
+  "org.w3c.dom.html.HTMLModElement",
+  "org.w3c.dom.html.HTMLOListElement",
+  "org.w3c.dom.html.HTMLObjectElement",
+  "org.w3c.dom.html.HTMLOptGroupElement",
+  "org.w3c.dom.html.HTMLOptionElement",
+  "org.w3c.dom.html.HTMLParagraphElement",
+  "org.w3c.dom.html.HTMLParamElement",
+  "org.w3c.dom.html.HTMLPreElement",
+  "org.w3c.dom.html.HTMLQuoteElement",
+  "org.w3c.dom.html.HTMLScriptElement",
+  "org.w3c.dom.html.HTMLSelectElement",
+  "org.w3c.dom.html.HTMLStyleElement",
+  "org.w3c.dom.html.HTMLTableCaptionElement",
+  "org.w3c.dom.html.HTMLTableCellElement",
+  "org.w3c.dom.html.HTMLTableColElement",
+  "org.w3c.dom.html.HTMLTableElement",
+  "org.w3c.dom.html.HTMLTableRowElement",
+  "org.w3c.dom.html.HTMLTableSectionElement",
+  "org.w3c.dom.html.HTMLTextAreaElement",
+  "org.w3c.dom.html.HTMLTitleElement",
+  "org.w3c.dom.html.HTMLUListElement",
+  "org.w3c.dom.ls.DOMImplementationLS",
+  "org.w3c.dom.ls.LSException",
+  "org.w3c.dom.ls.LSInput",
+  "org.w3c.dom.ls.LSLoadEvent",
+  "org.w3c.dom.ls.LSOutput",
+  "org.w3c.dom.ls.LSParser",
+  "org.w3c.dom.ls.LSParserFilter",
+  "org.w3c.dom.ls.LSProgressEvent",
+  "org.w3c.dom.ls.LSResourceResolver",
+  "org.w3c.dom.ls.LSSerializer",
+  "org.w3c.dom.ls.LSSerializerFilter",
+  "org.w3c.dom.ranges.DocumentRange",
+  "org.w3c.dom.ranges.Range",
+  "org.w3c.dom.ranges.RangeException",
+  "org.w3c.dom.stylesheets.DocumentStyle",
+  "org.w3c.dom.stylesheets.LinkStyle",
+  "org.w3c.dom.stylesheets.MediaList",
+  "org.w3c.dom.stylesheets.StyleSheet",
+  "org.w3c.dom.stylesheets.StyleSheetList",
+  "org.w3c.dom.traversal.DocumentTraversal",
+  "org.w3c.dom.traversal.NodeFilter",
+  "org.w3c.dom.traversal.NodeIterator",
+  "org.w3c.dom.traversal.TreeWalker",
+  "org.w3c.dom.views.AbstractView",
+  "org.w3c.dom.views.DocumentView",
+  "org.w3c.dom.xpath.XPathEvaluator",
+  "org.w3c.dom.xpath.XPathException",
+  "org.w3c.dom.xpath.XPathExpression",
+  "org.w3c.dom.xpath.XPathNSResolver",
+  "org.w3c.dom.xpath.XPathNamespace",
+  "org.w3c.dom.xpath.XPathResult"
+ ],
+ "bodies": {
+  "javax.xml.parsers.SAXParser#<init>()V": [
+   [
+    "invokespecial",
+    "java.lang.Object",
+    "<init>()V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#getSchema()Ljavax/xml/validation/Schema;": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#isXIncludeAware()Z": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/io/File;Lorg/xml/sax/HandlerBase;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "java.io.File",
+    "toURI()Ljava/net/URI;"
+   ],
+   [
+    "invokevirtual",
+    "java.net.URI",
+    "toASCIIString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/HandlerBase;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/io/File;Lorg/xml/sax/helpers/DefaultHandler;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "java.io.File",
+    "toURI()Ljava/net/URI;"
+   ],
+   [
+    "invokevirtual",
+    "java.net.URI",
+    "toASCIIString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/io/InputStream;Lorg/xml/sax/HandlerBase;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/io/InputStream;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/HandlerBase;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/io/InputStream;Lorg/xml/sax/HandlerBase;Ljava/lang/String;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/io/InputStream;)V"
+   ],
+   [
+    "invokevirtual",
+    "org.xml.sax.InputSource",
+    "setSystemId(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/HandlerBase;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/io/InputStream;Lorg/xml/sax/helpers/DefaultHandler;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/io/InputStream;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/io/InputStream;Lorg/xml/sax/helpers/DefaultHandler;Ljava/lang/String;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/io/InputStream;)V"
+   ],
+   [
+    "invokevirtual",
+    "org.xml.sax.InputSource",
+    "setSystemId(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/lang/String;Lorg/xml/sax/HandlerBase;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/HandlerBase;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Ljava/lang/String;Lorg/xml/sax/helpers/DefaultHandler;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/HandlerBase;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "getParser()Lorg/xml/sax/Parser;"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.Parser",
+    "setDocumentHandler(Lorg/xml/sax/DocumentHandler;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.Parser",
+    "setEntityResolver(Lorg/xml/sax/EntityResolver;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.Parser",
+    "setErrorHandler(Lorg/xml/sax/ErrorHandler;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.Parser",
+    "setDTDHandler(Lorg/xml/sax/DTDHandler;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.Parser",
+    "parse(Lorg/xml/sax/InputSource;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#parse(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.SAXParser",
+    "getXMLReader()Lorg/xml/sax/XMLReader;"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.XMLReader",
+    "setContentHandler(Lorg/xml/sax/ContentHandler;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.XMLReader",
+    "setEntityResolver(Lorg/xml/sax/EntityResolver;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.XMLReader",
+    "setErrorHandler(Lorg/xml/sax/ErrorHandler;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.XMLReader",
+    "setDTDHandler(Lorg/xml/sax/DTDHandler;)V"
+   ],
+   [
+    "invokeinterface",
+    "org.xml.sax.XMLReader",
+    "parse(Lorg/xml/sax/InputSource;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParser#reset()V": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getName()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#<init>()V": [
+   [
+    "invokespecial",
+    "java.lang.Object",
+    "<init>()V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#getSchema()Ljavax/xml/validation/Schema;": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#isNamespaceAware()Z": [],
+  "javax.xml.parsers.SAXParserFactory#isValidating()Z": [],
+  "javax.xml.parsers.SAXParserFactory#isXIncludeAware()Z": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#newInstance()Ljavax/xml/parsers/SAXParserFactory;": [
+   [
+    "invokestatic",
+    "javax.xml.parsers.FactoryFinder",
+    "find(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#newInstance(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljavax/xml/parsers/SAXParserFactory;": [
+   [
+    "invokestatic",
+    "javax.xml.parsers.FactoryFinder",
+    "newInstance(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#setNamespaceAware(Z)V": [],
+  "javax.xml.parsers.SAXParserFactory#setSchema(Ljavax/xml/validation/Schema;)V": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.SAXParserFactory#setValidating(Z)V": [],
+  "javax.xml.parsers.SAXParserFactory#setXIncludeAware(Z)V": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/Object;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#<init>()V": [
+   [
+    "invokespecial",
+    "java.lang.Object",
+    "<init>()V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#getSchema()Ljavax/xml/validation/Schema;": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#isXIncludeAware()Z": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#parse(Ljava/io/File;)Lorg/w3c/dom/Document;": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "java.io.File",
+    "toURI()Ljava/net/URI;"
+   ],
+   [
+    "invokevirtual",
+    "java.net.URI",
+    "toASCIIString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.DocumentBuilder",
+    "parse(Lorg/xml/sax/InputSource;)Lorg/w3c/dom/Document;"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#parse(Ljava/io/InputStream;)Lorg/w3c/dom/Document;": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/io/InputStream;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.DocumentBuilder",
+    "parse(Lorg/xml/sax/InputSource;)Lorg/w3c/dom/Document;"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#parse(Ljava/io/InputStream;Ljava/lang/String;)Lorg/w3c/dom/Document;": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/io/InputStream;)V"
+   ],
+   [
+    "invokevirtual",
+    "org.xml.sax.InputSource",
+    "setSystemId(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.DocumentBuilder",
+    "parse(Lorg/xml/sax/InputSource;)Lorg/w3c/dom/Document;"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#parse(Ljava/lang/String;)Lorg/w3c/dom/Document;": [
+   [
+    "invokespecial",
+    "java.lang.IllegalArgumentException",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokespecial",
+    "org.xml.sax.InputSource",
+    "<init>(Ljava/lang/String;)V"
+   ],
+   [
+    "invokevirtual",
+    "javax.xml.parsers.DocumentBuilder",
+    "parse(Lorg/xml/sax/InputSource;)Lorg/w3c/dom/Document;"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilder#reset()V": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getName()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#<init>()V": [
+   [
+    "invokespecial",
+    "java.lang.Object",
+    "<init>()V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#getSchema()Ljavax/xml/validation/Schema;": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#isCoalescing()Z": [],
+  "javax.xml.parsers.DocumentBuilderFactory#isExpandEntityReferences()Z": [],
+  "javax.xml.parsers.DocumentBuilderFactory#isIgnoringComments()Z": [],
+  "javax.xml.parsers.DocumentBuilderFactory#isIgnoringElementContentWhitespace()Z": [],
+  "javax.xml.parsers.DocumentBuilderFactory#isNamespaceAware()Z": [],
+  "javax.xml.parsers.DocumentBuilderFactory#isValidating()Z": [],
+  "javax.xml.parsers.DocumentBuilderFactory#isXIncludeAware()Z": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#newInstance()Ljavax/xml/parsers/DocumentBuilderFactory;": [
+   [
+    "invokestatic",
+    "javax.xml.parsers.FactoryFinder",
+    "find(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#newInstance(Ljava/lang/String;Ljava/lang/ClassLoader;)Ljavax/xml/parsers/DocumentBuilderFactory;": [
+   [
+    "invokestatic",
+    "javax.xml.parsers.FactoryFinder",
+    "newInstance(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#setCoalescing(Z)V": [],
+  "javax.xml.parsers.DocumentBuilderFactory#setExpandEntityReferences(Z)V": [],
+  "javax.xml.parsers.DocumentBuilderFactory#setIgnoringComments(Z)V": [],
+  "javax.xml.parsers.DocumentBuilderFactory#setIgnoringElementContentWhitespace(Z)V": [],
+  "javax.xml.parsers.DocumentBuilderFactory#setNamespaceAware(Z)V": [],
+  "javax.xml.parsers.DocumentBuilderFactory#setSchema(Ljavax/xml/validation/Schema;)V": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationTitle()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Class",
+    "getPackage()Ljava/lang/Package;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Package",
+    "getSpecificationVersion()Ljava/lang/String;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ],
+  "javax.xml.parsers.DocumentBuilderFactory#setValidating(Z)V": [],
+  "javax.xml.parsers.DocumentBuilderFactory#setXIncludeAware(Z)V": [
+   [
+    "invokespecial",
+    "java.lang.StringBuilder",
+    "<init>()V"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/String;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.Object",
+    "getClass()Ljava/lang/Class;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "append(Ljava/lang/Object;)Ljava/lang/StringBuilder;"
+   ],
+   [
+    "invokevirtual",
+    "java.lang.StringBuilder",
+    "toString()Ljava/lang/String;"
+   ],
+   [
+    "invokespecial",
+    "java.lang.UnsupportedOperationException",
+    "<init>(Ljava/lang/String;)V"
+   ]
+  ]
+ }
+}

@@ -26,27 +26,27 @@
     },
     {
       "name": "slice: a class newly instantiated does not pick up earlier virtual calls",
-      "file": "scripts/joda-slice.ts",
+      "file": "scripts/lib/rta.ts",
       "from": "    for (const v of virtualCalls) dispatch(v.cls, v.sig, c);",
       "to": ""
     },
     {
       "name": "slice: static initializers never reached",
-      "file": "scripts/joda-slice.ts",
+      "file": "scripts/lib/rta.ts",
       "from": "      if (method(x, \"<clinit>()V\")) reach(x, \"<clinit>()V\");",
       "to": ""
     },
     {
       "name": "slice: superclass initializers not run",
-      "file": "scripts/joda-slice.ts",
+      "file": "scripts/lib/rta.ts",
       "from": "    for (let x: string | null = c; x !== null && info.has(x); x = info.get(x)!.superName) {\n      if (initialized.has(x)) continue;",
       "to": "    for (let x: string | null = c; x !== null && info.has(x); x = null) {\n      if (initialized.has(x)) continue;"
     },
     {
       "name": "slice: invokespecial (constructors, super calls) not followed",
-      "file": "scripts/joda-slice.ts",
-      "from": "        if (r === null) throw new Error(`${c}#${s}: no method for invokespecial ${owner}.${ms}`);\n        reach(r, ms);",
-      "to": "        if (r === null) throw new Error(`${c}#${s}: no method for invokespecial ${owner}.${ms}`);"
+      "file": "scripts/lib/rta.ts",
+      "from": "      if (r === null) throw new Error(`${c}#${s}: no method for invokespecial ${owner}.${ms}`);\n      reach(r, ms);",
+      "to": "      if (r === null) throw new Error(`${c}#${s}: no method for invokespecial ${owner}.${ms}`);"
     },
     {
       "name": "slice: supertypes not added",
@@ -62,14 +62,14 @@
     },
     {
       "name": "slice: JDK-declared dispatch and the JDK callbacks both dropped",
-      "file": "scripts/joda-slice.ts",
-      "from": "        if (op === OP.invokevirtual || op === OP.invokeinterface) virtual(dots(ref.owner.replace(/^\\[.*/, \"java/lang/Object\")), ref.name + ref.descriptor);\n        for (const [re, cbs] of CALLBACKS) if (re.test(ref.owner)) for (const [d, cs] of cbs) virtual(d, cs);\n",
-      "to": ""
+      "file": "scripts/lib/rta.ts",
+      "from": "      if (op === OP.invokevirtual || op === OP.invokeinterface) virtual(owner, ms);\n      else if (`${owner}#${ms}` in bodies) reach(owner, ms);\n      for (const [re, cbs] of o.callbacks) if (re.test(ownerSlash)) for (const [d, cs] of cbs) virtual(d, cs);\n",
+      "to": "      if (op !== OP.invokevirtual && op !== OP.invokeinterface && `${owner}#${ms}` in bodies) reach(owner, ms);\n"
     },
     {
       "name": "slice: the JDK callbacks dropped",
-      "file": "scripts/joda-slice.ts",
-      "from": "        for (const [re, cbs] of CALLBACKS) if (re.test(ref.owner)) for (const [d, cs] of cbs) virtual(d, cs);\n",
+      "file": "scripts/lib/rta.ts",
+      "from": "      for (const [re, cbs] of o.callbacks) if (re.test(ownerSlash)) for (const [d, cs] of cbs) virtual(d, cs);\n",
       "to": ""
     },
     {
@@ -80,15 +80,15 @@
     },
     {
       "name": "per-class JDK references not recorded",
-      "file": "scripts/joda-slice.ts",
-      "from": "        classJdkRefs.get(c)!.add(k);\n",
+      "file": "scripts/lib/rta.ts",
+      "from": "        classJdkRefs.get(c)!.add(key);\n",
       "to": ""
     },
     {
       "name": "member owners not dependencies",
-      "file": "scripts/joda-slice.ts",
-      "from": "      dep(c, owner);\n",
-      "to": ""
+      "file": "scripts/lib/rta.ts",
+      "from": "    const owner = dots(ownerSlash);\n    dep(c, owner);\n",
+      "to": "    const owner = dots(ownerSlash);\n"
     },
     {
       "name": "Tarjan: lowlink not propagated from a child",
@@ -128,19 +128,19 @@
     },
     {
       "name": "decoder: ldc operand read as two bytes",
-      "reason": "The ldc operand is only used by the Class.forName rule in scripts/joda-slice.ts, which this jar never triggers (see that entry); the instruction's length is unaffected, so decoding stays aligned and the slice is byte-identical. Planted and seen to pass."
+      "reason": "The ldc operand is only used by the Class.forName rule (scripts/lib/rta.ts), which this jar never triggers (see that entry); the instruction's length is unaffected, so decoding stays aligned and the slice is byte-identical. Planted and seen to pass. Since #87 the rule is in scripts/lib/rta.ts, shared with the Xerces slice, where the mutant is not equivalent: it is a plant in scripts/plants-xerces-slice.mjs, caught."
     },
     {
       "name": "slice: virtual calls declared on JDK types not dispatched into Joda",
-      "reason": "Every Joda override such a call reaches (equals, hashCode, toString, compareTo) is also reached by a call Joda declares on its own types or by the modelled JDK callbacks: the slice is byte-identical without the rule. Dropped together with the callbacks, the slice changes and the check fails (plant \"JDK-declared dispatch and the JDK callbacks both dropped\"). Planted and seen to pass."
+      "reason": "Every Joda override such a call reaches (equals, hashCode, toString, compareTo) is also reached by a call Joda declares on its own types or by the modelled JDK callbacks: the slice is byte-identical without the rule. Dropped together with the callbacks, the slice changes and the check fails (plant \"JDK-declared dispatch and the JDK callbacks both dropped\"). Planted and seen to pass. Since #87 the rule is in scripts/lib/rta.ts, shared with the Xerces slice, where the mutant is not equivalent: it is a plant in scripts/plants-xerces-slice.mjs, caught."
     },
     {
       "name": "slice: Class.forName constants ignored",
-      "reason": "The eight String constants in reached and unreached Joda code that name org.joda are two system-property names (org.joda.time.DateTimeZone.Provider, .NameProvider), the CachedDateTimeZone.size property name, and five Java 1.4 class literals of interfaces (ReadableDuration, ReadableInstant, ReadableInterval, ReadablePartial, ReadablePeriod), which have no code to reach. The slice is byte-identical without the rule. It stays because a class literal of a concrete class would need it. Planted and seen to pass."
+      "reason": "The eight String constants in reached and unreached Joda code that name org.joda are two system-property names (org.joda.time.DateTimeZone.Provider, .NameProvider), the CachedDateTimeZone.size property name, and five Java 1.4 class literals of interfaces (ReadableDuration, ReadableInstant, ReadableInterval, ReadablePartial, ReadablePeriod), which have no code to reach. The slice is byte-identical without the rule. It stays because a class literal of a concrete class would need it. Planted and seen to pass. Since #87 the rule is in scripts/lib/rta.ts, shared with the Xerces slice, where the mutant is not equivalent: it is a plant in scripts/plants-xerces-slice.mjs, caught."
     },
     {
       "name": "slice: the exception-message callback dropped",
-      "reason": "No Joda exception class in the slice overrides getMessage (IllegalFieldValueException builds its message in the constructor), so the seeded call reaches nothing: the slice is byte-identical. It stays so that an override would be reached. Planted and seen to pass."
+      "reason": "No Joda exception class in the slice overrides getMessage (IllegalFieldValueException builds its message in the constructor), so the seeded call reaches nothing: the slice is byte-identical. It stays so that an override would be reached. Planted and seen to pass. Since #87 the rule is in scripts/lib/rta.ts as rootVirtuals; it is equivalent on the Xerces slice too (scripts/plants-xerces-slice.mjs)."
     },
     {
       "name": "superclass not a dependency",
