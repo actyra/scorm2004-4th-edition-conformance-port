@@ -275,6 +275,29 @@ function dedupeMemberKeys(members: LedgerMember[]): LedgerMember[] {
   });
 }
 
+/**
+ * The applet classes a page's markup names, as binary names: <object classid="java:...">, <param name="code">
+ * and <applet code>. The ledger makes them entry points of the page's tests; test/page-host-applets.test.ts
+ * requires the page host to import every one the port has translated.
+ */
+export function appletsNamedIn(text: string): string[] {
+  const out: string[] = [];
+  for (const a of text.matchAll(/\bclassid\s*=\s*["']java:([^"']+?)\.class["']/gi)) out.push(a[1].replaceAll("/", "."));
+  for (const a of text.matchAll(/<param\b[^>]*\bname\s*=\s*["']code["'][^>]*\bvalue\s*=\s*["']([^"']+?)(?:\.class)?["']/gi)) out.push(a[1].replaceAll("/", "."));
+  for (const a of text.matchAll(/<applet\b[^>]*\bcode\s*=\s*["']([^"']+?)(?:\.class)?["']/gi)) out.push(a[1].replaceAll("/", "."));
+  return out;
+}
+
+/** Every applet class the suite's pages name (appletsNamedIn over each page under TestSuite/), sorted. */
+export function pageAppletClasses(): string[] {
+  const all = new Set<string>();
+  for (const abs of walk(join(SUITE, "TestSuite"))) {
+    if (!/\.html?$/i.test(abs)) continue;
+    for (const c of appletsNamedIn(new TextDecoder("latin1").decode(readFileSync(abs)))) all.add(c);
+  }
+  return [...all].sort();
+}
+
 /** The applet classes the pages of each test name (filled by webUnits, read by assignJavaTests). */
 const appletEntries = new Map<TestId, Set<string>>();
 
@@ -307,9 +330,7 @@ function webUnits(): LedgerUnit[] {
         if (/^[a-z][a-z0-9+.-]*:/i.test(f[1])) continue; // about:blank, http:, ...
         addTo(frames, rel, posix.normalize(posix.join(posix.dirname(rel), f[1].replaceAll("\\", "/"))));
       }
-      for (const a of text.matchAll(/\bclassid\s*=\s*["']java:([^"']+?)\.class["']/gi)) addTo(applets, rel, a[1].replaceAll("/", "."));
-      for (const a of text.matchAll(/<param\b[^>]*\bname\s*=\s*["']code["'][^>]*\bvalue\s*=\s*["']([^"']+?)(?:\.class)?["']/gi)) addTo(applets, rel, a[1].replaceAll("/", "."));
-      for (const a of text.matchAll(/<applet\b[^>]*\bcode\s*=\s*["']([^"']+?)(?:\.class)?["']/gi)) addTo(applets, rel, a[1].replaceAll("/", "."));
+      for (const c of appletsNamedIn(text)) addTo(applets, rel, c);
     }
     const errors: string[] = [];
     const members = isXsl ? xslMembers(text) : dedupeMemberKeys(jsMembersOfFile(rel, text, errors));

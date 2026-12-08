@@ -141,12 +141,25 @@ window with D6's conversions in the other direction (a Java `String` becomes a J
 - **Environment**: `setHostExec` answers `cmd.exe /c echo %SCORM4ED_TS10ST_HOME%` with
   `C:\ADL\SCORM_2004_4th_Ed_TS_V1.0_ST` and any other `%NAME%` with `%NAME%` unchanged, as `cmd` echoes a
   variable that is not set (the folder under the readme's recommended root, `C:\ADL`; CTS_Readme/installInstructions.html), and `os.name` is `Windows XP` (the readme supports Windows XP SP3 and Vista SP1).
+- **The machine's other properties** (web/host/jvm.ts `HOST_PROPERTIES`, decided 2026-12-08 without asking,
+  for review): `sun.os.patch.level` is `Service Pack 3` and `java.version` is `1.6.0_07`, the newest machine
+  the readme supports (Java 5.0 u10+ or Java 6 u1-7) and the port's reference profile (Java 6). The log's
+  environment lines then read "Operating  System: Windows XP - SP 3" and "Java Run-Time Environment:
+  1.6.0_07", both as supported (SupportVerifier, LogManagerInterfaceApplet.writeEnvInfo; test/page-host-
+  jvm.test.ts). `user.dir` is the suite's home. `swing.systemlaf` is unset, so the system look is the Windows
+  one, which the port accepts and draws nothing for.
 - **Leaving the browser**: a file the applet writes, and a log the user saves, can be downloaded. The worker
   also serves the disk under `<site>/disk/C/...`, so the log folders' HTML opens in the browser as it opened
   from the disk.
 - **Swing dialogs**: `LogManagerInterfaceApplet.saveLog` opens a `JFileChooser` save dialog
   (`UIManager.setLookAndFeel` first). That dialog is the JRE's, not ADL's, so it is a host divergence (H2):
   `showSaveDialog` answers APPROVE with the suggested name and the file is downloaded under that name.
+  The contract (src/java/swing.ts `setHostSaveDialog`, #67): the host decides the option and, for an
+  approve, the folder and a plain file name; the port applies them as Swing's approve does. The page host
+  approves the offered name in `C:\Downloads` on the disk, and a file closed in that folder is handed to the
+  browser as a download (web/host/jvm.ts, #68). An offered name that is not a plain file name (the empty one
+  `saveLogContentIE` makes of null) is cancelled, as Swing's approve does nothing without a name. ADL appends
+  ".htm" itself, so Log.htm's `TestLog_<m>_<d>_<h><mm>` arrives as `TestLog_<m>_<d>_<h><mm>.htm`.
 
 ### D9. The SCO under test is the file the tester picks, served from the disk. FOR REVIEW
 
@@ -168,6 +181,13 @@ resolve. That control is on the port's page, not ADL's.
 ADL's pages call `alert()` and `confirm()` (BrowserDetect.js, SCORTEInstructions.htm, the three `*_UI.htm`
 pages). They run unchanged (D1). The global rule against `alert()`/`confirm()` governs code Actyra writes; the
 host adds no dialog of its own.
+
+ADL's Java code also shows Swing message boxes (org.adl.util.MessageBox, through
+`JOptionPane.showMessageDialog`). Those are the JRE's windows, so the host draws them (H6): a box over the
+JVM's page with the title, the kind (Error, Information, Warning, Question), the message and OK, built as
+DOM elements (no `alert()`). The applet does not wait for OK. A severe box then calls `System.exit`, which
+ends the JVM (H7). No page path reaches a message box today (SupportVerifier.verifyEnvironmentVariable,
+the one ported caller, is not called from an applet); LmsLogger and LMSTestApplet will.
 
 ## 3. Proof
 
@@ -197,9 +217,10 @@ host adds no dialog of its own.
    (`test/page-host-jvm.test.ts`), where the order is forced: without the `logInterface` wait the driver's
    `start()` spins forever (the test is killed); without the parse wait both tests fail.
 
-   Not yet the full host, and marked SPIKE in the code: the log applet is a stand-in that answers empty
-   strings; arguments and results pass unconverted (D6), with a Java `long` given as a number; the disk is
-   in memory only, with the suite's home as the working directory.
+   Not yet the full host: arguments and results pass unconverted (D6), with a Java `long` given as a
+   number; the disk is in memory only, with the suite's home as the working directory. The spike's log
+   applet stand-in, which answered empty strings, was replaced by the port's LogManagerInterfaceApplet in
+   #68, and the check now also asserts the log's titles and a save reaching the browser as a download.
 2. **End to end, SCO test**: a scripted tester runs a test SCO through the live site, and every log line
    the page shows, the Summary and Detailed logs on the disk, and the API results the SCO sees are compared
    with a recording of the original running in Edge IE mode with the Java 8 plug-in (design section 5.4,
@@ -211,7 +232,9 @@ host adds no dialog of its own.
 
 1. Spike (this note's section 3.1).
 2. `SupportVerifier` and `LogManagerInterfaceApplet` (the log window, now in test:sco and test:cp after #62),
-   with oracle goldens and plants as before.
+   with oracle goldens and plants as before. Done: #66 and #67 (the classes), #68 (the page host makes the
+   real log applet; the message box, exit and save seams; the machine's properties; a check that the host
+   imports every translated applet a page names).
 3. The host: worker, JVM, binding, conversions, JSObject, disk, environment, downloads.
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle.
@@ -226,3 +249,5 @@ host adds no dialog of its own.
 | H3 | A `file:` navigation the browser refuses is completed by the host from the disk (D9) | Pages served over http may not load `file:` URLs |
 | H4 | One `<script>` tag in each delivered page (D3); two in a window's page (the bundle, then the host script) | The only way to give an unchanged page its applets before its scripts run |
 | H5 | A bound applet element gets an inline `display`, `width` and `height`, and its document an adopted style sheet hiding the element's children | The plug-in drew a 0 by 0 applet and no fallback; a browser without it draws the fallback text |
+| H6 | A Swing message box is a box the host draws over the JVM's page, and the applet carries on without waiting for OK (D10) | The JRE's window has no browser equivalent, and the port's thread cannot block in a page |
+| H7 | `System.exit` stops and destroys the JVM's applets and refuses any later one; the pages stay open | The plug-in's JVM ended with the browser's Java; a page cannot end its own browser |
