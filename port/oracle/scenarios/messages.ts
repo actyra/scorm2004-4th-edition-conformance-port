@@ -21,7 +21,9 @@ export interface Step {
   set?: string;
   value?: unknown;
   vector?: unknown[];
+  hashtable?: [string, unknown][];
   field?: string;
+  canon?: "commaParts";
   method?: string;
   desc?: string;
   args?: unknown[];

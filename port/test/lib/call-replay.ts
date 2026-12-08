@@ -15,7 +15,7 @@ import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut } from "../../src/java/system.ts";
 import { Logger } from "../../src/java/logging.ts";
 import type { LogRecord } from "../../src/java/logging.ts";
-import type { Enumeration } from "../../src/java/Hashtable.ts";
+import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
 import { classForName, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
@@ -28,7 +28,9 @@ export interface Step {
   set?: string;
   value?: unknown;
   vector?: unknown[];
+  hashtable?: [string, unknown][];
   field?: string;
+  canon?: "commaParts";
   method?: string;
   desc?: string;
   args?: unknown[];
@@ -122,7 +124,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
       const names: (string | undefined)[] = [s.call, s.get, s.set];
-      for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.value !== undefined ? [s.value] : [])]) {
+      for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
       return names.some((n) => n !== undefined && unset.has(n));
@@ -155,6 +157,13 @@ export function replay(scenario: Scenario): StepRecord[] {
           for (const x of s.vector) vec.add(arg(x));
           if (s.as !== undefined) refs[s.as] = vec;
           return { ret: { vector: vec.size() } };
+        } else if (s.hashtable !== undefined) {
+          // A java.util.Hashtable of default capacity, the pairs put in order; recorded by its size, as the
+          // oracle does. The oracle refuses number and null values, so a scenario's values are strings or refs.
+          const ht = new JavaHashtable<string | null, unknown>();
+          for (const [k, x] of s.hashtable) ht.put(k, arg(x));
+          if (s.as !== undefined) refs[s.as] = ht;
+          return { ret: { hashtable: ht.size() } };
         } else if (s.get !== undefined || s.set !== undefined) {
           const name0 = (s.get ?? s.set)!;
           const holder = (refs[name0] ?? cls(name0)) as Record<string, unknown>;
@@ -191,6 +200,8 @@ export function replay(scenario: Scenario): StepRecord[] {
         }
         if (s.as !== undefined) refs[s.as] = v;
         rec.ret = record(v, retDesc);
+        // As the oracle does (call-oracle.js header): order-free comparison of an unseeded shuffle.
+        if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
       } catch (e) {
         const j = asJava(e);
         if (j === null) throw e;

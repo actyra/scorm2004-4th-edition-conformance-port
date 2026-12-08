@@ -11,9 +11,16 @@
  *   { get: "x" | "<class>", field: "mValue" }   read a field (declared on the class or a superclass)
  *   { set: "x" | "<class>", field: "mValue", value: ... }   assign a field, as ADL code assigns public
  *        fields directly (DMDelimiter.mValue); recorded as ret null
+ * Any step may carry canon: "commaParts": a string result is recorded as {"parts": [...]}, its
+ *   comma-separated parts sorted, on both sides. For output whose order comes from an unseeded
+ *   java.util.Random (Children.getValue with randomize on): the parts and their count are compared,
+ *   the order is not (translation-conventions.md section 6).
  *   { vector: [...], as: "v" }   a new java.util.Vector holding the given values (strings, booleans,
  *        null, refs; a number has no parameter type to box it by, and is refused); recorded as {"vector": size}, since its toString would print
  *        the identity hashes of its elements
+ *   { hashtable: [["key", value], ...], as: "h" }   a new java.util.Hashtable (default capacity), the pairs
+ *        put in order; keys are strings, values strings or refs (no numbers or null: Hashtable refuses
+ *        null, and a number has no type to box it by); recorded as {"hashtable": size}
  * A step whose "as" ref was not set because the step threw leaves that ref unset; any later step that uses
  * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
  * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
@@ -125,6 +132,7 @@ function stepDescriptor(s, refs) {
   if (s.new !== undefined) return "L" + s.new.replace(/\./g, "/") + ";";
   if (s.set !== undefined) return "V";
   if (s.vector !== undefined) return "Ljava/util/Vector;";
+  if (s.hashtable !== undefined) return "Ljava/util/Hashtable;";
   if (s.get !== undefined) {
     var holder = refs[s.get];
     return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
@@ -211,6 +219,17 @@ function step(s, refs) {
     }
     return vec;
   }
+  if (s.hashtable !== undefined) {
+    // String keys, String or ref values, put in the order given (put returns the old value, not recorded).
+    var ht = new (Java.type("java.util.Hashtable"))();
+    s.hashtable.forEach(function (kv) {
+      if (typeof kv[0] !== "string") throw new Error("hashtable step: keys must be strings");
+      var hv = kv[1];
+      if (typeof hv === "number" || hv === null) throw new Error("hashtable step: values must be strings or refs");
+      ht.put(new JString(kv[0]), typeof hv === "string" ? new JString(hv) : refs[hv.ref]);
+    });
+    return ht;
+  }
   var target = s.call !== undefined ? refs[s.call] : null;
   // A call on a ref holding null is what Java code doing the same would get: a NullPointerException with
   // no message (Java 8 has no helpful NPE messages).
@@ -233,7 +252,8 @@ function step(s, refs) {
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
   var names = [s.call, s.get, s.set];
-  (s.args || []).concat(s.vector || [], s.value !== undefined ? [s.value] : []).forEach(function (a) {
+  var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
+  (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);
   });
   return names.some(function (n) { return n !== undefined && unset[n] === true; });
@@ -261,7 +281,8 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.vector !== undefined ? { vector: v.size() } : retTyped(v, desc);
+      rec.ret = s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : retTyped(v, desc);
+      if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;

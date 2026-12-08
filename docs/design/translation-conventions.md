@@ -19,7 +19,10 @@ Vineflower's (`port/decompiled/vineflower/`) is read beside it, method by method
 about control flow, neither is taken on trust: `javap -c -p` on the class in `legacy/` decides, and the
 translation says so at the site with the bytecode offsets. CFR has been seen to drop a `goto`
 (`RequestToken(String, boolean)`, offset 39, which let a `{` token fall through to `parseInt`) and to
-leave out `catch (X e) { throw e; }` handlers.
+leave out `catch (X e) { throw e; }` handlers. In `SCORM_2004_NAV_DMElement.validate` CFR declares the
+delimiter index without a value and assigns it only inside the `mDelimiters != null` branch, which Java
+would not compile; the class file stores 0 first (offsets 4-5, `iconst_0 istore 4`, before the `ifnull`
+at 14), as Vineflower writes it, and the translation follows Vineflower there and in `equals`.
 
 Two checks stand behind this, and they find different things:
 
@@ -185,6 +188,10 @@ the first one is met.
 | C3 | `RequestToken.getDelimiterIndex/Value/ValueAt/At` and `DMRequest.showDotNotation`: `(RequestDelimiter)` on an element of `mDelimiters` (directly, or through `getDelimiters()`) | `mDelimiters` is private and filled only in `parseDelimiters` with `new RequestDelimiter(...)`. `getDelimiters()` hands the Vector out; its only callers in the eight ADL jars are `DMRequest.showDotNotation`'s two loops, which read it. The other nine jars in `lib/` are third-party and hold no ADL class. |
 | C4 | `DMRequest.getCurToken/getNextToken/getToken/showDotNotation`: `(RequestToken) this.mTokens.elementAt(i)` | `mTokens` is private and filled only in `parseElement` and `parseValue` with `new RequestToken(...)`. |
 | C5 | `APIErrorManager.getCurrentErrorCode/getErrorDescription/getErrorDiagnostic/isValidErrorCode`: `(String)` on a value of `mErrorCodes`, `mErrorMessages` or `mErrorDiagnostics`, `(Integer)` on a value of `mAbstErrors` | The four Hashtables are private and filled only in the constructor, by literal `put(new Integer(..), new String(..))` and `put(new String(..), new Integer(..))` statements; no other method writes them. |
+| C6 | `DMElement` and its subclasses: `(String)` on `mChildrenBindings`, `(DMElement)` on `mChildren` values and `mRecords`, `(DMDelimiter)` on `mDelimiters` | The four collections are protected, and every write is in cmidatamodel: the five `DMElement` subclasses' constructors and `processRequest` (bindings from descriptors, `new DMDelimiter(...)`, new elements) and `DMElement.putChild(String, DMElement)`. |
+| C7 | `Children.equals/getValue`: `(String) mChildrenList.elementAt(i)` | `mChildrenList` is private and set only from the constructor's Vector; the only callers, `SCORM_2004_DMElement` and `SCORM_2004_NAV_DMElement.processRequest`, pass their `mChildrenBindings` (C6). |
+| C8 | `SCORM_2004_NAV_DMElement`: `(DMElementDescriptor)` on a descriptor's `mChildren`, `(DMDelimiterDescriptor)` on its `mDelimiters`, `(String)` on its `mDependentOn` | The descriptor Vectors are filled only by the data models' constructors (`SCORM_2004_DM`, `SCORM_2004_NAV_DM`) and by `SCORM_2004_DMElement` for interactions, each with the one type. A scenario may build descriptors itself; it fills them with the same types. |
+| C9 | `SCORM_2004_NAV_DMElement.getValue`: `(ADLTOC)` on a value of `ADLValidRequests.mChoice` | No class in the Test Suite's jars writes `mChoice` or calls `SCORM_2004_NAV_DM.setValidRequests` (grep over `decompiled/cfr`: the only hits are the field, the setter and this cast); `ADLSequencer`, which fills it with `ADLTOC` values in the ADL run-time, is not in the suite. The cast is reached only when the embedding code supplies an `ADLValidRequests`; the scenarios fill `mChoice` with `ADLTOC` objects, the type the cast names. If an embedder can put another type there, this becomes a checking cast. |
 
 Where the Vector is typed (`JavaVector<RequestToken>`), the translation has no `as` at all; the site is
 listed all the same, since the Java cast is what the type stands in for.
@@ -251,7 +258,20 @@ on a ref that holds **null** records what Java code making the call would get: a
 without a message (Java 8 has no helpful NPE messages). Both rules are in `oracle/call-oracle.js` and
 `test/lib/call-replay.ts`, and `oracle/plants/datamodel.json` plants a break in each.
 
-Three gates stand behind every translated class, and a class is not done until all three pass:
+A `hashtable` step (`{ hashtable: [[key, value], ...], as: "h" }`) builds a `java.util.Hashtable` from
+String keys and String or ref values (a number has no type to box it by, and null is refused, as
+`put` refuses it). It is recorded as `{"hashtable": size}`, since `Hashtable.toString` prints the
+values' identity hashes. For the same reason no scenario records a Hashtable a method returns or a field
+holds: it reads it through the class's own lookups instead.
+
+**Canonical forms.** The one value compared in a normalized form is a value drawn from an unseeded
+`java.util.Random`: `Children.getValue` lists the children in a random order. A step marked
+`canon: "commaParts"` records a String return as its comma-separated parts, sorted, on both sides, so
+the comparison checks the set of children and not their order. The generator itself is checked against
+the JVM with fixed seeds (`random` and `randomAbsRem` in `oracle/jdk-cases.ts`); only the unseeded draw
+is order-free.
+
+Four gates stand behind every translated class, and a class is not done until all three pass:
 
 1. **Equivalence.** Its call scenarios replay equal to the golden records (`test/*.test.ts`).
 2. **Coverage.** `npm run check` requires 100% line, branch and function coverage of `src/org`. A
