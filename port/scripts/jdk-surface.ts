@@ -5,6 +5,7 @@
  *   npm run jdk-surface              writes ledger/jdk-surface.json (deterministic)
  *   npm run jdk-surface -- --check   exit 1 if ledger/jdk-surface.json is not what the jars give
  *   npm run jdk-surface -- --report  which untranslated classes can be handed out, and the shim worklist
+ *   npm run jdk-surface -- --near [n]  untranslated classes blocked only by unported JDK members, fewest first
  *
  * ledger/jdk-shims.json (written by hand) lists the references the port covers, each with how it is
  * ported and what shows it is right. test/jdk-surface.test.ts requires every reference of a translated
@@ -109,6 +110,33 @@ function report(s: Surface): void {
   }
 }
 
+/**
+ * --near [n]: which shims would free whole units. The untranslated units with no untranslated ADL
+ * dependency, fewest unported JDK references first (the first n, default 25), each with those references;
+ * then the units with one untranslated ADL dependency and at most two references. The same inputs as
+ * --report (ledger/jdk-surface.json, ledger/jdk-shims.json and the ledger).
+ */
+function near(s: Surface, limit: number): void {
+  const ledger = loadLedger();
+  const started = new Set(measure(ledger).unitsStarted.keys());
+  const shims = loadShims();
+  const unitById = new Map(ledger.units.map((u) => [u.id, u]));
+  const rows: { id: string; members: number; missing: string[]; deps: string[] }[] = [];
+  for (const [id, keys] of Object.entries(s.units)) {
+    if (started.has(id) || !unitById.has(id)) continue;
+    const u = unitById.get(id)!;
+    const missing = keys.filter((k) => !(k in shims));
+    const deps = (u.references ?? []).filter((r) => r.startsWith("org.adl.") && !started.has(`java:${r}`) && unitById.has(`java:${r}`));
+    rows.push({ id: id.slice(5), members: u.members.length, missing, deps });
+  }
+  const free = rows.filter((r) => r.deps.length === 0).sort((a, b) => a.missing.length - b.missing.length || (a.id < b.id ? -1 : 1));
+  console.log(`untranslated units with no untranslated ADL dependency: ${free.length}; by unported JDK references (first ${limit}):`);
+  for (const r of free.slice(0, limit)) console.log(`${r.missing.length}  ${r.id} (${r.members} members)${r.missing.map((m) => "\n     " + m).join("")}`);
+  const oneDep = rows.filter((r) => r.deps.length === 1 && r.missing.length <= 2).sort((a, b) => (a.id < b.id ? -1 : 1));
+  console.log(`\nunits with one untranslated ADL dependency and at most 2 unported references: ${oneDep.length}`);
+  for (const r of oneDep) console.log(`  ${r.id} (${r.members} members) needs ${r.deps[0]}${r.missing.length > 0 ? "; " + r.missing.join(", ") : ""}`);
+}
+
 if (process.argv[1]?.endsWith("jdk-surface.ts")) {
   const s = buildSurface();
   const text = serializeSurface(s);
@@ -121,6 +149,9 @@ if (process.argv[1]?.endsWith("jdk-surface.ts")) {
     console.log(`ledger/jdk-surface.json is current (${Object.keys(s.refs).length} references)`);
   } else if (process.argv.includes("--report")) {
     report(s);
+  } else if (process.argv.includes("--near")) {
+    const n = Number(process.argv[process.argv.indexOf("--near") + 1]);
+    near(s, Number.isInteger(n) && n > 0 ? n : 25);
   } else {
     writeFileSync(SURFACE_PATH, text);
     const cats = Object.values(s.refs).reduce<Record<string, number>>((a, r) => ((a[r.category] = (a[r.category] ?? 0) + 1), a), {});

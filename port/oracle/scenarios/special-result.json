@@ -1,0 +1,337 @@
+[
+ {
+  "name": "the constructor and the inherited fields",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.rte.lms.util.SpecialResult",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "get": "r",
+    "field": "mValue"
+   },
+   {
+    "get": "r",
+    "field": "mErrorCode"
+   },
+   {
+    "get": "r",
+    "field": "mType"
+   },
+   {
+    "get": "r",
+    "field": "mIndex"
+   },
+   {
+    "get": "r",
+    "field": "mObjs"
+   },
+   {
+    "call": "r",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "names added, read back and looked up",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.rte.lms.util.SpecialResult",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.core.lesson_status"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "cmi.core.score.raw"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "cmi.core.lesson_status"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "CMI.CORE.LESSON_STATUS"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "cmi.core.score.raw"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "cmi.core.score"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "get": "r",
+    "field": "mObjs"
+   },
+   {
+    "new": "org.adl.testsuite.rte.lms.util.SpecialResult",
+    "desc": "()V",
+    "args": [],
+    "as": "r2"
+   },
+   {
+    "call": "r2",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "x"
+    ]
+   },
+   {
+    "call": "r2",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "something that is not a String in the list",
+  "archive": "lms",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.rte.lms.util.SpecialResult",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "first"
+    ]
+   },
+   {
+    "get": "r",
+    "field": "mObjs",
+    "as": "list"
+   },
+   {
+    "addTo": "list",
+    "value": {
+     "ref": "r"
+    }
+   },
+   {
+    "call": "r",
+    "method": "addObj",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "last"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getObj",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "last"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "missing"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "contains",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   }
+  ]
+ }
+]

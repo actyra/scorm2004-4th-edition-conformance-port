@@ -1,0 +1,65 @@
+{
+  "plants": [
+    {
+      "name": "new: Result's fields not set",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    super.init$();\n    this.mObjs",
+      "to": "    this.mObjs"
+    },
+    {
+      "name": "new: no list",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    this.mObjs = JavaArrayList.new$<unknown>();",
+      "to": "    this.mObjs = null;"
+    },
+    {
+      "name": "count: always 0",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    return deref(this.mObjs).size();",
+      "to": "    return 0;"
+    },
+    {
+      "name": "add: a null name dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    deref(this.mObjs).add(string);",
+      "to": "    if (string !== null) deref(this.mObjs).add(string);"
+    },
+    {
+      "name": "add: added twice",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    deref(this.mObjs).add(string);",
+      "to": "    deref(this.mObjs).add(string);\n    deref(this.mObjs).add(string);"
+    },
+    {
+      "name": "get: no cast",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    return javaCheckCast(deref(this.mObjs).get(n), isString, \"java.lang.String\");",
+      "to": "    return deref(this.mObjs).get(n) as string;"
+    },
+    {
+      "name": "get: the cast names another class",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "isString, \"java.lang.String\");",
+      "to": "isString, \"java.lang.Object\");"
+    },
+    {
+      "name": "get: the next element",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "deref(this.mObjs).get(n)",
+      "to": "deref(this.mObjs).get(n + 1)"
+    },
+    {
+      "name": "contains: always false",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    return deref(this.mObjs).contains(string);",
+      "to": "    return false;"
+    },
+    {
+      "name": "contains: null never found",
+      "file": "src/org/adl/testsuite/rte/lms/util/SpecialResult.ts",
+      "from": "    return deref(this.mObjs).contains(string);",
+      "to": "    return string !== null && deref(this.mObjs).contains(string);"
+    }
+  ],
+  "equivalent": []
+}

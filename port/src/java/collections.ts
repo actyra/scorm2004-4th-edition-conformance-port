@@ -7,7 +7,7 @@
 import { javaEquals, javaObjectHashCode, javaStringValueOf, throwJava } from "./runtime.ts";
 import { registerClass } from "./classes.ts";
 
-/** java.util.LinkedList: add, removeFirst, size, toString, iterator. */
+/** java.util.LinkedList: add, removeFirst, get, size, toString, iterator. */
 export class JavaLinkedList<T> {
   static readonly $javaName: string = "java.util.LinkedList";
   static new$(): JavaLinkedList<unknown> {
@@ -29,6 +29,16 @@ export class JavaLinkedList<T> {
     if (this.items.length === 0) throwJava("NoSuchElementException");
     this.modCount++;
     return this.items.shift() as T;
+  }
+  /**
+   * get(int): checkElementIndex first, so every index outside 0 .. size() - 1, a negative one included, is
+   * IndexOutOfBoundsException "Index: i, Size: n" (ArrayList's negative index fails in its array instead);
+   * then the node's item. Not a structural change. CurrentDetailedLog reads its message list by it.
+   */
+  get(index: number): T {
+    const size = this.items.length;
+    if (index < 0 || index >= size) throwJava("IndexOutOfBoundsException", `Index: ${index}, Size: ${size}`);
+    return this.items[index];
   }
   /**
    * AbstractCollection.toString(): "[" and each element's String.valueOf, ", " between, "]"; the list itself
@@ -400,6 +410,16 @@ export class JavaArrayList<T> {
    */
   toString(): string {
     return "[" + this.items.map((e) => ((e as unknown) === this ? "(this Collection)" : javaStringValueOf(e))).join(", ") + "]";
+  }
+  /**
+   * contains(Object): indexOf(o) >= 0, and indexOf compares with o == null ? e == null : o.equals(e), the
+   * argument's equals, not the element's. Not a structural change. SpecialResult asks it.
+   */
+  contains(o: unknown): boolean {
+    for (const e of this.items) {
+      if (o === null ? e === null : javaEquals(o, e)) return true;
+    }
+    return false;
   }
   get(index: number): T {
     if (index >= this.items.length) throwJava("IndexOutOfBoundsException", "Index: " + index + ", Size: " + this.items.length);

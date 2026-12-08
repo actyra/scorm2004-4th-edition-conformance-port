@@ -1,0 +1,1415 @@
+[
+ {
+  "name": "each type alone, one file each",
+  "osName": "Windows 11",
+  "files": true,
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "get": "c",
+    "field": "mMessages",
+    "as": "q"
+   },
+   {
+    "new": "org.adl.logging.CurrentDetailedLog",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "get": "v",
+    "field": "proc"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     0,
+     "message of type 0",
+     "ID-0"
+    ],
+    "as": "m0"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m0"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t0-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     1,
+     "message of type 1",
+     "ID-1"
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t1-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     2,
+     "message of type 2",
+     "ID-2"
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m2"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t2-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     3,
+     "message of type 3",
+     "ID-3"
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m3"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t3-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     4,
+     "message of type 4",
+     "ID-4"
+    ],
+    "as": "m4"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m4"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t4-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     5,
+     "message of type 5",
+     "ID-5"
+    ],
+    "as": "m5"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m5"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t5-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     6,
+     "message of type 6",
+     "ID-6"
+    ],
+    "as": "m6"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m6"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t6-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     7,
+     "message of type 7",
+     "ID-7"
+    ],
+    "as": "m7"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m7"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t7-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     8,
+     "message of type 8",
+     "ID-8"
+    ],
+    "as": "m8"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m8"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t8-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     9,
+     "message of type 9",
+     "ID-9"
+    ],
+    "as": "m9"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m9"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t9-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     10,
+     "message of type 10",
+     "ID-10"
+    ],
+    "as": "m10"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m10"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t10-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     11,
+     "message of type 11",
+     "ID-11"
+    ],
+    "as": "m11"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m11"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t11-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     12,
+     "message of type 12",
+     "ID-12"
+    ],
+    "as": "m12"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m12"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t12-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     13,
+     "message of type 13",
+     "ID-13"
+    ],
+    "as": "m13"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m13"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t13-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     14,
+     "message of type 14",
+     "ID-14"
+    ],
+    "as": "m14"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m14"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t14-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     15,
+     "message of type 15",
+     "ID-15"
+    ],
+    "as": "m15"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m15"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t15-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     16,
+     "message of type 16",
+     "ID-16"
+    ],
+    "as": "m16"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m16"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t16-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     17,
+     "message of type 17",
+     "ID-17"
+    ],
+    "as": "m17"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m17"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t17-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     18,
+     "message of type 18",
+     "ID-18"
+    ],
+    "as": "m18"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m18"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t18-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     19,
+     "message of type 19",
+     "ID-19"
+    ],
+    "as": "m19"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m19"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t19-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     20,
+     "message of type 20",
+     "ID-20"
+    ],
+    "as": "m20"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m20"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t20-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     21,
+     "message of type 21",
+     "ID-21"
+    ],
+    "as": "m21"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m21"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t21-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     22,
+     "message of type 22",
+     "ID-22"
+    ],
+    "as": "m22"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m22"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t22-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     23,
+     "message of type 23",
+     "ID-23"
+    ],
+    "as": "m23"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m23"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t23-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     24,
+     "message of type 24",
+     "ID-24"
+    ],
+    "as": "m24"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m24"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t24-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     25,
+     "message of type 25",
+     "ID-25"
+    ],
+    "as": "m25"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m25"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t25-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     26,
+     "message of type 26",
+     "ID-26"
+    ],
+    "as": "m26"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m26"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\t26-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "an empty queue, and two views of one queue",
+  "osName": "Windows 11",
+  "files": true,
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "get": "c",
+    "field": "mMessages",
+    "as": "q"
+   },
+   {
+    "new": "org.adl.logging.CurrentDetailedLog",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "one"
+    ],
+    "as": "m27"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m27"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     7,
+     "a sublog, left out",
+     "sub.xml"
+    ],
+    "as": "m28"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m28"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     3,
+     "three",
+     "RTE-3"
+    ],
+    "as": "m29"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m29"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     9,
+     "<HR>"
+    ],
+    "as": "m30"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m30"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.logging.CurrentDetailedLog",
+    "desc": "()V",
+    "args": [],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\again-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}/fwd-",
+     {
+      "ref": "q"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a folder that does not exist",
+  "osName": "Windows 11",
+  "files": true,
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "get": "c",
+    "field": "mMessages",
+    "as": "q"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "kept"
+    ],
+    "as": "m31"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m31"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.logging.CurrentDetailedLog",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\missing\\",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\",
+     {
+      "ref": "q"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "failures: a null list, a null message, a message of another class",
+  "osName": "Windows 11",
+  "files": true,
+  "archive": "lms",
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "get": "c",
+    "field": "mMessages",
+    "as": "q"
+   },
+   {
+    "new": "org.adl.logging.CurrentDetailedLog",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\",
+     null
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "before the null"
+    ],
+    "as": "m32"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m32"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "after the null"
+    ],
+    "as": "m33"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m33"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\a-",
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getMessage",
+    "desc": "()Lorg/adl/util/LogMessage;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "before the string"
+    ],
+    "as": "m34"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m34"
+     }
+    ]
+   },
+   {
+    "addTo": "q",
+    "value": "not a message"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "a type 7 after it"
+    ],
+    "as": "m35"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m35"
+     }
+    ]
+   },
+   {
+    "call": "v",
+    "method": "viewLog",
+    "desc": "(Ljava/lang/String;Ljava/util/LinkedList;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\b-",
+     {
+      "ref": "q"
+     }
+    ]
+   }
+  ]
+ }
+]

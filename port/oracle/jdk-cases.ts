@@ -53,6 +53,9 @@ export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
 const KNOWN_DYNAMIC: readonly string[] = [
   // DurationValidator: the pattern is built in a local before Pattern.compile.
   "P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)?(T([0-9]+H)?([0-9]+M)?([0-9]+(\\.[0-9]{1,2})?S)?)?",
+  // ParameterHandler.mPattern, built from three static Strings: a class of three nested classes (Java's
+  // union) and two literal '|'.
+  "[[0-9a-zA-Z]|[-_.!*'()]|[%[[0-9a-fA-F](2)]]]*",
 ];
 export type JdkCase =
   | { fn: "split"; s: string | null; re: string; limit?: number }
@@ -82,7 +85,10 @@ export type JdkCase =
   | { fn: "parseIntRadix"; s: string | null; radix: number }
   /** Integer.toString(int, int) (src/java/runtime.ts javaIntegerToString). */
   | { fn: "intToString"; i: number; radix: number }
-  /** ArrayList: "add" x, "it" (a new iterator), "hasNext", "next", "str" (toString), "null" (add(null)), "self" (add(the list)); each op's outcome. */
+  /**
+   * ArrayList: "add" x, "it" (a new iterator), "hasNext", "next", "str" (toString), "null" (add(null)), "self"
+   * (add(the list)), "contains" x, "containsNull" (contains(null)); each op's outcome.
+   */
   | { fn: "arrayListIter"; ops: [string, ...string[]][] }
   /** "now": new Date().getTime() with the oracle's clock pinned at ms; "long": new Date(ms).getTime(). ms and the result as decimal text. */
   | { fn: "clock"; read: "now" | "long"; ms: string }
@@ -106,6 +112,7 @@ export type JdkCase =
   | { fn: "uriEquals"; a: string; b: string }
   | { fn: "uriMasks" }
   | { fn: "vector"; ops: [string, ...(string | number | null)[]][] }
+  /** LinkedList: as arrayListIter, and "removeFirst", "size", "get" i (decimal text). */
   | { fn: "linkedList"; ops: [string, ...string[]][] }
   /** java.util.Objects.toString (String.valueOf) of a new array of cls with the length given, or of null. */
   | { fn: "arrayString"; cls: string; length: number | null }
@@ -181,7 +188,15 @@ export const REGEXES: readonly string[] = [
 ];
 
 /** Dialect probes: the constructs whose meaning differs between Java and JavaScript. */
-const PROBES = [".", "a$", "\\s+", "x*", "", "(a)(b)?", "[^a]"];
+const PROBES = [
+  ".", "a$", "\\s+", "x*", "", "(a)(b)?", "[^a]",
+  // Character classes: a nested class (union), a '-' at either end and after a range, a non-leading '^'.
+  "[a[b-d]]+", "[[-]x]", "[x[a-]]", "[a-c-e]+", "[x^]", "[^a-c]+",
+  // A '-' before a nested class (a literal), a range from an escaped character, to one.
+  "[a-[x]]+", "[a-c-[x]]+", "[\\*-.]+", "[\\*-\\.]+",
+  // A '-' after a range, before a class escape (a literal in Java, not a range ending in the escape).
+  "[a-c-\\d]+", "[a-c-\\s]+",
+];
 
 const INPUTS = [
   "", "p1", "p1p1", "xp1yp1z", "a,b,,c,,", ",a", ",,", "a.b.c.", "..", "PT1H2M3.45S", "P1Y2M3DT4H5M6S", "P", "PT",
@@ -195,6 +210,8 @@ const INPUTS = [
 INPUTS.push(
   "a b  c", "x!y!", "it's", "<b>x</b>y<b>", "a-b--c", "a->b->", "f.zip", "fazip", "a/b//c/", "k=v=w", "u@h@",
   "Windows XP Service Pack 2", "a?b=c?", "C:\\dir\\f\\", "a_b__", "x~y~~", "~",
+  // ParameterHandler's parameters: every character its pattern allows, and ones it does not.
+  "Az09-_.!*'()|%", "x|y", "(2)", "a=b", "a b", "~", "a-c-e", "bcd", "x^", "ax-", "a-x", "b", "*+,-.", "*.", "b-5", "-", "c- ",
 );
 
 const REPLACEMENTS = ["X", "", "$1", "\\$", "\\\\", "a$0b", "$", "\\", "$9", "${x}", "C:\\dir\\$1"];
@@ -692,6 +709,28 @@ function* linkedListIteratorCases(): Generator<JdkCase> {
   }
   // A removeFirst that fails on an empty list is not a change: the iterator made before it still answers.
   yield { fn: "linkedList", ops: [["it"], ["removeFirst"], ["hasNext"], ["next"]] };
+  // get(int) (CurrentDetailedLog reads its message list by index): an empty list, each end, one past, a
+  // negative index, the int range's ends, a null element and the list itself; get is not a change, so an
+  // iterator made before it still answers.
+  for (const ops of [
+    [["get", "0"], ["get", "-1"]],
+    [["add", "a"], ["add", "b"], ["get", "0"], ["get", "1"], ["get", "2"], ["get", "-1"], ["get", "2147483647"], ["get", "-2147483648"]],
+    [["null"], ["self"], ["add", "c"], ["get", "0"], ["get", "2"], ["removeFirst"], ["get", "0"], ["get", "2"]],
+    [["add", "a"], ["it"], ["get", "0"], ["hasNext"], ["next"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "linkedList", ops };
+  }
+  // ArrayList.contains (SpecialResult): an empty list, equal and unequal strings (case, the empty string),
+  // null as the argument and as an element, the list as its own element; contains is not a change.
+  for (const ops of [
+    [["contains", "a"], ["containsNull"]],
+    [["add", "a"], ["add", ""], ["add", "b c"], ["contains", "a"], ["contains", ""], ["contains", "b"], ["contains", "b c"], ["contains", "A"], ["containsNull"]],
+    [["null"], ["containsNull"], ["contains", "null"], ["add", "x"], ["contains", "x"], ["containsNull"]],
+    [["self"], ["contains", "a"], ["containsNull"], ["add", "a"], ["contains", "a"]],
+    [["add", "a"], ["it"], ["contains", "a"], ["hasNext"], ["next"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "arrayListIter", ops };
+  }
 }
 
 /**

@@ -1559,6 +1559,108 @@
       "file": "src/java/runtime.ts",
       "from": "\";@\" + (JAVA_IDENTITY_HASH >>> 0).toString(16);",
       "to": "\";@\" + String(JAVA_IDENTITY_HASH + 15);"
+    },
+    {
+      "name": "class: a literal '-' not escaped",
+      "file": "src/java/regex.ts",
+      "from": "      members += e === \"-\" ? \"\\\\-\" : e;",
+      "to": "      members += e;"
+    },
+    {
+      "name": "class: a '-' before a nested class made a range",
+      "file": "src/java/regex.ts",
+      "from": "p[j + 1] !== \"]\" && p[j + 1] !== \"[\" && p[j + 1] !== undefined",
+      "to": "p[j + 1] !== \"]\" && p[j + 1] !== undefined"
+    },
+    {
+      "name": "class: a range from any member",
+      "file": "src/java/regex.ts",
+      "from": "      rangeStart = !rangeEnd;\n      j++;",
+      "to": "      rangeStart = true;\n      j++;"
+    },
+    {
+      "name": "class: no range after an escaped character",
+      "file": "src/java/regex.ts",
+      "from": "      rangeStart = !rangeEnd && !\"dDwWs\".includes(d);",
+      "to": "      rangeStart = false;"
+    },
+    {
+      "name": "class: a nested class's members dropped",
+      "file": "src/java/regex.ts",
+      "from": "      members += sub.members;",
+      "to": ""
+    },
+    {
+      "name": "class: a nested class kept as written",
+      "file": "src/java/regex.ts",
+      "from": "      members += sub.members;",
+      "to": "      members += \"[\" + sub.members + \"]\";"
+    },
+    {
+      "name": "class: a negated nested class allowed",
+      "file": "src/java/regex.ts",
+      "from": "      if (sub.negated) unsupported(p, \"negated nested class\");\n",
+      "to": ""
+    },
+    {
+      "name": "class: a negated class with a nested one allowed",
+      "file": "src/java/regex.ts",
+      "from": "  if (negated && hasNested) unsupported(p, \"negated class with a nested class\");\n",
+      "to": ""
+    },
+    {
+      "name": "class: a range may end in a class escape",
+      "file": "src/java/regex.ts",
+      "from": "      if (\"dDwWsS\".includes(d) && rangeEnd) unsupported(p, \"a range ending in \\\\\" + d);\n",
+      "to": ""
+    },
+    {
+      "name": "class: intersection allowed",
+      "file": "src/java/regex.ts",
+      "from": "    if (e === \"&\" && p[j + 1] === \"&\") unsupported(p, \"class intersection\");\n",
+      "to": ""
+    },
+    {
+      "name": "class: the parent resumes inside the nested class",
+      "file": "src/java/regex.ts",
+      "from": "      j = sub.end;",
+      "to": "      j = sub.end - 1;"
+    },
+    {
+      "name": "class: negation dropped",
+      "file": "src/java/regex.ts",
+      "from": "out += \"[\" + (cls.negated ? \"^\" : \"\") + cls.members + \"]\";",
+      "to": "out += \"[\" + cls.members + \"]\";"
+    },
+    {
+      "name": "LinkedList.get: a negative index read",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);",
+      "to": "    if (index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);"
+    },
+    {
+      "name": "LinkedList.get: a negative index fails as ArrayList's does",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(",
+      "to": "    if (index < 0) throwJava(\"ArrayIndexOutOfBoundsException\", String(index));\n    if (index >= size) throwJava("
+    },
+    {
+      "name": "LinkedList.get: the last index refused",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(",
+      "to": "    if (index < 0 || index >= size - 1) throwJava("
+    },
+    {
+      "name": "LinkedList.get: counts as a change",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    return this.items[index];",
+      "to": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    this.modCount++;\n    return this.items[index];"
+    },
+    {
+      "name": "ArrayList.contains: only the first element",
+      "file": "src/java/collections.ts",
+      "from": "      if (o === null ? e === null : javaEquals(o, e)) return true;\n    }",
+      "to": "      if (o === null ? e === null : javaEquals(o, e)) return true;\n      break;\n    }"
     }
   ],
   "equivalent": [
@@ -1601,6 +1703,18 @@
     {
       "name": "shim File.getParentFile: the parent's own prefix length",
       "reason": "A parent's path is its child's path cut at the last separator, never before the prefix, or the prefix itself, so it begins with the child's whole prefix and prefixLength gives the same value for both: Java passes the child's only to save the work. Planted and run (jdk-oracle cases fileParent, which reads each parent's parent, and fsOps): missed."
+    },
+    {
+      "name": "ArrayList.contains: null compared with equals",
+      "reason": "javaEquals(null, e) is e == null by its first line, which is the test the plant drops. Planted, run: containsNull keeps every recorded result."
+    },
+    {
+      "name": "ArrayList.contains: the element's equals",
+      "reason": "The argument and the elements ADL's caller (SpecialResult) compares are Strings or null, whose equals is symmetric, and an element of another class (the list itself, a SpecialResult put in by the scenario) is unequal to a String either way. Planted, run: every contains case keeps its result."
+    },
+    {
+      "name": "ArrayList.contains: identity",
+      "reason": "The argument is a String or null (SpecialResult.contains(String)), and JavaScript strings compare by content with ===, as String.equals does; an element of another class is unequal either way. A later caller passing another class must be checked when it is translated (ledger/jdk-shims.json says so). Planted, run: every contains case keeps its result."
     }
   ]
 }
