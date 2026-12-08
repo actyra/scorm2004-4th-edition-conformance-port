@@ -75,16 +75,11 @@ export async function pinnedXmlXsd(): Promise<Buffer> {
   return b;
 }
 
-/** "[Loaded a.b.C from <source>]" -> [class, the source's file name]. */
-export function parseLoaded(line: string): [string, string] | null {
-  const m = /^\[Loaded (\S+) from (.+)\]$/.exec(line.trim());
-  if (m === null) return null;
-  const src = m[2].replace(/^file:\/*/, "").replace(/\\/g, "/");
-  return [m[1], src.slice(src.lastIndexOf("/") + 1)];
-}
-
-if (process.argv[1]?.endsWith("xerces-loaded.ts")) {
-  const verify = process.argv.includes("--verify");
+/**
+ * An HTTP proxy on 127.0.0.1 for the JVM (-Dhttp.proxyHost/Port): GET of XML_XSD_URL is answered with the
+ * pinned bytes; every other request gets 404 and is recorded in refused.
+ */
+export async function startXmlXsdProxy(): Promise<{ port: number; served: () => number; refused: string[]; close: () => void }> {
   const xsd = await pinnedXmlXsd();
   const refused: string[] = [];
   let served = 0;
@@ -100,7 +95,22 @@ if (process.argv[1]?.endsWith("xerces-loaded.ts")) {
     }
   });
   await new Promise<void>((r) => proxy.listen(0, "127.0.0.1", r));
-  const proxyPort = (proxy.address() as AddressInfo).port;
+  return { port: (proxy.address() as AddressInfo).port, served: () => served, refused, close: () => proxy.close() };
+}
+
+/** "[Loaded a.b.C from <source>]" -> [class, the source's file name]. */
+export function parseLoaded(line: string): [string, string] | null {
+  const m = /^\[Loaded (\S+) from (.+)\]$/.exec(line.trim());
+  if (m === null) return null;
+  const src = m[2].replace(/^file:\/*/, "").replace(/\\/g, "/");
+  return [m[1], src.slice(src.lastIndexOf("/") + 1)];
+}
+
+if (process.argv[1]?.endsWith("xerces-loaded.ts")) {
+  const verify = process.argv.includes("--verify");
+  const proxy = await startXmlXsdProxy();
+  const refused = proxy.refused;
+  const proxyPort = proxy.port;
   const work = mkdtempSync(join(tmpdir(), "xerces-loaded-"));
   try {
     const pkgs = join(work, "packages");
@@ -157,7 +167,7 @@ if (process.argv[1]?.endsWith("xerces-loaded.ts")) {
       format: 1,
       jvm,
       flags,
-      xmlXsd: { url: XML_XSD_URL, sha256: XML_XSD_SHA256, served },
+      xmlXsd: { url: XML_XSD_URL, sha256: XML_XSD_SHA256, served: proxy.served() },
       refused,
       saxParserFactory: factory,
       packages,
@@ -167,7 +177,7 @@ if (process.argv[1]?.endsWith("xerces-loaded.ts")) {
       countsByJar: sortedCounts,
     };
     writeFileSync(verify ? XERCES_LOADED_VERIFY_PATH : XERCES_LOADED_PATH, JSON.stringify(result, null, 1) + "\n");
-    console.log(`xerces-loaded: ${packages} packages; ${result.classes["xercesImpl.jar"].length} Xerces and ${result.classes["jdom.jar"].length} JDOM classes; xml.xsd served ${served} times; ${refused.length} requests refused`);
+    console.log(`xerces-loaded: ${packages} packages; ${result.classes["xercesImpl.jar"].length} Xerces and ${result.classes["jdom.jar"].length} JDOM classes; xml.xsd served ${proxy.served()} times; ${refused.length} requests refused`);
     console.log(JSON.stringify(checkers));
   } finally {
     proxy.close();
