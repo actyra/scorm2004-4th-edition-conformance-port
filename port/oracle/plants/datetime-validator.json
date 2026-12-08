@@ -1,0 +1,188 @@
+{
+  "plants": [
+    {
+      "name": "org.adl.datamodels.datatypes.DateTimeValidator#compare: constant (DateTimeValidator.ts line 65)",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "      dateTime = DateTime.new$IIIIIII(dateTime.getYear(), dateTime.getMonthOfYear(), dateTime.getDayOfMonth(), dateTime.getHourOfDay(), dateTime.getMinuteOfHour(), dateTime.getSecondOfMinute(), 0);",
+      "to": "      dateTime = DateTime.new$IIIIIII(dateTime.getYear(), dateTime.getMonthOfYear(), dateTime.getDayOfMonth(), dateTime.getHourOfDay(), dateTime.getMinuteOfHour(), dateTime.getSecondOfMinute(), 1);"
+    },
+    {
+      "name": "org.adl.datamodels.datatypes.DateTimeValidator#validate: constant (DateTimeValidator.ts line 78)",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "    let n = 0;",
+      "to": "    let n = 1;"
+    },
+    {
+      "name": "org.adl.datamodels.datatypes.DateTimeValidator#validate: equality (DateTimeValidator.ts line 85)",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "    if (string === null) {",
+      "to": "    if (string !== null) {"
+    },
+    {
+      "name": "DateTimeValidator: the advance past the seconds folded into the sub-second test (CFR's order)",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "        n2 += 2;\n        let n11 = -1;\n        if (!bl && this.mIncludeSubSecs && n2 !== string!.length) {",
+      "to": "        let n11 = -1;\n        if (!bl && this.mIncludeSubSecs && (n2 += 2) !== string!.length) {"
+    },
+    {
+      "name": "DateTimeValidator: constructor ignores its argument",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "    this.mIncludeSubSecs = true;\n    this.mIncludeSubSecs = bl;",
+      "to": "    this.mIncludeSubSecs = true;\n    this.mIncludeSubSecs = true;"
+    },
+    {
+      "name": "DateTimeValidator: shortest length 5",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n6 < 4) {",
+      "to": "if (n6 < 5) {"
+    },
+    {
+      "name": "DateTimeValidator: year lower bound 1971",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n3 < 1970 || n3 > 2038) {",
+      "to": "if (n3 < 1971 || n3 > 2038) {"
+    },
+    {
+      "name": "DateTimeValidator: year upper bound 2037",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n3 < 1970 || n3 > 2038) {",
+      "to": "if (n3 < 1970 || n3 > 2037) {"
+    },
+    {
+      "name": "DateTimeValidator: a year alone is invalid",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "        } else {\n          n = 0;\n          bl = true;",
+      "to": "        } else {\n          n = 406;\n          bl = true;"
+    },
+    {
+      "name": "DateTimeValidator: month upper bound 12",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (--n4 < 0 || n4 > 11) {",
+      "to": "if (--n4 < 0 || n4 > 12) {"
+    },
+    {
+      "name": "DateTimeValidator: month decremented after the test",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (--n4 < 0 || n4 > 11) {",
+      "to": "if (n4-- < 0 || n4 > 11) {"
+    },
+    {
+      "name": "DateTimeValidator: calendar month off by one",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "new JavaGregorianCalendar(n3, n4, 1)",
+      "to": "new JavaGregorianCalendar(n3, n4 + 1, 1)"
+    },
+    {
+      "name": "DateTimeValidator: last day of the month refused",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n5 < 1 || n5 > n7) {",
+      "to": "if (n5 < 1 || n5 >= n7) {"
+    },
+    {
+      "name": "DateTimeValidator: day zero accepted",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n5 < 1 || n5 > n7) {",
+      "to": "if (n5 < 0 || n5 > n7) {"
+    },
+    {
+      "name": "DateTimeValidator: lowercase t after the date",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "} else if (javaCharAt(string!, n2) !== \"T\") {",
+      "to": "} else if (javaCharAt(string!, n2) !== \"T\" && javaCharAt(string!, n2) !== \"t\") {"
+    },
+    {
+      "name": "DateTimeValidator: the time found from the last T",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "(n2 = string!.indexOf(\"T\")) !== -1",
+      "to": "(n2 = string!.lastIndexOf(\"T\")) !== -1"
+    },
+    {
+      "name": "DateTimeValidator: hour upper bound 24",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "        n8 = parseJavaInt(javaSubstring(string!, n2, n2 + 2));\n        if (n8 < 0 || n8 > 23) {",
+      "to": "        n8 = parseJavaInt(javaSubstring(string!, n2, n2 + 2));\n        if (n8 < 0 || n8 > 24) {"
+    },
+    {
+      "name": "DateTimeValidator: minute upper bound 60",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n9 < 0 || n9 > 59) {",
+      "to": "if (n9 < 0 || n9 > 60) {"
+    },
+    {
+      "name": "DateTimeValidator: second upper bound 60",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n10 < 0 || n10 > 59) {",
+      "to": "if (n10 < 0 || n10 > 60) {"
+    },
+    {
+      "name": "DateTimeValidator: three sub-second digits",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n12 === 0 || n12 > 2) {",
+      "to": "if (n12 === 0 || n12 > 3) {"
+    },
+    {
+      "name": "DateTimeValidator: a non-dot after the seconds accepted",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "          } else {\n            n = 406;\n          }\n        }\n        if (!bl && n2 < string!.length) {",
+      "to": "          } else {\n            n = 0;\n          }\n        }\n        if (!bl && n2 < string!.length) {"
+    },
+    {
+      "name": "DateTimeValidator: lowercase z refused",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (javaCharAt(string!, n2) === \"Z\" || javaCharAt(string!, n2) === \"z\") {",
+      "to": "if (javaCharAt(string!, n2) === \"Z\") {"
+    },
+    {
+      "name": "DateTimeValidator: text after Z accepted",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n2 !== string!.length - 1) {",
+      "to": "if (n2 !== string!.length - 1 && false) {"
+    },
+    {
+      "name": "DateTimeValidator: offset hour upper bound 24",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "                n8 = parseJavaInt(javaSubstring(string!, n2, n2 + 2));\n                if (n8 < 0 || n8 > 23) {",
+      "to": "                n8 = parseJavaInt(javaSubstring(string!, n2, n2 + 2));\n                if (n8 < 0 || n8 > 24) {"
+    },
+    {
+      "name": "DateTimeValidator: offset minutes upper bound 60",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n13 < 0 || n13 > 59 || n2 !== string!.length) {",
+      "to": "if (n13 < 0 || n13 > 60 || n2 !== string!.length) {"
+    },
+    {
+      "name": "DateTimeValidator: text after the offset accepted",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "if (n13 < 0 || n13 > 59 || n2 !== string!.length) {",
+      "to": "if (n13 < 0 || n13 > 59) {"
+    },
+    {
+      "name": "DateTimeValidator: compare keeps the first value's seconds as minutes",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": ", dateTime.getMinuteOfHour(), dateTime.getSecondOfMinute(), 0);\n      let dateTime2",
+      "to": ", dateTime.getMinuteOfHour(), dateTime.getMinuteOfHour(), 0);\n      let dateTime2"
+    },
+    {
+      "name": "DateTimeValidator: compare catches IllegalArgumentException only",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "      caught($e, \"Exception\");\n      bl = false;\n    }\n    return bl;",
+      "to": "      caught($e, \"IllegalArgumentException\");\n      bl = false;\n    }\n    return bl;"
+    },
+    {
+      "name": "DateTimeValidator: compare true on failure",
+      "file": "src/org/adl/datamodels/datatypes/DateTimeValidator.ts",
+      "from": "      caught($e, \"Exception\");\n      bl = false;\n    }\n    return bl;",
+      "to": "      caught($e, \"Exception\");\n      bl = true;\n    }\n    return bl;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "DateTimeValidator: an empty sub-second",
+      "reason": "With no digits the substring is empty, and Integer.parseInt(\"\") throws NumberFormatException, which the catch turns into the same 406 with the scan ended."
+    },
+    {
+      "name": "DateTimeValidator: offset with one digit",
+      "reason": "With fewer than two characters left, substring(n2, n2 + 2) throws StringIndexOutOfBoundsException, which the catch turns into the same 406 with the scan ended."
+    }
+  ]
+}
