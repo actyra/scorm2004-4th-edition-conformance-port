@@ -366,6 +366,16 @@ var DOUBLES = {
   // A PackageChecker (abstract; no checker is translated yet) whose check() returns null: for the
   // constructor and the mResult field.
   packageChecker: { cls: "org.adl.validator.packagechecker.PackageChecker", methods: { check: function () { return null; } } },
+  // An LmsLoggerInterface (LmsLogger and LMSTestManager are not translated yet) whose addMessage prints the
+  // log name, the message type and its text to System.out, where the step's captured output records them.
+  lmsLogger: {
+    cls: "org.adl.logging.LmsLoggerInterface",
+    methods: {
+      addMessage: function (log, message) {
+        java.lang.System.out.println("addMessage " + log + " " + message.getMessageType() + " " + message.getMessageText());
+      },
+    },
+  },
   // A DurationField that is not precise: PreciseDurationDateTimeField and PreciseDateTimeField refuse one.
   impreciseDurationField: { cls: "org.joda.time.DurationField", methods: { isPrecise: function () { return false; } } },
   // A supported DateTimeField with values 0..99 and no duration field: DividedDateTimeField and

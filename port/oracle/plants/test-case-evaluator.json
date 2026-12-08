@@ -1,0 +1,982 @@
+{
+  "plants": [
+    {
+      "name": "init: UI success starts false",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mUISuccess = true;\n    this.mResultsSuccess = true;\n    this.mLI = lmsLoggerInterface;",
+      "to": "    this.mUISuccess = false;\n    this.mResultsSuccess = true;\n    this.mLI = lmsLoggerInterface;"
+    },
+    {
+      "name": "init: results success starts false",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mResultsSuccess = true;\n    this.mLI = lmsLoggerInterface;",
+      "to": "    this.mResultsSuccess = false;\n    this.mLI = lmsLoggerInterface;"
+    },
+    {
+      "name": "init: the logger not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mLI = lmsLoggerInterface;",
+      "to": "    void lmsLoggerInterface;"
+    },
+    {
+      "name": "init: objectives index starts at 1",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mObjectivesIndex = 0;\n    this.mUISuccess = true;",
+      "to": "    this.mObjectivesIndex = 1;\n    this.mUISuccess = true;"
+    },
+    {
+      "name": "init: interactions index starts at 1",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mInteractionIndex = 0;\n    this.mObjectivesIndex = 0;",
+      "to": "    this.mInteractionIndex = 1;\n    this.mObjectivesIndex = 0;"
+    },
+    {
+      "name": "TC launch: no deref",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    return deref(string) === string2;",
+      "to": "    return string === string2;"
+    },
+    {
+      "name": "TC launch: always true",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    return deref(string) === string2;",
+      "to": "    return deref(string) !== null;"
+    },
+    {
+      "name": "activity launch: no deref",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(string) === string2;\n    this.addMessage(TestCaseEvaluator.BL, 0,",
+      "to": "    const bl = string === string2;\n    this.addMessage(TestCaseEvaluator.BL, 0,"
+    },
+    {
+      "name": "activity launch: testing message to the detailed log",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.addMessage(TestCaseEvaluator.BL, 0, \"Testing Activity \" + string);",
+      "to": "    this.addMessage(TestCaseEvaluator.DL, 0, \"Testing Activity \" + string);"
+    },
+    {
+      "name": "activity launch: launched message type 0",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.addMessage(TestCaseEvaluator.DL, 2, \"Activity \" + string + \" was launched as expected\");",
+      "to": "      this.addMessage(TestCaseEvaluator.DL, 0, \"Activity \" + string + \" was launched as expected\");"
+    },
+    {
+      "name": "activity launch: mismatch to the detailed log",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.addMessage(TestCaseEvaluator.BL, 3, \"Expected Activity \"",
+      "to": "      this.addMessage(TestCaseEvaluator.DL, 3, \"Expected Activity \""
+    },
+    {
+      "name": "activity launch: mismatch names the expected twice",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\" - LMS Launched Activity \" + string2);",
+      "to": "\" - LMS Launched Activity \" + string);"
+    },
+    {
+      "name": "UI: no deref",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(string2) === string3;\n    if (bl) {\n      this.addMessage(TestCaseEvaluator.DL, 2, \"All User",
+      "to": "    const bl = string2 === string3;\n    if (bl) {\n      this.addMessage(TestCaseEvaluator.DL, 2, \"All User"
+    },
+    {
+      "name": "UI: questions not split",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const stringArray = javaSplit(string, \"~\");",
+      "to": "      const stringArray = [string];"
+    },
+    {
+      "name": "UI: answers split on another mark",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const stringArray3 = javaSplit(string3, \"~\");",
+      "to": "      const stringArray3 = javaSplit(string3, \"-\");"
+    },
+    {
+      "name": "UI: count check drops the returned",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      if (stringArray.length === stringArray2.length && stringArray.length === stringArray3.length) {",
+      "to": "      if (stringArray.length === stringArray2.length) {"
+    },
+    {
+      "name": "UI: equal answers reported",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          if (at(stringArray2, i) === at(stringArray3, i)) continue;",
+      "to": "          if (at(stringArray2, i) === at(stringArray3, i) && i > 0) continue;"
+    },
+    {
+      "name": "UI: bold kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          const string4 = javaReplaceAll(at(stringArray, i), \"(<b>)|(</b>)\", \"\");",
+      "to": "          const string4 = at(stringArray, i);"
+    },
+    {
+      "name": "UI: only the opening bold dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          const string4 = javaReplaceAll(at(stringArray, i), \"(<b>)|(</b>)\", \"\");",
+      "to": "          const string4 = javaReplaceAll(at(stringArray, i), \"(<b>)\", \"\");"
+    },
+    {
+      "name": "UI: expected read from the answers",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\" - Expected: \" + (at(stringArray2, i) === \"Y\" ? \"Yes\" : \"No\")",
+      "to": "\" - Expected: \" + (at(stringArray3, i) === \"Y\" ? \"Yes\" : \"No\")"
+    },
+    {
+      "name": "UI: answered Y read as No",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\" - Answered: \" + (at(stringArray3, i) === \"Y\" ? \"Yes\" : \"No\")",
+      "to": "\" - Answered: \" + (at(stringArray3, i) === \"N\" ? \"Yes\" : \"No\")"
+    },
+    {
+      "name": "UI: count message dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.addMessage(TestCaseEvaluator.DL, 3, \"The number of User Interface",
+      "to": "        if (false) this.addMessage(TestCaseEvaluator.DL, 3, \"The number of User Interface"
+    },
+    {
+      "name": "UI: success not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mUISuccess = this.mUISuccess && bl;",
+      "to": "    void bl;"
+    },
+    {
+      "name": "results: data models not added",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.addDM(1);\n    this.addDM(2);",
+      "to": "    this.addDM(2);"
+    },
+    {
+      "name": "results: nav data model not added",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.addDM(1);\n    this.addDM(2);",
+      "to": "    this.addDM(1);"
+    },
+    {
+      "name": "results: size check drops the expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (n === deref(list2).size() && n === deref(list3).size() && n === deref(list4).size()) {",
+      "to": "    if (n === deref(list2).size() && n === deref(list4).size()) {"
+    },
+    {
+      "name": "results: size check drops the returned",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (n === deref(list2).size() && n === deref(list3).size() && n === deref(list4).size()) {",
+      "to": "    if (n === deref(list2).size() && n === deref(list3).size()) {"
+    },
+    {
+      "name": "results: the last result skipped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      for (let i = 0; i < deref(list).size(); ++i) {\n        this.mCurrCommand",
+      "to": "      for (let i = 0; i < deref(list).size() - 1; ++i) {\n        this.mCurrCommand"
+    },
+    {
+      "name": "results: null command read as \"null\"",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.mCurrCommand = javaStringValueOf(deref(deref(list).get(i)));",
+      "to": "        this.mCurrCommand = javaStringValueOf(deref(list).get(i));"
+    },
+    {
+      "name": "results: expected and returned swapped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.mCurrRetResult = deref(results2).getResult(i);\n        this.mCurrExpResult = deref(results).getResult(i);",
+      "to": "        this.mCurrRetResult = deref(results).getResult(i);\n        this.mCurrExpResult = deref(results2).getResult(i);"
+    },
+    {
+      "name": "results: and short-circuits",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        const r = this.evaluateCurrentResult();\n        bl = bl && r;",
+      "to": "        bl = bl && this.evaluateCurrentResult();"
+    },
+    {
+      "name": "results: size message dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.addMessage(TestCaseEvaluator.DL, 3, \"An unexpected error has occurred during evaluation of test results.\");",
+      "to": "      void 0;"
+    },
+    {
+      "name": "results: size mismatch passes",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "occurred during evaluation of test results.\");\n      bl = false;",
+      "to": "occurred during evaluation of test results.\");"
+    },
+    {
+      "name": "results: success not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mResultsSuccess = this.mResultsSuccess && bl;",
+      "to": "    void bl;"
+    },
+    {
+      "name": "current: a failed result not recognized",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (this.mCurrRetResult instanceof FailedResult) {",
+      "to": "    if (this.mCurrRetResult instanceof FailedResult && false) {"
+    },
+    {
+      "name": "current: a failed result passes",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "this.mCurrRetResult.getMessage()); // (FailedResult): site C25\n      bl = false;",
+      "to": "this.mCurrRetResult.getMessage()); // (FailedResult): site C25"
+    },
+    {
+      "name": "current: a special result not recognized",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    } else if (this.mCurrRetResult instanceof SpecialResult) {",
+      "to": "    } else if (this.mCurrRetResult instanceof SpecialResult && false) {"
+    },
+    {
+      "name": "current: special results swapped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = this.evaluateSpecialResult(this.mCurrRetResult, javaCheckCast(this.mCurrExpResult, isSpecialResult, \"org.adl.testsuite.rte.lms.util.SpecialResult\"));",
+      "to": "      bl = this.evaluateSpecialResult(javaCheckCast(this.mCurrExpResult, isSpecialResult, \"org.adl.testsuite.rte.lms.util.SpecialResult\"), this.mCurrRetResult);"
+    },
+    {
+      "name": "current: the expected special not cast",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "javaCheckCast(this.mCurrExpResult, isSpecialResult, \"org.adl.testsuite.rte.lms.util.SpecialResult\"));",
+      "to": "this.mCurrExpResult as SpecialResult);"
+    },
+    {
+      "name": "current: learner_name not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "deref(this.mCurrParameters).indexOf(\"learner_name\") > -1) {",
+      "to": "deref(this.mCurrParameters).indexOf(\"learner-name\") > -1) {"
+    },
+    {
+      "name": "current: learner_name message dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.addMessage(TestCaseEvaluator.DL, 2, \"Evaluating: \" + this.getEvalCall());",
+      "to": "      void 0;"
+    },
+    {
+      "name": "current: request_valid.choice not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "(deref(this.mCurrParameters).indexOf(\"request_valid.choice\") > -1 ||",
+      "to": "(deref(this.mCurrParameters).indexOf(\"request_valid.choices\") > -1 ||"
+    },
+    {
+      "name": "current: request_valid.jump not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "|| deref(this.mCurrParameters).indexOf(\"request_valid.jump\") > -1)) {",
+      "to": "|| deref(this.mCurrParameters).indexOf(\"request_valid.jumps\") > -1)) {"
+    },
+    {
+      "name": "current: comments from lms with children",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "deref(this.mCurrParameters).indexOf(\"_children\") === -1 && deref(this.mCurrParameters).indexOf(\"comments_from_lms\") > -1) {",
+      "to": "deref(this.mCurrParameters).indexOf(\"comments_from_lms\") > -1) {"
+    },
+    {
+      "name": "current: regular get with an empty expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "!(deref(string2) === \"\") && deref(this.mCurrParameters).indexOf(\"_count\") === -1) {",
+      "to": "deref(this.mCurrParameters).indexOf(\"_count\") === -1) {"
+    },
+    {
+      "name": "current: regular get on a count",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "!(deref(string2) === \"\") && deref(this.mCurrParameters).indexOf(\"_count\") === -1) {",
+      "to": "!(deref(string2) === \"\")) {"
+    },
+    {
+      "name": "current: regular get's and short-circuits",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    } else if (deref(this.mCurrCommand) === \"doGetValue\" && !(deref(string2) === \"\") && deref(this.mCurrParameters).indexOf(\"_count\") === -1) {\n      bl = this.evaluateRegularGet();\n      const r = this.evaluateGetLastError();\n      bl = bl && r;",
+      "to": "    } else if (deref(this.mCurrCommand) === \"doGetValue\" && !(deref(string2) === \"\") && deref(this.mCurrParameters).indexOf(\"_count\") === -1) {\n      bl = this.evaluateRegularGet() && this.evaluateGetLastError();"
+    },
+    {
+      "name": "current: objective id without '.id'",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "deref(this.mCurrCommand) === \"doGetValue\" && deref(this.mCurrParameters).indexOf(\".id\") > -1) {",
+      "to": "deref(this.mCurrCommand) === \"doGetValue\") {"
+    },
+    {
+      "name": "current: objective id compared with the expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = this.compareObjectiveIDs(this.mCurrParameters, string);",
+      "to": "      bl = this.compareObjectiveIDs(this.mCurrParameters, string2);"
+    },
+    {
+      "name": "current: objective id's last error dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = this.compareObjectiveIDs(this.mCurrParameters, string);\n      const r = this.evaluateGetLastError();\n      bl = bl && r;",
+      "to": "      bl = this.compareObjectiveIDs(this.mCurrParameters, string);"
+    },
+    {
+      "name": "current: brace anywhere",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "deref(string).indexOf(\"{\") === 0 &&",
+      "to": "deref(string).indexOf(\"{\") > -1 &&"
+    },
+    {
+      "name": "current: brace on a count",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "deref(string).indexOf(\"{\") === 0 && deref(this.mCurrParameters).indexOf(\"_count\") === -1) {",
+      "to": "deref(string).indexOf(\"{\") === 0) {"
+    },
+    {
+      "name": "current: error string not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    } else if (deref(this.mCurrCommand) === \"doGetErrorString\") {",
+      "to": "    } else if (deref(this.mCurrCommand) === \"doGetErrorStrings\") {"
+    },
+    {
+      "name": "current: error string args swapped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = this.evaluateGetErrorString(string, string2);",
+      "to": "      bl = this.evaluateGetErrorString(string2, string);"
+    },
+    {
+      "name": "current: diagnostic not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    } else if (deref(this.mCurrCommand) === \"doGetDiagnostic\") {",
+      "to": "    } else if (deref(this.mCurrCommand) === \"doGetDiagnostics\") {"
+    },
+    {
+      "name": "current: diagnostic's last error dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = this.evaluateGetDiagnostic(string, string2);\n      const r = this.evaluateGetLastError();\n      bl = bl && r;",
+      "to": "      bl = this.evaluateGetDiagnostic(string, string2);"
+    },
+    {
+      "name": "current: plain null equals null",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = string === null ? false : string === string2;",
+      "to": "      bl = string === string2;"
+    },
+    {
+      "name": "current: plain message always passes",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.sendGeneralEvalMessage(TestCaseEvaluator.DL, bl ? 2 : 3, this.getEvalCall(), string2, string);\n      const r = this.evaluateGetLastError();",
+      "to": "      this.sendGeneralEvalMessage(TestCaseEvaluator.DL, 2, this.getEvalCall(), string2, string);\n      const r = this.evaluateGetLastError();"
+    },
+    {
+      "name": "current: plain and short-circuits",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.sendGeneralEvalMessage(TestCaseEvaluator.DL, bl ? 2 : 3, this.getEvalCall(), string2, string);\n      const r = this.evaluateGetLastError();\n      bl = bl && r;",
+      "to": "      this.sendGeneralEvalMessage(TestCaseEvaluator.DL, bl ? 2 : 3, this.getEvalCall(), string2, string);\n      bl = bl && this.evaluateGetLastError();"
+    },
+    {
+      "name": "last error: always passes",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(deref(this.mCurrExpResult).getErrorCode()) === deref(this.mCurrRetResult).getErrorCode();",
+      "to": "    const bl = deref(deref(this.mCurrExpResult).getErrorCode()) !== null;"
+    },
+    {
+      "name": "last error: no deref of the expected code",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(deref(this.mCurrExpResult).getErrorCode()) === deref(this.mCurrRetResult).getErrorCode();",
+      "to": "    const bl = deref(this.mCurrExpResult).getErrorCode() === deref(this.mCurrRetResult).getErrorCode();"
+    },
+    {
+      "name": "last error: codes swapped in the message",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\"GetLastError(\\\"\\\")\", deref(this.mCurrExpResult).getErrorCode(), deref(this.mCurrRetResult).getErrorCode());",
+      "to": "\"GetLastError(\\\"\\\")\", deref(this.mCurrRetResult).getErrorCode(), deref(this.mCurrExpResult).getErrorCode());"
+    },
+    {
+      "name": "error string: less255 not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    bl = deref(string2) === \"less255\" ? deref(string).length < 255 :",
+      "to": "    bl = deref(string2) === \"less 255\" ? deref(string).length < 255 :"
+    },
+    {
+      "name": "error string: 255 allowed",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    bl = deref(string2) === \"less255\" ? deref(string).length < 255 :",
+      "to": "    bl = deref(string2) === \"less255\" ? deref(string).length <= 255 :"
+    },
+    {
+      "name": "error string: emptyCS not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": " : string2 === \"emptyCS\" ? deref(string) === \"\" :",
+      "to": " : string2 === \"emptyCs\" ? deref(string) === \"\" :"
+    },
+    {
+      "name": "error string: no deref on the plain compare",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": " ? deref(string) === \"\" : deref(string) === string2;",
+      "to": " ? deref(string) === \"\" : string === string2;"
+    },
+    {
+      "name": "error string: the expected shown as itself",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "this.getEvalCall(), LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, string2), string);",
+      "to": "this.getEvalCall(), string2, string);"
+    },
+    {
+      "name": "diagnostic: 255 allowed",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(string).length < 255;",
+      "to": "    const bl = deref(string).length <= 255;"
+    },
+    {
+      "name": "diagnostic: no deref",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(string).length < 255;",
+      "to": "    const bl = string === null || string.length < 255;"
+    },
+    {
+      "name": "diagnostic: the expected shown as emptyCS",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "this.getEvalCall(), LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"less255\"), string);\n    return bl;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.testcase.TestCaseEvaluator#evaluateSpecialResult",
+      "to": "this.getEvalCall(), LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"emptyCS\"), string);\n    return bl;\n  }\n\n  // @port java:org.adl.testsuite.rte.lms.testcase.TestCaseEvaluator#evaluateSpecialResult"
+    },
+    {
+      "name": "special: verify message dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.addMessage(TestCaseEvaluator.DL, 0, \"Verifying that objectives in the manifest are found in the LMS\");",
+      "to": "    void 0;"
+    },
+    {
+      "name": "special: objects compared with different counts",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": ".getCount(), deref(specialResult2).getCount()) && this.objCompare(specialResult, specialResult2);",
+      "to": ".getCount(), deref(specialResult2).getCount()) || this.objCompare(specialResult, specialResult2);"
+    },
+    {
+      "name": "special: counts not compared",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    return this.countCompare(deref(specialResult).getCount(), deref(specialResult2).getCount()) && this.objCompare(",
+      "to": "    return this.objCompare("
+    },
+    {
+      "name": "count: always equal",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = n === n2;\n    if (bl) {\n      this.addMessage(TestCaseEvaluator.DL, 2, \"The number of expected",
+      "to": "    const bl = true;\n    if (bl) {\n      this.addMessage(TestCaseEvaluator.DL, 2, \"The number of expected"
+    },
+    {
+      "name": "count: counts swapped in the message",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\"The LMS returned \" + n + \" and \" + n2 + \" were expected\");",
+      "to": "\"The LMS returned \" + n2 + \" and \" + n + \" were expected\");"
+    },
+    {
+      "name": "objects: contained in the returned",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const r = deref(specialResult2).contains(deref(specialResult).getObj(i));",
+      "to": "      const r = deref(specialResult).contains(deref(specialResult2).getObj(i));"
+    },
+    {
+      "name": "objects: a miss does not stick",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const r = deref(specialResult2).contains(deref(specialResult).getObj(i));\n      bl = bl && r;\n      if (bl) {",
+      "to": "      const r = deref(specialResult2).contains(deref(specialResult).getObj(i));\n      bl = bl && r;\n      if (r) {"
+    },
+    {
+      "name": "objects: expected message names the expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.addMessage(TestCaseEvaluator.DL, 2, \"Objective \" + deref(specialResult).getObj(i) + \" was expected\");",
+      "to": "      this.addMessage(TestCaseEvaluator.DL, 2, \"Objective \" + deref(specialResult2).getObj(i) + \" was expected\");"
+    },
+    {
+      "name": "objects: miss message dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.addMessage(TestCaseEvaluator.DL, 3, \"Objective \" + deref(specialResult).getObj(i) + \" was not expected\");",
+      "to": "    void 0;"
+    },
+    {
+      "name": "regular: request_valid not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (deref(this.mCurrParameters).indexOf(\"request_valid\") > -1) {\n      bl = this.evaluateRequestValid(string);",
+      "to": "    if (deref(this.mCurrParameters).indexOf(\"request-valid\") > -1) {\n      bl = this.evaluateRequestValid(string);"
+    },
+    {
+      "name": "regular: the id not replaced by the index",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.mCurrParameters = this.replaceObjWithIndex(this.mCurrParameters, n);",
+      "to": "        void n;"
+    },
+    {
+      "name": "regular: data model not set up",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.setUpDM(this.mCurrParameters, string2);",
+      "to": "      void string2;"
+    },
+    {
+      "name": "regular: the binding not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.mDMBinding = deref(dMRequest.getNextToken()).getValue();",
+      "to": "      deref(dMRequest.getNextToken()).getValue();"
+    },
+    {
+      "name": "regular: found on 401",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      bl = n2 === 0;\n      if (bl) {\n        if (!dMRequest.hasMoreTokens()) {",
+      "to": "      bl = n2 === 0 || n2 === 401;\n      if (bl) {\n        if (!dMRequest.hasMoreTokens()) {"
+    },
+    {
+      "name": "regular: more tokens ignored",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        if (!dMRequest.hasMoreTokens()) {\n          const dMElement",
+      "to": "        if (true) {\n          const dMElement"
+    },
+    {
+      "name": "regular: the expected value not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          dMElement.setValue(RequestToken.new$SZ(string2, true), true);",
+      "to": "          void 0;"
+    },
+    {
+      "name": "regular: equal on any code",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          bl = n3 === 9501;",
+      "to": "          bl = n3 !== 0;"
+    },
+    {
+      "name": "regular: values swapped in the message",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          this.sendGeneralEvalMessage(TestCaseEvaluator.DL, bl ? 2 : 3, this.getEvalCall(), string2, string);\n        } else {",
+      "to": "          this.sendGeneralEvalMessage(TestCaseEvaluator.DL, bl ? 2 : 3, this.getEvalCall(), string, string2);\n        } else {"
+    },
+    {
+      "name": "regular: malformed passes",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          bl = false;\n          this.addMessage(TestCaseEvaluator.DL, 3, \"Malformed data model element: \"",
+      "to": "          this.addMessage(TestCaseEvaluator.DL, 3, \"Malformed data model element: \""
+    },
+    {
+      "name": "regular: not found message dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.addMessage(TestCaseEvaluator.DL, 3, \"Unable to find data model element: \" + this.getDMElement());",
+      "to": "        void 0;"
+    },
+    {
+      "name": "comments: 301 not valid",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (n === 0 || n === 301 || n === 403 ||",
+      "to": "    if (n === 0 || n === 403 ||"
+    },
+    {
+      "name": "comments: 403 not valid",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (n === 0 || n === 301 || n === 403 ||",
+      "to": "    if (n === 0 || n === 301 ||"
+    },
+    {
+      "name": "comments: 401 valid anywhere",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "(deref(this.mCurrParameters) === \"cmi.comments_from_lms\" && n === 401)) {",
+      "to": "n === 401) {"
+    },
+    {
+      "name": "comments: 401 never valid",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "(deref(this.mCurrParameters) === \"cmi.comments_from_lms\" && n === 401)) {",
+      "to": "false) {"
+    },
+    {
+      "name": "comments: a bad code is 0",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const n = parseJavaInt(deref(this.mCurrRetResult).getErrorCode());",
+      "to": "    let n = 0;\n    try {\n      n = parseJavaInt(deref(this.mCurrRetResult).getErrorCode());\n    } catch ($e) {\n      caught($e, \"NumberFormatException\");\n    }"
+    },
+    {
+      "name": "replace: the head keeps the '&'",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const string2 = javaSubstring(s, 0, s.indexOf(\"&\"));\n    const string3",
+      "to": "    const string2 = javaSubstring(s, 0, s.indexOf(\"&\") + 1);\n    const string3"
+    },
+    {
+      "name": "replace: the tail keeps the '&'",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const string3 = javaSubstring(s, s.lastIndexOf(\"&\") + 1, s.length);\n    return string2 + n + string3;",
+      "to": "    const string3 = javaSubstring(s, s.lastIndexOf(\"&\"), s.length);\n    return string2 + n + string3;"
+    },
+    {
+      "name": "addDM: the first not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.mDataModels = new JavaHashtable<string | null, DataModel | null>();\n        this.mDataModels.put(dataModel.getDMBindingString(), dataModel);",
+      "to": "        this.mDataModels = new JavaHashtable<string | null, DataModel | null>();"
+    },
+    {
+      "name": "addDM: a new model each time",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        if (dataModel2 === null) {\n          this.mDataModels.put(",
+      "to": "        if (dataModel2 !== undefined) {\n          this.mDataModels.put("
+    },
+    {
+      "name": "addDM: later models not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        if (dataModel2 === null) {\n          this.mDataModels.put(dataModel.getDMBindingString(), dataModel);\n        }",
+      "to": "        void dataModel2;"
+    },
+    {
+      "name": "status: UI success ignored",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = this.mUISuccess && this.mResultsSuccess;",
+      "to": "    const bl = this.mResultsSuccess;"
+    },
+    {
+      "name": "status: results success ignored",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = this.mUISuccess && this.mResultsSuccess;",
+      "to": "    const bl = this.mUISuccess;"
+    },
+    {
+      "name": "status: UI success not reset",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mUISuccess = true;\n    this.mResultsSuccess = true;\n    return bl;",
+      "to": "    this.mResultsSuccess = true;\n    return bl;"
+    },
+    {
+      "name": "status: results success not reset",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    this.mUISuccess = true;\n    this.mResultsSuccess = true;\n    return bl;",
+      "to": "    this.mUISuccess = true;\n    return bl;"
+    },
+    {
+      "name": "send: ErrorString not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      (string2.indexOf(\"ErrorString\") > -1 ||",
+      "to": "      (string2.indexOf(\"Error String\") > -1 ||"
+    },
+    {
+      "name": "send: Diagnostic not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": " || string2.indexOf(\"Diagnostic\") > -1) &&",
+      "to": " || string2.indexOf(\"Diagnostics\") > -1) &&"
+    },
+    {
+      "name": "send: less255 not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "(deref(string3) === LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"less255\") ||",
+      "to": "(deref(string3) === \"less255\" ||"
+    },
+    {
+      "name": "send: emptyCS not special",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "|| deref(string3) === LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"emptyCS\"))",
+      "to": "|| deref(string3) === \"emptyCS\")"
+    },
+    {
+      "name": "send: no deref of the expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "(deref(string3) === LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"less255\") || deref(string3) === LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"emptyCS\"))",
+      "to": "(string3 === LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"less255\") || string3 === LMSMessages.getInstance$().getString$SS(TestCaseEvaluator.COMMANDS, \"emptyCS\"))"
+    },
+    {
+      "name": "send: special message quotes the expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\" - Expected: \" + string3 + \" - LMS Returned: \\\"\" + string4 + \"\\\"\");\n    } else {",
+      "to": "\" - Expected: \\\"\" + string3 + \"\\\" - LMS Returned: \\\"\" + string4 + \"\\\"\");\n    } else {"
+    },
+    {
+      "name": "send: plain message drops the quotes",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    } else {\n      this.addMessage(string, n, \"Evaluating \" + string2 + \" - Expected: \\\"\" + string3 + \"\\\" - LMS Returned: \\\"\" + string4 + \"\\\"\");",
+      "to": "    } else {\n      this.addMessage(string, n, \"Evaluating \" + string2 + \" - Expected: \" + string3 + \" - LMS Returned: \" + string4);"
+    },
+    {
+      "name": "addMessage: the logger ignored",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (this.mLI !== null) {\n      this.mLI.addMessage$SO(",
+      "to": "    if (false) {\n      deref(this.mLI).addMessage$SO("
+    },
+    {
+      "name": "addMessage: the logger gets the wrong log",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      this.mLI.addMessage$SO(string, LogMessage.new$IS(n, string2));",
+      "to": "      this.mLI.addMessage$SO(TestCaseEvaluator.DL, LogMessage.new$IS(n, string2));"
+    },
+    {
+      "name": "addMessage: printed without the type",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\"\\nType: \" + n + \"\\nMessage: \"",
+      "to": "\"\\nMessage: \""
+    },
+    {
+      "name": "addMessage: printed without the log",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    System.out.println(\"\\n------Message------\\nLog: \" + string +",
+      "to": "    System.out.println(\"\\n------Message------\\nLog: \" +"
+    },
+    {
+      "name": "eval call: the 'do' kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const string = javaSubstring(command, 2, command.length);",
+      "to": "    const string = javaSubstring(command, Math.min(2, command.length), command.length);"
+    },
+    {
+      "name": "eval call: the index not put in",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      string2 = string3 + deref(this.mCurrRetResult).getIndex() + string4;",
+      "to": "      string2 = string3 + \"&\" + string4;"
+    },
+    {
+      "name": "eval call: '&' not looked for",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (string2.indexOf(\"&\") > -1) {\n      const string3 = javaSubstring(string2, 0, string2.indexOf(\"&\"));",
+      "to": "    if (false) {\n      const string3 = javaSubstring(string2, 0, string2.indexOf(\"&\"));"
+    },
+    {
+      "name": "eval call: the tail from the first '&'",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const string4 = javaSubstring(string2, string2.lastIndexOf(\"&\") + 1, string2.length);\n      string2 = string3",
+      "to": "      const string4 = javaSubstring(string2, string2.indexOf(\"&\") + 1, string2.length);\n      string2 = string3"
+    },
+    {
+      "name": "element: '!' not looked for",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (params.indexOf(\"!\") !== -1) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "element: trailing '!' by substring",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        stringArray[0] = at(javaSplit(params, \"!\"), 0);",
+      "to": "        stringArray[0] = javaSubstring(params, 0, params.indexOf(\"!\"));"
+    },
+    {
+      "name": "element: trailing '!' read as a value",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      if (params.indexOf(\"!\") === params.length - 1) {",
+      "to": "      if (params.indexOf(\"!\") === params.length) {"
+    },
+    {
+      "name": "element: the value cut at the next '!'",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        stringArray[1] = javaSubstring(params, params.indexOf(\"!\") + 1, params.length);",
+      "to": "        stringArray[1] = javaSubstring(params, params.indexOf(\"!\") + 1, params.lastIndexOf(\"!\") > params.indexOf(\"!\") ? params.lastIndexOf(\"!\") : params.length);"
+    },
+    {
+      "name": "element: pair without its space",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      return \"\\\"\" + stringArray[0] + \"\\\", \\\"\" + stringArray[1] + \"\\\"\";",
+      "to": "      return \"\\\"\" + stringArray[0] + \"\\\",\\\"\" + stringArray[1] + \"\\\"\";"
+    },
+    {
+      "name": "find: the first token not checked",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (requestToken !== null && requestToken.getType() === 1) {",
+      "to": "    if (requestToken !== null) {"
+    },
+    {
+      "name": "find: not found is 0",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      } else {\n        n = 401;\n      }\n    } else {\n      n = 9000;\n    }",
+      "to": "      } else {\n        n = 0;\n      }\n    } else {\n      n = 9000;\n    }"
+    },
+    {
+      "name": "find: the element not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        dMProcessingInfo.mElement = dMElement;\n        requestToken = dMRequest.getNextToken();",
+      "to": "        requestToken = dMRequest.getNextToken();"
+    },
+    {
+      "name": "find: the loop never runs",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        while (!bl && dMRequest.hasMoreTokens() && n === 0) {",
+      "to": "        while (false) {"
+    },
+    {
+      "name": "find: the walk does not descend",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "          if (n === 0) {\n            dMElement = dMProcessingInfo.mElement;\n          } else {",
+      "to": "          if (n === 0) {\n            void 0;\n          } else {"
+    },
+    {
+      "name": "find: the loop's get value token not final",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "              if (requestToken.getType() === 4) {\n                bl = true;\n              // Dead in the original: the only caller",
+      "to": "              if (requestToken.getType() === 4) {\n                void 0;\n              // Dead in the original: the only caller"
+    },
+    {
+      "name": "find: children allowed",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (n === 0 && deref(deref(dMProcessingInfo.mElement).getDescription()).mChildren !== null) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "setUp: the first number read twice",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        if (n === -1) {\n          n = parseJavaInt(stringArray[i]);\n          continue;\n        }",
+      "to": "        if (n === -1 || n2 === -1) {\n          n = parseJavaInt(stringArray[i]);\n          continue;\n        }"
+    },
+    {
+      "name": "setUp: the second number not read",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        n2 = parseJavaInt(stringArray[i]);\n        continue;",
+      "to": "        parseJavaInt(stringArray[i]);\n        continue;"
+    },
+    {
+      "name": "setUp: index 0 not set up",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (n > -1) {\n      this.setDMElement(string, string2, n, n2);",
+      "to": "    if (n > 0) {\n      this.setDMElement(string, string2, n, n2);"
+    },
+    {
+      "name": "setDM: no second index",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      if (n2 > -1) {\n        const stringArray = this.parseToArray(string, \".\");",
+      "to": "      if (n2 > 99) {\n        const stringArray = this.parseToArray(string, \".\");"
+    },
+    {
+      "name": "setDM: interactions from 0",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.setCollectionIds(this.convertArrayToElement(stringArray2), this.mInteractionIndex, n);",
+      "to": "        this.setCollectionIds(this.convertArrayToElement(stringArray2), 0, n);"
+    },
+    {
+      "name": "setDM: inner ids not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.setCollectionIds(string, 0, n2);",
+      "to": "        void n2;"
+    },
+    {
+      "name": "setDM: interaction index not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.mInteractionIndex = n;",
+      "to": "        void 0;"
+    },
+    {
+      "name": "setDM: objectives from 0",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.setCollectionIds(string, this.mObjectivesIndex, n);",
+      "to": "        this.setCollectionIds(string, 0, n);"
+    },
+    {
+      "name": "setDM: objectives index not kept",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        this.mObjectivesIndex = n;",
+      "to": "        void 0;"
+    },
+    {
+      "name": "setDM: the value not set",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const dMRequest = DMRequest.new$SSZ(string, string2, true);\n    deref(this.getDataModel(deref(dMRequest.getNextToken()).getValue())).setValue$O(dMRequest);\n  }",
+      "to": "    void string2;\n  }"
+    },
+    {
+      "name": "collection: patterns named id",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "this.updateArray(stringArray, \"pattern\") : this.updateArray(stringArray, \"id\");",
+      "to": "this.updateArray(stringArray, \"id\") : this.updateArray(stringArray, \"id\");"
+    },
+    {
+      "name": "collection: the last index skipped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    for (let i = n; i <= n2; ++i) {",
+      "to": "    for (let i = n; i < n2; ++i) {"
+    },
+    {
+      "name": "collection: ids named by index alone",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const dMRequest = DMRequest.new$SSZ(this.convertArrayToElement(stringArray2), \"id\" + i, true);",
+      "to": "      const dMRequest = DMRequest.new$SSZ(this.convertArrayToElement(stringArray2), \"\" + i, true);"
+    },
+    {
+      "name": "collection: no types",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      if (stringArray2.length >= 5 || !(deref(at(stringArray2, 1)) === \"interactions\")) continue;",
+      "to": "      continue;"
+    },
+    {
+      "name": "collection: the type from the returned",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": ", deref(this.mCurrExpResult).getType(), true);",
+      "to": ", deref(this.mCurrRetResult).getType(), true);"
+    },
+    {
+      "name": "collection: the name stays type",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      aset(stringArray2, stringArray2.length - 1, \"id\");\n    }",
+      "to": "    }"
+    },
+    {
+      "name": "parse: one part short",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    let n = 1;\n    let string2 = deref(string);",
+      "to": "    let n = 0;\n    let string2 = deref(string);"
+    },
+    {
+      "name": "parse: the last part dropped",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      aset(stringArray, n2++, s);\n      s = \"\";",
+      "to": "      s = \"\";"
+    },
+    {
+      "name": "convert: no dots",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      stringBuffer.append(\".\" + at(stringArray, i));",
+      "to": "      stringBuffer.append(at(stringArray, i));"
+    },
+    {
+      "name": "update: 4 parts cut",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (stringArray.length !== 4 && stringArray.length !== 6) {",
+      "to": "    if (stringArray.length !== 6) {"
+    },
+    {
+      "name": "update: 6 parts cut",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    if (stringArray.length !== 4 && stringArray.length !== 6) {",
+      "to": "    if (stringArray.length !== 4) {"
+    },
+    {
+      "name": "update: cut one more",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "      const stringArray2: (string | null)[] = new Array<string | null>(n).fill(null);",
+      "to": "      const stringArray2: (string | null)[] = new Array<string | null>(Math.max(n - 1, 0)).fill(null);"
+    },
+    {
+      "name": "update: the name not put last",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "        if (i === stringArray2.length - 1) {\n          stringArray2[i] = string;\n          break;\n        }",
+      "to": "        if (false) {\n          stringArray2[i] = string;\n          break;\n        }"
+    },
+    {
+      "name": "objective id: from the last '&'",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const string3 = javaSubstring(s, s.indexOf(\"&\") + 1, s.length);",
+      "to": "    const string3 = javaSubstring(s, s.lastIndexOf(\"&\") + 1, s.length);"
+    },
+    {
+      "name": "objective id: always equal",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = string4 === string2;",
+      "to": "    const bl = true;"
+    },
+    {
+      "name": "request valid: false not valid",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(string) === \"true\" || string === \"false\" || string === \"unknown\";",
+      "to": "    const bl = deref(string) === \"true\" || string === \"unknown\";"
+    },
+    {
+      "name": "request valid: unknown not valid",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "    const bl = deref(string) === \"true\" || string === \"false\" || string === \"unknown\";",
+      "to": "    const bl = deref(string) === \"true\" || string === \"false\";"
+    },
+    {
+      "name": "request valid: the bad message's expected",
+      "file": "src/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.ts",
+      "from": "\"true, false, or unknown\", string);",
+      "to": "string, string);"
+    },
+    {
+      "name": "lmsLogger double: the type not printed",
+      "file": "test/lib/doubles.ts",
+      "from": "System.out.println(\"addMessage \" + log + \" \" + deref(message).getMessageType() + \" \" + deref(message).getMessageText());",
+      "to": "System.out.println(\"addMessage \" + log + \" \" + deref(message).getMessageText());"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "objects: loop over the returned count",
+      "reason": "objCompare runs only after countCompare, joined by &&, has found the two counts equal, so looping to either count is the same loop."
+    },
+    {
+      "name": "regular: not found passes",
+      "reason": "The else branch is reached only when `bl = n2 === 0` is false, so the dropped `bl = false` stores the value bl already holds."
+    },
+    {
+      "name": "find: a get's value token not final",
+      "reason": "getNextToken returns the current token and then advances (DMRequest), so the token tested there is the one getCurToken just returned, which the enclosing test requires to be TOKEN_ELEMENT (1); the TOKEN_VALUE (3) and TOKEN_ARGUMENT (4) tests after it never hold, whatever they set."
+    },
+    {
+      "name": "setDM: counts set up",
+      "reason": "Every route to setUpDM excludes a param holding \"_count\": evaluateCurrentResult reaches evaluateRegularGet only through the request_valid branch (which goes to evaluateRequestValid before setUpDM) or the two branches that test indexOf(\"_count\") == -1, and replaceObjWithIndex only cuts text out between the '&'s."
+    }
+  ]
+}
