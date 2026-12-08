@@ -97,6 +97,18 @@ export class JavaFileWriter {
     }
   }
 
+  /**
+   * write(String), as Writer.write(String) runs it on a FileWriter: write(s, 0, s.length()), so a null string
+   * is a NullPointerException before anything else; then OutputStreamWriter.write(String, int, int), the
+   * StreamEncoder's write of the string's chars, which checks the stream is open (even for "") and encodes
+   * them as writeChars does (rt.jar 1.8.0_491, Writer and OutputStreamWriter decompiled). Evidence:
+   * jdk-oracle case charIo, the FileWriter-only cases.
+   */
+  write$S(s: string | null): void {
+    const text = deref(s);
+    this.writeChars(text);
+  }
+
   /** close(): a held high surrogate as "?", the byte buffer, then the file closed; a second close does nothing. */
   close(): void {
     if (!this.isOpen) return;

@@ -578,6 +578,16 @@ function run(c) {
       return String(new (Java.type("java.io.File")["(java.lang.String)"])(str(c.path)).getName());
     case "filePath":
       return String(new (Java.type("java.io.File")["(java.lang.String)"])(str(c.path)).getPath());
+    case "fileAbsolute": {
+      // Java 8's WinNTFileSystem reads user.dir at each resolve, so the case sets it, then puts it back.
+      var userDirBefore = System.getProperty("user.dir");
+      System.setProperty("user.dir", str(c.userDir));
+      try {
+        return String(new (Java.type("java.io.File")["(java.lang.String)"])(str(c.path)).getAbsolutePath());
+      } finally {
+        System.setProperty("user.dir", userDirBefore);
+      }
+    }
     case "lmsLinkName": {
       var name = new (Java.type("java.io.File")["(java.lang.String)"])(c.path).getName();
       var pieces = java.util.regex.Pattern.compile(c.p).split(name);
