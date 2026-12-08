@@ -17,7 +17,10 @@ statement. Where a convention trades readability for that check, the check wins.
 **What is translated from.** The source text is CFR's (`port/decompiled/cfr/`); from 0.15.0 on,
 Vineflower's (`port/decompiled/vineflower/`) is read beside it, method by method. Where the two disagree
 about control flow, neither is taken on trust: `javap -c -p` on the class in `legacy/` decides, and the
-translation says so at the site with the bytecode offsets. CFR has been seen to drop a `goto`
+translation says so at the site with the bytecode offsets. For a JDK class the same holds, with one trap:
+JDK 25's `javap -cp rt.jar java.io.File` prints JDK 25's own `java.io.File`, not Java 8's, because a
+`java.*` name resolves in the tool's runtime first. Extract the class file from the 1.8.0_491 `rt.jar` (7-Zip)
+and give javap that file; `javap -v` must show major version 52. CFR has been seen to drop a `goto`
 (`RequestToken(String, boolean)`, offset 39, which let a `{` token fall through to `parseInt`) and to
 leave out `catch (X e) { throw e; }` handlers. In `SCORM_2004_NAV_DMElement.validate` CFR declares the
 delimiter index without a value and assigns it only inside the `mDelimiters != null` branch, which Java
