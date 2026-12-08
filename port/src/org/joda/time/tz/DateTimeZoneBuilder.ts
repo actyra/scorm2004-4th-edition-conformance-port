@@ -1,3 +1,5 @@
+// Derived from Joda-Time 1.1 (http://www.joda.org/), licensed under the Apache License 2.0: translated to
+// TypeScript, so changed from the original. License and notice: third-party/joda-time-1.1/ and NOTICE.
 // @port java:org.joda.time.tz.DateTimeZoneBuilder
 // Translated from port/decompiled/cfr/joda-time-1.1/org/joda/time/tz/DateTimeZoneBuilder.java (Vineflower's
 // text is the same), with the nested classes the zone reader builds: DateTimeZoneBuilder$PrecalculatedZone,

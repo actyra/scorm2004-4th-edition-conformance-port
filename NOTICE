@@ -1,10 +1,11 @@
 NOTICE
 
-This repository contains two kinds of material under different terms.
+This repository contains three kinds of material under different terms.
 
-1. Material written for this project: everything outside legacy/, including the TypeScript port in
-   port/, the ledger, the tests, the oracle scripts and the documentation. Copyright (c) 2026 Actyra.
-   Released under the MIT License (see LICENSE).
+1. Material written for this project: everything outside legacy/ and third-party/, including the
+   TypeScript port in port/, the ledger, the tests, the oracle scripts and the documentation. Copyright (c)
+   2026 Actyra. Released under the MIT License (see LICENSE), except that the files item 3 names are also
+   under the third-party licenses given there.
 
    The port reproduces the behavior and the messages of the ADL SCORM 2004 4th Edition Test Suite
    Version 1.0 (Self Test). It was written by reading the original's Java classes (decompiled from the
@@ -16,6 +17,30 @@ This repository contains two kinds of material under different terms.
    and the LMS test content packages. These are unmodified copies. ADL's terms for them are reproduced
    below, copied from the original readme page licenseCopyright.html (markup removed, words unchanged).
    The third-party jars in legacy/extracted/.../lib/ keep their own licenses.
+
+3. Third-party code translated into the port. Each translated file begins with a notice that says so, and
+   the original licenses are kept, byte for byte, in third-party/ (checked by port/test/third-party.test.ts).
+
+   Joda-Time 1.1 (lib/joda-time-1.1.jar): the files under port/src/org/joda/ that carry a "@port java:"
+   tag are translations of it. Licensed under the Apache License, Version 2.0:
+   third-party/joda-time-1.1/LICENSE.txt and NOTICE.txt, copied from the jar's META-INF/. Its notice:
+
+     This product includes software developed by
+     Joda.org (http://www.joda.org/).
+
+   Apache Xerces-J 2.1.0 (lib/xercesImpl.jar): files under port/src/org/apache/, when they are added, are
+   translations of it. Licensed under the Apache Software License, Version 1.1, Copyright (c) 1999-2002 The
+   Apache Software Foundation: third-party/xerces-j-2.1.0/LICENSE, the release's LICENSE file
+   (https://github.com/apache/xerces2-j/blob/Xerces-J_2_1_0/LICENSE, git blob
+   70cb54a0d2d243f0896b5a75d4d454f71893eb62). ADL's readme below points to the Apache License 2.0, but
+   the 2.1.0 release itself is under 1.1. Each translated file begins with that license text. Its
+   acknowledgment:
+
+     This product includes software developed by the
+     Apache Software Foundation (http://www.apache.org/).
+
+   The names "Xerces", "Apache" and "Apache Software Foundation" are used here only to say where the code
+   comes from. Their owners do not endorse this project, and its name does not use them.
 
 The ADL Initiative has been formally sunset ("The ADL Initiative has been formally sunset.",
 https://adlnet.github.io/dodireference/). These files are kept so the original remains available for

@@ -7,6 +7,8 @@
 
 # Preserved originals and their checksum list: never convert, never diff as text.
 legacy/** -text
+# Third-party license texts, byte for byte as their releases ship them (test/third-party.test.ts).
+third-party/** -text
 *.exe binary
 *.jar binary
 *.msi binary

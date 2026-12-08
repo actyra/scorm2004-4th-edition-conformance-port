@@ -328,9 +328,15 @@ Steps 2 and 6 to 7 are each likely several PRs.
 - **Size.** Option A is the largest piece of the port. The slice holds 409 Xerces classes, 72 of them type
   only, with 120,671 instructions. Of these, 292 classes load in the original's run with the verifier off.
   If the user prefers B for Xerces (a corpus-proven validator, uncounted), steps 2, 3, 6 and 7 change.
-- **Licensing.** The repository is public. A translation of Xerces is a derivative work of it, so it must
-  carry the Apache notice: "This product includes software developed by the Apache Software Foundation". The
-  2002 release's own LICENSE file is not in the jar. ADL's readme (CTS_Readme/licenseCopyright.html) credits
-  Apache and points at the Apache License 2.0. Which license the 2.1.0 release text carries (Apache 1.1 or
-  2.0) is to be checked against the release itself before the first translated file is committed; both
-  allow this with the notice kept. Saxon is not mentioned in that readme, and Saxon is not translated here.
+- **Licensing, settled in #89.** The repository is public, and a translation of Xerces is a derivative work
+  of it.
+  - The release itself is under the Apache Software License 1.1, not 2.0. ADL's readme
+    (CTS_Readme/licenseCopyright.html) points at 2.0, but the release's own LICENSE file at tag
+    `Xerces-J_2_1_0` (git blob 70cb54a0) is the 1.1 text. That file is now kept byte for byte in
+    `third-party/xerces-j-2.1.0/LICENSE`.
+  - Clause 1 asks redistributed source to keep the notice, the conditions and the disclaimer, so each
+    translated file under `port/src/org/apache/` begins with that text and a line saying it was translated.
+    `scripts/third-party-notices.ts` writes these headers and `test/third-party.test.ts` requires them.
+  - Clause 3's acknowledgment is in NOTICE, README and the site's NOTICE.txt.
+  - The same PR covers Joda-Time 1.1 (Apache License 2.0), whose 64 translated files were already on main.
+  - Saxon is not mentioned in ADL's readme, and Saxon is not translated here.
