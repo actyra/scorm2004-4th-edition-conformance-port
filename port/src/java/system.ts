@@ -6,10 +6,19 @@
 export type OutSink = (text: string) => void;
 
 let sink: OutSink = () => {};
+let errSink: OutSink = () => {};
 let lineSeparator = "\r\n";
 
 export function setSystemOut(s: OutSink): void {
   sink = s;
+}
+
+/**
+ * System.err's sink. Only Throwable.printStackTrace writes there (src/java/runtime.ts). The oracle records
+ * System.out and java.util.logging, never System.err, so nothing compares what reaches it.
+ */
+export function setSystemErr(s: OutSink): void {
+  errSink = s;
 }
 
 export function setLineSeparator(sep: string): void {
@@ -24,12 +33,20 @@ function valueOf(x: unknown): string {
 }
 
 export class PrintStream {
+  private readonly toErr: boolean;
+  constructor(toErr = false) {
+    this.toErr = toErr;
+  }
+  private write(text: string): void {
+    if (this.toErr) errSink(text);
+    else sink(text);
+  }
   print(x: unknown): void {
-    sink(valueOf(x));
+    this.write(valueOf(x));
   }
   /** println() / println(x) */
   println(...x: [] | [unknown]): void {
-    sink((x.length === 0 ? "" : valueOf(x[0])) + lineSeparator);
+    this.write((x.length === 0 ? "" : valueOf(x[0])) + lineSeparator);
   }
 }
 
@@ -53,6 +70,7 @@ export function setSystemProperty(name: string, value: string | null): void {
 
 export const System = {
   out: new PrintStream(),
+  err: new PrintStream(true),
   getProperty(name: string): string | null {
     return name === "line.separator" ? lineSeparator : (properties.get(name) ?? null);
   },

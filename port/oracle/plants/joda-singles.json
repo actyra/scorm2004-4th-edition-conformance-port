@@ -261,14 +261,14 @@
     {
       "name": "replay usesUnset: a text step on an unset ref is run (s.text not collected)",
       "file": "test/lib/call-replay.ts",
-      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];",
-      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, ...(s.same ?? [])];"
+      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];",
+      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.closeWriter, s.writeTo, ...(s.same ?? [])];"
     },
     {
       "name": "replay usesUnset: a same step on an unset ref is run (s.same not collected)",
       "file": "test/lib/call-replay.ts",
-      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];",
-      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text];"
+      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, ...(s.same ?? [])];",
+      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo];"
     }
   ],
   "equivalent": []

@@ -24,6 +24,11 @@
  *   { stringBuffer: "<text>", as: "b" }   a new java.lang.StringBuffer holding the text, for a method that
  *        appends to a buffer its caller passes (Joda's FormatUtils and printers); recorded as
  *        {"stringBuffer": "<text>"}
+ *   { outputStreamWriter: "<path>", as: "w" }   new OutputStreamWriter(new FileOutputStream(path), "UTF-16"), for
+ *        DetailedLogWriter(OutputStreamWriter); recorded as {"outputStreamWriter": true}
+ *   { closeWriter: "w" }   close() on the OutputStreamWriter the ref holds; recorded as ret null
+ *   { writeTo: "w", value: "<text>" }   write(text) then flush() on the OutputStreamWriter the ref holds, to show
+ *        whether a writer a class was given is still open; recorded as ret null
  *   { text: "b" }   the current text of the StringBuffer the ref holds (any other ref is a harness error);
  *        recorded as the string
  *   { same: ["a", "b"] }   whether the two refs hold the same object (Java's ==), recorded as a boolean; a
@@ -72,6 +77,10 @@
  * A scenario with "env": { NAME: value | null } runs in a JVM whose environment has those variables set
  * (null: absent). run-oracle.ts starts one JVM per distinct env; this script only checks that the JVM it runs
  * in has the scenario's env ("${HOME}" in a value stands for the test home, checked only for presence).
+ * A scenario with "files": true gets a new, empty folder of its own under -Dscorm.files: "${FILES}" in any
+ * string argument or path stands for it, each step records the text its files gained ("files":
+ * { "<relative path>": "<text added>" }, decoded as UTF-16 when the file starts with a byte order mark),
+ * and the folder's path is written back as "${FILES}" in the records.
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
@@ -79,6 +88,8 @@ load(__DIR__ + "jjs/harness.js");
 
 var args = arguments;
 var System = Java.type("java.lang.System");
+var Files = Java.type("java.nio.file.Files");
+var Paths = Java.type("java.nio.file.Paths");
 var JClass = Java.type("java.lang.Class");
 var JString = Java.type("java.lang.String");
 var Modifier = Java.type("java.lang.reflect.Modifier");
@@ -174,7 +185,28 @@ function put(a, i, v, type, refs) {
   }
   if (typeof v === "boolean") { Box.setBoolean(a, i, v); return; }
   if (n === "char" || n === "java.lang.Character") { Box.setChar(a, i, String(v)); return; }
-  Box.set(a, i, new JString(v));
+  Box.set(a, i, new JString(withFiles(v)));
+}
+
+/** The scenario's own folder ("files": true), or null. */
+var filesDir = null;
+/** s with "${FILES}" replaced by the scenario's folder. */
+function withFiles(s) {
+  if (s.indexOf("${FILES}") < 0) return s;
+  if (filesDir === null) throw new Error("call-oracle: ${FILES} in a scenario without files: true");
+  return s.split("${FILES}").join(filesDir);
+}
+/** A record with the scenario's folder written back as "${FILES}". */
+function unFiles(v) {
+  if (filesDir === null) return v;
+  if (typeof v === "string") return v.split(filesDir).join("${FILES}");
+  if (Array.isArray(v)) return v.map(unFiles);
+  if (v !== null && typeof v === "object") {
+    var o = {};
+    Object.keys(v).forEach(function (k) { o[unFiles(k)] = unFiles(v[k]); });
+    return o;
+  }
+  return v;
 }
 
 /** The Java Object[] of a step's arguments for parameter types pts. */
@@ -201,6 +233,9 @@ function stepDescriptor(s, refs) {
   if (s.hashtable !== undefined) return "Ljava/util/Hashtable;";
   if (s.element !== undefined) return "Ljava/lang/Object;";
   if (s.stringBuffer !== undefined) return "Ljava/lang/StringBuffer;";
+  if (s.outputStreamWriter !== undefined) return "Ljava/io/OutputStreamWriter;";
+  if (s.closeWriter !== undefined) return "V";
+  if (s.writeTo !== undefined) return "V";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
   if (s.double !== undefined) return "Ljava/lang/Object;";
@@ -325,6 +360,29 @@ function step(s, refs) {
     if (typeof s.stringBuffer !== "string") throw new Error("stringBuffer step: the initial text must be a string");
     return new (Java.type("java.lang.StringBuffer"))(new JString(s.stringBuffer));
   }
+  if (s.outputStreamWriter !== undefined) {
+    if (typeof s.outputStreamWriter !== "string") throw new Error("outputStreamWriter step: the path must be a string");
+    var fos = new (Java.type("java.io.FileOutputStream")["(java.lang.String)"])(withFiles(s.outputStreamWriter));
+    return new (Java.type("java.io.OutputStreamWriter"))(fos, "UTF-16");
+  }
+  if (s.writeTo !== undefined) {
+    var wt = refs[s.writeTo];
+    if (wt === null || typeof wt !== "object" || !(wt instanceof Java.type("java.io.OutputStreamWriter"))) {
+      throw new Error("writeTo step: ref " + s.writeTo + " is not an OutputStreamWriter");
+    }
+    if (typeof s.value !== "string") throw new Error("writeTo step: the value must be a string");
+    wt["write(java.lang.String)"](new JString(s.value));
+    wt.flush();
+    return null;
+  }
+  if (s.closeWriter !== undefined) {
+    var wRef = refs[s.closeWriter];
+    if (wRef === null || typeof wRef !== "object" || !(wRef instanceof Java.type("java.io.OutputStreamWriter"))) {
+      throw new Error("closeWriter step: ref " + s.closeWriter + " is not an OutputStreamWriter");
+    }
+    wRef.close();
+    return null;
+  }
   if (s.text !== undefined) {
     var sbRef = refs[s.text];
     if (sbRef === null || typeof sbRef !== "object" || !(sbRef instanceof Java.type("java.lang.StringBuffer"))) {
@@ -377,7 +435,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element, s.text].concat(s.same || []);
+  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);
@@ -416,6 +474,12 @@ for (var i = 0; i < scenarios.length; i++) {
     else if (typeof sc.osName !== "string") throw new Error(sc.name + ": osName must be a string or null");
     else System.setProperty("os.name", sc.osName);
   }
+  if (sc.files === true) {
+    filesDir = String(Files.createTempDirectory(Paths.get(System.getProperty("scorm.files")), "s"));
+    H.setHome(filesDir);
+  } else if (sc.files !== undefined) {
+    throw new Error(sc.name + ": files must be true when given");
+  }
   H.freshLoader();
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
@@ -435,7 +499,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : retTyped(v, desc);
+      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
@@ -446,9 +510,14 @@ for (var i = 0; i < scenarios.length; i++) {
     var ch = cap();
     if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;
     if (ch.out !== "") rec.out = ch.out;
+    if (Object.keys(ch.files).length > 0) rec.files = ch.files;
     results.push(rec);
   }
-  out.scenarios.push({ name: sc.name, results: results });
+  out.scenarios.push({ name: sc.name, results: unFiles(results) });
+  if (filesDir !== null) {
+    H.setHome(null);
+    filesDir = null;
+  }
   if (sc.osName !== undefined) System.setProperty("os.name", pinnedOsName);
   if (sc.zone !== undefined) {
     System.setProperty("user.timezone", pinnedZoneProperty);

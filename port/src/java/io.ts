@@ -13,7 +13,7 @@
  * method, over any JavaInputStream; jdk-oracle case "dataInput" holds it to the JVM's, byte sequences
  * that end early (EOFException) and malformed modified UTF-8 (UTFDataFormatException) included.
  */
-import { throwJava } from "./runtime.ts";
+import { JavaException, throwJava } from "./runtime.ts";
 
 const isSlash = (c: string): boolean => c === "\\" || c === "/";
 const isLetter = (c: string): boolean => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z");
@@ -113,6 +113,246 @@ export class JavaFile {
     if (c0 === "\\") return c1 === "\\" ? 2 : 1;
     if (isLetter(c0) && c1 === ":") return n > 2 && path[2] === "\\" ? 3 : 2;
     return 0;
+  }
+}
+
+/**
+ * The host's file system, a host input (translation-conventions.md section 4 "Host inputs"): what a path
+ * names, and what Windows answers when a file cannot be opened, belong to the machine. The port keeps the
+ * JDK's side: File's normalization, the exception and its message, the encoder and its buffer. The host
+ * opens, writes raw bytes and closes, nothing else.
+ */
+export interface HostFileSystem {
+  /**
+   * Opens the file at path (as File normalized it) for writing from its start, creating it or truncating
+   * it: a handle, or the reason Windows gives when it cannot ("The system cannot find the path specified",
+   * "Access is denied", ...), which FileNotFoundException carries in parentheses after the path.
+   */
+  openForWrite(path: string): { handle: number } | { reason: string };
+  /**
+   * Appends bytes at the handle's position. A failure the JVM would meet in FileOutputStream.writeBytes (a
+   * full disk, a lost network share) is thrown as a Java IOException with the host's message
+   * (throwJava("IOException", ...)); it reaches the caller as on the JVM.
+   */
+  write(handle: number, bytes: Uint8Array): void;
+  /** Releases the handle; like write, may throw a Java IOException. */
+  close(handle: number): void;
+}
+
+let hostFileSystem: HostFileSystem | null = null;
+
+/** Installs (or with null, removes) the host's file system. With none, opening a file refuses. */
+export function setHostFileSystem(fs: HostFileSystem | null): void {
+  hostFileSystem = fs;
+}
+
+/** java.io.OutputStream, as the port's streams implement it. */
+export interface JavaOutputStream {
+  write$BII(b: Uint8Array, off: number, len: number): void;
+  flush(): void;
+  close(): void;
+}
+
+/**
+ * java.io.FileOutputStream (Java 8) over the host's file system. The checks before the open are the JVM's
+ * (jdk-oracle case "fosOpen"): a null name throws NullPointerException; a path with a NUL character
+ * throws FileNotFoundException "Invalid file path" (File.isInvalid); the empty path " (No such file or
+ * directory)", the JVM's own text. Any other failure is "<path> (<the host's reason>)".
+ */
+export class JavaFileOutputStream implements JavaOutputStream {
+  private readonly fs: HostFileSystem;
+  private readonly handle: number;
+  private closed = false;
+
+  private constructor(fs: HostFileSystem, handle: number) {
+    this.fs = fs;
+    this.handle = handle;
+  }
+
+  /** new FileOutputStream(String): new File(name) (null stays null), then FileOutputStream(File). */
+  static new$S(name: string | null): JavaFileOutputStream {
+    return JavaFileOutputStream.new$File(name === null ? null : new JavaFile(name));
+  }
+
+  /** new FileOutputStream(File). */
+  static new$File(file: JavaFile | null): JavaFileOutputStream {
+    if (file === null) throwJava("NullPointerException");
+    const path = file.getPath();
+    if (path.indexOf("\u0000") >= 0) throwJava("FileNotFoundException", "Invalid file path");
+    if (path === "") throwJava("FileNotFoundException", " (No such file or directory)");
+    if (hostFileSystem === null) throw new Error("FileOutputStream is not supported by the port without a host file system (setHostFileSystem)");
+    const r = hostFileSystem.openForWrite(path);
+    if ("reason" in r) throwJava("FileNotFoundException", path + " (" + r.reason + ")");
+    return new JavaFileOutputStream(hostFileSystem, r.handle);
+  }
+
+  write$BII(b: Uint8Array, off: number, len: number): void {
+    // Java 8's native writeBytes returns at once for a length of 0, before it looks at the descriptor, so an
+    // empty write after close() does nothing (jdk case fosClosed, op "e"). No ADL caller writes 0 bytes:
+    // StreamEncoder writes only when it holds bytes.
+    if (len === 0) return;
+    // After close() the descriptor is gone: Java's native writeBytes throws "Stream Closed" (jdk case
+    // fosClosed). close() marks the stream closed before the host's close, so this holds after a close
+    // that failed too, as on the JVM, which clears the descriptor before closing the handle.
+    if (this.closed) throwJava("IOException", "Stream Closed");
+    this.fs.write(this.handle, b.slice(off, off + len));
+  }
+
+  /** OutputStream.flush(): nothing; a FileOutputStream keeps no buffer. */
+  flush(): void {}
+
+  /** close(): releases the file once; a second close does nothing. */
+  close(): void {
+    if (this.closed) return;
+    this.closed = true;
+    this.fs.close(this.handle);
+  }
+}
+
+/** UTF-16's replacement for a character it cannot encode (a lone surrogate): U+FFFD, big-endian. */
+const REPLACEMENT = [0xff, 0xfd];
+/** StreamEncoder's byte buffer (DEFAULT_BYTE_BUFFER_SIZE). */
+const BYTE_BUFFER_SIZE = 8192;
+
+/**
+ * java.io.OutputStreamWriter with the charset "UTF-16", the only one ADL names, as Java 8's StreamEncoder
+ * and UTF_16 encoder (sun.nio.cs.UnicodeEncoder) run it. jdk-oracle case "osw" holds each rule to the JVM's
+ * bytes after every write, flush and close:
+ * - The byte order mark (FE FF) goes out with the first write that has characters to encode, and only then.
+ * - Bytes collect in an 8192-byte buffer. The buffer is written to the stream when the next character does
+ *   not fit (a buffer left exactly full waits), on flush() and on close().
+ * - A high surrogate that ends a write is held until the next write. If that write starts with a low
+ *   surrogate the pair is encoded; otherwise the held one, and any other lone surrogate, becomes U+FFFD.
+ *   close() encodes a still-held one as U+FFFD; flush() leaves it held.
+ * - write() and flush() after close() throw IOException "Stream closed"; a second close() does nothing.
+ */
+export class JavaOutputStreamWriter {
+  private readonly out: JavaOutputStream;
+  private isOpen = true;
+  private needsMark = true;
+  private leftover: string | null = null;
+  private buf: number[] = [];
+
+  private constructor(out: JavaOutputStream) {
+    this.out = out;
+  }
+
+  /** new OutputStreamWriter(OutputStream, String). */
+  static new$OS(out: JavaOutputStream | null, charsetName: string | null): JavaOutputStreamWriter {
+    if (out === null) throwJava("NullPointerException"); // Writer(Object lock)
+    if (charsetName === null) throwJava("NullPointerException", "charsetName");
+    if (charsetName !== "UTF-16") throw new Error(`OutputStreamWriter charset ${charsetName} is not supported by the port: ADL names only UTF-16`);
+    return new JavaOutputStreamWriter(out);
+  }
+
+  /** Writer.write(String). */
+  write$S(str: string | null): void {
+    if (str === null) throwJava("NullPointerException");
+    this.ensureOpen();
+    if (str.length === 0) return;
+    let at = 0;
+    if (this.leftover !== null) at = this.flushLeftover(str, 0, false);
+    const rest = str.substring(at);
+    const used = this.encode(rest, false);
+    if (used < rest.length) this.leftover = rest[used];
+  }
+
+  flush(): void {
+    this.ensureOpen();
+    if (this.buf.length > 0) this.writeBytes();
+    this.out.flush();
+  }
+
+  close(): void {
+    if (!this.isOpen) return;
+    try {
+      this.flushLeftover(null, 0, true);
+      if (this.buf.length > 0) this.writeBytes();
+      this.out.close();
+    } catch (e) {
+      // StreamEncoder.implClose resets the encoder when an IOException ends the close, and the writer stays
+      // open. Over a FileOutputStream the reset is not observable: that stream marked itself closed before
+      // its failed close, so the next flush fails with "Stream Closed" (jdk case fosClosed).
+      if (e instanceof JavaException && e.isA("IOException")) this.needsMark = true;
+      throw e;
+    }
+    this.isOpen = false;
+  }
+
+  private ensureOpen(): void {
+    if (!this.isOpen) throwJava("IOException", "Stream closed");
+  }
+
+  private writeBytes(): void {
+    const bytes = Uint8Array.from(this.buf);
+    this.buf = [];
+    this.out.write$BII(bytes, 0, bytes.length);
+  }
+
+  /** Puts one character's bytes, writing the buffer first when they do not fit. */
+  private put(bytes: number[]): void {
+    if (this.buf.length + bytes.length > BYTE_BUFFER_SIZE) this.writeBytes();
+    for (const b of bytes) this.buf.push(b);
+  }
+
+  /**
+   * The encoder over s: returns how many characters it took. With endOfInput false a final high surrogate
+   * is not taken (it may start a pair the next write ends); with endOfInput true it becomes U+FFFD.
+   */
+  private encode(s: string, endOfInput: boolean): number {
+    if (s.length === 0) return 0;
+    if (this.needsMark) {
+      this.put([0xfe, 0xff]);
+      this.needsMark = false;
+    }
+    let i = 0;
+    while (i < s.length) {
+      const c = s.charCodeAt(i);
+      if (c < 0xd800 || c > 0xdfff) {
+        this.put([c >> 8, c & 0xff]);
+        i++;
+      } else if (c <= 0xdbff && i + 1 === s.length) {
+        if (!endOfInput) return i;
+        this.put(REPLACEMENT);
+        i++;
+      } else if (c <= 0xdbff) {
+        const d = s.charCodeAt(i + 1);
+        if (d >= 0xdc00 && d <= 0xdfff) {
+          this.put([c >> 8, c & 0xff, d >> 8, d & 0xff]);
+          i += 2;
+        } else {
+          this.put(REPLACEMENT);
+          i++;
+        }
+      } else {
+        this.put(REPLACEMENT);
+        i++;
+      }
+    }
+    return i;
+  }
+
+  /**
+   * StreamEncoder.flushLeftoverChar: the held character and the next one of s (from index at) encoded
+   * together; a high surrogate left at their end is held again and the step repeats with the next
+   * character. Returns the index in s after the characters it took.
+   */
+  private flushLeftover(s: string | null, at: number, endOfInput: boolean): number {
+    if (this.leftover === null && !endOfInput) return at;
+    let l = this.leftover ?? "";
+    let next = at;
+    if (s !== null && next < s.length) {
+      l += s[next];
+      next++;
+    }
+    const used = this.encode(l, endOfInput);
+    if (used < l.length) {
+      this.leftover = l[used];
+      if (s !== null && next < s.length) return this.flushLeftover(s, next, endOfInput);
+      return next;
+    }
+    this.leftover = null;
+    return next;
   }
 }
 

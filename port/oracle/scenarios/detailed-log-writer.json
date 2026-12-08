@@ -1,0 +1,3534 @@
+[
+ {
+  "name": "file log: header, every written type, closing, then nothing open",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\a_DetailedLog.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "type 0 & <text>"
+    ],
+    "as": "m0"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m0"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "type 1 & <text>"
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "type 2 & <text>"
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m2"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "type 3 & <text>"
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m3"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     4,
+     "type 4 & <text>"
+    ],
+    "as": "m4"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m4"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     5,
+     "type 5 & <text>"
+    ],
+    "as": "m5"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m5"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     6,
+     "type 6 & <text>"
+    ],
+    "as": "m6"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m6"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     9,
+     "type 9 & <text>"
+    ],
+    "as": "m7"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m7"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     10,
+     "type 10 & <text>"
+    ],
+    "as": "m8"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m8"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     11,
+     "type 11 & <text>"
+    ],
+    "as": "m9"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m9"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     12,
+     "type 12 & <text>"
+    ],
+    "as": "m10"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m10"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     13,
+     "type 13 & <text>"
+    ],
+    "as": "m11"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m11"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     14,
+     "type 14 & <text>"
+    ],
+    "as": "m12"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m12"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     15,
+     "type 15 & <text>"
+    ],
+    "as": "m13"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m13"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     16,
+     "type 16 & <text>"
+    ],
+    "as": "m14"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m14"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     17,
+     "type 17 & <text>"
+    ],
+    "as": "m15"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m15"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     18,
+     "type 18 & <text>"
+    ],
+    "as": "m16"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m16"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     19,
+     "type 19 & <text>"
+    ],
+    "as": "m17"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m17"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     20,
+     "type 20 & <text>"
+    ],
+    "as": "m18"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m18"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     21,
+     "type 21 & <text>"
+    ],
+    "as": "m19"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m19"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     22,
+     "type 22 & <text>"
+    ],
+    "as": "m20"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m20"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     23,
+     "type 23 & <text>"
+    ],
+    "as": "m21"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m21"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     24,
+     "type 24 & <text>"
+    ],
+    "as": "m22"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m22"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     25,
+     "type 25 & <text>"
+    ],
+    "as": "m23"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m23"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     26,
+     "type 26 & <text>"
+    ],
+    "as": "m24"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m24"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     27,
+     "type 27 & <text>"
+    ],
+    "as": "m25"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m25"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     17,
+     "again 17"
+    ],
+    "as": "m26"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m26"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     18,
+     "again 18"
+    ],
+    "as": "m27"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m27"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     24,
+     "again 24"
+    ],
+    "as": "m28"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m28"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close"
+    ],
+    "as": "m29"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m29"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after the close"
+    ],
+    "as": "m30"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m30"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "empty name: no file until a sublog",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped"
+    ],
+    "as": "m31"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m31"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\sub.xml"
+    ],
+    "as": "m32"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m32"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into the sublog"
+    ],
+    "as": "m33"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m33"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close the sublog"
+    ],
+    "as": "m34"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m34"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped again"
+    ],
+    "as": "m35"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m35"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "null name: the thread is stored but never started",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\second.xml"
+    ],
+    "as": "e"
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "never written"
+    ],
+    "as": "m36"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m36"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "e",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "e",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "second constructor queues a sublog",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m37"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m37"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\second.xml"
+    ],
+    "as": "e"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "into second"
+    ],
+    "as": "m38"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m38"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "e",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "e",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close second"
+    ],
+    "as": "m39"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m39"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "into main again"
+    ],
+    "as": "m40"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m40"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m41"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m41"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in the constructor: a missing folder",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\missing\\a.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after"
+    ],
+    "as": "m42"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m42"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in a sublog: a missing folder",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\missing\\a.xml"
+    ],
+    "as": "m43"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m43"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped: the second writer is empty"
+    ],
+    "as": "m44"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m44"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close: nothing open"
+    ],
+    "as": "m45"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m45"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m46"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m46"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m47"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m47"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in the constructor: a question mark",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\a?.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after"
+    ],
+    "as": "m48"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m48"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in a sublog: a question mark",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\a?.xml"
+    ],
+    "as": "m49"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m49"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped: the second writer is empty"
+    ],
+    "as": "m50"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m50"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close: nothing open"
+    ],
+    "as": "m51"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m51"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m52"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m52"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m53"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m53"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in the constructor: a NUL",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\a\u0000.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after"
+    ],
+    "as": "m54"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m54"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in a sublog: a NUL",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\a\u0000.xml"
+    ],
+    "as": "m55"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m55"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped: the second writer is empty"
+    ],
+    "as": "m56"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m56"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close: nothing open"
+    ],
+    "as": "m57"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m57"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m58"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m58"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m59"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m59"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in the constructor: the folder itself",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "after"
+    ],
+    "as": "m60"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m60"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "refused name in a sublog: the folder itself",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}"
+    ],
+    "as": "m61"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m61"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped: the second writer is empty"
+    ],
+    "as": "m62"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m62"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close: nothing open"
+    ],
+    "as": "m63"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m63"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m64"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m64"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m65"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m65"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "sublog: second writer, back to the first",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m66"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m66"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\sub.xml"
+    ],
+    "as": "m67"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m67"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "into sub"
+    ],
+    "as": "m68"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m68"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close sub"
+    ],
+    "as": "m69"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m69"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "into main"
+    ],
+    "as": "m70"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m70"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m71"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m71"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "sublog over an open sublog",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\sub1.xml"
+    ],
+    "as": "m72"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m72"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into sub1"
+    ],
+    "as": "m73"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m73"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "${FILES}\\sub2.xml"
+    ],
+    "as": "m74"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m74"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into sub2"
+    ],
+    "as": "m75"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m75"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close sub2"
+    ],
+    "as": "m76"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m76"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close main"
+    ],
+    "as": "m77"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m77"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "sublog with a null name",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     null
+    ],
+    "as": "m78"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m78"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped"
+    ],
+    "as": "m79"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m79"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close: nothing open"
+    ],
+    "as": "m80"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m80"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into main"
+    ],
+    "as": "m81"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m81"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "stopLogWritingThread: the writer keeps writing",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "stopLogWritingThread",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "still written"
+    ],
+    "as": "m82"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m82"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close"
+    ],
+    "as": "m83"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m83"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "null message: outer catch, then flush, closing, close",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "before"
+    ],
+    "as": "m84"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m84"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "never written"
+    ],
+    "as": "m85"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m85"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "null message with no log open: the flush fails on null",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close"
+    ],
+    "as": "m86"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m86"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "writer given: no header",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "outputStreamWriter": "${FILES}\\given.xml",
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     {
+      "ref": "w"
+     }
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "into given"
+    ],
+    "as": "m87"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m87"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close"
+    ],
+    "as": "m88"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m88"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "writeTo": "w",
+    "value": "after the close"
+   }
+  ]
+ },
+ {
+  "name": "writer given, closed outside",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "outputStreamWriter": "${FILES}\\given.xml",
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     {
+      "ref": "w"
+     }
+    ],
+    "as": "d"
+   },
+   {
+    "closeWriter": "w"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "write fails"
+    ],
+    "as": "m89"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m89"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "closing fails"
+    ],
+    "as": "m90"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m90"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped"
+    ],
+    "as": "m91"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m91"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "writer given, closed outside, then a null message",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "outputStreamWriter": "${FILES}\\given.xml",
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     {
+      "ref": "w"
+     }
+    ],
+    "as": "d"
+   },
+   {
+    "closeWriter": "w"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "writer given: null, then a second writer constructor",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped"
+    ],
+    "as": "m92"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m92"
+     }
+    ]
+   },
+   {
+    "outputStreamWriter": "${FILES}\\unused.xml",
+    "as": "w"
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/io/OutputStreamWriter;)V",
+    "args": [
+     {
+      "ref": "w"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "get": "e",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "e",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "e",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "e",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "dropped too"
+    ],
+    "as": "m93"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m93"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "writeTo": "w",
+    "value": "written by the scenario"
+   }
+  ]
+ },
+ {
+  "name": "no-argument constructor: the methods called directly",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "()V",
+    "as": "d",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "initializeDetailedFile",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\direct.xml"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "addClosing",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "closeFile",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "closeFile",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "addClosing",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "initializeSubLog",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\direct-sub.xml"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "initializeSubLog",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\direct-sub2.xml"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "closeFile",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "initializeDetailedFile",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\missing\\x.xml"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "stopLogWritingThread",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mCurrentLogWriter"
+   },
+   {
+    "get": "d",
+    "field": "mDetailedFileName"
+   },
+   {
+    "get": "d",
+    "field": "mTestIsRunning"
+   },
+   {
+    "call": "d",
+    "method": "isRunning",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "texts: surrogates and a long message",
+  "osName": "Windows 11",
+  "files": true,
+  "threads": true,
+  "steps": [
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "as": "c",
+    "args": []
+   },
+   {
+    "new": "org.adl.logging.DetailedLogWriter",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\main.xml"
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "pair 😀 lone \ud800 end"
+    ],
+    "as": "m94"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m94"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "high at the end \ud83d"
+    ],
+    "as": "m95"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m95"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "as": "m96"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m96"
+     }
+    ]
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "close"
+    ],
+    "as": "m97"
+   },
+   {
+    "call": "c",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m97"
+     }
+    ]
+   }
+  ]
+ }
+]

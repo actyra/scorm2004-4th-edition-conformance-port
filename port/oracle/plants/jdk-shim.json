@@ -641,6 +641,138 @@
       "file": "src/java/regex.ts",
       "from": "    return javaSplit(input, this.source);",
       "to": "    return javaSplit(input, this.source, -1);"
+    },
+    {
+      "name": "shim OutputStreamWriter: never closed for writes",
+      "file": "src/java/io.ts",
+      "from": "    if (!this.isOpen) throwJava(\"IOException\", \"Stream closed\");",
+      "to": "    if (false) throwJava(\"IOException\", \"Stream closed\");"
+    },
+    {
+      "name": "shim OutputStreamWriter: closed message",
+      "file": "src/java/io.ts",
+      "from": "    if (!this.isOpen) throwJava(\"IOException\", \"Stream closed\");",
+      "to": "    if (!this.isOpen) throwJava(\"IOException\", \"Stream is closed\");"
+    },
+    {
+      "name": "shim OutputStreamWriter: a buffer left exactly full is written",
+      "file": "src/java/io.ts",
+      "from": "    if (this.buf.length + bytes.length > BYTE_BUFFER_SIZE) this.writeBytes();",
+      "to": "    if (this.buf.length + bytes.length >= BYTE_BUFFER_SIZE) this.writeBytes();"
+    },
+    {
+      "name": "shim OutputStreamWriter: a byte order mark on every write",
+      "file": "src/java/io.ts",
+      "from": "      this.put([0xfe, 0xff]);\n      this.needsMark = false;\n",
+      "to": "      this.put([0xfe, 0xff]);\n"
+    },
+    {
+      "name": "shim OutputStreamWriter: little-endian mark",
+      "file": "src/java/io.ts",
+      "from": "      this.put([0xfe, 0xff]);",
+      "to": "      this.put([0xff, 0xfe]);"
+    },
+    {
+      "name": "shim OutputStreamWriter: a high surrogate ending a write is not held",
+      "file": "src/java/io.ts",
+      "from": "        if (!endOfInput) return i;\n",
+      "to": ""
+    },
+    {
+      "name": "shim OutputStreamWriter: two high surrogates make a pair",
+      "file": "src/java/io.ts",
+      "from": "        if (d >= 0xdc00 && d <= 0xdfff) {",
+      "to": "        if (d >= 0xd800 && d <= 0xdfff) {"
+    },
+    {
+      "name": "shim OutputStreamWriter: a lone low surrogate kept",
+      "file": "src/java/io.ts",
+      "from": "      } else {\n        this.put(REPLACEMENT);\n        i++;\n      }\n    }\n    return i;",
+      "to": "      } else {\n        this.put([c >> 8, c & 0xff]);\n        i++;\n      }\n    }\n    return i;"
+    },
+    {
+      "name": "shim OutputStreamWriter: replacement is \"?\"",
+      "file": "src/java/io.ts",
+      "from": "const REPLACEMENT = [0xff, 0xfd];",
+      "to": "const REPLACEMENT = [0x00, 0x3f];"
+    },
+    {
+      "name": "shim OutputStreamWriter: close drops a held surrogate",
+      "file": "src/java/io.ts",
+      "from": "      this.flushLeftover(null, 0, true);\n",
+      "to": ""
+    },
+    {
+      "name": "shim OutputStreamWriter: close does not write the buffer",
+      "file": "src/java/io.ts",
+      "from": "      if (this.buf.length > 0) this.writeBytes();\n      this.out.close();",
+      "to": "      this.out.close();"
+    },
+    {
+      "name": "shim OutputStreamWriter: flush does not write the buffer",
+      "file": "src/java/io.ts",
+      "from": "    this.ensureOpen();\n    if (this.buf.length > 0) this.writeBytes();\n    this.out.flush();",
+      "to": "    this.ensureOpen();\n    this.out.flush();"
+    },
+    {
+      "name": "shim OutputStreamWriter: flush after close allowed",
+      "file": "src/java/io.ts",
+      "from": "  flush(): void {\n    this.ensureOpen();\n",
+      "to": "  flush(): void {\n"
+    },
+    {
+      "name": "shim OutputStreamWriter: a held surrogate dropped by the next write",
+      "file": "src/java/io.ts",
+      "from": "    if (this.leftover !== null) at = this.flushLeftover(str, 0, false);\n",
+      "to": ""
+    },
+    {
+      "name": "shim OutputStreamWriter: a held high followed by a high is not held again",
+      "file": "src/java/io.ts",
+      "from": "      if (s !== null && next < s.length) return this.flushLeftover(s, next, endOfInput);\n",
+      "to": ""
+    },
+    {
+      "name": "shim OutputStreamWriter: charset name message",
+      "file": "src/java/io.ts",
+      "from": "throwJava(\"NullPointerException\", \"charsetName\");",
+      "to": "throwJava(\"NullPointerException\", \"charset\");"
+    },
+    {
+      "name": "shim FileOutputStream: NUL message",
+      "file": "src/java/io.ts",
+      "from": "throwJava(\"FileNotFoundException\", \"Invalid file path\");",
+      "to": "throwJava(\"FileNotFoundException\", \"Invalid path\");"
+    },
+    {
+      "name": "shim FileOutputStream: empty path message",
+      "file": "src/java/io.ts",
+      "from": "throwJava(\"FileNotFoundException\", \" (No such file or directory)\");",
+      "to": "throwJava(\"FileNotFoundException\", \"(No such file or directory)\");"
+    },
+    {
+      "name": "shim FileOutputStream: reason format",
+      "file": "src/java/io.ts",
+      "from": "throwJava(\"FileNotFoundException\", path + \" (\" + r.reason + \")\");",
+      "to": "throwJava(\"FileNotFoundException\", path + \": \" + r.reason);"
+    },
+    {
+      "name": "shim FileOutputStream: write after close message",
+      "file": "src/java/io.ts",
+      "from": "    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
+      "to": "    if (this.closed) throwJava(\"IOException\", \"Stream closed\");"
+    },
+    {
+      "name": "shim FileOutputStream: write after close allowed",
+      "file": "src/java/io.ts",
+      "from": "    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
+      "to": "    if (false) throwJava(\"IOException\", \"Stream Closed\");"
+    },
+    {
+      "name": "shim FileOutputStream: a 0-byte write after close throws",
+      "file": "src/java/io.ts",
+      "from": "    if (len === 0) return;\n",
+      "to": ""
     }
   ],
   "equivalent": [
@@ -655,6 +787,10 @@
     {
       "name": "shim File: z:\\ is a two-character prefix",
       "reason": "A prefix \"z:\\\" counted as 2 instead of 3: prefixLength is read only by getName, as \"index < prefixLength\". Every prefix but \"z:\" ends in \"\\\", so the last \"\\\" of the path is at or past the prefix's last character and getName takes the text after it with either length. The suite reaches no other File member that reads the prefix. Planted and run against jdk-oracle:fileName and filePath: missed."
+    },
+    {
+      "name": "shim OutputStreamWriter: write(\"\") encodes",
+      "reason": "The guard is Java's own (StreamEncoder.write returns at once for length 0), but without it the empty write changes nothing: with no held character, encode(\"\") returns before the byte order mark; with a held high surrogate, flushLeftover encodes it alone, finds it still at the end, holds it again and returns 0, and encode of the empty rest returns 0. Planted and run: missed."
     }
   ]
 }

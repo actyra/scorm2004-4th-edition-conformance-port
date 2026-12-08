@@ -337,13 +337,15 @@ two boxes by reference.
 `docs/design/java-profile-sites.md` together with the decision made for it.
 
 **Host inputs.** What the original read from the machine it ran on is the host's, given to the port at a
-JDK boundary, never guessed by it. Three so far:
+JDK boundary, never guessed by it. Five so far:
 
 | Input | Boundary | Host hook | Test replay |
 |---|---|---|---|
 | The default time zone | `TimeZone`'s native lookup | `setHostZone` (src/java/TimeZone.ts) | the pinned America/New_York, or the scenario's `zone` |
 | `os.name` | `System.getProperty` | `setSystemProperty("os.name", ...)` (src/java/system.ts); unset reads null | the scenario's `osName` |
 | What a command prints | `Runtime.exec(String)` | `setHostExec` (src/java/process.ts): the command string in, the decoded standard output out, or null when the program cannot be started (IOException) | test/lib/cmd-echo.ts, answering from the scenario's `env` |
+| Files written | `FileOutputStream` (open, write, close) | `setHostFileSystem` (src/java/io.ts): open answers a handle or the reason Windows gives; write and close may throw a Java IOException (a full disk) | test/lib/memory-fs.ts, answering as Windows did for the recorded path shapes; a scenario's `files` folder is `${FILES}` |
+| When a started thread runs | `Thread.start()` | `setHostSchedule` (src/java/threads.ts): the thread's work, to run later, never inside the call that started it | the replay runs everything scheduled after each step, as the oracle waits for the writers to park |
 
 `CTSEnvironmentVariable` and `EnvironmentVariable` read an environment variable by running
 `cmd.exe /c echo %NAME%`. The boundary is `exec`, not the environment: the port runs the original's code,
@@ -353,13 +355,31 @@ with metacharacters or non-ASCII text is the host runner's to supply. The oracle
 environment, with both suite variables pinned (oracle/run-oracle.ts), and records the real cmd.exe; the
 replay's runner matches it on every scenario (oracle/golden/cts-env.json).
 
+**printStackTrace.** `Throwable.printStackTrace()` writes `toString()` to System.err, without the
+`\tat ...` frames: they name the JVM's call stack (class, method, source line), which the port does not
+have. The oracle records System.out and java.util.logging, never System.err, so nothing compares it;
+test/detailed-log-writer-faults.test.ts checks the line that is written.
+
 ## 5. Threads, applets, the browser
 
 - ADL's writer threads (`DetailedLogWriter`, `SummaryLogWriter`) only take messages off a queue and
-  write them in order. The port keeps the classes, the queue and the per-message logic. "Run the
-  thread" becomes a drain scheduled on the host (`host.schedule`), so each channel produces the same
-  sequence. Only the interleaving *across* channels was ever a race; the oracle records each channel
-  per thread for that reason.
+  write them in order. The port keeps the classes, the queue and the per-message logic. `new Thread(r,
+  name).start()` is src/java/threads.ts's `JavaRunnableThread`: `start()` hands `run()` to the host's
+  schedule (`setHostSchedule`), and while a scheduled task runs, the current thread is that thread, so
+  java.util.logging records are kept by thread name as the oracle keeps them. Only the interleaving
+  *across* threads was ever a race; the oracle records each channel per thread for that reason.
+- A writer's `run()` is translated as written up to the point where Java blocks: `hasMessages()` on the
+  empty queue. There `wait()` has returned at once (next bullet), so `hasMessages()` returns false exactly
+  when Java would still be blocked in it. The translation parks the thread (`parkCurrentJavaThread`) with
+  the code that continues it, and returns. The next `notify()` on that queue schedules the continuation,
+  which goes on at the same `hasMessages()` call, now true, without re-testing the outer loop's
+  condition, which Java, blocked in the inner loop's test, does not re-test either
+  (src/org/adl/logging/DetailedLogWriter.ts, `loop(resumed)`). That is why `stopLogWritingThread()` stops
+  nothing in the original or here.
+- The oracle waits after each step until every writer that can still drain its queue is parked in
+  `hasMessages()` with the queue empty (oracle/jjs/harness.js `quiesce`); a queue whose writer was never
+  started, or has left `run()`, is not waited on. The replay runs the host schedule until it is empty after
+  each step. Recording oracle/golden/detailed-log-writer.json three times gave the same bytes each time.
 - `wait()` / `notify()` (only in `ADLMessageCollection`) go through port/src/java/monitor.ts. On one
   thread nothing could end a blocked `wait()`, so `javaWait` returns at once: `hasMessages()` on an empty
   queue sets `mLogWriterIsWaiting` and returns false. `javaNotify` calls the waker the host registered
@@ -374,8 +394,11 @@ replay's runner matches it on every scenario (oracle/golden/cts-env.json).
 - `JSObject.getWindow(applet).call(name, args)` / `.eval(s)` becomes the page object the host provides
   for that applet (`host.window(appletName)`). `AccessController.doPrivileged` runs its action
   directly; the `@port-host` tag records the swap.
-- Files (`FileOutputStream`, `File.mkdirs`, ...) go through `host.fs`, so a browser build can keep
-  logs in memory and a Node build can write them to disk.
+- Files (`FileOutputStream`, `File.mkdirs`, ...) go through the host's file system (`setHostFileSystem`,
+  section 4), so a browser build can keep logs in memory and a Node build can write them to disk. A call
+  scenario with `"files": true` gets a folder of its own on the oracle (`${FILES}` in its arguments) and
+  records, per step, the text each file gained, decoded from the original's UTF-16; the replay records the
+  in-memory files the same way.
 
 ## 6. What "the same" means (equivalence tests)
 

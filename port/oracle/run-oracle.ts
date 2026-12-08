@@ -63,7 +63,10 @@ function main(): void {
     // returns too (Joda's PreciseDurationField.hashCode adds its DurationFieldType's identity hash). The
     // value is unspecified by Java; 1 is one the JVM itself produces. Adding the flag changed no record of
     // any earlier golden (docs/design/translation-conventions.md, "Identity hash codes").
-    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
+    // scorm.files: where a "files": true call scenario gets its own folder (call-oracle.js).
+    const filesRoot = join(work, "files");
+    mkdirSync(filesRoot, { recursive: true });
+    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), scenarioFile, rawFile];
     // The suite's two environment variables are pinned, so a golden does not depend on the recording
     // machine (CTSEnvironmentVariable and EnvironmentVariable read them through cmd.exe):
