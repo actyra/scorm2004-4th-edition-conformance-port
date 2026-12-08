@@ -1,0 +1,671 @@
+{
+  "plants": [
+    {
+      "name": "setLMSName: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setLMSName(var1: string | null): void {\n    this.mLMSName = var1;",
+      "to": "  setLMSName(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getLMSName: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getLMSName(): string | null {\n    return this.mLMSName;",
+      "to": "  getLMSName(): string | null {\n    return this.mLMSVersion;"
+    },
+    {
+      "name": "setLMSVersion: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setLMSVersion(var1: string | null): void {\n    this.mLMSVersion = var1;",
+      "to": "  setLMSVersion(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getLMSVersion: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getLMSVersion(): string | null {\n    return this.mLMSVersion;",
+      "to": "  getLMSVersion(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setLMSVendor: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setLMSVendor(var1: string | null): void {\n    this.mLMSVendor = var1;",
+      "to": "  setLMSVendor(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getLMSVendor: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getLMSVendor(): string | null {\n    return this.mLMSVendor;",
+      "to": "  getLMSVendor(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setL1Name: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setL1Name(var1: string | null): void {\n    this.mL1Name = var1;",
+      "to": "  setL1Name(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getL1Name: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getL1Name(): string | null {\n    return this.mL1Name;",
+      "to": "  getL1Name(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setL1ID: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setL1ID(var1: string | null): void {\n    this.mL1ID = var1;",
+      "to": "  setL1ID(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getL1ID: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getL1ID(): string | null {\n    return this.mL1ID;",
+      "to": "  getL1ID(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setL2Name: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setL2Name(var1: string | null): void {\n    this.mL2Name = var1;",
+      "to": "  setL2Name(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getL2Name: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getL2Name(): string | null {\n    return this.mL2Name;",
+      "to": "  getL2Name(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setL2ID: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setL2ID(var1: string | null): void {\n    this.mL2ID = var1;",
+      "to": "  setL2ID(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getL2ID: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getL2ID(): string | null {\n    return this.mL2ID;",
+      "to": "  getL2ID(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setL1EnrollSuccess: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setL1EnrollSuccess(var1: boolean): void {\n    this.mL1EnrollSuccess = var1;",
+      "to": "  setL1EnrollSuccess(var1: boolean): void {\n    void var1;"
+    },
+    {
+      "name": "getL1EnrollSuccess: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getL1EnrollSuccess(): boolean {\n    return this.mL1EnrollSuccess;",
+      "to": "  getL1EnrollSuccess(): boolean {\n    return this.mL2EnrollSuccess;"
+    },
+    {
+      "name": "setL2EnrollSuccess: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setL2EnrollSuccess(var1: boolean): void {\n    this.mL2EnrollSuccess = var1;",
+      "to": "  setL2EnrollSuccess(var1: boolean): void {\n    void var1;"
+    },
+    {
+      "name": "getL2EnrollSuccess: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getL2EnrollSuccess(): boolean {\n    return this.mL2EnrollSuccess;",
+      "to": "  getL2EnrollSuccess(): boolean {\n    return this.mL1EnrollSuccess;"
+    },
+    {
+      "name": "setDetailedFileURI: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setDetailedFileURI(var1: string | null): void {\n    this.mDetailedFileURI = var1;",
+      "to": "  setDetailedFileURI(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getDetailedFileURI: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getDetailedFileURI(): string | null {\n    return this.mDetailedFileURI;",
+      "to": "  getDetailedFileURI(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "setDetailedFileLastModified: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setDetailedFileLastModified(var1: bigint): void {\n    this.mDetailedFileLastModified = var1;",
+      "to": "  setDetailedFileLastModified(var1: bigint): void {\n    void var1;"
+    },
+    {
+      "name": "getDetailedFileLastModified: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getDetailedFileLastModified(): bigint {\n    return this.mDetailedFileLastModified;",
+      "to": "  getDetailedFileLastModified(): bigint {\n    return 0n;"
+    },
+    {
+      "name": "setObjName: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setObjName(var1: string | null): void {\n    this.mObjName = var1;",
+      "to": "  setObjName(var1: string | null): void {\n    void var1;"
+    },
+    {
+      "name": "getObjName: another field",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getObjName(): string | null {\n    return this.mObjName;",
+      "to": "  getObjName(): string | null {\n    return this.mLMSName;"
+    },
+    {
+      "name": "default: mIndex",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mIndex = 0;\n",
+      "to": "    this.mIndex = 1;\n"
+    },
+    {
+      "name": "default: mLMSName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mLMSName = \"\";\n",
+      "to": "    this.mLMSName = null;\n"
+    },
+    {
+      "name": "default: mLMSVersion",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mLMSVersion = \"\";\n",
+      "to": "    this.mLMSVersion = null;\n"
+    },
+    {
+      "name": "default: mLMSVendor",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mLMSVendor = \"\";\n",
+      "to": "    this.mLMSVendor = null;\n"
+    },
+    {
+      "name": "default: mL1Name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mL1Name = \"\";\n",
+      "to": "    this.mL1Name = null;\n"
+    },
+    {
+      "name": "default: mL1ID",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mL1ID = \"\";\n",
+      "to": "    this.mL1ID = null;\n"
+    },
+    {
+      "name": "default: mL2Name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mL2Name = \"\";\n",
+      "to": "    this.mL2Name = null;\n"
+    },
+    {
+      "name": "default: mL2ID",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mL2ID = \"\";\n",
+      "to": "    this.mL2ID = null;\n"
+    },
+    {
+      "name": "default: mL1EnrollSuccess",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mL1EnrollSuccess = true;\n",
+      "to": "    this.mL1EnrollSuccess = false;\n"
+    },
+    {
+      "name": "default: mL2EnrollSuccess",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mL2EnrollSuccess = true;\n",
+      "to": "    this.mL2EnrollSuccess = false;\n"
+    },
+    {
+      "name": "default: mOverallStatus",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mOverallStatus = true;\n",
+      "to": "    this.mOverallStatus = false;\n"
+    },
+    {
+      "name": "default: mDetailedFileURI",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mDetailedFileURI = \"\";\n",
+      "to": "    this.mDetailedFileURI = null;\n"
+    },
+    {
+      "name": "default: mDetailedFileLastModified",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mDetailedFileLastModified = -1n;\n",
+      "to": "    this.mDetailedFileLastModified = 0n;\n"
+    },
+    {
+      "name": "default: mObjName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mObjName = \"\";\n",
+      "to": "    this.mObjName = null;\n"
+    },
+    {
+      "name": "memento setState: memCurrentPackagesToRun not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memCurrentPackagesToRun = outer.mCurrentPackagesToRun;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setPackagesToRun not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setPackagesToRun(this.memCurrentPackagesToRun);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memIndex",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memIndex = -1;\n",
+      "to": "    this.memIndex = 0;\n"
+    },
+    {
+      "name": "memento setState: memIndex not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memIndex = outer.mIndex;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setIndex not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setIndex(this.memIndex);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memLMSName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memLMSName = \"\";\n",
+      "to": "    this.memLMSName = null;\n"
+    },
+    {
+      "name": "memento setState: memLMSName not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memLMSName = outer.mLMSName;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setLMSName not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setLMSName(this.memLMSName);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memLMSVersion",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memLMSVersion = \"\";\n",
+      "to": "    this.memLMSVersion = null;\n"
+    },
+    {
+      "name": "memento setState: memLMSVersion not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memLMSVersion = outer.mLMSVersion;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setLMSVersion not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setLMSVersion(this.memLMSVersion);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memLMSVendor",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memLMSVendor = \"\";\n",
+      "to": "    this.memLMSVendor = null;\n"
+    },
+    {
+      "name": "memento setState: memLMSVendor not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memLMSVendor = outer.mLMSVendor;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setLMSVendor not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setLMSVendor(this.memLMSVendor);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memL1Name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL1Name = \"\";\n",
+      "to": "    this.memL1Name = null;\n"
+    },
+    {
+      "name": "memento setState: memL1Name not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL1Name = outer.mL1Name;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setL1Name not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setL1Name(this.memL1Name);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memL1ID",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL1ID = \"\";\n",
+      "to": "    this.memL1ID = null;\n"
+    },
+    {
+      "name": "memento setState: memL1ID not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL1ID = outer.mL1ID;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setL1ID not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setL1ID(this.memL1ID);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memL2Name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL2Name = \"\";\n",
+      "to": "    this.memL2Name = null;\n"
+    },
+    {
+      "name": "memento setState: memL2Name not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL2Name = outer.mL2Name;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setL2Name not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setL2Name(this.memL2Name);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memL2ID",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL2ID = \"\";\n",
+      "to": "    this.memL2ID = null;\n"
+    },
+    {
+      "name": "memento setState: memL2ID not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL2ID = outer.mL2ID;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setL2ID not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setL2ID(this.memL2ID);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memL1EnrollSuccess",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL1EnrollSuccess = false;\n",
+      "to": "    this.memL1EnrollSuccess = true;\n"
+    },
+    {
+      "name": "memento setState: memL1EnrollSuccess not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL1EnrollSuccess = outer.mL1EnrollSuccess;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setL1EnrollSuccess not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setL1EnrollSuccess(this.memL1EnrollSuccess);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memL2EnrollSuccess",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL2EnrollSuccess = false;\n",
+      "to": "    this.memL2EnrollSuccess = true;\n"
+    },
+    {
+      "name": "memento setState: memL2EnrollSuccess not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memL2EnrollSuccess = outer.mL2EnrollSuccess;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setL2EnrollSuccess not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setL2EnrollSuccess(this.memL2EnrollSuccess);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memOverallStatus",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memOverallStatus = true;\n",
+      "to": "    this.memOverallStatus = false;\n"
+    },
+    {
+      "name": "memento setState: memOverallStatus not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memOverallStatus = outer.mOverallStatus;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setOverallStatus not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setOverallStatus(this.memOverallStatus);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memDetailedFileURI",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memDetailedFileURI = \"\";\n",
+      "to": "    this.memDetailedFileURI = null;\n"
+    },
+    {
+      "name": "memento setState: memDetailedFileURI not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memDetailedFileURI = outer.mDetailedFileURI;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setDetailedFileURI not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setDetailedFileURI(this.memDetailedFileURI);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memDetailedFileLastModified",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memDetailedFileLastModified = -1n;\n",
+      "to": "    this.memDetailedFileLastModified = 0n;\n"
+    },
+    {
+      "name": "memento setState: memDetailedFileLastModified not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memDetailedFileLastModified = outer.mDetailedFileLastModified;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setDetailedFileLastModified not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setDetailedFileLastModified(this.memDetailedFileLastModified);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "memento default: memObjName",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memObjName = \"\";\n",
+      "to": "    this.memObjName = null;\n"
+    },
+    {
+      "name": "memento setState: memObjName not copied",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.memObjName = outer.mObjName;",
+      "to": "    void outer;"
+    },
+    {
+      "name": "memento getState: setObjName not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    deref(LMSSession.instance).setObjName(this.memObjName);",
+      "to": "    void deref;"
+    },
+    {
+      "name": "getInstance: a new one each time",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    if (LMSSession.instance === null) {\n      LMSSession.instance = LMSSession.new$();\n    }\n\n    return LMSSession.instance;",
+      "to": "    LMSSession.instance = LMSSession.new$();\n\n    return LMSSession.instance;"
+    },
+    {
+      "name": "setPackagesToRun: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mCurrentPackagesToRun = var1;",
+      "to": "    void var1;"
+    },
+    {
+      "name": "getTestCase: no null test",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return this.mCurrentPackagesToRun !== null && this.mIndex",
+      "to": "    return this.mIndex"
+    },
+    {
+      "name": "getTestCase: reads one past the end",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "this.mIndex < this.mCurrentPackagesToRun.length ?",
+      "to": "this.mIndex <= this.mCurrentPackagesToRun.length ?"
+    },
+    {
+      "name": "getTestCase: index not advanced",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "at(this.mCurrentPackagesToRun, this.mIndex++)",
+      "to": "at(this.mCurrentPackagesToRun, this.mIndex)"
+    },
+    {
+      "name": "getTestCase: advanced before the read",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "at(this.mCurrentPackagesToRun, this.mIndex++)",
+      "to": "at(this.mCurrentPackagesToRun, ++this.mIndex)"
+    },
+    {
+      "name": "getTestCase: advanced only when the read succeeds",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "at(this.mCurrentPackagesToRun, this.mIndex++)",
+      "to": "((v) => (this.mIndex++, v))(at(this.mCurrentPackagesToRun, this.mIndex))"
+    },
+    {
+      "name": "getTestCase: null past the end",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "this.mIndex++) : \"\";",
+      "to": "this.mIndex++) : null;"
+    },
+    {
+      "name": "getIndex: zero",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  getIndex(): number {\n    return this.mIndex;",
+      "to": "  getIndex(): number {\n    return 0;"
+    },
+    {
+      "name": "getOverallStatus: L1 not counted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return this.mOverallStatus && this.mL1EnrollSuccess && this.mL2EnrollSuccess;",
+      "to": "    return this.mOverallStatus && this.mL2EnrollSuccess;"
+    },
+    {
+      "name": "getOverallStatus: L2 not counted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return this.mOverallStatus && this.mL1EnrollSuccess && this.mL2EnrollSuccess;",
+      "to": "    return this.mOverallStatus && this.mL1EnrollSuccess;"
+    },
+    {
+      "name": "getOverallStatus: status not counted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return this.mOverallStatus && this.mL1EnrollSuccess && this.mL2EnrollSuccess;",
+      "to": "    return this.mL1EnrollSuccess && this.mL2EnrollSuccess;"
+    },
+    {
+      "name": "setOverallStatus: replaces",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.mOverallStatus = var1 && this.mOverallStatus;",
+      "to": "    this.mOverallStatus = var1;"
+    },
+    {
+      "name": "getNumOfChosenPackages: null gives 0",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return deref(this.mCurrentPackagesToRun).length;",
+      "to": "    return this.mCurrentPackagesToRun === null ? 0 : this.mCurrentPackagesToRun.length;"
+    },
+    {
+      "name": "getCurrentPackage: the next one",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return at(this.mCurrentPackagesToRun, this.mIndex - 1);",
+      "to": "    return at(this.mCurrentPackagesToRun, this.mIndex);"
+    },
+    {
+      "name": "getCurrentPackage: clamped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return at(this.mCurrentPackagesToRun, this.mIndex - 1);",
+      "to": "    return at(this.mCurrentPackagesToRun, Math.max(0, Math.min(this.mIndex - 1, deref(this.mCurrentPackagesToRun).length - 1)));"
+    },
+    {
+      "name": "wasLastTest: one later",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return this.mIndex >= deref(this.mCurrentPackagesToRun).length;",
+      "to": "    return this.mIndex > deref(this.mCurrentPackagesToRun).length;"
+    },
+    {
+      "name": "wasLastTest: null is the last",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    return this.mIndex >= deref(this.mCurrentPackagesToRun).length;",
+      "to": "    return this.mCurrentPackagesToRun === null || this.mIndex >= this.mCurrentPackagesToRun.length;"
+    },
+    {
+      "name": "setIndex: not stored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "  setIndex(var1: number): void {\n    this.mIndex = var1;",
+      "to": "  setIndex(var1: number): void {\n    void var1;"
+    },
+    {
+      "name": "resetState: keeps the instance",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    LMSSession.instance = null;\n    LMSSession.instance = LMSSession.new$();",
+      "to": "    LMSSession.instance = LMSSession.instance ?? LMSSession.new$();"
+    },
+    {
+      "name": "resetState: resets this one instead",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    LMSSession.instance = null;\n    LMSSession.instance = LMSSession.new$();",
+      "to": "    this.init$();\n    LMSSession.instance = this;"
+    },
+    {
+      "name": "setSessionStateFromMemento: anything accepted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    if (var1 instanceof LMSSession$LMSSessionMemento) {",
+      "to": "    if (var1 !== null) {\n      if (var1 instanceof LMSSession$LMSSessionMemento)"
+    },
+    {
+      "name": "setSessionStateFromMemento: state not restored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "      var1.getState(); // (LMSSession.LMSSessionMemento) var1 after its instanceof test: site C26",
+      "to": "      void var1;"
+    },
+    {
+      "name": "setSessionStateFromMemento: false on success",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "      var2 = true;",
+      "to": "      var2 = false;"
+    },
+    {
+      "name": "getMementoOfSessionState: state not taken",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    var1.setState();\n    return var1;",
+      "to": "    return var1;"
+    },
+    {
+      "name": "getMementoOfSessionState: of the shared instance",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    const var1 = LMSSession$LMSSessionMemento.new$O(this);",
+      "to": "    const var1 = LMSSession$LMSSessionMemento.new$O(LMSSession.getInstance());"
+    },
+    {
+      "name": "memento: the outer session not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    this.this$0 = this$0;\n    // super(): java.lang.Object",
+      "to": "    void this$0;\n    // super(): java.lang.Object"
+    },
+    {
+      "name": "memento getState: restores into the current instance",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    LMSSession.instance = LMSSession.new$();\n    deref(LMSSession.instance).setPackagesToRun",
+      "to": "    LMSSession.getInstance();\n    deref(LMSSession.instance).setPackagesToRun"
+    },
+    {
+      "name": "memento setState: null session skipped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSSession.ts",
+      "from": "    const outer = deref(this.this$0);",
+      "to": "    if (this.this$0 === null) return;\n    const outer = this.this$0;"
+    }
+  ],
+  "equivalent": []
+}
