@@ -771,6 +771,12 @@ function* charsCases(): Generator<JdkCase> {
   // Integer.MIN_VALUE % -1, which is 0 (JavaScript's % gives -0 there).
   const ints = ["-2147483648", "-2147483647", "-101", "-7", "-1", "0", "1", "7", "101", "2039", "2147483647"];
   for (const a of ints) for (const b of ints) yield { fn: "long", op: "irem", a, b };
+  // Added for phase2/chars-long (#98): chars.ts builds a string in slices of 8192 code units, so a text of
+  // 16,389 crosses two slice boundaries, whole and from offset 5. Every seventh unit is a CJK ideograph, the
+  // rest printable ASCII, so a unit lost, doubled or moved at a boundary changes the result.
+  const long = Array.from({ length: 16389 }, (_, k) => String.fromCharCode(k % 7 === 0 ? 0x4e00 + (k % 512) : 0x21 + ((k * 31) % 94))).join("");
+  yield { fn: "chars", op: "newString", a: long };
+  yield { fn: "chars", op: "newString", a: long, off: 5, n: 16384 };
 }
 
 /**
