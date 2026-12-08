@@ -282,6 +282,16 @@ export function javaDigitRadix(unit: string, radix: number): number {
 }
 
 /**
+ * Integer.toString(int i, int radix), Java 8's code: a radix outside 2..36 becomes 10; digits are 0-9 then
+ * lower-case a-z, with a "-" for a negative i (Integer.MIN_VALUE included, which Java builds from the negative
+ * side). JavaScript's Number.prototype.toString(radix) gives the same text for every int in 2..36.
+ */
+export function javaIntegerToString(i: number, radix: number): string {
+  const r = radix < 2 || radix > 36 ? 10 : radix;
+  return (i | 0).toString(r);
+}
+
+/**
  * Integer.parseInt(String, int radix), Java 8's code: the radix checked against 2..36, an optional sign
  * ("+" only under profile "8", site S4, as parseJavaInt), and the overflow tests against limit and multmin,
  * so every rejected string gives the same message as Java's.

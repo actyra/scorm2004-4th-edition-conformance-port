@@ -1,0 +1,462 @@
+{
+  "plants": [
+    {
+      "name": "logger: another name",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "Logger.getLogger(\"org.adl.util.debug.testsuite\")",
+      "to": "Logger.getLogger(\"org.adl.util.debug\")"
+    },
+    {
+      "name": "clinit: the manifest name lower-cased",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "LogFileGenerator.mMANIFEST_NAME = \"Manifest\";",
+      "to": "LogFileGenerator.mMANIFEST_NAME = \"manifest\";"
+    },
+    {
+      "name": "init(S): the environment variable not kept",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    this.mEnvironmentVariable = string;\n",
+      "to": ""
+    },
+    {
+      "name": "getLogName: finest text",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "\"\\tlogIsDetailed is: \"",
+      "to": "\"\\tdetailed: \""
+    },
+    {
+      "name": "getLogName: the name not encoded",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "deref(LogFileGenerator.encode(string2, \"UTF-16\")) === string2",
+      "to": "deref(string2) === string2"
+    },
+    {
+      "name": "getLogName: SCO test inverted",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "} else if (deref(string) === \"SCO\") {",
+      "to": "} else if (deref(string) !== \"SCO\") {"
+    },
+    {
+      "name": "getLogName: a null type not dereferenced",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "} else if (deref(string) === \"SCO\") {",
+      "to": "} else if (string === \"SCO\") {"
+    },
+    {
+      "name": "getLogName: a null resource ID kept",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "        this.mTestFileName = \"SCO\";\n",
+      "to": ""
+    },
+    {
+      "name": "getLogName: the manifest name for SCO too",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      this.mTestFileName = LaunchInfo.getInstance().getResourceID(string2);",
+      "to": "      this.mTestFileName = LogFileGenerator.mMANIFEST_NAME;"
+    },
+    {
+      "name": "getLogName: http and ftp not checked",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    this.checkForHttpAndFtp();\n",
+      "to": ""
+    },
+    {
+      "name": "getLogName: the folder named on every call",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    if (!LogFileGenerator.mTestFolderNameCreated) {\n      this.createTestFolderName();",
+      "to": "    if (true) {\n      this.createTestFolderName();"
+    },
+    {
+      "name": "getLogName: date taken after the folder is named",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    this.createDateTimeString();\n    if (!LogFileGenerator.mTestFolderNameCreated) {\n      this.createTestFolderName();\n    }",
+      "to": "    if (!LogFileGenerator.mTestFolderNameCreated) {\n      this.createTestFolderName();\n    }\n    this.createDateTimeString();"
+    },
+    {
+      "name": "getLogName: detailed and summary swapped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "string3 = bl ? \"_DetailedLog.xml\" : \"_SummaryLog.xml\";",
+      "to": "string3 = bl ? \"_SummaryLog.xml\" : \"_DetailedLog.xml\";"
+    },
+    {
+      "name": "getLogName: an empty name names the log by the file name",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "\"-\" + javaValueOf(string) + string3 :",
+      "to": "\"-\" + javaValueOf(this.mTestFileName) + string3 :"
+    },
+    {
+      "name": "getLogName: the log name without its date",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "javaValueOf(LogFileGenerator.mTestLogFolder) + javaValueOf(this.mDateTimeString) + \"-\" + javaValueOf(this.mTestFileName) + string3;",
+      "to": "javaValueOf(LogFileGenerator.mTestLogFolder) + javaValueOf(this.mTestFileName) + string3;"
+    },
+    {
+      "name": "getLogName: no folder made",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    this.createLogFile();\n",
+      "to": ""
+    },
+    {
+      "name": "getLogName: finer text",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": ".finer(\"returning \" + this.mTestLogName",
+      "to": ".finer(\"returning: \" + this.mTestLogName"
+    },
+    {
+      "name": "setTestLogFolder: the folder not kept",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    LogFileGenerator.mTestLogFolder = string;\n",
+      "to": ""
+    },
+    {
+      "name": "setTestLogFolder: the name flag not set",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    LogFileGenerator.mTestLogFolder = string;\n    LogFileGenerator.mTestFolderNameCreated = true;\n",
+      "to": "    LogFileGenerator.mTestLogFolder = string;\n"
+    },
+    {
+      "name": "setTestLogFolder: the made flag not set",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    LogFileGenerator.mTestFolderNameCreated = true;\n    LogFileGenerator.mTestFolderCreated = true;\n    deref(this.mLogger).exiting(\"LogFileGenerator\", \"setTestLogFolder()\");",
+      "to": "    LogFileGenerator.mTestFolderNameCreated = true;\n    deref(this.mLogger).exiting(\"LogFileGenerator\", \"setTestLogFolder()\");"
+    },
+    {
+      "name": "createDateTimeString: day and month swapped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "new$S(\"yyyy-MM-dd_kk.mm.ssS\")",
+      "to": "new$S(\"yyyy-dd-MM_kk.mm.ssS\")"
+    },
+    {
+      "name": "createDateTimeString: milliseconds padded",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "new$S(\"yyyy-MM-dd_kk.mm.ssS\")",
+      "to": "new$S(\"yyyy-MM-dd_kk.mm.ssSSS\")"
+    },
+    {
+      "name": "createLogFile: info text",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "\"mTestLogName is: \"",
+      "to": "\"mTestLogName: \""
+    },
+    {
+      "name": "createLogFile: the folder made every time",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      if (!LogFileGenerator.mTestFolderCreated) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "createLogFile: copies made when the folder is there",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "        if (!file2.exists()) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "createLogFile: mkdir for mkdirs",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "          file2.mkdirs();",
+      "to": "          file2.mkdir();"
+    },
+    {
+      "name": "createLogFile: no copies",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "          this.copyRequiredFiles();\n",
+      "to": ""
+    },
+    {
+      "name": "createLogFile: the made flag not set",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "        LogFileGenerator.mTestFolderCreated = true;\n      }\n      // Dead",
+      "to": "      }\n      // Dead"
+    },
+    {
+      "name": "createLogFile: the folder is the log name itself",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "        const file2 = new JavaFile(string);",
+      "to": "        const file2 = new JavaFile(this.mTestLogName);"
+    },
+    {
+      "name": "createTestFolderName: Log for Logs",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "JavaFile.separator + \"Logs\" + JavaFile.separator + javaValueOf(this.mLogType)",
+      "to": "JavaFile.separator + \"Log\" + JavaFile.separator + javaValueOf(this.mLogType)"
+    },
+    {
+      "name": "createTestFolderName: no closing separator",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "\"-\" + javaValueOf(this.mTestFileName) + JavaFile.separator;",
+      "to": "\"-\" + javaValueOf(this.mTestFileName);"
+    },
+    {
+      "name": "createTestFolderName: the name flag not set",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    LogFileGenerator.mTestFolderNameCreated = true;\n  }\n\n  // @port java:org.adl.logging.LogFileGenerator#checkForHttpAndFtp()V",
+      "to": "  }\n\n  // @port java:org.adl.logging.LogFileGenerator#checkForHttpAndFtp()V"
+    },
+    {
+      "name": "checkForHttpAndFtp: ftp not checked",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": " || deref(this.mTestFileName).indexOf(\"ftp:\") !== -1",
+      "to": ""
+    },
+    {
+      "name": "checkForHttpAndFtp: http not checked",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "deref(this.mTestFileName).indexOf(\"http:\") !== -1 || ",
+      "to": ""
+    },
+    {
+      "name": "checkForHttpAndFtp: cut at the first separator",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "deref(this.mTestFileName).lastIndexOf(JavaFile.separatorChar) + 1",
+      "to": "deref(this.mTestFileName).indexOf(JavaFile.separatorChar) + 1"
+    },
+    {
+      "name": "checkForHttpAndFtp: the separator kept",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "deref(this.mTestFileName).lastIndexOf(JavaFile.separatorChar) + 1",
+      "to": "deref(this.mTestFileName).lastIndexOf(JavaFile.separatorChar)"
+    },
+    {
+      "name": "checkForHttpAndFtp: the slash kept",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "deref(this.mTestFileName).lastIndexOf(\"/\") + 1",
+      "to": "deref(this.mTestFileName).lastIndexOf(\"/\")"
+    },
+    {
+      "name": "checkForHttpAndFtp: slash before separator",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      if (deref(this.mTestFileName).indexOf(JavaFile.separatorChar) !== -1) {",
+      "to": "      if (deref(this.mTestFileName).indexOf(\"/\") !== -1) {"
+    },
+    {
+      "name": "copyRequiredFiles: either folder enough",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    if (file.isDirectory() && file2.isDirectory()) {",
+      "to": "    if (file.isDirectory() || file2.isDirectory()) {"
+    },
+    {
+      "name": "copyRequiredFiles: utils for util",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "JavaFile.separator + \"util\");",
+      "to": "JavaFile.separator + \"utils\");"
+    },
+    {
+      "name": "copyRequiredFiles: util not made",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      file3.mkdir();\n",
+      "to": ""
+    },
+    {
+      "name": "copyRequiredFiles: images not copied",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      let fileArray = deref(file2.listFiles());\n      for (n = 0; n < fileArray.length; ++n) {\n        this.copy(fileArray[n], JavaFile.new$FS(file3, fileArray[n].getName()));\n      }\n",
+      "to": "      let fileArray = deref(file2.listFiles());\n"
+    },
+    {
+      "name": "copyRequiredFiles: xsl listed as images",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      fileArray = deref(file.listFiles());",
+      "to": "      fileArray = deref(file2.listFiles());"
+    },
+    {
+      "name": "copyRequiredFiles: the message names xsl",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "JavaFile.separator + \"css\" + \"\\n\\t\" + javaValueOf(this.mEnvironmentVariable) + JavaFile.separator + javaValueOf(VersionHandler.getTestsuiteDirectory()) + JavaFile.separator + \"images\", at(\"copyRequiredFiles\"));",
+      "to": "JavaFile.separator + \"xsl\" + \"\\n\\t\" + javaValueOf(this.mEnvironmentVariable) + JavaFile.separator + javaValueOf(VersionHandler.getTestsuiteDirectory()) + JavaFile.separator + \"images\", at(\"copyRequiredFiles\"));"
+    },
+    {
+      "name": "copyRequiredFiles: nothing printed",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      System.out.println(\"ERROR: Either css folder",
+      "to": "      void (\"ERROR: Either css folder"
+    },
+    {
+      "name": "copy: a last chunk of one byte dropped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "while ((n = fileInputStream.read$B(byArray)) > 0) {",
+      "to": "while ((n = fileInputStream.read$B(byArray)) > 1) {"
+    },
+    {
+      "name": "copy: the whole buffer written",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "fileOutputStream.write$BII(byArray, 0, n);",
+      "to": "fileOutputStream.write$BII(byArray, 0, byArray.length);"
+    },
+    {
+      "name": "copy: the error not printed",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      System.out.println(\"IOException occurred in LogFileGenerator.copy()\\n\" + iOException.toString());\n",
+      "to": ""
+    },
+    {
+      "name": "encode: % not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"%\", \"%25\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: % escaped last",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"%\", \"%25\");\n    string3 = javaReplaceAll(string3, \"[{]\", \"%7B\");",
+      "to": "    string3 = javaReplaceAll(string3, \"[{]\", \"%7B\");\n    string3 = javaReplaceAll(string3, \"%\", \"%25\");"
+    },
+    {
+      "name": "encode: { not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"[{]\", \"%7B\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: } not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"[}]\", \"%7D\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: ^ not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"\\\\^\", \"%5E\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: & not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"&\", \"%26\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: backquote not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"`\", \"%60\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: # not escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "    string3 = javaReplaceAll(string3, \"#\", \"%23\");\n",
+      "to": ""
+    },
+    {
+      "name": "encode: 0x7f escaped",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "c > 0x7f ?",
+      "to": "c >= 0x7f ?"
+    },
+    {
+      "name": "encode: 0x80 kept",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "c > 0x7f ?",
+      "to": "c > 0x80 ?"
+    },
+    {
+      "name": "encode: decimal for hex",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "javaIntegerToString(c, 16)",
+      "to": "javaIntegerToString(c, 10)"
+    },
+    {
+      "name": "encode: the charset ignored",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      const byArray = javaGetBytes(string5, string4);",
+      "to": "      const byArray = javaGetBytes(string5, \"UTF-16\");"
+    },
+    {
+      "name": "encode: an unknown charset returns the escaped text",
+      "file": "src/org/adl/logging/LogFileGenerator.ts",
+      "from": "      caught($e, \"UnsupportedEncodingException\");\n      return string;",
+      "to": "      caught($e, \"UnsupportedEncodingException\");\n      return string5;"
+    },
+    {
+      "name": "harness: seed files left empty",
+      "file": "test/lib/call-replay.ts",
+      "from": "      fs.write(opened.handle, Uint8Array.from(v as string, (c) => c.charCodeAt(0)));\n",
+      "to": ""
+    },
+    {
+      "name": "harness: a seeded folder not made",
+      "file": "test/lib/call-replay.ts",
+      "from": "    const dirs = folder ? names : names.slice(0, -1);",
+      "to": "    const dirs = names.slice(0, -1);"
+    },
+    {
+      "name": "harness: the seed not primed for files",
+      "file": "test/lib/call-replay.ts",
+      "from": "  if (fs !== null) {\n    fileDeltas(fs, seen);\n    dirDeltas(fs, seenDirs);\n  }",
+      "to": "  if (fs !== null) {\n    dirDeltas(fs, seenDirs);\n  }"
+    },
+    {
+      "name": "harness: the seed not primed for folders",
+      "file": "test/lib/call-replay.ts",
+      "from": "  if (fs !== null) {\n    fileDeltas(fs, seen);\n    dirDeltas(fs, seenDirs);\n  }",
+      "to": "  if (fs !== null) {\n    fileDeltas(fs, seen);\n  }"
+    },
+    {
+      "name": "harness: folders not recorded",
+      "file": "test/lib/call-replay.ts",
+      "from": "        if (dirs.length > 0) rec.dirs = dirs;\n",
+      "to": ""
+    },
+    {
+      "name": "harness: folders recorded again",
+      "file": "test/lib/call-replay.ts",
+      "from": "    if (!seen.has(rel)) {\n      seen.add(rel);\n      out.push(rel);",
+      "to": "    if (!seen.has(rel)) {\n      out.push(rel);"
+    },
+    {
+      "name": "harness: the scenario clock not pinned",
+      "file": "test/lib/call-replay.ts",
+      "from": "setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));",
+      "to": "setHostClock(null);"
+    },
+    {
+      "name": "harness: the clock step ignored",
+      "file": "test/lib/call-replay.ts",
+      "from": "          setHostClock(pinnedClock(s.clock));\n",
+      "to": ""
+    },
+    {
+      "name": "harness: the clock not checked for decimal text",
+      "file": "test/lib/call-replay.ts",
+      "from": "  if (!/^-?\\d+$/.test(ms)) throw new Error(\"replay: the clock must be decimal milliseconds as text\");\n",
+      "to": ""
+    },
+    {
+      "name": "harness: a seed without files accepted",
+      "file": "test/lib/call-replay.ts",
+      "from": "    if (fs === null) throw new Error(`replay: ${scenario.name}: a seed needs files: true`);\n",
+      "to": ""
+    },
+    {
+      "name": "harness: seed text not checked",
+      "file": "test/lib/call-replay.ts",
+      "from": "    if (!folder && (typeof v !== \"string\" || /[^\\x20-\\x7e\\n]/.test(v))) throw",
+      "to": "    if (false) throw"
+    },
+    {
+      "name": "harness: seed paths not checked",
+      "file": "test/lib/call-replay.ts",
+      "from": "    if (/(^|\\/)\\.\\.?(\\/|$)|\\\\|^\\//.test(rel)) throw",
+      "to": "    if (false) throw"
+    },
+    {
+      "name": "harness: a seed's folder and text not checked",
+      "file": "test/lib/call-replay.ts",
+      "from": "    if (folder !== (v === null)) throw",
+      "to": "    if (false) throw"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "copy: the output not closed",
+      "reason": "FileOutputStream writes straight to the file (no buffer), so each copy holds the same bytes whether or not its stream is closed; what stays open is a handle on the copy in util, and no ADL code opens, moves or deletes the files in a test folder's util (grep of decompiled/cfr for delete and renameTo: the deletes target PackageImport, testsuite\\saves, the temporary zip folder, currentLog.xml and LmsLogger's newer log files beside the log, never util's contents). Planted and run: missed."
+    },
+    {
+      "name": "copy: the input closed when the output cannot open",
+      "reason": "The original leaves the source file's FileInputStream open when the output cannot be opened (a test folder mkdirs could not make: \"http:x\", \"a?b.xml\", \"a<b.xml\" here); reading it again or not is the same to every caller, and no ADL code moves or deletes TestSuite\\xsl or TestSuite\\images (grep of decompiled/cfr for delete and renameTo: the deletes target PackageImport, testsuite\\saves, the temporary zip folder and log folders). Kept as the original has it. Planted and run: missed."
+    },
+    {
+      "name": "encode: a null charset not dereferenced first",
+      "reason": "With a null charset the original's new String(null) throws a bare NullPointerException before the escaping; without that dereference String.getBytes(null) throws the same bare NullPointerException, which the catch of UnsupportedEncodingException lets through, and the escaping between the two runs on a local string only. Planted and run: missed."
+    }
+  ]
+}

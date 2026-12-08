@@ -20,7 +20,7 @@ import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqual
 import { javaGetBytes, javaNewString } from "../src/java/charset.ts";
 import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
 import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
-import { javaDigitRadix, parseJavaIntRadix } from "../src/java/runtime.ts";
+import { javaDigitRadix, javaIntegerToString, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { JavaDate, setHostClock } from "../src/java/Date.ts";
 import { JavaSimpleDateFormat } from "../src/java/SimpleDateFormat.ts";
 import { JavaTimeZone, setHostZone } from "../src/java/TimeZone.ts";
@@ -380,6 +380,7 @@ function run(c: JdkCase): unknown {
     }
     case "newString": return units(javaNewString(c.bytes === null ? null : c.bytes.map((b) => (b > 127 ? b - 256 : b)), c.cs));
     case "parseIntRadix": return parseJavaIntRadix(c.s, c.radix);
+    case "intToString": return javaIntegerToString(c.i, c.radix);
     case "format": {
       setHostZone(c.zone);
       JavaTimeZone.setDefault(null);
@@ -463,6 +464,7 @@ function run(c: JdkCase): unknown {
     }
     case "lastIndexOf": return deref(c.s).lastIndexOf(deref(c.t));
     case "fileSeparator": return JavaFile.separator;
+    case "fileSeparatorChar": return JavaFile.separatorChar;
     case "long": return longOp(c.op, BigInt(c.a), BigInt(c.b));
     case "calendarMax": return new JavaGregorianCalendar(c.y, c.m, c.d).getActualMaximum(c.field);
     case "logBits": {

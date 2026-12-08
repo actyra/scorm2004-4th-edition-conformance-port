@@ -1,0 +1,2115 @@
+[
+ {
+  "name": "SCO, a plain name, detailed, then a second call",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   },
+   {
+    "call": "g",
+    "method": "getTestLogFolder",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "sco1.htm",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   },
+   {
+    "call": "g",
+    "method": "getTestLogFolder",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "clock": "1234567890005"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "sco2.htm",
+     false
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "LMS, summary, a second instance keeps the first folder",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "API",
+     false
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\other"
+    ],
+    "as": "h"
+   },
+   {
+    "call": "h",
+    "method": "getTestLogFolder",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "h",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "imsmanifest.xml",
+     true
+    ]
+   },
+   {
+    "get": "h",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "h",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "h",
+    "field": "mLogType"
+   },
+   {
+    "get": "h",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "h",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "CP at midnight (kk prints 24)",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234587600007",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "imsmanifest.xml",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "an empty name: the log named by its type",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "a null name",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     null,
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "a null type",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     null,
+     "x.htm",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "a null type with a name encode changes",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     null,
+     "a#b",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "SCO, a name encode changes, found in LaunchInfo",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.contentpackage.util.validator.LaunchInfo",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/contentpackage/util/validator/LaunchInfo;",
+    "args": [],
+    "as": "li"
+   },
+   {
+    "call": "li",
+    "method": "addSCO",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     "RES-0",
+     "other.htm"
+    ]
+   },
+   {
+    "call": "li",
+    "method": "addSCO",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     "RES-1",
+     "100%25.htm"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "100%",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "SCO, a name encode changes, not in LaunchInfo",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.contentpackage.util.validator.LaunchInfo",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/contentpackage/util/validator/LaunchInfo;",
+    "args": [],
+    "as": "li"
+   },
+   {
+    "call": "li",
+    "method": "addSCO",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     "RES-1",
+     "100%25.htm"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "a&b",
+     false
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "SCO, a name encode changes, added with a null ID",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "static": "org.adl.testsuite.contentpackage.util.validator.LaunchInfo",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/contentpackage/util/validator/LaunchInfo;",
+    "args": [],
+    "as": "li"
+   },
+   {
+    "call": "li",
+    "method": "addSCO",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     null,
+     "x%26y.htm"
+    ]
+   },
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "x&y",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "SCO, a name over 0x7f, not in LaunchInfo",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "café",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "LMS and CP, names encode changes: Manifest",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "{a}",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "b^c",
+     false
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "an http URL with /",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "http://h/a/b.xml",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "an ftp name with \\",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "ftp:\\a\\b.xml",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "http: with no separator: a colon in the folder name",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "http:x",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "a ? in the name",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "a?b.xml",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "a < in the name",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "a<b.xml",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "xsl missing",
+  "files": true,
+  "seed": {
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "API",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "images missing",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "API",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "nothing seeded",
+  "files": true,
+  "seed": {},
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "API",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "the test folder already there",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j",
+   "TestSuite/Logs/LMS/2009-02-13_18.31.30123-API/": null
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "API",
+     false
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "setTestLogFolder first",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\mine\\"
+    ]
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   },
+   {
+    "call": "g",
+    "method": "getTestLogFolder",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "SCO",
+     "sco1.htm",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "setTestLogFolder null",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "g",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "LMS",
+     "API",
+     true
+    ]
+   },
+   {
+    "get": "g",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "g",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "g",
+    "field": "mLogType"
+   },
+   {
+    "get": "g",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "g",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "the no-argument constructor",
+  "files": true,
+  "seed": {
+   "TestSuite/xsl/detailed.xsl": "<xsl:stylesheet/>\n",
+   "TestSuite/xsl/summary.css": "body { margin: 0 }\n",
+   "TestSuite/xsl/notes.txt": "a file the harness records as text\n",
+   "TestSuite/images/empty.gif": "",
+   "TestSuite/images/k1024.gif": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+   "TestSuite/images/k2049.png": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+   "TestSuite/images/sub/": null,
+   "TestSuite/images/sub/inner.jpg": "j"
+  },
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "n"
+   },
+   {
+    "call": "n",
+    "method": "getTestLogFolder",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "n",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "n",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "n",
+    "field": "mLogType"
+   },
+   {
+    "get": "n",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "n",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   },
+   {
+    "call": "n",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\n\\"
+    ]
+   },
+   {
+    "call": "n",
+    "method": "getLogName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "CP",
+     "imsmanifest.xml",
+     false
+    ]
+   },
+   {
+    "get": "n",
+    "field": "mDateTimeString"
+   },
+   {
+    "get": "n",
+    "field": "mTestLogName"
+   },
+   {
+    "get": "n",
+    "field": "mLogType"
+   },
+   {
+    "get": "n",
+    "field": "mTestFileName"
+   },
+   {
+    "get": "n",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestLogFolder"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mTestFolderNameCreated"
+   },
+   {
+    "get": "org.adl.logging.LogFileGenerator",
+    "field": "mMANIFEST_NAME"
+   }
+  ]
+ },
+ {
+  "name": "encode",
+  "steps": [
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "plain.htm",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "%{}^&`#",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "{%}",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%20b",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "ab café  ÿ Ā",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "😀",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "￿",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "café#",
+     "UTF-16BE"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "café#",
+     ""
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "café#",
+     "bogus"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "café#",
+     null
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     "UTF-16"
+    ]
+   },
+   {
+    "static": "org.adl.logging.LogFileGenerator",
+    "method": "encode",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     null
+    ]
+   }
+  ]
+ }
+]

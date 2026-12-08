@@ -75,6 +75,13 @@ export class MemoryFileSystem implements HostFileSystem {
     }
   }
 
+  /** The folders' paths, spelled as on disk, in no particular order. */
+  get dirs(): string[] {
+    const out: string[] = [];
+    for (const e of this.entries.values()) if (e.kind === "directory") out.push(this.spell(e.abs));
+    return out;
+  }
+
   /** The files' bytes by path, spelled as on disk (each name as its file or folder was made). */
   get files(): Map<string, Uint8Array> {
     const out = new Map<string, Uint8Array>();

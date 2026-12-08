@@ -80,6 +80,8 @@ export type JdkCase =
   | { fn: "newString"; bytes: number[] | null; cs: string | null }
   /** Integer.parseInt(s, radix). */
   | { fn: "parseIntRadix"; s: string | null; radix: number }
+  /** Integer.toString(int, int) (src/java/runtime.ts javaIntegerToString). */
+  | { fn: "intToString"; i: number; radix: number }
   /** ArrayList: "add" x, "it" (a new iterator), "hasNext", "next", "str" (toString), "null" (add(null)), "self" (add(the list)); each op's outcome. */
   | { fn: "arrayListIter"; ops: [string, ...string[]][] }
   /** "now": new Date().getTime() with the oracle's clock pinned at ms; "long": new Date(ms).getTime(). ms and the result as decimal text. */
@@ -108,6 +110,8 @@ export type JdkCase =
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
   | { fn: "lastIndexOf"; s: string | null; t: string | null }
   | { fn: "fileSeparator" }
+  /** File.separatorChar, as the one-character string the port carries it as. */
+  | { fn: "fileSeparatorChar" }
   | { fn: "readLines"; text: string }
   | { fn: "execMissing"; command: string }
   | { fn: "fileName"; path: string | null }
@@ -648,6 +652,22 @@ function* cases(): Generator<JdkCase> {
   }
   yield* formatCases();
   yield* fileCases();
+  yield* logFileGeneratorCases();
+}
+
+/**
+ * What LogFileGenerator.encode uses: Integer.toString(c, 16) of each char above 0x7f (and the radix rules
+ * around it), and its seven replaceAll patterns, each over text holding every character they touch.
+ */
+function* logFileGeneratorCases(): Generator<JdkCase> {
+  for (const i of [0x80, 0xff, 0x100, 0x7ff, 0x800, 0xd800, 0xdfff, 0xfeff, 0xffff, 0, 1, 15, 16, -1, -16, 2147483647, -2147483648]) {
+    for (const radix of [16, 2, 8, 10, 36, 1, 0, 37, -16]) yield { fn: "intToString", i, radix };
+  }
+  const text = "a%b{c}d^e&f`g#h %{}^&`# 100% {x}";
+  for (const [re, rep] of [["%", "%25"], ["[{]", "%7B"], ["[}]", "%7D"], ["\\^", "%5E"], ["&", "%26"], ["`", "%60"], ["#", "%23"]]) {
+    for (const s of [text, "", "plain"]) yield { fn: "replaceAll", s, re, rep };
+  }
+  yield { fn: "fileSeparatorChar" };
 }
 
 /** The host file system behind LogFileGenerator (src/java/io.ts JavaFile, JavaFileInputStream; test/lib/memory-fs.ts). */
