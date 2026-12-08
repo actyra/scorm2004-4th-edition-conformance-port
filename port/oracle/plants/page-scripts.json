@@ -1393,6 +1393,108 @@
       "to": "  g.window.open(\"LogLegend.htm\", \"LogLegend\""
     },
     {
+      "name": "main block2: the certification instead",
+      "file": "src/pages/TestSuite/main.ts",
+      "from": "  g.displayTestSuiteVersion();",
+      "to": "  g.displayCertification();"
+    },
+    {
+      "name": "main block3: nothing written",
+      "file": "src/pages/TestSuite/main.ts",
+      "from": "  g.displayCertification();\n}",
+      "to": "}"
+    },
+    {
+      "name": "main About: not opened",
+      "file": "src/pages/TestSuite/main.ts",
+      "from": "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);",
+      "to": "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {"
+    },
+    {
+      "name": "main About: not cancelled",
+      "file": "src/pages/TestSuite/main.ts",
+      "from": "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return false;",
+      "to": "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return true;"
+    },
+    {
+      "name": "main Compliance Matrix: a fixed name",
+      "file": "src/pages/TestSuite/main.ts",
+      "from": "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);",
+      "to": "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(\"ComplianceMatrix.htm\");"
+    },
+    {
+      "name": "main Compliance Matrix: not cancelled",
+      "file": "src/pages/TestSuite/main.ts",
+      "from": "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return false;",
+      "to": "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return undefined as unknown as boolean;"
+    },
+    {
+      "name": "LogEditor IE: the text not taken",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();"
+    },
+    {
+      "name": "LogEditor IE: the text trimmed",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value.trim();\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();"
+    },
+    {
+      "name": "LogEditor IE: another type",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"5\", data);\n    g.window.close();"
+    },
+    {
+      "name": "LogEditor IE: not closed",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);"
+    },
+    {
+      "name": "LogEditor IE: closed before sending",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value;\n    g.window.close();\n    g.window.opener.writeLogEntry(\"6\", data);"
+    },
+    {
+      "name": "LogEditor others: the text not taken",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();"
+    },
+    {
+      "name": "LogEditor others: another type",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(6, data);\n    g.window.close();"
+    },
+    {
+      "name": "LogEditor others: not closed",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);"
+    },
+    {
+      "name": "LogEditor others: closed before sending",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();",
+      "to": "    data += g.document.forms[0].logInput.value;\n    g.window.close();\n    g.opener.writeLogEntry(\"6\", data);"
+    },
+    {
+      "name": "LogEditor block1: sendToLog not declared",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "  g.sendToLog = () => sendToLog(g);",
+      "to": ""
+    },
+    {
+      "name": "LogEditor button: nothing sent",
+      "file": "src/pages/TestSuite/LogEditor.ts",
+      "from": "  g.sendToLog();\n}",
+      "to": "}"
+    },
+    {
       "name": "Instructions initializeTest: wrap set outside IE",
       "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
       "from": "  if (g.IE) {\n    g.document.getElementById(\"ListOfSCOs\").wrap = \"off\";",
@@ -2288,6 +2390,10 @@
     }
   ],
   "equivalent": [
+    {
+      "name": "LogEditor the IE test inverted",
+      "reason": "LogEditor.htm's two branches differ only in window.opener against opener, one property of one object (the window is the page's global object), and both then read the same box, send the same entry and close the window. Planted, run and missed before this reason was written."
+    },
     {
       "name": "launchSCO: 1.2 object made first",
       "reason": "APIObject2004 and APIObject12 read only script globals (API_13.js's functions) and write only the object new made, so no page object is touched between the two statements and their order cannot show on the page; only enumerating the window's own properties would, which no ADL script does. Planted, run and missed before this reason was written."

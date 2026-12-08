@@ -61,7 +61,9 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
 12 members, #79), **and the instructions page** (SCORTEInstructions.htm: 47 members, #80). With #80 every
 unit the ledger gives the SCO test (`test:sco`) is translated. The ledger tags pages by folder, so two pages a
 SCO test run also reaches carry no test: main.htm, which opens the test, and LogEditor.htm, which Log.htm's
-`editLog` opens. They are next, with the rest of the suite's own pages.
+`editLog` opens. **Both are translated in #82** (6 members), so every page script a SCO test run reaches is
+translated. The page model gained `document.forms`, and a textarea's value now drops the newline after its
+start tag, as the HTML parser does: LogEditor.htm's untouched box sends 14 spaces, not a CR LF and 14 spaces.
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -189,20 +191,21 @@ SCO test run also reaches carry no test: main.htm, which opens the test, and Log
     read against what the page model gives. There are four hits: LMSControls.htm's retry, save and abort
     buttons and LoadData.htm's newTest. Each is an `<input id="X" onclick="X()">` on a page that declares
     `function X()`, so it reaches the page's function in a browser too. The pages read `document.getElementById`
-    and, in CPImportStep.htm and LogEditor.htm, `document.forms`. The page model has no `document.forms` yet,
-    so the test lists it as lacking until those pages are translated. The LMS test packages' resources are not
-    scanned yet.
+    and, in CPImportStep.htm and LogEditor.htm, `document.forms`, which the page model gives since #82. The LMS
+    test packages' resources are not scanned yet.
   - The double cannot pass by answering nothing: the scenarios supply real user agents, nodes and offsets,
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
   - `src/pages/**` is in the 100% coverage gate.
-  - 385 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs` and
-    `scripts/plants-page-scripts-instructions.mjs`): 381 caught. The
-    other four are equivalent, each with its reason in the file:
+  - 403 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs` and
+    `scripts/plants-page-scripts-instructions.mjs`): 398 caught. The
+    other five are equivalent, each with its reason in the file:
     - `Number(v) < 6` against `v < 6`, where both convert by ToNumber;
     - `g.opener` against `g.window.opener`, the same property of the same object;
     - SCOWrapper making its two API objects in the other order, where no page object is touched between;
-    - its `LMSInitialize` given `version12APICP`, a copy of `version12APISCO` that shares its flag.
+    - its `LMSInitialize` given `version12APICP`, a copy of `version12APISCO` that shares its flag;
+    - LogEditor.htm's IE test inverted, where the two branches differ only in `window.opener` against
+      `opener`.
   - API_13.js's scenarios call each function with the arguments a SCO may pass: none, null, "", text, 0,
     false, String objects, an object with no `toString`, a `length` of "0" (which `!= 0` takes as 0), and
     an object whose `toString` and `Symbol.toPrimitive` differ. The driver answers with Java strings,
@@ -631,7 +634,7 @@ box cannot give: H8, open.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
    scripts (#75), API_13.js (#76), the first four
    pages (#77), the three data-entry pages (#78), Log.htm (#79), SCORTEInstructions.htm (#80): every unit of
-   the ledger's `test:sco`. Left in the SCO test's path: main.htm and LogEditor.htm, which the ledger tags with
+   the ledger's `test:sco`; main.htm and LogEditor.htm (#82), which a SCO run reaches but the ledger tags with
    no test.
 6. Content Package, then LMS, on the same host.
 

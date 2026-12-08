@@ -53,7 +53,7 @@ const REVIEWED: Record<string, string> = {
 
 /** The document members the pages read, and those test/lib/page-model.ts does not give yet. */
 const DOCUMENT_READS = ["forms", "getElementById"];
-const MODEL_LACKS = new Set(["forms"]); // CPImportStep.htm and LogEditor.htm: add to the model when they are translated
+const MODEL_LACKS = new Set<string>([]); // none since #82, which gave the model document.forms
 
 function code(text: string): string {
   // Strings and comments out, so their words are not taken for names.
