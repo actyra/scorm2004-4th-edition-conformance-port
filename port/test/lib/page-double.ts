@@ -100,6 +100,14 @@ export class PageDouble {
         log.push(`return ${name} ${show(wrapped)}`);
         return wrapped;
       },
+      // `new Date()` on a page constructor: logged as a call is, and what it makes is a page object.
+      construct: (t, args, newTarget) => {
+        log.push(`new ${name}(${args.map((a) => show(a)).join(", ")})`);
+        const made: object = Reflect.construct(t as new (...a: unknown[]) => object, args, (newTarget === proxy ? t : newTarget) as new (...a: unknown[]) => object);
+        const wrapped = this.wrap(`new ${name}`, made);
+        log.push(`made ${name} ${show(wrapped)}`);
+        return wrapped;
+      },
     });
     this.proxies.set(v as object, proxy);
     this.names.set(proxy, name);
@@ -135,7 +143,14 @@ export class PageDouble {
 export function runOriginal(double: PageDouble, source: string, filename: string): void {
   const context = vm.isContext(double.window) ? double.window : vm.createContext(double.window);
   double.alsoWindow(vm.runInContext("this", context));
-  vm.runInContext(source, context, { filename });
+  try {
+    vm.runInContext(source, context, { filename });
+  } finally {
+    // `var name;` with no value, or a declaration whose script threw before reaching it, makes the name on
+    // node:vm's global but not on the object it was made from, where a browser's window has it: the names the
+    // script's global has and the window lacks are put on it, undefined.
+    for (const k of vm.runInContext("Object.keys(this)", context) as string[]) if (!(k in double.window)) double.window[k] = undefined;
+  }
 }
 
 /**

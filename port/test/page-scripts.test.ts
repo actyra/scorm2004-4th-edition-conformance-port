@@ -21,6 +21,7 @@ import * as SCOWrapper from "../src/pages/TestSuite/scoRTE/SCOWrapper.ts";
 import * as ADLDataUI from "../src/pages/TestSuite/scoRTE/ADL_Data_UI.ts";
 import * as CommentsFromLMSUI from "../src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts";
 import * as ObjectivesUI from "../src/pages/TestSuite/scoRTE/Objectives_UI.ts";
+import * as Log from "../src/pages/TestSuite/Log.ts";
 import * as About from "../src/pages/TestSuite/scripts/About.ts";
 import * as BrowserDetect from "../src/pages/TestSuite/scripts/BrowserDetect.ts";
 import * as EmulationCode from "../src/pages/TestSuite/scripts/EmulationCode.ts";
@@ -308,6 +309,11 @@ interface PageUnit {
   handlers: Record<string, (this: never, g: never, event: unknown) => unknown>;
   /** The page's elements and forms from its HTML (test/lib/page-model.ts), a handler run on its own element. */
   model?: boolean;
+  /**
+   * Members the model's elements get by id, made fresh for each side: the stand-ins of an applet's methods, or
+   * an element's DOM methods. Getters stay getters.
+   */
+  elements?: () => Record<string, object>;
 }
 
 /** Runs a handler of the page on an element double made from its tag's attributes (and `own`), on both sides. */
@@ -322,6 +328,7 @@ function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string
   const dir = unit.path.slice(0, unit.path.lastIndexOf("/") + 1);
   const run = (side: "original" | "translation"): string[] => {
     const model = unit.model === true ? pageModel(text) : null;
+    if (model !== null) for (const [id, own] of Object.entries(unit.elements?.() ?? {})) Object.defineProperties(model.byId(id), Object.getOwnPropertyDescriptors(own));
     const spec = page();
     if (model !== null) spec.document = Object.assign(model.document, (spec.document as object | undefined) ?? {});
     const d = new PageDouble(spec, model === null ? [] : model.elements.map((e) => [e.name, e.element] as [string, object]));
@@ -567,4 +574,157 @@ test("Objectives_UI.htm: objectives checked as JavaScript compares text with num
     d.step("Done", () => run("handler:input.onclick@200"));
   });
   assert.ok(log.includes('set opener.objectivesData = "[4i]o1[5c]1.0[6u]passed[EOO][4i]o2[5c][6u]unknown[EOO][4i]o3[5c] [6u][EOO][4i]o4[5c]-1[6u]failed[EOO]"'), "an empty and a blank score let through");
+});
+
+// Log.htm -------------------------------------------------------------------------------------------------------
+
+/** What one side's page timers were given, in order: a browser runs each text later, in the window's scope. */
+let timers: unknown[] = [];
+
+/** The log page: a browser of one user agent, a fixed clock, a window.open and a setTimeout that keeps its text. */
+function logPage(userAgent: string, clock: [month: number, date: number, hour: number, min: number]): () => PageSpec {
+  return () => {
+    timers = [];
+    class FixedDate {
+      getHours(): number {
+        return clock[2];
+      }
+      getMinutes(): number {
+        return clock[3];
+      }
+      getMonth(): number {
+        return clock[0];
+      }
+      getDate(): number {
+        return clock[1];
+      }
+    }
+    return {
+      navigator: { userAgent },
+      alert: (_m: string) => undefined,
+      open: (_u: unknown, _n: unknown, _f: unknown) => "a window",
+      setTimeout: (code: unknown, _delay: unknown) => {
+        timers.push(code);
+        return timers.length;
+      },
+      Date: FixedDate,
+    };
+  };
+}
+
+/** The applet's stand-in (src/org/adl/logging/LogManagerInterfaceApplet.ts), and the log's div, holding what is written. */
+const logElements = (): Record<string, object> => {
+  const applet = (): object => ({
+    getPath: () => "C:/ADL/TestSuite/",
+    getADLTitle: () => "Advanced Distributed Learning (ADL)",
+    getSCORMTitle: () => "SCORM 2004 4th Edition",
+    getTSTitle: () => "Test Suite Version 1.0",
+    getTestLogTitle: () => "Test Log",
+    writeEnvInfo: (_v: unknown, _n: unknown, _ok: unknown) => undefined,
+    saveLogContentIE: (_c: unknown, _n: unknown) => undefined,
+    saveLog: () => undefined,
+  });
+  let html = "";
+  return {
+    NNlogInterface: applet(),
+    logInterface: applet(),
+    logText: {
+      insertAdjacentHTML: (_where: string, h: string) => {
+        html += h;
+      },
+      insertAdjacentText: (_where: string, text: string) => {
+        html += text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      },
+      scrollIntoView: (_top: boolean) => undefined,
+      get innerHTML(): string {
+        return html;
+      },
+    },
+  };
+};
+
+const logUnit: PageUnit = {
+  path: "TestSuite/Log.htm",
+  model: true,
+  elements: logElements,
+  blocks: { 3: Log.block3 },
+  srcs: { "./scripts/EmulationCode.js": EmulationCode.install, "./scripts/BrowserDetect.js": BrowserDetect.install },
+  handlers: { "handler:body.onload@355": Log.body_onload_355, "handler:a.onclick@404": Log.a_onclick_404 },
+};
+
+/** The timer fires: its text runs in the window's scope, on each side the window's own displayInterface. */
+const fire = (d: PageDouble): void => {
+  const code = timers.shift();
+  runOriginal(d, String(code), "timer");
+};
+
+const FOURTH = "SCORM 2004 4&lt;sup style=&quot;font-size:0.8em;&quot;&gt;th&lt;/sup&gt; Edition, 4&lt;sup style=&quot;font-size:0.8em;&quot;&gt;th&lt;/sup&gt;";
+
+test("Log.htm: saves before the applet is found fail; onload, timer, title, lines, save and the legend", () => {
+  const log = samePage(logUnit, logPage("Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.9.0.5) Gecko/2008120122 Firefox/3.0.5", [3, 7, 10, 5]), (w, d, run) => {
+    d.step("doSaveLog before the timer", () => call(w, "doSaveLog"));
+    d.step("saveLog before the timer", () => call(w, "saveLog"));
+    d.step("onload", () => run("handler:body.onload@355"));
+    d.step("the timer fires", () => fire(d));
+    d.step("setUp", () => call(w, "setUp"));
+    d.step("setUp again: the text started afresh", () => call(w, "setUp"));
+    for (const [type, msg] of [
+      [1, "a line"],
+      [6, "a <b>separator</b> & more"],
+      ["6", "a separator by its text"],
+      [2, "<hr />"],
+      [6, "<hr />"],
+      [3, FOURTH],
+      [3, "4&lt;sup style=&quot;font-size:0x8em;&quot;&gt;th&lt;/sup&gt;"],
+      [3, "4<sup>th</sup> already"],
+    ] as [unknown, string][]) {
+      d.step(`writeLogEntry(${JSON.stringify(type)}, ${JSON.stringify(msg)})`, () => call(w, "writeLogEntry", type, msg));
+    }
+    d.step("saveLog", () => call(w, "saveLog"));
+    d.step("doSaveLog", () => call(w, "doSaveLog"));
+    d.step("editLog", () => call(w, "editLog"));
+    d.step("legendLog", () => call(w, "legendLog"));
+    // A browser gives a link's href resolved against the page.
+    d.step("the legend link", () => run("handler:a.onclick@404", { href: "http://host/TestSuite/LogLegend.htm" }));
+  });
+  assert.ok(log.includes('call setTimeout("displayInterface();", number:100)'), "the timer is given text");
+  assert.ok(log.includes("get #NNlogInterface.getPath = <#NNlogInterface.getPath>"), "outside IE, the outer object");
+  assert.ok(log.some((l) => l.startsWith('  navTempText = "') && l.endsWith('<body>\\n undefined"')), "setUp ends with undefined");
+  assert.ok(log.some((l) => l.startsWith('call #NNlogInterface.saveLogContentIE("<html>') && l.endsWith('"TestLog_4_7_105") on <#NNlogInterface>')), "the name unpadded");
+  assert.ok(log.some((l) => l.includes("4<sup>th</sup> Edition, 4<sup>th</sup></tr></table>")), "every 4th mark replaced");
+  assert.ok(log.some((l) => l.includes('"<table width=\\"600\\"><tr>4<sup>th</sup></tr></table>\\n"')), "the regular expression's . matches x");
+  assert.ok(log.includes('call open("LogLegend.htm", "LogLegend", "height=325, width=420")'));
+  assert.ok(log.includes('call open("http://host/TestSuite/LogLegend.htm", "LogLegend", "height=325,width=420")'));
+  assert.ok(log.filter((l) => l === "threw TypeError").length === 2, "both saves fail before the timer");
+});
+
+test("Log.htm: in IE the inner object is the applet, and a save on a later day at 14:30", () => {
+  const log = samePage(logUnit, logPage("Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)", [11, 31, 14, 30]), (w, d, run) => {
+    d.step("onload", () => run("handler:body.onload@355"));
+    d.step("the timer fires", () => fire(d));
+    d.step("writeLogEntry(0, m)", () => call(w, "writeLogEntry", 0, "m"));
+    d.step("saveLog", () => call(w, "saveLog"));
+    d.step("doSaveLog", () => call(w, "doSaveLog"));
+  });
+  assert.ok(log.includes("get #logInterface.getPath = <#logInterface.getPath>"));
+  assert.ok(log.some((l) => l.endsWith('"TestLog_12_31_1430") on <#logInterface>')));
+});
+
+test("Log.htm: the model keeps a style attribute as declarations, and skips commented-out tags", () => {
+  const model = pageModel(original("TestSuite/Log.htm"));
+  assert.deepEqual(model.byId("logbuttons").style, { visibility: "visible" });
+  const commented = pageModel('<body><!-- <div id="x" title="old"></div> --><div id="x" title="new"></div></body>');
+  assert.equal(commented.byId("x").title, "new");
+});
+
+test("Log.htm: a browser it does not support is told so at load, and the log still starts", () => {
+  const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+  const log = samePage(logUnit, logPage(chrome, [0, 1, 9, 0]), (w, d, run) => {
+    d.step("onload", () => run("handler:body.onload@355"));
+    d.step("the timer fires", () => fire(d));
+    d.step("writeLogEntry(1, m)", () => call(w, "writeLogEntry", 1, "m"));
+    d.step("saveLog", () => call(w, "saveLog"));
+  });
+  assert.equal(log.filter((l) => l.startsWith("call alert(")).length, 2, "DetectBrowser and initializeTest each ask");
+  assert.ok(log.some((l) => l.endsWith('"TestLog_1_1_90") on <#NNlogInterface>')));
 });

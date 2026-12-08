@@ -57,7 +57,8 @@ instead.
 **Built so far (#75 and #76, 2026-12-08): the oracle, the three shared scripts** (BrowserDetect.js, About.js,
 EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 12 members, #76), **and the first pages** (SCORTEMain.htm,
 SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the three data-entry pages**
-(ADL_Data_UI.htm, CommentsFromLMS_UI.htm, Objectives_UI.htm: 18 members, #78).
+(ADL_Data_UI.htm, CommentsFromLMS_UI.htm, Objectives_UI.htm: 18 members, #78), **and the log page** (Log.htm:
+12 members, #79).
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -111,6 +112,29 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
   - A handler runs on its own element, with that element's form in its scope.
   - Shown red by hand: a form given a `done` property makes the original call the form's `done`, while
     the translation calls the window's, and the logs differ.
+- **The log page (#79)**:
+  - A unit can give its elements members by id, made fresh for each side. Log.htm's are:
+    - the log applet's methods, with the names src/org/adl/logging/LogManagerInterfaceApplet.ts gives them;
+    - the log div's `insertAdjacentHTML`, `insertAdjacentText` and `scrollIntoView`, and an `innerHTML`
+      that holds what was written.
+  - A page's `setTimeout` keeps the text it is given. A "timer fires" step runs that text in the window's
+    scope on both sides, so each side's own `displayInterface` is the one called.
+  - A page constructor is logged when `new` calls it, and what it makes is a page object. Log.htm's
+    `new Date()` finds the window's `Date`, a fixed clock, so the default file name is known
+    (`TestLog_4_7_105` at 10:05: the minutes are not padded, as in the original).
+  - The model keeps a `style` attribute as declarations by their script names, and skips tags in comments.
+  - **Declarations.** In a browser, a script's `var` names exist on the window before its first statement
+    runs. Two things follow:
+    - Each translated block first calls `declare` (src/pages/declare.ts) for every name its script
+      declares. A name the window already has keeps its value, as Log.htm's `browserOK` keeps
+      BrowserDetect.js's.
+    - In `node:vm`, a `var` with no value, or one whose script threw before reaching it, is on the
+      context's global but not on the window object. The oracle now copies such names onto the window
+      after each script.
+
+    This exposed a fault in #76: when API_13.js's first statement threw for want of an opener, the
+    translation lacked `logWindow` and `mCalledOnce`, which a browser has. The fix is in API_13.ts's
+    install.
 - **The oracle** (test/lib/page-double.ts, test/page-scripts.test.ts):
   - The double is a window of recording page objects: navigator, document, elements, alert and so on.
   - The original runs in `node:vm` on a context made from it, so its declarations land on it as a
@@ -130,7 +154,7 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
   - `src/pages/**` is in the 100% coverage gate.
-  - 194 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 190 caught. The
+  - 236 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 232 caught. The
     other four are equivalent, each with its reason in the file:
     - `Number(v) < 6` against `v < 6`, where both convert by ToNumber;
     - `g.opener` against `g.window.opener`, the same property of the same object;
@@ -143,8 +167,8 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
   - A window with no opener throws at load and again at the call, on both sides. A window holding its own
     `API_1484_11` shows that the opener's API object is the one called.
 - **Next:**
-  - Log.htm and SCORTEInstructions.htm, the SCO test's last two pages, which call the log and driver
-    applets: they need recording stand-ins for the applets.
+  - SCORTEInstructions.htm (47 members), the SCO test's last page, which drives the test through the
+    SCORTEDriver applet and opens the data-entry windows.
 
 ### D3. A service worker puts one script tag into each page it delivers. FOR REVIEW
 
@@ -564,7 +588,7 @@ box cannot give: H8, open.
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
    scripts (#75), API_13.js (#76), the first four
-   pages (#77), the three data-entry pages (#78).
+   pages (#77), the three data-entry pages (#78), Log.htm (#79).
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)

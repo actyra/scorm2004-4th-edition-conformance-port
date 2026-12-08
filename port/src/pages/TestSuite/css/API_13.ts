@@ -1,4 +1,5 @@
 // @port js:TestSuite/css/API_13.js
+import { declare } from "../../declare.ts";
 /**
  * ADL's TestSuite/css/API_13.js, translated function by function (docs/design/page-host.md D2); see
  * scripts/BrowserDetect.ts for how a page script's window and top level are translated. Proven equal to the
@@ -218,6 +219,8 @@ export function version12APICP(g: API13Window): string {
 
 // @port js:TestSuite/css/API_13.js#toplevel#0
 export function install(g: API13Window): void {
+  // The script's declarations, made before its statements: logWindow's reads an opener that may be missing.
+  declare(g, "_FAILED", "logWindow", "mCalledOnce");
   g.Initialize = (iInParameter) => Initialize(g, iInParameter);
   g.Terminate = (iInParameter) => Terminate(g, iInParameter);
   g.GetValue = (name) => GetValue(g, name);

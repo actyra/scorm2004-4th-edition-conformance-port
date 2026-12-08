@@ -1,6 +1,7 @@
 // Writes oracle/plants/page-scripts.json, run against test/page-scripts.test.ts: plants for the statements of
 // the translated page scripts (D2): BrowserDetect.js, About.js, EmulationCode.js, API_13.js and the scripts of
-// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm and the three data-entry pages, including the JavaScript
+// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm, the three data-entry pages and Log.htm, with
+// src/pages/declare.ts, including the JavaScript
 // semantics a translation could be tempted to "fix" (string < number, the faults kept).
 // Checks that every "from" occurs exactly once in its file.
 // Run from port/: node scripts/plants-page-scripts.mjs
@@ -20,6 +21,8 @@ const named = (page, file) => (name, from, to) => p(file)(`${page} ${name}`, fro
 const dm = named("ADL_Data_UI", "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts");
 const cm = named("CommentsFromLMS_UI", "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts");
 const ob = named("Objectives_UI", "src/pages/TestSuite/scoRTE/Objectives_UI.ts");
+const lg = named("Log", "src/pages/TestSuite/Log.ts");
+const dc = p("src/pages/declare.ts");
 // The functions with the same shape (Initialize, Terminate, Commit) are planted one by one, each in its own text.
 const shaped = (fn) => [
   api(`${fn}: null accepted`, R`    result = api13.${fn}(iInParameter, false);`, R`    result = api13.${fn}(iInParameter, iInParameter === null);`),
@@ -444,6 +447,65 @@ const plants = [
 `, ""),
   ob("Done: does nothing", R`export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {
   g.done();`, R`export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {`),
+
+  api("install: logWindow not declared first", R`  declare(g, "_FAILED", "logWindow", "mCalledOnce");`, R`  declare(g, "_FAILED", "mCalledOnce");`),
+  dc("declare: a declared name reset", R`  for (const name of names) if (!(name in g)) (g as Record<string, unknown>)[name] = undefined;`, R`  for (const name of names) (g as Record<string, unknown>)[name] = undefined;`),
+
+  lg("displayInterface: IE's applet outside IE", R`  if (!g.IE) {`, R`  if (g.IE) {`),
+  lg("displayInterface: path not kept", R`  g.currPath = g.appObj.getPath();`, R`  g.appObj.getPath();`),
+  lg("displayInterface: ADL title from the SCORM one", R`  g.adl = g.appObj.getADLTitle();`, R`  g.adl = g.appObj.getSCORMTitle();`),
+  lg("displayInterface: log title not read", R`  g.testlog = g.appObj.getTestLogTitle();`, R`  g.testlog = null;`),
+  lg("displayInterface: the window's title text set", R`  g.document.getElementById("logText").insertAdjacentHTML("BeforeEnd", logTitleText);`, R`  g.document.getElementById("logText").insertAdjacentHTML("BeforeEnd", logTitleText);
+  g.logTitleText = logTitleText;`),
+  lg("displayInterface: a title line lost", R`  logTitleText += g.testsuite;
+`, ""),
+  lg("displayInterface: environment arguments swapped", R`writeEnvInfo(g.browserVersion, g.browserName, g.browserOK)`, R`writeEnvInfo(g.browserName, g.browserVersion, g.browserOK)`),
+  lg("initializeTest: support not asked again", R`  g.browserOK = g.DetectUnsupportedBrowser();
+`, ""),
+  lg("initializeTest: the timer given a function", R`  g.window.setTimeout("displayInterface();", 100);`, R`  g.window.setTimeout((() => g.displayInterface()) as unknown as string, 100);`),
+  lg("initializeTest: no delay", R`  g.window.setTimeout("displayInterface();", 100);`, R`  g.window.setTimeout("displayInterface();", 0);`),
+  lg("writeLogEntry: the 4th mark as plain text", R`  if (msg.search("4&lt;sup style=&quot;font-size:0.8em;&quot;&gt;th&lt;/sup&gt;") != -1) {`, R`  if (msg.includes("4&lt;sup style=&quot;font-size:0.8em;&quot;&gt;th&lt;/sup&gt;")) {`),
+  lg("writeLogEntry: only the first 4th mark", "&lt;\\/sup&gt;/g, \"4<sup>th</sup>\");", "&lt;\\/sup&gt;/, \"4<sup>th</sup>\");"),
+  lg("writeLogEntry: type compared strictly", R`  if (type == 6) {`, R`  if (type === 6) {`),
+  lg("writeLogEntry: separator text as HTML", R`    logtext_elem.insertAdjacentText("BeforeEnd", msg);`, R`    logtext_elem.insertAdjacentHTML("BeforeEnd", msg);`),
+  lg("writeLogEntry: rule not special", R`  } else if (msg == "<hr />") {`, R`  } else if (false) {`),
+  lg("writeLogEntry: rule without breaks", R`"<br />" + msg + "<br />"`, R`msg`),
+  lg("writeLogEntry: separator printed again", "\"</div></td></tr></table>\\n\");\n    needsPrinted = false;", "\"</div></td></tr></table>\\n\");"),
+  lg("writeLogEntry: line not closed", "    displayMsg += msg + \"</tr></table>\\n\";", R`    displayMsg += msg;`),
+  lg("writeLogEntry: buttons left hidden", R`  g.document.getElementById("logbuttons").style.visibility = "visible";
+`, ""),
+  lg("writeLogEntry: scrolled to the top", R`  logtext_elem.scrollIntoView(false);`, R`  logtext_elem.scrollIntoView(true);`),
+  lg("saveLog: the machine's clock", R`  const currentTime = new g.Date();`, R`  const currentTime = new Date();`),
+  lg("saveLog: month from zero", R`  month = month + 1;
+`, ""),
+  lg("saveLog: minutes padded", R`+ hour + min;`, R`+ hour + String(min).padStart(2, "0");`),
+  lg("saveLog: log not read", R`  g.readInLog();
+
+`, ""),
+  lg("saveLog: name with its extension", R`.saveLogContentIE(g.htmlcontent as string, time);`, R`.saveLogContentIE(g.htmlcontent as string, time + ".htm");`),
+  lg("readInLog: the log's own text lost", R`  g.htmlcontent += g.document.getElementById("logText").innerHTML;
+`, ""),
+  lg("readInLog: body line trimmed", "  g.htmlcontent += \"   <body>\\n \";", "  g.htmlcontent += \"   <body>\\n\";"),
+  lg("setUp: the window's title text left out", R`  g.navTempText += g.logTitleText as string;
+`, ""),
+  lg("setUp: added to what was there", "  g.navTempText = \"<html>\\n\";", "  g.navTempText += \"<html>\\n\";"),
+  lg("editLog: no scroll bars", R`"HEIGHT=375,WIDTH=600,scrollbars=yes"`, R`"HEIGHT=375,WIDTH=600"`),
+  lg("legendLog: features without the space", R`"height=325, width=420"`, R`"height=325,width=420"`),
+  lg("doSaveLog: does nothing", R`  (g.appObj as LogApplet).saveLog();
+`, ""),
+  lg("block3: appObj not declared", R`"htmlcontent", "appObj", "_INFO"`, R`"htmlcontent", "_INFO"`),
+  lg("block3: adl not declared", R`  declare(g, "adl", "scorm",`, R`  declare(g, "scorm",`),
+  lg("block3: navTempText not emptied", R`  g.navTempText = "";
+  g._INFO`, R`  g._INFO`),
+  lg("block3: warning constant", R`  g._WARNING = 1;`, R`  g._WARNING = 2;`),
+  lg("block3: displayInterface not installed", R`  g.displayInterface = () => displayInterface(g);
+`, ""),
+  lg("onload: does nothing", R`export function body_onload_355(this: unknown, g: LogWindow, _event: unknown): void {
+  g.initializeTest();`, R`export function body_onload_355(this: unknown, g: LogWindow, _event: unknown): void {`),
+  lg("legend link: not cancelled", R`  return false;
+}`, R`  return true;
+}`),
+  lg("legend link: the page's own name, not the link's", R`  g.window.open(this.href, "LogLegend"`, R`  g.window.open("LogLegend.htm", "LogLegend"`),
 ];
 
 for (const pl of plants) {

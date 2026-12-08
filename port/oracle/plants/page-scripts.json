@@ -1139,6 +1139,258 @@
       "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
       "from": "export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {\n  g.done();",
       "to": "export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {"
+    },
+    {
+      "name": "install: logWindow not declared first",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  declare(g, \"_FAILED\", \"logWindow\", \"mCalledOnce\");",
+      "to": "  declare(g, \"_FAILED\", \"mCalledOnce\");"
+    },
+    {
+      "name": "declare: a declared name reset",
+      "file": "src/pages/declare.ts",
+      "from": "  for (const name of names) if (!(name in g)) (g as Record<string, unknown>)[name] = undefined;",
+      "to": "  for (const name of names) (g as Record<string, unknown>)[name] = undefined;"
+    },
+    {
+      "name": "Log displayInterface: IE's applet outside IE",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  if (!g.IE) {",
+      "to": "  if (g.IE) {"
+    },
+    {
+      "name": "Log displayInterface: path not kept",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.currPath = g.appObj.getPath();",
+      "to": "  g.appObj.getPath();"
+    },
+    {
+      "name": "Log displayInterface: ADL title from the SCORM one",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.adl = g.appObj.getADLTitle();",
+      "to": "  g.adl = g.appObj.getSCORMTitle();"
+    },
+    {
+      "name": "Log displayInterface: log title not read",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.testlog = g.appObj.getTestLogTitle();",
+      "to": "  g.testlog = null;"
+    },
+    {
+      "name": "Log displayInterface: the window's title text set",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.document.getElementById(\"logText\").insertAdjacentHTML(\"BeforeEnd\", logTitleText);",
+      "to": "  g.document.getElementById(\"logText\").insertAdjacentHTML(\"BeforeEnd\", logTitleText);\n  g.logTitleText = logTitleText;"
+    },
+    {
+      "name": "Log displayInterface: a title line lost",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  logTitleText += g.testsuite;\n",
+      "to": ""
+    },
+    {
+      "name": "Log displayInterface: environment arguments swapped",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "writeEnvInfo(g.browserVersion, g.browserName, g.browserOK)",
+      "to": "writeEnvInfo(g.browserName, g.browserVersion, g.browserOK)"
+    },
+    {
+      "name": "Log initializeTest: support not asked again",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.browserOK = g.DetectUnsupportedBrowser();\n",
+      "to": ""
+    },
+    {
+      "name": "Log initializeTest: the timer given a function",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.window.setTimeout(\"displayInterface();\", 100);",
+      "to": "  g.window.setTimeout((() => g.displayInterface()) as unknown as string, 100);"
+    },
+    {
+      "name": "Log initializeTest: no delay",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.window.setTimeout(\"displayInterface();\", 100);",
+      "to": "  g.window.setTimeout(\"displayInterface();\", 0);"
+    },
+    {
+      "name": "Log writeLogEntry: the 4th mark as plain text",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  if (msg.search(\"4&lt;sup style=&quot;font-size:0.8em;&quot;&gt;th&lt;/sup&gt;\") != -1) {",
+      "to": "  if (msg.includes(\"4&lt;sup style=&quot;font-size:0.8em;&quot;&gt;th&lt;/sup&gt;\")) {"
+    },
+    {
+      "name": "Log writeLogEntry: only the first 4th mark",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "&lt;\\/sup&gt;/g, \"4<sup>th</sup>\");",
+      "to": "&lt;\\/sup&gt;/, \"4<sup>th</sup>\");"
+    },
+    {
+      "name": "Log writeLogEntry: type compared strictly",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  if (type == 6) {",
+      "to": "  if (type === 6) {"
+    },
+    {
+      "name": "Log writeLogEntry: separator text as HTML",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "    logtext_elem.insertAdjacentText(\"BeforeEnd\", msg);",
+      "to": "    logtext_elem.insertAdjacentHTML(\"BeforeEnd\", msg);"
+    },
+    {
+      "name": "Log writeLogEntry: rule not special",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  } else if (msg == \"<hr />\") {",
+      "to": "  } else if (false) {"
+    },
+    {
+      "name": "Log writeLogEntry: rule without breaks",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "\"<br />\" + msg + \"<br />\"",
+      "to": "msg"
+    },
+    {
+      "name": "Log writeLogEntry: separator printed again",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "\"</div></td></tr></table>\\n\");\n    needsPrinted = false;",
+      "to": "\"</div></td></tr></table>\\n\");"
+    },
+    {
+      "name": "Log writeLogEntry: line not closed",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "    displayMsg += msg + \"</tr></table>\\n\";",
+      "to": "    displayMsg += msg;"
+    },
+    {
+      "name": "Log writeLogEntry: buttons left hidden",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.document.getElementById(\"logbuttons\").style.visibility = \"visible\";\n",
+      "to": ""
+    },
+    {
+      "name": "Log writeLogEntry: scrolled to the top",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  logtext_elem.scrollIntoView(false);",
+      "to": "  logtext_elem.scrollIntoView(true);"
+    },
+    {
+      "name": "Log saveLog: the machine's clock",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  const currentTime = new g.Date();",
+      "to": "  const currentTime = new Date();"
+    },
+    {
+      "name": "Log saveLog: month from zero",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  month = month + 1;\n",
+      "to": ""
+    },
+    {
+      "name": "Log saveLog: minutes padded",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "+ hour + min;",
+      "to": "+ hour + String(min).padStart(2, \"0\");"
+    },
+    {
+      "name": "Log saveLog: log not read",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.readInLog();\n\n",
+      "to": ""
+    },
+    {
+      "name": "Log saveLog: name with its extension",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": ".saveLogContentIE(g.htmlcontent as string, time);",
+      "to": ".saveLogContentIE(g.htmlcontent as string, time + \".htm\");"
+    },
+    {
+      "name": "Log readInLog: the log's own text lost",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.htmlcontent += g.document.getElementById(\"logText\").innerHTML;\n",
+      "to": ""
+    },
+    {
+      "name": "Log readInLog: body line trimmed",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.htmlcontent += \"   <body>\\n \";",
+      "to": "  g.htmlcontent += \"   <body>\\n\";"
+    },
+    {
+      "name": "Log setUp: the window's title text left out",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.navTempText += g.logTitleText as string;\n",
+      "to": ""
+    },
+    {
+      "name": "Log setUp: added to what was there",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.navTempText = \"<html>\\n\";",
+      "to": "  g.navTempText += \"<html>\\n\";"
+    },
+    {
+      "name": "Log editLog: no scroll bars",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "\"HEIGHT=375,WIDTH=600,scrollbars=yes\"",
+      "to": "\"HEIGHT=375,WIDTH=600\""
+    },
+    {
+      "name": "Log legendLog: features without the space",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "\"height=325, width=420\"",
+      "to": "\"height=325,width=420\""
+    },
+    {
+      "name": "Log doSaveLog: does nothing",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  (g.appObj as LogApplet).saveLog();\n",
+      "to": ""
+    },
+    {
+      "name": "Log block3: appObj not declared",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "\"htmlcontent\", \"appObj\", \"_INFO\"",
+      "to": "\"htmlcontent\", \"_INFO\""
+    },
+    {
+      "name": "Log block3: adl not declared",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  declare(g, \"adl\", \"scorm\",",
+      "to": "  declare(g, \"scorm\","
+    },
+    {
+      "name": "Log block3: navTempText not emptied",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.navTempText = \"\";\n  g._INFO",
+      "to": "  g._INFO"
+    },
+    {
+      "name": "Log block3: warning constant",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g._WARNING = 1;",
+      "to": "  g._WARNING = 2;"
+    },
+    {
+      "name": "Log block3: displayInterface not installed",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.displayInterface = () => displayInterface(g);\n",
+      "to": ""
+    },
+    {
+      "name": "Log onload: does nothing",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "export function body_onload_355(this: unknown, g: LogWindow, _event: unknown): void {\n  g.initializeTest();",
+      "to": "export function body_onload_355(this: unknown, g: LogWindow, _event: unknown): void {"
+    },
+    {
+      "name": "Log legend link: not cancelled",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  return false;\n}",
+      "to": "  return true;\n}"
+    },
+    {
+      "name": "Log legend link: the page's own name, not the link's",
+      "file": "src/pages/TestSuite/Log.ts",
+      "from": "  g.window.open(this.href, \"LogLegend\"",
+      "to": "  g.window.open(\"LogLegend.htm\", \"LogLegend\""
     }
   ],
   "equivalent": [

@@ -7,7 +7,8 @@
  *
  * Values are those a page starts with: an input's value attribute (or "", "on" for a checkbox or radio without
  * one), a select's selected option (or its first), a textarea's text; `checked` and `disabled` from the
- * attributes' presence. Each element has an empty `style`. Nothing else of the DOM is modelled: a script that
+ * attributes' presence. Each element has a `style` object, holding the declarations of its style attribute by
+ * their script names ("VISIBILITY: visible" as `visibility`). Tags inside comments are not elements. Nothing else of the DOM is modelled: a script that
  * reaches for more reads undefined on both sides, and the scenario that needs it adds it.
  */
 
@@ -18,6 +19,8 @@ export interface PageModel {
   elements: { element: Element; name: string; line: number; tag: string; form: Element | null }[];
   /** The document's part of the model: getElementById and the forms by name. */
   document: Record<string, unknown>;
+  /** The first element with an id, as getElementById finds it. */
+  byId(id: string): Element;
   /** The element a handler (a ledger key "handler:<tag>.<attr>@<line>") is on, and its form. */
   elementOf(key: string): { element: Element; form: Element | null };
 }
@@ -34,10 +37,24 @@ function attributesOf(tag: string): Record<string, string> {
   return out;
 }
 
+/** A style attribute's declarations by their script names: "font-size: 9px" as fontSize. */
+function styleOf(attribute: string): Record<string, string> {
+  const style: Record<string, string> = {};
+  for (const declaration of attribute.split(";")) {
+    const colon = declaration.indexOf(":");
+    if (colon < 0) continue;
+    const name = declaration.slice(0, colon).trim().toLowerCase().replace(/-([a-z])/g, (_m, c: string) => c.toUpperCase());
+    if (name !== "") style[name] = declaration.slice(colon + 1).trim();
+  }
+  return style;
+}
+
 export function pageModel(text: string): PageModel {
   const spans: [number, number][] = [];
   for (const s of text.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)) spans.push([s.index, s.index + s[0].length]);
   const inScript = (i: number): boolean => spans.some(([a, b]) => i >= a && i < b);
+  // Comments outside the scripts: a tag in one is no element (a script's own "<!--" is its text).
+  for (const c of text.matchAll(/<!--[\s\S]*?-->/g)) if (!inScript(c.index)) spans.push([c.index, c.index + c[0].length]);
   const elements: PageModel["elements"] = [];
   const byId = new Map<string, Element>();
   const forms: Element[] = [];
@@ -59,6 +76,7 @@ export function pageModel(text: string): PageModel {
     const el: Element = { tagName: tag.toUpperCase(), style: {} };
     for (const [k, v] of Object.entries(attrs)) {
       if (k === "class") el.className = v;
+      else if (k === "style") el.style = styleOf(v);
       else if (k === "checked" || k === "disabled" || k === "selected" || k === "readonly") el[k] = true;
       else if (!/^on[a-z]+$/.test(k)) el[k] = v;
     }
@@ -100,6 +118,11 @@ export function pageModel(text: string): PageModel {
   return {
     elements,
     document,
+    byId(id) {
+      const found = byId.get(id);
+      if (found === undefined) throw new Error(`no element has the id ${id}`);
+      return found;
+    },
     elementOf(key) {
       const found = handlers.get(key);
       if (found === undefined) throw new Error(`no element has ${key}`);
