@@ -34,6 +34,7 @@ var Clock = Java.type("portoracle.Clock");
 var JDate = Java.type("java.util.Date");
 var SimpleDateFormat = Java.type("java.text.SimpleDateFormat");
 var TimeZone = Java.type("java.util.TimeZone");
+var Calendar = Java.type("java.util.Calendar");
 var JFile = Java.type("java.io.File");
 
 /**
@@ -643,6 +644,19 @@ function run(c) {
       } finally {
         System.clearProperty(Clock.PROPERTY);
         TimeZone.setDefault(keptZone);
+      }
+    }
+    case "calendarSecond": {
+      // Calendar.getInstance() reads the clock through CalendarProviderImpl, which the agent rewrites: pinned.
+      var keptCalZone = TimeZone.getDefault();
+      TimeZone.setDefault(TimeZone.getTimeZone(c.zone));
+      if (String(TimeZone.getDefault().getID()) !== c.zone) throw new Error("calendarSecond: zone " + c.zone + " is not this runtime's");
+      System.setProperty(Clock.PROPERTY, c.ms);
+      try {
+        return Calendar.getInstance().get(13) | 0;
+      } finally {
+        System.clearProperty(Clock.PROPERTY);
+        TimeZone.setDefault(keptCalZone);
       }
     }
     case "clock": {

@@ -379,12 +379,6 @@
       "to": ""
     },
     {
-      "name": "System.currentTimeMillis answering with the wall clock instead of refusing",
-      "file": "src/java/system.ts",
-      "from": "  currentTimeMillis(): never {\n    throw new Error(",
-      "to": "  currentTimeMillis(): never {\n    if (Date.now() > 0) return Date.now() as never;\n    throw new Error("
-    },
-    {
       "name": "Throwable: an empty message read as no message (toString without \": \", getMessage null)",
       "file": "src/java/runtime.ts",
       "from": "    this.javaMessage = message;",
@@ -2267,6 +2261,84 @@
       "file": "test/lib/memory-fs.ts",
       "from": "    if (e?.kind === \"file\") e.bytes = kept;\n",
       "to": ""
+    },
+    {
+      "name": "shim currentTimeMillis: the wall clock, not the host's",
+      "file": "src/java/system.ts",
+      "from": "    return hostCurrentTimeMillis();",
+      "to": "    return BigInt(Date.now());"
+    },
+    {
+      "name": "shim currentTimeMillis: read once and kept",
+      "file": "src/java/system.ts",
+      "from": "  currentTimeMillis(): bigint {\n    return hostCurrentTimeMillis();",
+      "to": "  currentTimeMillis(): bigint {\n    return ((this as unknown as { kept?: bigint }).kept ??= hostCurrentTimeMillis());"
+    },
+    {
+      "name": "shim Calendar: the clock read before the zone",
+      "file": "src/java/calendar.ts",
+      "from": "    const zone = JavaTimeZone.getDefault();\n    return new JavaCalendar(zone, hostCurrentTimeMillis());",
+      "to": "    const time = hostCurrentTimeMillis();\n    return new JavaCalendar(JavaTimeZone.getDefault(), time);"
+    },
+    {
+      "name": "shim Calendar: the zone not read",
+      "file": "src/java/calendar.ts",
+      "from": "    const zone = JavaTimeZone.getDefault();",
+      "to": "    const zone = null as unknown as JavaTimeZone;"
+    },
+    {
+      "name": "shim Calendar: the zone's offsets never checked",
+      "file": "src/java/calendar.ts",
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM) this.zone.getOffset(this.time);",
+      "to": ""
+    },
+    {
+      "name": "shim Calendar: the zone's offsets checked at every instant",
+      "file": "src/java/calendar.ts",
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM) this.zone.getOffset(this.time);",
+      "to": "    this.zone.getOffset(this.time);"
+    },
+    {
+      "name": "shim Calendar: the cutoff a minute late",
+      "file": "src/java/calendar.ts",
+      "from": "const WHOLE_MINUTE_OFFSETS_FROM = 63593070000n;",
+      "to": "const WHOLE_MINUTE_OFFSETS_FROM = 63593130000n;"
+    },
+    {
+      "name": "shim Calendar: the cutoff one millisecond late",
+      "file": "src/java/calendar.ts",
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM)",
+      "to": "    if (this.time <= WHOLE_MINUTE_OFFSETS_FROM)"
+    },
+    {
+      "name": "shim Calendar: the second of the millisecond count",
+      "file": "src/java/calendar.ts",
+      "from": "    const seconds = this.time >= 0n ? this.time / 1000n : -((-this.time + 999n) / 1000n); // floor",
+      "to": "    const seconds = this.time;"
+    },
+    {
+      "name": "shim Calendar: truncated, not floored, before the epoch",
+      "file": "src/java/calendar.ts",
+      "from": "    const seconds = this.time >= 0n ? this.time / 1000n : -((-this.time + 999n) / 1000n); // floor",
+      "to": "    const seconds = this.time / 1000n;"
+    },
+    {
+      "name": "shim Calendar: floored one second low on whole seconds",
+      "file": "src/java/calendar.ts",
+      "from": "-((-this.time + 999n) / 1000n)",
+      "to": "-((-this.time + 1000n) / 1000n)"
+    },
+    {
+      "name": "shim Calendar: a negative remainder kept",
+      "file": "src/java/calendar.ts",
+      "from": "    return Number(((seconds % 60n) + 60n) % 60n);",
+      "to": "    return Number(seconds % 60n);"
+    },
+    {
+      "name": "shim Calendar: another field answered as SECOND",
+      "file": "src/java/calendar.ts",
+      "from": "    if (field !== JavaCalendar.SECOND) throw new Error(",
+      "to": "    if (field !== JavaCalendar.SECOND && field !== 12) throw new Error("
     }
   ],
   "equivalent": [

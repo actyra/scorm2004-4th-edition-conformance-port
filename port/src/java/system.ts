@@ -3,6 +3,7 @@
  * host sets (the replay records it, production can drop it or show it). The line separator is
  * "\r\n": the suite runs on Windows, and the oracle recorded Windows output.
  */
+import { hostCurrentTimeMillis } from "./Date.ts";
 import { throwJava } from "./runtime.ts";
 
 export type OutSink = (text: string) => void;
@@ -92,14 +93,16 @@ export const System = {
     return previous;
   },
   /**
-   * Refused. The time is a host input (src/java/Date.ts setHostClock), and the one ADL class that calls this
-   * directly, SCORTETester (ledger/jdk-surface.json; oracle/probes/clock-probe.js), is not translated yet;
-   * when it is, this reads the host clock as new Date() does. Joda's DateTimeUtils.currentTimeMillis() is in
-   * the slice, but only paths that take "now" for a null instant reach it, and DateTimeValidator never passes
-   * one (docs/design/joda-slice.md section 8). Reaching this is an error.
+   * The host's clock (src/java/Date.ts setHostClock), read now, as a Java long; refused without one, as new
+   * Date() is. The one ADL class that calls this directly is SCORTETester (ledger/jdk-surface.json;
+   * oracle/probes/clock-probe.js): its Timer thread measures the time-out with it. The oracle's ClockAgent
+   * rewrites that call in org/adl classes to read the pinned clock, so a recording and its replay read the
+   * same instant. Joda's DateTimeUtils.currentTimeMillis() is in the slice too, but only paths that take
+   * "now" for a null instant reach it, and DateTimeValidator never passes one (docs/design/joda-slice.md
+   * section 8).
    */
-  currentTimeMillis(): never {
-    throw new Error("System.currentTimeMillis is not supported by the port: new Date() reads the host clock (setHostClock); no translated class calls this directly");
+  currentTimeMillis(): bigint {
+    return hostCurrentTimeMillis();
   },
 };
 

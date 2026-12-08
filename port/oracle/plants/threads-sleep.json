@@ -1,0 +1,52 @@
+{
+  "plants": [
+    {
+      "name": "shim sleep: the rest run at once, not at the wake",
+      "file": "src/java/threads.ts",
+      "from": "    hostSleep(millis, () => {\n      if (woken) throw new Error(",
+      "to": "    this.schedule(resume);\n    hostSleep(millis, () => {\n      if (woken) throw new Error("
+    },
+    {
+      "name": "shim sleep: the wake runs the rest itself, not through the schedule",
+      "file": "src/java/threads.ts",
+      "from": "      woken = true;\n      this.schedule(resume);",
+      "to": "      woken = true;\n      this.runAs(resume);"
+    },
+    {
+      "name": "shim sleep: the rest run as the main thread",
+      "file": "src/java/threads.ts",
+      "from": "      woken = true;\n      this.schedule(resume);",
+      "to": "      woken = true;\n      hostSchedule!(resume);"
+    },
+    {
+      "name": "shim sleep: a second wake allowed",
+      "file": "src/java/threads.ts",
+      "from": "      if (woken) throw new Error(",
+      "to": "      if (woken && !woken) throw new Error("
+    },
+    {
+      "name": "shim sleep: the time not passed on",
+      "file": "src/java/threads.ts",
+      "from": "    hostSleep(millis, () => {",
+      "to": "    hostSleep(0n, () => {"
+    },
+    {
+      "name": "shim sleep: the main thread allowed to sleep",
+      "file": "src/java/threads.ts",
+      "from": "  if (current === null) throw new Error(\"Thread.sleep outside",
+      "to": "  if (current === null) return;\n  if (current === null) throw new Error(\"Thread.sleep outside"
+    },
+    {
+      "name": "shim sleep: a negative time allowed",
+      "file": "src/java/threads.ts",
+      "from": "  if (millis < 0n) throw new Error(",
+      "to": "  if (millis < -1n) throw new Error("
+    },
+    {
+      "name": "shim sleep: no host sleep ignored",
+      "file": "src/java/threads.ts",
+      "from": "    if (hostSleep === null) throw new Error(",
+      "to": "    if (hostSleep === null) return;\n    if (hostSleep === null) throw new Error("
+    }
+  ]
+}

@@ -415,6 +415,14 @@ pins the clock at seven values from the long range's ends to 2^53 + 1 and reads 
 `new Date(long)` back through `getTime()`. The `${TS}` rule in oracle/normalize.ts, which replaced
 LogFileGenerator's stamp, is gone: a stamp is now reproducible, and the replay must produce it exactly.
 
+The port's `System.currentTimeMillis()` reads the host clock too (src/java/system.ts), as `new Date()` does,
+and `Calendar.getInstance().get(SECOND)` (src/java/calendar.ts, for SCORTETester's start time) reads the
+default zone, then the clock. Its answer is the UTC time's second: a zone moves the second only through an
+offset that is not whole minutes, and Java 8's tzdata has none after 1972-01-07T00:44:30Z
+(oracle/probes/minute-offsets-probe.js), so a host in a zone the port does not carry still gets Java's
+answer. Before that instant it answers only for the carried and custom zones. jdk-oracle case
+`calendarSecond` checks 165 instants and zones against Java 8.
+
 **The file system.** What the port keeps of `java.io.File` is Java 8u491's Java code: normalization,
 `File(File, String)` and `listFiles` through `WinNTFileSystem.resolve`, `getParent`, the invalid-path rule
 and `mkdirs`' steps (exists, mkdir, the canonical file's parent made first, then the folder). What it hands
@@ -516,7 +524,10 @@ of a deserialized map is not the writer's and differs between Java 6 and Java 8 
   for one a `new` step made as `"a1"`, so a lookup or an enumeration shows which applet it gave
   (oracle/golden/applet-list.json). A fidelity limit of the same kind as the identity hash.
 - `SCORTETester`'s `Timer` thread (polling for Initialize until the time-out) becomes a host timer. Its
-  loop body is translated as written.
+  loop body is translated as written. `Thread.sleep(ms)` in a started thread is
+  `sleepCurrentJavaThread(ms, resume)` (src/java/threads.ts): the task ends there, and the host's sleep
+  (`setHostSleep`) is handed the time and a wake, which schedules `resume` as that thread, once. A browser
+  can wake it after that many milliseconds; test/threads-sleep.test.ts checks the contract.
 - `JSObject.getWindow(applet).call(name, args)` / `.eval(s)` becomes the page object the host provides
   for that applet (`host.window(appletName)`). `AccessController.doPrivileged` runs its action
   directly; the `@port-host` tag records the swap.

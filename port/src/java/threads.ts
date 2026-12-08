@@ -22,13 +22,26 @@ export interface JavaRunnable {
 }
 
 type Schedule = (task: () => void) => void;
+/** Ends a sleep: the host calls wake once, when it lets the sleeping thread go on. */
+type Sleep = (millis: bigint, wake: () => void) => void;
 
 let hostSchedule: Schedule | null = null;
+let hostSleep: Sleep | null = null;
 let current: JavaRunnableThread | null = null;
 
 /** Installs (or with null, removes) what runs a thread's work later. With none, Thread.start refuses. */
 export function setHostSchedule(schedule: Schedule | null): void {
   hostSchedule = schedule;
+}
+
+/**
+ * Installs (or with null, removes) what ends a started thread's Thread.sleep: the host is handed the time
+ * asked for and a wake, which schedules the rest of the thread's work. A browser can call wake after that
+ * many milliseconds; the replays call each pending wake once after a step (test/lib/call-replay.ts), as the
+ * oracle lets a sleeping thread make one more pass. With none, Thread.sleep refuses.
+ */
+export function setHostSleep(sleep: Sleep | null): void {
+  hostSleep = sleep;
 }
 
 /** Thread.currentThread().getName(): "main" outside a started thread's work. */
@@ -93,6 +106,17 @@ export class JavaRunnableThread {
     this.waitingOn = monitor;
   }
 
+  /** @internal sleepCurrentJavaThread. */
+  sleep(millis: bigint, resume: () => void): void {
+    if (hostSleep === null) throw new Error(`Thread ${this.name} cannot sleep: the host has not installed a sleep (setHostSleep)`);
+    let woken = false;
+    hostSleep(millis, () => {
+      if (woken) throw new Error(`thread ${this.name} was woken twice from one sleep`);
+      woken = true;
+      this.schedule(resume);
+    });
+  }
+
   /** @internal parkCurrentJavaThread. */
   park(resume: () => void): void {
     const monitor = this.waitingOn;
@@ -117,4 +141,18 @@ export function noteJavaWait(monitor: object): void {
 export function parkCurrentJavaThread(resume: () => void): void {
   if (current === null) throw new Error("the main thread cannot park: only a started thread's work waits");
   current.park(resume);
+}
+
+/**
+ * Thread.sleep(millis) in a started thread: ends the current task, and the host's wake (setHostSleep)
+ * schedules resume, as this thread, where Java's sleep returns. The one translated caller is SCORTETester's
+ * Timer thread, which sleeps 1000 ms per pass of its loop (the LMS socket classes, Phase 3, also sleep, 1
+ * ms at a time, and are not translated). A sleep outside a started thread's work is refused, as is a
+ * negative time (Java throws IllegalArgumentException; the callers pass constants). No ADL class calls
+ * Thread.interrupt() (decompiled/cfr searched 2026-12-07), so a sleep never ends in InterruptedException.
+ */
+export function sleepCurrentJavaThread(millis: bigint, resume: () => void): void {
+  if (current === null) throw new Error("Thread.sleep outside a started thread is not supported by the port: only SCORTETester's Timer thread sleeps so far");
+  if (millis < 0n) throw new Error(`Thread.sleep(${millis}) is not supported by the port: the callers pass constants`);
+  current.sleep(millis, resume);
 }

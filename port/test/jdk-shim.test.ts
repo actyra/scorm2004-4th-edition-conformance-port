@@ -24,11 +24,12 @@ import { javaDigitRadix, javaIntegerToString, javaObjectArrayStringValueOf, java
 import { JavaDate, setHostClock } from "../src/java/Date.ts";
 import { JavaSimpleDateFormat } from "../src/java/SimpleDateFormat.ts";
 import { JavaTimeZone, setHostZone } from "../src/java/TimeZone.ts";
+import { ZONE_OFFSETS } from "../src/java/ZoneOffsets.ts";
 import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileInputStream, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
 import type { JavaOutputStream } from "../src/java/io.ts";
 import { MemoryFileSystem } from "./lib/memory-fs.ts";
 import { Pattern as JavaPattern } from "../src/java/regex.ts";
-import { JavaGregorianCalendar } from "../src/java/calendar.ts";
+import { JavaCalendar, JavaGregorianCalendar } from "../src/java/calendar.ts";
 import { javaMathAbsLong, javaMathLog } from "../src/java/math.ts";
 import { JavaArrays, JavaHashMap } from "../src/java/collections.ts";
 import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
@@ -571,6 +572,21 @@ function run(c: JdkCase): unknown {
         setHostZone(null);
       }
     }
+    case "calendarSecond": {
+      setHostZone(c.zone);
+      JavaTimeZone.setDefault(null);
+      const prop = JavaSystem.getProperty("user.timezone");
+      setSystemProperty("user.timezone", c.zone);
+      setHostClock(() => BigInt(c.ms));
+      try {
+        return JavaCalendar.getInstance().get(JavaCalendar.SECOND);
+      } finally {
+        setHostClock(null);
+        setSystemProperty("user.timezone", prop);
+        JavaTimeZone.setDefault(null);
+        setHostZone(null);
+      }
+    }
     case "clock": {
       if (c.read === "long") return String(JavaDate.new$J(BigInt(c.ms)).getTime());
       setHostClock(() => BigInt(c.ms));
@@ -1023,16 +1039,64 @@ test("GregorianCalendar refuses what it does not model: dates before 1583 and fi
   assert.equal(new JavaGregorianCalendar(1583, 0, 1).getActualMaximum(JavaGregorianCalendar.DAY_OF_MONTH), 31);
 });
 
-test("System.currentTimeMillis is refused (no translated class calls it), and new Date() reads only the host clock", () => {
-  assert.throws(() => JavaSystem.currentTimeMillis(), /System.currentTimeMillis is not supported by the port/);
+test("System.currentTimeMillis and new Date() read only the host clock, once per call", () => {
   setHostClock(null);
+  assert.throws(() => JavaSystem.currentTimeMillis(), /the time is not supported by the port without a host clock/);
   assert.throws(() => JavaDate.new$(), /new Date\(\) is not supported by the port without a host clock/);
   let reads = 0;
   setHostClock(() => BigInt(++reads));
   try {
     assert.equal(JavaDate.new$().getTime(), 1n);
     assert.equal(JavaDate.new$().getTime(), 2n); // read once per new Date(), never cached
+    assert.equal(JavaSystem.currentTimeMillis(), 3n);
+    assert.equal(JavaSystem.currentTimeMillis(), 4n);
   } finally {
     setHostClock(null);
   }
+});
+
+test("Calendar.getInstance reads the zone, then the clock; get refuses other fields, and an uncarried offset before 1972-01-07T00:44:30Z", () => {
+  const prop = JavaSystem.getProperty("user.timezone");
+  const at = (zone: string, ms: bigint, field = JavaCalendar.SECOND): number => {
+    setHostZone(zone);
+    JavaTimeZone.setDefault(null);
+    setSystemProperty("user.timezone", "");
+    setHostClock(() => ms);
+    try {
+      return JavaCalendar.getInstance().get(field);
+    } finally {
+      setHostClock(null);
+      setSystemProperty("user.timezone", prop);
+      JavaTimeZone.setDefault(null);
+      setHostZone(null);
+    }
+  };
+  try {
+    // The default zone is derived first and written to an empty user.timezone, as Java 8's getInstance does.
+    const order: string[] = [];
+    setHostZone("UTC");
+    JavaTimeZone.setDefault(null);
+    setSystemProperty("user.timezone", "");
+    setHostClock(() => {
+      order.push(`clock with user.timezone ${JavaSystem.getProperty("user.timezone")}`);
+      return 61000n;
+    });
+    assert.equal(JavaCalendar.getInstance().get(JavaCalendar.SECOND), 1);
+    assert.deepEqual(order, ["clock with user.timezone UTC"]);
+  } finally {
+    setHostClock(null);
+    setSystemProperty("user.timezone", prop);
+    JavaTimeZone.setDefault(null);
+    setHostZone(null);
+  }
+  assert.throws(() => at("UTC", 0n, 12), /Calendar.get\(12\): only SECOND is supported by the port/);
+  // Before the cutoff an uncarried zone's offset is not known, Monrovia's (-0:44:30) included; from it on, any zone.
+  assert.throws(() => at("Africa/Monrovia", 63593069999n), /TimeZone.getOffset is not supported by the port for Africa\/Monrovia/);
+  assert.throws(() => at("America/Chicago", 0n), /TimeZone.getOffset is not supported by the port for America\/Chicago/);
+  assert.equal(at("Africa/Monrovia", 63593070000n), 30);
+  assert.equal(at("America/Chicago", 63593070000n), 30);
+  assert.equal(at("America/New_York", 63593069999n), 29);
+  // No carried offset fails the whole-minute check from 1970 on (a custom zone cannot either, by its form).
+  for (const [zone, segs] of ZONE_OFFSETS) for (const [start, offset] of segs) assert.ok(offset % 60000 === 0, `${zone} from ${start}: ${offset}`);
+  assert.throws(() => at("Europe/London", -1n), /offsets are carried from 1970 to 2100 only/);
 });
