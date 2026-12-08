@@ -447,6 +447,15 @@ export class ConsoleHandler extends StreamHandler {
 
 /** FileHandler.locks: the lock files this JVM holds. */
 const locks = new Set<string>();
+
+/**
+ * Forgets the locks held (test support). The oracle gives each call scenario a fresh folder, so a lock its JVM
+ * still holds from an earlier scenario never names a later one's file; the replay's folder is "${FILES}" in
+ * every scenario, so it forgets them at each scenario's start instead.
+ */
+export function forgetFileHandlerLocks(): void {
+  locks.clear();
+}
 /** FileHandler.MAX_LOCKS, the maxLocks used when java.util.logging.FileHandler.maxLocks is unset (it is refused). */
 const MAX_LOCKS = 100;
 

@@ -56,6 +56,15 @@
  *        gives for the applet the ref holds (or for a null applet): JSObject.windows.put(applet, page) on the
  *        boot class path stub (oracle/stubs). Every scenario starts with no windows and a null fallback, so
  *        getWindow of any other applet gives null. Recorded as {"window": true}
+ *   { log: { logger: "<name>", level: "FINE", message: "<text>" | null } }   Logger.getLogger(logger).logp(
+ *        Level.parse(level), "C", "m", message): a record through a logger and whatever handlers ADL's code
+ *        (LogConfig.configure) put on it. The level is SEVERE, WARNING, INFO, CONFIG, FINE, FINER or FINEST,
+ *        the ones a port Logger has a method for. Recorded as {"log": true}
+ *   { handlers: "<logger name>" }   the handlers ADL's code put on the logger, in getHandlers() order, the
+ *        harness's capture left out: recorded as {"handlers": [[handler class, formatter class or null, level
+ *        name], ...]}. What a ConsoleHandler prints (System.err) and what SimpleFormatter writes (the record's
+ *        time is the real clock) are not recordable, so this records which handlers and formatters LogConfig
+ *        chose instead
  * A java.awt.Component a step yields (an Applet, which is a Panel) is recorded as {"obj": class, "str":
  * "<component>"}: its toString counts components per JVM ("panel0", "panel1"). One a new step made with
  * "as": "a1" is recorded as "<component a1>" wherever it comes back, so lookups and enumerations show
@@ -118,7 +127,14 @@
  * and the folders it gained ("dirs": [relative paths in Files.walk's order], only when there are any), and the
  * folder's path is written back as "${FILES}" in the records. Its "seed": { "<relative path>": "<ASCII
  * text>" | null } is made in that folder before anything is captured, so no step records it: a path ending in
- * "/" with null is a folder, any other path a file holding the text; parents are made as needed.
+ * "/" with null is a folder, any other path a file holding the text (printable ASCII, "\n" and "\r");
+ * parents are made as needed.
+ * A scenario with "readsLogConfig": true runs with java.util.logging.config.class cleared, so
+ * LogManager.readConfiguration() reads the file java.util.logging.config.file names, as in the Test Suite
+ * (harness.js otherwise makes it read nothing). Its reset removes the harness's capture from the loggers, so
+ * such a scenario has no log steps and records no jul entries. After it the property is set again and
+ * LogManager.reset() runs (Java 8: an empty configuration, every handler closed and removed, every level
+ * cleared, the root's INFO), which leaves the next scenario where the others start.
  * A scenario with "clock": "<millis>" (decimal text) runs with the oracle's clock pinned there: System property
  * portoracle.clock, which portoracle.Clock answers to java.util.Date(), the Calendar paths that take "now" and
  * every ADL class (oracle/agent/ClockAgent.java); cleared after the scenario. A scenario that reads that clock
@@ -245,7 +261,7 @@ function seedFiles(dir, seed, name) {
     var v = seed[rel];
     var folder = /\/$/.test(rel);
     if (folder !== (v === null)) throw new Error(name + ": seed " + rel + ": a folder ends in / with null, a file is text");
-    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\n]/.test(v))) throw new Error(name + ": seed " + rel + ": a file's text must be printable ASCII or newlines");
+    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw new Error(name + ": seed " + rel + ": a file's text must be printable ASCII or line breaks");
     if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(name + ": seed " + rel + ": a relative path with / between plain names");
     var p = Paths.get(dir + "\\" + rel.replace(/\/$/, "").replace(/\//g, "\\"));
     if (folder) {
@@ -309,6 +325,8 @@ function stepDescriptor(s, refs) {
   if (s.logRecord !== undefined) return "Ljava/util/logging/LogRecord;";
   if (s.attributes !== undefined) return "Lorg/xml/sax/Attributes;";
   if (s.window !== undefined) return "V";
+  if (s.log !== undefined) return "V";
+  if (s.handlers !== undefined) return "V";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
@@ -536,6 +554,29 @@ function step(s, refs) {
     StubJSObject.windows.put(s.window === null ? null : refs[s.window], page);
     return null;
   }
+  if (s.log !== undefined) {
+    var lg = s.log;
+    if (lg === null || typeof lg !== "object") throw new Error("log step: the log must be an object");
+    Object.keys(lg).forEach(function (k) { if (["logger", "level", "message"].indexOf(k) < 0) throw new Error("log step: unknown key " + k); });
+    if (typeof lg.logger !== "string") throw new Error("log step: the logger must be a name");
+    if (["SEVERE", "WARNING", "INFO", "CONFIG", "FINE", "FINER", "FINEST"].indexOf(lg.level) < 0) throw new Error("log step: the level must be SEVERE, WARNING, INFO, CONFIG, FINE, FINER or FINEST");
+    if (!("message" in lg) || (lg.message !== null && typeof lg.message !== "string")) throw new Error("log step: the message is required (a string or null)");
+    var JLevel = Java.type("java.util.logging.Level");
+    Java.type("java.util.logging.Logger").getLogger(new JString(lg.logger))["logp(java.util.logging.Level,java.lang.String,java.lang.String,java.lang.String)"](
+      JLevel.parse(lg.level), "C", "m", lg.message === null ? null : new JString(lg.message));
+    return null;
+  }
+  if (s.handlers !== undefined) {
+    if (typeof s.handlers !== "string") throw new Error("handlers step: the logger must be a name");
+    var hs = Java.type("java.util.logging.Logger").getLogger(new JString(s.handlers)).getHandlers();
+    var listed = [];
+    for (var hi = 0; hi < hs.length; hi++) {
+      if (H.isCapture(hs[hi])) continue;
+      var hf = hs[hi].getFormatter();
+      listed.push([String(hs[hi].getClass().getName()), hf === null ? null : String(hf.getClass().getName()), String(hs[hi].getLevel().getName())]);
+    }
+    return listed;
+  }
   if (s.attributes !== undefined) {
     if (!Array.isArray(s.attributes)) throw new Error("attributes step: the attributes must be an array of pairs");
     var atts = new (Java.type("org.xml.sax.helpers.AttributesImpl"))();
@@ -721,6 +762,11 @@ for (var i = 0; i < scenarios.length; i++) {
     throw new Error(sc.name + ": a seed needs files: true");
   }
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
+  if (sc.readsLogConfig !== undefined) {
+    if (sc.readsLogConfig !== true) throw new Error(sc.name + ": readsLogConfig must be true when given");
+    if (sc.steps.some(function (st) { return st.log !== undefined; })) throw new Error(sc.name + ": a readsLogConfig scenario has no log steps (header)");
+    System.clearProperty("java.util.logging.config.class");
+  }
   var unpinnedBefore = Clock.unpinnedReads();
   H.freshLoader(sc.archive);
   // The stub lives on the boot class path, so its windows outlive the loader: none at a scenario's start.
@@ -745,7 +791,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
       if (s.new !== undefined && s.as !== undefined && v instanceof java.awt.Component) MADE_COMPONENTS.push([v, s.as]);
-      rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : s.window !== undefined ? { window: true } : retTyped(v, desc);
+      rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : s.window !== undefined ? { window: true } : s.log !== undefined ? { log: true } : s.handlers !== undefined ? { handlers: v } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
@@ -766,6 +812,10 @@ for (var i = 0; i < scenarios.length; i++) {
   if (filesDir !== null) {
     H.setHome(null);
     filesDir = null;
+  }
+  if (sc.readsLogConfig === true) {
+    System.setProperty("java.util.logging.config.class", "java.lang.Object");
+    Java.type("java.util.logging.LogManager").getLogManager().reset();
   }
   if (sc.osName !== undefined) System.setProperty("os.name", pinnedOsName);
   if (sc.zone !== undefined) {

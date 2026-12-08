@@ -13,6 +13,13 @@ import { carriedLatin1 } from "../../src/resources/carried.ts";
 import messagesRes from "../../src/resources/org/adl/util/messages.properties.ts";
 import loggingRes from "../../src/resources/org/adl/logging/loggingMessages.properties.ts";
 
+/** A log step: a record through a named logger (oracle/call-oracle.js header). */
+export interface LogStep {
+  logger: string;
+  level: "SEVERE" | "WARNING" | "INFO" | "CONFIG" | "FINE" | "FINER" | "FINEST";
+  message: string | null;
+}
+
 export interface Step {
   new?: string;
   static?: string;
@@ -41,6 +48,10 @@ export interface Step {
   page?: string;
   /** A new java.util.logging.LogRecord, the setters called for the keys given (oracle/call-oracle.js header). */
   logRecord?: { level: string; message: string | null; loggerName?: string | null; sourceClassName?: string | null; sourceMethodName?: string | null };
+  /** logp(level, "C", "m", message) on the named logger, through its handlers (oracle/call-oracle.js header). */
+  log?: LogStep;
+  /** The named logger's handlers, the harness's capture left out: [class, formatter class, level] (oracle/call-oracle.js header). */
+  handlers?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -85,6 +96,8 @@ export interface Scenario {
   clock?: string;
   /** Folders ("a/" null) and ASCII files made in the scenario's folder before any step (oracle/call-oracle.js header). */
   seed?: Record<string, string | null>;
+  /** LogManager.readConfiguration reads the configured file; no log steps (oracle/call-oracle.js header). */
+  readsLogConfig?: true;
 }
 
 const S = "Ljava/lang/String;";

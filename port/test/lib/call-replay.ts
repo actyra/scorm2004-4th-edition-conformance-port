@@ -23,7 +23,10 @@ import { MemoryFileSystem } from "./memory-fs.ts";
 
 /** The zone oracle/run-oracle.ts pins for every recording. */
 const PINNED_ZONE = "America/New_York";
-import { Level, LogRecord, Logger } from "../../src/java/logging.ts";
+import { Level, LogRecord, Logger, forgetFileHandlerLocks } from "../../src/java/logging.ts";
+
+/** The loggers the oracle's harness captures (oracle/jjs/harness.js LOGGERS): LogConfig's six. */
+const ADL_LOGGERS = ["org.adl.util.debug.testsuite", "org.adl.util.debug.sequencer", "org.adl.util.debug.samplerte", "org.adl.util.debug.validator", "org.adl.util.debug.datamodel", "org.adl.util.debug.misc"];
 import { JavaAttributes } from "../../src/java/sax.ts";
 import { JavaApplet } from "../../src/java/applet.ts";
 import { setHostWindows } from "../../src/java/JSObject.ts";
@@ -35,6 +38,7 @@ import { classForName, initClass, javaClassOf, reinitializeClasses } from "../..
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
 import { doubleNameOf, jsObjectLog, makeDouble } from "./doubles.ts";
+import type { LogStep } from "../../oracle/scenarios/messages.ts";
 
 /** A logRecord step's record: a standard level name, the message, and the setters to call. */
 export interface LogRecordSpec {
@@ -70,6 +74,10 @@ export interface Step {
   iterate?: string;
   /** A new java.util.logging.LogRecord with the setters for the keys given (oracle/call-oracle.js header). */
   logRecord?: LogRecordSpec;
+  /** logp(level, "C", "m", message) on the named logger, through its handlers (oracle/call-oracle.js header). */
+  log?: LogStep;
+  /** The named logger's handlers: [class, formatter class, level] (oracle/call-oracle.js header). */
+  handlers?: string;
   /** A new SAX Attributes (AttributesImpl) holding the [qName, value] pairs (oracle/call-oracle.js header). */
   attributes?: [string | null, string | null][];
   /** The applet ref (or null) whose window JSObject.getWindow gives as the page ref (oracle/call-oracle.js header). */
@@ -118,6 +126,8 @@ export interface Scenario {
   threads?: true;
   /** The host clock, decimal milliseconds (the oracle pins its JVM's clock there); otherwise new Date() refuses. */
   clock?: string;
+  /** LogManager.readConfiguration reads the configured file; no log steps; reset after (oracle/call-oracle.js header). */
+  readsLogConfig?: true;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -317,6 +327,24 @@ export function replay(scenario: Scenario): StepRecord[] {
     const windows = new Map<unknown, JSObject>();
     setHostWindows((applet) => windows.get(applet) ?? null);
     reinitializeClasses();
+    // As the oracle's harness: java.util.logging.config.class is java.lang.Object, so readConfiguration reads
+    // nothing (oracle/jjs/harness.js), and at each scenario's start captureLogging leaves the six ADL loggers
+    // with no handler but its capture (here the record sink), at level ALL, without parent handlers. The
+    // handlers it removes stay open with their locks held, on files in an earlier scenario's folder.
+    setSystemProperty("java.util.logging.config.class", "java.lang.Object");
+    if (scenario.readsLogConfig !== undefined) {
+      // As the oracle: readConfiguration reads the file; the oracle's reset would remove its capture, so no log steps.
+      if (scenario.readsLogConfig !== true) throw new Error(`replay: ${scenario.name}: readsLogConfig must be true when given`);
+      if (scenario.steps.some((st) => st.log !== undefined)) throw new Error(`replay: ${scenario.name}: a readsLogConfig scenario has no log steps`);
+      setSystemProperty("java.util.logging.config.class", null);
+    }
+    forgetFileHandlerLocks();
+    for (const n of ADL_LOGGERS) {
+      const l = Logger.getLogger(n);
+      for (const h of l.getHandlers()) l.removeHandler(h);
+      l.setLevel(Level.ALL);
+      l.setUseParentHandlers(false);
+    }
     const refs: Record<string, unknown> = {};
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
@@ -403,6 +431,41 @@ export function replay(scenario: Scenario): StepRecord[] {
           windows.set(s.window === null ? null : refs[s.window], page as JSObject);
           v = undefined;
           rec.ret = { window: true };
+        } else if (s.log !== undefined) {
+          // As the oracle does: logp(level, "C", "m", message) on the named logger; recorded as {"log": true}.
+          const lg = s.log;
+          if (lg === null || typeof lg !== "object") throw new Error("replay: log step: the log must be an object");
+          for (const k of Object.keys(lg)) if (!["logger", "level", "message"].includes(k)) throw new Error(`replay: log step: unknown key ${k}`);
+          if (typeof lg.logger !== "string") throw new Error("replay: log step: the logger must be a name");
+          if (!("message" in lg) || (lg.message !== null && typeof lg.message !== "string")) throw new Error("replay: log step: the message is required (a string or null)");
+          const l = Logger.getLogger(lg.logger);
+          const src = { cls: "C", method: "m" };
+          // The port's Logger takes the message as a string; a null one is passed as Java passes it.
+          const msg = lg.message as string;
+          switch (lg.level) {
+            case "SEVERE": l.severe(msg, src); break;
+            case "WARNING": l.warning(msg, src); break;
+            case "INFO": l.info(msg, src); break;
+            case "CONFIG": l.config(msg, src); break;
+            case "FINE": l.fine(msg, src); break;
+            case "FINER": l.finer(msg, src); break;
+            case "FINEST": l.finest(msg, src); break;
+            default: throw new Error("replay: log step: the level must be SEVERE, WARNING, INFO, CONFIG, FINE, FINER or FINEST");
+          }
+          v = undefined;
+          rec.ret = { log: true };
+        } else if (s.handlers !== undefined) {
+          // As the oracle does: each handler's Java class, its formatter's and its level's name, in order. The
+          // replay's capture is the record sink, not a handler, so there is none to leave out.
+          if (typeof s.handlers !== "string") throw new Error("replay: handlers step: the logger must be a name");
+          const javaName = (o: object): string => (o.constructor as unknown as { $javaName: string }).$javaName;
+          rec.ret = {
+            handlers: Logger.getLogger(s.handlers).getHandlers().map((h) => {
+              const f = h.getFormatter();
+              return [javaName(h), f === null ? null : javaName(f), h.getLevel().getName()];
+            }),
+          };
+          v = undefined;
         } else if (s.attributes !== undefined) {
           // As the oracle does: an AttributesImpl with the pairs in order; recorded as {"attributes": count}.
           if (!Array.isArray(s.attributes)) throw new Error("replay: attributes step: the attributes must be an array of pairs");
@@ -530,7 +593,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = retDescriptor(s.desc!);
           v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
-        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined && s.window === undefined) {
+        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined && s.window === undefined && s.log === undefined && s.handlers === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
           rec.ret = record(v, retDesc);
         }
@@ -554,6 +617,11 @@ export function replay(scenario: Scenario): StepRecord[] {
       return rec;
     });
   } finally {
+    // As the oracle after a readsLogConfig scenario: the property set again, then LogManager.reset().
+    if (scenario.readsLogConfig === true) {
+      setSystemProperty("java.util.logging.config.class", "java.lang.Object");
+      Logger.reset();
+    }
     setSystemOut(() => {});
     Logger.recordSink = prevSink;
     setHostSchedule(null);
@@ -594,7 +662,7 @@ function seedFiles(fs: MemoryFileSystem, seed: Record<string, string | null>, na
   for (const [rel, v] of Object.entries(seed)) {
     const folder = rel.endsWith("/");
     if (folder !== (v === null)) throw new Error(`replay: ${name}: seed ${rel}: a folder ends in / with null, a file is text`);
-    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\n]/.test(v))) throw new Error(`replay: ${name}: seed ${rel}: a file's text must be printable ASCII or newlines`);
+    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw new Error(`replay: ${name}: seed ${rel}: a file's text must be printable ASCII or line breaks`);
     if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(`replay: ${name}: seed ${rel}: a relative path with / between plain names`);
     const names = rel.replace(/\/$/, "").split("/");
     const dirs = folder ? names : names.slice(0, -1);
@@ -621,7 +689,7 @@ const FILES = "${FILES}";
 /**
  * The oracle's harness fileDeltas() over the in-memory files: for each file under ${FILES} whose text changed
  * since the last step, the text it gained (or "<rewritten>" and the whole text when it no longer starts with
- * the old one); images, stylesheets and scripts as "<copied N bytes>" once. Paths are relative, with "/",
+ * the old one); images, stylesheets and scripts as "<copied N bytes>" once; lock files (".lck") never. Paths are relative, with "/",
  * in the order Files.walk lists them on NTFS (each folder's entries by name, case ignored, depth first).
  */
 function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<string, string> {
@@ -631,6 +699,8 @@ function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<str
   for (const r of rels) {
     const rel = r.replace(/\\/g, "/");
     const bytes = fs.files.get(prefix + r)!;
+    // As the harness: a FileHandler's lock file is skipped (locked while open on Windows, always empty).
+    if (/\.lck$/i.test(rel)) continue;
     if (/\.(gif|jpg|png|xsl|css|js)$/i.test(rel)) {
       if (!seen.has(rel)) {
         seen.set(rel, "copied");
@@ -651,13 +721,19 @@ function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<str
 /**
  * The harness's decode(): UTF-16 when the bytes start with a byte order mark (Java's UTF_16 decoder: the
  * mark gives the order and is dropped, an unpaired surrogate or a last odd byte becomes U+FFFD), else UTF-8.
+ * Well-formed UTF-8 decodes to the same text in Java and here (a leading U+FEFF is kept, as Java keeps it);
+ * malformed UTF-8 is refused, since where each decoder puts U+FFFD is not modeled. A FileHandler's file is
+ * UTF-8 (src/java/logging.ts), well-formed: a lone surrogate is written as "?".
  */
 function decodeFile(b: Uint8Array): string {
   const be = b.length >= 2 && b[0] === 0xfe && b[1] === 0xff;
   const le = b.length >= 2 && b[0] === 0xff && b[1] === 0xfe;
   if (!be && !le) {
-    if (b.some((x) => x >= 0x80)) throw new Error("replay: a file without a byte order mark holds non-ASCII bytes; decoding it is not modeled");
-    return String.fromCharCode(...b);
+    try {
+      return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(b);
+    } catch {
+      throw new Error("replay: a file without a byte order mark holds malformed UTF-8; decoding it is not modeled");
+    }
   }
   const units: number[] = [];
   for (let i = 2; i + 1 < b.length; i += 2) units.push(be ? (b[i] << 8) | b[i + 1] : (b[i + 1] << 8) | b[i]);

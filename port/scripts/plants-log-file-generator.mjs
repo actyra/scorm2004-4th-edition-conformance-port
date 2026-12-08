@@ -151,7 +151,7 @@ const plants = [
 `, ""),
   h("harness: a seed without files accepted", R`    if (fs === null) throw new Error(` + "`replay: ${scenario.name}: a seed needs files: true`" + R`);
 `, ""),
-  h("harness: seed text not checked", R`    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\n]/.test(v))) throw`, R`    if (false) throw`),
+  h("harness: seed text not checked", R`    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw`, R`    if (false) throw`),
   h("harness: seed paths not checked", R`    if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw`, R`    if (false) throw`),
   h("harness: a seed's folder and text not checked", R`    if (folder !== (v === null)) throw`, R`    if (false) throw`),
 ];
