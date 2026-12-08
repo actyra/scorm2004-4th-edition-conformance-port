@@ -1,0 +1,56 @@
+# Builds the site (the ADL SCORM 2004 4th Edition Test Suite's pages as its installer laid them out) and
+# publishes it to GitHub Pages. Pull requests run the build and its browser check only; pushes to main also deploy.
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: port
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: port/package-lock.json
+      - run: npm ci
+      - name: Legacy files are the unmodified originals
+        working-directory: legacy
+        run: sha256sum -c SHA256SUMS --quiet
+      - name: Build the site (every served file byte for byte from the installer, every reference resolved in exact case)
+        run: npm run build:web
+      - name: Browser check of the built site, served in exact case as Pages serves it (headless Chrome)
+        run: npm run verify:web
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: port/site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
