@@ -1,0 +1,13 @@
+{
+ "plants": [
+  { "name": "Xerces units not in the ledger", "file": "ledger/check.ts", "from": "    if (c.jar !== \"xercesImpl.jar\") continue;\n", "to": "    continue;\n" },
+  { "name": "Xerces units under another library name", "file": "ledger/check.ts", "from": "      library: XERCES_LIBRARY,\n", "to": "      library: \"xerces\",\n" },
+  { "name": "Xerces gate: shim check skipped", "file": "test/jdk-surface.test.ts", "from": "problems.push(...refs.filter((k) => !(k in shims))", "to": "problems.push(...refs.filter((k) => !(k in shims) && false)" },
+  { "name": "Xerces gate: a whole class read where members are tagged", "file": "test/jdk-surface.test.ts", "from": "const keys = members.get(id) ?? xslice.classes[cls].members;", "to": "const keys = xslice.classes[cls].members;" },
+  { "name": "Xerces gate: tags read from another library", "file": "test/jdk-surface.test.ts", "from": "ledger.units.filter((u) => u.library === XERCES_LIBRARY).map((u) => u.id)", "to": "ledger.units.filter((u) => u.library === \"joda-time-1.1\").map((u) => u.id)" },
+  { "name": "shim entries only the Xerces slice references refused", "file": "test/jdk-surface.test.ts", "from": "k in slice.jdkRefs || k in xslice.jdkRefs;", "to": "k in slice.jdkRefs;" }
+ ],
+ "equivalent": [
+  { "name": "shadowed API types read as Xerces classes", "reason": "loadXercesClasses leaves out the API types rt.jar also has; in xercesImpl.jar these are three org.w3c.dom.ls classes (ledger/xerces-slice.json shadowed), and no member the slice reaches refers to any of them (no jdkRefs entry has one as owner), so reading them as Xerces classes changes no reference the gate reads." }
+ ]
+}

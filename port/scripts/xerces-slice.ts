@@ -147,6 +147,22 @@ const REFLECTING = /^java\/lang\/(Class\.(forName|newInstance)|reflect\/(Method\
  * The slice. For tests only: extraEntries adds entry points, and noServices turns the service lookups off,
  * to show what each changes.
  */
+/**
+ * The classes the slice analyses, by dotted name: xercesImpl.jar's and jdom.jar's, without the API types
+ * rt.jar also has (section 2 "Shadowed types"). A reference to any other class is a JDK reference.
+ */
+export function loadXercesClasses(): Map<string, ClassInfo> {
+  const shadowed = new Set(loadModel().apiClasses);
+  const out = new Map<string, ClassInfo>();
+  for (const jar of [XERCES_JAR, JDOM_JAR]) {
+    for (const e of readZipSync(readFileSync(join(SUITE, "lib", jar)), (n) => n.endsWith(".class"))) {
+      const c = parseClass(e.data);
+      if (!shadowed.has(c.name)) out.set(c.name, c);
+    }
+  }
+  return out;
+}
+
 export function buildXercesSlice(opts: { extraEntries?: string[]; noServices?: boolean } = {}): XercesSlice {
   const model = loadModel();
   const shadowed = new Set(model.apiClasses);

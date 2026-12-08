@@ -1,0 +1,9 @@
+{
+ "plants": [
+  { "name": "JDOM classes added with Xerces's", "file": "ledger/check.ts", "from": "    if (c.jar !== \"xercesImpl.jar\") continue;\n", "to": "" },
+  { "name": "no Xerces class added", "file": "ledger/check.ts", "from": "    if (c.jar !== \"xercesImpl.jar\") continue;\n", "to": "    continue;\n" },
+  { "name": "Xerces units marked as Joda's", "file": "ledger/check.ts", "from": "      library: XERCES_LIBRARY,\n", "to": "      library: \"joda-time-1.1\",\n" },
+  { "name": "Xerces units get no tests", "file": "ledger/check.ts", "from": "      tests: xercesTests,\n", "to": "      tests: [],\n" }
+ ],
+ "equivalent": []
+}
