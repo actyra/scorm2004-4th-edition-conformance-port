@@ -21,6 +21,10 @@
  *   { hashtable: [["key", value], ...], as: "h" }   a new java.util.Hashtable (default capacity), the pairs
  *        put in order; keys are strings, values strings or refs (no numbers or null: Hashtable refuses
  *        null, and a number has no type to box it by); recorded as {"hashtable": size}
+ *   { element: "a", index: n, as? }   element n of the array a step returned (an index outside the array is a
+ *        harness error); recorded like any other value
+ * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
+ * elements are read with element steps.
  * A step whose "as" ref was not set because the step threw leaves that ref unset; any later step that uses
  * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
  * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
@@ -133,6 +137,7 @@ function stepDescriptor(s, refs) {
   if (s.set !== undefined) return "V";
   if (s.vector !== undefined) return "Ljava/util/Vector;";
   if (s.hashtable !== undefined) return "Ljava/util/Hashtable;";
+  if (s.element !== undefined) return "Ljava/lang/Object;";
   if (s.get !== undefined) {
     var holder = refs[s.get];
     return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
@@ -172,6 +177,7 @@ function ret(v) {
     while (v.hasMoreElements()) items.push(ret(v.nextElement()));
     return { enumeration: items };
   }
+  if (c.isArray()) return { array: java.lang.reflect.Array.getLength(v) };
   // Object.toString() is "Class@<identity hash>", different on every run: recorded as <identity>.
   var own = c.getMethod("toString").getDeclaringClass() !== java.lang.Object.class;
   return { obj: n, str: own ? String(v.toString()) : "<identity>" };
@@ -230,6 +236,17 @@ function step(s, refs) {
     });
     return ht;
   }
+  if (s.element !== undefined) {
+    var arr = refs[s.element];
+    if (arr === null) throw new java.lang.NullPointerException();
+    // A harness error, not a recorded result: Array.getLength would throw IllegalArgumentException, which
+    // the step's catch would record as if ADL code had thrown it. (A Java String reaches a script as a JS
+    // string, so typeof also catches a ref that holds one.)
+    if (typeof arr !== "object" || !arr.getClass().isArray()) throw new Error("element step: ref " + s.element + " is not an array");
+    var len = java.lang.reflect.Array.getLength(arr);
+    if (s.index < 0 || s.index >= len) throw new Error("element step: index " + s.index + " outside an array of " + len);
+    return java.lang.reflect.Array.get(arr, s.index);
+  }
   var target = s.call !== undefined ? refs[s.call] : null;
   // A call on a ref holding null is what Java code doing the same would get: a NullPointerException with
   // no message (Java 8 has no helpful NPE messages).
@@ -251,7 +268,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set];
+  var names = [s.call, s.get, s.set, s.element];
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);

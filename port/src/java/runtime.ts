@@ -385,7 +385,8 @@ export function javaEquals(a: unknown, b: unknown): boolean {
 }
 
 /**
- * java.util.Vector with the JDK's bounds checks and exception messages (identical in Java 6 and 8):
+ * java.util.Vector with the JDK's bounds checks and exception messages, as recorded on Java 8 (Java 6 is
+ * not checked):
  * get/set/remove(int) say "Array index out of range: i", elementAt/setElementAt/removeElementAt say
  * "i >= size", insertElementAt/add(int, E) say "i > size"; a negative index mostly fails on the backing
  * array, whose message is the bare index. Two exceptions, recorded on Java 8 (jdk-oracle:vector):

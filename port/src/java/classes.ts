@@ -1,28 +1,54 @@
 /**
  * Class registry: what a JVM's class loader provides that ES modules do not.
  *
- * Every translated class registers itself at the bottom of its module with `registerClass(C)`. That runs
- * its static initializer ($clinit) once, as loading the module is this port's "class initialization",
- * and records the class under its Java binary name ($javaName). `reinitializeClasses()` runs every
- * $clinit again in registration order (dependencies register before dependents, because a module's
- * imports are evaluated first), which gives a test the fresh statics a new class loader gives the oracle.
+ * Every translated class registers itself at the bottom of its module with `registerClass(C)` and is
+ * recorded under its Java binary name ($javaName). Most classes are initialized right there: registerClass
+ * runs the static initializer ($clinit) once, as loading the module is this port's "class initialization".
+ * That is the same as Java's first-use initialization whenever $clinit reads nothing another class can
+ * change in between.
+ *
+ * A class whose $clinit reads a static another class or an embedder can assign (VersionHandler reads
+ * AuditorIndicator.ON, ADLTOC reads DebugIndicator.ON) declares `static readonly $lazyInit = true` and is
+ * initialized the way the JVM does it: by `initClass(C)` at its first use, which the class calls at the top
+ * of each static method and of each `new$` factory (the uses that trigger initialization, JLS 12.4.1, that
+ * code outside the class can make). As the JVM does for the initializing thread, the class is marked
+ * initialized before $clinit runs, so a use from inside its own $clinit does not start it again.
+ *
+ * `reinitializeClasses()` gives a test the fresh statics a new class loader gives the oracle: it runs every
+ * eager $clinit again in registration order (dependencies register before dependents, because a module's
+ * imports are evaluated first) and returns every lazy class to "not yet initialized".
  */
 export interface TranslatedClass {
   readonly $javaName: string;
   $clinit?: () => void;
+  readonly $lazyInit?: boolean;
 }
 
 const registry = new Map<string, TranslatedClass>();
+const initialized = new Set<TranslatedClass>();
 
 export function registerClass(c: TranslatedClass): void {
   if (registry.has(c.$javaName)) throw new Error(`class ${c.$javaName} registered twice`);
   registry.set(c.$javaName, c);
+  if (c.$lazyInit !== true) initClass(c);
+}
+
+/** Initializes a class if it has not been yet (the JVM's first-use step); a no-op afterwards. */
+export function initClass(c: TranslatedClass): void {
+  if (initialized.has(c)) return;
+  initialized.add(c);
   c.$clinit?.();
 }
 
-/** Re-runs every registered static initializer, in registration order. */
+/** Re-runs every eager static initializer, in registration order, and resets every lazy class. */
 export function reinitializeClasses(): void {
-  for (const c of registry.values()) c.$clinit?.();
+  for (const c of registry.values()) {
+    if (c.$lazyInit === true) {
+      initialized.delete(c);
+    } else {
+      c.$clinit?.();
+    }
+  }
 }
 
 /** The translated class for a Java binary name, or undefined. */

@@ -105,8 +105,19 @@ export class Messages {
   in source order (static fields are declared with Java defaults). The module ends with
   `registerClass(C)` (src/java/classes.ts), which runs `$clinit` once and records the class under its
   `static readonly $javaName`. Tests call `reinitializeClasses()` before each scenario: the fresh statics
-  the oracle's new class loader gives the Java side. A class whose initializer has an observable effect
-  (a log record, output) is initialized lazily on first use instead, and the module says so.
+  the oracle's new class loader gives the Java side.
+  A class whose initializer reads a static that another class or an embedder can assign, or has an
+  observable effect (a log record, output), is initialized on first use instead, as Java does it: it
+  declares `static readonly $lazyInit = true`, `registerClass` leaves it uninitialized, and each of its
+  static methods and `new$` factories starts with `initClass(C)` (the uses JLS 12.4.1 makes trigger
+  initialization that code outside the class can make; its private statics are reached only through
+  those). `reinitializeClasses()` returns such a class to "not yet initialized". The replay initializes a
+  class whenever a step names it, as the oracle's `Class.forName(name, true, loader)` does, so the replay
+  cannot see a missing `initClass`; `test/class-init.test.ts` calls each guarded method as the first use
+  directly, as other translated code would, and `oracle/plants/class-init.json` removes each guard.
+  `VersionHandler` (reads `AuditorIndicator.ON`) and `ADLTOC` (reads `DebugIndicator.ON`) are the lazy
+  classes so far. Nothing in the Test Suite's jars assigns either flag (grep over `decompiled/cfr`), but
+  both are public and not final, and scenarios set them before and after the first use.
   A class with a static field that code assigns but no `<clinit>` (the field starts at the JVM default,
   as `LogFlagHandler.mSCORunning` does) still gets a `$clinit` that restores that default, so that
   `reinitializeClasses()` resets it as a fresh class loader would. That `$clinit` has no `@port` tag,
@@ -274,6 +285,16 @@ String keys and String or ref values (a number has no type to box it by, and nul
 `put` refuses it). It is recorded as `{"hashtable": size}`, since `Hashtable.toString` prints the
 values' identity hashes. For the same reason no scenario records a Hashtable a method returns or a field
 holds: it reads it through the class's own lookups instead.
+
+An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
+elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the
+element by its runtime type, as a returned `Object` would be, and can name it for later calls
+(`TestSubjectData.getPreliminaryInfo` is read this way). An `element` on a null ref records a
+`NullPointerException`, as `arr[i]` would. An index outside the array, or a ref that is not an array, is a
+harness error on both sides (the run stops), not a recorded `ArrayIndexOutOfBoundsException` or
+`IllegalArgumentException`, because no ADL code is being run at that point. Both were run through the
+oracle and the replay with throwaway scenarios (index 99, index -1, a validator object, a String) and
+stopped each one.
 
 **Canonical forms.** The one value compared in a normalized form is a value drawn from an unseeded
 `java.util.Random`: `Children.getValue` lists the children in a random order. A step marked

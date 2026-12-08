@@ -407,6 +407,12 @@
       "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
       "from": "    dMElementDescriptor!.mChildren!.removeElementAt(0);\n    dMElementDescriptor!.mChildren!.insertElementAt(dMElementDescriptor3, 0);",
       "to": "    const own = new JavaVector<unknown>();\n    own.add(dMElementDescriptor3);\n    dMElementDescriptor!.mChildren = own;"
+    },
+    {
+      "name": "DMElement.equals(RequestToken): passes false (no validation) to equals(RequestToken, boolean)",
+      "file": "src/org/adl/datamodels/DMElement.ts",
+      "from": "return this.equals$OZ(requestToken, true);",
+      "to": "return this.equals$OZ(requestToken, false);"
     }
   ],
   "equivalent": [
