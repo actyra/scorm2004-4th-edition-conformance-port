@@ -104,6 +104,8 @@ export type JdkCase =
   | { fn: "fileParent"; path: string }
   /** File and stream operations in order on a fresh temporary folder, written "${T}" (oracle/jdk-oracle.js case fsOps). */
   | { fn: "fsOps"; ops: (string | number)[][] }
+  /** java.util.logging, Properties and System properties, as ops on a fresh temporary folder (oracle/jdk-oracle.js case logging). */
+  | { fn: "logging"; ops: LogOp[] }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
@@ -689,6 +691,7 @@ function* cases(): Generator<JdkCase> {
   }
   yield* formatCases();
   yield* fileCases();
+  yield* loggingCases();
   yield* logFileGeneratorCases();
   yield* linkedListIteratorCases();
   yield* hashOrderCases();
@@ -877,6 +880,162 @@ function* fileCases(): Generator<JdkCase> {
     ops.push(["list", T]);
     yield { fn: "fsOps", ops };
   }
+}
+
+/** A LogRecord for the logging case: level, message, millis, source class and method, logger name. */
+export type LogRec = { level: string; msg: string | null; millis: string; cls: string | null; method: string | null; logger: string | null };
+/** One op of the logging case (oracle/jdk-oracle.js loggingOps lists them). */
+export type LogOp = (string | number | boolean | null | LogRec | (string | null)[])[];
+
+/**
+ * java.util.logging as LogConfig uses it (src/java/logging.ts), with System.setProperty and Properties
+ * (src/java/system.ts, properties.ts): System properties; SimpleFormatter.format's default format; Properties
+ * over a file; LogManager.readConfiguration (a missing file, a file read and reset, levels on loggers made
+ * before and after, a bad level, the root's handlers made late, config.class java.lang.Object); and
+ * FileHandler's names, locks, appends, failures and output (a folder at the log or lock path, a missing
+ * folder, a stale lock, the empty and null pattern, %g %u %%, the 101-lock limit, surrogates split across
+ * writes), each publish and close through a formatter, and ErrorManager's one report.
+ */
+function* loggingCases(): Generator<JdkCase> {
+  const S = "\\";
+  const T = "${T}";
+  const p = (...names: string[]): string => [T, ...names].join(S);
+  const rec = (over: Partial<LogRec> = {}): LogRec => ({ level: "INFO", msg: "msg", millis: "1234567890123", cls: "C", method: "m", logger: "org.adl.x", ...over });
+  // System.setProperty and clearProperty.
+  yield { fn: "logging", ops: [["setProp", "port.k", "v1"], ["setProp", "port.k", "v2"], ["setProp", null, "x"], ["setProp", "", "x"], ["setProp", "port.k", null], ["clearProp", "port.k"], ["clearProp", "port.k"]] };
+  // SimpleFormatter: the source as class and method, class alone, the logger name, none; a null message; each
+  // level; the epoch; midnight, noon, a morning hour, a single-digit day, summer time; text with format marks.
+  const day = Date.UTC(2009, 1, 3, 5); // 2009-02-03 00:00 in New York
+  yield {
+    fn: "logging",
+    ops: [
+      ["format", rec()], ["format", rec({ method: null })], ["format", rec({ cls: null })], ["format", rec({ cls: null, logger: null })], ["format", rec({ cls: null, method: "m2" })],
+      ["format", rec({ msg: null })], ["format", rec({ msg: "" })], ["format", rec({ msg: "{0} %s 'q' é 😀" })],
+      ...["SEVERE", "WARNING", "CONFIG", "FINE", "FINER", "FINEST", "ALL", "OFF"].map((level): LogOp => ["format", rec({ level })]),
+      ...[0, day, day + 9 * 3600000 + 5 * 60000 + 7000, day + 12 * 3600000, day + 23 * 3600000 + 59 * 60000 + 59999, Date.UTC(2009, 6, 4, 16), Date.UTC(2038, 0, 19, 3, 14, 8), Date.UTC(1999, 11, 31, 4, 59, 59)].map((ms): LogOp => ["format", rec({ millis: String(ms) })]),
+    ],
+  };
+  // Properties over a file: ADL's lines, separators, blanks, escapes, continuations, comments; a missing key,
+  // a null key; a missing file.
+  yield {
+    fn: "logging",
+    ops: [
+      ["write", p("a.properties"), "# c\r\n.level= SEVERE\r\nx.print = true\r\nx.trail = false  \r\n! c2\r\ny:1\r\nz 2\r\nesc\\ key=\\u0041\\tb\r\ncont = a\\\r\n   b\r\nempty=\r\n"],
+      ["props", p("a.properties"), [".level", "x.print", "x.trail", "y", "z", "esc key", "cont", "empty", "missing", null]],
+      ["props", p("none.properties"), ["a"]],
+    ],
+  };
+  // readConfiguration with a missing file: thrown before the reset, so the handler stays.
+  yield {
+    fn: "logging",
+    ops: [["consoleHandler", "c"], ["addHandler", "port.a", "c"], ["setProp", "java.util.logging.config.file", p("missing.properties")], ["readConfig"], ["handlers", "port.a"], ["level", ""]],
+  };
+  // readConfiguration of a file: the logger made before loses its handler (closed: its tail and lock) and takes
+  // its level; one made after takes its level, a bad value gives none (and one line on System.err), a number
+  // names a level; the root takes ".level" and makes its ConsoleHandler when first asked; a new ConsoleHandler
+  // takes its level from the file; levels then filter what a logger passes on.
+  const config = ".level= SEVERE\r\njava.util.logging.ConsoleHandler.level = WARNING\r\nhandlers = java.util.logging.ConsoleHandler\r\nport.b.level = FINE\r\nport.c.level=bogus\r\nport.n.level = 900\r\nport.off.level=OFF\r\n";
+  yield {
+    fn: "logging",
+    ops: [
+      ["write", p("log.properties"), config], ["level", "port.b"], ["fileHandler", "f", p("b.log"), false], ["setFormatter", "f", "plain"], ["addHandler", "port.b", "f"], ["files"],
+      ["setProp", "java.util.logging.config.file", p("log.properties")], ["readConfig"], ["files"],
+      ["level", ""], ["level", "port.b"], ["level", "port.c"], ["level", "port.n"], ["level", "port.off"], ["handlers", "port.b"], ["getProperty", ".level"], ["getProperty", "nothere"],
+      ["handlers", ""], ["handlers", ""], ["consoleHandler", "c"], ["handlerLevel", "c"], ["fileHandler", "g", p("g.log"), false], ["handlerLevel", "g"], ["setFormatter", "g", "plain"],
+      ["noParent", "port.b"], ["noParent", "port.off"], ["noParent", "port.n"], ["addHandler", "port.b", "g"], ["addHandler", "port.off", "g"], ["addHandler", "port.n", "g"],
+      ["log", "port.b", "FINER", "dropped"], ["log", "port.b", "FINE", "kept"], ["log", "port.off", "SEVERE", "off"], ["log", "port.n", "INFO", "below"], ["log", "port.n", "WARNING", "at"], ["close", "g"], ["files"],
+      // A second file: the first one's keys and levels are gone.
+      ["write", p("x.properties"), "x=1\r\n"], ["setProp", "java.util.logging.config.file", p("x.properties")], ["readConfig"], ["getProperty", "port.b.level"], ["getProperty", "x"], ["level", "port.b"], ["level", ""],
+    ],
+  };
+  // The root's handler level is set again from the value untrimmed: a trailing blank fails there; a
+  // ConsoleHandler at OFF passes nothing.
+  yield {
+    fn: "logging",
+    ops: [
+      ["write", p("t.properties"), "handlers=java.util.logging.ConsoleHandler\r\njava.util.logging.ConsoleHandler.level=OFF \r\n"], ["setProp", "java.util.logging.config.file", p("t.properties")], ["readConfig"], ["handlers", ""],
+      ["consoleHandler", "c"], ["handlerLevel", "c"], ["setFormatter", "c", "simple"], ["publish", "c", rec({ level: "SEVERE" })], ["publish", "c", rec({ level: "OFF" })],
+    ],
+  };
+  // config.class java.lang.Object: readConfiguration reads nothing and keeps every handler and level.
+  yield {
+    fn: "logging",
+    ops: [
+      ["write", p("o.properties"), ".level=FINE\r\n"], ["fileHandler", "f", p("o.log"), false], ["setFormatter", "f", "plain"], ["addHandler", "port.d", "f"],
+      ["setProp", "java.util.logging.config.class", "java.lang.Object"], ["setProp", "java.util.logging.config.file", p("o.properties")], ["readConfig"], ["level", ""], ["handlers", "port.d"], ["getProperty", ".level"], ["files"],
+    ],
+  };
+  // FileHandler: the lock and the empty log; a second handler numbered .1; output, flushed at once, through a
+  // plain formatter and SimpleFormatter; close (the lock deleted, its number free again, truncating; a second
+  // close leaves the next holder's lock alone); publish after close and of null; a ConsoleHandler at INFO on
+  // System.err.
+  yield {
+    fn: "logging",
+    ops: [
+      ["fileHandler", "a", p("d.log"), false], ["files"], ["fileHandler", "b", p("d.log"), true], ["files"], ["handlerLevel", "a"],
+      ["setFormatter", "a", "plain"], ["publish", "a", rec({ msg: "hello" })], ["files"], ["setFormatter", "a", "simple"], ["publish", "a", rec()], ["publish", "a", null], ["files"],
+      ["close", "a"], ["files"], ["publish", "a", rec()], ["close", "a"], ["fileHandler", "c", p("d.log"), false], ["files"], ["close", "a"], ["files"], ["setFormatter", "b", "plain"], ["close", "b"], ["setFormatter", "c", "plain"], ["close", "c"], ["files"],
+      ["consoleHandler", "e"], ["handlerLevel", "e"], ["publish", "e", rec({ level: "FINE" })], ["publish", "e", rec({ level: "WARNING" })], ["close", "e"], ["publish", "e", rec()],
+    ],
+  };
+  // Appending to a file that holds text; appending to one that is missing.
+  yield {
+    fn: "logging",
+    ops: [
+      ["write", p("app.log"), "old\n"], ["fileHandler", "a", p("app.log"), true], ["setFormatter", "a", "plain"], ["publish", "a", rec({ msg: "new" })], ["close", "a"],
+      ["fileHandler", "b", p("fresh.log"), true], ["setFormatter", "b", "plain"], ["publish", "b", rec({ msg: "first" })], ["close", "b"], ["files"],
+    ],
+  };
+  // A folder at the log path, writing and appending: the open fails and the lock stays held, so the next
+  // handler for that pattern is numbered. A folder at the lock path is passed over; a stale lock file is taken.
+  yield {
+    fn: "logging",
+    ops: [
+      ["mkdir", p("d.log")], ["fileHandler", "a", p("d.log"), false], ["files"], ["fileHandler", "b", p("d.log"), true], ["files"],
+      ["mkdir", p("e.log")], ["fileHandler", "c", p("e.log"), true], ["files"],
+      ["mkdir", p("y.log.lck")], ["fileHandler", "d", p("y.log"), false], ["write", p("z.log.lck"), ""], ["fileHandler", "e", p("z.log"), false], ["files"],
+      ["setFormatter", "b", "plain"], ["setFormatter", "d", "plain"], ["setFormatter", "e", "plain"], ["close", "b"], ["close", "d"], ["close", "e"], ["files"],
+    ],
+  };
+  // A missing folder, writing and appending; the empty and the null pattern.
+  yield { fn: "logging", ops: [["fileHandler", "a", p("nodir", "x.log"), false], ["fileHandler", "b", p("nodir", "x.log"), true], ["fileHandler", "c", "", false], ["fileHandler", "d", null, false], ["files"]] };
+  // Pattern tokens: "/" between names, %g, %u, %U, %%, an unknown %x and a trailing %; %u already in the name
+  // takes the number in place.
+  yield {
+    fn: "logging",
+    ops: [
+      ["mkdir", p("sub")], ["fileHandler", "a", T + "/sub/q.log", false], ["fileHandler", "b", T + "/p%g_%u_%%.log", false], ["fileHandler", "c", T + "/p%g_%u_%%.log", false],
+      ["fileHandler", "d", T + "/r%U%x.log%", false], ["fileHandler", "e", T + "/r%U%x.log%", false], ["files"],
+      ...["a", "b", "c", "d", "e"].flatMap((id): LogOp[] => [["setFormatter", id, "plain"], ["close", id]]), ["files"],
+    ],
+  };
+  // The lock limit: numbers 0 to 100 are taken, the next handler fails.
+  yield { fn: "logging", ops: [["many", 101, p("m.log")], ["fileHandler", "x", p("m.log"), false]] };
+  // UTF-8 output, through the formatter that writes the bare message: a surrogate pair split across two
+  // records, a lone low surrogate, a high one before another character, and a high one left at the close;
+  // ErrorManager reports the first failure only.
+  yield {
+    fn: "logging",
+    ops: [
+      ["fileHandler", "a", p("u.log"), false], ["setFormatter", "a", "npe"], ["publish", "a", rec({ msg: "a\ud83d" })], ["publish", "a", rec({ msg: "\ude00b" })], ["publish", "a", rec({ msg: "\udc00c" })],
+      ["publish", "a", rec({ msg: "\ud800d" })], ["publish", "a", rec({ msg: "e\ud83d" })], ["files"], ["close", "a"], ["files"],
+      ["fileHandler", "n", p("n.log"), false], ["setFormatter", "n", "npe"], ["publish", "n", rec({ msg: null })], ["publish", "n", rec({ msg: "ok" })], ["publish", "n", rec({ msg: null })], ["close", "n"], ["files"],
+    ],
+  };
+  // Heads and tails: written by the first publish and by close, once each, with the formatter set at the time;
+  // closed with nothing published, the head then the tail; a handler on a logger closed by a reset.
+  yield {
+    fn: "logging",
+    ops: [
+      ["fileHandler", "a", p("h.log"), false], ["setFormatter", "a", "headed"], ["publish", "a", rec({ msg: "m1" })], ["publish", "a", rec({ msg: "m2" })], ["files"], ["close", "a"],
+      ["fileHandler", "b", p("i.log"), false], ["setFormatter", "b", "headed"], ["close", "b"],
+      ["fileHandler", "c", p("j.log"), false], ["setFormatter", "c", "plain"], ["publish", "c", rec({ msg: "m" })], ["setFormatter", "c", "headed"], ["publish", "c", rec({ msg: "n" })], ["close", "c"],
+      ["write", p("r.properties"), ".level=INFO\r\n"], ["fileHandler", "d", p("k.log"), false], ["setFormatter", "d", "headed"], ["addHandler", "port.h", "d"],
+      ["setProp", "java.util.logging.config.file", p("r.properties")], ["readConfig"], ["files"],
+    ],
+  };
+  // Null arguments: a null formatter, a null handler.
+  yield { fn: "logging", ops: [["fileHandler", "a", p("x.log"), false], ["setFormatter", "a", null], ["addHandler", "port.x", null], ["setFormatter", "a", "plain"], ["close", "a"]] };
 }
 
 /**

@@ -66,6 +66,9 @@ const HIERARCHY: Record<string, string> = {
   EOFException: "IOException",
   UTFDataFormatException: "IOException",
   UnsupportedEncodingException: "IOException",
+  FileSystemException: "IOException",
+  NoSuchFileException: "FileSystemException",
+  AccessDeniedException: "FileSystemException",
   // Translated library classes that extend a JDK exception (their modules subclass JavaException).
   IllegalFieldValueException: "IllegalArgumentException",
   // org.xml.sax (src/java/sax.ts).
@@ -93,6 +96,9 @@ const PACKAGE: Record<string, string> = {
   EOFException: "java.io",
   UTFDataFormatException: "java.io",
   UnsupportedEncodingException: "java.io",
+  FileSystemException: "java.nio.file",
+  NoSuchFileException: "java.nio.file",
+  AccessDeniedException: "java.nio.file",
   IllegalFieldValueException: "org.joda.time",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",

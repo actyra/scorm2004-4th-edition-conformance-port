@@ -3,6 +3,8 @@
  * host sets (the replay records it, production can drop it or show it). The line separator is
  * "\r\n": the suite runs on Windows, and the oracle recorded Windows output.
  */
+import { throwJava } from "./runtime.ts";
+
 export type OutSink = (text: string) => void;
 
 let sink: OutSink = () => {};
@@ -73,6 +75,21 @@ export const System = {
   err: new PrintStream(true),
   getProperty(name: string): string | null {
     return name === "line.separator" ? lineSeparator : (properties.get(name) ?? null);
+  },
+  /**
+   * System.setProperty(String, String), Java 8's checks: a null key is NullPointerException "key can't be
+   * null", an empty one IllegalArgumentException "key can't be empty", a null value NullPointerException
+   * (Hashtable.put); the previous value, or null, is returned (jdk-oracle case "logging", op setProp).
+   * line.separator is refused: setting it changes the property but not the separator Java's code uses.
+   */
+  setProperty(key: string | null, value: string | null): string | null {
+    if (key === null) throwJava("NullPointerException", "key can't be null");
+    if (key === "") throwJava("IllegalArgumentException", "key can't be empty");
+    if (value === null) throwJava("NullPointerException");
+    if (key === "line.separator") throw new Error("System.setProperty(\"line.separator\") is not supported by the port");
+    const previous = properties.get(key) ?? null;
+    properties.set(key, value);
+    return previous;
   },
   /**
    * Refused. The time is a host input (src/java/Date.ts setHostClock), and the one ADL class that calls this
