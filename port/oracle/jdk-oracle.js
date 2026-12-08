@@ -159,7 +159,7 @@ function run(c) {
     case "replaceFirst": return js(call(M.replaceFirst, recv(c.s), c.re, str(c.rep)));
     case "matches": return Pattern.compile(c.re).matcher(str(c.s)).matches();
     case "hashtable": {
-      var h = new Hashtable();
+      var h = c.cap === undefined ? new Hashtable() : new Hashtable(c.cap | 0);
       c.ops.forEach(function (op) {
         var key = typeof op[1] === "number" ? Integer.valueOf(op[1] | 0) : new JString(op[1]);
         if (op[0] === "put") h.put(key, new JString(op[2]));

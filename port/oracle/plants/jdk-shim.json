@@ -215,6 +215,12 @@
       "file": "src/java/runtime.ts",
       "from": "    if (this.pos >= this.tokens.length) throwJava(\"NoSuchElementException\");\n",
       "to": ""
+    },
+    {
+      "name": "Hashtable(int): the capacity is ignored (always 11)",
+      "file": "src/java/Hashtable.ts",
+      "from": "if (initialCapacity === 0) initialCapacity = 1;",
+      "to": "initialCapacity = 11;"
     }
   ],
   "equivalent": []

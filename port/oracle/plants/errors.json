@@ -1,0 +1,104 @@
+{
+  "plants": [
+    {
+      "name": "APIErrorManager: a SCORM 2004 message text changed",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "this.mErrorMessages!.put(406, \"Data Model Element Type Mismatch\");",
+      "to": "this.mErrorMessages!.put(406, \"Data Model Element Type Mismatched\");"
+    },
+    {
+      "name": "APIErrorManager: SCORM 2004 internal 1003 maps to 301 instead of 351",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "this.mErrorCodes!.put(1003, \"351\");",
+      "to": "this.mErrorCodes!.put(1003, \"301\");"
+    },
+    {
+      "name": "APIErrorManager: SCORM 1.2 internal 112 maps to 112 instead of 301",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "this.mErrorCodes!.put(112, \"301\");",
+      "to": "this.mErrorCodes!.put(112, \"112\");"
+    },
+    {
+      "name": "APIErrorManager: SCORM 1.2 abstract 203 points at 1000 instead of 1003",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "this.mAbstErrors!.put(\"203\", 1003);",
+      "to": "this.mAbstErrors!.put(\"203\", 1000);"
+    },
+    {
+      "name": "APIErrorManager: the last SCORM 1.2 abstract entry left out",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "this.mAbstErrors!.put(\"405\", 406);",
+      "to": ""
+    },
+    {
+      "name": "APIErrorManager: the SCORM 2004 tables filled for mode 1",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "if (n === 2) {",
+      "to": "if (n === 1) {"
+    },
+    {
+      "name": "APIErrorManager: modes above 1 get the SCORM 1.2 tables",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "} else if (n === 1) {",
+      "to": "} else if (n >= 1) {"
+    },
+    {
+      "name": "APIErrorManager: the constructor leaves the shared current code alone",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "APIErrorManager.mCurrentErrorCode = 0;\n    this.mErrorCodes",
+      "to": "this.mErrorCodes"
+    },
+    {
+      "name": "APIErrorManager.getCurrentErrorCode: an unmapped code reads as empty",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "string = \"0\"; // new String(\"0\")",
+      "to": "string = \"\";"
+    },
+    {
+      "name": "APIErrorManager.clearCurrentErrorCode: clears to 1",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "clearCurrentErrorCode(): void {\n    APIErrorManager.mCurrentErrorCode = 0;",
+      "to": "clearCurrentErrorCode(): void {\n    APIErrorManager.mCurrentErrorCode = 1;"
+    },
+    {
+      "name": "APIErrorManager.getErrorDescription(): reads the diagnostics table",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "return this.mErrorMessages!.get(n);",
+      "to": "return this.mErrorDiagnostics!.get(n);"
+    },
+    {
+      "name": "APIErrorManager.getErrorDiagnostic(String): an empty argument does not fall back to the current code",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "if (string !== null && !(string === \"\")) {\n      let string3",
+      "to": "if (string !== null) {\n      let string3"
+    },
+    {
+      "name": "APIErrorManager.getErrorDiagnostic(String): an unmapped current code returns null",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "if (string4 !== null) {",
+      "to": "if (string4 !== undefined) {"
+    },
+    {
+      "name": "APIErrorManager.isValidErrorCode: only the first value is compared",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "if (!(string2 === string)) continue;",
+      "to": "if (!(string2 === string)) break;"
+    },
+    {
+      "name": "APIErrorManager.getErrorDescription(String): a missing argument gives null",
+      "file": "src/org/adl/api/ecmascript/APIErrorManager.ts",
+      "from": "let string2: string | null = \"\";",
+      "to": "let string2: string | null = null;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "APIErrorManager.isValidErrorCode: the loop runs on after a match (`!bl &&` dropped)",
+      "reason": "Once bl is true nothing sets it back to false, and the loop body has no other effect, so the method returns true either way. The `!bl` test only saves the remaining iterations."
+    },
+    {
+      "name": "APIErrorManager: Hashtable capacities 211 and 59 replaced by the default",
+      "reason": "Capacity changes only the order in which elements() returns values. The one enumeration, isValidErrorCode, returns whether any value is equal, which does not depend on order. The capacity order itself is checked in the JDK oracle (hashtable cases with cap 211, 59 and 1), and oracle/plants/jdk-shim.json plants a shim that ignores the capacity."
+    }
+  ]
+}

@@ -59,7 +59,7 @@ export type JdkCase =
   | { fn: "replaceAll"; s: string | null; re: string; rep: string | null }
   | { fn: "replaceFirst"; s: string | null; re: string; rep: string | null }
   | { fn: "matches"; s: string | null; re: string }
-  | { fn: "hashtable"; ops: (["put", string | number, string] | ["remove", string | number])[] }
+  | { fn: "hashtable"; cap?: number; ops: (["put", string | number, string] | ["remove", string | number])[] }
   | { fn: "properties"; text: string }
   | { fn: "bundleKeys"; text: string }
   | { fn: "parseInt"; s: string | null }
@@ -156,6 +156,11 @@ function* cases(): Generator<JdkCase> {
   const many: ["put", string, string][] = [];
   for (let i = 0; i < 60; i++) many.push(["put", "key" + i * 7, "v" + i]);
   yield { fn: "hashtable", ops: many };
+  // Hashtable(int): APIErrorManager's capacities, with its integer and string keys (order depends on the capacity).
+  yield { fn: "hashtable", cap: 211, ops: [...codes, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 2000, 9000, 1008, 1009].map((c) => ["put", c, "e" + c] as ["put", number, string]) };
+  yield { fn: "hashtable", cap: 59, ops: [...codes, 1000, 2000, 9000].map((c) => ["put", c, "e" + c] as ["put", number, string]) };
+  yield { fn: "hashtable", cap: 59, ops: [...codes, 202, 203].map((c) => ["put", String(c), "e" + c] as ["put", string, string]) };
+  yield { fn: "hashtable", cap: 1, ops: many };
 
   // Properties parsing edges.
   for (const text of [
