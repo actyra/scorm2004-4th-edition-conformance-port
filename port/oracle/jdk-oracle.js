@@ -30,6 +30,8 @@ var JBoolean = Java.type("java.lang.Boolean");
 var URISyntaxException = Java.type("java.net.URISyntaxException");
 var LongOps = Java.type("portoracle.LongOps");
 var MathOps = Java.type("portoracle.MathOps");
+var Clock = Java.type("portoracle.Clock");
+var JDate = Java.type("java.util.Date");
 
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
 function uriParts(u) {
@@ -396,6 +398,16 @@ function run(c) {
       return units(new (JString["(byte[],java.lang.String)"])(nb, str(c.cs)));
     }
     case "parseIntRadix": return Integer["parseInt(java.lang.String,int)"](str(c.s), c.radix) | 0;
+    case "clock": {
+      if (c.read === "long") return String(JLong.toString(new JDate(JLong.parseLong(c.ms)).getTime()));
+      if (c.read !== "now") throw new Error("bad clock read " + c.read);
+      System.setProperty(Clock.PROPERTY, c.ms);
+      try {
+        return String(JLong.toString(new JDate().getTime()));
+      } finally {
+        System.clearProperty(Clock.PROPERTY);
+      }
+    }
     case "arrayListIter": {
       var al = new (Java.type("java.util.ArrayList"))();
       var it = null;

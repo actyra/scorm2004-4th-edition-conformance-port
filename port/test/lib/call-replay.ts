@@ -15,6 +15,7 @@ import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut, setSystemProperty } from "../../src/java/system.ts";
 import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
 import { setHostExec } from "../../src/java/process.ts";
+import { setHostClock } from "../../src/java/Date.ts";
 import { cmdEchoRunner } from "./cmd-echo.ts";
 import { JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../../src/java/io.ts";
 import { currentJavaThreadName, setHostSchedule } from "../../src/java/threads.ts";
@@ -46,6 +47,8 @@ export interface Step {
   outputStreamWriter?: string;
   /** close() on the OutputStreamWriter a ref holds. */
   closeWriter?: string;
+  /** Pins the host clock from this step on, decimal milliseconds (oracle/call-oracle.js header). */
+  clock?: string;
   /** write(value) then flush() on the OutputStreamWriter a ref holds. */
   writeTo?: string;
   /** The current text of the StringBuffer the ref holds. */
@@ -79,6 +82,8 @@ export interface Scenario {
   files?: true;
   /** Started threads run to the end after each step (the oracle's quiescence); otherwise none may start. */
   threads?: true;
+  /** The host clock, decimal milliseconds (the oracle pins its JVM's clock there); otherwise new Date() refuses. */
+  clock?: string;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -240,6 +245,9 @@ export function replay(scenario: Scenario): StepRecord[] {
     // The host's os.name and command runner, as the oracle's JVM had them (src/java/process.ts header).
     setSystemProperty("os.name", scenario.osName ?? null);
     setHostExec(cmdEchoRunner(scenario.env));
+    // The host clock, as the oracle pins its JVM's (oracle/agent/ClockAgent.java). The oracle refuses a scenario
+    // that reads the clock unpinned, so here a read without one is a harness error too.
+    setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));
     reinitializeClasses();
     const refs: Record<string, unknown> = {};
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
@@ -315,6 +323,11 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (typeof s.value !== "string") throw new Error("replay: writeTo step: the value must be a string");
           w.write$S(s.value);
           w.flush();
+          retDesc = "V";
+          v = null;
+        } else if (s.clock !== undefined) {
+          // As the oracle does: the clock is pinned from this step on; recorded as ret null.
+          setHostClock(pinnedClock(s.clock));
           retDesc = "V";
           v = null;
         } else if (s.closeWriter !== undefined) {
@@ -409,8 +422,16 @@ export function replay(scenario: Scenario): StepRecord[] {
     Logger.recordSink = prevSink;
     setHostSchedule(null);
     setHostFileSystem(null);
+    setHostClock(null);
     setJavaProfile("6");
   }
+}
+
+/** A host clock that always answers ms (decimal text, as the oracle's System property holds it). */
+function pinnedClock(ms: string): () => bigint {
+  if (!/^-?\d+$/.test(ms)) throw new Error("replay: the clock must be decimal milliseconds as text");
+  const t = BigInt(ms);
+  return () => t;
 }
 
 /** The folder a "files": true scenario writes in, as the replay names it (the oracle writes its own back as this). */

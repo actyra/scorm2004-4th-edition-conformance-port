@@ -337,7 +337,7 @@ two boxes by reference.
 `docs/design/java-profile-sites.md` together with the decision made for it.
 
 **Host inputs.** What the original read from the machine it ran on is the host's, given to the port at a
-JDK boundary, never guessed by it. Five so far:
+JDK boundary, never guessed by it. Six so far:
 
 | Input | Boundary | Host hook | Test replay |
 |---|---|---|---|
@@ -346,6 +346,7 @@ JDK boundary, never guessed by it. Five so far:
 | What a command prints | `Runtime.exec(String)` | `setHostExec` (src/java/process.ts): the command string in, the decoded standard output out, or null when the program cannot be started (IOException) | test/lib/cmd-echo.ts, answering from the scenario's `env` |
 | Files written | `FileOutputStream` (open, write, close) | `setHostFileSystem` (src/java/io.ts): open answers a handle or the reason Windows gives; write and close may throw a Java IOException (a full disk) | test/lib/memory-fs.ts, answering as Windows did for the recorded path shapes; a scenario's `files` folder is `${FILES}` |
 | When a started thread runs | `Thread.start()` | `setHostSchedule` (src/java/threads.ts): the thread's work, to run later, never inside the call that started it | the replay runs everything scheduled after each step, as the oracle waits for the writers to park |
+| The time | `System.currentTimeMillis()` as `new Date()` reads it | `setHostClock` (src/java/Date.ts): milliseconds as a Java long, read once per `new Date()`; with none, `new Date()` refuses | the scenario's `clock`, or a `clock` step; none pinned, `new Date()` refuses |
 
 `CTSEnvironmentVariable` and `EnvironmentVariable` read an environment variable by running
 `cmd.exe /c echo %NAME%`. The boundary is `exec`, not the environment: the port runs the original's code,
@@ -354,6 +355,35 @@ NullPointerException when nothing is printed. It does not reproduce cmd.exe; wha
 with metacharacters or non-ASCII text is the host runner's to supply. The oracle runs one JVM per scenario
 environment, with both suite variables pinned (oracle/run-oracle.ts), and records the real cmd.exe; the
 replay's runner matches it on every scenario (oracle/golden/cts-env.json).
+
+**The clock.** The oracle's JVM must read the time a scenario gives, or its record changes on every run.
+`System.currentTimeMillis()` is native, so the oracle runs with a Java agent (oracle/agent/ClockAgent.java,
+`-javaagent` from run-oracle.ts) that rewrites one constant in chosen class files: each Methodref to
+`System.currentTimeMillis()J` is pointed at `portoracle.Clock` (on the boot class path), which answers the
+System property `portoracle.clock` when set and the real clock otherwise. No instruction, offset, attribute or
+stack map changes. It acts in java.util.Date (`Date()` is `this(System.currentTimeMillis())`),
+java.util.GregorianCalendar and sun.util.locale.provider.CalendarProviderImpl (the paths of
+`Calendar.getInstance()` and `new GregorianCalendar()` that take "now"), and every org/adl class.
+oracle/probes/clock-probe.js, run on jre1.8.0_491 on 2026-12-07, ran the rewrite over the runtime's rt.jar
+(java/util and sun/util) and every suite jar:
+
+- Of ADL's classes it changes only `org/adl/testsuite/rte/sco/SCORTETester`, the one ADL class
+  ledger/jdk-surface.json lists as calling `System.currentTimeMillis` directly.
+- Of the runtime's, it changes Date, GregorianCalendar and CalendarProviderImpl. java.util.Calendar has no
+  such call. Classes that keep the real clock include LogRecord, Timer, the lock conditions, ZoneInfo and
+  ZoneInfoFile, Currency and JapaneseImperialCalendar; also Joda's SystemMillisProvider and the bundled
+  ant, saxon and xerces classes, which no translated path reads.
+- Live, with the clock pinned at 1234567890123: `new Date()`, `Calendar.getInstance()` and
+  `new GregorianCalendar()` all read 1234567890123, and an unpinned read is counted.
+
+A call scenario pins the clock with `"clock": "<millis>"` or a `{ "clock": "<millis>" }` step
+(oracle/call-oracle.js). The oracle refuses a scenario that reads the agent's clock while nothing pins it,
+and the replay's `new Date()` refuses without a host clock, so a recording cannot silently depend on the time
+it ran. Adding the agent changed no record: all 28 call goldens and jdk-zones.json re-recorded
+byte-identical, and the JDK cases' earlier 41,983 results are unchanged. The jdk-oracle case `clock`
+pins the clock at seven values from the long range's ends to 2^53 + 1 and reads `new Date()` and
+`new Date(long)` back through `getTime()`. The `${TS}` rule in oracle/normalize.ts, which replaced
+LogFileGenerator's stamp, is gone: a stamp is now reproducible, and the replay must produce it exactly.
 
 **printStackTrace.** `Throwable.printStackTrace()` writes `toString()` to System.err, without the
 `\tat ...` frames: they name the JVM's call stack (class, method, source line), which the port does not
