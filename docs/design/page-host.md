@@ -54,8 +54,8 @@ the open count (test:sco from 175 open members to 63: its 112 JavaScript members
 would leave the non-browser uses without the pages' logic. That alternative is recorded here so it can be chosen
 instead.
 
-**Built so far (#75, 2026-12-08): the oracle, and the three shared scripts** (BrowserDetect.js, About.js,
-EmulationCode.js: 11 members).
+**Built so far (#75 and #76, 2026-12-08): the oracle, the three shared scripts** (BrowserDetect.js, About.js,
+EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 12 members, #76).
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -92,11 +92,18 @@ EmulationCode.js: 11 members).
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
   - `src/pages/**` is in the 100% coverage gate.
-  - 67 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 66 caught. The
-    other one is equivalent: `Number(v) < 6` against `v < 6`, where both convert by ToNumber.
+  - 114 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 112 caught. The
+    other two are equivalent:
+    - `Number(v) < 6` against `v < 6`, where both convert by ToNumber;
+    - `g.opener` against `g.window.opener`, the same property of the same object.
+  - API_13.js's scenarios call each function with the arguments a SCO may pass: none, null, "", text, 0,
+    false, String objects, an object with no `toString`, a `length` of "0" (which `!= 0` takes as 0), and
+    an object whose `toString` and `Symbol.toPrimitive` differ. The driver answers with Java strings,
+    booleans, null and numbers.
+  - A window with no opener throws at load and again at the call, on both sides. A window holding its own
+    `API_1484_11` shows that the opener's API object is the one called.
 - **Next:**
-  - API_13.js;
-  - then the `.htm` units, which need an element model built from the carried HTML and recording
+  - the `.htm` units, which need an element model built from the carried HTML and recording
     stand-ins for the applets.
 
 ### D3. A service worker puts one script tag into each page it delivers. FOR REVIEW
@@ -516,7 +523,7 @@ box cannot give: H8, open.
    browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
-   scripts (#75).
+   scripts (#75), API_13.js (#76).
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)

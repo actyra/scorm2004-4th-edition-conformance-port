@@ -1,5 +1,5 @@
 // Writes oracle/plants/page-scripts.json, run against test/page-scripts.test.ts: plants for the statements of
-// the translated page scripts BrowserDetect.js, About.js and EmulationCode.js (D2), including the JavaScript
+// the translated page scripts BrowserDetect.js, About.js, EmulationCode.js and API_13.js (D2), including the JavaScript
 // semantics a translation could be tempted to "fix" (string < number, the faults kept).
 // Checks that every "from" occurs exactly once in its file.
 // Run from port/: node scripts/plants-page-scripts.mjs
@@ -9,6 +9,20 @@ const p = (file) => (name, from, to) => ({ name, file, from, to });
 const b = p("src/pages/TestSuite/scripts/BrowserDetect.ts");
 const a = p("src/pages/TestSuite/scripts/About.ts");
 const e = p("src/pages/TestSuite/scripts/EmulationCode.ts");
+const api = p("src/pages/TestSuite/css/API_13.ts");
+// The functions with the same shape (Initialize, Terminate, Commit) are planted one by one, each in its own text.
+const shaped = (fn) => [
+  api(`${fn}: null accepted`, R`    result = api13.${fn}(iInParameter, false);`, R`    result = api13.${fn}(iInParameter, iInParameter === null);`),
+  api(`${fn}: always accepted`, R`    result = api13.${fn}(iInParameter, false);`, R`    result = api13.${fn}(iInParameter, true);`),
+  api(`${fn}: never accepted`, R`    result = api13.${fn}(iInParameter, true);`, R`    result = api13.${fn}(iInParameter, false);`),
+  api(`${fn}: result not as text`, R`  return (result as Result).toString();
+}
+
+// @port js:TestSuite/css/API_13.js#function:${fn === "Commit" ? "GetLastError" : fn === "Initialize" ? "Terminate" : "GetValue"}`, R`  return result as string;
+}
+
+// @port js:TestSuite/css/API_13.js#function:${fn === "Commit" ? "GetLastError" : fn === "Initialize" ? "Terminate" : "GetValue"}`),
+];
 
 const plants = [
   b("DetectBrowser: user agent not lower-cased", R`g.navigator.userAgent.toLowerCase();`, R`g.navigator.userAgent;`),
@@ -107,6 +121,144 @@ const plants = [
   e("Scroll: own offset only", R`      } while ((el = el.offsetParent));`, R`      } while ((el = null));`),
   e("Scroll: x and y swapped", R`      g.window.scrollTo(coords.x, coords.y);`, R`      g.window.scrollTo(coords.y, coords.x);`),
   e("Scroll: top only", R`        coords.y += el.offsetTop;`, R`        coords.y = el.offsetTop;`),
+
+  ...shaped("Initialize"),
+  ...shaped("Terminate"),
+  ...shaped("Commit"),
+  api("Initialize: length tested strictly", R`export function Initialize(g: API13Window, iInParameter: unknown): string {
+  let result: unknown = "";
+  const api13 = g.findAPI(g.window);
+
+  // Fail if: No parameter, OR if the parameter is anything other than
+  // an empty string
+  if (iInParameter == null || (iInParameter != null && lengthOf(iInParameter) != 0)) {`, R`export function Initialize(g: API13Window, iInParameter: unknown): string {
+  let result: unknown = "";
+  const api13 = g.findAPI(g.window);
+
+  // Fail if: No parameter, OR if the parameter is anything other than
+  // an empty string
+  if (iInParameter == null || (iInParameter != null && lengthOf(iInParameter) !== 0)) {`),
+  api("Initialize: only strings tested", R`export function Initialize(g: API13Window, iInParameter: unknown): string {
+  let result: unknown = "";
+  const api13 = g.findAPI(g.window);
+
+  // Fail if: No parameter, OR if the parameter is anything other than
+  // an empty string
+  if (iInParameter == null || (iInParameter != null && lengthOf(iInParameter) != 0)) {`, R`export function Initialize(g: API13Window, iInParameter: unknown): string {
+  let result: unknown = "";
+  const api13 = g.findAPI(g.window);
+
+  // Fail if: No parameter, OR if the parameter is anything other than
+  // an empty string
+  if (iInParameter == null || (iInParameter != null && iInParameter !== "")) {`),
+  api("lengthOf: the value, not its length", R`const lengthOf = (p: unknown): unknown => (p as { length?: unknown }).length;`, R`const lengthOf = (p: unknown): unknown => p;`),
+  api("GetValue: only null refused", R`  if (name == null || (name as string) == "") {`, R`  if (name == null) {`),
+  api("GetValue: \"\" compared strictly", R`  if (name == null || (name as string) == "") {`, R`  if (name == null || name === "") {`),
+  api("GetValue: refused accepted", R`    result = api13.GetValue(name, false);`, R`    result = api13.GetValue(name, true);`),
+  api("GetValue: accepted refused", R`    result = api13.GetValue(name, true);`, R`    result = api13.GetValue(name, false);`),
+  api("GetValue: null kept", R`  if (result == null) {
+    result = "";
+  }`, R``),
+  api("GetValue: null as \"null\"", R`  if (result == null) {
+    result = "";
+  }`, R`  if (result == null) {
+    result = "null";
+  }`),
+  api("SetValue: the value object passed", R`    value = (value as Result).toString();`, R`    value = value;`),
+  api("SetValue: String() for the value", R`    value = (value as Result).toString();`, R`    value = String(value);`),
+  api("SetValue: name not needed", R`  if (name == null || value == null) {`, R`  if (value == null) {`),
+  api("SetValue: value not needed", R`  if (name == null || value == null) {`, R`  if (name == null) {`),
+  api("SetValue: refused accepted", R`    result = api13.SetValue(name, value, false);`, R`    result = api13.SetValue(name, value, true);`),
+  api("SetValue: name and value swapped", R`    result = api13.SetValue(name, value, true);`, R`    result = api13.SetValue(value, name, true);`),
+  api("SetValue: result as given", R`  return (result as Result).toString();
+}
+
+// @port js:TestSuite/css/API_13.js#function:Commit`, R`  return result as string;
+}
+
+// @port js:TestSuite/css/API_13.js#function:Commit`),
+  api("GetLastError: result as given", R`  const result = api13.GetLastError();
+
+  return (result as Result).toString();`, R`  const result = api13.GetLastError();
+
+  return result as string;`),
+  api("GetErrorString: always accepted", R`    result = api13.GetErrorString(errCode, false);`, R`    result = api13.GetErrorString(errCode, true);`),
+  api("GetErrorString: refused for \"\"", R`  if (errCode == null) {`, R`  if (errCode == null || errCode === "") {`),
+  api("GetErrorString: result as given", R`  return (result as Result).toString();
+}
+
+// @port js:TestSuite/css/API_13.js#function:GetDiagnostic`, R`  return result as string;
+}
+
+// @port js:TestSuite/css/API_13.js#function:GetDiagnostic`),
+  api("GetDiagnostic: never accepted", R`    result = api13.GetDiagnostic(error, true);`, R`    result = api13.GetDiagnostic(error, false);`),
+  api("GetDiagnostic: undefined accepted", R`  if (error == null) {`, R`  if (error === null) {`),
+  api("GetDiagnostic: result as given", R`  return (result as Result).toString();
+}
+
+// @port js:TestSuite/css/API_13.js#function:findAPI`, R`  return result as string;
+}
+
+// @port js:TestSuite/css/API_13.js#function:findAPI`),
+  api("findAPI: the opener read at load", R`  const win = g.window.opener;`, R`  const win = g.opener;`),
+  api("findAPI: on the window", R`  return win.API_1484_11;`, R`  return (g as unknown as { API_1484_11: API13Driver }).API_1484_11 ?? win.API_1484_11;`),
+  api("SCO: logged every time", R`export function version12APISCO(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {`, R`export function version12APISCO(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (true) {`),
+  api("SCO: flag not set", R`export function version12APISCO(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {
+    g.mCalledOnce = true;`, R`export function version12APISCO(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {`),
+  api("SCO: logged as passed", R`export function version12APISCO(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {
+    g.mCalledOnce = true;
+    api.doWriteLogEntry("0", g._FAILED,`, R`export function version12APISCO(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {
+    g.mCalledOnce = true;
+    api.doWriteLogEntry("0", 1,`),
+  api("CP: logged every time", R`export function version12APICP(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {`, R`export function version12APICP(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (true) {`),
+  api("CP: flag not set", R`export function version12APICP(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {
+    g.mCalledOnce = true;`, R`export function version12APICP(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {`),
+  api("CP: another text", R`export function version12APICP(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {
+    g.mCalledOnce = true;
+    api.doWriteLogEntry("0", g._FAILED, "The Test Suite detected a SCO that is " + "using SCORM Version 1.2 API Methods");`, R`export function version12APICP(g: API13Window): string {
+  const api = g.findAPI(g.window);
+  const result = "";
+  if (!g.mCalledOnce) {
+    g.mCalledOnce = true;
+    api.doWriteLogEntry("0", g._FAILED, "The Test Suite detected a SCO that is " + "using SCORM 1.2 API Methods");`),
+  api("install: findAPI not on the window", R`  g.findAPI = (win) => findAPI(g, win);
+`, ""),
+  api("install: _FAILED 2", R`  g._FAILED = 3;`, R`  g._FAILED = 2;`),
+  api("install: logWindow not read", R`  g.logWindow = g.opener.logWindow;`, R`  g.logWindow = null;`),
+  api("install: already called once", R`  g.mCalledOnce = false;`, R`  g.mCalledOnce = true;`),
 ];
 
 for (const pl of plants) {
@@ -114,6 +266,11 @@ for (const pl of plants) {
   if (text.split(pl.from).length !== 2) throw new Error(`not exactly once in ${pl.file}: ${pl.name}`);
 }
 const equivalent = [
+  {
+    name: "findAPI: the opener read at load",
+    reason:
+      "g.opener and g.window.opener are one property of one object: the window is the page's global object, as window.opener and opener are in a browser. Planted, run and missed before this reason was written.",
+  },
   {
     name: "Unsupported: IE versions as numbers",
     reason:
