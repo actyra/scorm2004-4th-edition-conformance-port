@@ -1,0 +1,286 @@
+{
+  "plants": [
+    {
+      "name": "org.adl.datamodels.DMFactory#createDM: constant (DMFactory.ts line 37)",
+      "file": "src/org/adl/datamodels/DMFactory.ts",
+      "from": "      case 1: {",
+      "to": "      case 2: {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#addDM: equality (SCODataManager.ts line 46)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "    const dataModel = DMFactory.createDM(n);\n    if (dataModel !== null) {",
+      "to": "    const dataModel = DMFactory.createDM(n);\n    if (dataModel === null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#equals: equality (SCODataManager.ts line 62)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "  equals$DMRequest(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {",
+      "to": "  equals$DMRequest(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest === null && this.mDataModels !== null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#getDataModel: equality (SCODataManager.ts line 83)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "    let dataModel: DataModel | null = null;\n    if (this.mDataModels !== null) {",
+      "to": "    let dataModel: DataModel | null = null;\n    if (this.mDataModels === null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#getValue: equality (SCODataManager.ts line 92)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "  getValue(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {",
+      "to": "  getValue(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    if (dMRequest === null && this.mDataModels !== null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#initialize: equality (SCODataManager.ts line 112)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "  initialize(): void {\n    if (this.mDataModels !== null) {",
+      "to": "  initialize(): void {\n    if (this.mDataModels === null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#setValue: equality (SCODataManager.ts line 129)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "  setValue$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {",
+      "to": "  setValue$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    if (dMRequest === null && this.mDataModels !== null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#terminate: equality (SCODataManager.ts line 149)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "  terminate(): void {\n    if (this.mDataModels !== null) {",
+      "to": "  terminate(): void {\n    if (this.mDataModels === null) {"
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#validate: equality (SCODataManager.ts line 161)",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "  validate(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {",
+      "to": "  validate(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest === null && this.mDataModels !== null) {"
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processGetValue: equality (DMInterface.ts line 54)",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {",
+      "to": "  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string === null && !(string === \"\")) {"
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processSetValue: equality (DMInterface.ts line 82)",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {",
+      "to": "  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string === null && !(string === \"\")) {"
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processEquals: equality (DMInterface.ts line 109)",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "  static processEquals(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {",
+      "to": "  static processEquals(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string === null) {"
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processValidate: equality (DMInterface.ts line 134)",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "  static processValidate(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {",
+      "to": "  static processValidate(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string === null) {"
+    },
+    {
+      "name": "DMFactory#createDM: type 1 makes the nav model",
+      "file": "src/org/adl/datamodels/DMFactory.ts",
+      "from": "        dataModel = SCORM_2004_DM.new$();",
+      "to": "        dataModel = SCORM_2004_NAV_DM.new$();"
+    },
+    {
+      "name": "DMFactory#createDM: type 2 unknown",
+      "file": "src/org/adl/datamodels/DMFactory.ts",
+      "from": "      case 2: {\n        dataModel = SCORM_2004_NAV_DM.new$();\n        break;\n      }",
+      "to": ""
+    },
+    {
+      "name": "DMFactory#createDM: falls through from 1 to 2",
+      "file": "src/org/adl/datamodels/DMFactory.ts",
+      "from": "        dataModel = SCORM_2004_DM.new$();\n        break;",
+      "to": "        dataModel = SCORM_2004_DM.new$();"
+    },
+    {
+      "name": "SCODataManager#addDM: a second model replaces the first",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "        if (dataModel2 === null) {",
+      "to": "        if (dataModel2 === null || dataModel2 !== null) {"
+    },
+    {
+      "name": "SCODataManager#addDM: only the first addDM counts",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "        if (dataModel2 === null) {\n          this.mDataModels.put(dataModel.getDMBindingString(), dataModel);\n        }",
+      "to": ""
+    },
+    {
+      "name": "SCODataManager#addDM: an unknown type makes an empty table",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "    if (dataModel !== null) {\n      if (this.mDataModels === null) {",
+      "to": "    if (dataModel === null) { this.mDataModels ??= new JavaHashtable<string | null, DataModel>(); }\n    if (dataModel !== null) {\n      if (this.mDataModels === null) {"
+    },
+    {
+      "name": "SCODataManager#getDataModel: a null key answers null",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "    if (this.mDataModels !== null) {\n      dataModel = this.mDataModels.get(string); // (DataModel): site C21",
+      "to": "    if (this.mDataModels !== null && string !== null) {\n      dataModel = this.mDataModels.get(string); // (DataModel): site C21"
+    },
+    {
+      "name": "SCODataManager#getValue: unknown binding 401 -> 9000",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#getValue(Lorg/adl/datamodels/DMRequest;Lorg/adl/datamodels/DMProcessingInfo;)I\n  getValue(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.getValue(dMRequest, dMProcessingInfo);\n        } else {\n          n = 401;",
+      "to": "#getValue(Lorg/adl/datamodels/DMRequest;Lorg/adl/datamodels/DMProcessingInfo;)I\n  getValue(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.getValue(dMRequest, dMProcessingInfo);\n        } else {\n          n = 9000;"
+    },
+    {
+      "name": "SCODataManager#getValue: no models 9001 -> 9000",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#getValue(Lorg/adl/datamodels/DMRequest;Lorg/adl/datamodels/DMProcessingInfo;)I\n  getValue(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.getValue(dMRequest, dMProcessingInfo);\n        } else {\n          n = 401;\n        }\n      } else {\n        n = 9000;\n      }\n    } else {\n      n = 9001;",
+      "to": "#getValue(Lorg/adl/datamodels/DMRequest;Lorg/adl/datamodels/DMProcessingInfo;)I\n  getValue(dMRequest: DMRequest | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.getValue(dMRequest, dMProcessingInfo);\n        } else {\n          n = 401;\n        }\n      } else {\n        n = 9000;\n      }\n    } else {\n      n = 9000;"
+    },
+    {
+      "name": "SCODataManager#setValue: the SCO mark dropped",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#setValue(Lorg/adl/datamodels/DMRequest;Z)I\n  setValue$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.setValue$OZ(dMRequest, bl);",
+      "to": "#setValue(Lorg/adl/datamodels/DMRequest;Z)I\n  setValue$OZ(dMRequest: DMRequest | null, bl: boolean): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.setValue$OZ(dMRequest, false);"
+    },
+    {
+      "name": "SCODataManager#setValue: the one-argument form marks the SCO",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#setValue(Lorg/adl/datamodels/DMRequest;)I\n  setValue$O(dMRequest: DMRequest | null): number {\n    return this.setValue$OZ(dMRequest, false);",
+      "to": "#setValue(Lorg/adl/datamodels/DMRequest;)I\n  setValue$O(dMRequest: DMRequest | null): number {\n    return this.setValue$OZ(dMRequest, true);"
+    },
+    {
+      "name": "SCODataManager#equals: unknown binding 401 -> 0",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#equals(Lorg/adl/datamodels/DMRequest;)I\n  equals$DMRequest(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.equals$DMRequest(dMRequest);\n        } else {\n          n = 401;",
+      "to": "#equals(Lorg/adl/datamodels/DMRequest;)I\n  equals$DMRequest(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.equals$DMRequest(dMRequest);\n        } else {\n          n = 0;"
+    },
+    {
+      "name": "SCODataManager#validate: routed to equals",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#validate(Lorg/adl/datamodels/DMRequest;)I\n  validate(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.validate(dMRequest);",
+      "to": "#validate(Lorg/adl/datamodels/DMRequest;)I\n  validate(dMRequest: DMRequest | null): number {\n    let n = 0;\n    if (dMRequest !== null && this.mDataModels !== null) {\n      const requestToken = dMRequest.getNextToken();\n      if (deref(requestToken).getType() === 0) {\n        const dataModel = this.mDataModels.get(requestToken!.getValue()); // (DataModel): site C21\n        if (dataModel !== null) {\n          n = dataModel.equals$DMRequest(dMRequest);"
+    },
+    {
+      "name": "SCODataManager#terminate: only the first model",
+      "file": "src/org/adl/datamodels/SCODataManager.ts",
+      "from": "#terminate()V\n  terminate(): void {\n    if (this.mDataModels !== null) {\n      const enumeration = this.mDataModels.elements();\n      while (enumeration.hasMoreElements()) {\n        const dataModel = enumeration.nextElement(); // (DataModel): site C21\n        dataModel.terminate();\n      }",
+      "to": "#terminate()V\n  terminate(): void {\n    if (this.mDataModels !== null) {\n      const enumeration = this.mDataModels.elements();\n      if (enumeration.hasMoreElements()) {\n        const dataModel = enumeration.nextElement(); // (DataModel): site C21\n        dataModel.terminate();\n      }"
+    },
+    {
+      "name": "DMInterface#processGetValue: the four-argument form is an admin request",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processGetValue(Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZOO(string: string | null, bl: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    return DMInterface.processGetValue$SZZOO(string, false, bl, sCODataManager, dMProcessingInfo);",
+      "to": "#processGetValue(Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZOO(string: string | null, bl: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    return DMInterface.processGetValue$SZZOO(string, true, bl, sCODataManager, dMProcessingInfo);"
+    },
+    {
+      "name": "DMInterface#processGetValue: empty name accepted",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {",
+      "to": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {"
+    },
+    {
+      "name": "DMInterface#processGetValue: admin and default-delimiter flags swapped",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      try {\n        dMRequest = DMRequest.new$SZZ(string, bl, bl2);",
+      "to": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      try {\n        dMRequest = DMRequest.new$SZZ(string, bl2, bl);"
+    },
+    {
+      "name": "DMInterface#processGetValue: 1005 -> 1004",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      try {\n        dMRequest = DMRequest.new$SZZ(string, bl, bl2);\n        n = deref(sCODataManager).getValue(dMRequest, dMProcessingInfo);\n      } catch ($e) {\n        if (isJava($e, \"NullPointerException\")) {\n          n = 9000;\n        } else {\n          caught($e, \"NumberFormatException\");\n          n = 9000;\n        }\n      }\n    } else {\n      n = 1005;",
+      "to": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      try {\n        dMRequest = DMRequest.new$SZZ(string, bl, bl2);\n        n = deref(sCODataManager).getValue(dMRequest, dMProcessingInfo);\n      } catch ($e) {\n        if (isJava($e, \"NullPointerException\")) {\n          n = 9000;\n        } else {\n          caught($e, \"NumberFormatException\");\n          n = 9000;\n        }\n      }\n    } else {\n      n = 1004;"
+    },
+    {
+      "name": "DMInterface#processGetValue: NullPointerException escapes",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      try {\n        dMRequest = DMRequest.new$SZZ(string, bl, bl2);\n        n = deref(sCODataManager).getValue(dMRequest, dMProcessingInfo);\n      } catch ($e) {\n        if (isJava($e, \"NullPointerException\")) {",
+      "to": "#processGetValue(Ljava/lang/String;ZZLorg/adl/datamodels/SCODataManager;Lorg/adl/datamodels/DMProcessingInfo;)I\n  static processGetValue$SZZOO(string: string | null, bl: boolean, bl2: boolean, sCODataManager: SCODataManager | null, dMProcessingInfo: DMProcessingInfo | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      try {\n        dMRequest = DMRequest.new$SZZ(string, bl, bl2);\n        n = deref(sCODataManager).getValue(dMRequest, dMProcessingInfo);\n      } catch ($e) {\n        if (false) {"
+    },
+    {
+      "name": "DMInterface#processSetValue: the four-argument form marks the SCO",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;)I\n  static processSetValue$SSZO(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null): number {\n    return DMInterface.processSetValue$SSZOZ(string, string2, bl, sCODataManager, false);",
+      "to": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;)I\n  static processSetValue$SSZO(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null): number {\n    return DMInterface.processSetValue$SSZOZ(string, string2, bl, sCODataManager, true);"
+    },
+    {
+      "name": "DMInterface#processSetValue: a null value 201 -> 9000",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Z)I\n  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      if (string2 !== null) {\n        try {\n          dMRequest = DMRequest.new$SSZ(string, string2, bl);\n          n = deref(sCODataManager).setValue$OZ(dMRequest, bl2);\n        } catch ($e) {\n          if (isJava($e, \"NullPointerException\")) {\n            n = 9000;\n          } else {\n            caught($e, \"NumberFormatException\");\n            n = 9000;\n          }\n        }\n      } else {\n        n = 201;",
+      "to": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Z)I\n  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      if (string2 !== null) {\n        try {\n          dMRequest = DMRequest.new$SSZ(string, string2, bl);\n          n = deref(sCODataManager).setValue$OZ(dMRequest, bl2);\n        } catch ($e) {\n          if (isJava($e, \"NullPointerException\")) {\n            n = 9000;\n          } else {\n            caught($e, \"NumberFormatException\");\n            n = 9000;\n          }\n        }\n      } else {\n        n = 9000;"
+    },
+    {
+      "name": "DMInterface#processSetValue: admin flag dropped",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Z)I\n  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      if (string2 !== null) {\n        try {\n          dMRequest = DMRequest.new$SSZ(string, string2, bl);",
+      "to": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Z)I\n  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      if (string2 !== null) {\n        try {\n          dMRequest = DMRequest.new$SSZ(string, string2, false);"
+    },
+    {
+      "name": "DMInterface#processSetValue: the SCO mark dropped",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Z)I\n  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      if (string2 !== null) {\n        try {\n          dMRequest = DMRequest.new$SSZ(string, string2, bl);\n          n = deref(sCODataManager).setValue$OZ(dMRequest, bl2);",
+      "to": "#processSetValue(Ljava/lang/String;Ljava/lang/String;ZLorg/adl/datamodels/SCODataManager;Z)I\n  static processSetValue$SSZOZ(string: string | null, string2: string | null, bl: boolean, sCODataManager: SCODataManager | null, bl2: boolean): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && !(string === \"\")) {\n      if (string2 !== null) {\n        try {\n          dMRequest = DMRequest.new$SSZ(string, string2, bl);\n          n = deref(sCODataManager).setValue$OZ(dMRequest, false);"
+    },
+    {
+      "name": "DMInterface#processEquals: NoSuchElementException escapes",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processEquals(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processEquals(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {\n      try {\n        dMRequest = DMRequest.new$SSZ(string, string2, false);\n        n = deref(sCODataManager).equals$DMRequest(dMRequest);\n      } catch ($e) {\n        if (isJava($e, \"NullPointerException\")) {\n          n = 9000;\n        // Dead in the original: the NumberFormatException handler, for the reason in the header.\n        /* node:coverage ignore next */\n        } else if (isJava($e, \"NumberFormatException\")) { n = 9000; } else {\n          caught($e, \"NoSuchElementException\");",
+      "to": "#processEquals(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processEquals(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {\n      try {\n        dMRequest = DMRequest.new$SSZ(string, string2, false);\n        n = deref(sCODataManager).equals$DMRequest(dMRequest);\n      } catch ($e) {\n        if (isJava($e, \"NullPointerException\")) {\n          n = 9000;\n        // Dead in the original: the NumberFormatException handler, for the reason in the header.\n        /* node:coverage ignore next */\n        } else if (isJava($e, \"NumberFormatException\")) { n = 9000; } else {\n          caught($e, \"NumberFormatException\");"
+    },
+    {
+      "name": "DMInterface#processEquals: empty name refused with 1005",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processEquals(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processEquals(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {",
+      "to": "#processEquals(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processEquals(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null && string !== \"\") {"
+    },
+    {
+      "name": "DMInterface#processValidate: routed to equals",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processValidate(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processValidate(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {\n      try {\n        dMRequest = DMRequest.new$SSZ(string, string2, false);\n        n = deref(sCODataManager).validate(dMRequest);",
+      "to": "#processValidate(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processValidate(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {\n      try {\n        dMRequest = DMRequest.new$SSZ(string, string2, false);\n        n = deref(sCODataManager).equals$DMRequest(dMRequest);"
+    },
+    {
+      "name": "DMInterface#processValidate: built as an admin request",
+      "file": "src/org/adl/datamodels/DMInterface.ts",
+      "from": "#processValidate(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processValidate(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {\n      try {\n        dMRequest = DMRequest.new$SSZ(string, string2, false);",
+      "to": "#processValidate(Ljava/lang/String;Ljava/lang/String;Lorg/adl/datamodels/SCODataManager;)I\n  static processValidate(string: string | null, string2: string | null, sCODataManager: SCODataManager | null): number {\n    let n = 0;\n    let dMRequest: DMRequest | null = null;\n    if (string !== null) {\n      try {\n        dMRequest = DMRequest.new$SSZ(string, string2, true);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "org.adl.datamodels.SCODataManager#equals: constant (SCODataManager.ts line 61)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#getValue: constant (SCODataManager.ts line 91)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#setValue: constant (SCODataManager.ts line 128)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.SCODataManager#validate: constant (SCODataManager.ts line 160)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processGetValue: constant (DMInterface.ts line 52)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processSetValue: constant (DMInterface.ts line 80)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processEquals: constant (DMInterface.ts line 107)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "org.adl.datamodels.DMInterface#processValidate: constant (DMInterface.ts line 132)",
+      "reason": "A dead store: `let n = 0` is overwritten on every path that returns. In SCODataManager each arm of the nested if assigns n (the model's answer, 401, 9000 or 9001); in DMInterface each arm assigns n (1005, 201, the manager's answer, or 9000 in a handler), and an exception no handler catches leaves the method without reading n."
+    },
+    {
+      "name": "SCODataManager#getValue: a null first token reads as a binding",
+      "reason": "The mutant lets a null token past the test and then calls `requestToken!.getValue()` on it as the argument of mDataModels.get, before get runs: the same null throws NullPointerException one call later (src/java/runtime.ts maps a null-dereference TypeError to NullPointerException), with nothing changed in between. The original throws it at getType(); the caller sees the same exception either way."
+    },
+    {
+      "name": "SCODataManager#initialize: does nothing",
+      "reason": "mDataModels holds only what DMFactory.createDM makes (site C21), a SCORM_2004_DM or a SCORM_2004_NAV_DM, and both initialize() methods are `return 0` with no other statement (CFR and Vineflower agree: decompiled SCORM_2004_DM.java and SCORM_2004_NAV_DM.java), whose result SCODataManager ignores. The mutant keeps the enumeration loop and drops only that call."
+    }
+  ]
+}
