@@ -20,7 +20,7 @@ import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqual
 import { javaGetBytes, javaNewString } from "../src/java/charset.ts";
 import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
 import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
-import { javaDigitRadix, javaIntegerToString, parseJavaIntRadix } from "../src/java/runtime.ts";
+import { javaDigitRadix, javaIntegerToString, javaObjectArrayStringValueOf, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { JavaDate, setHostClock } from "../src/java/Date.ts";
 import { JavaSimpleDateFormat } from "../src/java/SimpleDateFormat.ts";
 import { JavaTimeZone, setHostZone } from "../src/java/TimeZone.ts";
@@ -359,6 +359,8 @@ function run(c: JdkCase): unknown {
       br.close();
       return lines;
     }
+    case "arrayString":
+      return javaObjectArrayStringValueOf(c.length === null ? null : new Array<null>(c.length).fill(null), c.cls);
     case "linkedList": {
       const ll = new JavaLinkedList<string>();
       let lit: JavaIterator<string> | null = null;

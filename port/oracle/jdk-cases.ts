@@ -107,6 +107,8 @@ export type JdkCase =
   | { fn: "uriMasks" }
   | { fn: "vector"; ops: [string, ...(string | number | null)[]][] }
   | { fn: "linkedList"; ops: [string, ...string[]][] }
+  /** java.util.Objects.toString (String.valueOf) of a new array of cls with the length given, or of null. */
+  | { fn: "arrayString"; cls: string; length: number | null }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
   | { fn: "lastIndexOf"; s: string | null; t: string | null }
   | { fn: "fileSeparator" }
@@ -654,6 +656,11 @@ function* cases(): Generator<JdkCase> {
   yield* fileCases();
   yield* logFileGeneratorCases();
   yield* linkedListIteratorCases();
+  // An array put through string conversion (LmsDetailedLogWriter.run() prints its OutputStreamWriter[]): the
+  // array class's name and the identity hash, the same for every length; null as "null".
+  for (const [cls, length] of [["java.io.OutputStreamWriter", 2], ["java.io.OutputStreamWriter", 0], ["java.lang.String", 1], ["java.io.OutputStreamWriter", null]] as const) {
+    yield { fn: "arrayString", cls, length };
+  }
 }
 
 /**

@@ -1,0 +1,299 @@
+{
+  "plants": [
+    {
+      "name": "ctor: super() skipped",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    super.init$();\n    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"LmsDetailedLogWriter()\");",
+      "to": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"LmsDetailedLogWriter()\");"
+    },
+    {
+      "name": "ctor: entering not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"LmsDetailedLogWriter()\");\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: exiting logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      deref(DetailedLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(7, string));\n    }\n  }",
+      "to": "      deref(DetailedLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(7, string));\n    }\n    deref(this.mLogger).exiting(\"LmsDetailedLogWriter\", \"LmsDetailedLogWriter()\");\n  }"
+    },
+    {
+      "name": "ctor: starting not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      deref(this.mLogger).info(\"Starting LmsDetailedLogWriterThread\", at(\"<init>\"));\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: thread named DetailedLogWriter",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "JavaRunnableThread.new$RunnableS(this, \"LmsDetailedLogWriter\");",
+      "to": "JavaRunnableThread.new$RunnableS(this, \"DetailedLogWriter\");"
+    },
+    {
+      "name": "ctor: an empty name opens a file",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (!(deref(string) === \"\")) {",
+      "to": "      if (deref(string) !== null) {"
+    },
+    {
+      "name": "ctor: a null name not refused",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (!(deref(string) === \"\")) {",
+      "to": "      if (!(string === \"\")) {"
+    },
+    {
+      "name": "ctor: thread not started",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      DetailedLogWriter.DetailedLogWriterThread.start();\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: a later constructor queues nothing",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      deref(DetailedLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(7, string));\n",
+      "to": ""
+    },
+    {
+      "name": "ctor: a later constructor queues a message to write",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "addMessage(LogMessage.new$IS(7, string));",
+      "to": "addMessage(LogMessage.new$IS(1, string));"
+    },
+    {
+      "name": "sublog: switches to the second writer",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n    this.initializeDetailedFile(string);",
+      "to": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n    if (this.mCurrentLogWriter === 0) {\n      this.mCurrentLogWriter = 1;\n    }\n    this.initializeDetailedFile(string);"
+    },
+    {
+      "name": "sublog: closes the open log first",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n    this.initializeDetailedFile(string);",
+      "to": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n    this.addClosing();\n    this.initializeDetailedFile(string);"
+    },
+    {
+      "name": "sublog: file not opened",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n    this.initializeDetailedFile(string);",
+      "to": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");"
+    },
+    {
+      "name": "sublog: entering not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n",
+      "to": ""
+    },
+    {
+      "name": "sublog: exiting not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"LmsDetailedLogWriter\", \"initializeSubLog()\");\n",
+      "to": ""
+    },
+    {
+      "name": "run: entering not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "run: exiting not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"LmsDetailedLogWriter\", \"run()\");\n",
+      "to": ""
+    },
+    {
+      "name": "run: the resumed loop tests mTestIsRunning",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    while (resuming || this.mTestIsRunning) {",
+      "to": "    while (this.mTestIsRunning) {"
+    },
+    {
+      "name": "run: the message text not kept",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "          string = deref(logMessage).getMessageText();",
+      "to": "          deref(logMessage).getMessageText();"
+    },
+    {
+      "name": "run: type 7 written as a message",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "            if (n !== 7 && n !== 8) {",
+      "to": "            if (n !== 8) {"
+    },
+    {
+      "name": "run: types 7 and 8 swapped",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "            } else if (n === 8) {",
+      "to": "            } else if (n === 7) {"
+    },
+    {
+      "name": "run: written without the formatter",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(string2);",
+      "to": "              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(string);"
+    },
+    {
+      "name": "run: written message not flushed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(string2);\n              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).flush();",
+      "to": "              deref(deref(this.mLogFile)[this.mCurrentLogWriter]).write$S(string2);"
+    },
+    {
+      "name": "run: a message with no log open dropped",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              const string2 = deref(this.mLogMsgProc).formatMessage(logMessage);",
+      "to": "              if (deref(this.mLogFile)[this.mCurrentLogWriter] === null) continue;\n              const string2 = deref(this.mLogMsgProc).formatMessage(logMessage);"
+    },
+    {
+      "name": "run: type 8 adds no closing",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              this.addClosing();\n              this.closeFile();\n            } else {",
+      "to": "              this.closeFile();\n            } else {"
+    },
+    {
+      "name": "run: type 8 does not close",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              this.addClosing();\n              this.closeFile();\n            } else {",
+      "to": "              this.addClosing();\n            } else {"
+    },
+    {
+      "name": "run: type 7 opens no sublog",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "            } else {\n              this.initializeSubLog(string);\n            }",
+      "to": "            }"
+    },
+    {
+      "name": "run: inner IOException reported as an Exception",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "            if (isJava($e, \"IOException\")) {\n              deref(this.mLogger).severe(\"An IOException",
+      "to": "            if (false) {\n              deref(this.mLogger).severe(\"An IOException"
+    },
+    {
+      "name": "run: inner IOException's record without the writer array",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "javaObjectArrayStringValueOf(this.mLogFile, \"java.io.OutputStreamWriter\") + \"\\nmCurrentLogWriter(element) is: \" + this.mCurrentLogWriter, at(\"run\"));\n              System.out.println(\"An IOException",
+      "to": "null + \"\\nmCurrentLogWriter(element) is: \" + this.mCurrentLogWriter, at(\"run\"));\n              System.out.println(\"An IOException"
+    },
+    {
+      "name": "run: inner IOException not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              System.out.println(\"An IOException occurred in LmsDetailedLogWriter.run() inner catch:\"",
+      "to": "              System.out.println(\"\""
+    },
+    {
+      "name": "run: inner Exception's record without the message type",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "              deref(this.mLogger).severe(\"An Exception occurred in LmsDetailedLogWriter.run() inner catch:\" + e + \"\\nmessage type is: \" + deref(logMessage).getMessageType()",
+      "to": "              deref(this.mLogger).severe(\"An Exception occurred in LmsDetailedLogWriter.run() inner catch:\" + e + \"\\nmessage type is: \""
+    },
+    {
+      "name": "run: inner Exception's System.out without the element",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "+ this.mCurrentLogWriter);\n              e.printStackTrace();\n            }\n          }\n        }",
+      "to": ");\n              e.printStackTrace();\n            }\n          }\n        }"
+    },
+    {
+      "name": "run: outer catch does not stop the writer",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        e.printStackTrace();\n        this.mTestIsRunning = false;",
+      "to": "        e.printStackTrace();"
+    },
+    {
+      "name": "run: outer catch not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception in LmsDetailedLogWriter.run() outer catch:\" + e);\n",
+      "to": ""
+    },
+    {
+      "name": "run: outer catch not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        deref(this.mLogger).severe(\"Exception in LmsDetailedLogWriter.run() outer catch:\" + e, at(\"run\"));\n",
+      "to": ""
+    },
+    {
+      "name": "run: no flush after the loop",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    try {\n      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).flush();\n    } catch ($e) {",
+      "to": "    try {\n    } catch ($e) {"
+    },
+    {
+      "name": "run: flush's IOException reported as an Exception",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (isJava($e, \"IOException\")) {\n        deref(this.mLogger).severe(\"IOException occurred in LmsDetailedLogWriter.run() when",
+      "to": "      if (false) {\n        deref(this.mLogger).severe(\"IOException occurred in LmsDetailedLogWriter.run() when"
+    },
+    {
+      "name": "run: flush's Exception not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception occurred in LmsDetailedLogWriter.run() when attempting to flush after stopping thread\");\n",
+      "to": ""
+    },
+    {
+      "name": "run: no closing after the loop",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        this.addClosing();\n        this.closeFile();\n      }\n    }",
+      "to": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        this.closeFile();\n      }\n    }"
+    },
+    {
+      "name": "run: no close after the loop",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        this.addClosing();\n        this.closeFile();\n      }\n    }",
+      "to": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        this.addClosing();\n      }\n    }"
+    },
+    {
+      "name": "run: finally's null check dropped",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) {\n        this.addClosing();\n        this.closeFile();\n      }\n    }",
+      "to": "      {\n        this.addClosing();\n        this.closeFile();\n      }\n    }"
+    },
+    {
+      "name": "closeFile: entering not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).entering(\"LmsDetailedLogWriter\", \"closeFile()\");\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: exiting not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).exiting(\"LmsDetailedLogWriter\", \"closeFile()\");\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: closing not logged",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "    deref(this.mLogger).info(\"LmsDetailedLogWriter:closeFile() - closing file: \" + this.mDetailedFileName, at(\"closeFile\"));\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: writer not closed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n",
+      "to": ""
+    },
+    {
+      "name": "closeFile: slot cleared",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n",
+      "to": "      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n      deref(this.mLogFile)[this.mCurrentLogWriter] = null;\n"
+    },
+    {
+      "name": "closeFile: no log open skipped",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n",
+      "to": "      if (deref(this.mLogFile)[this.mCurrentLogWriter] !== null) deref(deref(this.mLogFile)[this.mCurrentLogWriter]).close();\n"
+    },
+    {
+      "name": "closeFile: Exception reported as an IOException",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "      if (isJava($e, \"IOException\")) {\n        deref(this.mLogger).severe(\"IOException occurred in LmsDetailedLogWriter.closeFile():\" + e, at(\"closeFile\"));",
+      "to": "      if (true) {\n        deref(this.mLogger).severe(\"IOException occurred in LmsDetailedLogWriter.closeFile():\" + e, at(\"closeFile\"));"
+    },
+    {
+      "name": "closeFile: Exception not printed",
+      "file": "src/org/adl/logging/LmsDetailedLogWriter.ts",
+      "from": "        System.out.println(\"Exception occurred in LmsDetailedLogWriter.closeFile():\" + e);\n",
+      "to": ""
+    }
+  ],
+  "equivalent": []
+}
