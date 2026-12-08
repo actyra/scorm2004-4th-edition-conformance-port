@@ -13,8 +13,17 @@
  */
 import { registerClass } from "./classes.ts";
 
-export class JavaApplet {
-  static readonly $javaName: string = "java.applet.Applet";
+/**
+ * java.awt.Component, modeled only as a type: what an Applet, a JPanel and a JFrame are (src/java/swing.ts).
+ * The recorders write any Component as {"obj": class, "str": "<component>"} (above), so the replay tells a
+ * component by this class.
+ */
+export abstract class JavaComponent {
+  static readonly $javaName: string = "java.awt.Component";
+}
+
+export class JavaApplet extends JavaComponent {
+  static override readonly $javaName: string = "java.applet.Applet";
   /** new Applet(): nothing the port keeps. */
   static new$(): JavaApplet {
     return new JavaApplet();

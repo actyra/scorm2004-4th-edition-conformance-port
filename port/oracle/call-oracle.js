@@ -91,6 +91,12 @@
  *        last answer back. Args and values are strings or null.
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
  *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
+ *   { dialogCalls: true }   the message dialogs and exits ADL's classes made since the last dialogCalls step
+ *        (each scenario starts with none), as JSON text: ["message", parent class or null, message, title,
+ *        messageType] and ["exit", status]. oracle/agent/ClockAgent.java sends ADL's
+ *        JOptionPane.showMessageDialog(Component, Object, String, int) and System.exit(int) to
+ *        portoracle.Dialogs (oracle/stubs), which logs them; the dialog returns as after OK, and exit throws
+ *        an Error a step records as thr "portoracle.Exit"
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
@@ -118,6 +124,10 @@
  * os.name ADL's CTSEnvironmentVariable and EnvironmentVariable test for Windows 95, 98 and Me. Any scenario
  * that reaches those lookups gives it, so its golden does not depend on the recording machine's Windows
  * version (Java 8 says "Windows 11" or "Windows 10"); the replay leaves os.name unset otherwise.
+ * A scenario with "props": { "java.version": "<text>" | null, "sun.os.patch.level": "<text>" | null } runs with
+ * those System properties set (null: cleared) and put back after: the Java version and Windows service pack
+ * ADL's SupportVerifier reports, which otherwise would be the recording JVM's and machine's. No other
+ * property is accepted; the replay leaves them unset unless a scenario gives them.
  * A scenario with "env": { NAME: value | null } runs in a JVM whose environment has those variables set
  * (null: absent). run-oracle.ts starts one JVM per distinct env; this script only checks that the JVM it runs
  * in has the scenario's env ("${HOME}" in a value stands for the test home, checked only for presence).
@@ -168,6 +178,8 @@ var Modifier = Java.type("java.lang.reflect.Modifier");
 var InvocationTargetException = Java.type("java.lang.reflect.InvocationTargetException");
 /** The boot class path JSObject stub (oracle/stubs): its window table outlives the per-scenario class loaders. */
 var StubJSObject = Java.type("netscape.javascript.JSObject");
+/** The boot class path stand-in for ADL's message dialogs and System.exit (oracle/stubs/portoracle/Dialogs.java). */
+var Dialogs = Java.type("portoracle.Dialogs");
 H.setLib(args[0]);
 var scenarios = H.readJson(args[1]);
 
@@ -424,6 +436,7 @@ function stepDescriptor(s, refs) {
   if (s.handlers !== undefined) return "V";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
+  if (s.dialogCalls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
   if (s.double !== undefined) return "Ljava/lang/Object;";
   if (s.get !== undefined) {
@@ -750,6 +763,14 @@ function step(s, refs) {
     return page.made;
   }
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
+  if (s.dialogCalls !== undefined) {
+    // The message dialogs and exits ADL's code made since the last dialogCalls step (header), as JSON text.
+    if (s.dialogCalls !== true) throw new Error("dialogCalls step: dialogCalls must be true");
+    var taken = Java.from(Dialogs.take()).map(function (entry) {
+      return Java.from(entry).map(function (x) { return x === null ? null : x instanceof java.lang.Integer ? x.intValue() : String(x); });
+    });
+    return JSON.stringify(taken);
+  }
   if (s.calls !== undefined) {
     var pageRef = refs[s.calls];
     for (var pi = 0; pi < JS_PAGES.length; pi++) {
@@ -826,6 +847,13 @@ var TimeZone = Java.type("java.util.TimeZone");
 var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
 var pinnedOsName = System.getProperty("os.name");
+/** The properties a scenario's props may pin (header), and their values in this JVM, put back after each. */
+var PINNABLE_PROPS = ["java.version", "sun.os.patch.level"];
+var pinnedProps = {};
+PINNABLE_PROPS.forEach(function (k) {
+  var pv = System.getProperty(k);
+  pinnedProps[k] = pv === null ? null : String(pv);
+});
 var knownZones = {};
 Java.from(TimeZone.getAvailableIDs()).forEach(function (id) { knownZones[String(id)] = true; });
 
@@ -855,6 +883,16 @@ for (var i = 0; i < scenarios.length; i++) {
     else if (typeof sc.osName !== "string") throw new Error(sc.name + ": osName must be a string or null");
     else System.setProperty("os.name", sc.osName);
   }
+  if (sc.props !== undefined) {
+    if (sc.props === null || typeof sc.props !== "object" || Array.isArray(sc.props)) throw new Error(sc.name + ": props must be an object");
+    Object.keys(sc.props).forEach(function (k) {
+      if (PINNABLE_PROPS.indexOf(k) < 0) throw new Error(sc.name + ": props: " + k + " is not one the harness pins (" + PINNABLE_PROPS.join(", ") + ")");
+      var pv = sc.props[k];
+      if (pv === null) System.clearProperty(k);
+      else if (typeof pv !== "string") throw new Error(sc.name + ": props: " + k + " must be a string or null");
+      else System.setProperty(k, pv);
+    });
+  }
   if (sc.files === true) {
     filesDir = String(Files.createTempDirectory(Paths.get(System.getProperty("scorm.files")), "s"));
     H.setHome(filesDir);
@@ -875,6 +913,8 @@ for (var i = 0; i < scenarios.length; i++) {
   // The stub lives on the boot class path, so its windows outlive the loader: none at a scenario's start.
   StubJSObject.windows.clear();
   StubJSObject.window = null;
+  // The dialog stub is on the boot class path too: no calls logged at a scenario's start.
+  Dialogs.take();
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
   cap();
@@ -923,6 +963,12 @@ for (var i = 0; i < scenarios.length; i++) {
     Java.type("java.util.logging.LogManager").getLogManager().reset();
   }
   if (sc.osName !== undefined) System.setProperty("os.name", pinnedOsName);
+  if (sc.props !== undefined) {
+    Object.keys(sc.props).forEach(function (k) {
+      if (pinnedProps[k] === null) System.clearProperty(k);
+      else System.setProperty(k, pinnedProps[k]);
+    });
+  }
   if (sc.zone !== undefined) {
     System.setProperty("user.timezone", pinnedZoneProperty);
     TimeZone.setDefault(pinnedZone);

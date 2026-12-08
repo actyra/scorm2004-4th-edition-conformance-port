@@ -28,7 +28,9 @@ import { Level, LogRecord, Logger, forgetFileHandlerLocks } from "../../src/java
 /** The loggers the oracle's harness captures (oracle/jjs/harness.js LOGGERS): LogConfig's six. */
 const ADL_LOGGERS = ["org.adl.util.debug.testsuite", "org.adl.util.debug.sequencer", "org.adl.util.debug.samplerte", "org.adl.util.debug.validator", "org.adl.util.debug.datamodel", "org.adl.util.debug.misc"];
 import { JavaAttributes } from "../../src/java/sax.ts";
-import { JavaApplet } from "../../src/java/applet.ts";
+import { JavaComponent } from "../../src/java/applet.ts";
+import { setHostMessageDialog } from "../../src/java/swing.ts";
+import { setHostExit } from "../../src/java/system.ts";
 import { setHostWindows } from "../../src/java/JSObject.ts";
 import type { JSObject } from "../../src/java/JSObject.ts";
 import type { JavaIterator } from "../../src/java/collections.ts";
@@ -98,6 +100,8 @@ export interface Step {
   otherwise?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
+  /** The message dialogs and exits since the last dialogCalls step, as JSON text (oracle/call-oracle.js header). */
+  dialogCalls?: true;
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -128,6 +132,8 @@ export interface Scenario {
   clock?: string;
   /** LogManager.readConfiguration reads the configured file; no log steps; reset after (oracle/call-oracle.js header). */
   readsLogConfig?: true;
+  /** java.version and sun.os.patch.level for this scenario (null: unset); otherwise both unset (call-oracle.js header). */
+  props?: Record<string, string | null>;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -198,6 +204,23 @@ function toJavaLongExact(t: string): bigint {
 const DOUBLE_DESC = new Set(["D", "F", "Ljava/lang/Double;", "Ljava/lang/Float;"]);
 const LONG_DESC = new Set(["J", "Ljava/lang/Long;"]);
 
+/**
+ * What the replay's System.exit throws once it has logged the call, as the oracle's stub throws its Exit
+ * (oracle/stubs/portoracle/Dialogs.java): no Java handler catches it (asJava gives null), and a step records it
+ * as thr "portoracle.Exit".
+ */
+class ReplayExit extends Error {
+  constructor() {
+    super("portoracle.Exit");
+  }
+}
+
+/** The message dialogs and exits logged since the last dialogCalls step (or the scenario's start). */
+let dialogLog: unknown[][] = [];
+
+/** The properties a scenario's props may pin (call-oracle.js PINNABLE_PROPS). */
+const PINNABLE_PROPS = ["java.version", "sun.os.patch.level"];
+
 /** Every applet a new step made with "as", by that name (call-oracle.js MADE_COMPONENTS). */
 const madeComponents = new WeakMap<object, string>();
 
@@ -236,7 +259,7 @@ function record(v: unknown, retDesc: string): unknown {
   // As the oracle does: a Joda object is recorded without running its code.
   if (name.startsWith("org.joda.")) return { obj: name, str: "<joda>" };
   // As the oracle does: an AWT component (the port models only java.applet.Applet) is recorded as <component>.
-  if (v instanceof JavaApplet) {
+  if (v instanceof JavaComponent) {
     const made = madeComponents.get(v);
     return { obj: name, str: made === undefined ? "<component>" : `<component ${made}>` };
   }
@@ -334,6 +357,22 @@ export function replay(scenario: Scenario): StepRecord[] {
     // The host's os.name and command runner, as the oracle's JVM had them (src/java/process.ts header).
     setSystemProperty("os.name", scenario.osName ?? null);
     setHostExec(cmdEchoRunner(scenario.env));
+    // The oracle's java.version and sun.os.patch.level: the scenario's, or none (call-oracle.js header).
+    const props = scenario.props ?? {};
+    for (const k of Object.keys(props)) {
+      if (!PINNABLE_PROPS.includes(k)) throw new Error(`replay: ${scenario.name}: props: ${k} is not one the harness pins`);
+    }
+    for (const k of PINNABLE_PROPS) setSystemProperty(k, props[k] ?? null);
+    // As the oracle's dialog stub (oracle/stubs/portoracle/Dialogs.java): each message dialog and exit logged,
+    // the dialog returning as after OK, exit throwing; nothing logged at the scenario's start.
+    dialogLog = [];
+    setHostMessageDialog((parent, message, title, messageType) => {
+      dialogLog.push(["message", parent === null ? null : (javaClassOf(parent) ?? null), message, title, messageType]);
+    });
+    setHostExit((status) => {
+      dialogLog.push(["exit", status]);
+      throw new ReplayExit();
+    });
     // The host clock, as the oracle pins its JVM's (oracle/agent/ClockAgent.java). The oracle refuses a scenario
     // that reads the clock unpinned, so here a read without one is a harness error too.
     setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));
@@ -403,7 +442,13 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
           // As the oracle does: a component a new step made is recorded by the ref name it was made as.
-          if (v instanceof JavaApplet && s.as !== undefined) madeComponents.set(v, s.as);
+          if (v instanceof JavaComponent && s.as !== undefined) madeComponents.set(v, s.as);
+        } else if (s.dialogCalls !== undefined) {
+          // As the oracle does: the dialog stub's log as JSON text, emptied.
+          if (s.dialogCalls !== true) throw new Error("replay: dialogCalls step: dialogCalls must be true");
+          v = JSON.stringify(dialogLog);
+          dialogLog = [];
+          retDesc = "Ljava/lang/String;";
         } else if (s.calls !== undefined) {
           // As the oracle does: the double's log as JSON text, emptied.
           v = jsObjectLog(refs[s.calls], s.calls);
@@ -615,8 +660,9 @@ export function replay(scenario: Scenario): StepRecord[] {
         if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
       } catch (e) {
         const j = asJava(e);
-        if (j === null) throw e;
-        rec.thr = j.toString();
+        if (e instanceof ReplayExit) rec.thr = "portoracle.Exit";
+        else if (j === null) throw e;
+        else rec.thr = j.toString();
         if (s.as !== undefined) unset.add(s.as);
       }
       settle();

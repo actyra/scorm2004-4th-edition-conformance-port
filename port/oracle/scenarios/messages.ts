@@ -68,6 +68,8 @@ export interface Step {
   otherwise?: string | null;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
+  /** The message dialogs and exits ADL's code made since the last dialogCalls step, as JSON text. */
+  dialogCalls?: true;
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -84,6 +86,8 @@ export interface Scenario {
   userTimezone?: "";
   /** os.name for the scenario (oracle/call-oracle.js header). */
   osName?: string | null;
+  /** java.version and sun.os.patch.level for the scenario, null for unset (oracle/call-oracle.js header). */
+  props?: Record<string, string | null>;
   /** Environment variables of the scenario's JVM, null for absent (oracle/run-oracle.ts). */
   env?: Record<string, string | null>;
   /** A folder of its own, "${FILES}" in arguments, and each step's file deltas (oracle/call-oracle.js header). */
