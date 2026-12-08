@@ -1,0 +1,418 @@
+{
+  "plants": [
+    {
+      "name": "constructor: a collection gets no records",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    if (deref(this.mDescription).mSPM !== -1 && this.mDescription!.mChildren !== null) {\n      this.mRecords = new JavaVector<DMElement>();\n    }",
+      "to": ""
+    },
+    {
+      "name": "constructor: an initial value leaves the element uninitialized",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        this.mValue = this.mDescription!.mInitial;\n        this.mInitialized = true;",
+      "to": "        this.mValue = this.mDescription!.mInitial;\n        this.mInitialized = false;"
+    },
+    {
+      "name": "constructor: no initial value leaves mValue null instead of \"\"",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        this.mInitialized = false;\n        this.mValue = \"\";",
+      "to": "        this.mInitialized = false;\n        this.mValue = null;"
+    },
+    {
+      "name": "constructor: a leaf's delimiters are not created",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          const dMDelimiter = DMDelimiter.new$O(dMDelimiterDescriptor);\n          this.mDelimiters.add(dMDelimiter);",
+      "to": "          const dMDelimiter = DMDelimiter.new$O(dMDelimiterDescriptor);\n          void dMDelimiter;"
+    },
+    {
+      "name": "equals: validates even when not asked to",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      if (bl) {\n        n = this.validate(requestToken);\n      }",
+      "to": "      if (true) {\n        n = this.validate(requestToken);\n      }"
+    },
+    {
+      "name": "equals: answers 9502 for a null token",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    let n = 9500;\n    if (this.mValue !== null && requestToken !== null) {",
+      "to": "    let n = 9502;\n    if (this.mValue !== null && requestToken !== null) {"
+    },
+    {
+      "name": "equals: a 406 from validate does not make it unequal",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      if (n === 406) {\n        bl2 = false;\n      }",
+      "to": ""
+    },
+    {
+      "name": "equals: a delimiter named twice is compared twice",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "              const bl3 = vector.elementAt(i);\n              if (bl3) break;\n              found = true;",
+      "to": "              found = true;"
+    },
+    {
+      "name": "equals: an unset delimiter with a default and no validator never matches",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "bl2 = bl2 && dMDelimiter.mDescription!.mDefault === requestDelimiter.getValue();",
+      "to": "bl2 = false;"
+    },
+    {
+      "name": "equals: an unset delimiter with no default matches",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "                if (dMDelimiter.mDescription!.mDefault === null) {\n                  bl2 = false;\n                  break;\n                }",
+      "to": "                if (dMDelimiter.mDescription!.mDefault === null) {\n                  break;\n                }"
+    },
+    {
+      "name": "equals: a set delimiter's value is not retried truncated",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "              if (!bl2) {\n                bl2 = dMDelimiter.mDescription!.mValidator.compare$SSO(dMDelimiter.mDescription!.mValidator.trunc(dMDelimiter.mValue), requestDelimiter.getValue(), this.mDelimiters);\n              }",
+      "to": ""
+    },
+    {
+      "name": "equals: an unnamed delimiter that is set, with no validator, still matches",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "this.mDelimiters) : false;",
+      "to": "this.mDelimiters) : bl2;"
+    },
+    {
+      "name": "equals: an unnamed delimiter that is set is not checked against its default",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "              if (dMDelimiter.mValue === null) continue;\n              bl2 = deref",
+      "to": "              if (dMDelimiter.mValue !== null) continue;\n              bl2 = deref"
+    },
+    {
+      "name": "equals: the stored value is not retried truncated",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "            if (!bl2) {\n              bl2 = this.mDescription!.mValidator!.compare$SSO(string, this.mDescription!.mValidator!.trunc(this.mValue), this.mDelimiters);\n            }",
+      "to": ""
+    },
+    {
+      "name": "equals: with no validator, compares ignoring case",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "            bl2 = string === this.mValue;",
+      "to": "            bl2 = string.toLowerCase() === this.mValue?.toLowerCase();"
+    },
+    {
+      "name": "equals: 9501 and 9502 swapped",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      n = bl2 ? 9501 : 9502;",
+      "to": "      n = bl2 ? 9502 : 9501;"
+    },
+    {
+      "name": "getValue: a token is read as a plain get",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    n = requestToken !== null ? 9000 : this.doGeneralGet(bl, bl2, dMProcessingInfo);",
+      "to": "    n = this.doGeneralGet(bl, bl2, dMProcessingInfo);"
+    },
+    {
+      "name": "getValue: setBySCO not reported",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    dMProcessingInfo!.mSetBySCO = this.mSetBySCO;\n    n = requestToken",
+      "to": "    n = requestToken"
+    },
+    {
+      "name": "getInternalValue: answers \"\" for null",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "  getInternalValue(): string | null {\n    return this.mValue;",
+      "to": "  getInternalValue(): string | null {\n    return this.mValue ?? \"\";"
+    },
+    {
+      "name": "processRequest: _children shown when hidden",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "            if (this.mDescription!.mShowChildren) {",
+      "to": "            if (true) {"
+    },
+    {
+      "name": "processRequest: _count on a non-collection answers 1000",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          } else {\n            n = 1001;\n          }",
+      "to": "          } else {\n            n = 1000;\n          }"
+    },
+    {
+      "name": "processRequest: _version answers 1003",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          n = 1002;",
+      "to": "          n = 1003;"
+    },
+    {
+      "name": "processRequest: a name under a collection is looked up as a child",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        } else if (this.mRecords !== null) {\n          n = 401;\n        } else if",
+      "to": "        } else if"
+    },
+    {
+      "name": "processRequest: a dependency that is not initialized is let through",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "                    if (dMElement2.isInitialized()) continue;",
+      "to": "                    if (dMElement2.isInitialized() || true) continue;"
+    },
+    {
+      "name": "processRequest: a dependency with no element answers 408",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "                  n = 9001;\n                  bl = false;\n                  break;",
+      "to": "                  n = 408;\n                  bl = false;\n                  break;"
+    },
+    {
+      "name": "processRequest: GetValue of the index one past the end finds nothing without 1004",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          if (n3 < deref(this.mRecords).size()) {",
+      "to": "          if (n3 <= deref(this.mRecords).size()) {"
+    },
+    {
+      "name": "processRequest: a full collection with a maximum answers 1003",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "this.mDescription!.mMaximum ? 1007 : 1003;",
+      "to": "this.mDescription!.mMaximum ? 1003 : 1003;"
+    },
+    {
+      "name": "processRequest: a maximum is ignored when adding a record",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          if (!(n3 !== this.mRecords!.size() || (deref(this.mDescription).mMaximum && this.mRecords!.size() === this.mDescription!.mSPM))) {",
+      "to": "          if (!(n3 !== this.mRecords!.size())) {"
+    },
+    {
+      "name": "processRequest: a new record's child with a dependency is let through",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "              } else if (dMElementDescriptor!.mDependentOn !== null) {\n                n = 408;\n                bl = false;\n              }",
+      "to": ""
+    },
+    {
+      "name": "processRequest: admin cannot add a record through a read-only child",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "              if (bl3 || dMRequest!.isAdminRequest()) {",
+      "to": "              if (bl3) {"
+    },
+    {
+      "name": "processRequest: a record keeps the collection's SPM",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "                dMElementDescriptor.mSPM = -1;",
+      "to": ""
+    },
+    {
+      "name": "processRequest: the SPM warning comes one record early",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "                if (this.mRecords!.size() > this.mDescription!.mSPM) {",
+      "to": "                if (this.mRecords!.size() >= this.mDescription!.mSPM) {"
+    },
+    {
+      "name": "processRequest: the SPM warning does not compute the dot notation",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "                  const string = this.getDotNotation(this.mDM$$SCORM_2004_DMElement);\n                  void string; // computed and not used",
+      "to": ""
+    },
+    {
+      "name": "processRequest: the SPM warning's text",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "const string2 = \"Collection SPM exceeded\";",
+      "to": "const string2 = \"Collection SPM exceeded.\";"
+    },
+    {
+      "name": "processRequest: a value token answers 401",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      } else {\n        n = 9001;\n      }\n    } else {\n      n = 9001;\n    }",
+      "to": "      } else {\n        n = 401;\n      }\n    } else {\n      n = 9001;\n    }"
+    },
+    {
+      "name": "setValue: a collection can be set",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    if (deref(this.mDescription).mSPM !== -1) {\n      n = 401;\n    } else if (!bl) {",
+      "to": "    if (deref(this.mDescription).mSPM !== -1) {\n      n = 0;\n    } else if (!bl) {"
+    },
+    {
+      "name": "setValue: validates even when told to skip it",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    } else if (!bl) {\n      n = this.mDescription!.mIsWriteable",
+      "to": "    } else if (true) {\n      n = this.mDescription!.mIsWriteable"
+    },
+    {
+      "name": "setValue: a read-only element is validated instead of refused",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      n = this.mDescription!.mIsWriteable ? this.validate(requestToken) : 404;",
+      "to": "      n = this.validate(requestToken);"
+    },
+    {
+      "name": "setValue: a delimiter equal to its default is stored",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "              dMDelimiter.mValue = null;\n              break;",
+      "to": "              dMDelimiter.mValue = requestDelimiter.getValue();\n              break;"
+    },
+    {
+      "name": "setValue: a delimiter with no default is not stored",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "            dMDelimiter.mValue = requestDelimiter.getValue();\n            break;\n          }\n        }",
+      "to": "            break;\n          }\n        }"
+    },
+    {
+      "name": "setValue: an unknown delimiter is dropped from the value",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        if (!bl2) {\n          --n2;\n        }",
+      "to": ""
+    },
+    {
+      "name": "setValue: the delimiters are not cleared first",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          dMDelimiter.mValue = null;\n          vector.add(false);",
+      "to": "          vector.add(false);"
+    },
+    {
+      "name": "setValue: the value is not marked initialized",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      this.mInitialized = true;\n      if (!(",
+      "to": "      if (!("
+    },
+    {
+      "name": "setValue: setting type to the same value rebuilds",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "|| (this.mInitialized && this.mValue === string))) {",
+      "to": "|| false)) {"
+    },
+    {
+      "name": "setValue: correct_responses is not rebuilt",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "            this.mParent!.putChild(dMElementDescriptor3.mBinding, sCORM_2004_DMElement);\n            continue;",
+      "to": "            continue;"
+    },
+    {
+      "name": "setValue: learner_response is not rebuilt",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          this.handleLearnerResponse(dMElementDescriptor3);\n          const sCORM_2004_DMElement = SCORM_2004_DMElement.new$OOO(dMElementDescriptor3, this.mParent, this.mDM$$SCORM_2004_DMElement);\n          this.mParent!.putChild(dMElementDescriptor3.mBinding, sCORM_2004_DMElement);",
+      "to": "          this.handleLearnerResponse(dMElementDescriptor3);"
+    },
+    {
+      "name": "validate: a delimiter named twice is validated twice",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          const bl2 = vector.elementAt(i);\n          if (bl2) break;",
+      "to": "          const bl2 = vector.elementAt(i);\n          void bl2;"
+    },
+    {
+      "name": "validate: a delimiter's validator is not run",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "          if (dMDelimiter.mDescription!.mValidator !== null && (n = dMDelimiter.mDescription!.mValidator.validate(requestDelimiter.getValue())) !== 0) break;",
+      "to": ""
+    },
+    {
+      "name": "validate: an unknown delimiter is dropped from the value validated",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      if (n3 === 0) {\n        --n2;\n      }",
+      "to": ""
+    },
+    {
+      "name": "validate: a value over its SPM is refused (9002 returned)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(1, object));\n        n = 0;",
+      "to": "        DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(1, object));"
+    },
+    {
+      "name": "validate: the SPM warning is type 0",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "addMessage(LogMessage.new$IS(1, object));",
+      "to": "addMessage(LogMessage.new$IS(0, object));"
+    },
+    {
+      "name": "validate: the SPM warning's text",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "+ \" SPM exceeded\";",
+      "to": "+ \" SPM Exceeded\";"
+    },
+    {
+      "name": "handleLearnerResponse: choice gets type 2",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      deref(dMElementDescriptor).mValidator = InteractionValidator.new$IS(1, string);",
+      "to": "      deref(dMElementDescriptor).mValidator = InteractionValidator.new$IS(2, string);"
+    },
+    {
+      "name": "handleLearnerResponse: long-fill-in gets no lang delimiter",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      dMElementDescriptor!.mDelimiters!.add(dMDelimiterDescriptor);",
+      "to": ""
+    },
+    {
+      "name": "handleLearnerResponse: performance allows empty steps",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      dMElementDescriptor!.mValidator = InteractionValidator.new$IZS(6, false, string);",
+      "to": "      dMElementDescriptor!.mValidator = InteractionValidator.new$IZS(6, true, string);"
+    },
+    {
+      "name": "handleLearnerResponse: other's SPM is 250",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      deref(dMElementDescriptor).mValueSPM = 4000;\n      dMElementDescriptor!.mValidator = SPMRangeValidator.new$I(4000);",
+      "to": "      deref(dMElementDescriptor).mValueSPM = 4000;\n      dMElementDescriptor!.mValidator = SPMRangeValidator.new$I(250);"
+    },
+    {
+      "name": "handleCorrectResponses: the pattern keeps being unique",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    dMElementDescriptor3.mIsUnique = false;\n    dMElementDescriptor3.mDelimiters = null;",
+      "to": "    dMElementDescriptor3.mDelimiters = null;"
+    },
+    {
+      "name": "handleCorrectResponses: the pattern keeps its validator",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    dMElementDescriptor3.mDelimiters = null;\n    dMElementDescriptor3.mValidator = null;",
+      "to": "    dMElementDescriptor3.mDelimiters = null;"
+    },
+    {
+      "name": "handleCorrectResponses: true-false allows more than one pattern",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      if (deref(this.mValue) === \"true-false\") {\n        dMElementDescriptor!.mSPM = 1;\n        dMElementDescriptor!.mMaximum = true;",
+      "to": "      if (deref(this.mValue) === \"true-false\") {\n        dMElementDescriptor!.mSPM = 1;\n        dMElementDescriptor!.mMaximum = false;"
+    },
+    {
+      "name": "handleCorrectResponses: choice allows 5 patterns",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        dMElementDescriptor!.mSPM = 10;",
+      "to": "        dMElementDescriptor!.mSPM = 5;"
+    },
+    {
+      "name": "handleCorrectResponses: fill-in's case_matters defaults to true",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "      } else if (this.mValue === \"fill-in\") {\n        const stringArray = [\"true\", \"false\"];\n        dMDelimiterDescriptor = DMDelimiterDescriptor.new$SSO(\"case_matters\", \"false\",",
+      "to": "      } else if (this.mValue === \"fill-in\") {\n        const stringArray = [\"true\", \"false\"];\n        dMDelimiterDescriptor = DMDelimiterDescriptor.new$SSO(\"case_matters\", \"true\","
+    },
+    {
+      "name": "handleCorrectResponses: long-fill-in's lang delimiter missing",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        dMDelimiterDescriptor = DMDelimiterDescriptor.new$SSO(\"lang\", \"en\", LangStringValidator.new$());\n        dMElementDescriptor3.mDelimiters.add(dMDelimiterDescriptor);",
+      "to": "        dMDelimiterDescriptor = DMDelimiterDescriptor.new$SSO(\"lang\", \"en\", LangStringValidator.new$());"
+    },
+    {
+      "name": "handleCorrectResponses: matching's pattern allows empty parts",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        dMElementDescriptor3.mValidator = InteractionValidator.new$IZS(5, false, string);",
+      "to": "        dMElementDescriptor3.mValidator = InteractionValidator.new$IZS(5, true, string);"
+    },
+    {
+      "name": "handleCorrectResponses: sequencing's pattern not unique",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        dMElementDescriptor3.mIsUnique = true;\n        dMElementDescriptor3.mValueSPM = -2;\n        dMElementDescriptor3.mValidator = InteractionValidator.new$IS(7, string);",
+      "to": "        dMElementDescriptor3.mValueSPM = -2;\n        dMElementDescriptor3.mValidator = InteractionValidator.new$IS(7, string);"
+    },
+    {
+      "name": "handleCorrectResponses: numeric's pattern is type 7",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        dMElementDescriptor3.mValidator = InteractionValidator.new$IS(8, string);",
+      "to": "        dMElementDescriptor3.mValidator = InteractionValidator.new$IS(7, string);"
+    },
+    {
+      "name": "handleCorrectResponses: other's pattern SPM is 250",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "        dMElementDescriptor3.mValueSPM = 4000;",
+      "to": "        dMElementDescriptor3.mValueSPM = 250;"
+    },
+    {
+      "name": "handleCorrectResponses: the new pattern is added after the old one instead of replacing it",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    dMElementDescriptor!.mChildren!.removeElementAt(0);\n    dMElementDescriptor!.mChildren!.insertElementAt(dMElementDescriptor3, 0);",
+      "to": "    dMElementDescriptor!.mChildren!.insertElementAt(dMElementDescriptor3, 1);"
+    },
+    {
+      "name": "handleCorrectResponses: the clone gets its own child Vector (no sharing)",
+      "file": "src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts",
+      "from": "    dMElementDescriptor!.mChildren!.removeElementAt(0);\n    dMElementDescriptor!.mChildren!.insertElementAt(dMElementDescriptor3, 0);",
+      "to": "    const own = new JavaVector<unknown>();\n    own.add(dMElementDescriptor3);\n    dMElementDescriptor!.mChildren = own;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "handleCorrectResponses: setElementAt(d3, 0) in place of removeElementAt(0) then insertElementAt(d3, 0)",
+      "reason": "Both leave the Vector with the new descriptor at index 0 and every other element where it was, and the Vector always has an element 0 here (the descriptor's children are never empty: a correct_responses descriptor with no child would have thrown at elementAt(0) above). No observer sees the intermediate state. Planted and seen to pass the replay (npm run plant, test/ieee-element.test.ts): in src/org/adl/datamodels/ieee/SCORM_2004_DMElement.ts, `dMElementDescriptor!.mChildren!.removeElementAt(0);` followed by `dMElementDescriptor!.mChildren!.insertElementAt(dMElementDescriptor3, 0);` replaced by `dMElementDescriptor!.mChildren!.setElementAt(dMElementDescriptor3, 0);`."
+    }
+  ]
+}

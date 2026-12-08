@@ -278,6 +278,8 @@ function* cases(): Generator<JdkCase> {
   yield { fn: "vector", ops: [["add", "a"], ["insertElementAt", "x", 3], ["insertElementAt", "y", 0], ["removeElementAt", 5], ["removeAt", 7], ["set", 4, "z"], ["setElementAt", "q", 9]] };
   yield { fn: "vector", ops: [["firstElement"], ["lastElement"], ["add", "a"], ["indexOf", "a"], ["indexOf", "b"], ["contains", "a"]] };
   yield { fn: "vector", ops: [["size"], ["add", "a"], ["size"], ["set", 0, "b"], ["size"]] };
+  // removeElementAt / insertElementAt in range and negative (SCORM_2004_DMElement.handleCorrectResponses).
+  yield { fn: "vector", ops: [["add", "a"], ["add", "b"], ["add", "c"], ["removeElementAt", 1], ["get", 0], ["get", 1], ["size"], ["insertElementAt", "z", 1], ["get", 1], ["get", 2], ["size"], ["removeElementAt", 0], ["get", 0], ["removeElementAt", -1], ["insertElementAt", "q", -1], ["size"]] };
   // LinkedList (ADLMessageCollection) and HashSet<String> (InteractionValidator)
   yield { fn: "linkedList", ops: [["size"], ["removeFirst"], ["add", "a"], ["add", "b"], ["size"], ["removeFirst"], ["removeFirst"], ["removeFirst"], ["size"]] };
   for (const [a, b] of HASH_SETS) yield { fn: "hashSet", a, b };
