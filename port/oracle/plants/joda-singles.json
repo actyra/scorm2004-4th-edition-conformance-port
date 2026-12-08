@@ -1,0 +1,275 @@
+{
+  "plants": [
+    {
+      "name": "DurationFieldType.$clinit: years with ordinal 5 (months')",
+      "file": "src/org/joda/time/DurationFieldType.ts",
+      "from": "new$SB(\"years\", 4)",
+      "to": "new$SB(\"years\", 5)"
+    },
+    {
+      "name": "DurationFieldType.$clinit: halfdays named \"halfDays\"",
+      "file": "src/org/joda/time/DurationFieldType.ts",
+      "from": "new$SB(\"halfdays\", 8)",
+      "to": "new$SB(\"halfDays\", 8)"
+    },
+    {
+      "name": "DurationFieldType.weeks() returning WEEKYEARS_TYPE",
+      "file": "src/org/joda/time/DurationFieldType.ts",
+      "from": "  static weeks(): DurationFieldType | null {\n    return DurationFieldType.WEEKS_TYPE;",
+      "to": "  static weeks(): DurationFieldType | null {\n    return DurationFieldType.WEEKYEARS_TYPE;"
+    },
+    {
+      "name": "StandardDurationFieldType.<init> without super(name): iName stays null",
+      "file": "src/org/joda/time/DurationFieldType.ts",
+      "from": "    super.init$S(name);\n    this.iOrdinal = ordinal;",
+      "to": "    this.iOrdinal = ordinal;"
+    },
+    {
+      "name": "UnsupportedDurationField: cCache not reset per class load (no $clinit body)",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "    UnsupportedDurationField.cCache = null;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "UnsupportedDurationField.getInstance: never reads the cache (a new object every call)",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "      field = UnsupportedDurationField.cCache.get(type);",
+      "to": "      field = null;"
+    },
+    {
+      "name": "UnsupportedDurationField.getInstance: the first object made is not put in the cache",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "      field = UnsupportedDurationField.new$O(type);\n      UnsupportedDurationField.cCache.put(type, field);",
+      "to": "      field = UnsupportedDurationField.new$O(type);\n      if (UnsupportedDurationField.cCache.size() > 0) UnsupportedDurationField.cCache.put(type, field);"
+    },
+    {
+      "name": "UnsupportedDurationField.<init> keeps iType null",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "    this.iType$$UnsupportedDurationField = type;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "UnsupportedDurationField.isPrecise() false",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "  override isPrecise(): boolean {\n    return true;",
+      "to": "  override isPrecise(): boolean {\n    return false;"
+    },
+    {
+      "name": "UnsupportedDurationField.isSupported() true",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "  override isSupported(): boolean {\n    return false;",
+      "to": "  override isSupported(): boolean {\n    return true;"
+    },
+    {
+      "name": "UnsupportedDurationField.getUnitMillis() 1",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "    return 0n;",
+      "to": "    return 1n;"
+    },
+    {
+      "name": "UnsupportedDurationField.compareTo returning 1",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "  override compareTo(_durationField: unknown): number {\n    return 0;",
+      "to": "  override compareTo(_durationField: unknown): number {\n    return 1;"
+    },
+    {
+      "name": "UnsupportedDurationField.add(JI) returning the instant instead of throwing",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "  override add$JI(_instant: bigint, _value: number): bigint {\n    throw this.unsupported();",
+      "to": "  override add$JI(_instant: bigint, _value: number): bigint {\n    return _instant;"
+    },
+    {
+      "name": "UnsupportedDurationField.add(JJ) returning the instant instead of throwing",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "  override add$JJ(_instant: bigint, _value: bigint): bigint {\n    throw this.unsupported();",
+      "to": "  override add$JJ(_instant: bigint, _value: bigint): bigint {\n    return _instant;"
+    },
+    {
+      "name": "UnsupportedDurationField.equals: identity only (another object with the same name unequal)",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "      return other.getName() === this.getName();",
+      "to": "      return false;"
+    },
+    {
+      "name": "UnsupportedDurationField.equals: true for an object of another class",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "      return other.getName() === this.getName();\n    }\n    return false;",
+      "to": "      return other.getName() === this.getName();\n    }\n    return obj !== null;"
+    },
+    {
+      "name": "UnsupportedDurationField.equals: names compared without the instanceof test (getName read off any object)",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "    if (obj instanceof UnsupportedDurationField) {",
+      "to": "    if (obj !== null && typeof (obj as UnsupportedDurationField).getName === \"function\") {"
+    },
+    {
+      "name": "UnsupportedDurationField.hashCode: the name's length in place of String.hashCode",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "    return javaHashCode(this.getName() as string);",
+      "to": "    return (this.getName() as string).length;"
+    },
+    {
+      "name": "UnsupportedDurationField.toString without the closing ']'",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "    return \"UnsupportedDurationField[\" + this.getName() + \"]\";",
+      "to": "    return \"UnsupportedDurationField[\" + this.getName();"
+    },
+    {
+      "name": "UnsupportedDurationField.unsupported(): the message built from getName() (a null type throws NPE instead of \"null field ...\")",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "String(this.iType$$UnsupportedDurationField) + \" field is unsupported\"",
+      "to": "this.getName() + \" field is unsupported\""
+    },
+    {
+      "name": "UnsupportedDurationField.unsupported(): IllegalArgumentException in place of UnsupportedOperationException",
+      "file": "src/org/joda/time/field/UnsupportedDurationField.ts",
+      "from": "new JavaException(\"UnsupportedOperationException\",",
+      "to": "new JavaException(\"IllegalArgumentException\","
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: two digits from value * 13421772 >> 27 (the +1 dropped)",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "        // (value + 1) * 13421772 stays below 2^31 for value < 100, so the int multiply cannot overflow.\n        const d = ((value + 1) * 13421772) >> 27;",
+      "to": "        // (value + 1) * 13421772 stays below 2^31 for value < 100, so the int multiply cannot overflow.\n        const d = (value * 13421772) >> 27;"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: pads while size >= digits",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "        while (size > digits) {",
+      "to": "        while (size >= digits) {"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: three-digit values counted as 4 digits",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "          digits = 3;",
+      "to": "          digits = 4;"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: the log digit count without +1",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "          digits = Math.trunc(javaMathLog(value) / FormatUtils.LOG_10) + 1;",
+      "to": "          digits = Math.trunc(javaMathLog(value) / FormatUtils.LOG_10);"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: the log quotient rounded instead of truncated",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "          digits = Math.trunc(javaMathLog(value) / FormatUtils.LOG_10) + 1;",
+      "to": "          digits = Math.round(javaMathLog(value) / FormatUtils.LOG_10) + 1;"
+    },
+    {
+      "name": "FormatUtils.LOG_10 left at 0 (no <clinit>)",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    FormatUtils.LOG_10 = javaMathLog(10.0);",
+      "to": ""
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: Integer.MIN_VALUE padded while size > 11",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "        while (size > 10) {",
+      "to": "        while (size > 11) {"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: one digit padded while size > 0",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "      while (size > 1) {",
+      "to": "      while (size > 0) {"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: no '-' for a negative value",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "  static appendPaddedInteger$OII(buf: JavaStringBuffer | null, value: number, size: number): void {\n    if (value < 0) {\n      buf!.appendChar(45);",
+      "to": "  static appendPaddedInteger$OII(buf: JavaStringBuffer | null, value: number, size: number): void {\n    if (value < 0) {"
+    },
+    {
+      "name": "FormatUtils.appendUnpaddedInteger: two digits as String(value) only below 10 (the 10..99 branch dropped)",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    } else if (value < 100) {\n      const d = ((value + 1) * 13421772) >> 27;\n      buf!.appendChar((d + 48) & 0xffff);\n      buf!.appendChar((value - (d << 3) - (d << 1) + 48) & 0xffff);\n    } else {\n      buf!.append(String(value));\n    }\n  }",
+      "to": "    } else {\n      buf!.append(String(value).slice(0, 2));\n    }\n  }"
+    },
+    {
+      "name": "FormatUtils.parseTwoDigits: the second char's '0' not subtracted",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "javaCharAt(text!, position + 1).charCodeAt(0) - 48;",
+      "to": "javaCharAt(text!, position + 1).charCodeAt(0);"
+    },
+    {
+      "name": "FormatUtils.parseTwoDigits: JavaScript's text[i] (no bounds check)",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    const value = javaCharAt(text!, position).charCodeAt(0) - 48;",
+      "to": "    const value = (text![position] ?? \"\\u0000\").charCodeAt(0) - 48;"
+    },
+    {
+      "name": "FormatUtils.createErrorMessage: kept whole only below sampleLen + 3",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    if (text!.length <= ((sampleLen + 3) | 0)) {",
+      "to": "    if (text!.length < ((sampleLen + 3) | 0)) {"
+    },
+    {
+      "name": "FormatUtils.createErrorMessage: errorPos + 32 without int overflow",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    const sampleLen = (errorPos + 32) | 0;",
+      "to": "    const sampleLen = errorPos + 32;"
+    },
+    {
+      "name": "FormatUtils.createErrorMessage: errorPos 0 read as an error inside the text",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    if (errorPos <= 0) {",
+      "to": "    if (errorPos < 0) {"
+    },
+    {
+      "name": "FormatUtils.createErrorMessage: the malformed tail taken from the text, not the truncated sample",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "javaSubstring(sampleText, errorPos) + '\"';",
+      "to": "javaSubstring(text!, errorPos) + '\"';"
+    },
+    {
+      "name": "FormatUtils.createErrorMessage: errorPos at the end read as malformed",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "    if (errorPos >= text!.length) {",
+      "to": "    if (errorPos > text!.length) {"
+    },
+    {
+      "name": "DefaultNameProvider: createCache's map not kept in iByLocaleCache",
+      "file": "src/org/joda/time/tz/DefaultNameProvider.ts",
+      "from": "    this.iByLocaleCache = this.createCache();",
+      "to": "    this.createCache();"
+    },
+    {
+      "name": "replay text step: the buffer's text read as empty",
+      "file": "test/lib/call-replay.ts",
+      "from": "          v = sb.toString();\n        } else if (s.same !== undefined) {",
+      "to": "          v = \"\";\n        } else if (s.same !== undefined) {"
+    },
+    {
+      "name": "replay same step: always true",
+      "file": "test/lib/call-replay.ts",
+      "from": "          v = x === y;",
+      "to": "          v = true;"
+    },
+    {
+      "name": "FormatUtils.appendPaddedInteger: the Integer.MIN_VALUE branch dropped",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "      if (value === -2147483648) {\n        while (size > 10) {\n          buf!.appendChar(48);\n          size--;\n        }\n        buf!.append(\"2147483648\");\n        return;\n      }\n",
+      "to": ""
+    },
+    {
+      "name": "FormatUtils.appendUnpaddedInteger: the Integer.MIN_VALUE branch dropped",
+      "file": "src/org/joda/time/format/FormatUtils.ts",
+      "from": "      if (value === -2147483648) {\n        buf!.append(\"2147483648\");\n        return;\n      }\n",
+      "to": ""
+    },
+    {
+      "name": "replay usesUnset: a text step on an unset ref is run (s.text not collected)",
+      "file": "test/lib/call-replay.ts",
+      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];",
+      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, ...(s.same ?? [])];"
+    },
+    {
+      "name": "replay usesUnset: a same step on an unset ref is run (s.same not collected)",
+      "file": "test/lib/call-replay.ts",
+      "from": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];",
+      "to": "const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text];"
+    }
+  ],
+  "equivalent": []
+}

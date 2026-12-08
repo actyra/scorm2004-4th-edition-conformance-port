@@ -302,6 +302,47 @@ function run(c) {
       var tm = t.getMessage();
       return { str: String(t.toString()), msg: tm === null ? null : String(tm), chain: chain };
     }
+    case "hashMap": {
+      var hm = new java.util.HashMap(c.cap | 0);
+      var objs = [];
+      var key = function (k) {
+        if (k === null || typeof k === "string") return k === null ? null : new JString(k);
+        if (objs[k.o] === undefined) objs[k.o] = new java.lang.Object();
+        return objs[k.o];
+      };
+      var hlog = [];
+      for (var hi = 0; hi < c.ops.length; hi++) {
+        var op = c.ops[hi];
+        var r = op[0] === "put" ? hm.put(key(op[1]), new JString(op[2])) : hm.get(key(op[1]));
+        hlog.push(r === null ? null : String(r));
+      }
+      return { log: hlog, size: hm.size() | 0, str: hm.size() === 0 ? String(hm.toString()) : null };
+    }
+    case "stringBuffer": {
+      var sb;
+      if (c.init === undefined) sb = new java.lang.StringBuffer();
+      else {
+        try {
+          sb = java.lang.StringBuffer.class.getConstructor(Java.to([STR], "java.lang.Class[]")).newInstance(Java.to([str(c.init)], "java.lang.Object[]"));
+        } catch (e) {
+          // As call() does for methods: record what the constructor threw, not reflection's wrapper.
+          if (e instanceof Java.type("java.lang.reflect.InvocationTargetException")) throw e.getCause();
+          throw e;
+        }
+      }
+      for (var si = 0; si < c.ops.length; si++) {
+        var sop = c.ops[si];
+        // By reflection with the exact parameter type, so append(String) and append(char) are the ones run.
+        if (sop[0] === "s") java.lang.StringBuffer.class.getMethod("append", Java.to([STR], "java.lang.Class[]")).invoke(sb, Java.to([str(sop[1])], "java.lang.Object[]"));
+        else {
+          // The char as a boxed Character, read by String.charAt from a one-unit string (Nashorn has no
+          // number-to-char conversion); reflection unboxes it for append(char).
+          var boxed = call(M.charAt, new JString(String.fromCharCode(sop[1])), java.lang.Integer.valueOf(0));
+          java.lang.StringBuffer.class.getMethod("append", Java.to([Java.type("char").class], "java.lang.Class[]")).invoke(sb, Java.to([boxed], "java.lang.Object[]"));
+        }
+      }
+      return units(sb.toString());
+    }
     case "random": {
       // The scrambled seed is read back by reflection, as decimal text, so a long lost on its way in shows.
       var r = new JRandom(JLong.valueOf(c.seed));

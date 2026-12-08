@@ -75,8 +75,8 @@
     {
       "name": "equalsIgnoreCase without the second (toLowerCase of the upper cases) test",
       "file": "src/java/casing.ts",
-      "from": "    if (javaCharToLowerCase(u1) === javaCharToLowerCase(u2)) continue;\n",
-      "to": ""
+      "from": "    if (javaCharToLowerCase(u1) === javaCharToLowerCase(u2)) continue;\n    return false;\n",
+      "to": "    return false;\n"
     },
     {
       "name": "equalsIgnoreCase as JavaScript toLowerCase equality",
@@ -395,6 +395,54 @@
       "file": "src/java/runtime.ts",
       "from": "  VirtualMachineError: \"Error\",\n  InternalError: \"VirtualMachineError\",",
       "to": "  InternalError: \"Error\","
+    },
+    {
+      "name": "HashMap(int): a negative capacity accepted",
+      "file": "src/java/collections.ts",
+      "from": "    if (initialCapacity < 0) throwJava(\"IllegalArgumentException\", \"Illegal initial capacity: \" + initialCapacity);\n    return new JavaHashMap<unknown, unknown>();",
+      "to": "    return new JavaHashMap<unknown, unknown>();"
+    },
+    {
+      "name": "HashMap(int): IllegalArgumentException for capacity 0 as well",
+      "file": "src/java/collections.ts",
+      "from": "    if (initialCapacity < 0) throwJava(\"IllegalArgumentException\"",
+      "to": "    if (initialCapacity <= 0) throwJava(\"IllegalArgumentException\""
+    },
+    {
+      "name": "HashMap.get: JavaScript's Map.get (undefined for an absent key)",
+      "file": "src/java/collections.ts",
+      "from": "    return this.items.has(k) ? (this.items.get(k) as V) : null;\n  }\n  /** put(K, V)",
+      "to": "    return this.items.get(k) as V;\n  }\n  /** put(K, V)"
+    },
+    {
+      "name": "HashMap.put: returns the new value, not the previous one",
+      "file": "src/java/collections.ts",
+      "from": "    this.items.set(k, v);\n    return prev;",
+      "to": "    this.items.set(k, v);\n    return prev === null ? null : v;"
+    },
+    {
+      "name": "HashMap.put: keeps the first value for a key (no replace)",
+      "file": "src/java/collections.ts",
+      "from": "    this.items.set(k, v);\n    return prev;",
+      "to": "    if (!this.items.has(k)) this.items.set(k, v);\n    return prev;"
+    },
+    {
+      "name": "StringBuffer(String): a null argument read as empty",
+      "file": "src/java/StringBuffer.ts",
+      "from": "    if (s === null) throwJava(\"NullPointerException\");\n",
+      "to": ""
+    },
+    {
+      "name": "StringBuffer.append(String): a null argument appends nothing",
+      "file": "src/java/StringBuffer.ts",
+      "from": "    this.text += s === null ? \"null\" : s;",
+      "to": "    this.text += s === null ? \"\" : s;"
+    },
+    {
+      "name": "StringBuffer.append(char) as append(int): the char code appended as decimal text",
+      "file": "src/java/StringBuffer.ts",
+      "from": "    this.text += String.fromCharCode(c);",
+      "to": "    this.text += String(c);"
     }
   ],
   "equivalent": []

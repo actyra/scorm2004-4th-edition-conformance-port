@@ -153,10 +153,14 @@ translated slice carries both files beside it.
    `String.concat`, `String.regionMatches`, `String.hashCode`, `Character.toUpperCase`/`toLowerCase(char)`,
    the no-message and message constructors of `IllegalArgumentException` and
    `UnsupportedOperationException`, and the clock's refusal. Done.
-6. The translation, in the order `npm run joda-slice -- --order` prints (section 7), then
-   `DateTimeValidator`. The single classes' collection calls (`ArrayList`, `List`, `HashMap`) and
-   `StringBuffer.append(Object)` get their shim entries with the classes that use them, whose replay is
-   their evidence.
+6. PR #17, the first translated Joda classes (section 10): `DurationFieldType` with its
+   `StandardDurationFieldType`, `DurationField`, `UnsupportedDurationField`, `FormatUtils`, `NameProvider`
+   and `DefaultNameProvider`, 57 of the 1,084 members, with the `HashMap` and `StringBuffer` shims they
+   use. `ledger/ts-names.json` now names Joda's members too. Done.
+7. The rest of the translation, in the order `npm run joda-slice -- --order` prints (section 7): the
+   single classes PR #17 defers (section 10) together with the 66-class cycle, then `DateTimeValidator`.
+   `Composite`'s `ArrayList` and `List` calls get their shim entries with it, its replay being their
+   evidence.
 
 ## 7. The slice in the ledger, and the translation order
 
@@ -257,4 +261,66 @@ The other eight, `ArrayList.<init>()`, `List.add`/`get`/`size`, `HashMap.<init>(
 `StringBuffer.append(Object)`, are plain collection and string calls whose behavior depends on how the
 translated classes use them (the maps are keyed by `DurationFieldType` and `DateTimeFieldType`, which do
 not override `equals` or `hashCode`, so by identity). Their entries land with those classes, whose replay
-is their evidence.
+is their evidence: the `HashMap` three and `StringBuffer.append(Object)` in PR #17 (section 10), the
+`ArrayList` and `List` four with `Composite`.
+
+## 10. The first translated classes (PR #17)
+
+Seven classes, six of the 25 components (the 2-cycle counts once), can be translated and replayed before
+the 66-class cycle: no reached member names a cycle class, and each can be run on objects that need no
+cycle class.
+
+| Class | Reached members | Replayed through |
+|---|---|---|
+| `DurationFieldType` | 29 | the twelve static factories and fields, `getName`, `toString` |
+| `DurationFieldType$StandardDurationFieldType` | 2 | its constructor, through the outer class's initializer; field reads of `iOrdinal` and the inherited `iName` |
+| `DurationField` | 1 | its constructor, run under every `UnsupportedDurationField` |
+| `UnsupportedDurationField` | 16 | `getInstance` (empty cache, cached, null type), every reached method, `equals` against six kinds of argument |
+| `FormatUtils` | 6 | `appendPaddedInteger` (30 values by 7 sizes), `appendUnpaddedInteger`, `parseTwoDigits`, `createErrorMessage` |
+| `NameProvider` | 0 | an interface with no reached member |
+| `DefaultNameProvider` | 3 | its constructor and `createCache` |
+
+The replay (`test/joda-singles.test.ts`, 9 scenarios) equals the jar on Java 8. 45 plants, all caught,
+are in `oracle/plants/joda-singles.json`. Three things the evidence settled:
+
+- `UnsupportedDurationField.cCache` has no `<clinit>`, so its translation gets the untagged `$clinit` that
+  restores null (translation-conventions.md section 4). That reset is observable: a scenario reads the
+  static at its start, and the JVM gives null in each fresh class loader. Without the reset the replay
+  finds the previous scenario's map, so the reset is planted and caught, not an equivalent mutant.
+- `FormatUtils` negates an int as `-v | 0`. With plain `-v`, removing the `Integer.MIN_VALUE` branch from
+  either append method changed nothing in JavaScript, because `-(-2147483648)` does not wrap there and the
+  general path prints the same digits. Both plants were missed. With the int negation, the branch's removal
+  prints `-0`, as the bytecode without it would, and both plants are caught.
+- `createErrorMessage` computes `errorPos + 32` in int. At `Integer.MAX_VALUE` it wraps negative, and the JVM
+  throws `StringIndexOutOfBoundsException` even for a four-character text. The translation keeps that with
+  `| 0`.
+
+The other 18 single classes are deferred to the cycle's PR. `npm run -s joda-deferral-reasons`
+(`scripts/joda-deferral-reasons.ts`) prints, from `ledger/joda-slice.json`, the facts each reason below
+rests on, for every class outside the 66-class cycle:
+
+- A reached member's descriptor names a cycle class: `UnsupportedDateTimeField` (4 members, through
+  `DateTimeFieldType`), and `DateTimeFormatterBuilder`'s `CharacterLiteral`, `StringLiteral` and
+  `Composite` (`parseInto` takes a `DateTimeParserBucket`, `printTo` a `Chronology` and a `DateTimeZone`).
+- Nested in a cycle class, so they live in its module (translation-conventions.md section 1: inner
+  classes live in their outer class's module): `DateTimeParserBucket$SavedField`, `AssembledChronology$Fields`, `DateTimeUtils`'s
+  `MillisProvider` and `SystemMillisProvider`, `BaseGJChronology$YearInfo`, and the three literals above.
+- Reached members that can run only on objects of cycle classes. `Chronology` and `DateTimeField` have one
+  reached member each, the constructor, and are abstract. Every `Chronology` Joda makes is of a cycle
+  class (`DateTimeZone$1`, `GregorianChronology`, `ISOChronology`, `ZonedChronology`). So is every
+  `DateTimeField` (17 cycle classes), except `UnsupportedDateTimeField`, which is deferred above.
+  `BaseDurationField` (7 members) is abstract, and every subclass Joda instantiates is in the cycle:
+  `PreciseDurationField`, `ScaledDurationField`, `ZonedChronology$ZonedDurationField` and
+  `ImpreciseDateTimeField$LinkedDurationField`. `DecoratedDurationField` (4 members) is concrete, but Joda
+  never instantiates it directly. Its constructor throws "The field must be supported" unless it is given
+  a supported `DurationField`, and every supported one is a cycle class (`UnsupportedDurationField` is
+  the only other kind).
+- Interfaces with no reached member: `DateTimePrinter`, `DateTimeParser`, `ReadableInstant`,
+  `ReadableDateTime`, `tz.Provider`. Their declarations wait for their implementers, which are in the
+  cycle or deferred above. `NameProvider` is translated now because its implementer is.
+
+PR #17 also made each plant file's anchors a test (`test/plant-anchors.test.ts`). Plants run only on
+request, and two anchors had gone stale without notice. `javaRegionMatches` (PR #16) repeated a line of
+`javaEqualsIgnoreCase`, so the whole jdk-shim plant file stopped at that plant. And this PR's own change
+to the replay's `usesUnset` line broke a `subject.json` anchor. Both are fixed, and both files' plants
+were rerun: jdk-shim 74 of 74 caught, subject 52 of 52.

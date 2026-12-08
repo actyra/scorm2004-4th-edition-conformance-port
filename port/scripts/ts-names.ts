@@ -34,6 +34,7 @@ import { parseClass } from "./lib/classfile.ts";
 import type { ClassInfo, MemberInfo } from "./lib/classfile.ts";
 import { readZipSync } from "./lib/zip.ts";
 import { ADL_JARS, SUITE } from "../ledger/generate.ts";
+import { JODA_JAR } from "./joda-slice.ts";
 import { PORT_ROOT } from "../ledger/check.ts";
 
 const ACC_PUBLIC = 0x0001;
@@ -46,11 +47,27 @@ const OUT = join(PORT_ROOT, "ledger", "ts-names.json");
 
 // ---- class sources -------------------------------------------------------------------------------------
 
+// The translated code base: ADL's classes, and every class of the Joda-Time 1.1 jar the suite ships
+// (docs/design/joda-slice.md). All of Joda's classes take part, not only the slice's, so that a name
+// follows from Java's own overloads and never from which members the slice happens to reach. No ADL class
+// extends or implements a Joda type, so the two never share a family and ADL's names do not change.
 const adl = new Map<string, ClassInfo>();
 for (const jar of ADL_JARS) {
   for (const e of readZipSync(readFileSync(join(SUITE, "lib", jar + ".jar")), (n) => n.endsWith(".class"))) {
     const info = parseClass(e.data);
     if (info.name.startsWith("org.adl.") && !adl.has(info.name)) adl.set(info.name, info);
+  }
+}
+for (const e of readZipSync(readFileSync(join(SUITE, "lib", JODA_JAR)), (n) => n.endsWith(".class"))) {
+  const info = parseClass(e.data);
+  if (!info.name.startsWith("org.joda.")) continue;
+  if (adl.has(info.name)) throw new Error(`ts-names: ${info.name} found twice`);
+  adl.set(info.name, info);
+}
+for (const c of adl.values()) {
+  if (!c.name.startsWith("org.adl.")) continue;
+  for (const s of [c.superName, ...c.interfaces]) {
+    if (s !== null && s.startsWith("org.joda.")) throw new Error(`ts-names: ${c.name} extends or implements ${s}; ADL and Joda would share a family`);
   }
 }
 

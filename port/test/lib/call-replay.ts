@@ -19,6 +19,7 @@ const PINNED_ZONE = "America/New_York";
 import { Logger } from "../../src/java/logging.ts";
 import type { LogRecord } from "../../src/java/logging.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
+import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
@@ -32,6 +33,12 @@ export interface Step {
   value?: unknown;
   vector?: unknown[];
   hashtable?: [string, unknown][];
+  /** A new java.lang.StringBuffer holding the text (oracle/call-oracle.js header). */
+  stringBuffer?: string;
+  /** The current text of the StringBuffer the ref holds. */
+  text?: string;
+  /** Whether the two refs hold the same object (Java's ==). */
+  same?: [string, string];
   /** Element `index` of the array the ref holds (oracle/call-oracle.js header). */
   element?: string;
   index?: number;
@@ -143,7 +150,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
-      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element];
+      const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, ...(s.same ?? [])];
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -177,6 +184,25 @@ export function replay(scenario: Scenario): StepRecord[] {
           for (const x of s.vector) vec.add(arg(x));
           if (s.as !== undefined) refs[s.as] = vec;
           return { ret: { vector: vec.size() } };
+        } else if (s.stringBuffer !== undefined) {
+          // A java.lang.StringBuffer holding the text; recorded by its text, as the oracle does. A text that
+          // is not a string is a harness error, as in the oracle, not a recorded NullPointerException.
+          if (typeof s.stringBuffer !== "string") throw new Error("replay: stringBuffer step: the initial text must be a string");
+          const sb = JavaStringBuffer.new$S(s.stringBuffer);
+          if (s.as !== undefined) refs[s.as] = sb;
+          return { ret: { stringBuffer: sb.toString() } };
+        } else if (s.text !== undefined) {
+          // As the oracle does: the current text of a StringBuffer ref; any other ref is a harness error.
+          const sb = refs[s.text];
+          if (!(sb instanceof JavaStringBuffer)) throw new Error(`replay: text step: ref ${s.text} is not a StringBuffer`);
+          v = sb.toString();
+        } else if (s.same !== undefined) {
+          // As the oracle does: Java's == on two refs that hold objects; anything else is a harness error.
+          const [x, y] = [refs[s.same[0]], refs[s.same[1]]];
+          if (x === undefined || y === undefined) throw new Error("replay: same step: unknown ref");
+          if (x === null || y === null || typeof x !== "object" || typeof y !== "object") throw new Error("replay: same step: both refs must hold objects");
+          v = x === y;
+          retDesc = "Z";
         } else if (s.element !== undefined) {
           // As the oracle does: java.lang.reflect.Array.get on the ref; null is a NullPointerException.
           const arr = refs[s.element];
