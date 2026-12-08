@@ -55,7 +55,8 @@ would leave the non-browser uses without the pages' logic. That alternative is r
 instead.
 
 **Built so far (#75 and #76, 2026-12-08): the oracle, the three shared scripts** (BrowserDetect.js, About.js,
-EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 12 members, #76).
+EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 12 members, #76), **and the first pages** (SCORTEMain.htm,
+SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77).
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -73,6 +74,30 @@ EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 1
     - ExtractFullVersion takes a pattern at index 0 as absent;
     - it gathers every later digit and dot, so "Netscape/8.0.1 b2" gives "8.0.12";
     - EmulationCode.js matches 'BeforeEnd', not IE's 'beforeEnd'.
+- **Pages (#77)**:
+  - test/lib/page-html.ts cuts a page exactly as the ledger does:
+    - its `<script>` blocks, numbered with the `src` ones counted;
+    - each inline handler's text, with the attributes of its tag and character references decoded;
+    - a `javascript:` scheme is dropped only from an href. In an `on*` attribute it is a statement
+      label, and the label is kept.
+  - A page loads block by block, each block a step of its own, so an error in one block does not stop the
+    next, as in a browser. A `src` block runs the named file's original on one side and its install on the
+    other.
+  - A handler runs on an element double made from its tag's attributes:
+    - On the original side, the code runs as a browser of the suite's era runs it: a function of `event`
+      whose scope is the element, then its form, then the document, then the window (sloppy-mode `with`
+      blocks in `node:vm`).
+    - The translation reads its names on the window, so a name that resolved on the element would show as
+      a difference.
+    - The double always has a `document`, as a browser's window does.
+  - In a translated page:
+    - an inline block is `blockN(g)`, tagged `toplevel#N` when the ledger has that member (a block of
+      function declarations only has none);
+    - a handler is `<tag>_<attr>_<line>`, called on the element.
+  - Constructors (SCOWrapper's `APIObject2004`, `APIObject12`) go on the window as functions `new` can
+    call.
+  - Script objects (an API object made with `new`) are shown by their own properties, so the snapshot
+    compares their members. A page object is shown by the name it was first reached by.
 - **The oracle** (test/lib/page-double.ts, test/page-scripts.test.ts):
   - The double is a window of recording page objects: navigator, document, elements, alert and so on.
   - The original runs in `node:vm` on a context made from it, so its declarations land on it as a
@@ -92,10 +117,12 @@ EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 1
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
   - `src/pages/**` is in the 100% coverage gate.
-  - 114 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 112 caught. The
-    other two are equivalent:
+  - 151 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 147 caught. The
+    other four are equivalent, each with its reason in the file:
     - `Number(v) < 6` against `v < 6`, where both convert by ToNumber;
-    - `g.opener` against `g.window.opener`, the same property of the same object.
+    - `g.opener` against `g.window.opener`, the same property of the same object;
+    - SCOWrapper making its two API objects in the other order, where no page object is touched between;
+    - its `LMSInitialize` given `version12APICP`, a copy of `version12APISCO` that shares its flag.
   - API_13.js's scenarios call each function with the arguments a SCO may pass: none, null, "", text, 0,
     false, String objects, an object with no `toString`, a `length` of "0" (which `!= 0` takes as 0), and
     an object whose `toString` and `Symbol.toPrimitive` differ. The driver answers with Java strings,
@@ -103,8 +130,9 @@ EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 1
   - A window with no opener throws at load and again at the call, on both sides. A window holding its own
     `API_1484_11` shows that the opener's API object is the one called.
 - **Next:**
-  - the `.htm` units, which need an element model built from the carried HTML and recording
-    stand-ins for the applets.
+  - the SCO test's other pages: the three data-entry pages (ADL_Data_UI.htm, CommentsFromLMS_UI.htm,
+    Objectives_UI.htm), Log.htm, and SCORTEInstructions.htm. These use forms and the log and driver
+    applets, so they need an element model of their forms and recording stand-ins for the applets.
 
 ### D3. A service worker puts one script tag into each page it delivers. FOR REVIEW
 
@@ -523,7 +551,8 @@ box cannot give: H8, open.
    browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
-   scripts (#75), API_13.js (#76).
+   scripts (#75), API_13.js (#76), the first four
+   pages (#77).
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)
