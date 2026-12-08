@@ -58,9 +58,12 @@
 // the original. License: third-party/xerces-j-2.1.0/LICENSE; see NOTICE.
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/xni/XNIException.java (Vineflower's text is the same).
 //
-// Split (translation-conventions.md section 2): the members the SAX parse runs (oracle/sax-touched.json),
-// XNIException(String) and getException(), with the field getException reads. Still to come, with a record of
-// the whole CP test: the (Exception) and (String, Exception) constructors.
+// @port java:org.apache.xerces.xni.XNIException
+//
+// Every member the slice reaches: the three constructors, getException() and the field. The SAX parse runs
+// only XNIException(String) and getException() (oracle/sax-touched.json); the (Exception) and (String,
+// Exception) constructors came early, with XMLParseException's toString(), whose branch for a null message
+// reads the exception they set (translation-conventions.md section 2, the members translated early).
 //
 // The class extends java.lang.RuntimeException, so it is a JavaException (runtime.ts) whose simple name the
 // runtime's exception tables know (superclass RuntimeException, package org.apache.xerces.xni), as
@@ -68,7 +71,7 @@
 // before the body runs, so the TypeScript constructor takes it, and the class name of the object being
 // built, so that a subclass's instance prints and is caught as that subclass.
 import { registerClass } from "../../../../java/classes.ts";
-import { JavaException } from "../../../../java/runtime.ts";
+import { deref, JavaException } from "../../../../java/runtime.ts";
 
 export class XNIException extends JavaException {
   static readonly $javaName: string = "org.apache.xerces.xni.XNIException";
@@ -88,6 +91,29 @@ export class XNIException extends JavaException {
   static new$S(string: string | null): XNIException {
     const o = new XNIException("XNIException", string);
     o.init$S(string);
+    return o;
+  }
+
+  // @port java:org.apache.xerces.xni.XNIException#<init>(Ljava/lang/Exception;)V
+  protected init$O(exception: JavaException | null): void {
+    // super(exception.getMessage()) ran in the constructor, through new$O.
+    this.fException = exception;
+  }
+  static new$O(exception: JavaException | null): XNIException {
+    // The argument to super(...) is evaluated first: a null exception is a NullPointerException there.
+    const o = new XNIException("XNIException", deref(exception).getMessage());
+    o.init$O(exception);
+    return o;
+  }
+
+  // @port java:org.apache.xerces.xni.XNIException#<init>(Ljava/lang/String;Ljava/lang/Exception;)V
+  protected init$SO(_string: string | null, exception: JavaException | null): void {
+    // super(string) ran in the constructor, through new$SO (or a subclass's new$).
+    this.fException = exception;
+  }
+  static new$SO(string: string | null, exception: JavaException | null): XNIException {
+    const o = new XNIException("XNIException", string);
+    o.init$SO(string, exception);
     return o;
   }
 

@@ -404,9 +404,12 @@ schema validation, comes last.
      XNIException and XMLParseException (#101): library exception classes (runtime.ts HIERARCHY and PACKAGE,
      held to the class files by `test/jdk-surface.test.ts`), split to the members the parse runs, with the
      XMLLocator and XMLResourceIdentifier interfaces they read through. The call oracle's `xmlLocator` double
-     gives a distinct value per getter, so each copied field is told apart. XMLParseException.toString(),
-     overridden in the original and not run by the parse, refuses with a plain Error until it is translated.
-     XMLErrorReporter follows in two steps: DefaultErrorHandler first, which reportError falls back to when no
+     gives a distinct value per getter, so each copied field is told apart. #102 makes both classes whole
+     (translation-conventions.md section 2, the members translated early): XMLParseException.toString(),
+     which the parse does not run but the harness needs to record a thrown one, and the constructors taking
+     an Exception, which its null-message branch reads; it keeps the original's doubled public id and the
+     missing null check of the three-argument constructor. The Xerces gate tests' example gap moved to
+     ListDatatypeValidator's StringTokenizer. XMLErrorReporter follows in two steps: DefaultErrorHandler first, which reportError falls back to when no
      handler is set and which writes to System.err, so the harness must capture System.err on both sides
      before it can compare what that class prints; then XMLErrorReporter itself;
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),

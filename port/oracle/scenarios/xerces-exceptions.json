@@ -72,6 +72,12 @@
     "args": []
    },
    {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
     "new": "org.apache.xerces.xni.parser.XMLParseException",
     "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
     "args": [
@@ -132,6 +138,12 @@
     "call": "e2",
     "method": "getException",
     "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
     "args": []
    },
    {
@@ -198,6 +210,12 @@
     "method": "getException",
     "desc": "()Ljava/lang/Exception;",
     "args": []
+   },
+   {
+    "call": "e3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
    }
   ]
  },
@@ -231,6 +249,443 @@
     "method": "getException",
     "desc": "()Ljava/lang/Exception;",
     "args": []
+   }
+  ]
+ },
+ {
+  "name": "XNIException: built from an exception",
+  "steps": [
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner message"
+    ],
+    "as": "inner"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "silent"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "inner"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "x3"
+     }
+    ],
+    "as": "wx3"
+   },
+   {
+    "call": "wx3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "x3e"
+   },
+   {
+    "same": [
+     "x3e",
+     "inner"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "silent"
+     }
+    ],
+    "as": "x4"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "x4"
+     }
+    ],
+    "as": "wx4"
+   },
+   {
+    "call": "wx4",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     null
+    ],
+    "as": "x5"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "outer",
+     {
+      "ref": "inner"
+     }
+    ],
+    "as": "x6"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "x6"
+     }
+    ],
+    "as": "wx6"
+   },
+   {
+    "call": "wx6",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x6",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "x6e"
+   },
+   {
+    "same": [
+     "x6e",
+     "inner"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "x7"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "x7"
+     }
+    ],
+    "as": "wx7"
+   },
+   {
+    "call": "wx7",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x7",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "x7e"
+   }
+  ]
+ },
+ {
+  "name": "XMLParseException: toString and the constructor with an exception",
+  "steps": [
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner message"
+    ],
+    "as": "inner"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "silent"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "own",
+     {
+      "ref": "inner"
+     }
+    ],
+    "as": "p1"
+   },
+   {
+    "get": "p1",
+    "field": "fPublicId"
+   },
+   {
+    "get": "p1",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "p1",
+    "field": "fExpandedSystemId"
+   },
+   {
+    "get": "p1",
+    "field": "fBaseSystemId"
+   },
+   {
+    "get": "p1",
+    "field": "fLineNumber"
+   },
+   {
+    "get": "p1",
+    "field": "fColumnNumber"
+   },
+   {
+    "call": "p1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "p1e"
+   },
+   {
+    "same": [
+     "p1e",
+     "inner"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "inner"
+     }
+    ],
+    "as": "p2"
+   },
+   {
+    "call": "p2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "silent"
+     }
+    ],
+    "as": "p3"
+   },
+   {
+    "call": "p3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     null
+    ],
+    "as": "p4"
+   },
+   {
+    "get": "p4",
+    "field": "fPublicId"
+   },
+   {
+    "get": "p4",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "p4",
+    "field": "fExpandedSystemId"
+   },
+   {
+    "get": "p4",
+    "field": "fBaseSystemId"
+   },
+   {
+    "get": "p4",
+    "field": "fLineNumber"
+   },
+   {
+    "get": "p4",
+    "field": "fColumnNumber"
+   },
+   {
+    "call": "p4",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "p5"
+   },
+   {
+    "call": "p5",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     null,
+     "x",
+     {
+      "ref": "inner"
+     }
+    ],
+    "as": "p6"
    }
   ]
  }

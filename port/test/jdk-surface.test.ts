@@ -300,31 +300,35 @@ test("the Xerces gate reads a member's JDK references from the jar as the slice 
   assert.equal(compared, 409);
 });
 
-test("the Xerces gate names what a class needs, member by member: XMLParseException's getMessage", () => {
+test("the Xerces gate names what a class needs, member by member: ListDatatypeValidator's StringTokenizer", () => {
   // The gate above passes on the members translated so far; this shows it names a gap in one not yet
-  // translated. XMLParseException.toString() calls Throwable.getMessage(), which no shim covers yet (the
-  // example was XMLMessageFormatter's MessageFormat until #100 shimmed it); getLineNumber() uses no JDK
-  // member at all.
-  const id = "java:org.apache.xerces.xni.parser.XMLParseException";
-  const getMessage = "java/lang/Throwable.getMessage:()Ljava/lang/String;";
-  assert.ok(xercesShimGaps([id]).includes(`${id}: ${getMessage}`));
-  assert.ok(xercesShimGaps([id], new Map([[id, ["toString()Ljava/lang/String;"]]])).includes(`${id}: ${getMessage}`));
-  assert.deepEqual(xercesShimGaps([id], new Map([[id, ["getLineNumber()I"]]])), []);
+  // translated. ListDatatypeValidator.validate() builds a java.util.StringTokenizer, which no shim covers
+  // (step 6, the datatypes); its constructor uses only Object's, which one does. The example was
+  // XMLMessageFormatter's MessageFormat until #100 shimmed it, then XMLParseException's
+  // Throwable.getMessage until #102 did.
+  const id = "java:org.apache.xerces.impl.dv.dtd.ListDatatypeValidator";
+  const tokenizer = "java/util/StringTokenizer.<init>:(Ljava/lang/String;)V";
+  const validate = "validate(Ljava/lang/String;Lorg/apache/xerces/impl/dv/ValidationContext;)V";
+  const init = "<init>(Lorg/apache/xerces/impl/dv/DatatypeValidator;)V";
+  assert.ok(!(tokenizer in shims));
+  assert.ok(xercesShimGaps([id]).includes(`${id}: ${tokenizer}`));
+  assert.ok(xercesShimGaps([id], new Map([[id, [validate]]])).includes(`${id}: ${tokenizer}`));
+  assert.deepEqual(xercesShimGaps([id], new Map([[id, [init]]])), []);
 });
 
 test("a member tag on a Xerces member brings it under the gate", () => {
   // End to end, as a translated file would: the ledger accepts the tag (the slice's units are in it), and
   // the gate then holds that member, and only it, to its JDK references.
-  const id = "java:org.apache.xerces.xni.parser.XMLParseException";
-  const toString = "toString()Ljava/lang/String;";
+  const id = "java:org.apache.xerces.impl.dv.dtd.ListDatatypeValidator";
+  const validate = "validate(Ljava/lang/String;Lorg/apache/xerces/impl/dv/ValidationContext;)V";
   const dir = mkdtempSync(join(tmpdir(), "xerces-gate-"));
   try {
     const f = join(dir, "x.ts");
-    writeFileSync(f, `// @port ${id}#${toString}\n`);
+    writeFileSync(f, `// @port ${id}#${validate}\n`);
     const tagged = xercesTagged([f]);
-    assert.deepEqual([...tagged], [[id, [toString]]]);
-    assert.ok(xercesShimGaps([...tagged.keys()], tagged).includes(`${id}: java/lang/Throwable.getMessage:()Ljava/lang/String;`));
-    writeFileSync(f, `// @port ${id}#getLineNumber()I\n`);
+    assert.deepEqual([...tagged], [[id, [validate]]]);
+    assert.ok(xercesShimGaps([...tagged.keys()], tagged).includes(`${id}: java/util/StringTokenizer.<init>:(Ljava/lang/String;)V`));
+    writeFileSync(f, `// @port ${id}#<init>(Lorg/apache/xerces/impl/dv/DatatypeValidator;)V\n`);
     const ctor = xercesTagged([f]);
     assert.deepEqual(xercesShimGaps([...ctor.keys()], ctor), []);
   } finally {
