@@ -1,0 +1,2477 @@
+[
+ {
+  "name": "at the root",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r0"
+   },
+   {
+    "call": "r0",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r0",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a zip file",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "course.zip"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r1"
+   },
+   {
+    "call": "r1",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r1",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a ZIP file in upper case",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "COURSE.ZIP"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r2"
+   },
+   {
+    "call": "r2",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r2",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a .zip inside the name",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.zip.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r3"
+   },
+   {
+    "call": "r3",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "another file name",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "other.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r4"
+   },
+   {
+    "call": "r4",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r4",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a file name in another case",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "IMSMANIFEST.XML"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r5"
+   },
+   {
+    "call": "r5",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r5",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "no manifest",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\empty\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r6"
+   },
+   {
+    "call": "r6",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "no manifest, another file name",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\empty\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "other.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r7"
+   },
+   {
+    "call": "r7",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r7",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a missing folder",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\nope\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r8"
+   },
+   {
+    "call": "r8",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r8",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "no trailing separator",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r9"
+   },
+   {
+    "call": "r9",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r9",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r9",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r9",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r9",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r9",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "slashes",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}/pkg/"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r10"
+   },
+   {
+    "call": "r10",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r10",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r10",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r10",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r10",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r10",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the manifest's name in upper case",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\upper\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r11"
+   },
+   {
+    "call": "r11",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r11",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r11",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r11",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r11",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r11",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "an escaped space",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\p%20kg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r12"
+   },
+   {
+    "call": "r12",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r12",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r12",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r12",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r12",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r12",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a space not escaped",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\p kg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r13"
+   },
+   {
+    "call": "r13",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r13",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r13",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r13",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r13",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r13",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "an escape decode cannot read",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\a%zz\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r14"
+   },
+   {
+    "call": "r14",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r14",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r14",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r14",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r14",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r14",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "an escape decode cannot read, another file name",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\a%zz\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "other.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r15"
+   },
+   {
+    "call": "r15",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r15",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r15",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r15",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r15",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r15",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a '%' before the manifest's name",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\%"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r16"
+   },
+   {
+    "call": "r16",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r16",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r16",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r16",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r16",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r16",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "check twice",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "other.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r17"
+   },
+   {
+    "call": "r17",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r17",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r17",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r17",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r17",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r17",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r18"
+   },
+   {
+    "call": "r18",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r18",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r18",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r18",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r18",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r18",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "check twice, no manifest",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\empty\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r19"
+   },
+   {
+    "call": "r19",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r19",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r19",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r19",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r19",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r19",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r20"
+   },
+   {
+    "call": "r20",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r20",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r20",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r20",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r20",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r20",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the manifest appears between checks",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\empty\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r21"
+   },
+   {
+    "call": "r21",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r21",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r21",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r21",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r21",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r21",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "outputStreamWriter": "${FILES}\\empty\\imsmanifest.xml",
+    "as": "w"
+   },
+   {
+    "closeWriter": "w"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r22"
+   },
+   {
+    "call": "r22",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r22",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r22",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r22",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r22",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r22",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a caller marks the result skipped between checks",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r23"
+   },
+   {
+    "call": "r23",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r23",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r23",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r23",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r23",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r23",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r23",
+    "method": "setCheckerSkipped",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r23",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r24"
+   },
+   {
+    "call": "r24",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r24",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r24",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r24",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r24",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r24",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "no root folder",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r25"
+   },
+   {
+    "call": "r25",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r25",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r25",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r25",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r25",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r25",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "no file name",
+  "osName": "Windows 7",
+  "files": true,
+  "seed": {
+   "pkg/imsmanifest.xml": "<manifest/>",
+   "upper/IMSMANIFEST.XML": "<manifest/>",
+   "p kg/imsmanifest.xml": "<manifest/>",
+   "empty/": null
+  },
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\pkg\\"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": [],
+    "as": "r26"
+   },
+   {
+    "call": "r26",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r26",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r26",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r26",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r26",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r26",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,487 @@
+{
+  "plants": [
+    {
+      "name": "encode: a null string read as \"\"",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    const string3 = deref(string);",
+      "to": "    const string3 = string ?? \"\";"
+    },
+    {
+      "name": "encode: a null encoding read as UTF-16",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    const string4 = deref(string2);",
+      "to": "    const string4 = string2 ?? \"UTF-16\";"
+    },
+    {
+      "name": "encode: char 127 escaped",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      string5 = c > 127 ?",
+      "to": "      string5 = c >= 127 ?"
+    },
+    {
+      "name": "encode: nothing escaped",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      string5 = c > 127 ?",
+      "to": "      string5 = false ?"
+    },
+    {
+      "name": "encode: hex padded to four digits",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string5 + \"%\" + javaIntegerToString(c, 16)",
+      "to": "string5 + \"%\" + javaIntegerToString(c, 16).padStart(4, \"0\")"
+    },
+    {
+      "name": "encode: hex in upper case",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string5 + \"%\" + javaIntegerToString(c, 16)",
+      "to": "string5 + \"%\" + javaIntegerToString(c, 16).toUpperCase()"
+    },
+    {
+      "name": "encode: no '%'",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string5 + \"%\" + javaIntegerToString(c, 16)",
+      "to": "string5 + javaIntegerToString(c, 16)"
+    },
+    {
+      "name": "encode: the char kept after its escape",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string5 + \"%\" + javaIntegerToString(c, 16) : string5 + c2;",
+      "to": "string5 + \"%\" + javaIntegerToString(c, 16) + c2 : string5 + c2;"
+    },
+    {
+      "name": "encode: no round trip",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      const byArray = javaGetBytes(string5, string4);\n      const string6 = javaNewString(byArray, string4);\n      string5 = string6;",
+      "to": "      void string4;"
+    },
+    {
+      "name": "encode: an unknown encoding gives the escaped string",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      caught($e, \"UnsupportedEncodingException\");\n      return string;",
+      "to": "      caught($e, \"UnsupportedEncodingException\");\n      return string5;"
+    },
+    {
+      "name": "decode: a null encoding read as UTF-16",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    const string9 = deref(string2);",
+      "to": "    const string9 = string2 ?? \"UTF-16\";"
+    },
+    {
+      "name": "decode: a leading '%' not looked for",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    if (n > -1) {",
+      "to": "    if (n > 0) {"
+    },
+    {
+      "name": "decode: nothing decoded",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    if (n > -1) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "decode: the text after the escape from its second digit",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string5 = javaSubstring(string8, i + 3, string8.length);",
+      "to": "string5 = javaSubstring(string8, i + 2, string8.length);"
+    },
+    {
+      "name": "decode: one hex digit read",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string3 = javaSubstring(string8, i + 1, i + 3);",
+      "to": "string3 = javaSubstring(string8, i + 1, i + 2);"
+    },
+    {
+      "name": "decode: the text before the escape kept with its '%'",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "string4 = javaSubstring(string8, 0, i);",
+      "to": "string4 = javaSubstring(string8, 0, i + 1);"
+    },
+    {
+      "name": "decode: decimal, not hex",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "const n3 = parseJavaIntRadix(string3, 16);",
+      "to": "const n3 = parseJavaIntRadix(string3, 10);"
+    },
+    {
+      "name": "decode: a bad escape thrown, not null",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "          caught($e, \"NumberFormatException\");\n          return null;",
+      "to": "          throw $e;"
+    },
+    {
+      "name": "decode: a bad escape kept as it is",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "          caught($e, \"NumberFormatException\");\n          return null;",
+      "to": "          caught($e, \"NumberFormatException\");\n          string6 = \"%\" + string3;"
+    },
+    {
+      "name": "decode: a decoded '%' decoded again",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "        n2 -= 2;\n      }",
+      "to": "        n2 -= 2;\n        i--;\n      }"
+    },
+    {
+      "name": "decode: the length not shortened",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "        n2 -= 2;\n      }",
+      "to": "      }"
+    },
+    {
+      "name": "decode: no round trip",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      const byArray = javaGetBytes(string8, string9);\n      string8 = javaNewString(byArray, string9);",
+      "to": "      void string9;"
+    },
+    {
+      "name": "decode: an unknown encoding gives the decoded string",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      caught($e, \"UnsupportedEncodingException\");\n      return null;",
+      "to": "      caught($e, \"UnsupportedEncodingException\");\n      return string8;"
+    },
+    {
+      "name": "escape: the count not reset",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    this.mBeyondRoot = 0;\n    const linkedList",
+      "to": "    const linkedList"
+    },
+    {
+      "name": "escape: the count reset after the path is read",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    this.mBeyondRoot = 0;\n    const linkedList = JavaLinkedList.new$() as JavaLinkedList<string>;\n    string = javaReplaceChar(deref(string), JavaFile.separatorChar, \"/\");",
+      "to": "    const linkedList = JavaLinkedList.new$() as JavaLinkedList<string>;\n    string = javaReplaceChar(deref(string), JavaFile.separatorChar, \"/\");\n    this.mBeyondRoot = 0;"
+    },
+    {
+      "name": "escape: backslashes kept",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceChar(deref(string), JavaFile.separatorChar, \"/\");",
+      "to": "    string = deref(string);"
+    },
+    {
+      "name": "escape: no names",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      linkedList.add(at(stringArray, n));",
+      "to": "      void at(stringArray, n);"
+    },
+    {
+      "name": "escape: '..' never seen",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      if (!(deref(linkedList.get(n)) === \"..\")) continue;",
+      "to": "      if (true) continue;"
+    },
+    {
+      "name": "escape: '.' taken for '..'",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      if (!(deref(linkedList.get(n)) === \"..\")) continue;",
+      "to": "      if (!(deref(linkedList.get(n)) === \"..\" || deref(linkedList.get(n)) === \".\")) continue;"
+    },
+    {
+      "name": "escape: the name before '..' kept",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "        linkedList.remove(n - 1);\n",
+      "to": ""
+    },
+    {
+      "name": "escape: one step back, not two",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "        n -= 2;",
+      "to": "        n -= 1;"
+    },
+    {
+      "name": "escape: '..' at the start not counted",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      ++this.mBeyondRoot;\n",
+      "to": ""
+    },
+    {
+      "name": "escape: no step back at the start",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      ++this.mBeyondRoot;\n      --n;",
+      "to": "      ++this.mBeyondRoot;"
+    },
+    {
+      "name": "escape: past the root folded anyway",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    if (this.mBeyondRoot > 0) {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "escape: past the root gives \"\"",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    if (this.mBeyondRoot > 0) {\n      return string;",
+      "to": "    if (this.mBeyondRoot > 0) {\n      return \"\";"
+    },
+    {
+      "name": "escape: no '/' between names",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "        string2 = string2 + \"/\";",
+      "to": "        string2 = string2 + \"\";"
+    },
+    {
+      "name": "escape: a '/' before the first name",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      if (n2 > 0) {",
+      "to": "      if (n2 >= 0) {"
+    },
+    {
+      "name": "escape: the names in reverse",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      string2 = string2 + string3;",
+      "to": "      string2 = n2 > 0 ? string3 + \"/\" + string2.slice(0, -1) : string3;"
+    },
+    {
+      "name": "wasRootExceeded: always 0",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    return this.mBeyondRoot;",
+      "to": "    return 0;"
+    },
+    {
+      "name": "isURL: null not let through",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    if (string !== null) {",
+      "to": "    if (string !== undefined) {"
+    },
+    {
+      "name": "isURL: \"http:\" needs a sixth char",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "(string.length > 4 && javaSubstring(string, 0, 5) === \"http:\")",
+      "to": "(string.length > 5 && javaSubstring(string, 0, 5) === \"http:\")"
+    },
+    {
+      "name": "isURL: http not accepted",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "javaSubstring(string, 0, 5) === \"http:\")",
+      "to": "javaSubstring(string, 0, 5) === \"http;\")"
+    },
+    {
+      "name": "isURL: \"https:\" needs a seventh char",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "(string.length > 5 && javaSubstring(string, 0, 6) === \"https:\")",
+      "to": "(string.length > 6 && javaSubstring(string, 0, 6) === \"https:\")"
+    },
+    {
+      "name": "isURL: https not accepted",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "javaSubstring(string, 0, 6) === \"https:\")",
+      "to": "javaSubstring(string, 0, 6) === \"https;\")"
+    },
+    {
+      "name": "isURL: \"ftp:\" needs a fifth char",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "(string.length > 3 && javaSubstring(string, 0, 4) === \"ftp:\")",
+      "to": "(string.length > 4 && javaSubstring(string, 0, 4) === \"ftp:\")"
+    },
+    {
+      "name": "isURL: ftp not accepted",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "javaSubstring(string, 0, 4) === \"ftp:\")",
+      "to": "javaSubstring(string, 0, 4) === \"ftp;\")"
+    },
+    {
+      "name": "isURL: \"ftps:\" needs a sixth char",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "(string.length > 4 && javaSubstring(string, 0, 5) === \"ftps:\")",
+      "to": "(string.length > 5 && javaSubstring(string, 0, 5) === \"ftps:\")"
+    },
+    {
+      "name": "isURL: ftps not accepted",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "javaSubstring(string, 0, 5) === \"ftps:\")",
+      "to": "javaSubstring(string, 0, 5) === \"ftps;\")"
+    },
+    {
+      "name": "isURL: null is a URL",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    }\n    return false;\n  }\n\n  // @port java:org.adl.validator.util.processor.URIHandler#containsSpecialCharacters",
+      "to": "    }\n    return true;\n  }\n\n  // @port java:org.adl.validator.util.processor.URIHandler#containsSpecialCharacters"
+    },
+    {
+      "name": "special: '{' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"{\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "special: '}' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"}\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "special: '^' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"^\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "special: '%' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"%\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "special: '&' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"&\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "special: '`' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"`\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "special: '#' not special",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "deref(string).indexOf(\"#\") !== -1",
+      "to": "deref(string).indexOf(\"~\") !== -1"
+    },
+    {
+      "name": "escapeSpecial: '%25' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"%\", \"%25\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%7B' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"[{]\", \"%7B\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%7D' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"[}]\", \"%7D\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%5E' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"\\\\^\", \"%5E\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%26' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"&\", \"%26\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%60' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"`\", \"%60\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%23' not written",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"#\", \"%23\");\n",
+      "to": ""
+    },
+    {
+      "name": "escapeSpecial: '%' escaped last",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"%\", \"%25\");\n    string = javaReplaceAll(string, \"[{]\", \"%7B\");",
+      "to": "    string = javaReplaceAll(string, \"[{]\", \"%7B\");\n    string = javaReplaceAll(string, \"%\", \"%25\");"
+    },
+    {
+      "name": "whitespace: null not let through",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    if (string === null) {\n      return string;\n    }\n    let string2",
+      "to": "    let string2"
+    },
+    {
+      "name": "whitespace: \"%20\" kept",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    let string2 = javaReplaceAll(string, \"%20\", \" \");",
+      "to": "    let string2 = deref(string);"
+    },
+    {
+      "name": "whitespace: not trimmed",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string2 = javaTrim(string2);\n",
+      "to": ""
+    },
+    {
+      "name": "whitespace: JavaScript's trim",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string2 = javaTrim(string2);",
+      "to": "    string2 = string2.trim();"
+    },
+    {
+      "name": "whitespace: one pass of double spaces",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    while (string2.indexOf(\"  \") !== -1) {",
+      "to": "    if (string2.indexOf(\"  \") !== -1) {"
+    },
+    {
+      "name": "extension: backslashes kept",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    string = javaReplaceAll(string, \"\\\\\\\\\", \"/\");",
+      "to": "    string = deref(string);"
+    },
+    {
+      "name": "extension: the first name, not the last",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "at(javaSplit(string, \"/\"), javaSplit(string, \"/\").length - 1)",
+      "to": "at(javaSplit(string, \"/\"), 0)"
+    },
+    {
+      "name": "extension: the whole path when it has a '/'",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    const string2 = string.indexOf(\"/\") !== -1 ?",
+      "to": "    const string2 = false ?"
+    },
+    {
+      "name": "extension: from the first '.'",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "javaSubstring(string2, string2.lastIndexOf(\".\") + 1, string2.length)",
+      "to": "javaSubstring(string2, string2.indexOf(\".\") + 1, string2.length)"
+    },
+    {
+      "name": "extension: the '.' kept in it",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "javaSubstring(string2, string2.lastIndexOf(\".\") + 1, string2.length)",
+      "to": "javaSubstring(string2, string2.lastIndexOf(\".\"), string2.length)"
+    },
+    {
+      "name": "extension: no '.' gives the name",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    const string3 = string2.indexOf(\".\") === -1 ? \"\" :",
+      "to": "    const string3 = string2.indexOf(\".\") === -1 ? string2 :"
+    },
+    {
+      "name": "extension: the answer inverted",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "    return !(string3 === \"\");",
+      "to": "    return string3 === \"\";"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "decode: a null string read as \"\"",
+      "reason": "The Java's own first read of the string is new String(string), which throws NullPointerException on null; the next statement, deref(string).indexOf(\"%\") (string.indexOf in the Java), throws the same exception before string8 is read, so a null string fails with NullPointerException either way. Planted and run against test/uri-handler.test.ts: missed (decode(null, \"UTF-16\") still throws)."
+    },
+    {
+      "name": "decode: hex not lower-cased",
+      "reason": "The two chars go only to parseJavaIntRadix(string3, 16), which takes upper- and lower-case hex digits alike (Character.digit), and string3 is not read again. Planted and run: missed, while \"%E9\" and \"%7e%7E\" in the golden give the same chars as their lower-case forms."
+    },
+    {
+      "name": "decode: the char not masked",
+      "reason": "n3 comes from two chars parsed as hex, so it lies between -15 (\"-f\") and 255, and String.fromCharCode already takes its argument modulo 2^16 (ToUint16), as the Java's (char) cast does: fromCharCode(-1) is U+FFFF, as \"%-1\" records. Planted and run: missed."
+    },
+    {
+      "name": "special: a null string not dereferenced",
+      "reason": "With (string ?? \"\"), a null gives -1 for \"{\" and the || goes on to deref(string).indexOf(\"}\"), which throws the same NullPointerException the Java's string.indexOf(\"{\") does. Planted and run: missed (containsSpecialCharacters(null) still throws)."
+    }
+  ],
+  "hangs": [
+    {
+      "name": "escape: '..' itself kept",
+      "file": "src/org/adl/validator/util/processor/URIHandler.ts",
+      "from": "      if (!(deref(linkedList.get(n)) === \"..\")) continue;\n      linkedList.remove(n);",
+      "to": "      if (!(deref(linkedList.get(n)) === \"..\")) continue;",
+      "observed": "Caught by never finishing: with the '..' left in the list, escapeDirectories(\"a/..\") removes \"a\", steps back onto the '..' at index 0 and counts it past the root again and again; the replay of uri-handler ran for three hours until its test process was killed (phase1/uri-applet)."
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export class JavaLinkedList<T> {
   }
 
   private items: T[] = [];
-  /** AbstractList.modCount: linkLast (add) and unlinkFirst (removeFirst) each count a structural change. */
+  /** AbstractList.modCount: linkLast (add), unlinkFirst (removeFirst) and unlink (remove(int)) each count a structural change. */
   private modCount = 0;
 
   /** add(E): appends (linkLast, which counts the change); always true. */
@@ -42,6 +42,17 @@ export class JavaLinkedList<T> {
     return this.items[index];
   }
   /**
+   * remove(int): checkElementIndex as get does (a failed remove changes nothing), then unlink, which counts a
+   * structural change; the elements after it move down one. Returns the element removed. URIHandler's
+   * escapeDirectories drops ".." and the name before it by it.
+   */
+  remove(index: number): T {
+    const size = this.items.length;
+    if (index < 0 || index >= size) throwJava("IndexOutOfBoundsException", `Index: ${index}, Size: ${size}`);
+    this.modCount++;
+    return this.items.splice(index, 1)[0];
+  }
+  /**
    * AbstractCollection.toString(): "[" and each element's String.valueOf, ", " between, "]"; the list itself
    * as an element is "(this Collection)". The oracle records ADLMessageCollection's queue by it.
    */
@@ -56,8 +67,9 @@ export class JavaLinkedList<T> {
   /**
    * iterator(): AbstractSequentialList.iterator() is listIterator(0), a LinkedList.ListItr. hasNext() is
    * nextIndex < size(); next() checks the list's modCount first (ConcurrentModificationException), then
-   * hasNext() (NoSuchElementException, no message). With every structural change refused first, reading by
-   * index gives the nodes ListItr walks. Activity.getCommandsKey hands it out.
+   * hasNext() (NoSuchElementException, no message). Every structural change (add, removeFirst, remove(int))
+   * bumps modCount, and next() checks it before reading, so an iterator never reads by index across a
+   * change: reading by index gives the nodes ListItr walks. Activity.getCommandsKey hands it out.
    */
   iterator(): JavaIterator<T> {
     const list = this;

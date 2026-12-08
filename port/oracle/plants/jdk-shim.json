@@ -1635,20 +1635,20 @@
     {
       "name": "LinkedList.get: a negative index read",
       "file": "src/java/collections.ts",
-      "from": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);",
-      "to": "    if (index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);"
+      "from": "  get(index: number): T {\n    const size = this.items.length;\n    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);",
+      "to": "  get(index: number): T {\n    const size = this.items.length;\n    if (index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);"
     },
     {
       "name": "LinkedList.get: a negative index fails as ArrayList's does",
       "file": "src/java/collections.ts",
-      "from": "    if (index < 0 || index >= size) throwJava(",
-      "to": "    if (index < 0) throwJava(\"ArrayIndexOutOfBoundsException\", String(index));\n    if (index >= size) throwJava("
+      "from": "  get(index: number): T {\n    const size = this.items.length;\n    if (index < 0 || index >= size) throwJava(",
+      "to": "  get(index: number): T {\n    const size = this.items.length;\n    if (index < 0) throwJava(\"ArrayIndexOutOfBoundsException\", String(index));\n    if (index >= size) throwJava("
     },
     {
       "name": "LinkedList.get: the last index refused",
       "file": "src/java/collections.ts",
-      "from": "    if (index < 0 || index >= size) throwJava(",
-      "to": "    if (index < 0 || index >= size - 1) throwJava("
+      "from": "  get(index: number): T {\n    const size = this.items.length;\n    if (index < 0 || index >= size) throwJava(",
+      "to": "  get(index: number): T {\n    const size = this.items.length;\n    if (index < 0 || index >= size - 1) throwJava("
     },
     {
       "name": "LinkedList.get: counts as a change",
@@ -1811,6 +1811,54 @@
       "file": "src/java/collections.ts",
       "from": "      this.valued.push({ key: k, hash: javaObjectHashCode(k as object), value: v });\n      this.modCount++;\n      this.layout.added(k, this.size());",
       "to": "      this.valued.push({ key: k, hash: javaObjectHashCode(k as object), value: v });\n      this.modCount++;"
+    },
+    {
+      "name": "replace(char, char): the first only",
+      "file": "src/java/runtime.ts",
+      "from": "  return s.split(oldChar).join(newChar);",
+      "to": "  return s.replace(oldChar, newChar);"
+    },
+    {
+      "name": "replace(char, char): a regex",
+      "file": "src/java/runtime.ts",
+      "from": "  return s.split(oldChar).join(newChar);",
+      "to": "  return s.replace(new RegExp(oldChar.replace(/[\\\\^$.*+?()[\\]{}|]/g, \"\\\\$&\"), \"gu\"), newChar);"
+    },
+    {
+      "name": "LinkedList.remove: size accepted",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    this.modCount++;",
+      "to": "    if (index < 0 || index > size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    this.modCount++;"
+    },
+    {
+      "name": "LinkedList.remove: a negative index accepted",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    this.modCount++;",
+      "to": "    if (index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    this.modCount++;"
+    },
+    {
+      "name": "LinkedList.remove: ArrayList's message",
+      "file": "src/java/collections.ts",
+      "from": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index: ${index}, Size: ${size}`);\n    this.modCount++;",
+      "to": "    if (index < 0 || index >= size) throwJava(\"IndexOutOfBoundsException\", `Index ${index} out of bounds for length ${size}`);\n    this.modCount++;"
+    },
+    {
+      "name": "LinkedList.remove: not a change",
+      "file": "src/java/collections.ts",
+      "from": "    this.modCount++;\n    return this.items.splice(index, 1)[0];",
+      "to": "    return this.items.splice(index, 1)[0];"
+    },
+    {
+      "name": "LinkedList.remove: a failed remove is a change",
+      "file": "src/java/collections.ts",
+      "from": "  remove(index: number): T {\n    const size = this.items.length;",
+      "to": "  remove(index: number): T {\n    this.modCount++;\n    const size = this.items.length;"
+    },
+    {
+      "name": "LinkedList.remove: returns the next element",
+      "file": "src/java/collections.ts",
+      "from": "    return this.items.splice(index, 1)[0];",
+      "to": "    this.items.splice(index, 1);\n    return this.items[index];"
     }
   ],
   "equivalent": [

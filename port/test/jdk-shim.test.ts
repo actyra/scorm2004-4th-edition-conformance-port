@@ -20,7 +20,7 @@ import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqual
 import { javaGetBytes, javaNewString } from "../src/java/charset.ts";
 import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
 import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
-import { javaDigitRadix, javaIntegerToString, javaObjectArrayStringValueOf, parseJavaIntRadix } from "../src/java/runtime.ts";
+import { javaDigitRadix, javaIntegerToString, javaObjectArrayStringValueOf, javaReplaceChar, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { JavaDate, setHostClock } from "../src/java/Date.ts";
 import { JavaSimpleDateFormat } from "../src/java/SimpleDateFormat.ts";
 import { JavaTimeZone, setHostZone } from "../src/java/TimeZone.ts";
@@ -228,6 +228,7 @@ function run(c: JdkCase): unknown {
     case "split": return javaSplit(c.s, c.re, c.limit ?? 0);
     case "replaceAll": return javaReplaceAll(c.s, c.re, c.rep);
     case "replaceFirst": return javaReplaceFirst(c.s, c.re, c.rep);
+    case "replaceChar": return javaReplaceChar(deref(c.s), c.from, c.to);
     case "matches": return javaMatches(c.re, c.s);
     case "hashtable": {
       const h = c.cap === undefined ? new JavaHashtable<string | number, string>() : new JavaHashtable<string | number, string>(c.cap);
@@ -380,6 +381,11 @@ function run(c: JdkCase): unknown {
             case "get": {
               // As the oracle records (js): an object, here the list itself, by its text.
               const g: unknown = ll.get(Number.parseInt(a as string, 10));
+              r = g !== null && typeof g === "object" ? String(g) : g;
+              break;
+            }
+            case "remove": {
+              const g: unknown = ll.remove(Number.parseInt(a as string, 10));
               r = g !== null && typeof g === "object" ? String(g) : g;
               break;
             }
