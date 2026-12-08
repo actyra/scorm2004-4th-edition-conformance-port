@@ -268,7 +268,7 @@ writeFileSync(join(site, "case-copies.txt"), copies.map(([p, f]) => `${p} <- ${f
 writeFileSync(join(site, ".nojekyll"), "");
 // Every served path in exact case (what the Pages artifact holds on Linux), for web/verify/site-e2e.ts: on a
 // case-blind disk two spellings are one directory entry, so the listing cannot be read back from the disk.
-const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "port/sco-folders.js"].sort();
+const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "port/sco-folders.js", "port/log-view.js"].sort();
 writeFileSync(join(site, "files.txt"), served.join("\n") + "\n");
 
 if (problems.length) {

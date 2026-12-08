@@ -26,6 +26,17 @@
   }
   const sw = self as unknown as WorkerScope;
 
+  /**
+   * The log view (web/log-view, built as port/log-view.js): current browsers have no XSLT, so a log file of the
+   * disk is answered with the HTML its stylesheet makes, as IE showed it. Loaded when the worker starts.
+   */
+  interface LogViewScope {
+    importScripts(...urls: string[]): void;
+    __scorm2004PortLogView?: { renderLog(bytes: Uint8Array, sitePath: string, read: (sitePath: string) => Promise<Uint8Array | null>): Promise<string | null> };
+  }
+  const logScope = self as unknown as LogViewScope;
+  logScope.importScripts("port/log-view.js");
+
   sw.addEventListener("install", (e) => e.waitUntil(sw.skipWaiting()));
   sw.addEventListener("activate", (e) => e.waitUntil(sw.clients.claim()));
 
@@ -153,6 +164,11 @@
           const bytes = await fromDisk(sitePath);
           if (bytes === null) return new Response("Not on the disk", { status: 404, headers: { "content-type": "text/plain" } });
           const ext = /\.([A-Za-z0-9]+)$/.exec(sitePath)?.[1].toLowerCase() ?? "";
+          if (ext === "xml") {
+            // A log with its stylesheet beside it (util/), as the log view renders it; otherwise the file as it is.
+            const html = await logScope.__scorm2004PortLogView?.renderLog(bytes, sitePath, fromDisk);
+            if (typeof html === "string") return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+          }
           return new Response(bytes as BodyInit, { status: 200, headers: { "content-type": TYPES[ext] ?? "application/octet-stream" } });
         })(),
       );

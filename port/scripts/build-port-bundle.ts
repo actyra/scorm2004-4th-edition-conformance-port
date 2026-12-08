@@ -8,6 +8,8 @@
  *   port/host.js  web/host/page.ts, the script the worker puts in each of ADL's pages
  *   port/sco-folders.js  web/sco-folders.ts and what it imports, bundled the same way: the script of the
  *                 port's own SCO folders page (site/sco-folders.html, D9); it calls start(document)
+ *   port/log-view.js  web/log-view/index.ts and what it imports, bundled the same way: the log view, which
+ *                 the service worker loads with importScripts; it sets self.__scorm2004PortLogView
  *   sw.js         web/sw.ts, the service worker
  *
  * TypeScript emits CommonJS (tsconfig.web.json): an import becomes `const x_1 = require("./x.js")` and each use
@@ -30,6 +32,7 @@ const port = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EMIT = join(port, ".build", "web-emit");
 const ENTRY = "web/host/jvm.js";
 const FOLDERS_ENTRY = "web/sco-folders.js";
+const LOG_VIEW_ENTRY = "web/log-view/index.js";
 
 const toPosix = (p: string): string => p.split(sep).join("/");
 function walk(dir: string): string[] {
@@ -172,6 +175,8 @@ ${footer}
   mkdirSync(join(site, "port"), { recursive: true });
   writeFileSync(join(site, "port", "jvm.js"), bundle);
   writeFileSync(join(site, "port", "sco-folders.js"), folders.code);
+  const logView = bundleOf(LOG_VIEW_ENTRY, "The port's log view", `self.__scorm2004PortLogView = load(${JSON.stringify(LOG_VIEW_ENTRY)});`);
+  writeFileSync(join(site, "port", "log-view.js"), logView.code);
   const script = (id: string): string => {
     const js = modules.get(id);
     if (js === undefined) throw new Error(`build-port-bundle: ${id} was not emitted`);
