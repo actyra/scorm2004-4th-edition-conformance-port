@@ -1,0 +1,340 @@
+{
+ "format": 1,
+ "generator": "scripts/sax-jdk.ts (oracle/sax-loaded.json, ledger/xerces-slice.json, ledger/jdk-shims.json)",
+ "classes": 115,
+ "referenced": 176,
+ "missing": {
+  "java/io/EOFException.<init>:()V": [
+   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
+  ],
+  "java/io/InputStream.read:()I": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/io/InputStream.reset:()V": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/io/InputStream.skip:(J)J": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;Ljava/lang/String;)V": [
+   "org.apache.xerces.impl.XMLEntityManager",
+   "org.apache.xerces.util.ObjectFactory"
+  ],
+  "java/io/Reader.close:()V": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/io/Reader.read:([CII)I": [
+   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
+  ],
+  "java/io/StringReader.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/lang/Boolean.FALSE:Ljava/lang/Boolean;": [
+   "org.apache.xerces.util.ParserConfigurationSettings"
+  ],
+  "java/lang/Boolean.TRUE:Ljava/lang/Boolean;": [
+   "org.apache.xerces.util.ParserConfigurationSettings"
+  ],
+  "java/lang/ClassLoader.loadClass:(Ljava/lang/String;)Ljava/lang/Class;": [
+   "org.apache.xerces.util.ObjectFactory"
+  ],
+  "java/lang/Integer.toHexString:(I)Ljava/lang/String;": [
+   "org.apache.xerces.impl.XMLDTDScannerImpl",
+   "org.apache.xerces.impl.XMLScanner"
+  ],
+  "java/lang/NoClassDefFoundError.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.util.ObjectFactory"
+  ],
+  "java/lang/RuntimeException.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.impl.dtd.DTDGrammar",
+   "org.apache.xerces.impl.dtd.XMLDTDValidator",
+   "org.apache.xerces.xni.XNIException"
+  ],
+  "java/lang/String.<init>:([C)V": [
+   "org.apache.xerces.util.SymbolTable$Entry"
+  ],
+  "java/lang/String.<init>:([CII)V": [
+   "org.apache.xerces.xni.XMLString"
+  ],
+  "java/lang/String.getChars:(II[CI)V": [
+   "org.apache.xerces.impl.dtd.XMLDTDValidator",
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.SymbolTable$Entry",
+   "org.apache.xerces.util.XMLStringBuffer"
+  ],
+  "java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;": [
+   "org.apache.xerces.impl.XMLEntityManager",
+   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
+  ],
+  "java/lang/StringBuffer.charAt:(I)C": [
+   "org.apache.xerces.impl.dtd.XMLDTDValidator"
+  ],
+  "java/lang/StringBuffer.setLength:(I)V": [
+   "org.apache.xerces.impl.dtd.XMLDTDValidator"
+  ],
+  "java/lang/System.err:Ljava/io/PrintStream;": [
+   "org.apache.xerces.impl.dtd.DTDGrammar",
+   "org.apache.xerces.impl.dtd.XMLDTDValidator"
+  ],
+  "java/lang/Throwable.getMessage:()Ljava/lang/String;": [
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.ErrorHandlerWrapper",
+   "org.apache.xerces.util.ObjectFactory",
+   "org.apache.xerces.xni.XNIException",
+   "org.apache.xerces.xni.parser.XMLParseException"
+  ],
+  "java/lang/Throwable.printStackTrace:(Ljava/io/PrintStream;)V": [
+   "org.apache.xerces.impl.dtd.XMLDTDValidator"
+  ],
+  "java/net/URL.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/net/URL.openStream:()Ljava/io/InputStream;": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedExceptionAction;)Ljava/lang/Object;": [
+   "org.apache.xerces.util.SecuritySupport12"
+  ],
+  "java/security/PrivilegedActionException.getException:()Ljava/lang/Exception;": [
+   "org.apache.xerces.util.SecuritySupport12"
+  ],
+  "java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;": [
+   "org.apache.xerces.impl.msg.XMLMessageFormatter"
+  ],
+  "java/util/Hashtable.clear:()V": [
+   "org.apache.xerces.impl.XMLEntityManager",
+   "org.apache.xerces.impl.dtd.DTDGrammarBucket",
+   "org.apache.xerces.impl.dtd.XMLDTDProcessor",
+   "org.apache.xerces.impl.validation.ValidationState"
+  ],
+  "java/util/Hashtable.keys:()Ljava/util/Enumeration;": [
+   "org.apache.xerces.impl.XMLEntityManager",
+   "org.apache.xerces.impl.dtd.XMLDTDProcessor",
+   "org.apache.xerces.impl.validation.ValidationState",
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "java/util/Locale.ENGLISH:Ljava/util/Locale;": [
+   "org.apache.xerces.impl.XMLEntityManager",
+   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
+  ],
+  "java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.impl.msg.XMLMessageFormatter"
+  ],
+  "java/util/Stack.<init>:()V": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/util/Stack.pop:()Ljava/lang/Object;": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/util/Stack.push:(Ljava/lang/Object;)Ljava/lang/Object;": [
+   "org.apache.xerces.impl.XMLEntityManager"
+  ],
+  "java/util/StringTokenizer.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.impl.dtd.XMLDTDProcessor",
+   "org.apache.xerces.impl.dv.dtd.ListDatatypeValidator"
+  ],
+  "javax/xml/parsers/ParserConfigurationException.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.jaxp.SAXParserFactoryImpl"
+  ],
+  "javax/xml/parsers/SAXParser.<init>:()V": [
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "javax/xml/parsers/SAXParserFactory.<init>:()V": [
+   "org.apache.xerces.jaxp.SAXParserFactoryImpl"
+  ],
+  "javax/xml/parsers/SAXParserFactory.isNamespaceAware:()Z": [
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "javax/xml/parsers/SAXParserFactory.isValidating:()Z": [
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "org/xml/sax/ContentHandler.characters:([CII)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.endDocument:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.endElement:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.endPrefixMapping:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.ignorableWhitespace:([CII)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.processingInstruction:(Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.setDocumentLocator:(Lorg/xml/sax/Locator;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.startDocument:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.startElement:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ContentHandler.startPrefixMapping:(Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DTDHandler.notationDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DTDHandler.unparsedEntityDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.characters:([CII)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.endDocument:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.endElement:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.ignorableWhitespace:([CII)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.processingInstruction:(Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.setDocumentLocator:(Lorg/xml/sax/Locator;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.startDocument:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/DocumentHandler.startElement:(Ljava/lang/String;Lorg/xml/sax/AttributeList;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/EntityResolver.resolveEntity:(Ljava/lang/String;Ljava/lang/String;)Lorg/xml/sax/InputSource;": [
+   "org.apache.xerces.util.EntityResolverWrapper"
+  ],
+  "org/xml/sax/ErrorHandler.error:(Lorg/xml/sax/SAXParseException;)V": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/ErrorHandler.fatalError:(Lorg/xml/sax/SAXParseException;)V": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/ErrorHandler.warning:(Lorg/xml/sax/SAXParseException;)V": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/InputSource.getByteStream:()Ljava/io/InputStream;": [
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.EntityResolverWrapper"
+  ],
+  "org/xml/sax/InputSource.getCharacterStream:()Ljava/io/Reader;": [
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.EntityResolverWrapper"
+  ],
+  "org/xml/sax/InputSource.getEncoding:()Ljava/lang/String;": [
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.EntityResolverWrapper"
+  ],
+  "org/xml/sax/InputSource.getPublicId:()Ljava/lang/String;": [
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.EntityResolverWrapper"
+  ],
+  "org/xml/sax/InputSource.getSystemId:()Ljava/lang/String;": [
+   "org.apache.xerces.parsers.AbstractSAXParser",
+   "org.apache.xerces.util.EntityResolverWrapper"
+  ],
+  "org/xml/sax/SAXException.<init>:(Ljava/lang/Exception;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/SAXException.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/SAXException.getException:()Ljava/lang/Exception;": [
+   "org.apache.xerces.util.EntityResolverWrapper",
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/SAXException.getMessage:()Ljava/lang/String;": [
+   "org.apache.xerces.jaxp.SAXParserFactoryImpl",
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/SAXNotRecognizedException.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/SAXNotSupportedException.<init>:(Ljava/lang/String;)V": [
+   "org.apache.xerces.jaxp.SAXParserImpl",
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/SAXParseException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/SAXParseException.<init>:(Ljava/lang/String;Lorg/xml/sax/Locator;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/SAXParseException.getColumnNumber:()I": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/SAXParseException.getLineNumber:()I": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/SAXParseException.getPublicId:()Ljava/lang/String;": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/SAXParseException.getSystemId:()Ljava/lang/String;": [
+   "org.apache.xerces.util.ErrorHandlerWrapper"
+  ],
+  "org/xml/sax/XMLReader.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V": [
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "org/xml/sax/XMLReader.setFeature:(Ljava/lang/String;Z)V": [
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "org/xml/sax/XMLReader.setProperty:(Ljava/lang/String;Ljava/lang/Object;)V": [
+   "org.apache.xerces.jaxp.SAXParserImpl"
+  ],
+  "org/xml/sax/ext/DeclHandler.attributeDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/DeclHandler.elementDecl:(Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/DeclHandler.externalEntityDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/DeclHandler.internalEntityDecl:(Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.comment:([CII)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.endCDATA:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.endDTD:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.endEntity:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.startCDATA:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.startDTD:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/ext/LexicalHandler.startEntity:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/helpers/LocatorImpl.<init>:()V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/helpers/LocatorImpl.setColumnNumber:(I)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/helpers/LocatorImpl.setLineNumber:(I)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/helpers/LocatorImpl.setPublicId:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ],
+  "org/xml/sax/helpers/LocatorImpl.setSystemId:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractSAXParser"
+  ]
+ }
+}
