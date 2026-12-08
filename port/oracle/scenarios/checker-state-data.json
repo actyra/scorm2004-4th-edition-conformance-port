@@ -1,0 +1,866 @@
+[
+ {
+  "name": "values and reserved names",
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c2"
+   },
+   {
+    "same": [
+     "c",
+     "c2"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "a",
+     "1"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "a",
+     "2"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "n",
+     null
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "n"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "n",
+     "x"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "n"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "self",
+     {
+      "ref": "c"
+     }
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "self"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "missing"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addReservedKey",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "r"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addReservedKey",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "r"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "r",
+     "v"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "r"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addReservedKey",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "a",
+     "3"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addReservedKey",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addReservedKey",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     null,
+     "v"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "c",
+    "method": "addReservedKey",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "",
+     "e"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the names in the map's order",
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "b",
+     "0"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "a",
+     "1"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "cmi.core.lesson_status",
+     "2"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "Aa",
+     "3"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "BB",
+     "4"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "zz",
+     "5"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "adlcp:scormType",
+     "6"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "identifierref",
+     "7"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "href",
+     "8"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key0",
+     "0"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key1",
+     "1"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key2",
+     "2"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key3",
+     "3"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key4",
+     "4"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key5",
+     "5"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key6",
+     "6"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key7",
+     "7"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key8",
+     "8"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key9",
+     "9"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key10",
+     "10"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key11",
+     "11"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key12",
+     "12"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key13",
+     "13"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key14",
+     "14"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key15",
+     "15"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key16",
+     "16"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key17",
+     "17"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key18",
+     "18"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key19",
+     "19"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key20",
+     "20"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key21",
+     "21"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key22",
+     "22"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key23",
+     "23"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key24",
+     "24"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key25",
+     "25"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key26",
+     "26"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key27",
+     "27"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key28",
+     "28"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key29",
+     "29"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key30",
+     "30"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key31",
+     "31"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key32",
+     "32"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key33",
+     "33"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key34",
+     "34"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key35",
+     "35"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key36",
+     "36"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key37",
+     "37"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key38",
+     "38"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "key39",
+     "39"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a null name, and the singleton cleared",
+  "steps": [
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "x",
+     "1"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     null,
+     "v"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     null,
+     "w"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "same": [
+     "c",
+     "d"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "y",
+     "2"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getValueKeys",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "x"
+    ]
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "d2"
+   },
+   {
+    "same": [
+     "d",
+     "d2"
+    ]
+   }
+  ]
+ }
+]

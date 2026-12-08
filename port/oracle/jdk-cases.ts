@@ -114,6 +114,12 @@ export type JdkCase =
   | { fn: "vector"; ops: [string, ...(string | number | null)[]][] }
   /** LinkedList: as arrayListIter, and "removeFirst", "size", "get" i (decimal text). */
   | { fn: "linkedList"; ops: [string, ...string[]][] }
+  /**
+   * Iteration order of a HashMap's keySet() (kind "map", made with HashMap(cap), or HashMap() when cap is
+   * null) or of a HashSet (kind "set", HashSet()): "put" k (put(k, "v")) or "add" k, k a String or null;
+   * "keys" (the whole iteration, in order); "it" (a new iterator), "hasNext", "next"; "size". Each op's outcome.
+   */
+  | { fn: "hashOrder"; kind: "map" | "set"; cap: number | null; ops: [string, ...(string | null)[]][] }
   /** java.util.Objects.toString (String.valueOf) of a new array of cls with the length given, or of null. */
   | { fn: "arrayString"; cls: string; length: number | null }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
@@ -673,11 +679,63 @@ function* cases(): Generator<JdkCase> {
   yield* fileCases();
   yield* logFileGeneratorCases();
   yield* linkedListIteratorCases();
+  yield* hashOrderCases();
   // An array put through string conversion (LmsDetailedLogWriter.run() prints its OutputStreamWriter[]): the
   // array class's name and the identity hash, the same for every length; null as "null".
   for (const [cls, length] of [["java.io.OutputStreamWriter", 2], ["java.io.OutputStreamWriter", 0], ["java.lang.String", 1], ["java.io.OutputStreamWriter", null]] as const) {
     yield { fn: "arrayString", cls, length };
   }
+}
+
+/** HashMap's bucket hash of a String: (h ^ (h >>> 16)), h its String.hashCode(). */
+function bucketHash(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+  return h ^ (h >>> 16);
+}
+/** The first n strings "<prefix><i>" whose bucket hash has the given low bits (mask, value). */
+function sameBucket(prefix: string, mask: number, value: number, n: number): string[] {
+  const out: string[] = [];
+  for (let i = 0; out.length < n; i++) if ((bucketHash(prefix + i) & mask) === value) out.push(prefix + i);
+  return out;
+}
+
+/**
+ * Iteration order of HashMap.keySet() (CheckerStateData.getValueKeys) and of a HashSet
+ * (MetadataLaunchData.getIdentifiers), String and null keys:
+ * - the order after each add across the resizes of HashMap() (12, 24, 48 keys) and of HashMap(n) for
+ *   n 0, 1, 2, 3, 7, 17 and 100 (tableSizeFor, and thresholds below 16 that are not doubled);
+ * - null and "" (both hash 0) first and later; a key put again (no change); equal hash codes ("Aa", "BB",
+ *   "AaAa", "BBBB", ...);
+ * - nine keys in one bucket of a 16-slot table (treeifyBin resizes instead), then a tenth in the same
+ *   bucket of 32, which resizes to 64;
+ * - an iterator: to its end and past it, after a new key (ConcurrentModificationException at next, hasNext
+ *   unchanged), after a key put again (no exception).
+ */
+function* hashOrderCases(): Generator<JdkCase> {
+  const keysAfterEach = (verb: string, keys: (string | null)[]): [string, ...(string | null)[]][] => keys.flatMap((k) => [[verb, k], ["keys"]] as [string, ...(string | null)[]][]);
+  const many = Array.from({ length: 50 }, (_, i) => "key" + i);
+  for (const kind of ["map", "set"] as const) {
+    const verb = kind === "map" ? "put" : "add";
+    yield { fn: "hashOrder", kind, cap: null, ops: [["keys"], ["size"], ...keysAfterEach(verb, many), ["size"]] };
+    yield { fn: "hashOrder", kind, cap: null, ops: keysAfterEach(verb, ["b", null, "a", "", "c", "a", null, "Aa", "BB", "AaAa", "BBBB", "AaBB", "BBAa", "zz", "é", "中", "cmi.core.lesson_status", "-1", "x\u0000"]) };
+    const nine = sameBucket("s", 15, 5, 9);
+    yield { fn: "hashOrder", kind, cap: null, ops: keysAfterEach(verb, nine) };
+    const ten = sameBucket("t", 31, 7, 10);
+    yield { fn: "hashOrder", kind, cap: null, ops: keysAfterEach(verb, ten) };
+    yield {
+      fn: "hashOrder", kind, cap: null, ops: [
+        ["it"], ["hasNext"], ["next"], [verb, "a"], [verb, "b"], ["it"], ["hasNext"], ["next"], ["hasNext"], ["next"], ["hasNext"], ["next"],
+        ["it"], ["next"], [verb, "a"], ["hasNext"], ["next"], [verb, "c"], ["hasNext"], ["next"], ["size"], ["keys"],
+      ],
+    };
+  }
+  for (const cap of [0, 1, 2, 3, 7, 17, 100]) yield { fn: "hashOrder", kind: "map", cap, ops: keysAfterEach("put", many.slice(0, 30)) };
+  // Two keys in one bucket of a 2-slot table and in buckets 2 and 0 of a 4-slot one: HashMap(1) and HashMap(2)
+  // reach 4 slots at the second key (thresholds 0 and 1, truncated), and the order tells the tables apart.
+  const [hi] = sameBucket("u", 3, 2, 1);
+  const [lo] = sameBucket("v", 3, 0, 1);
+  for (const cap of [1, 2]) yield { fn: "hashOrder", kind: "map", cap, ops: keysAfterEach("put", [hi, lo]) };
 }
 
 /**

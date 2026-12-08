@@ -500,6 +500,37 @@ function run(c: JdkCase): unknown {
       for (let sc = javaSuperclassName(simple); sc !== null; sc = javaSuperclassName(sc)) chain.push(sc);
       return { str: t.toString(), msg: t.getMessage(), chain };
     }
+    case "hashOrder": {
+      const set = c.kind === "set" ? new JavaHashSet() : null;
+      const map = c.kind === "map" ? ((c.cap === null ? JavaHashMap.new$() : JavaHashMap.new$I(c.cap)) as JavaHashMap<string | null, string>) : null;
+      const iterate = (): JavaIterator<string | null> => (set !== null ? set.iterator() : deref(map).keySet().iterator());
+      let it: JavaIterator<string | null> | null = null;
+      return c.ops.map(([op, k]) => {
+        try {
+          let r: unknown;
+          switch (op) {
+            case "put": r = deref(map).put(k as string | null, "v"); break;
+            case "add": r = deref(set).add(k as string | null); break;
+            case "keys": {
+              const keys: (string | null)[] = [];
+              for (const ki = iterate(); ki.hasNext(); ) keys.push(ki.next());
+              r = keys;
+              break;
+            }
+            case "it": it = iterate(); r = "it"; break;
+            case "hasNext": r = deref(it).hasNext(); break;
+            case "next": r = deref(it).next(); break;
+            case "size": r = set !== null ? set.size() : deref(map).size(); break;
+            default: throw new Error("bad op " + op);
+          }
+          return { ret: r };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { thr: j.toString() };
+        }
+      });
+    }
     case "hashMap": {
       const hm = JavaHashMap.new$I(c.cap) as JavaHashMap<unknown, string>;
       const objs: object[] = [];
@@ -779,6 +810,33 @@ test("patterns the shim refuses are not used by the SCO test, and are refused lo
     assert.ok(!lit.tests.includes("sco"), `${p} is used by the SCO test but the shim refuses it`);
     assert.throws(() => javaSplit("x", p), /not supported by the port/);
   }
+});
+
+test("HashMap and HashSet iteration is refused where the order is not modeled", () => {
+  // A key of another class: an object with no equals of its own, and one with an equals and hashCode.
+  const plain = JavaHashMap.new$() as JavaHashMap<unknown, string>;
+  plain.put("a", "1");
+  plain.put({}, "2");
+  assert.throws(() => plain.keySet().iterator(), /modeled only for String and null keys/);
+  const valued = JavaHashMap.new$() as JavaHashMap<unknown, string>;
+  valued.put({ equals: (o: unknown) => o === valued, hashCode: () => 7 }, "1");
+  assert.throws(() => valued.keySet().iterator(), /modeled only for String and null keys/);
+  // Nine keys in one bucket of a 64-slot table make a tree bin; eight do not.
+  const bucketOf = (s: string): number => {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
+    return (h ^ (h >>> 16)) & 63;
+  };
+  const same: string[] = [];
+  for (let i = 0; same.length < 9; i++) if (bucketOf("q" + i) === 0) same.push("q" + i);
+  const tree = JavaHashMap.new$I(64) as JavaHashMap<string, string>;
+  for (const k of same.slice(0, 8)) tree.put(k, "v");
+  assert.equal(tree.keySet().iterator().next(), same[0]);
+  tree.put(same[8], "v");
+  assert.throws(() => tree.keySet().iterator(), /tree bin is not modeled/);
+  const set = new JavaHashSet();
+  for (const k of same) set.add(k);
+  assert.doesNotThrow(() => set.iterator(), "a HashSet() resizes below 64, so nine keys in a bucket of 16 are no tree bin");
 });
 
 test("nested character classes the shim cannot flatten are refused, each for its own reason", () => {

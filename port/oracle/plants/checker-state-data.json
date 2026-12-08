@@ -1,0 +1,77 @@
+{
+  "plants": [
+    {
+      "name": "new: no map",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    this.mObjectMap = JavaHashMap.new$() as JavaHashMap<string | null, unknown>;",
+      "to": "    this.mObjectMap = null;"
+    },
+    {
+      "name": "new: no reserved list",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    this.mReservedKeyNames = JavaArrayList.new$<string | null>();",
+      "to": "    this.mReservedKeyNames = null;"
+    },
+    {
+      "name": "instance: a new one each time",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    if (CheckerStateData.instance === null) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "set: reserved names settable",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    if (!deref(this.mReservedKeyNames).contains(string)) {\n      return deref(this.mObjectMap).put(string, object) === null;",
+      "to": "    if (true) {\n      return deref(this.mObjectMap).put(string, object) === null;"
+    },
+    {
+      "name": "set: answers whether a value was there",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "      return deref(this.mObjectMap).put(string, object) === null;",
+      "to": "      return deref(this.mObjectMap).put(string, object) !== null;"
+    },
+    {
+      "name": "set: a reserved name answers true",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "      return deref(this.mObjectMap).put(string, object) === null;\n    }\n    return false;",
+      "to": "      return deref(this.mObjectMap).put(string, object) === null;\n    }\n    return true;"
+    },
+    {
+      "name": "keys: a null name read as \"null\"",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "      const string = deref(iterator.next());",
+      "to": "      const string = String(iterator.next());"
+    },
+    {
+      "name": "keys: none added",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "      arrayList.add(string);\n",
+      "to": "      void string;\n"
+    },
+    {
+      "name": "value: always null",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    return deref(this.mObjectMap).get(string);",
+      "to": "    return null;"
+    },
+    {
+      "name": "reserve: a name reserved twice answers true",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    if (!deref(this.mReservedKeyNames).contains(string)) {\n      return deref(this.mReservedKeyNames).add(string);",
+      "to": "    if (true) {\n      return deref(this.mReservedKeyNames).add(string);"
+    },
+    {
+      "name": "reserve: not added",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "      return deref(this.mReservedKeyNames).add(string);",
+      "to": "      return true;"
+    },
+    {
+      "name": "clear: the singleton kept",
+      "file": "src/org/adl/validator/util/CheckerStateData.ts",
+      "from": "    CheckerStateData.instance = null;",
+      "to": ""
+    }
+  ],
+  "equivalent": []
+}

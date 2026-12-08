@@ -1,0 +1,248 @@
+{
+  "plants": [
+    {
+      "name": "new: another logger for the converter",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "Logger.getLogger(\"org.adl.util.debug.testsuite\")",
+      "to": "Logger.getLogger(\"org.adl.util.debug\")"
+    },
+    {
+      "name": "new: the folder ignored",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    this.mLogFolder = string;",
+      "to": "    this.mLogFolder = \"\";"
+    },
+    {
+      "name": "convert: no entering record",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    deref(this.mLogger).entering(\"MessageConverter\", \"convertToLogMessage()\");\n",
+      "to": ""
+    },
+    {
+      "name": "convert: no finest record",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    deref(this.mLogger).finest(\"inMsg is: \" + string, at(\"convertToLogMessage\"));\n",
+      "to": ""
+    },
+    {
+      "name": "convert: the fine record at finest",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    deref(this.mLogger).fine(\"returning msgType: \"",
+      "to": "    deref(this.mLogger).finest(\"returning msgType: \""
+    },
+    {
+      "name": "convert: the fine record without the text",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": " + \" msgText: \" + deref(logMessage).getMessageText(), at(",
+      "to": ", at("
+    },
+    {
+      "name": "convert: no exiting record",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    deref(this.mLogger).exiting(\"MessageConverter\", \"convertToLogMessage()\");\n",
+      "to": ""
+    },
+    {
+      "name": "convert: headers not recognized",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    if (deref(string).startsWith(\"<header\")) {",
+      "to": "    if (deref(string).startsWith(\"<head \")) {"
+    },
+    {
+      "name": "convert: messages not recognized",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    } else if (deref(string).startsWith(\"<message\")) {",
+      "to": "    } else if (deref(string).startsWith(\"<mess \")) {"
+    },
+    {
+      "name": "convert: links not recognized",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    } else if (deref(string).startsWith(\"<link\")) {",
+      "to": "    } else if (deref(string).startsWith(\"<link \")) {"
+    },
+    {
+      "name": "convert: others not recognized",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    } else if (deref(string).startsWith(\"<other\")) {",
+      "to": "    } else if (deref(string).startsWith(\"<other \")) {"
+    },
+    {
+      "name": "convert: an unknown line gives no message and no failure",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    deref(this.mLogger).fine(\"returning msgType: \" + deref(logMessage).getMessageType()",
+      "to": "    if (logMessage !== null) deref(this.mLogger).fine(\"returning msgType: \" + deref(logMessage).getMessageType()"
+    },
+    {
+      "name": "header: head typed 13",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 10;\n    } else if (string.indexOf('type=\"warn') > 0) {\n      n = 14;",
+      "to": "      n = 13;\n    } else if (string.indexOf('type=\"warn') > 0) {\n      n = 14;"
+    },
+    {
+      "name": "header: warn typed 1",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 14;\n    } else if (string.indexOf('type=\"info') > 0) {\n      n = 13;",
+      "to": "      n = 1;\n    } else if (string.indexOf('type=\"info') > 0) {\n      n = 13;"
+    },
+    {
+      "name": "header: info typed 0",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 13;\n    }\n    const string2 = this.getMessageText(string, 1);",
+      "to": "      n = 0;\n    }\n    const string2 = this.getMessageText(string, 1);"
+    },
+    {
+      "name": "header: an unknown type typed 10",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "  private parseHeader(string: string): LogMessage {\n    let n = -1;",
+      "to": "  private parseHeader(string: string): LogMessage {\n    let n = 10;"
+    },
+    {
+      "name": "message: warn typed 14",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 1;\n    } else if (string.indexOf('type=\"other') > 0) {",
+      "to": "      n = 14;\n    } else if (string.indexOf('type=\"other') > 0) {"
+    },
+    {
+      "name": "message: other typed 16",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 9;\n    } else if (string.indexOf('type=\"info') > 0) {",
+      "to": "      n = 16;\n    } else if (string.indexOf('type=\"info') > 0) {"
+    },
+    {
+      "name": "message: info typed 13",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 0;\n    } else if (string.indexOf('type=\"pass') > 0) {",
+      "to": "      n = 13;\n    } else if (string.indexOf('type=\"pass') > 0) {"
+    },
+    {
+      "name": "message: pass typed 3",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 2;\n    } else if (string.indexOf('type=\"fail') > 0) {",
+      "to": "      n = 3;\n    } else if (string.indexOf('type=\"fail') > 0) {"
+    },
+    {
+      "name": "message: fail typed 2",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 3;\n    }\n    const string2 = this.getMessageText(string, 2);",
+      "to": "      n = 2;\n    }\n    const string2 = this.getMessageText(string, 2);"
+    },
+    {
+      "name": "message: info tested before warn",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    if (string.indexOf('type=\"warn') > 0) {\n      n = 1;\n    } else if (string.indexOf('type=\"other') > 0) {\n      n = 9;\n    } else if (string.indexOf('type=\"info') > 0) {\n      n = 0;",
+      "to": "    if (string.indexOf('type=\"info') > 0) {\n      n = 0;\n    } else if (string.indexOf('type=\"other') > 0) {\n      n = 9;\n    } else if (string.indexOf('type=\"warn') > 0) {\n      n = 1;"
+    },
+    {
+      "name": "message: the header's closing tag",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    const string2 = this.getMessageText(string, 2);",
+      "to": "    const string2 = this.getMessageText(string, 1);"
+    },
+    {
+      "name": "link: LMS not recognized",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    if (string.indexOf('type=\"LMS') > 0) {\n      n = 24;",
+      "to": "    if (string.indexOf('type=\"LMS\"') > 0) {\n      n = 24;"
+    },
+    {
+      "name": "link: typed 17",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "      n = 24;",
+      "to": "      n = 17;"
+    },
+    {
+      "name": "link: the name from five characters on",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\"name=\") + 6",
+      "to": "string.indexOf(\"name=\") + 5"
+    },
+    {
+      "name": "link: the name to the last quote",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf('\">'));",
+      "to": "string.lastIndexOf('\">'));"
+    },
+    {
+      "name": "link: no folder",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    const string3 = this.mLogFolder + String(this.getMessageText(string, 3));",
+      "to": "    const string3 = String(this.getMessageText(string, 3));"
+    },
+    {
+      "name": "link: text and name swapped",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    const logMessage = LogMessage.new$ISS(n, string3, string2);",
+      "to": "    const logMessage = LogMessage.new$ISS(n, string2, string3);"
+    },
+    {
+      "name": "other: typed 23",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    const n = 16;",
+      "to": "    const n = 23;"
+    },
+    {
+      "name": "other: the type to the second quote",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.lastIndexOf('\"'));",
+      "to": "string.indexOf('\"', string.indexOf('\"') + 1));"
+    },
+    {
+      "name": "other: the type from the quote",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf('\"') + 1, string.lastIndexOf",
+      "to": "string.indexOf('\"'), string.lastIndexOf"
+    },
+    {
+      "name": "other: text and type swapped",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "    const logMessage = LogMessage.new$ISS(n, string2, string3);",
+      "to": "    const logMessage = LogMessage.new$ISS(n, string3, string2);"
+    },
+    {
+      "name": "text: the '>' kept (header)",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\">\") + 1, string.indexOf(\"</head\"));",
+      "to": "string.indexOf(\">\"), string.indexOf(\"</head\"));"
+    },
+    {
+      "name": "text: the '>' kept (message)",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\">\") + 1, string.indexOf(\"</mess\"));",
+      "to": "string.indexOf(\">\"), string.indexOf(\"</mess\"));"
+    },
+    {
+      "name": "text: the '>' kept (link)",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\">\") + 1, string.indexOf(\"</link\"));",
+      "to": "string.indexOf(\">\"), string.indexOf(\"</link\"));"
+    },
+    {
+      "name": "text: the '>' kept (other)",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\">\") + 1, string.indexOf(\"</other\"));",
+      "to": "string.indexOf(\">\"), string.indexOf(\"</other\"));"
+    },
+    {
+      "name": "text: the last '>' (message)",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\">\") + 1, string.indexOf(\"</mess\"));",
+      "to": "string.lastIndexOf(\">\", string.indexOf(\"</mess\")) + 1, string.indexOf(\"</mess\"));"
+    },
+    {
+      "name": "text: to the end when the tag is missing (message)",
+      "file": "src/org/adl/util/MessageConverter.ts",
+      "from": "string.indexOf(\">\") + 1, string.indexOf(\"</mess\"));",
+      "to": "string.indexOf(\">\") + 1, string.indexOf(\"</mess\") === -1 ? string.length : string.indexOf(\"</mess\"));"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "convert: a null line not dereferenced",
+      "reason": "A null line then fails the first prefix test without throwing, and the second test dereferences it: the same NullPointerException after the same finest record. Planted, run: the null line still throws NullPointerException with the same records."
+    },
+    {
+      "name": "header: a type at the start counted",
+      "reason": "Only lines that start with \"<header\" reach parseHeader, so type=\"head can never sit at index 0, and >= 0 accepts the same lines as > 0. Planted, run: every header keeps its type."
+    }
+  ]
+}

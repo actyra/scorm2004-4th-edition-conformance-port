@@ -545,6 +545,37 @@ function run(c) {
       });
       return alog;
     }
+    case "hashOrder": {
+      var coll = c.kind === "set" ? new HashSet() : c.cap === null ? new java.util.HashMap() : new java.util.HashMap(c.cap | 0);
+      var keysOf = function () { return c.kind === "set" ? coll : coll.keySet(); };
+      var hit = null;
+      var hlog2 = [];
+      var jkey = function (k) { return k === null ? null : new JString(k); };
+      c.ops.forEach(function (op) {
+        try {
+          var r = null;
+          switch (op[0]) {
+            case "put": r = js(coll.put(jkey(op[1]), new JString("v"))); break;
+            case "add": r = coll.add(jkey(op[1])); break;
+            case "keys": {
+              r = [];
+              for (var ki = keysOf().iterator(); ki.hasNext();) { var kk = ki.next(); r.push(kk === null ? null : String(kk)); }
+              break;
+            }
+            case "it": hit = keysOf().iterator(); r = "it"; break;
+            case "hasNext": r = hit.hasNext(); break;
+            case "next": { var nk = hit.next(); r = nk === null ? null : String(nk); break; }
+            case "size": r = coll.size() | 0; break;
+            default: throw new Error("bad hashOrder op " + op[0]);
+          }
+          hlog2.push({ ret: r });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          hlog2.push({ thr: String(e.toString()) });
+        }
+      });
+      return hlog2;
+    }
     case "hashSet": {
       var sa = new HashSet();
       var sb = new HashSet();

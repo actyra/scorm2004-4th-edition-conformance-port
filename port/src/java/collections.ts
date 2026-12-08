@@ -5,6 +5,7 @@
  * WeakHashMap and WeakReference, as far as Joda-Time's GJLocaleSymbols uses them, are checked by its replay.
  */
 import { javaEquals, javaObjectHashCode, javaStringValueOf, throwJava } from "./runtime.ts";
+import { stringHashCode } from "./Hashtable.ts";
 import { registerClass } from "./classes.ts";
 
 /** java.util.LinkedList: add, removeFirst, get, size, toString, iterator. */
@@ -76,10 +77,124 @@ export class JavaLinkedList<T> {
   }
 }
 
+/** HashMap.tableSizeFor(c): the least power of two at or above c, and 1 for c <= 1. */
+function tableSizeFor(c: number): number {
+  let n = (c - 1) | 0;
+  n |= n >>> 1;
+  n |= n >>> 2;
+  n |= n >>> 4;
+  n |= n >>> 8;
+  n |= n >>> 16;
+  return n < 0 ? 1 : n >= 1073741824 ? 1073741824 : n + 1;
+}
+
 /**
- * java.util.HashSet of Strings (the only element type ADL puts in one): add and AbstractSet.equals.
- * Strings are compared by content, as String.equals / hashCode do; iteration order is never observed by
- * ADL, so it is not modelled.
+ * The bucket layout of a Java 8 java.util.HashMap (and of the HashMap inside a HashSet), kept for keys that
+ * are Strings or null, so that keySet() and a HashSet iterate in the original's order:
+ * - capacity and threshold as HashMap.resize sets them: 16 and 12 for HashMap(), tableSizeFor(n) for
+ *   HashMap(n), doubling (the threshold doubles too once the capacity is 16 or more, and is otherwise
+ *   capacity * 0.75, truncated);
+ * - a key's bucket is (h ^ (h >>> 16)) & (capacity - 1), h its String.hashCode() (0 for null); a new key is
+ *   appended to its bucket's list;
+ * - putVal resizes when a bucket reaches 9 keys in a table smaller than 64 (treeifyBin), then when the size
+ *   passes the threshold; a resize splits each bucket keeping its order.
+ * Iteration walks the buckets from the first, each in its order. Not modeled, so iteration is refused: a
+ * bucket of 9 in a table of 64 or more (a tree bin, whose iteration order the root's move to the front
+ * changes), and a key of another class (identity and class hash codes). Removal is not modeled: no ADL
+ * unit iterates a map or set it removes from.
+ */
+class JavaHashLayout {
+  private buckets: (string | null)[][] = [];
+  private modeled = true;
+  private treeified = false;
+  private threshold: number;
+
+  /** threshold: 0 for HashMap(), tableSizeFor(n) for HashMap(n), as the constructors leave it. */
+  constructor(threshold: number) {
+    this.threshold = threshold;
+  }
+
+  private static bucketHash(k: string | null): number {
+    const h = k === null ? 0 : stringHashCode(k);
+    return h ^ (h >>> 16);
+  }
+
+  private resize(): void {
+    const oldCap = this.buckets.length;
+    const oldThr = this.threshold;
+    let newCap: number;
+    let newThr = 0;
+    if (oldCap > 0) {
+      newCap = oldCap * 2;
+      if (oldCap >= 16) newThr = oldThr * 2;
+    } else if (oldThr > 0) {
+      newCap = oldThr;
+    } else {
+      newCap = 16;
+      newThr = 12;
+    }
+    if (newThr === 0) newThr = Math.trunc(newCap * 0.75);
+    this.threshold = newThr;
+    const next: (string | null)[][] = Array.from({ length: newCap }, () => []);
+    for (const bucket of this.buckets) for (const k of bucket) next[JavaHashLayout.bucketHash(k) & (newCap - 1)].push(k);
+    this.buckets = next;
+  }
+
+  /** A key that was not in the map, just added by putVal; size is the map's size after it. */
+  added(k: unknown, size: number): void {
+    if (!this.modeled) return;
+    if (k !== null && typeof k !== "string") {
+      this.modeled = false;
+      return;
+    }
+    if (this.buckets.length === 0) this.resize();
+    const bucket = this.buckets[JavaHashLayout.bucketHash(k) & (this.buckets.length - 1)];
+    const before = bucket.length;
+    bucket.push(k);
+    if (before >= 8) {
+      if (this.buckets.length < 64) this.resize();
+      else this.treeified = true;
+    }
+    if (size > this.threshold) this.resize();
+  }
+
+  /** The keys in iteration order. */
+  keys(): (string | null)[] {
+    if (!this.modeled) throw new Error("HashMap iteration order is modeled only for String and null keys");
+    if (this.treeified) throw new Error("HashMap iteration order of a tree bin is not modeled");
+    return this.buckets.flat();
+  }
+}
+
+/**
+ * HashMap.HashIterator over a key snapshot: next() throws ConcurrentModificationException once the map has
+ * changed structurally since the iterator was made (checked first), then NoSuchElementException past the
+ * end; hasNext() answers from the position, as Java's precomputed next node does.
+ */
+class JavaHashIterator<T> implements JavaIterator<T> {
+  private i = 0;
+  private readonly keys: readonly T[];
+  private readonly modCount: () => number;
+  private readonly expected: number;
+  constructor(keys: readonly T[], modCount: () => number) {
+    this.keys = keys;
+    this.modCount = modCount;
+    this.expected = modCount();
+  }
+  hasNext(): boolean {
+    return this.i < this.keys.length;
+  }
+  next(): T {
+    if (this.modCount() !== this.expected) throwJava("ConcurrentModificationException");
+    if (this.i >= this.keys.length) throwJava("NoSuchElementException");
+    return this.keys[this.i++];
+  }
+}
+
+/**
+ * java.util.HashSet of Strings (the only element type ADL puts in one): add, size, iterator and
+ * AbstractSet.equals. Strings are compared by content, as String.equals / hashCode do; iteration is in the
+ * order of the HashMap behind the set (JavaHashLayout).
  */
 export class JavaHashSet {
   static readonly $javaName: string = "java.util.HashSet";
@@ -88,12 +203,20 @@ export class JavaHashSet {
   }
 
   private items = new Set<string | null>();
+  private readonly layout = new JavaHashLayout(0);
+  private modCount = 0;
 
-  /** add(E): true when the set did not already hold an equal element. */
+  /** add(E): HashMap.put(e, PRESENT) == null, true when the set did not already hold an equal element. */
   add(v: string | null): boolean {
     if (this.items.has(v)) return false;
     this.items.add(v);
+    this.modCount++;
+    this.layout.added(v, this.items.size);
     return true;
+  }
+  /** iterator(): the backing map's key iterator. */
+  iterator(): JavaIterator<string | null> {
+    return new JavaHashIterator(this.layout.keys(), () => this.modCount);
   }
   size(): number {
     return this.items.size;
@@ -130,8 +253,13 @@ export class JavaHashMap<K, V> {
   /** HashMap(int initialCapacity): IllegalArgumentException("Illegal initial capacity: n") when negative. */
   static new$I(initialCapacity: number): JavaHashMap<unknown, unknown> {
     if (initialCapacity < 0) throwJava("IllegalArgumentException", "Illegal initial capacity: " + initialCapacity);
-    return new JavaHashMap<unknown, unknown>();
+    const m = new JavaHashMap<unknown, unknown>();
+    m.layout = new JavaHashLayout(tableSizeFor(initialCapacity));
+    return m;
   }
+
+  private layout = new JavaHashLayout(0);
+  private modCount = 0;
 
   /** Keys compared by identity or by string content (JavaScript's Map semantics). */
   private items = new Map<K, V>();
@@ -164,11 +292,29 @@ export class JavaHashMap<K, V> {
         return prev;
       }
       this.valued.push({ key: k, hash: javaObjectHashCode(k as object), value: v });
+      this.modCount++;
+      this.layout.added(k, this.size());
       return null;
     }
-    const prev = this.items.has(k) ? (this.items.get(k) as V) : null;
+    const had = this.items.has(k);
+    const prev = had ? (this.items.get(k) as V) : null;
     this.items.set(k, v);
+    if (!had) {
+      this.modCount++;
+      this.layout.added(k, this.size());
+    }
     return prev;
+  }
+  /**
+   * keySet(): a view of the keys, as far as CheckerStateData uses it: iterator(), in Java's order for String
+   * and null keys (JavaHashLayout), size() and contains(o).
+   */
+  keySet(): JavaSet<K> & { iterator(): JavaIterator<K> } {
+    return {
+      size: () => this.size(),
+      contains: (o: K) => this.containsKey(o),
+      iterator: () => new JavaHashIterator(this.layout.keys() as K[], () => this.modCount),
+    };
   }
   /**
    * containsKey(Object): HashMap.getNode(hash(key), key) != null. The key is found exactly as get finds it,

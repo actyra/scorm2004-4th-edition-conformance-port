@@ -1,0 +1,8415 @@
+[
+ {
+  "name": "the constructor's values",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.LaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getOrganizationIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getItemIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourceIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getManifestXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourcesXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourceXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getParameters",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getPersistState",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getSCORMType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getItemTitle",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getDataFromLMS",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getTimeLimitAction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getMinNormalizedMeasure",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getAttemptAbsoluteDurationLimit",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getCompletionThreshold",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getObjectivesList",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getPrevious",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getContinue",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getExit",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getExitAll",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getAbandon",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getSuspendAll",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getDataMapDataList",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "every setter, read back",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.LaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "setOrganizationIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "organizationidentifier-0"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setItemIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "itemidentifier-1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "resourceidentifier-2"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "manifestxmlbase-3"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "resourcesxmlbase-4"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "resourcexmlbase-5"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "parameters-6"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setPersistState",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "persiststate-7"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "location-8"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setSCORMType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "scormtype-9"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setItemTitle",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "itemtitle-10"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDataFromLMS",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "datafromlms-11"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setTimeLimitAction",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "timelimitaction-12"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setMinNormalizedMeasure",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "minnormalizedmeasure-13"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setAttemptAbsoluteDurationLimit",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "attemptabsolutedurationlimit-14"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setCompletionThreshold",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "completionthreshold-15"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setObjectivesList",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "objectiveslist-16"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setPrevious",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setContinue",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setExit",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setExitAll",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setAbandon",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setSuspendAll",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getOrganizationIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getItemIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourceIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getManifestXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourcesXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourceXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getParameters",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getPersistState",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getSCORMType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getItemTitle",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getDataFromLMS",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getTimeLimitAction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getMinNormalizedMeasure",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getAttemptAbsoluteDurationLimit",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getCompletionThreshold",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getObjectivesList",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getPrevious",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getContinue",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getExit",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getExitAll",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getAbandon",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getSuspendAll",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setPrevious",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setContinue",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setExit",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setExitAll",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setAbandon",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setSuspendAll",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setOrganizationIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setItemIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setPersistState",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setSCORMType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setItemTitle",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDataFromLMS",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setTimeLimitAction",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setMinNormalizedMeasure",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setAttemptAbsoluteDurationLimit",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setCompletionThreshold",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setObjectivesList",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getOrganizationIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getItemIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourceIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getManifestXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourcesXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getResourceXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getParameters",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getPersistState",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getSCORMType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getItemTitle",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getDataFromLMS",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getTimeLimitAction",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getMinNormalizedMeasure",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getAttemptAbsoluteDurationLimit",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getCompletionThreshold",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getObjectivesList",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getPrevious",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getContinue",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getExit",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getExitAll",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getAbandon",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getSuspendAll",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "getXMLBase",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.LaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "x/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "y"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "/z"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourceXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getXMLBase",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "getLaunchLine",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.LaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/x"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setManifestXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "base/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setResourcesXMLBase",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "res"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm?x=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm#t"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a%20b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a+b.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "%41.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "??&p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&#frag"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "&"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "?&?"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a?b#c"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=%20"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "p=1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "#f"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setParameters",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getLaunchLine",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the data map list",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.LaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getDataMapDataList",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "l1"
+   },
+   {
+    "call": "d",
+    "method": "getDataMapDataList",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "l2"
+   },
+   {
+    "same": [
+     "l1",
+     "l2"
+    ]
+   },
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.LaunchData",
+    "desc": "()V",
+    "args": [],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "getDataMapDataList",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "l3"
+   },
+   {
+    "same": [
+     "l1",
+     "l3"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDataMapDataList",
+    "desc": "(Ljava/util/List;)V",
+    "args": [
+     {
+      "ref": "l3"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getDataMapDataList",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "l4"
+   },
+   {
+    "same": [
+     "l3",
+     "l4"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDataMapDataList",
+    "desc": "(Ljava/util/List;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getDataMapDataList",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ }
+]
