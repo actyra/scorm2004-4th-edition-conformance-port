@@ -13,7 +13,7 @@
  * method, over any JavaInputStream; jdk-oracle case "dataInput" holds it to the JVM's, byte sequences
  * that end early (EOFException) and malformed modified UTF-8 (UTFDataFormatException) included.
  */
-import { JavaException, throwJava } from "./runtime.ts";
+import { JavaException, caught, throwJava } from "./runtime.ts";
 
 const isSlash = (c: string): boolean => c === "\\" || c === "/";
 const isLetter = (c: string): boolean => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z");
@@ -40,6 +40,149 @@ export class JavaFile {
   /** getPath(): the normalized path. The suite's classes reach getName only; jdk-oracle case "filePath" holds the normalization itself. */
   getPath(): string {
     return this.path;
+  }
+
+  /** File(String, int): a path already normalized, with its prefix length; nothing is normalized again. */
+  private static ofNormalized(path: string, prefixLength: number): JavaFile {
+    const f = Object.create(JavaFile.prototype) as { path: string; prefixLength: number };
+    f.path = path;
+    f.prefixLength = prefixLength;
+    return f as unknown as JavaFile;
+  }
+
+  /**
+   * new File(File parent, String child): a null child is NullPointerException; a null parent gives the
+   * normalized child alone; otherwise the normalized child is resolved against the parent's path, or against
+   * "\" (getDefaultParent) when that path is empty. jdk-oracle case "fileChild" holds it to the JVM's.
+   */
+  static new$FS(parent: JavaFile | null, child: string | null): JavaFile {
+    if (child === null) throwJava("NullPointerException");
+    const c = JavaFile.normalize(child);
+    const path = parent === null ? c : JavaFile.resolve(parent.path === "" ? "\\" : parent.path, c);
+    return JavaFile.ofNormalized(path, JavaFile.prefixLengthOf(path));
+  }
+
+  /**
+   * WinNTFileSystem.resolve(String parent, String child) of Java 8u491 (javap -c -p of the class file
+   * extracted from its rt.jar): the child appended with one "\" between. A child of two or more characters
+   * starting "\\" drops both slashes, one starting "\" drops that one; a child that was nothing but those
+   * slashes gives the parent without its trailing "\". A parent's trailing "\" is not doubled. Nothing else is
+   * changed: "a" with "\" gives "a\", and a drive alone ("C:") with "b" gives "C:\b". (Later JDKs strip a
+   * trailing "\" and keep "C:" drive-relative; Java 8 does neither.) jdk-oracle case "fileChild".
+   */
+  private static resolve(parent: string, child: string): string {
+    const pn = parent.length;
+    if (pn === 0) return child;
+    const cn = child.length;
+    if (cn === 0) return parent;
+    let childStart = 0;
+    let parentEnd = pn;
+    if (cn > 1 && child[0] === "\\") {
+      childStart = child[1] === "\\" ? 2 : 1;
+      if (cn === childStart) return parent[pn - 1] === "\\" ? parent.substring(0, pn - 1) : parent;
+    }
+    if (parent[pn - 1] === "\\") parentEnd--;
+    const sep = child[childStart] === "\\" ? "" : "\\";
+    return parent.substring(0, parentEnd) + sep + child.substring(childStart);
+  }
+
+  /**
+   * File.isInvalid, as Java 8u491 has it: a NUL in the path. WinNTFileSystem.isInvalid tests more (a ":" past
+   * the drive, then java.nio's path parser) only when the system property jdk.io.File.enableADS is "false";
+   * unset, as the Test Suite leaves it, it is true and those tests are skipped. So a name ending in a space,
+   * or holding "?", is valid here and reaches the host (jdk-oracle cases "fosOpen", "fisOpen").
+   */
+  isInvalid(): boolean {
+    return this.path.indexOf("\u0000") >= 0;
+  }
+
+  /** exists(): false for an invalid path, else whether the host's attributes name anything. */
+  exists(): boolean {
+    if (this.isInvalid()) return false;
+    return fileSystem("File.exists").attributes(this.path) !== null;
+  }
+
+  /** isDirectory(): false for an invalid path, else whether the host names a folder. */
+  isDirectory(): boolean {
+    if (this.isInvalid()) return false;
+    return fileSystem("File.isDirectory").attributes(this.path) === "directory";
+  }
+
+  /** mkdir(): false for an invalid path, else whether the host made the folder. */
+  mkdir(): boolean {
+    if (this.isInvalid()) return false;
+    return fileSystem("File.mkdir").createDirectory(this.path);
+  }
+
+  /**
+   * mkdirs(), as Java 8 has it: false if the path exists; true if mkdir() makes it; otherwise the canonical
+   * path's parent is made (or found to exist) first, then the folder. An IOException from the canonical path
+   * gives false.
+   */
+  mkdirs(): boolean {
+    if (this.exists()) return false;
+    if (this.mkdir()) return true;
+    let canonFile: JavaFile;
+    try {
+      canonFile = this.getCanonicalFile();
+    } catch ($e) {
+      caught($e, "IOException");
+      return false;
+    }
+    const parent = canonFile.getParentFile();
+    return parent !== null && (parent.mkdirs() || parent.exists()) && canonFile.mkdir();
+  }
+
+  /**
+   * getCanonicalPath(): an invalid path is IOException "Invalid file path"; otherwise the host resolves the
+   * path against its working folder and canonicalizes it (WinNTFileSystem.resolve(File) and canonicalize, both
+   * the machine's: user.dir, drive folders, the on-disk spelling of each name).
+   */
+  getCanonicalPath(): string {
+    if (this.isInvalid()) throwJava("IOException", "Invalid file path");
+    return fileSystem("File.getCanonicalPath").canonicalize(this.path);
+  }
+
+  /** getCanonicalFile(): a File of the canonical path, with that path's own prefix length. */
+  getCanonicalFile(): JavaFile {
+    const canonPath = this.getCanonicalPath();
+    return JavaFile.ofNormalized(canonPath, JavaFile.prefixLengthOf(canonPath));
+  }
+
+  /**
+   * getParent(): the path up to its last "\\"; at or before the prefix, the prefix itself when something
+   * follows it, else null.
+   */
+  getParent(): string | null {
+    const index = this.path.lastIndexOf("\\");
+    if (index < this.prefixLength) {
+      if (this.prefixLength > 0 && this.path.length > this.prefixLength) return this.path.substring(0, this.prefixLength);
+      return null;
+    }
+    return this.path.substring(0, index);
+  }
+
+  /** getParentFile(): a File of getParent(), keeping this one's prefix length; null with no parent. */
+  getParentFile(): JavaFile | null {
+    const p = this.getParent();
+    if (p === null) return null;
+    return JavaFile.ofNormalized(p, this.prefixLength);
+  }
+
+  /** list(): null for an invalid path, else the host's names for the folder (null: not a folder it can list). */
+  list(): string[] | null {
+    if (this.isInvalid()) return null;
+    return fileSystem("File.list").list(this.path);
+  }
+
+  /**
+   * listFiles(): list()'s names, each as File(String child, File parent): the name resolved against this path
+   * (an empty path gives the name itself), keeping this File's prefix length.
+   */
+  listFiles(): JavaFile[] | null {
+    const ss = this.list();
+    if (ss === null) return null;
+    return ss.map((name) => JavaFile.ofNormalized(JavaFile.resolve(this.path, name), this.prefixLength));
   }
 
   getName(): string {
@@ -119,8 +262,10 @@ export class JavaFile {
 /**
  * The host's file system, a host input (translation-conventions.md section 4 "Host inputs"): what a path
  * names, and what Windows answers when a file cannot be opened, belong to the machine. The port keeps the
- * JDK's side: File's normalization, the exception and its message, the encoder and its buffer. The host
- * opens, writes raw bytes and closes, nothing else.
+ * JDK's side: File's normalization and resolution, the invalid-path rule, mkdirs' steps, the exception and
+ * its message, the encoder and its buffer. The host answers what Win32 calls answer: a path's attributes,
+ * making a folder, a folder's names in the host's order, the canonical path (which also stands for the
+ * working folder and Java 8's canonicalization cache), and opening, reading, writing and closing a file.
  */
 export interface HostFileSystem {
   /**
@@ -135,8 +280,29 @@ export interface HostFileSystem {
    * (throwJava("IOException", ...)); it reaches the caller as on the JVM.
    */
   write(handle: number, bytes: Uint8Array): void;
-  /** Releases the handle; like write, may throw a Java IOException. */
+  /** Releases the handle (one from openForWrite or openForRead); like write, may throw a Java IOException. */
   close(handle: number): void;
+  /**
+   * What the path names now (GetFileAttributes): "file", "directory", or null when nothing the host can see.
+   * The empty path is the working folder, as WinNTFileSystem passes the current directory for it.
+   */
+  attributes(path: string): "file" | "directory" | null;
+  /** CreateDirectory: whether the folder was made (false: it exists, its parent does not, the name is bad). */
+  createDirectory(path: string): boolean;
+  /** The folder's entry names, in the order the host lists them; null when the path is not a folder it can list. */
+  list(path: string): string[] | null;
+  /**
+   * File.getCanonicalPath for this path: resolved against the host's working folder and canonicalized ("." and
+   * ".." gone, each existing name in its on-disk spelling); may throw a Java IOException.
+   */
+  canonicalize(path: string): string;
+  /**
+   * Opens the file at path for reading from its start: a handle, or the reason Windows gives ("The system
+   * cannot find the file specified", "Access is denied" for a folder, ...).
+   */
+  openForRead(path: string): { handle: number } | { reason: string };
+  /** Reads up to max (> 0) bytes from the handle's position: fewer at the end, none (empty) past it. */
+  read(handle: number, max: number): Uint8Array;
 }
 
 let hostFileSystem: HostFileSystem | null = null;
@@ -144,6 +310,76 @@ let hostFileSystem: HostFileSystem | null = null;
 /** Installs (or with null, removes) the host's file system. With none, opening a file refuses. */
 export function setHostFileSystem(fs: HostFileSystem | null): void {
   hostFileSystem = fs;
+}
+
+/** The host's file system, or a refusal naming what needed it. */
+function fileSystem(what: string): HostFileSystem {
+  if (hostFileSystem === null) throw new Error(`${what} is not supported by the port without a host file system (setHostFileSystem)`);
+  return hostFileSystem;
+}
+
+/**
+ * What FileInputStream(File) and FileOutputStream(File) do before and around the native open, as Java 8
+ * does: a null File is NullPointerException; an invalid path (File.isInvalid: a NUL) FileNotFoundException
+ * "Invalid file path"; the empty path " (No such file or directory)", the native open's own text; any other
+ * refusal "<path> (<the host's reason>)". jdk-oracle cases "fosOpen" and "fisOpen".
+ */
+function openFile(file: JavaFile | null, what: string, open: (host: HostFileSystem, path: string) => { handle: number } | { reason: string }): { fs: HostFileSystem; handle: number } {
+  if (file === null) throwJava("NullPointerException");
+  const path = file.getPath();
+  if (file.isInvalid()) throwJava("FileNotFoundException", "Invalid file path");
+  if (path === "") throwJava("FileNotFoundException", " (No such file or directory)");
+  const fs = fileSystem(what);
+  const r = open(fs, path);
+  if ("reason" in r) throwJava("FileNotFoundException", path + " (" + r.reason + ")");
+  return { fs, handle: r.handle };
+}
+
+/** java.io.InputStream, as the port's file streams implement it. */
+export interface JavaFileReadStream {
+  read$B(b: Uint8Array): number;
+  close(): void;
+}
+
+/**
+ * java.io.FileInputStream (Java 8) over the host's file system, the part LogFileGenerator.copy uses:
+ * FileInputStream(File), read(byte[]) and close(). The checks before the open are FileOutputStream's
+ * (openFile; jdk-oracle case "fisOpen"). read(b) reads into b from its start: an empty array reads 0, even
+ * after close (the JVM answers so: jdk-oracle case "fsOps", op readClosed), a closed stream is IOException
+ * "Stream Closed", the end is -1, and otherwise the count the host read (fsOps, op read).
+ */
+export class JavaFileInputStream implements JavaFileReadStream {
+  private readonly fs: HostFileSystem;
+  private readonly handle: number;
+  private closed = false;
+
+  private constructor(fs: HostFileSystem, handle: number) {
+    this.fs = fs;
+    this.handle = handle;
+  }
+
+  /** new FileInputStream(File). */
+  static new$File(file: JavaFile | null): JavaFileInputStream {
+    const { fs, handle } = openFile(file, "FileInputStream", (host, path) => host.openForRead(path));
+    return new JavaFileInputStream(fs, handle);
+  }
+
+  /** read(byte[]): the count read into b from its start, -1 at the end. */
+  read$B(b: Uint8Array): number {
+    if (b.length === 0) return 0;
+    if (this.closed) throwJava("IOException", "Stream Closed");
+    const got = this.fs.read(this.handle, b.length);
+    if (got.length === 0) return -1;
+    b.set(got, 0);
+    return got.length;
+  }
+
+  /** close(): releases the file once; a second close does nothing. */
+  close(): void {
+    if (this.closed) return;
+    this.closed = true;
+    this.fs.close(this.handle);
+  }
 }
 
 /** java.io.OutputStream, as the port's streams implement it. */
@@ -176,20 +412,15 @@ export class JavaFileOutputStream implements JavaOutputStream {
 
   /** new FileOutputStream(File). */
   static new$File(file: JavaFile | null): JavaFileOutputStream {
-    if (file === null) throwJava("NullPointerException");
-    const path = file.getPath();
-    if (path.indexOf("\u0000") >= 0) throwJava("FileNotFoundException", "Invalid file path");
-    if (path === "") throwJava("FileNotFoundException", " (No such file or directory)");
-    if (hostFileSystem === null) throw new Error("FileOutputStream is not supported by the port without a host file system (setHostFileSystem)");
-    const r = hostFileSystem.openForWrite(path);
-    if ("reason" in r) throwJava("FileNotFoundException", path + " (" + r.reason + ")");
-    return new JavaFileOutputStream(hostFileSystem, r.handle);
+    const { fs, handle } = openFile(file, "FileOutputStream", (host, path) => host.openForWrite(path));
+    return new JavaFileOutputStream(fs, handle);
   }
 
   write$BII(b: Uint8Array, off: number, len: number): void {
     // Java 8's native writeBytes returns at once for a length of 0, before it looks at the descriptor, so an
-    // empty write after close() does nothing (jdk case fosClosed, op "e"). No ADL caller writes 0 bytes:
-    // StreamEncoder writes only when it holds bytes.
+    // empty write after close() does nothing (jdk cases fosClosed, op "e", and fsOps, op writeClosed). No ADL
+    // caller writes 0 bytes: StreamEncoder writes only when it holds bytes, and LogFileGenerator.copy only what
+    // read returned.
     if (len === 0) return;
     // After close() the descriptor is gone: Java's native writeBytes throws "Stream Closed" (jdk case
     // fosClosed). close() marks the stream closed before the host's close, so this holds after a close

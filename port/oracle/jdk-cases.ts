@@ -86,6 +86,14 @@ export type JdkCase =
   | { fn: "clock"; read: "now" | "long"; ms: string }
   /** With the default zone set to zone: new SimpleDateFormat(pattern).format(new Date(ms)); ms as decimal text, null for a null Date. */
   | { fn: "format"; zone: string; pattern: string | null; ms: string | null }
+  /** new FileInputStream(new File(path)) in the oracle's working folder (path null: a null File), then close(). */
+  | { fn: "fisOpen"; path: string | null }
+  /** new File(parent === null ? null : new File(parent), child): [getPath(), getParent()]. */
+  | { fn: "fileChild"; parent: string | null; child: string | null }
+  /** new File(path): [getParent(), getParentFile()?.getPath(), getParentFile()?.getParent()] (null where none). */
+  | { fn: "fileParent"; path: string }
+  /** File and stream operations in order on a fresh temporary folder, written "${T}" (oracle/jdk-oracle.js case fsOps). */
+  | { fn: "fsOps"; ops: (string | number)[][] }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
@@ -639,6 +647,27 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "clock", read: "long", ms };
   }
   yield* formatCases();
+  yield* fileCases();
+}
+
+/** The host file system behind LogFileGenerator (src/java/io.ts JavaFile, JavaFileInputStream; test/lib/memory-fs.ts). */
+function* fileCases(): Generator<JdkCase> {
+  const S = "\\";
+  const T = "${T}";
+  for (const path of ["zz-port-missing" + S + "a.xml", "zz-port-missing.xml", ".", "..", "", "a\u0000b", null, "?.xml", "a*b.xml", "C:" + S + "zz-port-missing" + S + "x" + S + "a.xml", S + S + "zz-port-no-such-server" + S + "share" + S + "a.xml"]) yield { fn: "fisOpen", path };
+  for (const parent of [null, "", "a", "C:", "C:" + S, S, S + S + "srv" + S + "share", "a" + S + "b"]) {
+    for (const child of [null, "", "b", S + "b", S + S + "b", "b" + S, "/b/c/", S + S, S, "C:" + S + "x", ".."]) yield { fn: "fileChild", parent, child };
+  }
+  for (const path of ["C:" + S + "a" + S + "b", "C:" + S + "a", "C:" + S, "C:", "C:a", S + S + "srv" + S + "share" + S + "x", S + S + "srv" + S + "share", S + "a", S, "a" + S + "b", "a", "", "a ", "a " + S + "b"]) yield { fn: "fileParent", path };
+  const p = (...names: string[]): string => [T, ...names].join(S);
+  // Folders: made twice, found in another case, made under a missing parent, with "..", and the empty path.
+  yield { fn: "fsOps", ops: [["exists", T], ["isDirectory", T], ["mkdir", p("a")], ["mkdir", p("a")], ["exists", p("A")], ["isDirectory", p("a")], ["mkdir", p("b", "c")], ["mkdirs", p("b", "c", "d")], ["mkdirs", p("b", "c", "d")], ["list", p("b")], ["mkdirs", p("x", "..", "y", "z")], ["list", T], ["exists", p("x")], ["mkdirs", p("m", "n", "o", "..")], ["list", p("m")], ["list", p("m", "n")], ["exists", ""], ["isDirectory", ""], ["list", p("nothere")], ["listFiles", p("nothere")], ["exists", "a\u0000b"], ["isDirectory", "a\u0000b"], ["mkdir", p("n\u0000")], ["mkdirs", p("n\u0000")], ["list", p("n\u0000")]] };
+  // A file: written from an offset, read in pieces, read with an empty array, read after close, not a folder.
+  yield { fn: "fsOps", ops: [["write", p("f.txt"), "hello"], ["exists", p("f.txt")], ["isDirectory", p("f.txt")], ["mkdir", p("f.txt")], ["mkdirs", p("f.txt", "sub")], ["list", p("f.txt")], ["listFiles", p("f.txt")], ["read", p("f.txt"), 2], ["read", p("f.txt"), 1024], ["read", p("f.txt"), 0], ["readClosed", p("f.txt")], ["read", p("missing.txt"), 4], ["read", T, 4], ["read", p("nodir", "x.txt"), 4], ["write", p("nodir", "x.txt"), "x"], ["write", p("f.txt"), ""], ["read", p("f.txt"), 4], ["writeClosed", p("g.txt")]] };
+  // Order of a listing, and names found in another case.
+  yield { fn: "fsOps", ops: [["mkdir", p("b")], ["write", p("A.txt"), ""], ["write", p("c.TXT"), "x"], ["mkdir", p("_u")], ["write", p("10.txt"), "y"], ["write", p("9.txt"), "z"], ["mkdir", p("a b")], ["list", T], ["listFiles", T], ["read", p("A.txt"), 8], ["mkdirs", p("B", "n")], ["list", p("b")], ["read", p("C.txt"), 8]] };
+  // The canonical spelling mkdirs builds on: an existing folder in another case.
+  yield { fn: "fsOps", ops: [["mkdir", p("Sub")], ["mkdirs", p("SUB", "x", "y")], ["list", p("Sub")], ["listFiles", p("sub")], ["exists", p("sub", "X", "Y")], ["listFiles", p("sub", "x")], ["mkdir", p("SUB", "z")], ["canonical", p("sub", "Z", "new.txt")], ["canonical", p("sub", "x", "..", "X", "Y")], ["canonical", p("nothere", "a")], ["write", p("SUB", "z", "F.txt"), "q"], ["canonical", p("sub", "z", "f.TXT")], ["write", p("sub", "z", "f.TXT"), "r"], ["canonical", p("SUB", "Z", "F.TXT")], ["list", p("Sub", "z")], ["canonical", T], ["canonical", p("n\u0000")]] };
 }
 
 /**

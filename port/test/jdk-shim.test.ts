@@ -24,7 +24,7 @@ import { javaDigitRadix, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { JavaDate, setHostClock } from "../src/java/Date.ts";
 import { JavaSimpleDateFormat } from "../src/java/SimpleDateFormat.ts";
 import { JavaTimeZone, setHostZone } from "../src/java/TimeZone.ts";
-import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
+import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileInputStream, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
 import type { JavaOutputStream } from "../src/java/io.ts";
 import { MemoryFileSystem } from "./lib/memory-fs.ts";
 import { Pattern as JavaPattern } from "../src/java/regex.ts";
@@ -150,6 +150,77 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
       return { thr: j.toString() };
     }
   });
+}
+
+/** One op of jdk-oracle case fsOps (oracle/jdk-oracle.js fsOps), on the installed MemoryFileSystem. */
+function fsOp([op, path, arg]: [string, string, ...(string | number)[]]): Result {
+  const ascii = (t: string): Uint8Array => Uint8Array.from(t, (ch) => ch.charCodeAt(0));
+  try {
+    const f = new JavaFile(path);
+    switch (op) {
+      case "exists": return { ret: f.exists() };
+      case "isDirectory": return { ret: f.isDirectory() };
+      case "mkdir": return { ret: f.mkdir() };
+      case "mkdirs": return { ret: f.mkdirs() };
+      case "list": return { ret: f.list() };
+      case "listFiles": return { ret: f.listFiles()?.map((x) => x.getPath()) ?? null };
+      case "canonical": return { ret: f.getCanonicalPath() };
+      case "write": {
+        const text = arg as string;
+        const w = JavaFileOutputStream.new$File(f);
+        w.write$BII(ascii("_" + text), 1, text.length);
+        w.close();
+        return { ret: "written" };
+      }
+      case "read": {
+        const r = JavaFileInputStream.new$File(f);
+        const buf = new Uint8Array(arg as number);
+        const counts: number[] = [];
+        let text = "";
+        for (;;) {
+          const n = r.read$B(buf);
+          counts.push(n);
+          if (n <= 0) break;
+          for (let k = 0; k < n; k++) text += String.fromCharCode(buf[k]);
+        }
+        r.close();
+        return { ret: { counts, text } };
+      }
+      case "readClosed": {
+        const rc = JavaFileInputStream.new$File(f);
+        rc.close();
+        const empty = rc.read$B(new Uint8Array(0));
+        try {
+          rc.read$B(new Uint8Array(4));
+          return { ret: ["read", empty] };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { ret: [j.toString(), empty] };
+        }
+      }
+      case "writeClosed": {
+        const wc = JavaFileOutputStream.new$File(f);
+        wc.close();
+        const once = (b: Uint8Array, n: number): string => {
+          try {
+            wc.write$BII(b, 0, n);
+            return "written";
+          } catch (e) {
+            const j = asJava(e);
+            if (j === null) throw e;
+            return j.toString();
+          }
+        };
+        return { ret: [once(new Uint8Array(0), 0), once(ascii("x"), 1)] };
+      }
+      default: throw new Error("bad fsOps op " + op);
+    }
+  } catch (e) {
+    const j = asJava(e);
+    if (j === null) throw e;
+    return { thr: j.toString() };
+  }
 }
 
 function run(c: JdkCase): unknown {
@@ -329,6 +400,34 @@ function run(c: JdkCase): unknown {
         return String(JavaDate.new$().getTime());
       } finally {
         setHostClock(null);
+      }
+    }
+    case "fisOpen": {
+      // The oracle opens in its working folder, where none of these names exists.
+      setHostFileSystem(new MemoryFileSystem());
+      try {
+        JavaFileInputStream.new$File(c.path === null ? null : new JavaFile(c.path)).close();
+        return "opened";
+      } finally {
+        setHostFileSystem(null);
+      }
+    }
+    case "fileChild": {
+      const f = JavaFile.new$FS(c.parent === null ? null : new JavaFile(c.parent), c.child);
+      return [f.getPath(), f.getParent()];
+    }
+    case "fileParent": {
+      const f = new JavaFile(c.path);
+      const pf = f.getParentFile();
+      return [f.getParent(), pf === null ? null : pf.getPath(), pf === null ? null : pf.getParent()];
+    }
+    case "fsOps": {
+      // "${T}" stands for the oracle's fresh temporary folder, a root here.
+      setHostFileSystem(new MemoryFileSystem(["${T}"]));
+      try {
+        return c.ops.map((op) => fsOp(op as [string, string, ...(string | number)[]]));
+      } finally {
+        setHostFileSystem(null);
       }
     }
     case "arrayListIter": {

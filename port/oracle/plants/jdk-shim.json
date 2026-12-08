@@ -757,18 +757,6 @@
       "to": "throwJava(\"FileNotFoundException\", path + \": \" + r.reason);"
     },
     {
-      "name": "shim FileOutputStream: write after close message",
-      "file": "src/java/io.ts",
-      "from": "    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
-      "to": "    if (this.closed) throwJava(\"IOException\", \"Stream closed\");"
-    },
-    {
-      "name": "shim FileOutputStream: write after close allowed",
-      "file": "src/java/io.ts",
-      "from": "    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
-      "to": "    if (false) throwJava(\"IOException\", \"Stream Closed\");"
-    },
-    {
       "name": "utf16Decode: FF FE read as big-endian",
       "file": "src/java/charset.ts",
       "from": "      order = m === 0xfffe ? \"little\" : \"big\";",
@@ -1135,10 +1123,262 @@
       "to": "      if (segs[mid][0] < t) lo = mid;"
     },
     {
+      "name": "shim FileOutputStream: write after close message",
+      "file": "src/java/io.ts",
+      "from": "the handle.\n    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
+      "to": "the handle.\n    if (this.closed) throwJava(\"IOException\", \"Stream closed\");"
+    },
+    {
+      "name": "shim FileOutputStream: write after close allowed",
+      "file": "src/java/io.ts",
+      "from": "the handle.\n    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
+      "to": "the handle.\n    if (false) throwJava(\"IOException\", \"Stream Closed\");"
+    },
+    {
       "name": "shim FileOutputStream: a 0-byte write after close throws",
       "file": "src/java/io.ts",
       "from": "    if (len === 0) return;\n",
       "to": ""
+    },
+    {
+      "name": "shim FileOutputStream: the offset ignored",
+      "file": "src/java/io.ts",
+      "from": "this.fs.write(this.handle, b.slice(off, off + len));",
+      "to": "this.fs.write(this.handle, b.slice(0, len));"
+    },
+    {
+      "name": "shim File(File, String): an empty parent is not the root",
+      "file": "src/java/io.ts",
+      "from": "JavaFile.resolve(parent.path === \"\" ? \"\\\\\" : parent.path, c)",
+      "to": "JavaFile.resolve(parent.path, c)"
+    },
+    {
+      "name": "shim File(File, String): a null parent resolved against the root",
+      "file": "src/java/io.ts",
+      "from": "const path = parent === null ? c :",
+      "to": "const path = parent === null ? \"\\\\\" + c :"
+    },
+    {
+      "name": "shim File.resolve: a child's double slash loses one",
+      "file": "src/java/io.ts",
+      "from": "childStart = child[1] === \"\\\\\" ? 2 : 1;",
+      "to": "childStart = 1;"
+    },
+    {
+      "name": "shim File.resolve: a slashes-only child keeps the parent's trailing slash",
+      "file": "src/java/io.ts",
+      "from": "if (cn === childStart) return parent[pn - 1] === \"\\\\\" ? parent.substring(0, pn - 1) : parent;",
+      "to": "if (cn === childStart) return parent;"
+    },
+    {
+      "name": "shim File.resolve: a parent's trailing slash doubled",
+      "file": "src/java/io.ts",
+      "from": "    if (parent[pn - 1] === \"\\\\\") parentEnd--;\n",
+      "to": ""
+    },
+    {
+      "name": "shim File.resolve: a trailing slash trimmed (a later JDK)",
+      "file": "src/java/io.ts",
+      "from": "    return parent.substring(0, parentEnd) + sep + child.substring(childStart);",
+      "to": "    const j = parent.substring(0, parentEnd) + sep + child.substring(childStart);\n    return j.length > 1 && j.endsWith(\"\\\\\") && j[j.length - 2] !== \":\" ? j.slice(0, -1) : j;"
+    },
+    {
+      "name": "shim File.resolve: a drive alone kept relative (a later JDK)",
+      "file": "src/java/io.ts",
+      "from": "const sep = child[childStart] === \"\\\\\" ? \"\" : \"\\\\\";",
+      "to": "const sep = child[childStart] === \"\\\\\" || (pn === 2 && parent[1] === \":\") ? \"\" : \"\\\\\";"
+    },
+    {
+      "name": "shim File.resolve: an empty child adds a slash",
+      "file": "src/java/io.ts",
+      "from": "if (cn === 0) return parent;",
+      "to": "if (cn === 0) return parent + \"\\\\\";"
+    },
+    {
+      "name": "shim File.isInvalid: a NUL is valid",
+      "file": "src/java/io.ts",
+      "from": "return this.path.indexOf(\"\\u0000\") >= 0;",
+      "to": "return false;"
+    },
+    {
+      "name": "shim File.isInvalid: the path parser's checks (enableADS false)",
+      "file": "src/java/io.ts",
+      "from": "return this.path.indexOf(\"\\u0000\") >= 0;",
+      "to": "return this.path.indexOf(\"\\u0000\") >= 0 || /[?*<>|\"]/.test(this.path);"
+    },
+    {
+      "name": "shim File.exists: an invalid path asked of the host",
+      "file": "src/java/io.ts",
+      "from": "    if (this.isInvalid()) return false;\n    return fileSystem(\"File.exists\")",
+      "to": "    return fileSystem(\"File.exists\")"
+    },
+    {
+      "name": "shim File.exists: a folder only",
+      "file": "src/java/io.ts",
+      "from": "attributes(this.path) !== null;",
+      "to": "attributes(this.path) === \"directory\";"
+    },
+    {
+      "name": "shim File.isDirectory: an invalid path asked of the host",
+      "file": "src/java/io.ts",
+      "from": "    if (this.isInvalid()) return false;\n    return fileSystem(\"File.isDirectory\")",
+      "to": "    return fileSystem(\"File.isDirectory\")"
+    },
+    {
+      "name": "shim File.isDirectory: any entry",
+      "file": "src/java/io.ts",
+      "from": "return fileSystem(\"File.isDirectory\").attributes(this.path) === \"directory\";",
+      "to": "return fileSystem(\"File.isDirectory\").attributes(this.path) !== null;"
+    },
+    {
+      "name": "shim File.mkdir: an invalid path asked of the host",
+      "file": "src/java/io.ts",
+      "from": "    if (this.isInvalid()) return false;\n    return fileSystem(\"File.mkdir\")",
+      "to": "    return fileSystem(\"File.mkdir\")"
+    },
+    {
+      "name": "shim File.mkdirs: an existing path is true",
+      "file": "src/java/io.ts",
+      "from": "    if (this.exists()) return false;\n    if (this.mkdir()) return true;",
+      "to": "    if (this.exists()) return true;\n    if (this.mkdir()) return true;"
+    },
+    {
+      "name": "shim File.mkdirs: an IOException gives true",
+      "file": "src/java/io.ts",
+      "from": "      caught($e, \"IOException\");\n      return false;",
+      "to": "      caught($e, \"IOException\");\n      return true;"
+    },
+    {
+      "name": "shim File.mkdirs: the parent not made first",
+      "file": "src/java/io.ts",
+      "from": "(parent.mkdirs() || parent.exists())",
+      "to": "parent.exists()"
+    },
+    {
+      "name": "shim File.mkdirs: the folder itself not made",
+      "file": "src/java/io.ts",
+      "from": "(parent.mkdirs() || parent.exists()) && canonFile.mkdir();",
+      "to": "(parent.mkdirs() || parent.exists());"
+    },
+    {
+      "name": "shim File.mkdirs: this file's parent, not the canonical file's",
+      "file": "src/java/io.ts",
+      "from": "    const parent = canonFile.getParentFile();",
+      "to": "    const parent = this.getParentFile();"
+    },
+    {
+      "name": "shim File.getCanonicalPath: an invalid path asked of the host",
+      "file": "src/java/io.ts",
+      "from": "    if (this.isInvalid()) throwJava(\"IOException\", \"Invalid file path\");\n",
+      "to": ""
+    },
+    {
+      "name": "shim File.getParent: the prefix never a parent",
+      "file": "src/java/io.ts",
+      "from": "      if (this.prefixLength > 0 && this.path.length > this.prefixLength) return this.path.substring(0, this.prefixLength);\n",
+      "to": ""
+    },
+    {
+      "name": "shim File.getParent: the slash kept",
+      "file": "src/java/io.ts",
+      "from": "    return this.path.substring(0, index);\n  }",
+      "to": "    return this.path.substring(0, index + 1);\n  }"
+    },
+    {
+      "name": "shim File.list: an invalid path asked of the host",
+      "file": "src/java/io.ts",
+      "from": "    if (this.isInvalid()) return null;\n    return fileSystem(\"File.list\")",
+      "to": "    return fileSystem(\"File.list\")"
+    },
+    {
+      "name": "shim File.listFiles: bare names",
+      "file": "src/java/io.ts",
+      "from": "return ss.map((name) => JavaFile.ofNormalized(JavaFile.resolve(this.path, name), this.prefixLength));",
+      "to": "return ss.map((name) => new JavaFile(name));"
+    },
+    {
+      "name": "shim FileInputStream: opened for writing",
+      "file": "src/java/io.ts",
+      "from": "(host, path) => host.openForRead(path)",
+      "to": "(host, path) => host.openForWrite(path)"
+    },
+    {
+      "name": "shim FileInputStream: an empty array read after close throws",
+      "file": "src/java/io.ts",
+      "from": "    if (b.length === 0) return 0;\n",
+      "to": ""
+    },
+    {
+      "name": "shim FileInputStream: a read after close allowed",
+      "file": "src/java/io.ts",
+      "from": "    if (b.length === 0) return 0;\n    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
+      "to": "    if (b.length === 0) return 0;"
+    },
+    {
+      "name": "shim FileInputStream: closed message",
+      "file": "src/java/io.ts",
+      "from": "    if (b.length === 0) return 0;\n    if (this.closed) throwJava(\"IOException\", \"Stream Closed\");",
+      "to": "    if (b.length === 0) return 0;\n    if (this.closed) throwJava(\"IOException\", \"Stream closed\");"
+    },
+    {
+      "name": "shim FileInputStream: the end is 0",
+      "file": "src/java/io.ts",
+      "from": "if (got.length === 0) return -1;",
+      "to": "if (got.length === 0) return 0;"
+    },
+    {
+      "name": "shim FileInputStream: bytes placed at the end",
+      "file": "src/java/io.ts",
+      "from": "    b.set(got, 0);",
+      "to": "    b.set(got, b.length - got.length);"
+    },
+    {
+      "name": "memory fs: listing in code-unit order, not NTFS's",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      return ux < uy ? -1 : ux > uy ? 1 : 0;",
+      "to": "      return x < y ? -1 : x > y ? 1 : 0;"
+    },
+    {
+      "name": "memory fs: names matched with case",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    return upcase(MemoryFileSystem.text(a));",
+      "to": "    return MemoryFileSystem.text(a);"
+    },
+    {
+      "name": "memory fs: \"..\" kept as a name",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      if (n === \"..\") names.pop();",
+      "to": "      if (n === \"..\") names.push(n);"
+    },
+    {
+      "name": "memory fs: the empty path refused",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    if (path === \"\") return null;\n",
+      "to": ""
+    },
+    {
+      "name": "memory fs: a missing file read as a missing folder",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    if (e === undefined) return { reason: \"The system cannot find the file specified\" };",
+      "to": "    if (e === undefined) return { reason: \"The system cannot find the path specified\" };"
+    },
+    {
+      "name": "memory fs: existing names spelled as given",
+      "file": "test/lib/memory-fs.ts",
+      "from": "      out += \"\\\\\" + (e === undefined ? a.names[i] : e.name);",
+      "to": "      out += \"\\\\\" + a.names[i];"
+    },
+    {
+      "name": "memory fs: a rewritten file takes the new spelling",
+      "file": "test/lib/memory-fs.ts",
+      "from": "name: e?.name ?? a.names[a.names.length - 1], abs: a, kind: \"file\"",
+      "to": "name: a.names[a.names.length - 1], abs: a, kind: \"file\""
+    },
+    {
+      "name": "memory fs: an existing file kept on opening for write",
+      "file": "test/lib/memory-fs.ts",
+      "from": "kind: \"file\", bytes: new Uint8Array(0) });",
+      "to": "kind: \"file\", bytes: e?.kind === \"file\" ? e.bytes : new Uint8Array(0) });"
     }
   ],
   "equivalent": [
@@ -1165,6 +1405,22 @@
     {
       "name": "iterator: end checked before comodification",
       "reason": "The port's ArrayList has one structural change, add, which grows the list; so after any change since the iterator was made, the cursor is below the size and the end test cannot fail: the two tests never both fail, and their order is not observable. Planted and run: missed."
+    },
+    {
+      "name": "shim File(File, String): a null child allowed",
+      "reason": "Without the check, normalize(null) reads null.length, a JavaScript TypeError that runtime.asJava turns into java.lang.NullPointerException with no message, before anything else happens: the same exception the check throws. (Java's own fs.normalize(null) would also throw it.) Planted and run (jdk-oracle case fileChild, the 8 null children): missed."
+    },
+    {
+      "name": "shim File.mkdirs: no mkdir before the canonical path",
+      "reason": "When mkdir() would make the folder, its parent exists, and the canonical path names the same folder (the host resolves \".\", \"..\" and case for both), so the canonical route finds the parent (mkdirs false, exists true) and canonFile.mkdir() makes it: true either way, the same folder made. The two differ only on a host whose canonical path names another folder than the path itself (a stale entry in Java 8's canonicalization cache, a junction), which no record shows and test/lib/memory-fs.ts does not model. Planted and run (jdk-oracle case fsOps, 9 mkdirs): missed."
+    },
+    {
+      "name": "shim File.getCanonicalFile: prefix length 0",
+      "reason": "The prefix length reaches only getParentFile in mkdirs. Under a placeholder root (every canonical path the memory file system gives) it is 0 either way. Under a drive it changes the parent of a top-level folder from \"C:\\\" to \"C:\"; Java 8 says both exist (oracle/probes/drive-root-probe.js on jre1.8.0_491, 2026-12-07: File(\"C:\").exists() and isDirectory() true), so mkdirs goes on to the same canonFile.mkdir(). Planted and run (jdk-oracle case fsOps): missed."
+    },
+    {
+      "name": "shim File.getParentFile: the parent's own prefix length",
+      "reason": "A parent's path is its child's path cut at the last separator, never before the prefix, or the prefix itself, so it begins with the child's whole prefix and prefixLength gives the same value for both: Java passes the child's only to save the work. Planted and run (jdk-oracle cases fileParent, which reads each parent's parent, and fsOps): missed."
     }
   ]
 }

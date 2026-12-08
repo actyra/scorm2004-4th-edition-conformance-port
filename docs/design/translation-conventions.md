@@ -347,7 +347,7 @@ JDK boundary, never guessed by it. Six so far:
 | The default time zone | `TimeZone`'s native lookup | `setHostZone` (src/java/TimeZone.ts) | the pinned America/New_York, or the scenario's `zone` |
 | `os.name` | `System.getProperty` | `setSystemProperty("os.name", ...)` (src/java/system.ts); unset reads null | the scenario's `osName` |
 | What a command prints | `Runtime.exec(String)` | `setHostExec` (src/java/process.ts): the command string in, the decoded standard output out, or null when the program cannot be started (IOException) | test/lib/cmd-echo.ts, answering from the scenario's `env` |
-| Files written | `FileOutputStream` (open, write, close) | `setHostFileSystem` (src/java/io.ts): open answers a handle or the reason Windows gives; write and close may throw a Java IOException (a full disk) | test/lib/memory-fs.ts, answering as Windows did for the recorded path shapes; a scenario's `files` folder is `${FILES}` |
+| Files and folders | `File` (exists, isDirectory, mkdir, list, getCanonicalPath), `FileOutputStream`, `FileInputStream` | `setHostFileSystem` (src/java/io.ts): a path's attributes, making a folder, a folder's names in the host's order, the canonical path, and open (a handle or the reason Windows gives), read, write and close; write and close may throw a Java IOException (a full disk) | test/lib/memory-fs.ts, answering as Windows (NTFS) did for the recorded path shapes; a scenario's `files` folder is `${FILES}` |
 | When a started thread runs | `Thread.start()` | `setHostSchedule` (src/java/threads.ts): the thread's work, to run later, never inside the call that started it | the replay runs everything scheduled after each step, as the oracle waits for the writers to park |
 | The time | `System.currentTimeMillis()` as `new Date()` reads it | `setHostClock` (src/java/Date.ts): milliseconds as a Java long, read once per `new Date()`; with none, `new Date()` refuses | the scenario's `clock`, or a `clock` step; none pinned, `new Date()` refuses |
 
@@ -387,6 +387,23 @@ byte-identical, and the JDK cases' earlier 41,983 results are unchanged. The jdk
 pins the clock at seven values from the long range's ends to 2^53 + 1 and reads `new Date()` and
 `new Date(long)` back through `getTime()`. The `${TS}` rule in oracle/normalize.ts, which replaced
 LogFileGenerator's stamp, is gone: a stamp is now reproducible, and the replay must produce it exactly.
+
+**The file system.** What the port keeps of `java.io.File` is Java 8u491's Java code: normalization,
+`File(File, String)` and `listFiles` through `WinNTFileSystem.resolve`, `getParent`, the invalid-path rule
+and `mkdirs`' steps (exists, mkdir, the canonical file's parent made first, then the folder). What it hands
+the host is what Java 8 hands its native code: `getBooleanAttributes`, `createDirectory`, `list`, and
+`canonicalize`, which also stands for `user.dir` and the canonicalization cache Java 8 turns on by default
+(`sun.io.useCanonCaches`). Three Java 8 facts differ from later JDKs and were read from the class files
+extracted from its rt.jar (see "What is translated from" for why `-cp rt.jar` is not enough):
+`resolve` neither trims a trailing separator nor keeps a drive ("C:") relative, and `isInvalid` rejects
+only a NUL unless `jdk.io.File.enableADS` is "false". The jdk-oracle cases `fileChild` (88), `fileParent`
+(14) and `fisOpen` (11) hold the Java side to the JVM's; `fsOps` (4 sequences of 73 operations on a fresh
+temporary folder, written `${T}`) holds the Java side and test/lib/memory-fs.ts together to the JVM on
+NTFS: names matched without case but kept as made (the canonical path spells each existing name as made,
+and a rewritten file keeps its name), a listing in NTFS's order, `..` resolved by name, the reasons an open
+fails, reads in pieces, and a write of 0 bytes after close, which Java 8 lets pass. The
+memory file system refuses any shape the oracle did not record (a drive-relative path, a name ending in a
+dot or space, a file used as a folder) rather than guess Windows' answer.
 
 **printStackTrace.** `Throwable.printStackTrace()` writes `toString()` to System.err, without the
 `\tat ...` frames: they name the JVM's call stack (class, method, source line), which the port does not
