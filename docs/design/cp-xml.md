@@ -246,6 +246,54 @@ text.
   is checked from below by loaded-classes runs of the original over the 188 packages, with the verifier off
   and on.
 - **Network pinned:** `http://www.w3.org/2001/xml.xsd` answered with the bytes in section 2 on both sides.
+- **The parse oracle (#88).** `oracle/cp-parse.js` is driven by `scripts/cp-parse-golden.ts` and writes
+  `oracle/cp-parse.golden.json`. Its corpus is the 188 packages plus 27 mutations of CM-01 (`scripts/cp-parse-corpus.ts`):
+  well-formedness faults, encodings, the XML declaration, and the package in a folder whose name has `#`
+  and `%`.
+
+  It records the three ways ADL's code parses a manifest:
+  - WellformednessSaxParser, as WellformednessChecker runs it;
+  - SchemaValidationDOMParser, with SchemaHandler's schemaLocation list, as SchemaValidationChecker runs it;
+  - ADLDOMParser.parseForWellformedness(path, true, false), as ContentPackageTester runs it.
+
+  The first two read PackageProcessor's paths from CheckerStateData, as their checkers do: the folder
+  escaped by URIHandler.escapeSpecialCharacters, which the SAX parsers decode again. ContentPackageTester
+  gives ADLDOMParser its own base directory, unescaped, and so does the oracle.
+
+  It also records the Validator as a whole.
+
+  - **The ErrorHandler boundary.** Each recorder is a `Java.extend` subclass of ADL's own class. Its handler
+    records the call and then runs ADL's method. ADL configures the parser itself, and none of ADL's
+    handlers throws (their bytecode has no athrow), so the recorded sequence is the original's.
+  - **What the recorders capture.**
+    - System.err is captured around each step. Where ADL set no ErrorHandler, which is the case for an empty
+      schemaLocation, Xerces's default handler prints `[Fatal Error] :L:C: message` there.
+    - The Validator runs first for each package. A run of the Validator alone and a run of the parses alone
+      give the same records, so neither half changes the other.
+  - **Determinism.** Two runs must be byte-identical. The corpus path is written `{corpus}`, and a path the
+    normalization misses fails the run.
+  - **Text survives the JVM's charset.** The oracle prints each record as ASCII JSON, with every character
+    above U+007E escaped. System.err is captured and read in the JVM's default charset, because Xerces's
+    default handler wraps System.err in its own PrintWriter, which encodes with it.
+  - **The JVM's default charset is pinned to Cp1252**, the default of a US-English Windows machine. ADL's
+    FileHandler reads a file with no byte order mark through FileReader, so the charset decides how such a
+    file is decoded, and its declared encoding is not used. WF-26 shows it: a UTF-8 manifest with
+    "O with diaeresis" in an attribute name is not well-formed here, because C3 96 read as Cp1252 is
+    A-tilde and U+2013, and U+2013 may not appear in a name. With UTF-8 as the default charset it parses.
+  - **What the original does with the mutations.**
+    - An empty manifest makes validate() throw IllegalArgumentException.
+    - WF-14 to WF-16 parse as well-formed: a UTF-16 declaration over single-byte content, a UTF-16LE byte
+      order mark with UTF-8 declared, and bytes that are not UTF-8. After that, ManifestRootElementChecker
+      throws a NullPointerException.
+  - **Size.** The Schematron checker's messages are kept as a count and a SHA-256, because step 5 records
+    them. The golden is 0.7 MB.
+  - **Plants.** `scripts/plants-cp-parse.mjs` plants 10 faults in the oracle and the harness. Each one
+    records the golden again and must make the recording or the test fail.
+  - **Checks.** `test/cp-parse.test.ts` checks that the golden holds together:
+    - each handler message is its event's text with line and column;
+    - every other message is a String constant of that ADL class;
+    - the SAX and DOM parses report the same fatal errors;
+    - the checkers carry the parses' messages.
 - **The Schematron engine (S1)** is also checked on three things a corpus of valid and mutated manifests
   would not reach:
   - Saxon 8.8's dynamic errors. ADL turns any TransformerException into one generic message, so one XPath
@@ -262,7 +310,7 @@ schema validation, comes last.
 
 1. The probe of the original (#84: `oracle/cp-probe.js`, `scripts/extract-lms-packages.ts`); then the
    slice script with a services rule, checked against the loaded classes (#87); then the parse-event oracle
-   with the xml.xsd fetch pinned. No translation.
+   with the xml.xsd fetch pinned (#88; section 5). No translation.
 2. The scanner, entity manager, error reporter and XMLMessages: well-formedness and its messages.
 3. The DOM built by DOMParser (AbstractDOMParser, the deferred DOM) and the W3C DOM members ADL reads; then
    ADLDOMParser and DOMTreeUtility, which are ADL units.
