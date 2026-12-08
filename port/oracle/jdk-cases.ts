@@ -90,6 +90,8 @@ export type JdkCase =
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
   | { fn: "lastIndexOf"; s: string | null; t: string | null }
   | { fn: "fileSeparator" }
+  | { fn: "readLines"; text: string }
+  | { fn: "execMissing"; command: string }
   | { fn: "tokenizer"; s: string | null; d: string }
   | { fn: "random"; seed: string; n: number }
   | { fn: "seedUniquifier"; n: number }
@@ -528,6 +530,13 @@ function* cases(): Generator<JdkCase> {
   // BaseGJChronology checks a year's magnitude with it). Long.MIN_VALUE has no positive counterpart and
   // stays negative.
   for (const a of edges) yield { fn: "long", op: "abs", a, b: "0" };
+  // Added for phase1/cts-env, after every earlier case: BufferedReader.readLine (CTSEnvironmentVariable and
+  // EnvironmentVariable read a process's first line with it). Each text is read to the null at its end.
+  for (const text of ["", "a", "a\r\n", "a\r\nb", "a\rb\nc\r\nd", "\r\n\n\r\r\n", "a\r", "\r", "\n", "\n\r", "x\r\r\ny", "%PATH%\r\n", "C:\\Program Files\\x \r\n", " \t \r\n"]) yield { fn: "readLines", text };
+  // Added for phase1/cts-env, after every earlier case: Runtime.exec of a program Windows NT does not have
+  // (command.com, which CTSEnvironmentVariable and EnvironmentVariable run when os.name is Windows 95, 98
+  // or Me). The IOException's text, which no ADL code reads, is the one the port's exec gives.
+  for (const command of ["command.com /c echo %SCORM4ED_TS10ST_HOME%", "command.com /c echo %null%"]) yield { fn: "execMissing", command };
 }
 
 export function buildCases(): JdkCase[] {

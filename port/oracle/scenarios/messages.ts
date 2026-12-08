@@ -46,6 +46,10 @@ export interface Scenario {
   zone?: string;
   /** user.timezone when it is not the zone's id: only "", as Java 8 starts (oracle/call-oracle.js header). */
   userTimezone?: "";
+  /** os.name for the scenario (oracle/call-oracle.js header). */
+  osName?: string | null;
+  /** Environment variables of the scenario's JVM, null for absent (oracle/run-oracle.ts). */
+  env?: Record<string, string | null>;
 }
 
 const S = "Ljava/lang/String;";

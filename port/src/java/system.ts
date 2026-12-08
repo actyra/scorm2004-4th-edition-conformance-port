@@ -39,6 +39,9 @@ export class PrintStream {
  * string, not unset: oracle/probes/TzProbe.java), and TimeZone's first default-zone read writes the zone's id
  * into it (src/java/TimeZone.ts). A host may set it first, as -Duser.timezone does; the replay sets it to
  * what the oracle recorded with. A property nobody set reads as null, as an unset Java property does.
+ * os.name is the host's, as the JVM takes it from the operating system ("Windows 11" for the oracle's Java 8
+ * here): CTSEnvironmentVariable and EnvironmentVariable test it for Windows 95, 98 and Me. The port does
+ * not guess it; a host that reaches those lookups sets it first (the replay sets the scenario's osName).
  */
 const properties = new Map<string, string>([["user.timezone", ""]]);
 

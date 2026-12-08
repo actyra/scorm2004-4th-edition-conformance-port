@@ -64,6 +64,14 @@
  * (src/java/TimeZone.ts): the default TimeZone is still the zone, and TimeZone.setDefault does not write
  * the property, so Joda's initializer finds it empty, as on a host where nothing read the default zone
  * before Joda's first use. No other value is accepted.
+ * A scenario with "osName": "<text>" runs with System property os.name set to it (null: cleared; restored
+ * after): the
+ * os.name ADL's CTSEnvironmentVariable and EnvironmentVariable test for Windows 95, 98 and Me. Any scenario
+ * that reaches those lookups gives it, so its golden does not depend on the recording machine's Windows
+ * version (Java 8 says "Windows 11" or "Windows 10"); the replay leaves os.name unset otherwise.
+ * A scenario with "env": { NAME: value | null } runs in a JVM whose environment has those variables set
+ * (null: absent). run-oracle.ts starts one JVM per distinct env; this script only checks that the JVM it runs
+ * in has the scenario's env ("${HOME}" in a value stands for the test home, checked only for presence).
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
  */
@@ -380,6 +388,7 @@ function usesUnset(s, unset) {
 var TimeZone = Java.type("java.util.TimeZone");
 var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
+var pinnedOsName = System.getProperty("os.name");
 var knownZones = {};
 Java.from(TimeZone.getAvailableIDs()).forEach(function (id) { knownZones[String(id)] = true; });
 
@@ -393,6 +402,19 @@ for (var i = 0; i < scenarios.length; i++) {
     if (sc.userTimezone !== undefined && sc.userTimezone !== "") throw new Error(sc.name + ": userTimezone may only be \"\"");
     System.setProperty("user.timezone", sc.userTimezone !== undefined ? sc.userTimezone : sc.zone);
     TimeZone.setDefault(TimeZone.getTimeZone(sc.zone));
+  }
+  if (sc.env !== undefined) {
+    Object.keys(sc.env).forEach(function (k) {
+      var want = sc.env[k];
+      var got = System.getenv(k);
+      var ok = want === null ? got === null : got !== null && (want.indexOf("${HOME}") >= 0 || String(got) === want);
+      if (!ok) throw new Error(sc.name + ": env " + k + " is " + got + " in this JVM, the scenario wants " + want + " (run through run-oracle.ts)");
+    });
+  }
+  if (sc.osName !== undefined) {
+    if (sc.osName === null) System.clearProperty("os.name");
+    else if (typeof sc.osName !== "string") throw new Error(sc.name + ": osName must be a string or null");
+    else System.setProperty("os.name", sc.osName);
   }
   H.freshLoader();
   H.captureLogging();
@@ -427,6 +449,7 @@ for (var i = 0; i < scenarios.length; i++) {
     results.push(rec);
   }
   out.scenarios.push({ name: sc.name, results: results });
+  if (sc.osName !== undefined) System.setProperty("os.name", pinnedOsName);
   if (sc.zone !== undefined) {
     System.setProperty("user.timezone", pinnedZoneProperty);
     TimeZone.setDefault(pinnedZone);

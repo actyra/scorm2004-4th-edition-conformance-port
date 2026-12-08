@@ -14,6 +14,8 @@ import { JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/ru
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut, setSystemProperty } from "../../src/java/system.ts";
 import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
+import { setHostExec } from "../../src/java/process.ts";
+import { cmdEchoRunner } from "./cmd-echo.ts";
 
 /** The zone oracle/run-oracle.ts pins for every recording. */
 const PINNED_ZONE = "America/New_York";
@@ -60,6 +62,10 @@ export interface Scenario {
   zone?: string;
   /** user.timezone for this scenario when it is not the zone's id: only "", as Java 8 starts (call-oracle.js). */
   userTimezone?: "";
+  /** os.name for this scenario (call-oracle.js header); otherwise unset. */
+  osName?: string | null;
+  /** Environment variables for this scenario's JVM (run-oracle.ts); the command runner answers from them. */
+  env?: Record<string, string | null>;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -203,6 +209,9 @@ export function replay(scenario: Scenario): StepRecord[] {
     setSystemProperty("user.timezone", scenario.userTimezone ?? zone);
     setHostZone(zone);
     JavaTimeZone.setDefault(null);
+    // The host's os.name and command runner, as the oracle's JVM had them (src/java/process.ts header).
+    setSystemProperty("os.name", scenario.osName ?? null);
+    setHostExec(cmdEchoRunner(scenario.env));
     reinitializeClasses();
     const refs: Record<string, unknown> = {};
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
