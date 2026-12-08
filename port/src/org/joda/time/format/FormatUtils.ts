@@ -1,3 +1,5 @@
+// Derived from Joda-Time 1.1 (http://www.joda.org/), licensed under the Apache License 2.0: translated to
+// TypeScript, so changed from the original. License and notice: third-party/joda-time-1.1/ and NOTICE.
 // @port java:org.joda.time.format.FormatUtils
 // Translated from port/decompiled/vineflower/joda-time-1.1/org/joda/time/format/FormatUtils.java. CFR could
 // not structure appendPaddedInteger(StringBuffer, int, int) ("Unable to fully structure code"), so for that

@@ -17,6 +17,8 @@
  *   site/sco-folders.html            the port's own SCO folders page (docs/design/page-host.md D9), not one of
  *                                    ADL's: it puts a SCO's folder on the page host's disk; with its script,
  *                                    site/port/sco-folders.js
+ *   site/NOTICE.txt, LICENSE.txt, third-party/   the repository's notices and the third-party licenses,
+ *                                    byte for byte (NOTICE, section 3)
  *   site/version.txt, .nojekyll, files.txt (every served path in exact case)
  *
  * The suite's tests run in Java applets, which today's browsers do not load; the pages show as the original
@@ -253,7 +255,7 @@ test serves it from its folder on the disk, so its scripts, styles and pictures 
 <h2>On the disk</h2>
 <ul id="folders"></ul>
 <p><a id="suite" href="./">On to the Test Suite</a> (through the site's root, which starts the page host)</p>
-<p>v${version}</p>
+<p>v${version} &middot; <a href="NOTICE.txt">Notices and licenses</a></p>
 <script src="port/sco-folders.js"></script>
 </body>
 </html>
@@ -261,6 +263,19 @@ test serves it from its folder on the disk, so its scripts, styles and pictures 
 );
 // The page host (docs/design/page-host.md): the port's classes as one script, each page's host script, the worker.
 const bundle = buildPortBundle(site);
+// The notices and licenses (NOTICE, section 3): the site serves ADL's jars, and port/jvm.js holds the port's
+// translations of Joda-Time (Apache License 2.0), so they go with it, byte for byte.
+const NOTICES: [string, string][] = [
+  ["NOTICE.txt", "NOTICE"],
+  ["LICENSE.txt", "LICENSE"],
+  ["third-party/joda-time-1.1/LICENSE.txt", "third-party/joda-time-1.1/LICENSE.txt"],
+  ["third-party/joda-time-1.1/NOTICE.txt", "third-party/joda-time-1.1/NOTICE.txt"],
+  ["third-party/xerces-j-2.1.0/LICENSE.txt", "third-party/xerces-j-2.1.0/LICENSE"],
+];
+for (const [to, from] of NOTICES) {
+  mkdirSync(dirname(join(site, to)), { recursive: true });
+  copyFileSync(join(port, "..", from), join(site, to));
+}
 console.log(`build-web: page host built: ${bundle.modules} modules in port/jvm.js${bundle.restored.length ? `; imports TypeScript dropped, put back: ${bundle.restored.join("; ")}` : ""}`);
 writeFileSync(join(site, "version.txt"), version + "\n");
 const copies = [...plan].filter(([p, f]) => p !== f).sort();
@@ -268,7 +283,7 @@ writeFileSync(join(site, "case-copies.txt"), copies.map(([p, f]) => `${p} <- ${f
 writeFileSync(join(site, ".nojekyll"), "");
 // Every served path in exact case (what the Pages artifact holds on Linux), for web/verify/site-e2e.ts: on a
 // case-blind disk two spellings are one directory entry, so the listing cannot be read back from the disk.
-const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "port/sco-folders.js", "port/log-view.js"].sort();
+const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "port/sco-folders.js", "port/log-view.js", ...NOTICES.map(([to]) => to)].sort();
 writeFileSync(join(site, "files.txt"), served.join("\n") + "\n");
 
 if (problems.length) {

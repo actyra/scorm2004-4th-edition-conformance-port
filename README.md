@@ -11,4 +11,10 @@ https://actyra.github.io/scorm2004-4th-edition-conformance-port/. A SCO of more 
 the browser's disk at https://actyra.github.io/scorm2004-4th-edition-conformance-port/sco-folders.html (a page
 of the port's own; see D9 in `docs/design/page-host.md`).
 
+Licenses: the material written here is MIT (`LICENSE`). The original ADL software in `legacy/` keeps ADL's
+terms, and the port's translations of third-party code also keep their licenses (`NOTICE`, `third-party/`):
+
+- This product includes software developed by the Apache Software Foundation (http://www.apache.org/).
+- This product includes software developed by Joda.org (http://www.joda.org/).
+
 Contact: hello@actyra.com · +1 (407) 222-5432 · https://actyra.com
