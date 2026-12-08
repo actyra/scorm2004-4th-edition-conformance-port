@@ -48,19 +48,72 @@ The API is thin, but the behavior behind it is not:
 
 ## 2. How much of Xerces the CP test can reach
 
-`scripts/joda-slice.ts` (RTA over bytecode) was copied to scratch (port/.tools/xerces-slice.ts, from
-port/.tools/make-xerces-slice.mjs) and pointed at xercesImpl.jar, with the org/apache/xerces references in
-`ledger/jdk-surface.json` as entry points.
+**The committed slice (#87).** `scripts/xerces-slice.ts` writes `ledger/xerces-slice.json`. It runs the RTA
+engine the Joda slice uses, moved to `scripts/lib/rta.ts`; `ledger/joda-slice.json` regenerates through it byte
+for byte. The analysis covers xercesImpl.jar and jdom.jar together, because the JDOM shim makes the calls into
+Xerces that JDOM made. JDOM is reported apart.
 
 | Run | Classes (interfaces) | Methods | Bytecode instructions |
 |---|---|---|---|
-| Whole jar | 649 | 6,189 | 171,040 |
-| Joda's rules unchanged | 172 (34) | 814 | 34,513 |
-| **Plus Xerces's reflective construction** | **394 (67)** | **2,713** | **118,430** |
-| **Loaded by the original over the 188 packages** (#84) | **347** | | |
+| Whole xercesImpl.jar | 646 analysed (649 in the jar) | 6,189 | 171,040 |
+| **Xerces slice (#87)** | **409 (72)** | **2,798** | **120,671** |
+| Loaded by the original over the 188 packages, verifier off / on (#87) | 292 / 348 | | |
+| JDOM, walked with it (#87) | 49 of 76 (4) | 390 | 12,114 |
 | For scale: the Joda slice | 91 (6) | 751 | 13,599 |
 
-The first run under-counts. `DOMParser()` gets its configuration from `ObjectFactory.createObject(...,
+How the slice is made, beyond the Joda rules:
+
+- **Entry points.** These are ADL's references in `ledger/jdk-surface.json` on Xerces and JDOM classes. Also
+  included are ADL's references on the JDK XML API types through which it holds Xerces objects:
+  javax.xml.parsers, org.xml.sax and org.w3c.dom. There are 70 entry points, from 16 units. Saxon is not an
+  entry, because the port replaces it (S1).
+- **A class a String constant names runs its no-argument constructor.** This is ObjectFactory's
+  `newInstance()`; see below.
+- **Service lookups.** `SAXParserFactory.newInstance()`, `DocumentBuilderFactory.newInstance()` and
+  `XMLReaderFactory.createXMLReader()` construct the class that the jar's `META-INF/services` entry names.
+- **JDK bodies.** `ledger/jdk-xml-model.json` (`scripts/jdk-xml-model.ts`) is read from Java 8's rt.jar. It
+  holds the supertypes of every JDK class that the jars or ADL name, and the calls made by the
+  javax.xml.parsers factory and parser methods. Xerces's SAXParserImpl does not override
+  `SAXParser.parse(InputSource, DefaultHandler)`. The JDK's body for it asks for the XMLReader, sets the four
+  handlers and parses, and the analysis follows those calls as code.
+- **JDOM's reflection.**
+  - `SAXBuilder.createParser` calls `JAXPParserFactory.createParser` by reflection.
+  - `SAXOutputter.createParser` makes the JAXP factory calls.
+  - `XPath.newInstance` constructs JaxenXPath.
+
+  Every reached method that reflects is listed in the slice's `reflection`, either with its rule or with the
+  reason none is needed. A method with neither fails the build.
+- **Shadowed types.** xercesImpl.jar's copies of org.w3c.dom types that rt.jar also has are not analysed,
+  because the JVM loads rt.jar's. There are 3 of them. `org.w3c.dom.ls.DocumentLS` is not in rt.jar, so it is
+  analysed.
+- **Type-only classes.** A class that reached code names (new, checkcast, instanceof, an array of it, a member
+  owner) is in the slice even when none of its code runs, because a translated cast needs the type. There are
+  72 such Xerces classes.
+
+**Checked from below** (`test/xerces-slice.test.ts`, against `oracle/xerces-loaded.json` from
+`scripts/xerces-loaded.ts`, with xml.xsd pinned and all nine checkers passing all 188 packages):
+
+- Every class the original loads from xercesImpl.jar is in the slice.
+- Every class it loads from jdom.jar is in the slice except three. JDOMSource's DocumentReader, its superclass
+  SAXOutputter, and JDOMLocator are reached only when Saxon calls `JDOMSource.getXMLReader()`. The test shows
+  that one call reaches all three.
+- With the verifier on (`oracle/xerces-loaded-verify.json`), three more classes load:
+  - ObjectList and DataConversionException are named only by unreached methods of classes in the slice.
+  - ShadowedSymbolTable is a field type that CoreDocumentImpl's constructor stores null into.
+
+  None of the three loads without the verifier.
+- Without the service lookups, SAXParserFactoryImpl and SAXParserImpl are lost. Seen red: with the rule
+  dropped, the failure names SAXParserFactoryImpl.
+
+The slice holds 117 Xerces classes that did not load on these valid inputs. RTA over-approximates: the
+analysis cannot see that an error path or a feature branch is not taken.
+
+**Before #87, in scratch.** The earlier counts came from a copy of the Joda script.
+
+- With Joda's rules unchanged, the copy gave 172 classes (34 interfaces) and 34,513 instructions.
+- With the constructor rule added, it gave 394 classes (67 interfaces) and 118,430 instructions.
+
+The first of these under-counts. `DOMParser()` gets its configuration from `ObjectFactory.createObject(...,
 "org.apache.xerces.parsers.StandardParserConfiguration")` by `newInstance()`. Joda's rules mark a class named
 by a string as instantiated but do not run its constructor, which is where the scanner, the entity manager,
 the DTD validator and the schema validator are made. With "the no-argument constructor of a class a string
@@ -76,11 +129,16 @@ the plug-in sets it. (The archive list also names xalan.jar and MetadataTest.jar
 ship.) Results:
 
 - **347 Xerces classes load**, all from xercesImpl.jar. So option A's size is about 350 to 400 classes.
-- **13 of them are not in the RTA slice**: the JAXP SAX path (SAXParserFactoryImpl, SAXParserImpl,
-  JAXPConstants, SAXParser, AbstractSAXParser and its two proxies, EntityResolverWrapper), which Java finds
-  through the jar's `META-INF/services` entry, and ObjectList, PSVIProvider, XSNamedMap,
-  ShadowedSymbolTable and XMLGrammarPool. The committed slicer needs a services rule; the other five are to
-  be explained by it before it is trusted. 60 classes of the RTA slice did not load on these valid inputs.
+  (With the fetch pinned and the verifier off, #87, 292 load; with it on, 348.)
+- **13 of them are not in the scratch RTA slice**:
+  - the JAXP SAX path (SAXParserFactoryImpl, SAXParserImpl, JAXPConstants, SAXParser, AbstractSAXParser and
+    its two proxies, EntityResolverWrapper), which Java finds through the jar's `META-INF/services` entry;
+  - ObjectList, PSVIProvider, XSNamedMap, ShadowedSymbolTable and XMLGrammarPool.
+
+  The committed slicer (#87, above) explains each of them:
+  - The services rule covers the JAXP SAX path, and PSVIProvider as an interface of AbstractSAXParser.
+  - XSNamedMap and XMLGrammarPool are type-only classes.
+  - ObjectList and ShadowedSymbolTable load only with the verifier on.
 - **`SAXParserFactory.newInstance()` answers Xerces 2.1.0's `org.apache.xerces.jaxp.SAXParserFactoryImpl`
   from xercesImpl.jar**, not the JDK's internal parser. Confirmed, no longer assumed.
 - **Only two parses validate**: SchemaValidationDOMParser, and ADLDOMParser when asked to validate. The
@@ -156,6 +214,15 @@ slip in.
    `SAXBuilder` and ADL's JAXP `SAXParserFactory` both parse with Xerces 2.1.0. One fixed Jaxen expression
    is used, `imscp:manifest/imscp:manifest`.
 
+4. **Types named only in descriptors** (decided in #87). CoreDocumentImpl's `fSymbolTable` is declared as
+   ShadowedSymbolTable, which is not in the slice. No code of ShadowedSymbolTable runs, and the field only
+   ever holds null. The translation keeps the declared type's name, as a type-only class in the slice with
+   no members. The slicer gains that rule at the first translated file that needs it (step 3), checked
+   against the descriptors of the reached members.
+   - Why: a 1:1 translation keeps Java's declarations, and a type-only class carries no code.
+   - Typing the field as the nearest supertype in the slice (SymbolTable) was rejected, because it would
+     rename a declaration.
+
 Why A, despite its size: the CP test's output for a package with schema errors is mostly Xerces's
 messages. A port that reproduces ADL's code 1:1 but not those messages would not reproduce the CP test, and
 the faithfulness rule (verdicts and every log message, quirks included) has no exception for third-party
@@ -175,9 +242,9 @@ text.
     not well-formed input, encodings);
   - for the engine, inputs aimed at each assert.
 - **Plants**, as before, in each translated subsystem and in the engine.
-- **Slice bounds:** the RTA slice committed as a script (`scripts/xerces-slice.ts`, the Joda script
-  generalized, with the reflective-constructor rule), checked from below by a loaded-classes run of the
-  original over the corpus.
+- **Slice bounds:** the RTA slice is committed as a script (`scripts/xerces-slice.ts`, #87; section 2). It
+  is checked from below by loaded-classes runs of the original over the 188 packages, with the verifier off
+  and on.
 - **Network pinned:** `http://www.w3.org/2001/xml.xsd` answered with the bytes in section 2 on both sides.
 - **The Schematron engine (S1)** is also checked on three things a corpus of valid and mutated manifests
   would not reach:
@@ -194,8 +261,8 @@ Reordered in #84 so the checkers that do not validate (section 2) run first, and
 schema validation, comes last.
 
 1. The probe of the original (#84: `oracle/cp-probe.js`, `scripts/extract-lms-packages.ts`); then the
-   slice script with a services rule, checked against the loaded classes, and the parse-event oracle with
-   the xml.xsd fetch pinned. No translation.
+   slice script with a services rule, checked against the loaded classes (#87); then the parse-event oracle
+   with the xml.xsd fetch pinned. No translation.
 2. The scanner, entity manager, error reporter and XMLMessages: well-formedness and its messages.
 3. The DOM built by DOMParser (AbstractDOMParser, the deferred DOM) and the W3C DOM members ADL reads; then
    ADLDOMParser and DOMTreeUtility, which are ADL units.
@@ -210,9 +277,9 @@ Steps 2 and 6 to 7 are each likely several PRs.
 
 ## 7. Open, for the user's review
 
-- **Size.** Option A is the largest piece of the port: about 350 to 400 Xerces classes (347 load in the
-  original's run). If the user prefers B for Xerces (a corpus-proven validator, uncounted), steps 2, 3, 6
-  and 7 change.
+- **Size.** Option A is the largest piece of the port. The slice holds 409 Xerces classes, 72 of them type
+  only, with 120,671 instructions. Of these, 292 classes load in the original's run with the verifier off.
+  If the user prefers B for Xerces (a corpus-proven validator, uncounted), steps 2, 3, 6 and 7 change.
 - **Licensing.** The repository is public. A translation of Xerces is a derivative work of it, so it must
   carry the Apache notice: "This product includes software developed by the Apache Software Foundation". The
   2002 release's own LICENSE file is not in the jar. ADL's readme (CTS_Readme/licenseCopyright.html) credits
