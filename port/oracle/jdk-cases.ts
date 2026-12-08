@@ -41,6 +41,12 @@ const HASH_SETS: [(string | null)[], (string | null)[]][] = [
   [["a", "b"], ["a"]], [["a", "b"], ["a", "c"]], [[null], [null]], [[null, "a"], ["a"]], [["a", "b", "a"], ["b", "b", "a"]],
 ];
 
+/** StringTokenizer inputs (DMRequest element names). */
+const TOKENIZER_INPUTS: (string | null)[] = [
+  null, "", ".", "..", "...", "a", "a.b", ".a", "a.", "a..b", ".a..b.", "cmi.interactions.0.id", "cmi.objectives.{x=1}.id",
+  "a.😀.b", "\uD83D.a", "a.\uDE00", "😀", " . ", "a․b", "a．b",
+];
+
 export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
 
 /** Values of non-literal pattern arguments, added as their call sites are translated. */
@@ -82,7 +88,8 @@ export type JdkCase =
   | { fn: "vector"; ops: [string, ...(string | number)[]][] }
   | { fn: "linkedList"; ops: [string, ...string[]][] }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
-  | { fn: "lastIndexOf"; s: string | null; t: string | null };
+  | { fn: "lastIndexOf"; s: string | null; t: string | null }
+  | { fn: "tokenizer"; s: string | null; d: string };
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
 export const REGEXES: readonly string[] = [
@@ -267,6 +274,10 @@ function* cases(): Generator<JdkCase> {
   for (const s of ["", "a", "a[,]b[,]", "[,][,]", "[,", "x[,]"]) for (const t of ["", "[,]", "[", "zz"]) yield { fn: "lastIndexOf", s, t };
   yield { fn: "lastIndexOf", s: null, t: "a" };
   yield { fn: "lastIndexOf", s: "a", t: null };
+  // StringTokenizer(s, ".") as DMRequest.parseElement uses it: empty and all-delimiter input (no token at
+  // all), leading/trailing/doubled dots, surrogate pairs and a lone surrogate, other delimiters left alone.
+  for (const s of TOKENIZER_INPUTS) yield { fn: "tokenizer", s, d: "." };
+  yield { fn: "tokenizer", s: "a.b,c d", d: ", " };
 
   // java.net.URI (port/src/java/net/URI.ts): parse components or the URISyntaxException's parts, equals,
   // and the character-class masks themselves (oracle/uri-cases.ts says how the inputs are made).

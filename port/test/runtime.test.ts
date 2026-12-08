@@ -4,7 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { caught, JavaException, throwJava } from "../src/java/runtime.ts";
+import { caught, javaClone, JavaException, throwJava } from "../src/java/runtime.ts";
 
 function thrownBy(f: () => void): unknown {
   try {
@@ -45,4 +45,31 @@ test("caught rethrows anything that is not Java behavior (a port defect) unchang
   assert.equal(thrownBy(() => caught(undef, "Exception")), undef);
   const plain = new Error("boom");
   assert.equal(thrownBy(() => caught(plain, "Throwable")), plain);
+});
+
+test("javaClone copies every field into a new object of the same class, sharing referenced objects", () => {
+  class Base {
+    shared: number[] = [1];
+  }
+  class Sub extends Base {
+    private secret = "s";
+    n = 4;
+    flag: boolean | null = null;
+    peek(): string {
+      return this.secret;
+    }
+  }
+  const a = new Sub();
+  a.n = 7;
+  const b = javaClone(a);
+  assert.notEqual(b, a);
+  assert.equal(Object.getPrototypeOf(b), Sub.prototype);
+  assert.ok(b instanceof Base);
+  assert.deepEqual(Object.entries(b), Object.entries(a));
+  assert.equal(b.peek(), "s");
+  assert.equal(b.shared, a.shared); // shallow, as Object.clone() is
+  b.n = 9;
+  b.flag = true;
+  assert.equal(a.n, 7);
+  assert.equal(a.flag, null);
 });

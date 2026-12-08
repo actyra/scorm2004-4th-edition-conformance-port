@@ -22,6 +22,7 @@ var Properties = Java.type("java.util.Properties");
 var Pattern = Java.type("java.util.regex.Pattern");
 var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
 var Throwable = Java.type("java.lang.Throwable");
+var StringTokenizer = Java.type("java.util.StringTokenizer");
 var System = Java.type("java.lang.System");
 var URI = Java.type("java.net.URI");
 var URISyntaxException = Java.type("java.net.URISyntaxException");
@@ -273,6 +274,22 @@ function run(c) {
       return { addsA: addsA, addsB: addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals(new JString("x")) };
     }
     case "lastIndexOf": return call(M.lastIndexOf, recv(c.s), str(c.t));
+    case "tokenizer": {
+      // Tokens as UTF-16 units (a lone surrogate survives), the count before any nextToken(), and what one
+      // nextToken() past the end throws.
+      var st = new StringTokenizer(c.s === null ? null : new JString(c.s), new JString(c.d));
+      var count = st.countTokens();
+      var toks = [];
+      while (st.hasMoreTokens()) toks.push(units(st.nextToken()));
+      var after = null;
+      try {
+        st.nextToken();
+      } catch (e) {
+        if (!(e instanceof Throwable)) throw e;
+        after = String(e.toString());
+      }
+      return { count: count, tokens: toks, after: after };
+    }
     case "vector": {
       var v = new Vector();
       var log = [];

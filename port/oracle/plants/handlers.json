@@ -1,0 +1,34 @@
+{
+  "plants": [
+    {
+      "name": "RequestToken(String, int): the rethrow handler removed",
+      "file": "src/org/adl/datamodels/RequestToken.ts",
+      "from": "    try {\n      this.createRequestToken(string, n);\n    } catch ($e) {\n      throw caught($e, \"IllegalArgumentException\");\n    }",
+      "to": "    this.createRequestToken(string, n);"
+    },
+    {
+      "name": "DMRequest.parseValue: the (dead) rethrow handler removed",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "      try {\n        const requestToken = RequestToken.new$SZ(string, true);\n        this.mTokens.add(requestToken);\n      // Dead in the original: RequestToken(s, true) catches every IllegalArgumentException (NumberFormatException included) from parseDelimiters, and nothing else in the try throws.\n      /* node:coverage ignore next */\n      } catch ($e) { throw caught($e, \"NumberFormatException\"); }",
+      "to": "      const requestToken = RequestToken.new$SZ(string, true);\n      this.mTokens.add(requestToken);"
+    },
+    {
+      "name": "DMTimeUtility.timeStringParse: handler catches a superclass (same replay result here)",
+      "file": "src/org/adl/datamodels/DMTimeUtility.ts",
+      "from": "      caught($e, \"NumberFormatException\");\n    }",
+      "to": "      caught($e, \"IllegalArgumentException\");\n    }"
+    },
+    {
+      "name": "DMRequest.getToken: a handler the class file does not have",
+      "file": "src/org/adl/datamodels/DMRequest.ts",
+      "from": "      requestToken = this.mTokens.elementAt(n);\n    }\n    return requestToken;",
+      "to": "      try {\n        requestToken = this.mTokens.elementAt(n);\n      } catch ($e) {\n        throw caught($e, \"ArrayIndexOutOfBoundsException\");\n      }\n    }\n    return requestToken;"
+    },
+    {
+      "name": "DurationValidator (an earlier unit): first handler's class changed",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 31536000n));\n      } catch ($e) {\n        caught($e, \"NumberFormatException\");",
+      "to": "        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 31536000n));\n      } catch ($e) {\n        caught($e, \"IllegalArgumentException\");"
+    }
+  ]
+}

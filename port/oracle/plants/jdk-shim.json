@@ -203,6 +203,18 @@
       "file": "src/java/net/URI.ts",
       "from": "      sb += \" at index \";",
       "to": "      sb += \" at \";"
+    },
+    {
+      "name": "StringTokenizer: empty tokens between delimiters are kept",
+      "file": "src/java/runtime.ts",
+      "from": "        if (cur !== \"\") this.tokens.push(cur);\n        cur = \"\";",
+      "to": "        this.tokens.push(cur);\n        cur = \"\";"
+    },
+    {
+      "name": "StringTokenizer.nextToken: no NoSuchElementException past the end",
+      "file": "src/java/runtime.ts",
+      "from": "    if (this.pos >= this.tokens.length) throwJava(\"NoSuchElementException\");\n",
+      "to": ""
     }
   ],
   "equivalent": []
