@@ -1,0 +1,142 @@
+{
+  "plants": [
+    {
+      "name": "APIErrorCodes: GENERAL_COMMIT_FAILURE 301 instead of 391",
+      "file": "src/org/adl/api/ecmascript/APIErrorCodes.ts",
+      "from": "static readonly GENERAL_COMMIT_FAILURE: number = 391;",
+      "to": "static readonly GENERAL_COMMIT_FAILURE: number = 301;"
+    },
+    {
+      "name": "DMErrorCodes: COMPARE_NOTEQUAL 9501 instead of 9502",
+      "file": "src/org/adl/datamodels/DMErrorCodes.ts",
+      "from": "static readonly COMPARE_NOTEQUAL: number = 9502;",
+      "to": "static readonly COMPARE_NOTEQUAL: number = 9501;"
+    },
+    {
+      "name": "SeqNavRequests: NAV_JUMP 11 instead of 10",
+      "file": "src/org/adl/sequencer/SeqNavRequests.ts",
+      "from": "static readonly NAV_JUMP: number = 10;",
+      "to": "static readonly NAV_JUMP: number = 11;"
+    },
+    {
+      "name": "MessageType: _LINKLMS \"25\" instead of \"24\"",
+      "file": "src/org/adl/util/MessageType.ts",
+      "from": "static readonly _LINKLMS: string = \"24\";",
+      "to": "static readonly _LINKLMS: string = \"25\";"
+    },
+    {
+      "name": "ValidatorCheckerNames: WELLFORM loses its last letter",
+      "file": "src/org/adl/validator/util/ValidatorCheckerNames.ts",
+      "from": "static readonly WELLFORM: string = \"WELLFORMEDNESS\";",
+      "to": "static readonly WELLFORM: string = \"WELLFORMEDNES\";"
+    },
+    {
+      "name": "ValidatorKeyNames: XML_FILE_JDOM_KEY \"xmlJDOM\" instead of \"xmlDOM\"",
+      "file": "src/org/adl/validator/util/ValidatorKeyNames.ts",
+      "from": "static readonly XML_FILE_JDOM_KEY: string = \"xmlDOM\";",
+      "to": "static readonly XML_FILE_JDOM_KEY: string = \"xmlJDOM\";"
+    },
+    {
+      "name": "AuditorIndicator: the static initializer leaves OFF false",
+      "file": "src/org/adl/testsuite/util/AuditorIndicator.ts",
+      "from": "    AuditorIndicator.OFF = true;\n  }",
+      "to": "    AuditorIndicator.OFF = false;\n  }"
+    },
+    {
+      "name": "LogFlagHandler: the constructor does not clear the shared flag",
+      "file": "src/org/adl/logging/LogFlagHandler.ts",
+      "from": "    // super(): java.lang.Object\n    LogFlagHandler.mSCORunning = false;",
+      "to": "    // super(): java.lang.Object"
+    },
+    {
+      "name": "LogFlagHandler: the reset between scenarios leaves the flag set",
+      "file": "src/org/adl/logging/LogFlagHandler.ts",
+      "from": "    // No <clinit> in the class file: the static starts at the JVM default, false, when the class loads.\n    LogFlagHandler.mSCORunning = false;",
+      "to": "    // No <clinit> in the class file: the static starts at the JVM default, false, when the class loads.\n    LogFlagHandler.mSCORunning = true;"
+    },
+    {
+      "name": "LogFlagHandler.getSCORunning: inverted",
+      "file": "src/org/adl/logging/LogFlagHandler.ts",
+      "from": "return LogFlagHandler.mSCORunning;",
+      "to": "return !LogFlagHandler.mSCORunning;"
+    },
+    {
+      "name": "SummaryLogMessageCollection.getInstance: a new queue each time",
+      "file": "src/org/adl/logging/SummaryLogMessageCollection.ts",
+      "from": "return SummaryLogMessageCollection.INSTANCE;",
+      "to": "return SummaryLogMessageCollection.new$();"
+    },
+    {
+      "name": "SummaryLogMessageCollection: the public constructor returns the shared instance",
+      "file": "src/org/adl/logging/SummaryLogMessageCollection.ts",
+      "from": "  static override new$(): SummaryLogMessageCollection {\n    const o = new SummaryLogMessageCollection();\n    o.init$();\n    return o;",
+      "to": "  static override new$(): SummaryLogMessageCollection {\n    if (SummaryLogMessageCollection.INSTANCE !== null) return SummaryLogMessageCollection.INSTANCE;\n    const o = new SummaryLogMessageCollection();\n    o.init$();\n    return o;"
+    },
+    {
+      "name": "DataMapData(): mReadSharedData starts null instead of \"\"",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/DataMapData.ts",
+      "from": "    this.mWriteSharedData = \"\";\n    this.mReadSharedData = \"\";",
+      "to": "    this.mWriteSharedData = \"\";\n    this.mReadSharedData = null;"
+    },
+    {
+      "name": "DataMapData(String, String, String): write and read data swapped",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/DataMapData.ts",
+      "from": "    this.mWriteSharedData = string2;\n    this.mReadSharedData = string3;",
+      "to": "    this.mWriteSharedData = string3;\n    this.mReadSharedData = string2;"
+    },
+    {
+      "name": "DataMapData.setWriteSharedData: sets the read data",
+      "file": "src/org/adl/testsuite/contentpackage/util/validator/DataMapData.ts",
+      "from": "  setWriteSharedData(string: string | null): void {\n    this.mWriteSharedData = string;",
+      "to": "  setWriteSharedData(string: string | null): void {\n    this.mReadSharedData = string;"
+    },
+    {
+      "name": "ValidatorMessage: mTestID left null instead of \"\"",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "    this.mTestID = \"\";",
+      "to": "    this.mTestID = null;"
+    },
+    {
+      "name": "ValidatorMessage.findMessageType: WARNING answers 2",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "=== \"WARNING\" ? 1 :",
+      "to": "=== \"WARNING\" ? 2 :"
+    },
+    {
+      "name": "ValidatorMessage.findMessageType: no upper-casing",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "n = javaToUpperCase(string) === \"PASSED\" ? 2 :",
+      "to": "n = string === \"PASSED\" ? 2 :"
+    },
+    {
+      "name": "ValidatorMessage.findMessageType: anything unknown answers -1 instead of 9",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "=== \"INFO\" ? 0 : 9)));",
+      "to": "=== \"INFO\" ? 0 : -1)));"
+    },
+    {
+      "name": "ValidatorMessage.toString: type 9 alone is OTHER, others print their number",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "(this.mMessageType === 3 ? \"FAILED\" : \"OTHER\")",
+      "to": "(this.mMessageType === 3 ? \"FAILED\" : this.mMessageType === 9 ? \"OTHER\" : String(this.mMessageType))"
+    },
+    {
+      "name": "ValidatorMessage.toString: a null text printed as \"\"",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "string = string + \" : \" + javaValueOf(this.mMessageText);",
+      "to": "string = string + \" : \" + (this.mMessageText ?? \"\");"
+    },
+    {
+      "name": "ValidatorMessage: OTHER 8 instead of 9",
+      "file": "src/org/adl/validator/util/ValidatorMessage.ts",
+      "from": "static readonly OTHER: number = 9;",
+      "to": "static readonly OTHER: number = 8;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "ValidatorMessage.findMessageType: JavaScript's toUpperCase() in place of javaToUpperCase",
+      "reason": "For en_US the two differ only where Java 8's case tables differ from the JavaScript engine's Unicode version; none of the scenario inputs (ASCII mixes, dotless i, sharp s, dotted capital I, a full-width letter, an acute i) is such a character, and JavaScript's toUpperCase maps the dotless i to I and the sharp s to SS as Java does. The casing tables themselves are checked against the JVM in oracle/jdk-cases.ts and planted in oracle/plants/jdk-shim.json. Planted and seen to pass the replay (npm run plant, test/basics.test.ts): in src/org/adl/validator/util/ValidatorMessage.ts, each of the four `javaToUpperCase(string)` in findMessageType replaced by `string!.toUpperCase()`."
+    }
+  ]
+}
