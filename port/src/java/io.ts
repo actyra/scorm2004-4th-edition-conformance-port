@@ -15,9 +15,106 @@
  */
 import { throwJava } from "./runtime.ts";
 
-export const JavaFile = {
-  separator: "\\",
-} as const;
+const isSlash = (c: string): boolean => c === "\\" || c === "/";
+const isLetter = (c: string): boolean => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z");
+
+/**
+ * java.io.File: File.separator, and new File(String) with getName(), as Java 8's WinNTFileSystem gives them
+ * (the suite runs on Windows; see the header). The constructor normalizes the path: "/" becomes "\", runs
+ * of slashes collapse (a leading "\\" of a UNC name is kept), a trailing slash goes (except after a root),
+ * and slashes before a drive letter go. getName is the text after the last "\", or after the prefix ("z:",
+ * "z:\", "\", "\\") when there is no "\" past it. jdk-oracle case "fileName" holds both to the JVM's.
+ */
+export class JavaFile {
+  static readonly separator: string = "\\";
+  private readonly path: string;
+  private readonly prefixLength: number;
+
+  /** new File(String): null throws NullPointerException. */
+  constructor(pathname: string | null) {
+    if (pathname === null) throwJava("NullPointerException");
+    this.path = JavaFile.normalize(pathname);
+    this.prefixLength = JavaFile.prefixLengthOf(this.path);
+  }
+
+  /** getPath(): the normalized path. The suite's classes reach getName only; jdk-oracle case "filePath" holds the normalization itself. */
+  getPath(): string {
+    return this.path;
+  }
+
+  getName(): string {
+    const index = this.path.lastIndexOf("\\");
+    if (index < this.prefixLength) return this.path.substring(this.prefixLength);
+    return this.path.substring(index + 1);
+  }
+
+  /** WinNTFileSystem.normalize(String). */
+  private static normalize(path: string): string {
+    const n = path.length;
+    let prev = "";
+    for (let i = 0; i < n; i++) {
+      const c = path[i];
+      if (c === "/") return JavaFile.normalizeFrom(path, n, prev === "\\" ? i - 1 : i);
+      if (c === "\\" && prev === "\\" && i > 1) return JavaFile.normalizeFrom(path, n, i - 1);
+      if (c === ":" && i > 1) return JavaFile.normalizeFrom(path, n, 0);
+      prev = c;
+    }
+    if (prev === "\\") return JavaFile.normalizeFrom(path, n, n - 1);
+    return path;
+  }
+
+  /** WinNTFileSystem.normalize(String, int, int). */
+  private static normalizeFrom(path: string, len: number, offIn: number): string {
+    if (len === 0) return path;
+    const off = offIn < 3 ? 0 : offIn;
+    let src: number;
+    let sb = "";
+    if (off === 0) {
+      // normalizePrefix
+      src = 0;
+      while (src < len && isSlash(path[src])) src++;
+      if (len - src >= 2 && isLetter(path[src]) && path[src + 1] === ":") {
+        sb += path[src] + ":";
+        src += 2;
+      } else {
+        src = 0;
+        if (len >= 2 && isSlash(path[0]) && isSlash(path[1])) {
+          src = 1;
+          sb += "\\";
+        }
+      }
+    } else {
+      src = off;
+      sb += path.substring(0, off);
+    }
+    while (src < len) {
+      const c = path[src++];
+      if (isSlash(c)) {
+        while (src < len && isSlash(path[src])) src++;
+        if (src === len) {
+          const sn = sb.length;
+          if ((sn === 2 && sb[1] === ":") || sn === 0 || (sn === 1 && isSlash(sb[0]))) sb += "\\";
+          break;
+        }
+        sb += "\\";
+      } else {
+        sb += c;
+      }
+    }
+    return sb;
+  }
+
+  /** WinNTFileSystem.prefixLength(String), on a normalized path. */
+  private static prefixLengthOf(path: string): number {
+    const n = path.length;
+    if (n === 0) return 0;
+    const c0 = path[0];
+    const c1 = n > 1 ? path[1] : "";
+    if (c0 === "\\") return c1 === "\\" ? 2 : 1;
+    if (isLetter(c0) && c1 === ":") return n > 2 && path[2] === "\\" ? 3 : 2;
+    return 0;
+  }
+}
 
 /** java.io.InputStream, as the port's streams implement it. */
 export interface JavaInputStream {

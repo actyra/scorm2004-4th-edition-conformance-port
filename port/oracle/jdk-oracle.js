@@ -251,6 +251,21 @@ function run(c) {
     case "compareDouble": return JDouble.compare(JDouble.longBitsToDouble(JLong.parseLong(c.a)), JDouble.longBitsToDouble(JLong.parseLong(c.b)));
     case "floor": return String(JDouble.doubleToRawLongBits(java.lang.Math.floor(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
     case "round": return String(java.lang.Long.toString(java.lang.Math.round(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
+    case "fileName":
+      return String(new (Java.type("java.io.File")["(java.lang.String)"])(str(c.path)).getName());
+    case "filePath":
+      return String(new (Java.type("java.io.File")["(java.lang.String)"])(str(c.path)).getPath());
+    case "lmsLinkName": {
+      var name = new (Java.type("java.io.File")["(java.lang.String)"])(c.path).getName();
+      var pieces = java.util.regex.Pattern.compile(c.p).split(name);
+      var out = name;
+      for (var k = 0; k < pieces.length; k++) out = out.replaceAll(pieces[k], "");
+      return String(out);
+    }
+    case "patternCompile":
+      return String(java.util.regex.Pattern.compile(c.p).pattern());
+    case "patternSplit":
+      return Java.from(java.util.regex.Pattern.compile(c.p).split(str(c.s))).map(String);
     case "execMissing": {
       try {
         var p = java.lang.Runtime.getRuntime().exec(c.command);
