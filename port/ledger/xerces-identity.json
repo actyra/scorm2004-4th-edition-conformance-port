@@ -1,0 +1,115 @@
+{
+ "about": "Reference comparisons in the Xerces methods the SAX parse runs (scripts/xerces-identity.ts lists them; test/xerces-identity.test.ts holds this file to that list). kind interned: every String operand is an interned constant, a SymbolTable symbol or null, so Java's == and the port's === agree. kind object: the operands are not strings.",
+ "methods": {
+  "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanEntityReference()V": {
+   "sites": [
+    "ne@59",
+    "ne@78",
+    "ne@97",
+    "ne@116",
+    "ne@135"
+   ],
+   "kind": "interned",
+   "reason": "The entity name is fEntityScanner.scanName(), a symbol (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or null, against XMLScanner's fAmpSymbol, fLtSymbol, fGtSymbol, fQuotSymbol and fAposSymbol, each \"...\".intern()."
+  },
+  "org.apache.xerces.impl.XMLEntityManager#startEntity(Ljava/lang/String;Z)V": {
+   "sites": [
+    "ne@335"
+   ],
+   "kind": "interned",
+   "reason": "An open entity's name against the name being started. Entity names are the \"[xml]\" and \"[dtd]\" constants (\"...\".intern()), the literal \"$fragment$\" (a class-file literal, interned by the JVM), or symbols: the name scanEntityReference scanned, the DTD scanner's addSymbol(\"%\" + name) (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns)."
+  },
+  "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;Z)V": {
+   "sites": [
+    "ne@14",
+    "eq@79",
+    "ne@87",
+    "ne@95",
+    "ne@120",
+    "ne@128",
+    "ne@163",
+    "ne@198",
+    "eq@206",
+    "ne@244",
+    "eq@279",
+    "ne@297",
+    "eq@305",
+    "ne@547",
+    "eq@587",
+    "ne@731",
+    "ne@738"
+   ],
+   "kind": "interned",
+   "reason": "Prefixes, local parts and raw names of the element's and attributes' QNames, which the scanner fills with symbols; attribute values passed through fSymbolTable.addSymbol; URIs NamespaceSupport returns, which are those symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns); or null. Against XMLSymbols.PREFIX_XML, PREFIX_XMLNS, EMPTY_STRING and NamespaceContext.XML_URI, XMLNS_URI, each \"...\".intern(), or against each other."
+  },
+  "org.apache.xerces.impl.XMLScanner#scanAttributeValue(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;Ljava/lang/String;Lorg/apache/xerces/xni/XMLAttributes;IZ)V": {
+   "sites": [
+    "ne@293",
+    "ne@313",
+    "ne@333",
+    "ne@353",
+    "ne@373"
+   ],
+   "kind": "interned",
+   "reason": "An entity name from fEntityScanner.scanName(), a symbol (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or null, against XMLScanner's fAmpSymbol, fAposSymbol, fLtSymbol, fGtSymbol and fQuotSymbol, each \"...\".intern()."
+  },
+  "org.apache.xerces.impl.XMLScanner#scanXMLDeclOrTextDecl(Z[Ljava/lang/String;)V": {
+   "sites": [
+    "ne@73",
+    "ne@139",
+    "ne@226",
+    "ne@282",
+    "ne@354"
+   ],
+   "kind": "interned",
+   "reason": "A pseudo-attribute name from scanPseudoAttribute, which reads it with fEntityScanner.scanName() (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), against fVersionSymbol, fEncodingSymbol and fStandaloneSymbol, each \"...\".intern()."
+  },
+  "org.apache.xerces.impl.dtd.DTDGrammar$QNameHashtable#get(Ljava/lang/String;)I": {
+   "sites": [
+    "ne@51"
+   ],
+   "kind": "interned",
+   "reason": "A key put stored against the name looked up: element and attribute names from the DTD scanner and the grammar, symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns)."
+  },
+  "org.apache.xerces.impl.dtd.DTDGrammar$QNameHashtable#put(Ljava/lang/String;I)V": {
+   "sites": [
+    "ne@157"
+   ],
+   "kind": "interned",
+   "reason": "As get: a stored key against the name being put, both symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns)."
+  },
+  "org.apache.xerces.impl.dtd.XMLDTDValidator#addDTDDefaultAttrsAndValidate(ILorg/apache/xerces/xni/XMLAttributes;)V": {
+   "sites": [
+    "ne@168",
+    "ne@217",
+    "ne@610",
+    "eq@740"
+   ],
+   "kind": "interned",
+   "reason": "Attribute type names, which getAttributeTypeName and the scanner take from XMLSymbols (fCDATASymbol, fIDSymbol, ...; each \"...\".intern()) or build with fSymbolTable.addSymbol (an enumeration), against fCDATASymbol; and attribute raw names from the grammar and the attributes, symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), against each other."
+  },
+  "org.apache.xerces.impl.msg.XMLMessageFormatter#formatMessage(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;": {
+   "sites": [
+    "eq@12"
+   ],
+   "kind": "object",
+   "reason": "locale != this.fLocale compares Locale objects, not strings: it decides whether the cached bundle is reloaded. Settled with XMLMessageFormatter's translation."
+  },
+  "org.apache.xerces.util.NamespaceSupport#declarePrefix(Ljava/lang/String;Ljava/lang/String;)Z": {
+   "sites": [
+    "eq@4",
+    "ne@11",
+    "ne@33"
+   ],
+   "kind": "interned",
+   "reason": "A prefix the binder passes, a symbol (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), against XMLSymbols.PREFIX_XML and PREFIX_XMLNS (\"...\".intern()) and against the prefixes already declared, which are such symbols."
+  },
+  "org.apache.xerces.util.NamespaceSupport#getURI(Ljava/lang/String;)Ljava/lang/String;": {
+   "sites": [
+    "ne@17"
+   ],
+   "kind": "interned",
+   "reason": "A declared prefix against the prefix asked for, both symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or the XMLSymbols constants."
+  }
+ }
+}
