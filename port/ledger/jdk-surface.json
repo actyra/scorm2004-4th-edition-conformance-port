@@ -1,0 +1,4552 @@
+{
+ "format": 1,
+ "source": "constant pools of the ledger's java-class units (legacy/ jars)",
+ "units": {
+  "java:org.adl.api.ecmascript.APIErrorCodes": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.api.ecmascript.APIErrorManager": [
+   "java/lang/Integer.<init>:(I)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/util/Enumeration.hasMoreElements:()Z",
+   "java/util/Enumeration.nextElement:()Ljava/lang/Object;",
+   "java/util/Hashtable.<init>:(I)V",
+   "java/util/Hashtable.elements:()Ljava/util/Enumeration;",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.api.ecmascript.SCORM12APIInterface": [],
+  "java:org.adl.api.ecmascript.SCORM13APIInterface": [],
+  "java:org.adl.datamodels.Children": [
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+   "java/lang/Integer.<init>:(I)V",
+   "java/lang/Math.abs:(I)I",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Random.<init>:()V",
+   "java/util/Random.nextInt:()I",
+   "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/StringTokenizer.countTokens:()I",
+   "java/util/StringTokenizer.hasMoreTokens:()Z",
+   "java/util/StringTokenizer.nextToken:()Ljava/lang/String;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.indexOf:(Ljava/lang/Object;)I",
+   "java/util/Vector.setElementAt:(Ljava/lang/Object;I)V",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.Count": [
+   "java/lang/Integer.<init>:(Ljava/lang/String;)V",
+   "java/lang/Integer.intValue:()I",
+   "java/lang/String.valueOf:(I)Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.DMDelimiter": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.DMDelimiterDescriptor": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.datamodels.DMElement": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.DMElementDescriptor": [
+   "java/lang/CloneNotSupportedException.toString:()Ljava/lang/String;",
+   "java/lang/InternalError.<init>:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.clone:()Ljava/lang/Object;"
+  ],
+  "java:org.adl.datamodels.DMErrorCodes": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.datamodels.DMFactory": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.datamodels.DMInterface": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.DMProcessingInfo": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.datamodels.DMRequest": [
+   "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+   "java/lang/NullPointerException.<init>:()V",
+   "java/lang/NullPointerException.<init>:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.length:()I",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/StringTokenizer.hasMoreTokens:()Z",
+   "java/util/StringTokenizer.nextToken:()Ljava/lang/String;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.DMTimeUtility": [
+   "java/lang/Integer.<init>:(I)V",
+   "java/lang/Integer.<init>:(Ljava/lang/String;)V",
+   "java/lang/Integer.intValue:()I",
+   "java/lang/Integer.toString:()Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.DMTypeValidator": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.DataModel": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.datamodels.RequestDelimiter": [
+   "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+   "java/lang/NullPointerException.<init>:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.length:()I",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.RequestToken": [
+   "java/lang/Exception.getMessage:()Ljava/lang/String;",
+   "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/NumberFormatException.<init>:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(II)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.SCODataManager": [
+   "java/lang/Object.<init>:()V",
+   "java/util/Enumeration.hasMoreElements:()Z",
+   "java/util/Enumeration.nextElement:()Ljava/lang/Object;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.elements:()Ljava/util/Enumeration;",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.datamodels.datatypes.DateTimeValidator": [
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/util/Calendar.getActualMaximum:(I)I",
+   "java/util/GregorianCalendar.<init>:(III)V",
+   "org/joda/time/DateTime.<init>:(IIIIIII)V",
+   "org/joda/time/DateTime.equals:(Ljava/lang/Object;)Z",
+   "org/joda/time/DateTime.getDayOfMonth:()I",
+   "org/joda/time/DateTime.getHourOfDay:()I",
+   "org/joda/time/DateTime.getMinuteOfHour:()I",
+   "org/joda/time/DateTime.getMonthOfYear:()I",
+   "org/joda/time/DateTime.getSecondOfMinute:()I",
+   "org/joda/time/DateTime.getYear:()I",
+   "org/joda/time/format/DateTimeFormatter.parseDateTime:(Ljava/lang/String;)Lorg/joda/time/DateTime;",
+   "org/joda/time/format/ISODateTimeFormat.dateTimeParser:()Lorg/joda/time/format/DateTimeFormatter;"
+  ],
+  "java:org.adl.datamodels.datatypes.DurationValidator": [
+   "java/lang/Double.<init>:(D)V",
+   "java/lang/Double.compare:(DD)I",
+   "java/lang/Double.doubleValue:()D",
+   "java/lang/Double.parseDouble:(Ljava/lang/String;)D",
+   "java/lang/Long.parseLong:(Ljava/lang/String;I)J",
+   "java/lang/Long.toString:(JI)Ljava/lang/String;",
+   "java/lang/Math.floor:(D)D",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(II)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/util/regex/Matcher.matches:()Z",
+   "java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;",
+   "java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;"
+  ],
+  "java:org.adl.datamodels.datatypes.IntRangeValidator": [
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I"
+  ],
+  "java:org.adl.datamodels.datatypes.InteractionTrunc": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.datatypes.InteractionValidator": [
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/Double.<init>:(Ljava/lang/String;)V",
+   "java/lang/Double.doubleValue:()D",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/util/HashSet.<init>:()V",
+   "java/util/HashSet.add:(Ljava/lang/Object;)Z",
+   "java/util/HashSet.equals:(Ljava/lang/Object;)Z",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.set:(ILjava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.datatypes.LangStringValidator": [
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.getBytes:(Ljava/lang/String;)[B",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/String.toUpperCase:()Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.datatypes.RealRangeValidator": [
+   "java/lang/Double.compare:(DD)I",
+   "java/lang/Double.doubleValue:()D",
+   "java/lang/Double.parseDouble:(Ljava/lang/String;)D",
+   "java/lang/Math.floor:(D)D",
+   "java/lang/Math.round:(D)J"
+  ],
+  "java:org.adl.datamodels.datatypes.ResultValidator": [
+   "java/lang/Double.compare:(DD)I",
+   "java/lang/Double.parseDouble:(Ljava/lang/String;)D",
+   "java/lang/Math.floor:(D)D",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.datatypes.SPMRangeValidator": [
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(II)Ljava/lang/String;"
+  ],
+  "java:org.adl.datamodels.datatypes.URIValidator": [
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/net/URI.<init>:(Ljava/lang/String;)V",
+   "java/net/URI.equals:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.datatypes.VocabularyValidator": [
+   "java/lang/String.equals:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.ieee.SCORM_2004_DM": [
+   "java/lang/Double.<init>:(D)V",
+   "java/lang/Double.parseDouble:(Ljava/lang/String;)D",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.valueOf:(I)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.remove:(I)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.ieee.SCORM_2004_DMElement": [
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(ILjava/lang/Object;)V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.indexOf:(Ljava/lang/Object;)I",
+   "java/util/Vector.insertElementAt:(Ljava/lang/Object;I)V",
+   "java/util/Vector.removeElementAt:(I)V",
+   "java/util/Vector.set:(ILjava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.datamodels.ieee.Version": [
+   "java/lang/String.equals:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.nav.SCORM_2004_NAV_DM": [
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.datamodels.nav.SCORM_2004_NAV_DMElement": [
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/Boolean.valueOf:(Ljava/lang/String;)Ljava/lang/Boolean;",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.containsKey:(Ljava/lang/Object;)Z",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(ILjava/lang/Object;)V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.indexOf:(Ljava/lang/Object;)I",
+   "java/util/Vector.set:(ILjava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.logging.ADLMessageCollection": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.notify:()V",
+   "java/lang/Object.wait:()V",
+   "java/util/LinkedList.<init>:()V",
+   "java/util/LinkedList.add:(Ljava/lang/Object;)Z",
+   "java/util/LinkedList.removeFirst:()Ljava/lang/Object;",
+   "java/util/LinkedList.size:()I"
+  ],
+  "java:org.adl.logging.CurrentDetailedLog": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getPath:()Ljava/lang/String;",
+   "java/io/FileOutputStream.<init>:(Ljava/io/File;)V",
+   "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;Ljava/lang/String;)V",
+   "java/io/OutputStreamWriter.flush:()V",
+   "java/io/OutputStreamWriter.write:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/LinkedList.get:(I)Ljava/lang/Object;",
+   "java/util/LinkedList.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.logging.DetailedLogMessageCollection": [],
+  "java:org.adl.logging.DetailedLogWriter": [
+   "java/io/FileOutputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;Ljava/lang/String;)V",
+   "java/io/OutputStreamWriter.close:()V",
+   "java/io/OutputStreamWriter.flush:()V",
+   "java/io/OutputStreamWriter.write:(Ljava/lang/String;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Thread.<init>:(Ljava/lang/Runnable;Ljava/lang/String;)V",
+   "java/lang/Thread.start:()V",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.logging.HTMLMessageFormatter": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;",
+   "java/util/regex/Pattern.split:(Ljava/lang/CharSequence;)[Ljava/lang/String;"
+  ],
+  "java:org.adl.logging.LmsDetailedLogWriter": [
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/OutputStreamWriter.close:()V",
+   "java/io/OutputStreamWriter.flush:()V",
+   "java/io/OutputStreamWriter.write:(Ljava/lang/String;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Thread.<init>:(Ljava/lang/Runnable;Ljava/lang/String;)V",
+   "java/lang/Thread.start:()V",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.logging.LmsLogger": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/File.separatorChar:C",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/text/SimpleDateFormat.<init>:(Ljava/lang/String;)V",
+   "java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;",
+   "java/util/Date.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/LinkedList.<init>:()V",
+   "java/util/LinkedList.add:(Ljava/lang/Object;)Z",
+   "java/util/LinkedList.clear:()V",
+   "java/util/LinkedList.get:(I)Ljava/lang/Object;",
+   "java/util/LinkedList.iterator:()Ljava/util/Iterator;",
+   "java/util/LinkedList.listIterator:()Ljava/util/ListIterator;",
+   "java/util/LinkedList.size:()I",
+   "java/util/ListIterator.hasNext:()Z",
+   "java/util/ListIterator.next:()Ljava/lang/Object;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;",
+   "java/util/regex/Pattern.split:(Ljava/lang/CharSequence;)[Ljava/lang/String;"
+  ],
+  "java:org.adl.logging.LmsLogger$PrivilegedStartLogs": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.delete:()Z",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.getParent:()Ljava/lang/String;",
+   "java/io/File.getPath:()Ljava/lang/String;",
+   "java/io/File.lastModified:()J",
+   "java/io/File.list:()[Ljava/lang/String;",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/io/File.separatorChar:C",
+   "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
+   "java/io/FileOutputStream.<init>:(Ljava/io/File;)V",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;Ljava/lang/String;)V",
+   "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;Ljava/lang/String;)V",
+   "java/io/OutputStreamWriter.flush:()V",
+   "java/io/OutputStreamWriter.write:(Ljava/lang/String;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(I)I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.<init>:(Ljava/lang/String;)V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.length:()I",
+   "java/lang/StringBuffer.replace:(IILjava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/Date.<init>:(J)V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/LinkedList.<init>:()V",
+   "java/util/LinkedList.add:(Ljava/lang/Object;)Z",
+   "java/util/LinkedList.clear:()V",
+   "java/util/LinkedList.iterator:()Ljava/util/Iterator;",
+   "java/util/LinkedList.listIterator:()Ljava/util/ListIterator;",
+   "java/util/LinkedList.size:()I",
+   "java/util/ListIterator.hasNext:()Z",
+   "java/util/ListIterator.next:()Ljava/lang/Object;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.fine:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V",
+   "javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;)V"
+  ],
+  "java:org.adl.logging.LmsLogger$PrivilegedViewLog": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.logging.LmsLoggerInterface": [],
+  "java:org.adl.logging.LmsSummaryLogWriter": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Thread.<init>:(Ljava/lang/Runnable;Ljava/lang/String;)V",
+   "java/lang/Thread.start:()V",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.logging.LogFileGenerator": [
+   "java/io/File.<init>:(Ljava/io/File;Ljava/lang/String;)V",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.exists:()Z",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.getParent:()Ljava/lang/String;",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/io/File.mkdir:()Z",
+   "java/io/File.mkdirs:()Z",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/File.separatorChar:C",
+   "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
+   "java/io/FileOutputStream.<init>:(Ljava/io/File;)V",
+   "java/io/InputStream.close:()V",
+   "java/io/InputStream.read:([B)I",
+   "java/io/OutputStream.close:()V",
+   "java/io/OutputStream.write:([BII)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.toString:(II)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.<init>:([BLjava/lang/String;)V",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.getBytes:(Ljava/lang/String;)[B",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(I)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/text/SimpleDateFormat.<init>:(Ljava/lang/String;)V",
+   "java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;",
+   "java/util/Date.<init>:()V",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.logging.LogFlagHandler": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.logging.LogManagerInterfaceApplet": [
+   "java/applet/Applet.<init>:()V",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.logging.LogManagerInterfaceApplet$1": [],
+  "java:org.adl.logging.LogManagerInterfaceApplet$PrivilegedGetPath": [
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.logging.LogManagerInterfaceApplet$PrivilegedSaveLog": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/FileWriter.<init>:(Ljava/io/File;)V",
+   "java/io/FileWriter.close:()V",
+   "java/io/FileWriter.write:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V",
+   "javax/swing/JFileChooser.<init>:()V",
+   "javax/swing/JFileChooser.getCurrentDirectory:()Ljava/io/File;",
+   "javax/swing/JFileChooser.getSelectedFile:()Ljava/io/File;",
+   "javax/swing/JFileChooser.setSelectedFile:(Ljava/io/File;)V",
+   "javax/swing/JFileChooser.showSaveDialog:(Ljava/awt/Component;)I",
+   "javax/swing/UIManager.getSystemLookAndFeelClassName:()Ljava/lang/String;",
+   "javax/swing/UIManager.setLookAndFeel:(Ljava/lang/String;)V",
+   "netscape/javascript/JSObject.eval:(Ljava/lang/String;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.logging.LogMessageProcessor": [],
+  "java:org.adl.logging.LoggingMessages": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/Enumeration.hasMoreElements:()Z",
+   "java/util/Enumeration.nextElement:()Ljava/lang/Object;",
+   "java/util/ResourceBundle.getBundle:(Ljava/lang/String;)Ljava/util/ResourceBundle;",
+   "java/util/ResourceBundle.getKeys:()Ljava/util/Enumeration;",
+   "java/util/ResourceBundle.getString:(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "java:org.adl.logging.MessageFormatter": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.logging.SummaryLogMessageCollection": [],
+  "java:org.adl.logging.SummaryLogWriter": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/FileOutputStream.<init>:(Ljava/io/File;)V",
+   "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;Ljava/lang/String;)V",
+   "java/io/OutputStreamWriter.close:()V",
+   "java/io/OutputStreamWriter.flush:()V",
+   "java/io/OutputStreamWriter.write:(Ljava/lang/String;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Thread.<init>:(Ljava/lang/Runnable;Ljava/lang/String;)V",
+   "java/lang/Thread.start:()V",
+   "java/util/LinkedList.<init>:()V",
+   "java/util/LinkedList.add:(Ljava/lang/Object;)Z",
+   "java/util/LinkedList.removeFirst:()Ljava/lang/Object;",
+   "java/util/LinkedList.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V",
+   "netscape/javascript/JSObject.call:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.logging.UIMessageProcessor": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;"
+  ],
+  "java:org.adl.logging.XMLLogMessageProcessor": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.logging.XMLMessageFormatter": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.parsers.dom.ADLDOMParser": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getParent:()Ljava/lang/String;",
+   "java/io/File.isFile:()Z",
+   "java/io/File.length:()J",
+   "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
+   "java/io/FileInputStream.close:()V",
+   "java/io/FileReader.<init>:(Ljava/io/File;)V",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;Ljava/lang/String;)V",
+   "java/io/PushbackInputStream.<init>:(Ljava/io/InputStream;I)V",
+   "java/io/PushbackInputStream.close:()V",
+   "java/io/PushbackInputStream.read:([BII)I",
+   "java/io/PushbackInputStream.unread:([BII)V",
+   "java/io/StringReader.<init>:(Ljava/lang/String;)V",
+   "java/lang/Integer.<init>:(I)V",
+   "java/lang/Integer.toString:()Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.length:()I",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.<init>:(Ljava/lang/String;)V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.length:()I",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/net/URL.<init>:(Ljava/lang/String;)V",
+   "java/net/URL.openStream:()Ljava/io/InputStream;",
+   "java/net/URL.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/StringTokenizer.hasMoreTokens:()Z",
+   "java/util/StringTokenizer.nextToken:()Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V",
+   "org/apache/xerces/dom/TextImpl.isIgnorableWhitespace:()Z",
+   "org/apache/xerces/parsers/DOMParser.<init>:()V",
+   "org/apache/xerces/parsers/DOMParser.getDocument:()Lorg/w3c/dom/Document;",
+   "org/apache/xerces/parsers/DOMParser.parse:(Lorg/xml/sax/InputSource;)V",
+   "org/apache/xerces/parsers/DOMParser.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V",
+   "org/apache/xerces/parsers/DOMParser.setFeature:(Ljava/lang/String;Z)V",
+   "org/apache/xerces/parsers/DOMParser.setProperty:(Ljava/lang/String;Ljava/lang/Object;)V",
+   "org/w3c/dom/Attr.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.getNamespaceURI:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.getValue:()Ljava/lang/String;",
+   "org/w3c/dom/Document.getDocumentElement:()Lorg/w3c/dom/Element;",
+   "org/w3c/dom/NamedNodeMap.getLength:()I",
+   "org/w3c/dom/NamedNodeMap.item:(I)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/NamedNodeMap.removeNamedItemNS:(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/Node.getAttributes:()Lorg/w3c/dom/NamedNodeMap;",
+   "org/w3c/dom/Node.getChildNodes:()Lorg/w3c/dom/NodeList;",
+   "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNamespaceURI:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNodeName:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNodeType:()S",
+   "org/w3c/dom/Node.getNodeValue:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getParentNode:()Lorg/w3c/dom/Node;",
+   "org/w3c/dom/Node.removeChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/NodeList.getLength:()I",
+   "org/w3c/dom/NodeList.item:(I)Lorg/w3c/dom/Node;",
+   "org/xml/sax/InputSource.<init>:()V",
+   "org/xml/sax/InputSource.<init>:(Ljava/io/InputStream;)V",
+   "org/xml/sax/InputSource.<init>:(Ljava/io/Reader;)V",
+   "org/xml/sax/InputSource.setEncoding:(Ljava/lang/String;)V",
+   "org/xml/sax/SAXParseException.getColumnNumber:()I",
+   "org/xml/sax/SAXParseException.getLineNumber:()I",
+   "org/xml/sax/SAXParseException.getMessage:()Ljava/lang/String;"
+  ],
+  "java:org.adl.parsers.dom.DOMTreeUtility": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "org/w3c/dom/Attr.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.getOwnerElement:()Lorg/w3c/dom/Element;",
+   "org/w3c/dom/Attr.getValue:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.setValue:(Ljava/lang/String;)V",
+   "org/w3c/dom/Element.getNamespaceURI:()Ljava/lang/String;",
+   "org/w3c/dom/NamedNodeMap.getLength:()I",
+   "org/w3c/dom/NamedNodeMap.item:(I)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/NamedNodeMap.removeNamedItem:(Ljava/lang/String;)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/Node.getAttributes:()Lorg/w3c/dom/NamedNodeMap;",
+   "org/w3c/dom/Node.getChildNodes:()Lorg/w3c/dom/NodeList;",
+   "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNamespaceURI:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNodeType:()S",
+   "org/w3c/dom/Node.getNodeValue:()Ljava/lang/String;",
+   "org/w3c/dom/NodeList.getLength:()I",
+   "org/w3c/dom/NodeList.item:(I)Lorg/w3c/dom/Node;"
+  ],
+  "java:org.adl.sequencer.ADLTOC": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;"
+  ],
+  "java:org.adl.sequencer.ADLValidRequests": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.sequencer.SeqNavRequests": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.contentpackage.ContentPackageDriver": [
+   "java/applet/Applet.<init>:()V",
+   "java/io/File.<init>:(Ljava/io/File;Ljava/lang/String;)V",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.delete:()Z",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.list:()[Ljava/lang/String;",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.isEmpty:()Z",
+   "java/util/Vector.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "netscape/javascript/JSObject.eval:(Ljava/lang/String;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.testsuite.contentpackage.ContentPackageDriver$PrivilegedCPTest": [
+   "java/lang/Exception.getMessage:()Ljava/lang/String;",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.get:(I)Ljava/lang/Object;",
+   "java/util/Vector.size:()I",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.contentpackage.ContentPackageDriver$PrivilegedInitTestClass": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.contentpackage.ContentPackageDriver$PrivilegedTempDirCleanup": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.contentpackage.ContentPackageTester": [
+   "java/io/BufferedInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/BufferedInputStream.close:()V",
+   "java/io/BufferedInputStream.read:()I",
+   "java/io/BufferedOutputStream.<init>:(Ljava/io/OutputStream;)V",
+   "java/io/BufferedOutputStream.close:()V",
+   "java/io/BufferedOutputStream.write:(I)V",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/io/File.mkdirs:()Z",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/File.separatorChar:C",
+   "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
+   "java/io/FileInputStream.close:()V",
+   "java/io/FileOutputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/FileOutputStream.close:()V",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.err:Ljava/io/PrintStream;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I",
+   "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;Z)V",
+   "java/util/StringTokenizer.countTokens:()I",
+   "java/util/StringTokenizer.nextToken:()Ljava/lang/String;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.iterator:()Ljava/util/Iterator;",
+   "org/w3c/dom/Document.getDocumentElement:()Lorg/w3c/dom/Element;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.logging.ValidatorLogger": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.logging.ValidatorMessageWriter": [
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.logging.ValidatorWriter": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.DataMapData": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.LaunchData": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.<init>:(Ljava/lang/String;)V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.LaunchInfo": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.LaunchInfo$LaunchItem": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.ManifestHandler": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.insertElementAt:(Ljava/lang/Object;I)V",
+   "java/util/Vector.removeElementAt:(I)V",
+   "java/util/Vector.set:(ILjava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Vector.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "org/w3c/dom/Attr.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.getValue:()Ljava/lang/String;",
+   "org/w3c/dom/Document.getDocumentElement:()Lorg/w3c/dom/Element;",
+   "org/w3c/dom/NamedNodeMap.getLength:()I",
+   "org/w3c/dom/NamedNodeMap.getNamedItem:(Ljava/lang/String;)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/NamedNodeMap.item:(I)Lorg/w3c/dom/Node;",
+   "org/w3c/dom/Node.getAttributes:()Lorg/w3c/dom/NamedNodeMap;",
+   "org/w3c/dom/Node.getChildNodes:()Lorg/w3c/dom/NodeList;",
+   "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNodeType:()S",
+   "org/w3c/dom/Node.getNodeValue:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getParentNode:()Lorg/w3c/dom/Node;",
+   "org/w3c/dom/NodeList.getLength:()I",
+   "org/w3c/dom/NodeList.item:(I)Lorg/w3c/dom/Node;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.ManifestMap": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.isEmpty:()Z",
+   "java/util/Vector.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "org/w3c/dom/Document.getDocumentElement:()Lorg/w3c/dom/Element;",
+   "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/Node.getNodeType:()S"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.MetadataData": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.MetadataLaunchData": [
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/HashSet.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "java/util/Set.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.RollupManifest": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.getValue:()Ljava/lang/String;",
+   "org/w3c/dom/Attr.setValue:(Ljava/lang/String;)V",
+   "org/w3c/dom/Document.getDocumentElement:()Lorg/w3c/dom/Element;",
+   "org/w3c/dom/Node.getChildNodes:()Lorg/w3c/dom/NodeList;",
+   "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;",
+   "org/w3c/dom/NodeList.getLength:()I",
+   "org/w3c/dom/NodeList.item:(I)Lorg/w3c/dom/Node;"
+  ],
+  "java:org.adl.testsuite.contentpackage.util.validator.ValidatorResult": [
+   "java/lang/Object.<init>:()V",
+   "java/util/ArrayList.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet": [
+   "java/applet/Applet.<init>:()V",
+   "java/applet/Applet.destroy:()V",
+   "java/applet/Applet.init:()V",
+   "java/applet/Applet.start:()V",
+   "java/applet/Applet.stop:()V",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/lang/ClassNotFoundException.printStackTrace:()V",
+   "java/lang/IllegalAccessException.printStackTrace:()V",
+   "java/lang/InstantiationException.printStackTrace:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.lastIndexOf:(I)I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.<init>:(Ljava/lang/String;)V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/text/DateFormat.format:(Ljava/util/Date;)Ljava/lang/String;",
+   "java/text/DateFormat.getDateTimeInstance:(II)Ljava/text/DateFormat;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Date.<init>:()V",
+   "java/util/Date.<init>:(J)V",
+   "java/util/Date.toString:()Ljava/lang/String;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.toArray:()[Ljava/lang/Object;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "javax/swing/UIManager.getSystemLookAndFeelClassName:()Ljava/lang/String;",
+   "javax/swing/UIManager.setLookAndFeel:(Ljava/lang/String;)V",
+   "javax/swing/UnsupportedLookAndFeelException.printStackTrace:()V",
+   "netscape/javascript/JSObject.call:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet$PrivilegedDeleteSession": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet$PrivilegedFinalize": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet$PrivilegedGetModDate": [
+   "java/io/File.lastModified:()J",
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet$PrivilegedGetSavedSessions": [
+   "java/lang/Object.<init>:()V",
+   "java/util/List.toArray:()[Ljava/lang/Object;"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet$PrivilegedSaveSession": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "javax/swing/JOptionPane.showInputDialog:(Ljava/lang/Object;)Ljava/lang/String;",
+   "javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;)V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestApplet$PrivilegedStartSavedSession": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestDriver": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestDriver$PrivilegedStartLogger": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestFinalizer": [
+   "java/lang/Object.<init>:()V",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestInitializer": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "java/util/List.toArray:()[Ljava/lang/Object;"
+  ],
+  "java:org.adl.testsuite.rte.lms.LMSTestManager": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.lastModified:()J",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/ArrayIndexOutOfBoundsException.printStackTrace:()V",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSMessageObject": [
+   "java/lang/Boolean.toString:(Z)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/util/Date.<init>:()V",
+   "java/util/Date.getTime:()J"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSServerSocketImpl": [
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/System.err:Ljava/io/PrintStream;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSServerSocketImpl$Server": [
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/ObjectOutputStream.<init>:(Ljava/io/OutputStream;)V",
+   "java/net/InetAddress.toString:()Ljava/lang/String;",
+   "java/net/InetSocketAddress.<init>:(I)V",
+   "java/net/ServerSocket.<init>:()V",
+   "java/net/ServerSocket.accept:()Ljava/net/Socket;",
+   "java/net/ServerSocket.bind:(Ljava/net/SocketAddress;)V",
+   "java/net/ServerSocket.close:()V",
+   "java/net/ServerSocket.getInetAddress:()Ljava/net/InetAddress;",
+   "java/net/ServerSocket.isBound:()Z",
+   "java/net/ServerSocket.setReuseAddress:(Z)V",
+   "java/net/Socket.getInputStream:()Ljava/io/InputStream;",
+   "java/net/Socket.getOutputStream:()Ljava/io/OutputStream;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSSocketImpl": [
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/System.err:Ljava/io/PrintStream;",
+   "java/net/InetAddress.getLocalHost:()Ljava/net/InetAddress;",
+   "java/net/InetAddress.toString:()Ljava/lang/String;",
+   "java/net/UnknownHostException.printStackTrace:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSSocketImpl$Client": [
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/ObjectOutputStream.<init>:(Ljava/io/OutputStream;)V",
+   "java/net/Socket.<init>:(Ljava/net/InetAddress;I)V",
+   "java/net/Socket.getInputStream:()Ljava/io/InputStream;",
+   "java/net/Socket.getOutputStream:()Ljava/io/OutputStream;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSTestCommunication": [
+   "java/lang/Object.<init>:()V",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSTestCommunication$PrivilegedSocketSession": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSTestMessageManager": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSTestSCOApplet": [
+   "java/applet/Applet.<init>:()V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/Boolean.valueOf:(Ljava/lang/String;)Ljava/lang/Boolean;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Thread.sleep:(J)V",
+   "netscape/javascript/JSObject.call:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.testsuite.rte.lms.comm.LMSTestSCOApplet$1": [
+   "java/lang/Object.<init>:()V",
+   "java/util/Date.<init>:()V",
+   "java/util/Date.getTime:()J"
+  ],
+  "java:org.adl.testsuite.rte.lms.fileman.FileOperations": [
+   "java/io/File.<init>:(Ljava/io/File;Ljava/lang/String;)V",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.<init>:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/io/File.delete:()Z",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/io/File.mkdirs:()Z",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/FileNotFoundException.getStackTrace:()[Ljava/lang/StackTraceElement;",
+   "java/io/FileNotFoundException.printStackTrace:()V",
+   "java/io/FileOutputStream.<init>:(Ljava/io/File;)V",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/ObjectInputStream.readObject:()Ljava/lang/Object;",
+   "java/io/ObjectOutputStream.<init>:(Ljava/io/OutputStream;)V",
+   "java/io/ObjectOutputStream.close:()V",
+   "java/io/ObjectOutputStream.writeObject:(Ljava/lang/Object;)V",
+   "java/lang/ClassNotFoundException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.rte.lms.fileman.FileOperations$PrivilegedDeleteTempLog": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.delete:()Z",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.rte.lms.fileman.LMSFileManager": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.testsuite.rte.lms.interfaces.FileManager": [],
+  "java:org.adl.testsuite.rte.lms.interfaces.Finalizer": [],
+  "java:org.adl.testsuite.rte.lms.interfaces.Initializer": [],
+  "java:org.adl.testsuite.rte.lms.interfaces.MessageManager": [],
+  "java:org.adl.testsuite.rte.lms.interfaces.TestCaseInterface": [],
+  "java:org.adl.testsuite.rte.lms.interfaces.TestCommunication": [],
+  "java:org.adl.testsuite.rte.lms.interfaces.TestManager": [],
+  "java:org.adl.testsuite.rte.lms.testcase.Activity": [
+   "java/lang/Object.<init>:()V",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.testsuite.rte.lms.testcase.LMSTestCase": [
+   "java/lang/Object.<init>:()V",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I",
+   "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.testsuite.rte.lms.testcase.LMSTestCaseInterface": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "javax/swing/JOptionPane.showConfirmDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)I"
+  ],
+  "java:org.adl.testsuite.rte.lms.testcase.TestCaseEvaluator": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.Command": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I",
+   "netscape/javascript/JSObject.call:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getMember:(Ljava/lang/String;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.FailedResult": [],
+  "java:org.adl.testsuite.rte.lms.util.LMSInfo": [
+   "java/io/File.separatorChar:C",
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/ObjectInputStream.readObject:()Ljava/lang/Object;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/ArrayList.<init>:(Ljava/util/Collection;)V",
+   "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Map.keySet:()Ljava/util/Set;",
+   "java/util/Map.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.LMSInfo$PrivilegedReadFile": [
+   "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/ObjectInputStream.readObject:()Ljava/lang/Object;",
+   "java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.getClass:()Ljava/lang/Class;",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.LMSMessages": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/HashMap.<init>:()V",
+   "java/util/Locale.getDefault:()Ljava/util/Locale;",
+   "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/ResourceBundle.getBundle:(Ljava/lang/String;Ljava/util/Locale;)Ljava/util/ResourceBundle;",
+   "java/util/ResourceBundle.getString:(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.LMSParser": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.toString:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.LMSSession": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.LMSSession$1": [],
+  "java:org.adl.testsuite.rte.lms.util.LMSSession$LMSSessionMemento": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.LMSSocketThread": [
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/ObjectInputStream.close:()V",
+   "java/io/ObjectInputStream.readObject:()Ljava/lang/Object;",
+   "java/io/ObjectOutputStream.close:()V",
+   "java/io/ObjectOutputStream.flush:()V",
+   "java/io/ObjectOutputStream.writeObject:(Ljava/lang/Object;)V",
+   "java/lang/Thread.<init>:()V",
+   "java/lang/Thread.sleep:(J)V",
+   "java/net/Socket.close:()V",
+   "java/net/Socket.isOutputShutdown:()Z"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.Result": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.Results": [
+   "java/lang/Object.<init>:()V",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.testsuite.rte.lms.util.SpecialResult": [
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCOComplianceReporter": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.size:()I",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCORTEDriver": [
+   "java/applet/Applet.<init>:()V",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/Vector.<init>:(I)V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V",
+   "netscape/javascript/JSObject.eval:(Ljava/lang/String;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/BufferedReader.ready:()Z",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.toString:()Ljava/lang/String;",
+   "java/io/FileReader.<init>:(Ljava/io/File;)V",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput": [
+   "java/io/BufferedWriter.<init>:(Ljava/io/Writer;)V",
+   "java/io/BufferedWriter.close:()V",
+   "java/io/BufferedWriter.newLine:()V",
+   "java/io/BufferedWriter.write:(Ljava/lang/String;)V",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.toString:()Ljava/lang/String;",
+   "java/io/FileWriter.<init>:(Ljava/io/File;)V",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedInitSCOTestClass": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup": [
+   "java/lang/Object.<init>:()V",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCORTETester": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/File.separatorChar:C",
+   "java/lang/Integer.<init>:(Ljava/lang/String;)V",
+   "java/lang/Integer.intValue:()I",
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.toUpperCase:()Ljava/lang/String;",
+   "java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.currentTimeMillis:()J",
+   "java/lang/Thread.<init>:(Ljava/lang/Runnable;Ljava/lang/String;)V",
+   "java/lang/Thread.sleep:(J)V",
+   "java/lang/Thread.start:()V",
+   "java/util/Calendar.get:(I)I",
+   "java/util/Calendar.getInstance:()Ljava/util/Calendar;",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.get:(I)Ljava/lang/Object;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.finer:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/Logger.info:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V",
+   "netscape/javascript/JSObject.call:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+   "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;"
+  ],
+  "java:org.adl.testsuite.rte.sco.SCOSession": [
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/Boolean.booleanValue:()Z",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.addElement:(Ljava/lang/Object;)V",
+   "java/util/Vector.contains:(Ljava/lang/Object;)Z",
+   "java/util/Vector.elementAt:(I)Ljava/lang/Object;",
+   "java/util/Vector.isEmpty:()Z",
+   "java/util/Vector.removeAllElements:()V",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.testsuite.util.AppletList": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Hashtable.<init>:()V",
+   "java/util/Hashtable.containsKey:(Ljava/lang/Object;)Z",
+   "java/util/Hashtable.elements:()Ljava/util/Enumeration;",
+   "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.remove:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Hashtable.size:()I",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.testsuite.util.AuditorIndicator": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.util.CTSEnvironmentVariable": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Process.destroy:()V",
+   "java/lang/Process.getInputStream:()Ljava/io/InputStream;",
+   "java/lang/Process.waitFor:()I",
+   "java/lang/Runtime.exec:(Ljava/lang/String;)Ljava/lang/Process;",
+   "java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;"
+  ],
+  "java:org.adl.testsuite.util.ComplianceLabel": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.testsuite.util.TestSubjectData": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.testsuite.util.VersionHandler": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.util.EnvironmentVariable": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Process.destroy:()V",
+   "java/lang/Process.getInputStream:()Ljava/io/InputStream;",
+   "java/lang/Process.waitFor:()I",
+   "java/lang/Runtime.exec:(Ljava/lang/String;)Ljava/lang/Process;",
+   "java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;"
+  ],
+  "java:org.adl.util.LogMessage": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.util.MessageBox": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/System.exit:(I)V",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "javax/swing/JFrame.<init>:()V",
+   "javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V",
+   "javax/swing/JPanel.<init>:()V"
+  ],
+  "java:org.adl.util.MessageCollection": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Integer.<init>:(I)V",
+   "java/lang/Integer.intValue:()I",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.notify:()V",
+   "java/lang/Object.wait:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/LinkedList.<init>:()V",
+   "java/util/LinkedList.add:(Ljava/lang/Object;)Z",
+   "java/util/LinkedList.removeFirst:()Ljava/lang/Object;",
+   "java/util/LinkedList.size:()I",
+   "java/util/Vector.<init>:()V",
+   "java/util/Vector.<init>:(Ljava/util/Collection;)V",
+   "java/util/Vector.add:(Ljava/lang/Object;)Z",
+   "java/util/Vector.clear:()V",
+   "java/util/Vector.get:(I)Ljava/lang/Object;",
+   "java/util/Vector.isEmpty:()Z",
+   "java/util/Vector.size:()I"
+  ],
+  "java:org.adl.util.MessageConverter": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/logging/Logger.fine:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.finest:(Ljava/lang/String;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;"
+  ],
+  "java:org.adl.util.MessageType": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.util.Messages": [
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ResourceBundle.getBundle:(Ljava/lang/String;)Ljava/util/ResourceBundle;",
+   "java/util/ResourceBundle.getString:(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "java:org.adl.util.createPrintableReadmeCTS": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.mark:(I)V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/BufferedReader.reset:()V",
+   "java/io/BufferedWriter.<init>:(Ljava/io/Writer;)V",
+   "java/io/BufferedWriter.close:()V",
+   "java/io/BufferedWriter.newLine:()V",
+   "java/io/BufferedWriter.write:(Ljava/lang/String;)V",
+   "java/io/File.separatorChar:C",
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/FileInputStream.close:()V",
+   "java/io/FileOutputStream.<init>:(Ljava/lang/String;Z)V",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;)V",
+   "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.err:Ljava/io/PrintStream;",
+   "java/lang/System.exit:(I)V",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Throwable.printStackTrace:()V"
+  ],
+  "java:org.adl.util.createPrintableReadmeRTE": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.mark:(I)V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/BufferedReader.reset:()V",
+   "java/io/BufferedWriter.<init>:(Ljava/io/Writer;)V",
+   "java/io/BufferedWriter.close:()V",
+   "java/io/BufferedWriter.newLine:()V",
+   "java/io/BufferedWriter.write:(Ljava/lang/String;)V",
+   "java/io/File.separatorChar:C",
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/FileInputStream.close:()V",
+   "java/io/FileOutputStream.<init>:(Ljava/lang/String;Z)V",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;)V",
+   "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.err:Ljava/io/PrintStream;",
+   "java/lang/System.exit:(I)V",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/Throwable.printStackTrace:()V"
+  ],
+  "java:org.adl.util.debug.ADLSimpleFormatter": [
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;",
+   "java/util/logging/Level.getLocalizedName:()Ljava/lang/String;",
+   "java/util/logging/LogRecord.getLevel:()Ljava/util/logging/Level;",
+   "java/util/logging/LogRecord.getLoggerName:()Ljava/lang/String;",
+   "java/util/logging/LogRecord.getSourceClassName:()Ljava/lang/String;",
+   "java/util/logging/LogRecord.getSourceMethodName:()Ljava/lang/String;",
+   "java/util/logging/SimpleFormatter.<init>:()V",
+   "sun/security/action/GetPropertyAction.<init>:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.util.debug.DebugIndicator": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.util.debug.LogConfig": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/InputStream.close:()V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/util/Properties.<init>:()V",
+   "java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/util/Properties.load:(Ljava/io/InputStream;)V",
+   "java/util/logging/ConsoleHandler.<init>:()V",
+   "java/util/logging/ConsoleHandler.setFormatter:(Ljava/util/logging/Formatter;)V",
+   "java/util/logging/FileHandler.<init>:(Ljava/lang/String;Z)V",
+   "java/util/logging/FileHandler.setFormatter:(Ljava/util/logging/Formatter;)V",
+   "java/util/logging/LogManager.getLogManager:()Ljava/util/logging/LogManager;",
+   "java/util/logging/LogManager.readConfiguration:()V",
+   "java/util/logging/Logger.addHandler:(Ljava/util/logging/Handler;)V",
+   "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;",
+   "java/util/logging/SimpleFormatter.<init>:()V"
+  ],
+  "java:org.adl.util.decode.decodeHandler": [
+   "java/io/UnsupportedEncodingException.printStackTrace:()V",
+   "java/lang/Character.<init>:(C)V",
+   "java/lang/Character.isLowerCase:(C)Z",
+   "java/lang/Character.isUpperCase:(C)Z",
+   "java/lang/Character.toString:()Ljava/lang/String;",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;I)I",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.<init>:([BLjava/lang/String;)V",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.getBytes:(Ljava/lang/String;)[B",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/String.toUpperCase:()Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/logging/Logger.severe:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.util.servlet.ServletWriter": [
+   "java/io/IOException.getMessage:()Ljava/lang/String;",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V",
+   "java/io/ObjectOutputStream.<init>:(Ljava/io/OutputStream;)V",
+   "java/io/ObjectOutputStream.close:()V",
+   "java/io/ObjectOutputStream.flush:()V",
+   "java/io/ObjectOutputStream.writeObject:(Ljava/lang/Object;)V",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Class.getName:()Ljava/lang/String;",
+   "java/lang/Exception.getMessage:()Ljava/lang/String;",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.getClass:()Ljava/lang/Class;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/net/URL.openConnection:()Ljava/net/URLConnection;",
+   "java/net/URLConnection.getInputStream:()Ljava/io/InputStream;",
+   "java/net/URLConnection.getOutputStream:()Ljava/io/OutputStream;",
+   "java/net/URLConnection.setAllowUserInteraction:(Z)V",
+   "java/net/URLConnection.setDoInput:(Z)V",
+   "java/net/URLConnection.setDoOutput:(Z)V",
+   "java/net/URLConnection.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/net/URLConnection.setUseCaches:(Z)V"
+  ],
+  "java:org.adl.util.support.SupportVerifier": [
+   "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.equals:(Ljava/lang/Object;)Z",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;"
+  ],
+  "java:org.adl.util.support.SupportVerifier$PrivilegedGetSP": [
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "java:org.adl.util.zip.UnZipHandler": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.exists:()Z",
+   "java/io/File.getParent:()Ljava/lang/String;",
+   "java/io/File.mkdirs:()Z",
+   "java/io/File.separatorChar:C",
+   "java/io/FileOutputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/IOException.printStackTrace:()V",
+   "java/io/InputStream.close:()V",
+   "java/io/InputStream.read:([B)I",
+   "java/io/OutputStream.close:()V",
+   "java/io/OutputStream.write:([BII)V",
+   "java/lang/Exception.printStackTrace:()V",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/SecurityException.printStackTrace:()V",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Enumeration.hasMoreElements:()Z",
+   "java/util/Enumeration.nextElement:()Ljava/lang/Object;",
+   "java/util/zip/ZipException.printStackTrace:()V",
+   "org/apache/tools/zip/ZipEntry.getName:()Ljava/lang/String;",
+   "org/apache/tools/zip/ZipEntry.isDirectory:()Z",
+   "org/apache/tools/zip/ZipFile.<init>:(Ljava/io/File;)V",
+   "org/apache/tools/zip/ZipFile.<init>:(Ljava/io/File;Ljava/lang/String;)V",
+   "org/apache/tools/zip/ZipFile.close:()V",
+   "org/apache/tools/zip/ZipFile.getEntries:()Ljava/util/Enumeration;",
+   "org/apache/tools/zip/ZipFile.getInputStream:(Lorg/apache/tools/zip/ZipEntry;)Ljava/io/InputStream;"
+  ],
+  "java:org.adl.validator.ManifestTester": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.validator.Validator": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.PackageChecker": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.validator.packagechecker.PackageCheckerInvoker": [
+   "java/io/PrintStream.println:(Ljava/lang/String;)V",
+   "java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;",
+   "java/lang/Class.newInstance:()Ljava/lang/Object;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.out:Ljava/io/PrintStream;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I",
+   "java/util/ResourceBundle.getBundle:(Ljava/lang/String;)Ljava/util/ResourceBundle;",
+   "java/util/ResourceBundle.getString:(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.ApplicationProfileChecker": [
+   "java/io/InputStream.close:()V",
+   "java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+   "java/lang/Object.getClass:()Ljava/lang/Class;",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.addAll:(Ljava/util/Collection;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.ExcessBaggageChecker": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.isFile:()Z",
+   "java/io/File.list:()[Ljava/lang/String;",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/HashSet.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/LinkedHashSet.<init>:()V",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "java/util/Set.addAll:(Ljava/util/Collection;)Z",
+   "java/util/Set.iterator:()Ljava/util/Iterator;",
+   "java/util/Set.removeAll:(Ljava/util/Collection;)Z"
+  ],
+  "java:org.adl.validator.packagechecker.checks.IMSManifestAtRootChecker": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.exists:()Z",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.ManifestRootElementChecker": [
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "org/jdom/Document.getRootElement:()Lorg/jdom/Element;",
+   "org/jdom/Element.getName:()Ljava/lang/String;",
+   "org/jdom/Element.getNamespaceURI:()Ljava/lang/String;",
+   "org/jdom/input/SAXBuilder.<init>:()V",
+   "org/jdom/input/SAXBuilder.build:(Ljava/io/InputStream;)Lorg/jdom/Document;",
+   "org/jdom/input/SAXBuilder.setReuseParser:(Z)V"
+  ],
+  "java:org.adl.validator.packagechecker.checks.RequiredFilesChecker": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.exists:()Z",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/net/HttpURLConnection.getResponseCode:()I",
+   "java/net/URL.<init>:(Ljava/lang/String;)V",
+   "java/net/URL.openConnection:()Ljava/net/URLConnection;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.ResourceHrefChecker": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.exists:()Z",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/File.getName:()Ljava/lang/String;",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.list:()[Ljava/lang/String;",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/net/HttpURLConnection.getResponseCode:()I",
+   "java/net/URL.<init>:(Ljava/lang/String;)V",
+   "java/net/URL.openConnection:()Ljava/net/URLConnection;",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/LinkedHashSet.<init>:()V",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "java/util/Set.addAll:(Ljava/util/Collection;)Z",
+   "java/util/Set.contains:(Ljava/lang/Object;)Z",
+   "java/util/Set.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.SchemaValidationChecker": [
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.SubmanifestChecker": [
+   "java/io/InputStream.close:()V",
+   "java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+   "java/lang/Object.getClass:()Ljava/lang/Class;",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.addAll:(Ljava/util/Collection;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.packagechecker.checks.WellformednessChecker": [
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.ExcessBaggageSaxParser": [
+   "java/lang/String.<init>:()V",
+   "java/lang/String.<init>:([CII)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/LinkedHashSet.<init>:()V",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "org/xml/sax/Attributes.getLength:()I",
+   "org/xml/sax/Attributes.getLocalName:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getURI:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getValue:(I)Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.RequiredFilesSaxParser": [
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.<init>:([CII)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/HashSet.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.remove:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "org/xml/sax/Attributes.getLength:()I",
+   "org/xml/sax/Attributes.getLocalName:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getURI:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getValue:(I)Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.ResourceHrefSaxParser": [
+   "java/lang/String.<init>:()V",
+   "java/lang/String.<init>:([CII)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/LinkedHashSet.<init>:()V",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "org/xml/sax/Attributes.getLength:()I",
+   "org/xml/sax/Attributes.getLocalName:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getQName:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getURI:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getValue:(I)Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.SchemaValidationDOMParser": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.size:()I",
+   "org/apache/xerces/parsers/DOMParser.<init>:()V",
+   "org/apache/xerces/parsers/DOMParser.parse:(Lorg/xml/sax/InputSource;)V",
+   "org/apache/xerces/parsers/DOMParser.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V",
+   "org/apache/xerces/parsers/DOMParser.setFeature:(Ljava/lang/String;Z)V",
+   "org/apache/xerces/parsers/DOMParser.setProperty:(Ljava/lang/String;Ljava/lang/Object;)V",
+   "org/xml/sax/InputSource.<init>:()V",
+   "org/xml/sax/SAXParseException.getColumnNumber:()I",
+   "org/xml/sax/SAXParseException.getLineNumber:()I",
+   "org/xml/sax/SAXParseException.getMessage:()Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.SchematronResultContentHandler": [
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "org/xml/sax/Attributes.getLength:()I",
+   "org/xml/sax/Attributes.getQName:(I)Ljava/lang/String;",
+   "org/xml/sax/Attributes.getValue:(I)Ljava/lang/String;",
+   "org/xml/sax/SAXParseException.printStackTrace:()V",
+   "org/xml/sax/helpers/DefaultHandler.<init>:()V"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.SchematronValidationDOMParser": [
+   "java/io/File.createTempFile:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;",
+   "java/io/File.deleteOnExit:()V",
+   "java/io/File.getAbsolutePath:()Ljava/lang/String;",
+   "java/io/FileInputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/FileOutputStream.<init>:(Ljava/io/File;)V",
+   "java/io/FileOutputStream.close:()V",
+   "java/io/FileOutputStream.flush:()V",
+   "java/io/FileOutputStream.write:([BII)V",
+   "java/io/InputStream.close:()V",
+   "java/io/InputStream.read:([B)I",
+   "java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.getClass:()Ljava/lang/Class;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.gc:()V",
+   "java/net/URLEncoder.encode:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.addAll:(Ljava/util/Collection;)Z",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.size:()I",
+   "javax/xml/transform/Transformer.transform:(Ljavax/xml/transform/Source;Ljavax/xml/transform/Result;)V",
+   "javax/xml/transform/sax/SAXResult.<init>:(Lorg/xml/sax/ContentHandler;)V",
+   "javax/xml/transform/stream/StreamSource.<init>:(Ljava/io/InputStream;)V",
+   "net/sf/saxon/TransformerFactoryImpl.<init>:()V",
+   "net/sf/saxon/TransformerFactoryImpl.newTransformer:(Ljavax/xml/transform/Source;)Ljavax/xml/transform/Transformer;",
+   "org/jdom/Attribute.setValue:(Ljava/lang/String;)Lorg/jdom/Attribute;",
+   "org/jdom/Document.getRootElement:()Lorg/jdom/Element;",
+   "org/jdom/Element.getAttribute:(Ljava/lang/String;)Lorg/jdom/Attribute;",
+   "org/jdom/Element.getAttributeValue:(Ljava/lang/String;)Ljava/lang/String;",
+   "org/jdom/Element.getAttributeValue:(Ljava/lang/String;Lorg/jdom/Namespace;)Ljava/lang/String;",
+   "org/jdom/Element.getParentElement:()Lorg/jdom/Element;",
+   "org/jdom/Element.removeChildren:(Ljava/lang/String;Lorg/jdom/Namespace;)Z",
+   "org/jdom/JDOMException.printStackTrace:()V",
+   "org/jdom/Namespace.getNamespace:(Ljava/lang/String;)Lorg/jdom/Namespace;",
+   "org/jdom/Namespace.getNamespace:(Ljava/lang/String;Ljava/lang/String;)Lorg/jdom/Namespace;",
+   "org/jdom/input/SAXBuilder.<init>:()V",
+   "org/jdom/input/SAXBuilder.build:(Ljava/io/InputStream;)Lorg/jdom/Document;",
+   "org/jdom/input/SAXBuilder.setReuseParser:(Z)V",
+   "org/jdom/transform/JDOMResult.<init>:()V",
+   "org/jdom/transform/JDOMResult.getDocument:()Lorg/jdom/Document;",
+   "org/jdom/transform/JDOMSource.<init>:(Lorg/jdom/Document;)V",
+   "org/jdom/xpath/XPath.addNamespace:(Ljava/lang/String;Ljava/lang/String;)V",
+   "org/jdom/xpath/XPath.newInstance:(Ljava/lang/String;)Lorg/jdom/xpath/XPath;",
+   "org/jdom/xpath/XPath.selectNodes:(Ljava/lang/Object;)Ljava/util/List;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.UniqueIDSaxParser": [
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "org/xml/sax/Attributes.getValue:(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.ValidatorSaxParser": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.size:()I",
+   "javax/xml/parsers/SAXParser.parse:(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+   "javax/xml/parsers/SAXParserFactory.newInstance:()Ljavax/xml/parsers/SAXParserFactory;",
+   "javax/xml/parsers/SAXParserFactory.newSAXParser:()Ljavax/xml/parsers/SAXParser;",
+   "javax/xml/parsers/SAXParserFactory.setNamespaceAware:(Z)V",
+   "org/xml/sax/InputSource.<init>:()V",
+   "org/xml/sax/SAXParseException.getColumnNumber:()I",
+   "org/xml/sax/SAXParseException.getLineNumber:()I",
+   "org/xml/sax/SAXParseException.getMessage:()Ljava/lang/String;",
+   "org/xml/sax/helpers/DefaultHandler.<init>:()V"
+  ],
+  "java:org.adl.validator.packagechecker.parsers.WellformednessSaxParser": [
+   "java/util/ArrayList.<init>:()V"
+  ],
+  "java:org.adl.validator.packagevalidator.PackageProcessor": [
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I",
+   "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;Z)V",
+   "java/util/StringTokenizer.countTokens:()I",
+   "java/util/StringTokenizer.nextToken:()Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.packagevalidator.PackageValidator": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Boolean.<init>:(Z)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V"
+  ],
+  "java:org.adl.validator.util.CheckerStateData": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/HashMap.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.contains:(Ljava/lang/Object;)Z",
+   "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Map.keySet:()Ljava/util/Set;",
+   "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+   "java/util/Set.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.util.Result": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z"
+  ],
+  "java:org.adl.validator.util.ResultCollection": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.validator.util.ValidatorCheckerNames": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.validator.util.ValidatorKeyNames": [
+   "java/lang/Object.<init>:()V"
+  ],
+  "java:org.adl.validator.util.ValidatorMessage": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.toUpperCase:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.util.processor.FileHandler": [
+   "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V",
+   "java/io/BufferedReader.close:()V",
+   "java/io/BufferedReader.readLine:()Ljava/lang/String;",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.isFile:()Z",
+   "java/io/File.length:()J",
+   "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
+   "java/io/FileInputStream.close:()V",
+   "java/io/FileReader.<init>:(Ljava/io/File;)V",
+   "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;Ljava/lang/String;)V",
+   "java/io/PushbackInputStream.<init>:(Ljava/io/InputStream;I)V",
+   "java/io/PushbackInputStream.close:()V",
+   "java/io/PushbackInputStream.read:([BII)I",
+   "java/io/PushbackInputStream.unread:([BII)V",
+   "java/io/StringReader.<init>:(Ljava/lang/String;)V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.length:()I",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/net/URL.<init>:(Ljava/lang/String;)V",
+   "java/net/URL.openStream:()Ljava/io/InputStream;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "org/xml/sax/InputSource.<init>:()V",
+   "org/xml/sax/InputSource.<init>:(Ljava/io/InputStream;)V",
+   "org/xml/sax/InputSource.<init>:(Ljava/io/Reader;)V",
+   "org/xml/sax/InputSource.setEncoding:(Ljava/lang/String;)V"
+  ],
+  "java:org.adl.validator.util.processor.ParameterHandler": [
+   "java/lang/Object.<init>:()V",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(I)I",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.matches:(Ljava/lang/String;)Z",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+   "java/lang/String.substring:(I)Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;)V",
+   "java/util/StringTokenizer.countTokens:()I",
+   "java/util/StringTokenizer.hasMoreTokens:()Z",
+   "java/util/StringTokenizer.nextToken:()Ljava/lang/String;"
+  ],
+  "java:org.adl.validator.util.processor.SchemaHandler": [
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.exists:()Z",
+   "java/io/File.getParent:()Ljava/lang/String;",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/lang/Integer.toString:(I)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/HashSet.<init>:()V",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.addAll:(Ljava/util/Collection;)Z",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/ResourceBundle.getBundle:(Ljava/lang/String;)Ljava/util/ResourceBundle;",
+   "java/util/ResourceBundle.getString:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/util/Set.add:(Ljava/lang/Object;)Z",
+   "java/util/Set.iterator:()Ljava/util/Iterator;"
+  ],
+  "java:org.adl.validator.util.processor.URIHandler": [
+   "java/io/File.separatorChar:C",
+   "java/lang/Character.<init>:(C)V",
+   "java/lang/Character.toString:()Ljava/lang/String;",
+   "java/lang/Integer.parseInt:(Ljava/lang/String;I)I",
+   "java/lang/Integer.toString:(II)Ljava/lang/String;",
+   "java/lang/Object.<init>:()V",
+   "java/lang/Object.toString:()Ljava/lang/String;",
+   "java/lang/String.<init>:(Ljava/lang/String;)V",
+   "java/lang/String.<init>:([BLjava/lang/String;)V",
+   "java/lang/String.charAt:(I)C",
+   "java/lang/String.equals:(Ljava/lang/Object;)Z",
+   "java/lang/String.getBytes:(Ljava/lang/String;)[B",
+   "java/lang/String.indexOf:(Ljava/lang/String;)I",
+   "java/lang/String.lastIndexOf:(Ljava/lang/String;)I",
+   "java/lang/String.length:()I",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.substring:(II)Ljava/lang/String;",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/String.trim:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/util/Iterator.hasNext:()Z",
+   "java/util/Iterator.next:()Ljava/lang/Object;",
+   "java/util/LinkedList.<init>:()V",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.iterator:()Ljava/util/Iterator;",
+   "java/util/List.remove:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I"
+  ],
+  "java:org.adl.validator.util.processor.UnZipHandler": [
+   "java/io/EOFException.getMessage:()Ljava/lang/String;",
+   "java/io/File.<init>:(Ljava/lang/String;)V",
+   "java/io/File.delete:()Z",
+   "java/io/File.exists:()Z",
+   "java/io/File.getParent:()Ljava/lang/String;",
+   "java/io/File.isDirectory:()Z",
+   "java/io/File.listFiles:()[Ljava/io/File;",
+   "java/io/File.mkdirs:()Z",
+   "java/io/File.separator:Ljava/lang/String;",
+   "java/io/File.separatorChar:C",
+   "java/io/FileOutputStream.<init>:(Ljava/lang/String;)V",
+   "java/io/IOException.getMessage:()Ljava/lang/String;",
+   "java/io/InputStream.close:()V",
+   "java/io/InputStream.read:([B)I",
+   "java/io/OutputStream.close:()V",
+   "java/io/OutputStream.write:([BII)V",
+   "java/lang/NullPointerException.getMessage:()Ljava/lang/String;",
+   "java/lang/NullPointerException.printStackTrace:()V",
+   "java/lang/Object.<init>:()V",
+   "java/lang/SecurityException.getMessage:()Ljava/lang/String;",
+   "java/lang/String.<init>:()V",
+   "java/lang/String.replace:(CC)Ljava/lang/String;",
+   "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;",
+   "java/lang/String.toLowerCase:()Ljava/lang/String;",
+   "java/lang/StringBuffer.<init>:()V",
+   "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+   "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+   "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+   "java/util/ArrayList.<init>:()V",
+   "java/util/Enumeration.hasMoreElements:()Z",
+   "java/util/Enumeration.nextElement:()Ljava/lang/Object;",
+   "java/util/List.add:(Ljava/lang/Object;)Z",
+   "java/util/List.get:(I)Ljava/lang/Object;",
+   "java/util/List.size:()I",
+   "java/util/zip/ZipException.getMessage:()Ljava/lang/String;",
+   "org/apache/tools/zip/ZipEntry.getName:()Ljava/lang/String;",
+   "org/apache/tools/zip/ZipEntry.isDirectory:()Z",
+   "org/apache/tools/zip/ZipFile.<init>:(Ljava/io/File;)V",
+   "org/apache/tools/zip/ZipFile.<init>:(Ljava/io/File;Ljava/lang/String;)V",
+   "org/apache/tools/zip/ZipFile.close:()V",
+   "org/apache/tools/zip/ZipFile.getEntries:()Ljava/util/Enumeration;",
+   "org/apache/tools/zip/ZipFile.getInputStream:(Lorg/apache/tools/zip/ZipEntry;)Ljava/io/InputStream;"
+  ]
+ },
+ "refs": {
+  "java/applet/Applet.<init>:()V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/applet/Applet.destroy:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/applet/Applet.init:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/applet/Applet.start:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/applet/Applet.stop:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedInputStream.<init>:(Ljava/io/InputStream;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedInputStream.close:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedInputStream.read:()I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedOutputStream.<init>:(Ljava/io/OutputStream;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedOutputStream.close:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedOutputStream.write:(I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedReader.<init>:(Ljava/io/Reader;)V": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/io/BufferedReader.close:()V": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/io/BufferedReader.mark:(I)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/BufferedReader.readLine:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/io/BufferedReader.ready:()Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/BufferedReader.reset:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/BufferedWriter.<init>:(Ljava/io/Writer;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/BufferedWriter.close:()V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/BufferedWriter.newLine:()V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/BufferedWriter.write:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/EOFException.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/File.<init>:(Ljava/io/File;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/File.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 25
+  },
+  "java/io/File.<init>:(Ljava/lang/String;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/File.createTempFile:(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/File.delete:()Z": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/io/File.deleteOnExit:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/File.exists:()Z": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/io/File.getAbsolutePath:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 9
+  },
+  "java/io/File.getName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 10
+  },
+  "java/io/File.getParent:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/io/File.getPath:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/File.isDirectory:()Z": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/io/File.isFile:()Z": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/File.lastModified:()J": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/File.length:()J": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/File.list:()[Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/File.listFiles:()[Ljava/io/File;": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/io/File.mkdir:()Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/File.mkdirs:()Z": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/io/File.separator:Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 19
+  },
+  "java/io/File.separatorChar:C": {
+   "category": "jdk",
+   "units": 11
+  },
+  "java/io/File.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/FileInputStream.<init>:(Ljava/io/File;)V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/io/FileInputStream.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/io/FileInputStream.close:()V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/io/FileNotFoundException.getStackTrace:()[Ljava/lang/StackTraceElement;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/FileNotFoundException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/FileOutputStream.<init>:(Ljava/io/File;)V": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/io/FileOutputStream.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/FileOutputStream.<init>:(Ljava/lang/String;Z)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/FileOutputStream.close:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/FileOutputStream.flush:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/FileOutputStream.write:([BII)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/FileReader.<init>:(Ljava/io/File;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/FileWriter.<init>:(Ljava/io/File;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/FileWriter.close:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/FileWriter.write:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/IOException.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/IOException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 13
+  },
+  "java/io/InputStream.close:()V": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/io/InputStream.read:([B)I": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/InputStreamReader.<init>:(Ljava/io/InputStream;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/ObjectInputStream.<init>:(Ljava/io/InputStream;)V": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/io/ObjectInputStream.close:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/io/ObjectInputStream.readObject:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/ObjectOutputStream.<init>:(Ljava/io/OutputStream;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/ObjectOutputStream.close:()V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/ObjectOutputStream.flush:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/ObjectOutputStream.writeObject:(Ljava/lang/Object;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/OutputStream.close:()V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/OutputStream.write:([BII)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/OutputStreamWriter.<init>:(Ljava/io/OutputStream;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/io/OutputStreamWriter.close:()V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/io/OutputStreamWriter.flush:()V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/io/OutputStreamWriter.write:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/io/PrintStream.println:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 29
+  },
+  "java/io/PushbackInputStream.<init>:(Ljava/io/InputStream;I)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/PushbackInputStream.close:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/PushbackInputStream.read:([BII)I": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/PushbackInputStream.unread:([BII)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/StringReader.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/io/UnsupportedEncodingException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/ArrayIndexOutOfBoundsException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Boolean.<init>:(Z)V": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/lang/Boolean.booleanValue:()Z": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/lang/Boolean.toString:(Z)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Boolean.valueOf:(Ljava/lang/String;)Ljava/lang/Boolean;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Character.<init>:(C)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Character.isLowerCase:(C)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Character.isUpperCase:(C)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Character.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Class.getName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Class.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/Class.newInstance:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/ClassNotFoundException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/CloneNotSupportedException.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Double.<init>:(D)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Double.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Double.compare:(DD)I": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Double.doubleValue:()D": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Double.parseDouble:(Ljava/lang/String;)D": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/Exception.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Exception.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 10
+  },
+  "java/lang/IllegalAccessException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/InstantiationException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Integer.<init>:(I)V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/lang/Integer.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Integer.intValue:()I": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/Integer.parseInt:(Ljava/lang/String;)I": {
+   "category": "jdk",
+   "units": 13
+  },
+  "java/lang/Integer.parseInt:(Ljava/lang/String;I)I": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Integer.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Integer.toString:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/lang/Integer.toString:(II)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/InternalError.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Long.parseLong:(Ljava/lang/String;I)J": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Long.toString:(JI)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Math.abs:(I)I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Math.floor:(D)D": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Math.round:(D)J": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/NullPointerException.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/NullPointerException.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/NullPointerException.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/NullPointerException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/lang/NumberFormatException.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Object.<init>:()V": {
+   "category": "jdk",
+   "units": 134
+  },
+  "java/lang/Object.clone:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Object.equals:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Object.getClass:()Ljava/lang/Class;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/lang/Object.notify:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Object.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 20
+  },
+  "java/lang/Object.wait:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Process.destroy:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Process.getInputStream:()Ljava/io/InputStream;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Process.waitFor:()I": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Runtime.exec:(Ljava/lang/String;)Ljava/lang/Process;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/SecurityException.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/SecurityException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/String.<init>:()V": {
+   "category": "jdk",
+   "units": 14
+  },
+  "java/lang/String.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 14
+  },
+  "java/lang/String.<init>:([BLjava/lang/String;)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/String.<init>:([CII)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/String.charAt:(I)C": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/String.endsWith:(Ljava/lang/String;)Z": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/lang/String.equals:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 71
+  },
+  "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z": {
+   "category": "jdk",
+   "units": 11
+  },
+  "java/lang/String.getBytes:(Ljava/lang/String;)[B": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/String.indexOf:(I)I": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/lang/String.indexOf:(II)I": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/String.indexOf:(Ljava/lang/String;)I": {
+   "category": "jdk",
+   "units": 34
+  },
+  "java/lang/String.indexOf:(Ljava/lang/String;I)I": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/lang/String.lastIndexOf:(I)I": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/lang/String.lastIndexOf:(Ljava/lang/String;)I": {
+   "category": "jdk",
+   "units": 12
+  },
+  "java/lang/String.length:()I": {
+   "category": "jdk",
+   "units": 31
+  },
+  "java/lang/String.matches:(Ljava/lang/String;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/String.replace:(CC)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 9
+  },
+  "java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 22
+  },
+  "java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 25
+  },
+  "java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/String.startsWith:(Ljava/lang/String;)Z": {
+   "category": "jdk",
+   "units": 10
+  },
+  "java/lang/String.substring:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 16
+  },
+  "java/lang/String.substring:(II)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 32
+  },
+  "java/lang/String.toLowerCase:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 9
+  },
+  "java/lang/String.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/String.toUpperCase:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/String.trim:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 16
+  },
+  "java/lang/String.valueOf:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/StringBuffer.<init>:()V": {
+   "category": "jdk",
+   "units": 99
+  },
+  "java/lang/StringBuffer.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;": {
+   "category": "jdk",
+   "units": 12
+  },
+  "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;": {
+   "category": "jdk",
+   "units": 27
+  },
+  "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;": {
+   "category": "jdk",
+   "units": 21
+  },
+  "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;": {
+   "category": "jdk",
+   "units": 99
+  },
+  "java/lang/StringBuffer.append:(Z)Ljava/lang/StringBuffer;": {
+   "category": "jdk",
+   "units": 9
+  },
+  "java/lang/StringBuffer.length:()I": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/lang/StringBuffer.replace:(IILjava/lang/String;)Ljava/lang/StringBuffer;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/StringBuffer.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 99
+  },
+  "java/lang/System.currentTimeMillis:()J": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/System.err:Ljava/io/PrintStream;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/lang/System.exit:(I)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/System.gc:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/lang/System.out:Ljava/io/PrintStream;": {
+   "category": "jdk",
+   "units": 26
+  },
+  "java/lang/System.setProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Thread.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/lang/Thread.<init>:(Ljava/lang/Runnable;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/lang/Thread.sleep:(J)V": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/lang/Thread.start:()V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/lang/Throwable.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/net/HttpURLConnection.getResponseCode:()I": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/net/InetAddress.getLocalHost:()Ljava/net/InetAddress;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/InetAddress.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/net/InetSocketAddress.<init>:(I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.accept:()Ljava/net/Socket;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.bind:(Ljava/net/SocketAddress;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.close:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.getInetAddress:()Ljava/net/InetAddress;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.isBound:()Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/ServerSocket.setReuseAddress:(Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/Socket.<init>:(Ljava/net/InetAddress;I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/Socket.close:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/Socket.getInputStream:()Ljava/io/InputStream;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/net/Socket.getOutputStream:()Ljava/io/OutputStream;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/net/Socket.isOutputShutdown:()Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URI.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URI.equals:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URL.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/net/URL.openConnection:()Ljava/net/URLConnection;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/net/URL.openStream:()Ljava/io/InputStream;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/net/URL.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.getInputStream:()Ljava/io/InputStream;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.getOutputStream:()Ljava/io/OutputStream;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.setAllowUserInteraction:(Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.setDoInput:(Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.setDoOutput:(Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.setRequestProperty:(Ljava/lang/String;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLConnection.setUseCaches:(Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/URLEncoder.encode:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/net/UnknownHostException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/security/AccessController.doPrivileged:(Ljava/security/PrivilegedAction;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 11
+  },
+  "java/text/DateFormat.format:(Ljava/util/Date;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/text/DateFormat.getDateTimeInstance:(II)Ljava/text/DateFormat;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/text/SimpleDateFormat.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/text/SimpleDateFormat.format:(Ljava/util/Date;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/ArrayList.<init>:()V": {
+   "category": "jdk",
+   "units": 36
+  },
+  "java/util/ArrayList.<init>:(Ljava/util/Collection;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Calendar.get:(I)I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Calendar.getActualMaximum:(I)I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Calendar.getInstance:()Ljava/util/Calendar;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Date.<init>:()V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/Date.<init>:(J)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Date.getTime:()J": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Date.toString:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Enumeration.hasMoreElements:()Z": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/Enumeration.nextElement:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/GregorianCalendar.<init>:(III)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/HashMap.<init>:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/HashSet.<init>:()V": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/HashSet.add:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/HashSet.equals:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Hashtable.<init>:()V": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/util/Hashtable.<init>:(I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Hashtable.containsKey:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Hashtable.elements:()Ljava/util/Enumeration;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/util/Hashtable.get:(Ljava/lang/Object;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 9
+  },
+  "java/util/Hashtable.remove:(Ljava/lang/Object;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Hashtable.size:()I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Iterator.hasNext:()Z": {
+   "category": "jdk",
+   "units": 21
+  },
+  "java/util/Iterator.next:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 21
+  },
+  "java/util/LinkedHashSet.<init>:()V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/LinkedList.<init>:()V": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/util/LinkedList.add:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/LinkedList.clear:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/LinkedList.get:(I)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/LinkedList.iterator:()Ljava/util/Iterator;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/LinkedList.listIterator:()Ljava/util/ListIterator;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/LinkedList.removeFirst:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/util/LinkedList.size:()I": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/util/List.add:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 29
+  },
+  "java/util/List.addAll:(Ljava/util/Collection;)Z": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/List.contains:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/util/List.get:(I)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 14
+  },
+  "java/util/List.iterator:()Ljava/util/Iterator;": {
+   "category": "jdk",
+   "units": 18
+  },
+  "java/util/List.remove:(I)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/List.size:()I": {
+   "category": "jdk",
+   "units": 19
+  },
+  "java/util/List.toArray:()[Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/util/ListIterator.hasNext:()Z": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/ListIterator.next:()Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Locale.getDefault:()Ljava/util/Locale;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/Map.keySet:()Ljava/util/Set;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Map.size:()I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Properties.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Properties.getProperty:(Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Properties.load:(Ljava/io/InputStream;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Random.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Random.nextInt:()I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/ResourceBundle.getBundle:(Ljava/lang/String;)Ljava/util/ResourceBundle;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/ResourceBundle.getBundle:(Ljava/lang/String;Ljava/util/Locale;)Ljava/util/ResourceBundle;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/ResourceBundle.getKeys:()Ljava/util/Enumeration;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/ResourceBundle.getString:(Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/Set.add:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 7
+  },
+  "java/util/Set.addAll:(Ljava/util/Collection;)Z": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Set.contains:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Set.iterator:()Ljava/util/Iterator;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "java/util/Set.removeAll:(Ljava/util/Collection;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/StringTokenizer.<init>:(Ljava/lang/String;Ljava/lang/String;Z)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/StringTokenizer.countTokens:()I": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/StringTokenizer.hasMoreTokens:()Z": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/StringTokenizer.nextToken:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 6
+  },
+  "java/util/Vector.<init>:()V": {
+   "category": "jdk",
+   "units": 17
+  },
+  "java/util/Vector.<init>:(I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.<init>:(Ljava/util/Collection;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.add:(ILjava/lang/Object;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Vector.add:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 16
+  },
+  "java/util/Vector.addElement:(Ljava/lang/Object;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.clear:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.contains:(Ljava/lang/Object;)Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.elementAt:(I)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 12
+  },
+  "java/util/Vector.get:(I)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/util/Vector.indexOf:(Ljava/lang/Object;)I": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/util/Vector.insertElementAt:(Ljava/lang/Object;I)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Vector.isEmpty:()Z": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/Vector.iterator:()Ljava/util/Iterator;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.remove:(I)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.removeAllElements:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.removeElementAt:(I)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/Vector.set:(ILjava/lang/Object;)Ljava/lang/Object;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "java/util/Vector.setElementAt:(Ljava/lang/Object;I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/Vector.size:()I": {
+   "category": "jdk",
+   "units": 15
+  },
+  "java/util/logging/ConsoleHandler.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/ConsoleHandler.setFormatter:(Ljava/util/logging/Formatter;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/FileHandler.<init>:(Ljava/lang/String;Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/FileHandler.setFormatter:(Ljava/util/logging/Formatter;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/Level.getLocalizedName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/LogManager.getLogManager:()Ljava/util/logging/LogManager;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/LogManager.readConfiguration:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/LogRecord.getLevel:()Ljava/util/logging/Level;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/LogRecord.getLoggerName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/LogRecord.getSourceClassName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/LogRecord.getSourceMethodName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/Logger.addHandler:(Ljava/util/logging/Handler;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/logging/Logger.entering:(Ljava/lang/String;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 29
+  },
+  "java/util/logging/Logger.exiting:(Ljava/lang/String;Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 25
+  },
+  "java/util/logging/Logger.fine:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/logging/Logger.finer:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 8
+  },
+  "java/util/logging/Logger.finest:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 14
+  },
+  "java/util/logging/Logger.getLogger:(Ljava/lang/String;)Ljava/util/logging/Logger;": {
+   "category": "jdk",
+   "units": 26
+  },
+  "java/util/logging/Logger.info:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 15
+  },
+  "java/util/logging/Logger.severe:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 15
+  },
+  "java/util/logging/SimpleFormatter.<init>:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/regex/Matcher.matches:()Z": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/regex/Pattern.split:(Ljava/lang/CharSequence;)[Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "java/util/zip/ZipException.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "java/util/zip/ZipException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JFileChooser.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JFileChooser.getCurrentDirectory:()Ljava/io/File;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JFileChooser.getSelectedFile:()Ljava/io/File;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JFileChooser.setSelectedFile:(Ljava/io/File;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JFileChooser.showSaveDialog:(Ljava/awt/Component;)I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JFrame.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JOptionPane.showConfirmDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)I": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JOptionPane.showInputDialog:(Ljava/lang/Object;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "javax/swing/JOptionPane.showMessageDialog:(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/JPanel.<init>:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/swing/UIManager.getSystemLookAndFeelClassName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "javax/swing/UIManager.setLookAndFeel:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "javax/swing/UnsupportedLookAndFeelException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/parsers/SAXParser.parse:(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/parsers/SAXParserFactory.newInstance:()Ljavax/xml/parsers/SAXParserFactory;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/parsers/SAXParserFactory.newSAXParser:()Ljavax/xml/parsers/SAXParser;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/parsers/SAXParserFactory.setNamespaceAware:(Z)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/transform/Transformer.transform:(Ljavax/xml/transform/Source;Ljavax/xml/transform/Result;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/transform/sax/SAXResult.<init>:(Lorg/xml/sax/ContentHandler;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "javax/xml/transform/stream/StreamSource.<init>:(Ljava/io/InputStream;)V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "net/sf/saxon/TransformerFactoryImpl.<init>:()V": {
+   "category": "library",
+   "units": 1
+  },
+  "net/sf/saxon/TransformerFactoryImpl.newTransformer:(Ljavax/xml/transform/Source;)Ljavax/xml/transform/Transformer;": {
+   "category": "library",
+   "units": 1
+  },
+  "netscape/javascript/JSObject.call:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;": {
+   "category": "plugin",
+   "units": 5
+  },
+  "netscape/javascript/JSObject.eval:(Ljava/lang/String;)Ljava/lang/Object;": {
+   "category": "plugin",
+   "units": 3
+  },
+  "netscape/javascript/JSObject.getMember:(Ljava/lang/String;)Ljava/lang/Object;": {
+   "category": "plugin",
+   "units": 1
+  },
+  "netscape/javascript/JSObject.getWindow:(Ljava/applet/Applet;)Lnetscape/javascript/JSObject;": {
+   "category": "plugin",
+   "units": 7
+  },
+  "org/apache/tools/zip/ZipEntry.getName:()Ljava/lang/String;": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/tools/zip/ZipEntry.isDirectory:()Z": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/tools/zip/ZipFile.<init>:(Ljava/io/File;)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/tools/zip/ZipFile.<init>:(Ljava/io/File;Ljava/lang/String;)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/tools/zip/ZipFile.close:()V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/tools/zip/ZipFile.getEntries:()Ljava/util/Enumeration;": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/tools/zip/ZipFile.getInputStream:(Lorg/apache/tools/zip/ZipEntry;)Ljava/io/InputStream;": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/xerces/dom/TextImpl.isIgnorableWhitespace:()Z": {
+   "category": "library",
+   "units": 1
+  },
+  "org/apache/xerces/parsers/DOMParser.<init>:()V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/xerces/parsers/DOMParser.getDocument:()Lorg/w3c/dom/Document;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/apache/xerces/parsers/DOMParser.parse:(Lorg/xml/sax/InputSource;)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/xerces/parsers/DOMParser.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/xerces/parsers/DOMParser.setFeature:(Ljava/lang/String;Z)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/apache/xerces/parsers/DOMParser.setProperty:(Ljava/lang/String;Ljava/lang/Object;)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/jdom/Attribute.setValue:(Ljava/lang/String;)Lorg/jdom/Attribute;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Document.getRootElement:()Lorg/jdom/Element;": {
+   "category": "library",
+   "units": 2
+  },
+  "org/jdom/Element.getAttribute:(Ljava/lang/String;)Lorg/jdom/Attribute;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Element.getAttributeValue:(Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Element.getAttributeValue:(Ljava/lang/String;Lorg/jdom/Namespace;)Ljava/lang/String;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Element.getName:()Ljava/lang/String;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Element.getNamespaceURI:()Ljava/lang/String;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Element.getParentElement:()Lorg/jdom/Element;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Element.removeChildren:(Ljava/lang/String;Lorg/jdom/Namespace;)Z": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/JDOMException.printStackTrace:()V": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Namespace.getNamespace:(Ljava/lang/String;)Lorg/jdom/Namespace;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/Namespace.getNamespace:(Ljava/lang/String;Ljava/lang/String;)Lorg/jdom/Namespace;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/input/SAXBuilder.<init>:()V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/jdom/input/SAXBuilder.build:(Ljava/io/InputStream;)Lorg/jdom/Document;": {
+   "category": "library",
+   "units": 2
+  },
+  "org/jdom/input/SAXBuilder.setReuseParser:(Z)V": {
+   "category": "library",
+   "units": 2
+  },
+  "org/jdom/transform/JDOMResult.<init>:()V": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/transform/JDOMResult.getDocument:()Lorg/jdom/Document;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/transform/JDOMSource.<init>:(Lorg/jdom/Document;)V": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/xpath/XPath.addNamespace:(Ljava/lang/String;Ljava/lang/String;)V": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/xpath/XPath.newInstance:(Ljava/lang/String;)Lorg/jdom/xpath/XPath;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/jdom/xpath/XPath.selectNodes:(Ljava/lang/Object;)Ljava/util/List;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.<init>:(IIIIIII)V": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.equals:(Ljava/lang/Object;)Z": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.getDayOfMonth:()I": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.getHourOfDay:()I": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.getMinuteOfHour:()I": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.getMonthOfYear:()I": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.getSecondOfMinute:()I": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/DateTime.getYear:()I": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/format/DateTimeFormatter.parseDateTime:(Ljava/lang/String;)Lorg/joda/time/DateTime;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/joda/time/format/ISODateTimeFormat.dateTimeParser:()Lorg/joda/time/format/DateTimeFormatter;": {
+   "category": "library",
+   "units": 1
+  },
+  "org/w3c/dom/Attr.getLocalName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/w3c/dom/Attr.getNamespaceURI:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/Attr.getOwnerElement:()Lorg/w3c/dom/Element;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/Attr.getValue:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/w3c/dom/Attr.setValue:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/w3c/dom/Document.getDocumentElement:()Lorg/w3c/dom/Element;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "org/w3c/dom/Element.getNamespaceURI:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/NamedNodeMap.getLength:()I": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/w3c/dom/NamedNodeMap.getNamedItem:(Ljava/lang/String;)Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/NamedNodeMap.item:(I)Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/w3c/dom/NamedNodeMap.removeNamedItem:(Ljava/lang/String;)Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/NamedNodeMap.removeNamedItemNS:(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/Node.getAttributes:()Lorg/w3c/dom/NamedNodeMap;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/w3c/dom/Node.getChildNodes:()Lorg/w3c/dom/NodeList;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 5
+  },
+  "org/w3c/dom/Node.getNamespaceURI:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/w3c/dom/Node.getNodeName:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/Node.getNodeType:()S": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/w3c/dom/Node.getNodeValue:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/w3c/dom/Node.getParentNode:()Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/w3c/dom/Node.removeChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/w3c/dom/NodeList.getLength:()I": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/w3c/dom/NodeList.item:(I)Lorg/w3c/dom/Node;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/xml/sax/Attributes.getLength:()I": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/xml/sax/Attributes.getLocalName:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/xml/sax/Attributes.getQName:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/xml/sax/Attributes.getURI:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/xml/sax/Attributes.getValue:(I)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/xml/sax/Attributes.getValue:(Ljava/lang/String;)Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/xml/sax/InputSource.<init>:()V": {
+   "category": "jdk",
+   "units": 4
+  },
+  "org/xml/sax/InputSource.<init>:(Ljava/io/InputStream;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/xml/sax/InputSource.<init>:(Ljava/io/Reader;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/xml/sax/InputSource.setEncoding:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "org/xml/sax/SAXParseException.getColumnNumber:()I": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/xml/sax/SAXParseException.getLineNumber:()I": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/xml/sax/SAXParseException.getMessage:()Ljava/lang/String;": {
+   "category": "jdk",
+   "units": 3
+  },
+  "org/xml/sax/SAXParseException.printStackTrace:()V": {
+   "category": "jdk",
+   "units": 1
+  },
+  "org/xml/sax/helpers/DefaultHandler.<init>:()V": {
+   "category": "jdk",
+   "units": 2
+  },
+  "sun/security/action/GetPropertyAction.<init>:(Ljava/lang/String;)V": {
+   "category": "jdk",
+   "units": 1
+  }
+ }
+}

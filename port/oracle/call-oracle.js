@@ -1,0 +1,233 @@
+/*
+ * Oracle: class-level call scenarios against the ORIGINAL ADL classes, for checking one translated class
+ * (or a small group) at a time, before the whole SCO test runs through sco-oracle.js.
+ *
+ *   node --experimental-strip-types oracle/run-oracle.ts call <scenarios.json> <golden.json>
+ *
+ * Scenario: { name, steps: [step...] }, run in a fresh class loader (fresh statics). Steps:
+ *   { new: "<class>", desc: "(Ljava/lang/String;I)V", args: [...], as: "x" }   constructor
+ *   { static: "<class>", method: "getString", desc: "(Ljava/lang/String;)Ljava/lang/String;", args: [...], as? }
+ *   { call: "x", method: "validate", desc: "(Ljava/lang/String;)I", args: [...], as? }
+ *   { get: "x" | "<class>", field: "mValue" }   read a field (declared on the class or a superclass)
+ * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
+ * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
+ * null, and {"ref": "x"} for an object saved by an earlier step.
+ * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
+ * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
+ * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
+ * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
+ */
+load(__DIR__ + "jjs/harness.js");
+
+var args = arguments;
+var System = Java.type("java.lang.System");
+var JClass = Java.type("java.lang.Class");
+var JString = Java.type("java.lang.String");
+var Modifier = Java.type("java.lang.reflect.Modifier");
+var InvocationTargetException = Java.type("java.lang.reflect.InvocationTargetException");
+H.setLib(args[0]);
+var scenarios = H.readJson(args[1]);
+
+var PRIM = {
+  Z: Java.type("boolean").class, B: Java.type("byte").class, C: Java.type("char").class, S: Java.type("short").class,
+  I: Java.type("int").class, J: Java.type("long").class, F: Java.type("float").class, D: Java.type("double").class,
+};
+
+/** Parameter classes of a JVM method descriptor, resolved in the scenario's loader. */
+function paramTypes(desc) {
+  var inner = desc.substring(1, desc.indexOf(")"));
+  var out = [];
+  var i = 0;
+  while (i < inner.length) {
+    var dims = 0;
+    while (inner[i] === "[") { dims++; i++; }
+    var t;
+    if (inner[i] === "L") {
+      var end = inner.indexOf(";", i);
+      var name = inner.substring(i + 1, end).replace(/\//g, ".");
+      t = name.indexOf("org.adl.") === 0 ? H.cls(name) : JClass.forName(name);
+      i = end + 1;
+    } else {
+      t = PRIM[inner[i]];
+      i++;
+    }
+    for (var d = 0; d < dims; d++) t = java.lang.reflect.Array.newInstance(t, 0).getClass();
+    out.push(t);
+  }
+  return out;
+}
+
+var Box = Java.type("portoracle.Box");
+
+/**
+ * Stores scenario value v into the Java Object[] a at i, boxed for the parameter type (portoracle.Box:
+ * a box must not pass through script code, where Nashorn would turn it back into a JS number).
+ */
+function put(a, i, v, type, refs) {
+  if (v === null) { Box.set(a, i, null); return; }
+  if (typeof v === "object" && v.ref !== undefined) { Box.set(a, i, refs[v.ref]); return; }
+  if (Array.isArray(v)) {
+    if (!type.isArray()) throw new Error("call-oracle: array argument for non-array parameter " + type.getName());
+    var comp = type.getComponentType();
+    var arr = java.lang.reflect.Array.newInstance(comp, v.length);
+    var tmp = Box.newArgs(1);
+    for (var k = 0; k < v.length; k++) {
+      put(tmp, 0, v[k], comp, refs);
+      Box.arraySet(arr, k, tmp, 0);
+    }
+    Box.set(a, i, arr);
+    return;
+  }
+  var n = String(type.getName());
+  if (typeof v === "number") {
+    switch (n) {
+      case "double": case "java.lang.Double": Box.setDouble(a, i, v); return;
+      case "float": case "java.lang.Float": Box.setFloat(a, i, v); return;
+      case "long": case "java.lang.Long": Box.setLong(a, i, String(v)); return;
+      case "short": case "java.lang.Short": Box.setShort(a, i, v | 0); return;
+      case "byte": case "java.lang.Byte": Box.setByte(a, i, v | 0); return;
+      case "int": case "java.lang.Integer": Box.setInt(a, i, v | 0); return;
+      default: throw new Error("call-oracle: number argument for parameter type " + n);
+    }
+  }
+  if (typeof v === "boolean") { Box.setBoolean(a, i, v); return; }
+  if (n === "char" || n === "java.lang.Character") { Box.setChar(a, i, String(v)); return; }
+  Box.set(a, i, new JString(v));
+}
+
+/** The Java Object[] of a step's arguments for parameter types pts. */
+function javaArgs(args, pts, refs) {
+  var a = Box.newArgs(args.length);
+  for (var i = 0; i < args.length; i++) put(a, i, args[i], pts[i], refs);
+  return a;
+}
+
+var PRIM_DESC = { int: "I", long: "J", double: "D", float: "F", boolean: "Z", char: "C", byte: "B", short: "S", void: "V" };
+
+/** JVM descriptor of a Class: I, [Ljava/lang/String;, Lorg/adl/X; ... */
+function typeDescriptor(c) {
+  var n = String(c.getName());
+  if (c.isPrimitive()) return PRIM_DESC[n];
+  return c.isArray() ? n.replace(/\./g, "/") : "L" + n.replace(/\./g, "/") + ";";
+}
+
+/** The declared type of what a step yields: the return descriptor, the field's type, or an object. */
+function stepDescriptor(s, refs) {
+  if (s.new !== undefined) return "L" + s.new.replace(/\./g, "/") + ";";
+  if (s.get !== undefined) {
+    var holder = refs[s.get];
+    return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
+  }
+  return s.desc.substring(s.desc.indexOf(")") + 1);
+}
+
+var DOUBLE_DESC = { D: 1, F: 1, "Ljava/lang/Double;": 1, "Ljava/lang/Float;": 1 };
+var LONG_DESC = { J: 1, "Ljava/lang/Long;": 1 };
+
+/**
+ * A step's value as recorded, chosen by its declared type: doubles and floats as raw IEEE bits, because
+ * Nashorn presents a boxed Double as a JS number, and JSON would write NaN as null (Java null's record)
+ * and -0.0 as 0. Longs as decimal text. Everything else by its runtime class (ret).
+ */
+function retTyped(v, desc) {
+  if (v === null || v === undefined) return null;
+  if (DOUBLE_DESC[desc]) return { double: String(java.lang.Double.doubleToRawLongBits(v)) };
+  if (LONG_DESC[desc]) return { long: String(v) };
+  return ret(v);
+}
+
+function ret(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "boolean" || typeof v === "number") return v;
+  if (typeof v === "string") return v;
+  if (v instanceof JString) return String(v);
+  var c = v.getClass();
+  var n = String(c.getName());
+  if (n === "java.lang.Integer" || n === "java.lang.Short" || n === "java.lang.Byte") return v.intValue();
+  if (n === "java.lang.Boolean") return v.booleanValue();
+  if (n === "java.lang.Long") return { long: String(v) };
+  if (n === "java.lang.Double" || n === "java.lang.Float") return { double: String(java.lang.Double.doubleToRawLongBits(v.doubleValue())) };
+  if (n === "java.lang.Character") return String(v);
+  if (v instanceof java.util.Enumeration) {
+    var items = [];
+    while (v.hasMoreElements()) items.push(ret(v.nextElement()));
+    return { enumeration: items };
+  }
+  // Object.toString() is "Class@<identity hash>", different on every run: recorded as <identity>.
+  var own = c.getMethod("toString").getDeclaringClass() !== java.lang.Object.class;
+  return { obj: n, str: own ? String(v.toString()) : "<identity>" };
+}
+
+function findField(c, name) {
+  for (var k = c; k !== null; k = k.getSuperclass()) {
+    try {
+      var f = k.getDeclaredField(name);
+      f.setAccessible(true);
+      return f;
+    } catch (e) {
+      // keep looking in the superclass
+    }
+  }
+  throw new Error("no field " + name + " on " + c.getName());
+}
+
+function step(s, refs) {
+  if (s.new !== undefined) {
+    var ctor = H.cls(s.new).getDeclaredConstructor(Java.to(paramTypes(s.desc), "java.lang.Class[]"));
+    ctor.setAccessible(true);
+    var pts = ctor.getParameterTypes();
+    return ctor.newInstance(javaArgs(s.args, pts, refs));
+  }
+  if (s.get !== undefined) {
+    var holder = refs[s.get];
+    var f = holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field);
+    return f.get(holder !== undefined ? holder : null);
+  }
+  var target = s.call !== undefined ? refs[s.call] : null;
+  var c = s.static !== undefined ? H.cls(s.static) : target.getClass();
+  var m = null;
+  for (var k = c; k !== null && m === null; k = k.getSuperclass()) {
+    try {
+      m = k.getDeclaredMethod(s.method, Java.to(paramTypes(s.desc), "java.lang.Class[]"));
+    } catch (e) {
+      // inherited: look in the superclass
+    }
+  }
+  if (m === null) throw new Error("no method " + s.method + s.desc + " on " + c.getName());
+  m.setAccessible(true);
+  var mts = m.getParameterTypes();
+  return m.invoke(target, javaArgs(s.args, mts, refs));
+}
+
+var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };
+for (var i = 0; i < scenarios.length; i++) {
+  var sc = scenarios[i];
+  H.freshLoader();
+  H.captureLogging();
+  var cap = sc.threads === true ? H.capture : H.captureLight;
+  cap();
+  var refs = {};
+  var results = [];
+  for (var j = 0; j < sc.steps.length; j++) {
+    var s = sc.steps[j];
+    var rec = {};
+    try {
+      var desc = stepDescriptor(s, refs);
+      var v = step(s, refs);
+      if (s.as !== undefined) refs[s.as] = v;
+      rec.ret = retTyped(v, desc);
+    } catch (e) {
+      var t = e instanceof InvocationTargetException ? e.getCause() : e;
+      if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
+      rec.thr = String(t.toString());
+    }
+    var ch = cap();
+    if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;
+    if (ch.out !== "") rec.out = ch.out;
+    results.push(rec);
+  }
+  out.scenarios.push({ name: sc.name, results: results });
+}
+H.writeJson(args[2], out);
+H.log("call-oracle: " + out.scenarios.length + " scenarios");
+System.exit(0);

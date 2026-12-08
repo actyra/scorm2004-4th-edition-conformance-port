@@ -1,0 +1,1337 @@
+{
+ "generator": "scripts/regex-literals.ts",
+ "literals": [
+  {
+   "pattern": " ",
+   "tests": [
+    "cp",
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/parsers/dom/ADLDOMParser.java",
+     "line": 182,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/parsers/dom/ADLDOMParser.java",
+     "line": 419,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/testsuite/contentpackage/ContentPackageDriver.java",
+     "line": 180,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 103,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/RequiredFilesChecker.java",
+     "line": 62,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/ValidatorSaxParser.java",
+     "line": 64,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "  ",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/util/org/adl/util/decode/decodeHandler.java",
+     "line": 96,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 156,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "!",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/comm/LMSTestMessageManager.java",
+     "line": 27,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.java",
+     "line": 307,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 244,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 247,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 279,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "#",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 171,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/ParameterHandler.java",
+     "line": 114,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 145,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "%",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 165,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 139,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "%20",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/util/org/adl/util/decode/decodeHandler.java",
+     "line": 93,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 153,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "&",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 169,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/Command.java",
+     "line": 89,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 143,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "&nbsp;",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/XMLMessageFormatter.java",
+     "line": 46,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "'",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 102,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "(<b>)|(</b>)",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.java",
+     "line": 72,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "([A-Z]{3})|([A-Z]{1,2})-\\d{2}[a-z]{0,2}",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/HTMLMessageFormatter.java",
+     "line": 143,
+     "call": "Pattern.compile"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LmsLogger.java",
+     "line": 175,
+     "call": "Pattern.compile"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LmsLogger.java",
+     "line": 282,
+     "call": "Pattern.compile"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[2l\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 815,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[3t\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 820,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[5c\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 873,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[6u\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 879,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[EOC\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 812,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[EODM\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 930,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "(\\[EOO\\])",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 870,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": ",",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/testsuite/contentpackage/ContentPackageDriver.java",
+     "line": 160,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 122,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 104,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTEDriver.java",
+     "line": 106,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTEDriver.java",
+     "line": 303,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "-",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 104,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 105,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "->",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 36,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": ".zip",
+   "tests": [
+    "cp"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/UnZipHandler.java",
+     "line": 40,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "/",
+   "tests": [
+    "cp"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/testsuite/contentpackage/ContentPackageTester.java",
+     "line": 158,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.java",
+     "line": 52,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.java",
+     "line": 99,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/RequiredFilesChecker.java",
+     "line": 66,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/RequiredFilesChecker.java",
+     "line": 125,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/ResourceHrefChecker.java",
+     "line": 110,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/SchemaValidationDOMParser.java",
+     "line": 56,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/ValidatorSaxParser.java",
+     "line": 65,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 90,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 162,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 162,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "<>",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/nav/SCORM_2004_NAV_DMElement.java",
+     "line": 243,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "=",
+   "tests": [
+    "cp"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/ParameterHandler.java",
+     "line": 89,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "@",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 83,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "D",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 128,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "H",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 137,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "M",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 121,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 144,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "P",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 105,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "S",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 151,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "Service Pack",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/util/org/adl/util/support/SupportVerifier.java",
+     "line": 93,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "T",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 107,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "Y",
+   "tests": [
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 114,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "[.]",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/DMTimeUtility.java",
+     "line": 153,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/testsuite/contentpackage/util/validator/LaunchInfo.java",
+     "line": 30,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "[?]",
+   "tests": [
+    "cp"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/ParameterHandler.java",
+     "line": 114,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "[{]",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 166,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 140,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "[}]",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 167,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 141,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "\\[5i\\]",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 933,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "\\[6a\\]",
+   "tests": [
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 933,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/SCOTest/org/adl/testsuite/rte/sco/SCORTETester.java",
+     "line": 935,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "\\\\",
+   "tests": [
+    "cp"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 162,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "\\^",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 168,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 142,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "\\b\\s{2,}\\b",
+   "tests": [
+    "cp"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/RequiredFilesSaxParser.java",
+     "line": 47,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/RequiredFilesSaxParser.java",
+     "line": 51,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "_",
+   "tests": [
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/util/org/adl/util/support/SupportVerifier.java",
+     "line": 72,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/util/org/adl/util/support/SupportVerifier.java",
+     "line": 72,
+     "call": "split"
+    }
+   ]
+  },
+  {
+   "pattern": "`",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LogFileGenerator.java",
+     "line": 170,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/URIHandler.java",
+     "line": 144,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "p1",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 30,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 43,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 58,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 73,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 32,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 48,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 66,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 81,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "p2",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 44,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 59,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 74,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 52,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 67,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 82,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "p3",
+   "tests": [
+    "cp",
+    "lms",
+    "sco"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LoggingMessages.java",
+     "line": 60,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/util/Messages.java",
+     "line": 68,
+     "call": "replaceAll"
+    }
+   ]
+  },
+  {
+   "pattern": "~",
+   "tests": [
+    "cp",
+    "lms"
+   ],
+   "sites": [
+    {
+     "file": "decompiled/cfr/ContentPackageTest/org/adl/testsuite/contentpackage/util/logging/ValidatorWriter.java",
+     "line": 16,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 106,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestApplet.java",
+     "line": 107,
+     "call": "replaceAll"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/LMSTestManager.java",
+     "line": 212,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/LMSTestCaseInterface.java",
+     "line": 87,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/LMSTestCaseInterface.java",
+     "line": 208,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/LMSTestCaseInterface.java",
+     "line": 232,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/LMSTestCaseInterface.java",
+     "line": 244,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.java",
+     "line": 66,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.java",
+     "line": 67,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/testcase/TestCaseEvaluator.java",
+     "line": 68,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 65,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 230,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSParser.java",
+     "line": 275,
+     "call": "split"
+    },
+    {
+     "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.java",
+     "line": 22,
+     "call": "split"
+    }
+   ]
+  }
+ ],
+ "dynamic": [
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/DurationValidator.java",
+   "line": 33,
+   "call": "Pattern.compile",
+   "text": "string2);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/DurationValidator.java",
+   "line": 35,
+   "call": "matches",
+   "text": ") && !string.endsWith(\"P\") && !string.endsWith(\"T\") && string.length() != 1) {"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionTrunc.java",
+   "line": 17,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionTrunc.java",
+   "line": 27,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionTrunc.java",
+   "line": 65,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionTrunc.java",
+   "line": 80,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionTrunc.java",
+   "line": 95,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 67,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 68,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 84,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 85,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 230,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 231,
+   "call": "split",
+   "text": "string3)).length) {"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 272,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 273,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 317,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 318,
+   "call": "split",
+   "text": "string3);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 380,
+   "call": "split",
+   "text": "string2);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 409,
+   "call": "split",
+   "text": "string2);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 482,
+   "call": "split",
+   "text": "string2);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 535,
+   "call": "split",
+   "text": "string2);"
+  },
+  {
+   "file": "decompiled/cfr/cmidatamodel/org/adl/datamodels/datatypes/InteractionValidator.java",
+   "line": 609,
+   "call": "split",
+   "text": "string2);"
+  },
+  {
+   "file": "decompiled/cfr/testsuiteutil/org/adl/logging/HTMLMessageFormatter.java",
+   "line": 144,
+   "call": "split",
+   "text": "string7);"
+  },
+  {
+   "file": "decompiled/cfr/testsuiteutil/org/adl/logging/HTMLMessageFormatter.java",
+   "line": 147,
+   "call": "replaceAll",
+   "text": "stringArray[i], \"\");"
+  },
+  {
+   "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LmsLogger.java",
+   "line": 176,
+   "call": "split",
+   "text": "string);"
+  },
+  {
+   "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LmsLogger.java",
+   "line": 179,
+   "call": "replaceAll",
+   "text": "stringArray[i], \"\");"
+  },
+  {
+   "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LmsLogger.java",
+   "line": 283,
+   "call": "split",
+   "text": "string);"
+  },
+  {
+   "file": "decompiled/cfr/testsuiteutil/org/adl/logging/LmsLogger.java",
+   "line": 286,
+   "call": "replaceAll",
+   "text": "stringArray[i], \"\");"
+  },
+  {
+   "file": "decompiled/cfr/LMSTest/org/adl/testsuite/rte/lms/util/LMSMessages.java",
+   "line": 90,
+   "call": "replaceAll",
+   "text": "\"p\" + (i + 1), string4);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.java",
+   "line": 63,
+   "call": "replaceAll",
+   "text": "File.separator + File.separator, File.separator + File.separator + File.separator + File.separator);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.java",
+   "line": 67,
+   "call": "replaceAll",
+   "text": "string2, \"\");"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/SchemaValidationDOMParser.java",
+   "line": 45,
+   "call": "split",
+   "text": "BLANK);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagechecker/parsers/SchemaValidationDOMParser.java",
+   "line": 55,
+   "call": "replaceAll",
+   "text": "BLANK, \"%20\");"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/packagevalidator/PackageProcessor.java",
+   "line": 54,
+   "call": "split",
+   "text": "File.separator + File.separator);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/ParameterHandler.java",
+   "line": 56,
+   "call": "matches",
+   "text": "mPattern);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/ParameterHandler.java",
+   "line": 94,
+   "call": "matches",
+   "text": "mPattern) && bl;"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/ParameterHandler.java",
+   "line": 96,
+   "call": "matches",
+   "text": "mPattern) && bl;"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 61,
+   "call": "split",
+   "text": "File.separator + File.separator)[this.mFileName.split(File.separator + File.separator).length - 1], this.setToString(set"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 61,
+   "call": "split",
+   "text": "File.separator + File.separator).length - 1], this.setToString(set), string2).split(SPACE)).length >= 2) {"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 61,
+   "call": "split",
+   "text": "SPACE)).length >= 2) {"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 111,
+   "call": "split",
+   "text": "SPACE)).length < 2) continue;"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 156,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 157,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 184,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 191,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 266,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 277,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 278,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 291,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/SchemaHandler.java",
+   "line": 292,
+   "call": "split",
+   "text": "SPACE);"
+  },
+  {
+   "file": "decompiled/cfr/adlvalidator/org/adl/validator/util/processor/UnZipHandler.java",
+   "line": 38,
+   "call": "split",
+   "text": "File.separator + File.separator);"
+  }
+ ]
+}

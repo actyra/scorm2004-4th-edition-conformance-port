@@ -1,5 +1,6 @@
-// Copied unchanged from actyra/scorm12-conformance-port port/src/java/runtime.ts (commit eec5008).
-// Extended here only as 2004 translations need it; every extension is checked against the oracle.
+// Started as a copy of actyra/scorm12-conformance-port port/src/java/runtime.ts (commit eec5008).
+// Extended for the 2004 port (profile "6", exception text and hierarchy, NPE mapping, bounds-checked
+// access, Vector messages); every extension is checked against the jdk oracle (oracle/jdk-oracle.js).
 /**
  * Java-semantics shim.
  *
@@ -9,15 +10,21 @@
  * the TypeScript port answers exactly like the original classes.
  *
  * Profiles:
- *   "1.4" - rules of the JRE the suite shipped for (1.3.1 / 1.4.2). DEFAULT.
+ *   "1.4" - rules of the JRE the SCORM 1.2 suite shipped for (1.3.1 / 1.4.2).
+ *   "6"   - rules of the JRE the SCORM 2004 4th Ed. suite names (Java 5.0 u10+ / Java 6 u1-7). DEFAULT.
  *   "8"   - rules of the Java 8 runtime used to generate the oracle vectors.
  * Known differences: Java 7+ Integer.parseInt accepts a leading '+'; Java 5+ Double parsing
- * accepts hexadecimal floating-point literals ("0x1.8p1").
+ * accepts hexadecimal floating-point literals ("0x1.8p1"). Regex differences: see regex.ts.
  */
+import { registerClass } from "./classes.ts";
+// casing.ts imports throwJava from this module. The cycle is safe: neither module calls into the other
+// while it is being evaluated, only later from functions.
+import { javaGetType } from "./casing.ts";
 
-export type JavaProfile = "1.4" | "8";
 
-let profile: JavaProfile = "1.4";
+export type JavaProfile = "1.4" | "6" | "8";
+
+let profile: JavaProfile = "6";
 
 export function setJavaProfile(p: JavaProfile): void {
   profile = p;
@@ -29,24 +36,51 @@ export function getJavaProfile(): JavaProfile {
 
 /** Exception hierarchy, by simple class name -> parent simple class name. */
 const HIERARCHY: Record<string, string> = {
+  Exception: "Throwable",
+  Error: "Throwable",
+  InternalError: "Error",
   RuntimeException: "Exception",
   IllegalArgumentException: "RuntimeException",
   NumberFormatException: "IllegalArgumentException",
+  IllegalStateException: "RuntimeException",
   IndexOutOfBoundsException: "RuntimeException",
   ArrayIndexOutOfBoundsException: "IndexOutOfBoundsException",
   StringIndexOutOfBoundsException: "IndexOutOfBoundsException",
   NoSuchElementException: "RuntimeException",
   NullPointerException: "RuntimeException",
   ClassCastException: "RuntimeException",
+  SecurityException: "RuntimeException",
+  MissingResourceException: "RuntimeException",
+  PatternSyntaxException: "IllegalArgumentException",
+  CloneNotSupportedException: "Exception",
+  InterruptedException: "Exception",
+  URISyntaxException: "Exception",
+  IOException: "Exception",
+  FileNotFoundException: "IOException",
+  UnsupportedEncodingException: "IOException",
+};
+
+/** Package of each class above, for Throwable.toString(). */
+const PACKAGE: Record<string, string> = {
+  NoSuchElementException: "java.util",
+  MissingResourceException: "java.util",
+  PatternSyntaxException: "java.util.regex",
+  URISyntaxException: "java.net",
+  IOException: "java.io",
+  FileNotFoundException: "java.io",
+  UnsupportedEncodingException: "java.io",
 };
 
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */
 export class JavaException extends Error {
   readonly javaClass: string;
-  constructor(javaClass: string, message = "") {
-    super(message === "" ? javaClass : `${javaClass}: ${message}`);
+  /** Throwable.getMessage(): null when the exception was created without a message. */
+  readonly javaMessage: string | null;
+  constructor(javaClass: string, message: string | null = null) {
+    super(message === null || message === "" ? javaClass : `${javaClass}: ${message}`);
     this.name = "JavaException";
     this.javaClass = javaClass;
+    this.javaMessage = message === "" ? null : message;
   }
   /** instanceof by Java class name, following the hierarchy above. */
   isA(cls: string): boolean {
@@ -57,14 +91,73 @@ export class JavaException extends Error {
     }
     return false;
   }
+  getMessage(): string | null {
+    return this.javaMessage;
+  }
+  /** Throwable.toString(): the binary class name, then ": " and the message when there is one. */
+  override toString(): string {
+    const name = (PACKAGE[this.javaClass] ?? "java.lang") + "." + this.javaClass;
+    return this.javaMessage === null ? name : name + ": " + this.javaMessage;
+  }
 }
 
-export function isJava(e: unknown, cls: string): e is JavaException {
-  return e instanceof JavaException && e.isA(cls);
+/**
+ * A JavaScript TypeError from reading or writing a property of null is Java's NullPointerException.
+ * Only null: Java has no undefined, so a read of undefined (a misspelled or uninitialized field, a plain
+ * index out of range) is always a defect in the port, and must not pass for an NPE the original threw.
+ */
+const NULL_DEREF = /^Cannot (read|set) properties of null\b/;
+
+/**
+ * Maps anything thrown by ported code to the Java exception it stands for: JavaException as is, a null
+ * dereference TypeError to NullPointerException (no message, as the JVM of the time gave none). Anything
+ * else is a defect in the port and is returned as null so the caller rethrows it.
+ */
+export function asJava(e: unknown): JavaException | null {
+  if (e instanceof JavaException) return e;
+  if (e instanceof TypeError && NULL_DEREF.test(e.message)) return new JavaException("NullPointerException");
+  return null;
 }
 
-export function throwJava(cls: string, message = ""): never {
+export function isJava(e: unknown, cls: string): boolean {
+  const j = asJava(e);
+  return j !== null && j.isA(cls);
+}
+
+/**
+ * The type filter of a Java `catch (Cls name)`: returns the exception when it is a `cls` (or subclass),
+ * otherwise rethrows it unchanged, as the JVM passes on an exception no handler matches. Translations
+ * write `catch ($e) { const name = caught($e, "Cls"); ... }`, so the filter's branch is tested here once
+ * instead of appearing (mostly unreachable) in every translated handler.
+ */
+export function caught(e: unknown, cls: string): JavaException {
+  const j = asJava(e);
+  if (j === null || !j.isA(cls)) throw e;
+  return j;
+}
+
+export function throwJava(cls: string, message: string | null = null): never {
   throw new JavaException(cls, message);
+}
+
+/** Java array read with bounds check (ArrayIndexOutOfBoundsException carries the index, as the JVM's did). */
+export function at<T>(a: readonly T[] | null, i: number): T {
+  if (a === null) throwJava("NullPointerException");
+  if (i < 0 || i >= a.length) throwJava("ArrayIndexOutOfBoundsException", String(i));
+  return a[i];
+}
+
+/** Java array write with bounds check. */
+export function aset<T>(a: T[] | null, i: number, v: T): void {
+  if (a === null) throwJava("NullPointerException");
+  if (i < 0 || i >= a.length) throwJava("ArrayIndexOutOfBoundsException", String(i));
+  a[i] = v;
+}
+
+/** String.charAt with Java's StringIndexOutOfBoundsException. */
+export function javaCharAt(s: string, i: number): string {
+  if (i < 0 || i >= s.length) throwJava("StringIndexOutOfBoundsException", "String index out of range: " + i);
+  return s.charAt(i);
 }
 
 /** java.util.StringTokenizer with returnDelims=false: delimiters are a SET of chars; empty tokens never appear. */
@@ -97,16 +190,21 @@ export class StringTokenizer {
   }
 }
 
-const ND = /^\p{Nd}$/u;
+const DECIMAL_DIGIT_NUMBER = 9;
 
-/** Character.digit(ch, 10) for one UTF-16 code unit; -1 when not a decimal digit. */
+/**
+ * Character.digit(ch, 10) for one UTF-16 code unit; -1 when not a decimal digit. The digit set is Java 8's
+ * (javaGetType over the carried character data, profile site S7), not the engine's \p{Nd}: Node's newer
+ * Unicode adds digits Java 8 rejects, such as U+A9F0..U+A9F9 (Unicode 7.0).
+ */
 export function javaDigit(unit: string): number {
   if (unit >= "0" && unit <= "9") return unit.charCodeAt(0) - 48;
-  if (!ND.test(unit)) return -1;
-  // Unicode Nd digits occur in contiguous runs of ten starting at the digit zero.
-  let cp = unit.charCodeAt(0);
+  const cp = unit.charCodeAt(0);
+  if (javaGetType(cp) !== DECIMAL_DIGIT_NUMBER) return -1;
+  // Decimal digits occur in contiguous runs of ten starting at the digit zero (checked for every char by
+  // jdk-oracle:caseTable digit).
   let start = cp;
-  while (start > 0 && ND.test(String.fromCharCode(start - 1))) start--;
+  while (start > 0 && javaGetType(start - 1) === DECIMAL_DIGIT_NUMBER) start--;
   return (cp - start) % 10;
 }
 
@@ -134,7 +232,43 @@ export function parseJavaInt(s: string | null): number {
   return negative ? -result : result;
 }
 
-const DEC_RE = /^[+-]?(?:(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[fFdD]?$/;
+/**
+ * Long.parseLong(String) (radix 10), returned as a bigint because a JavaScript number cannot hold every
+ * long; callers do their long arithmetic in BigInt. Same sign rules and messages as parseJavaInt.
+ */
+/**
+ * A Java `long` result: arithmetic on longs wraps at 64 bits (two's complement), BigInt does not. Every
+ * long-typed `+`, `-`, `*` in a translation is wrapped: `l = toJavaLong(l + toJavaLong(a * 60n))`.
+ */
+export function toJavaLong(v: bigint): bigint {
+  return BigInt.asIntN(64, v);
+}
+
+export function parseJavaLong(s: string | null): bigint {
+  if (s === null) throwJava("NumberFormatException", "null");
+  const len = s.length;
+  const bad = (): never => throwJava("NumberFormatException", `For input string: "${s}"`);
+  if (len === 0) bad();
+  let i = 0;
+  let negative = false;
+  const first = s[0];
+  if (first === "-" || (first === "+" && profile === "8")) {
+    negative = first === "-";
+    i = 1;
+    if (len === 1) bad();
+  }
+  let result = 0n;
+  for (; i < len; i++) {
+    const d = javaDigit(s[i]);
+    if (d < 0) bad();
+    result = result * 10n + BigInt(d);
+    if (result > 9223372036854775808n) bad();
+  }
+  if (!negative && result > 9223372036854775807n) bad();
+  return negative ? -result : result;
+}
+
+const DEC_RE =/^[+-]?(?:(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)[fFdD]?$/;
 const SPECIAL_RE = /^([+-]?)(NaN|Infinity)$/;
 const HEX_RE = /^([+-]?)0[xX]([0-9a-fA-F]*)(?:\.([0-9a-fA-F]*))?[pP]([+-]?\d+)[fFdD]?$/;
 
@@ -162,7 +296,7 @@ export function parseJavaDouble(s: string | null): number {
     const body = /[fFdD]$/.test(t) ? t.slice(0, -1) : t;
     return Number(body);
   }
-  if (profile === "8") {
+  if (profile !== "1.4") {
     const hx = HEX_RE.exec(t);
     if (hx && (hx[2] + (hx[3] ?? "")).length > 0) {
       const intPart = hx[2];
@@ -191,9 +325,83 @@ export function compareJavaDouble(a: number, b: number): number {
   return 0;
 }
 
-/** java.util.Vector subset with the original bounds-check behavior (all violations -> ArrayIndexOutOfBoundsException). */
+/** (byte) v for an int v: the low 8 bits, as a signed value (-128..127). */
+export function toJavaByte(v: number): number {
+  return (v << 24) >> 24;
+}
+
+/** (long) d, the JVM's d2l: NaN is 0, values beyond the long range clamp to Long.MIN_VALUE / MAX_VALUE. */
+export function doubleToJavaLong(d: number): bigint {
+  if (Number.isNaN(d)) return 0n;
+  if (d >= 9223372036854775807) return 9223372036854775807n; // 2^63 as a double
+  if (d <= -9223372036854775808) return -9223372036854775808n;
+  return BigInt(Math.trunc(d));
+}
+
+/**
+ * Math.round(double) -> long. Profile site S6 (docs/design/java-profile-sites.md): Java 5 and 6 define it
+ * as (long) Math.floor(a + 0.5), which rounds 0.49999999999999994 to 1 and odd integers above 2^52 up
+ * by one (the + 0.5 itself rounds); Java 7 and later round to the nearest long, ties toward positive
+ * infinity, which is JavaScript's Math.round. Both then convert as (long) does.
+ */
+export function javaRound(d: number): bigint {
+  return doubleToJavaLong(profile === "8" ? Math.round(d) : Math.floor(d + 0.5));
+}
+
+/**
+ * The null check the JVM makes on every method call through a reference (`s.equals(x)`, `v.size()`):
+ * NullPointerException for null, otherwise the value. Needed where a translation turns the call into an
+ * operator that does not dereference (`deref(s) === x` for `s.equals(x)`), so Java's NPE is not lost.
+ */
+export function deref<T>(v: T | null): T {
+  if (v === null) throwJava("NullPointerException");
+  return v;
+}
+
+/** Java equals(): String/number by value, objects through their own equals() when they define one. */
+export function javaEquals(a: unknown, b: unknown): boolean {
+  if (a === null || a === undefined) return b === null || b === undefined;
+  if (typeof a === "object" && typeof (a as { equals?: unknown }).equals === "function") {
+    return (a as { equals(o: unknown): boolean }).equals(b);
+  }
+  return a === b;
+}
+
+/**
+ * java.util.Vector with the JDK's bounds checks and exception messages (identical in Java 6 and 8):
+ * get/set/remove(int) say "Array index out of range: i", elementAt/setElementAt/removeElementAt say
+ * "i >= size", insertElementAt/add(int, E) say "i > size"; a negative index fails on the backing array,
+ * whose message is the bare index.
+ */
 export class JavaVector<T> {
+  /** Registered (bottom of module) so call scenarios can construct one as `new java.util.Vector()`. */
+  static readonly $javaName: string = "java.util.Vector";
+  static new$(): JavaVector<unknown> {
+    return new JavaVector<unknown>();
+  }
+
   private items: T[] = [];
+
+  /**
+   * AbstractCollection.toString(): "[a, b]", each element by String.valueOf. A number element is refused:
+   * Java prints an Integer and a Double differently ("1" / "1.0") and a JS number does not say which.
+   */
+  toString(): string {
+    return (
+      "[" +
+      this.items
+        .map((x) => {
+          if (x === (this as unknown)) return "(this Collection)";
+          if (typeof x === "number") throw new Error("JavaVector.toString: number element (Integer or Double?) is not ported");
+          return String(x);
+        })
+        .join(", ") +
+      "]"
+    );
+  }
+  private neg(i: number): void {
+    if (i < 0) throwJava("ArrayIndexOutOfBoundsException", String(i));
+  }
   size(): number {
     return this.items.length;
   }
@@ -201,30 +409,81 @@ export class JavaVector<T> {
     return this.items.length === 0;
   }
   elementAt(i: number): T {
-    if (i >= this.items.length || i < 0) throwJava("ArrayIndexOutOfBoundsException", String(i));
+    if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", i + " >= " + this.items.length);
+    this.neg(i);
     return this.items[i];
   }
   get(i: number): T {
-    return this.elementAt(i);
+    if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", "Array index out of range: " + i);
+    this.neg(i);
+    return this.items[i];
   }
   set(i: number, v: T): T {
-    if (i >= this.items.length || i < 0) throwJava("ArrayIndexOutOfBoundsException", String(i));
+    if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", "Array index out of range: " + i);
+    this.neg(i);
     const old = this.items[i];
     this.items[i] = v;
     return old;
   }
-  /** add(index, element) == insertElementAt(element, index) */
-  add(i: number, v: T): void {
-    if (i > this.items.length || i < 0) throwJava("ArrayIndexOutOfBoundsException", String(i));
+  setElementAt(v: T, i: number): void {
+    if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", i + " >= " + this.items.length);
+    this.neg(i);
+    this.items[i] = v;
+  }
+  /** add(E): always true. */
+  add(v: T): boolean {
+    this.items.push(v);
+    return true;
+  }
+  /** add(int, E) == insertElementAt(E, int) */
+  addAt(i: number, v: T): void {
+    this.insertElementAt(v, i);
+  }
+  insertElementAt(v: T, i: number): void {
+    if (i > this.items.length) throwJava("ArrayIndexOutOfBoundsException", i + " > " + this.items.length);
+    this.neg(i);
     this.items.splice(i, 0, v);
   }
   addElement(v: T): void {
     this.items.push(v);
   }
-  contains(v: T): boolean {
-    return this.items.includes(v);
+  /** remove(int) */
+  removeAt(i: number): T {
+    if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", "Array index out of range: " + i);
+    this.neg(i);
+    return this.items.splice(i, 1)[0];
+  }
+  removeElementAt(i: number): void {
+    if (i >= this.items.length) throwJava("ArrayIndexOutOfBoundsException", i + " >= " + this.items.length);
+    this.neg(i);
+    this.items.splice(i, 1);
+  }
+  /** remove(Object) */
+  remove(o: unknown): boolean {
+    const i = this.indexOf(o);
+    if (i < 0) return false;
+    this.items.splice(i, 1);
+    return true;
+  }
+  indexOf(o: unknown): number {
+    for (let i = 0; i < this.items.length; i++) if (javaEquals(o, this.items[i])) return i;
+    return -1;
+  }
+  contains(o: unknown): boolean {
+    return this.indexOf(o) >= 0;
+  }
+  firstElement(): T {
+    if (this.items.length === 0) throwJava("NoSuchElementException");
+    return this.items[0];
+  }
+  lastElement(): T {
+    if (this.items.length === 0) throwJava("NoSuchElementException");
+    return this.items[this.items.length - 1];
   }
   removeAllElements(): void {
+    this.items = [];
+  }
+  clear(): void {
     this.items = [];
   }
   toArray(): T[] {
@@ -238,7 +497,13 @@ export function javaValueOf(s: string | null): string {
 }
 
 /** String.substring(begin, end) with Java bounds checking. */
+/** String.substring(begin[, end]) with the JDK's checks and messages (same in Java 6 and 8). */
 export function javaSubstring(s: string, begin: number, end: number = s.length): string {
-  if (begin < 0 || end > s.length || begin > end) throwJava("StringIndexOutOfBoundsException", String(end));
+  const oor = (i: number): never => throwJava("StringIndexOutOfBoundsException", "String index out of range: " + i);
+  if (begin < 0) oor(begin);
+  if (end > s.length) oor(end);
+  if (end - begin < 0) oor(end - begin);
   return s.substring(begin, end);
 }
+
+registerClass(JavaVector);

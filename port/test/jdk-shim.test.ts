@@ -1,0 +1,215 @@
+/**
+ * Differential test of the Java-semantics shim (port/src/java/) against the real JDK.
+ * Golden data: oracle/jdk-golden.json, produced by oracle/jdk-oracle.js on Java 8 from oracle/jdk-cases.json.
+ * The shim runs with profile "8" here, because that is the runtime the golden came from; the profile-"6"
+ * differences are tested separately against their documented JDK 6 behavior.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import type { JdkCase } from "../oracle/jdk-cases.ts";
+import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
+import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
+import { JavaHashtable } from "../src/java/Hashtable.ts";
+import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
+import { javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
+import { javaGetBytes } from "../src/java/charset.ts";
+
+type Result = { ret: unknown } | { thr: string };
+
+const root = new URL("../oracle/", import.meta.url);
+const cases = JSON.parse(readFileSync(new URL("jdk-cases.json", root), "utf8")) as JdkCase[];
+const golden = JSON.parse(readFileSync(new URL("jdk-golden.json", root), "utf8")) as { results: Result[] };
+
+function doubleBits(d: number): string {
+  const v = new DataView(new ArrayBuffer(8));
+  v.setFloat64(0, d);
+  return v.getBigInt64(0).toString();
+}
+
+function fromBits(bits: string): number {
+  const v = new DataView(new ArrayBuffer(8));
+  v.setBigInt64(0, BigInt(bits));
+  return v.getFloat64(0);
+}
+
+function vectorOps(ops: [string, ...(string | number)[]][]): Result[] {
+  const v = new JavaVector<string>();
+  return ops.map(([op, a, b]) => {
+    try {
+      let r: unknown;
+      switch (op) {
+        case "add": r = v.add(a as string); break;
+        case "get": r = v.get(a as number); break;
+        case "elementAt": r = v.elementAt(a as number); break;
+        case "insertElementAt": v.insertElementAt(a as string, b as number); r = null; break;
+        case "removeElementAt": v.removeElementAt(a as number); r = null; break;
+        case "removeAt": r = v.removeAt(a as number); break;
+        case "set": r = v.set(a as number, b as string); break;
+        case "setElementAt": v.setElementAt(a as string, b as number); r = null; break;
+        case "firstElement": r = v.firstElement(); break;
+        case "lastElement": r = v.lastElement(); break;
+        case "indexOf": r = v.indexOf(a); break;
+        case "contains": r = v.contains(a); break;
+        default: throw new Error("bad op " + op);
+      }
+      return { ret: r };
+    } catch (e) {
+      const j = asJava(e);
+      if (j === null) throw e;
+      return { thr: j.toString() };
+    }
+  });
+}
+
+function run(c: JdkCase): unknown {
+  switch (c.fn) {
+    case "split": return javaSplit(c.s, c.re, c.limit ?? 0);
+    case "replaceAll": return javaReplaceAll(c.s, c.re, c.rep);
+    case "replaceFirst": return javaReplaceFirst(c.s, c.re, c.rep);
+    case "matches": return javaMatches(c.re, c.s);
+    case "hashtable": {
+      const h = new JavaHashtable<string | number, string>();
+      for (const op of c.ops) {
+        if (op[0] === "put") h.put(op[1], op[2]);
+        else h.remove(op[1]);
+      }
+      const keys: unknown[] = [];
+      for (let e = h.keys(); e.hasMoreElements(); ) {
+        const k = e.nextElement();
+        keys.push(k);
+      }
+      const values: unknown[] = [];
+      for (let e = h.elements(); e.hasMoreElements(); ) values.push(e.nextElement());
+      return { keys, values };
+    }
+    case "properties": {
+      const text = Buffer.from(c.text, "latin1").toString("latin1");
+      return [...parseProperties(text)].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    }
+    case "bundleKeys": {
+      const e = new PropertyResourceBundle("case", c.text).getKeys();
+      const keys: string[] = [];
+      while (e.hasMoreElements()) keys.push(e.nextElement());
+      return keys;
+    }
+    case "parseInt": return parseJavaInt(c.s);
+    case "parseLong": return parseJavaLong(c.s).toString();
+    case "parseDouble": return doubleBits(parseJavaDouble(c.s));
+    case "substring": return javaSubstring(c.s, c.begin, c.end);
+    case "charAt": return javaCharAt(c.s, c.i);
+    case "trim": return javaTrim(c.s);
+    case "compareDouble": return compareJavaDouble(fromBits(c.a), fromBits(c.b));
+    case "floor": return doubleBits(Math.floor(fromBits(c.x)));
+    case "round": return javaRound(fromBits(c.x)).toString();
+    case "vector": return vectorOps(c.ops);
+    case "caseTable": return caseTable(c.which);
+    case "toLowerCase": return units(javaToLowerCase(c.s));
+    case "toUpperCase": return units(javaToUpperCase(c.s));
+    case "equalsIgnoreCase": return javaEqualsIgnoreCase(c.a, c.b);
+    case "getBytes": return javaGetBytes(c.s, c.cs);
+  }
+}
+
+function units(s: string): number[] {
+  return Array.from({ length: s.length }, (_, i) => s.charCodeAt(i));
+}
+
+/** The shim's own version of an oracle case table, computed through its lookup functions. */
+function caseTable(which: string): unknown[] {
+  const out: unknown[] = [];
+  if (which === "getType") {
+    let last = -1;
+    for (let cp = 0; cp <= 0x10ffff; cp++) {
+      const t = javaGetType(cp);
+      if (t !== last) out.push([cp, t]);
+      last = t;
+    }
+    return out;
+  }
+  if (which === "digit") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const d = javaDigit(String.fromCharCode(c));
+      if (d !== -1) out.push([c, d]);
+    }
+    return out;
+  }
+  if (which === "charUpper" || which === "charLower") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const m = which === "charUpper" ? javaCharToUpperCase(c) : javaCharToLowerCase(c);
+      if (m !== c) out.push([c, [m]]);
+    }
+    return out;
+  }
+  for (let cp = 0; cp <= 0x10ffff; cp++) {
+    if (cp >= 0xd800 && cp <= 0xdfff) continue;
+    const s = String.fromCodePoint(cp);
+    const t = which === "strUpper" ? javaToUpperCase(s) : javaToLowerCase(s);
+    if (t !== s) out.push([cp, units(t)]);
+  }
+  return out;
+}
+
+function result(c: JdkCase): Result {
+  try {
+    return { ret: run(c) };
+  } catch (e) {
+    const j = asJava(e);
+    if (j === null) throw e;
+    return { thr: j.toString() };
+  }
+}
+
+test("golden covers every case", () => {
+  assert.equal(golden.results.length, cases.length);
+});
+
+const byFn = new Map<string, number[]>();
+cases.forEach((c, i) => byFn.set(c.fn, [...(byFn.get(c.fn) ?? []), i]));
+
+/**
+ * Cases where the shim knowingly differs from Java 8, each with its reason (scripts/list-divergences.ts).
+ * A listed case must still differ and an unlisted one must not, so the list is exact both ways.
+ */
+const divergences = JSON.parse(readFileSync(new URL("known-divergences.json", root), "utf8")) as { fn: string; s: string; reason: string }[];
+const divergent = new Set(divergences.map((d) => `${d.fn}\u0000${d.s}`));
+const isListed = (c: JdkCase): boolean => "s" in c && typeof c.s === "string" && divergent.has(`${c.fn}\u0000${c.s}`);
+
+for (const [fn, idx] of byFn) {
+  test(`jdk parity: ${fn} (${idx.length} cases)`, () => {
+    setJavaProfile("8");
+    const failures: string[] = [];
+    let listed = 0;
+    for (const i of idx) {
+      const c = cases[i];
+      const want = golden.results[i];
+      const got = result(c);
+      let same = true;
+      try {
+        assert.deepEqual(got, want);
+      } catch {
+        same = false;
+      }
+      if (isListed(c)) {
+        listed++;
+        if (same) failures.push(`#${i} ${JSON.stringify(c).slice(0, 160)}\n   listed in oracle/known-divergences.json but now equals Java: remove it`);
+      } else if (!same) {
+        failures.push(`#${i} ${JSON.stringify(c).slice(0, 160)}\n   want ${JSON.stringify(want).slice(0, 300)}\n   got  ${JSON.stringify(got).slice(0, 300)}`);
+      }
+    }
+    setJavaProfile("6");
+    assert.equal(failures.length, 0, `${failures.length} mismatches:\n` + failures.slice(0, 15).join("\n"));
+    assert.equal(listed, divergences.filter((d) => d.fn === fn).length, "every listed divergence is a case of this suite");
+  });
+}
+
+test("patterns the shim refuses are not used by the SCO test, and are refused loudly", () => {
+  const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", root), "utf8")) as { literals: { pattern: string; tests: string[] }[] };
+  for (const p of UNSUPPORTED) {
+    const lit = scanned.literals.find((l) => l.pattern === p);
+    assert.ok(lit, `UNSUPPORTED lists ${p}, which ADL does not use`);
+    assert.ok(!lit.tests.includes("sco"), `${p} is used by the SCO test but the shim refuses it`);
+    assert.throws(() => javaSplit("x", p), /not supported by the port/);
+  }
+});

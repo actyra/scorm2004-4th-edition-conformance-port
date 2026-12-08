@@ -26,6 +26,24 @@ export interface ClassInfo {
   references: string[];
   /** Values of the String constants (CONSTANT_String), sorted, unique. */
   strings: string[];
+  /**
+   * Every field and method the class's code refers to (CONSTANT_Fieldref / Methodref /
+   * InterfaceMethodref), sorted, unique. javac emits one only for a member the code actually uses.
+   */
+  memberRefs: MemberRef[];
+}
+
+export interface MemberRef {
+  kind: "field" | "method" | "imethod";
+  /** Owner as the bytecode names it, slashes: java/lang/String (an array type for e.g. clone()). */
+  owner: string;
+  name: string;
+  descriptor: string;
+}
+
+/** "java/lang/String.indexOf:(I)I" (methods) or "java/lang/System.out:Ljava/io/PrintStream;" (fields). */
+export function memberRefKey(r: MemberRef): string {
+  return `${r.owner}.${r.name}:${r.descriptor}`;
 }
 
 export const ACC_SYNTHETIC = 0x1000;
@@ -78,6 +96,10 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
   const nameAndTypeDesc: number[] = [];
   const methodTypeDesc: number[] = [];
   const stringIdx: number[] = [];
+  /** Fieldref / Methodref / InterfaceMethodref: [tag, class index, name-and-type index]. */
+  const memberRefIdx: [number, number, number][] = [];
+  /** NameAndType constants by their own index: [name index, descriptor index]. */
+  const nameAndType = new Map<number, [number, number]>();
   for (let i = 1; i < n; i++) {
     const tag = u1();
     switch (tag) {
@@ -107,13 +129,18 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
         break;
       case 9:
       case 10:
-      case 11:
-        p += 4;
+      case 11: {
+        const cls = u2();
+        memberRefIdx.push([tag, cls, u2()]);
         break;
-      case 12:
-        p += 2;
-        nameAndTypeDesc.push(u2());
+      }
+      case 12: {
+        const name = u2();
+        const desc = u2();
+        nameAndTypeDesc.push(desc);
+        nameAndType.set(i, [name, desc]);
         break;
+      }
       case 15:
         p += 3;
         break;
@@ -207,6 +234,15 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
   const self = thisName.replace(/\//g, ".");
   refs.delete(self);
 
+  const memberRefs = new Map<string, MemberRef>();
+  for (const [tag, clsIdx, natIdx] of memberRefIdx) {
+    const owner = cpClassName.get(clsIdx);
+    const nat = nameAndType.get(natIdx);
+    if (owner === undefined || nat === undefined) throw new Error(`member reference with a bad class or name-and-type index`);
+    const r: MemberRef = { kind: tag === 9 ? "field" : tag === 10 ? "method" : "imethod", owner, name: str(nat[0]), descriptor: str(nat[1]) };
+    memberRefs.set(`${r.kind} ${memberRefKey(r)}`, r);
+  }
+
   return {
     name: self,
     superName: superName === null ? null : superName.replace(/\//g, "."),
@@ -220,5 +256,6 @@ export function parseClass(bytes: Uint8Array): ClassInfo {
     methods,
     references: [...refs].sort(),
     strings: [...new Set(stringIdx.map(str))].sort(),
+    memberRefs: [...memberRefs.keys()].sort().map((k) => memberRefs.get(k)!),
   };
 }

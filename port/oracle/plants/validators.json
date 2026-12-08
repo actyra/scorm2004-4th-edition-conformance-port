@@ -1,0 +1,290 @@
+{
+  "plants": [
+    {
+      "name": "IntRange: upper bound made exclusive (> becomes >=)",
+      "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
+      "from": "n2 > this.mMax$$IntRangeValidator",
+      "to": "n2 >= this.mMax$$IntRangeValidator"
+    },
+    {
+      "name": "IntRange: JS Number() in place of Integer.parseInt",
+      "file": "src/org/adl/datamodels/datatypes/IntRangeValidator.ts",
+      "from": "      const n2 = parseJavaInt(string);",
+      "to": "      const n2 = Number(string); if (Number.isNaN(n2)) parseJavaInt(\"x\");"
+    },
+    {
+      "name": "SPMRange: field initializer mSPM = -1 dropped from init$()",
+      "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
+      "from": "  protected override init$(): void {\n    super.init$();\n    this.mSPM$$SPMRangeValidator = -1;\n",
+      "to": "  protected override init$(): void {\n    super.init$();\n"
+    },
+    {
+      "name": "SPMRange: trunc counts code points, not UTF-16 units",
+      "file": "src/org/adl/datamodels/datatypes/SPMRangeValidator.ts",
+      "from": "string2 = javaSubstring(string2!, 0, this.mSPM$$SPMRangeValidator);",
+      "to": "string2 = [...string2!].slice(0, this.mSPM$$SPMRangeValidator).join(\"\");"
+    },
+    {
+      "name": "Vocabulary: case-insensitive match",
+      "file": "src/org/adl/datamodels/datatypes/VocabularyValidator.ts",
+      "from": "!(string2 === string)",
+      "to": "!(string2.toLowerCase() === string?.toLowerCase())"
+    },
+    {
+      "name": "DMTypeValidator: compare treats two nulls as equal",
+      "file": "src/org/adl/datamodels/DMTypeValidator.ts",
+      "from": "bl = string === null || string2 === null ? false : string === string2;",
+      "to": "bl = string === string2;"
+    },
+    {
+      "name": "Duration: years added without the 64-bit wrap",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 31536000n));",
+      "to": "l = l + parseJavaLong(string2) * 31536000n;"
+    },
+    {
+      "name": "Duration: seconds parsed with JS Number()",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "d2 = parseJavaDouble(string2);",
+      "to": "d2 = Number(string2); if (Number.isNaN(d2)) parseJavaDouble(\"x\");"
+    },
+    {
+      "name": "Duration: seconds rounded, not floored, to hundredths",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "d2 = Math.floor(d2 * 100.0) / 100.0;",
+      "to": "d2 = Math.round(d2 * 100.0) / 100.0;"
+    },
+    {
+      "name": "Duration: minutes searched from the start, not from T",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "n3 = string!.indexOf(\"M\", n2);",
+      "to": "n3 = string!.indexOf(\"M\");"
+    },
+    {
+      "name": "Duration: leading T not stripped before hours",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "      if (string2.startsWith(\"T\")) {\n        string2 = javaSubstring(string2, 1);\n      }\n      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));",
+      "to": "      n = n3 + 1;\n      try {\n        l = toJavaLong(l + toJavaLong(parseJavaLong(string2) * 3600n));"
+    },
+    {
+      "name": "Duration: pattern allows three fraction digits",
+      "file": "src/org/adl/datamodels/datatypes/DurationValidator.ts",
+      "from": "[0-9]{1,2})?S)?)?\";",
+      "to": "[0-9]{1,3})?S)?)?\";"
+    },
+    {
+      "name": "RealRange: second (Math.round) comparison dropped",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "        bl = compareJavaDouble((d = Number(javaRound(d * 1000000.0)) / 1000000.0), (d2 = Number(javaRound(d2 * 1000000.0)) / 1000000.0)) === 0;",
+      "to": "        bl = false;"
+    },
+    {
+      "name": "RealRange: JS Math.round (keeps -0.0, no clamp to the long range) in place of Math.round(double) -> long",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "        bl = compareJavaDouble((d = Number(javaRound(d * 1000000.0)) / 1000000.0), (d2 = Number(javaRound(d2 * 1000000.0)) / 1000000.0)) === 0;",
+      "to": "        bl = compareJavaDouble((d = Math.round(d * 1000000.0) / 1000000.0), (d2 = Math.round(d2 * 1000000.0) / 1000000.0)) === 0;"
+    },
+    {
+      "name": "RealRange: max-only range no longer rejects negatives",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "          if (d < 0.0 || d > this.mMax$$RealRangeValidator) {",
+      "to": "          if (d > this.mMax$$RealRangeValidator) {"
+    },
+    {
+      "name": "RealRange: constructor arguments swapped (min, max)",
+      "file": "src/org/adl/datamodels/datatypes/RealRangeValidator.ts",
+      "from": "    this.mMax$$RealRangeValidator = d2;\n    this.mMin$$RealRangeValidator = d;",
+      "to": "    this.mMax$$RealRangeValidator = d;\n    this.mMin$$RealRangeValidator = d2;"
+    },
+    {
+      "name": "Result: vocabulary match without the null check of string2.equals",
+      "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
+      "from": "        if (!(deref(string2) === string)) continue;",
+      "to": "        if (!(string2 === string)) continue;"
+    },
+    {
+      "name": "Result: 6-decimal comparison rounds instead of flooring",
+      "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
+      "from": "      bl = compareJavaDouble((d = Math.floor(d * 1000000.0) / 1000000.0), (d2 = Math.floor(d2 * 1000000.0) / 1000000.0)) === 0;",
+      "to": "      bl = compareJavaDouble((d = Math.round(d * 1000000.0) / 1000000.0), (d2 = Math.round(d2 * 1000000.0) / 1000000.0)) === 0;"
+    },
+    {
+      "name": "Result: a number that is not in the vocabulary rejected",
+      "file": "src/org/adl/datamodels/datatypes/ResultValidator.ts",
+      "from": "          parseJavaDouble(string);\n          n = 0;",
+      "to": "          parseJavaDouble(string);\n          n = 406;"
+    },
+    {
+      "name": "InteractionTrunc: guard looks for the separator [,] instead of the literal text \\[,\\]",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "string!.indexOf(string3) === -1",
+      "to": "string!.indexOf(\"[,]\") === -1"
+    },
+    {
+      "name": "InteractionTrunc: case 4 returns a short value instead of \"\"",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "        if (string!.length <= 250) break;",
+      "to": "        if (string!.length <= 250) { string2 = string!; break; }"
+    },
+    {
+      "name": "InteractionTrunc: case 7 appends instead of replacing",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "javaSubstring(at(stringArray, i), 0, 250) : at(stringArray, i);",
+      "to": "javaSubstring(at(stringArray, i), 0, 250) : string2 + at(stringArray, i);"
+    },
+    {
+      "name": "InteractionTrunc: case 2 without the NullPointerException for a missing language",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "          let string5: string | null = null;",
+      "to": "          let string5: string | null = \"\";"
+    },
+    {
+      "name": "InteractionTrunc: case 1 truncates at 249",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "javaSubstring(at(stringArray, i), 0, 250) : string2 + at(stringArray, i);",
+      "to": "javaSubstring(at(stringArray, i), 0, 249) : string2 + at(stringArray, i);"
+    },
+    {
+      "name": "InteractionTrunc: case 6 reads 124 pairs",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "        for (let i = 0; i < 125; ++i) {",
+      "to": "        for (let i = 0; i < 124; ++i) {"
+    },
+    {
+      "name": "InteractionTrunc: case 3 keeps 4001 characters",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "        if (string!.length > 4000) {",
+      "to": "        if (string!.length > 4001) {"
+    },
+    {
+      "name": "InteractionTrunc: case 2 language read from offset 5",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "javaSubstring(at(stringArray, i), 6, n2)",
+      "to": "javaSubstring(at(stringArray, i), 5, n2)"
+    },
+    {
+      "name": "InteractionTrunc: case 5 skips two characters of [.]",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "const string7 = javaSubstring(at(stringArray, i), n2 + 3,",
+      "to": "const string7 = javaSubstring(at(stringArray, i), n2 + 2,"
+    },
+    {
+      "name": "InteractionTrunc: unknown type returns the input instead of \"\"",
+      "file": "src/org/adl/datamodels/datatypes/InteractionTrunc.ts",
+      "from": "    let string2: string = \"\";",
+      "to": "    let string2: string = string!;"
+    },
+    {
+      "name": "LangString.compare: 2- and 3-letter codes aligned by the other side's offset",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "n4 = this.mISOLanguages.indexOf(string4) - n6;",
+      "to": "n4 = this.mISOLanguages.indexOf(string4) - n5;"
+    },
+    {
+      "name": "LangString.compare: language subtags lowercased by JavaScript (engine's Unicode)",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "if (javaEqualsIgnoreCase((string4 = javaToLowerCase(string4)), (string3 = javaToLowerCase(string3)))) {",
+      "to": "if (javaEqualsIgnoreCase((string4 = string4.toLowerCase()), (string3 = string3.toLowerCase()))) {"
+    },
+    {
+      "name": "LangString.compare: empty pair accepted even when empty is not allowed",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "} else if (!this.mAllowEmpty$$LangStringValidator) {",
+      "to": "} else if (false) {"
+    },
+    {
+      "name": "LangString.compare: qaa..qtz codes always equal",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "bl = string4 === string3;",
+      "to": "bl = true;"
+    },
+    {
+      "name": "LangString.compare: x branch searches for the dash from the start",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "n = string.indexOf(\"-\", 2);",
+      "to": "n = string.indexOf(\"-\");"
+    },
+    {
+      "name": "LangString.compare: numeric region looked up with a comma instead of a period",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "string3 = \".\" + string3;",
+      "to": "string3 = \",\" + string3;"
+    },
+    {
+      "name": "LangString.compare: region looked up in the language table",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "const n7 = this.mISOCountries.indexOf(string4) - n6;",
+      "to": "const n7 = this.mISOLanguages.indexOf(string4) - n6;"
+    },
+    {
+      "name": "LangString.compare: trailing subtags not compared",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "bl = string5 === string6;",
+      "to": "bl = true;"
+    },
+    {
+      "name": "LangString.validate: byte filter tests only the last byte",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "n4 = toJavaByte(n4 | (object as number[])[n3]);",
+      "to": "n4 = toJavaByte((object as number[])[n3]);"
+    },
+    {
+      "name": "LangString.validate: \"x\" matched case-sensitively in the IANA branch",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "          if (javaEqualsIgnoreCase(object, \"x\")) {",
+      "to": "          if (object === \"x\") {"
+    },
+    {
+      "name": "LangString.validate: private-use range widened to qaa..quz",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "javaCharAt(string3, 1) <= \"t\" &&",
+      "to": "javaCharAt(string3, 1) <= \"u\" &&"
+    },
+    {
+      "name": "LangString.validate: 9002 only above 251 characters",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "if (!bl && string.length > 250) {",
+      "to": "if (!bl && string.length > 251) {"
+    },
+    {
+      "name": "LangString.trunc: keeps 249 characters at 250",
+      "file": "src/org/adl/datamodels/datatypes/LangStringValidator.ts",
+      "from": "    if (string!.length > 250) {",
+      "to": "    if (string!.length >= 250) {\n      string2 = javaSubstring(string!, 0, 249);\n    } else if (false) {"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "LangString.compare: private-use range widened to qaa..quz (compare's copy of the check)",
+      "reason": "The q branch sets bl = string4.equals(string3), which is false whenever it is reached: equal lowercased subtags were already accepted by equalsIgnoreCase above. Without the q branch the table lookup runs, and it is false too: a widened code qu? that is in a table (que) has one offset there, so two different 3-letter codes never align. Planted and run once (port/.tools, 2026-12-04): survives the 447-call replay."
+    },
+    {
+      "name": "DurationValidator.compare: Double.compare(d, d2) == 0 as d === d2",
+      "reason": "The two differ only for NaN and -0.0. numSec never returns NaN (a NaN seconds value takes the d = d3 branch) and never -0.0 (its result is d2 + d3 or d3 with d3 = parseDouble of a non-negative long, so >= +0, and -0 + +0 is +0)."
+    },
+    {
+      "name": "DurationValidator.validate: the string.length() != 1 test dropped",
+      "reason": "The pattern requires a leading P, so the only length-1 string it matches is \"P\", which the endsWith(\"P\") test already rejects."
+    },
+    {
+      "name": "RealRangeValidator.compare: Double.compare(...) == 0 as === (either comparison)",
+      "reason": "The two differ only for NaN and -0.0. In the floor comparison a NaN or -0.0 pair that === would call unequal goes on to the round comparison, where javaRound maps NaN to 0 and -0.0 to 0 and both sides become +0.0, so the result is the same; the round comparison's operands are Number(long) / 1e6, never NaN or -0.0."
+    },
+    {
+      "name": "ResultValidator.compare(String,String): deref dropped from string.equals in the NumberFormatException handler",
+      "reason": "The handler runs only when parseDouble threw NumberFormatException; parseDouble(null) throws NullPointerException instead, which the handler does not catch, so string is never null there."
+    },
+    {
+      "name": "ResultValidator.compare(String,String,Vector): the super.compare call dropped",
+      "reason": "super.compare is true only for two equal non-null strings, and compare(String,String) is then true as well: equal numerals give equal floors (NaN compares equal to NaN in Double.compare), equal non-numerals reach string.equals. For a null argument both paths throw the same NullPointerException from parseDouble."
+    },
+    {
+      "name": "InteractionTrunc.trunc: deref dropped from string.equals(\"\") in the guard",
+      "reason": "For a null string, null === \"\" is false and the next operand, string.indexOf(...), reads a property of null, which is the same NullPointerException; for a non-null string deref is the identity."
+    },
+    {
+      "name": "InteractionTrunc.trunc case 3: length > 4000 as length >= 4000",
+      "reason": "At exactly 4000 characters the mutant takes substring(0, 4000), which is the whole string: equal text, and the identity difference is never observed (translation-conventions.md 4, Reference identity: no ADL code compares trunc results by reference)."
+    }
+  ]
+}

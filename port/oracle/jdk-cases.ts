@@ -1,0 +1,258 @@
+/**
+ * Cases for the jdk oracle (oracle/jdk-oracle.js): the JDK behaviors the port reproduces in
+ * port/src/java/, each run on the real Java 8 and on the shim (test/jdk-shim.test.ts).
+ *
+ *   node --experimental-strip-types oracle/jdk-cases.ts > oracle/jdk-cases.json
+ *
+ * Patterns are every regex literal ADL's classes pass to the JDK (oracle/regex-literals.json, written by
+ * scripts/regex-literals.ts from the decompiled sources), the values of the non-literal patterns as
+ * their call sites are translated (KNOWN_DYNAMIC), and dialect probes, crossed with inputs chosen to hit
+ * the dialect edges. Patterns the shim deliberately refuses are listed in UNSUPPORTED with the tests
+ * that use them; test/jdk-shim.test.ts asserts that no SCO pattern is among them.
+ */
+import { readFileSync } from "node:fs";
+import { carriedLatin1 } from "../src/resources/carried.ts";
+import b1 from "../src/resources/org/adl/util/messages.properties.ts";
+import b2 from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
+import b3 from "../src/resources/org/adl/testsuite/rte/lms/properties/Instructions.properties.ts";
+import b4 from "../src/resources/org/adl/testsuite/rte/lms/properties/commands.properties.ts";
+import b5 from "../src/resources/org/adl/testsuite/rte/lms/properties/userinterface.properties.ts";
+import b6 from "../src/resources/org/adl/validator/properties/knownNamespaces.properties.ts";
+import b7 from "../src/resources/org/adl/validator/properties/knownSchemas.properties.ts";
+import b8 from "../src/resources/org/adl/validator/properties/packageCheckers.properties.ts";
+
+const BUNDLES = [b1, b2, b3, b4, b5, b6, b7, b8];
+
+interface RegexLiterals {
+  literals: { pattern: string; tests: string[] }[];
+}
+const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", import.meta.url), "utf8")) as RegexLiterals;
+
+/**
+ * Patterns the shim refuses (regex.ts throws "not supported by the port"). Each is a gap to close
+ * before the test that uses it is ported.
+ *   \b: Java's word boundary uses Character.isLetterOrDigit (Unicode), JavaScript's is ASCII. Used only by
+ *       RequiredFilesSaxParser (content-package test).
+ */
+export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
+
+/** Values of non-literal pattern arguments, added as their call sites are translated. */
+const KNOWN_DYNAMIC: readonly string[] = [
+  // DurationValidator: the pattern is built in a local before Pattern.compile.
+  "P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)?(T([0-9]+H)?([0-9]+M)?([0-9]+(\\.[0-9]{1,2})?S)?)?",
+];
+export type JdkCase =
+  | { fn: "split"; s: string | null; re: string; limit?: number }
+  | { fn: "replaceAll"; s: string | null; re: string; rep: string | null }
+  | { fn: "replaceFirst"; s: string | null; re: string; rep: string | null }
+  | { fn: "matches"; s: string | null; re: string }
+  | { fn: "hashtable"; ops: (["put", string | number, string] | ["remove", string | number])[] }
+  | { fn: "properties"; text: string }
+  | { fn: "bundleKeys"; text: string }
+  | { fn: "parseInt"; s: string | null }
+  | { fn: "parseLong"; s: string | null }
+  | { fn: "parseDouble"; s: string | null }
+  | { fn: "substring"; s: string; begin: number; end?: number }
+  | { fn: "charAt"; s: string; i: number }
+  | { fn: "trim"; s: string }
+  /** Double.compare(a, b); a and b as raw IEEE bits (decimal), so NaN and -0.0 survive JSON. */
+  | { fn: "compareDouble"; a: string; b: string }
+  /** Math.floor(x); x and the result as raw IEEE bits. */
+  | { fn: "floor"; x: string }
+  /** Math.round(x) -> long; x as raw IEEE bits, the result as decimal text. */
+  | { fn: "round"; x: string }
+  /** Every non-identity mapping of a Java 8 case table, as [codePoint, utf16Units]. */
+  | { fn: "caseTable"; which: "charUpper" | "charLower" | "strUpper" | "strLower" | "getType" | "digit" }
+  /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
+  | { fn: "toLowerCase"; s: string | null }
+  | { fn: "toUpperCase"; s: string | null }
+  | { fn: "equalsIgnoreCase"; a: string | null; b: string | null }
+  /** String.getBytes(charsetName) as signed bytes. */
+  | { fn: "getBytes"; s: string | null; cs: string | null }
+  | { fn: "vector"; ops: [string, ...(string | number)[]][] };
+
+/** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
+export const REGEXES: readonly string[] = [
+  ...scanned.literals.map((l) => l.pattern).filter((p) => !UNSUPPORTED.includes(p)),
+  ...KNOWN_DYNAMIC,
+];
+
+/** Dialect probes: the constructs whose meaning differs between Java and JavaScript. */
+const PROBES = [".", "a$", "\\s+", "x*", "", "(a)(b)?", "[^a]"];
+
+const INPUTS = [
+  "", "p1", "p1p1", "xp1yp1z", "a,b,,c,,", ",a", ",,", "a.b.c.", "..", "PT1H2M3.45S", "P1Y2M3DT4H5M6S", "P", "PT",
+  "P1Y", "PT1.234S", "P1YT", "1M2M", "&nbsp;&nbsp;x", "a&b&&c", "%20x%2", "100%", "#a#", "a  b    c",
+  "[1c]hello[2l]loc[3t]2008-01-01T00:00:00[EOC][1c]x[2l]y[EOC]", "[1c][2l][3t]", "[4i]obj1[5c]0.5[6u]passed[EOO]",
+  "[5i]id1[6a]true[EODM]", "ABC-12ab", "AB-12", "RU-04ab", "A-1", "a^b", "{x}", "`q`", "line\n", "line\r\n", "x\u0085",
+  "é$\\", "tab\tsep", "a\u2028b",
+];
+
+// For the content-package and LMS literals.
+INPUTS.push(
+  "a b  c", "x!y!", "it's", "<b>x</b>y<b>", "a-b--c", "a->b->", "f.zip", "fazip", "a/b//c/", "k=v=w", "u@h@",
+  "Windows XP Service Pack 2", "a?b=c?", "C:\\dir\\f\\", "a_b__", "x~y~~", "~",
+);
+
+const REPLACEMENTS = ["X", "", "$1", "\\$", "\\\\", "a$0b", "$", "\\", "$9", "${x}", "C:\\dir\\$1"];
+
+function* cases(): Generator<JdkCase> {
+  for (const re of [...new Set(REGEXES)]) {
+    for (const s of INPUTS) {
+      yield { fn: "split", s, re };
+      yield { fn: "replaceAll", s, re, rep: "<R>" };
+      yield { fn: "matches", s, re };
+    }
+    yield { fn: "split", s: null, re };
+    yield { fn: "split", s: "a,b,c,,", re, limit: 2 };
+    yield { fn: "split", s: "a,b,c,,", re, limit: -1 };
+  }
+  for (const re of PROBES) {
+    for (const s of INPUTS) {
+      yield { fn: "split", s, re };
+      yield { fn: "replaceAll", s, re, rep: "<R>" };
+      yield { fn: "matches", s, re };
+    }
+  }
+  for (const rep of REPLACEMENTS) {
+    yield { fn: "replaceAll", s: "abcab", re: "(a)(b)", rep };
+    yield { fn: "replaceAll", s: "xyz", re: "p1", rep };
+    yield { fn: "replaceAll", s: "a p1 b", re: "p1", rep };
+    yield { fn: "replaceFirst", s: "a p1 b p1", re: "p1", rep };
+  }
+  yield { fn: "replaceAll", s: "a p1 b", re: "p1", rep: null };
+
+  // Hashtable enumeration order: ADL's keys (data model names, applet names, error codes) and growth.
+  const words = ["cmi", "adl", "nav", "APIImplementation", "logInterface", "SCO", "LMS", "Manifest"];
+  yield { fn: "hashtable", ops: words.map((w) => ["put", w, w.toUpperCase()] as ["put", string, string]) };
+  yield { fn: "hashtable", ops: words.slice(0, 3).map((w) => ["put", w, "v"] as ["put", string, string]) };
+  const codes = [0, 101, 102, 103, 104, 111, 112, 113, 122, 123, 132, 133, 142, 143, 201, 301, 351, 391, 401, 402, 403, 404, 405, 406, 407, 408];
+  yield { fn: "hashtable", ops: codes.map((c) => ["put", String(c), "e" + c] as ["put", string, string]) };
+  yield { fn: "hashtable", ops: codes.map((c) => ["put", c, "e" + c] as ["put", number, string]) };
+  yield {
+    fn: "hashtable",
+    ops: [...words.map((w) => ["put", w, "1"] as ["put", string, string]), ["remove", "adl"], ["put", "adl", "2"], ["put", "cmi", "3"]],
+  };
+  const many: ["put", string, string][] = [];
+  for (let i = 0; i < 60; i++) many.push(["put", "key" + i * 7, "v" + i]);
+  yield { fn: "hashtable", ops: many };
+
+  // Properties parsing edges.
+  for (const text of [
+    "a=b\nc = d\ne:f\ng h\n  i=j\n#k=l\n!m=n\no=\\\n   p\nq\\ r=s\nt=\\u0041\\u00e9\nu=x\\ty\\nz\nv\nw=a=b:c\n",
+    "k1=v1\r\nk2=v2\rk3=v3",
+    "dup=1\ndup=2\n",
+    "end=trailing\\",
+    "sp=  lead and trail  \n",
+    "esc=\\=\\:\\#\\!\\\\\n",
+  ]) {
+    yield { fn: "properties", text };
+  }
+  // Every .properties file ADL ships: parsed entries, and PropertyResourceBundle.getKeys() order.
+  for (const r of BUNDLES) {
+    yield { fn: "properties", text: carriedLatin1(r) };
+    yield { fn: "bundleKeys", text: carriedLatin1(r) };
+  }
+
+  for (const s of [null, "", "0", "+1", "-1", "-", "+", "2147483647", "2147483648", "-2147483648", "-2147483649", " 1", "1 ", "07", "\u0661\u0662", "1e3", "0x10",
+    // Digits by Unicode version: Arabic-Indic and fullwidth (both Java 8 and the engine), Myanmar Tai Laing
+    // U+A9F0 (Unicode 7.0: not a digit to Java 8), and LangStringValidator's 3-character region codes.
+    "\u0661\u0662\u0663", "\uff11\uff12", "\ua9f0\ua9f1", "+12", "-12", "1\ua9f9"]) {
+    yield { fn: "parseInt", s };
+  }
+  for (const s of [null, "", "0", "+1", "-9223372036854775808", "9223372036854775807", "9223372036854775808", "31536000", "12345678901234567"]) {
+    yield { fn: "parseLong", s };
+  }
+  for (const s of [null, "", " ", "1", "1.", ".5", "-0", "1e3", "1E-3", "1d", "2f", "NaN", "-Infinity", "Infinity", " 2.5 ", "0x1.8p1", "1,5", "abc", "1e", "+.5"]) {
+    yield { fn: "parseDouble", s };
+  }
+  for (const [s, b, e] of [["hello", 0, 5], ["hello", 1, 3], ["hello", -1, 2], ["hello", 2, 9], ["hello", 3, 2], ["hello", 5, 5], ["abc", 4, undefined], ["abc", -1, undefined]] as [string, number, number | undefined][]) {
+    yield e === undefined ? { fn: "substring", s, begin: b } : { fn: "substring", s, begin: b, end: e };
+  }
+  // charAt: both ends, past both ends, a surrogate pair (charAt sees UTF-16 units), the empty string.
+  for (const [s, i] of [["abc", 0], ["abc", 2], ["abc", 3], ["abc", -1], ["", 0], ["a\ud83d\ude00b", 1], ["a\ud83d\ude00b", 2], ["a\ud83d\ude00b", 4], ["abc", 2147483647]] as [string, number][]) {
+    yield { fn: "charAt", s, i };
+  }
+  // trim strips exactly the chars <= U+0020: every char from U+0000 to U+0040 on both ends and alone,
+  // and the spaces JavaScript's String.prototype.trim also strips (Java keeps them): NBSP, U+1680,
+  // U+2000..U+200A, U+2028/9, U+202F, U+205F, U+3000, BOM; plus NEL (U+0085), which neither strips.
+  for (const s of ["", "  a  ", "\u0000x\u001f", "\u00a0x\u00a0", "\t\n x \r", "\u0000 \u0000", " \u00a0 ", "a b"]) yield { fn: "trim", s };
+  for (let c = 0; c <= 0x40; c++) {
+    const ch = String.fromCharCode(c);
+    yield { fn: "trim", s: ch + "x" + ch };
+    yield { fn: "trim", s: ch };
+  }
+  for (const c of [0x85, 0xa0, 0x1680, 0x2000, 0x2005, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff, 0xd800, 0xdfff]) {
+    const ch = String.fromCharCode(c);
+    yield { fn: "trim", s: ch + "x" + ch };
+    yield { fn: "trim", s: " " + ch + " " };
+  }
+
+  // Doubles where Java's total order and JavaScript's comparisons part: NaN (equal to itself, above
+  // +Infinity), -0.0 below 0.0; plus ordinary values, both infinities, the extremes and a subnormal.
+  const DOUBLES = [Number.NaN, -0, 0, 1, -1, 1.5, -1.5, 0.1, Infinity, -Infinity, Number.MAX_VALUE, -Number.MAX_VALUE, Number.MIN_VALUE, 2.5e-308];
+  const bits = (d: number): string => {
+    const v = new DataView(new ArrayBuffer(8));
+    v.setFloat64(0, d);
+    return v.getBigInt64(0).toString();
+  };
+  for (const a of DOUBLES) for (const b of DOUBLES) yield { fn: "compareDouble", a: bits(a), b: bits(b) };
+  // floor: signs, halves, -0.0 (floor keeps it), values just under an integer, beyond 2^53, huge.
+  for (const x of [...DOUBLES, -0.5, 0.5, 0.99999999999999989, -0.99999999999999989, 2.0000000000000004, 9007199254740993.0, 4503599627370495.5, -4503599627370495.5, 1e300, 123.456 * 100]) {
+    yield { fn: "floor", x: bits(x) };
+  }
+  // Case mapping. The four tables are Java's data; the strings below exercise what is not a table
+  // lookup: code points (surrogate pairs, lone surrogates), U+0130, and final sigma, which Java decides
+  // with a word BreakIterator and isCased (ConditionalSpecialCasing), not with Unicode's Final_Sigma rule.
+  for (const which of ["charUpper", "charLower", "strUpper", "strLower", "getType", "digit"] as const) yield { fn: "caseTable", which };
+  const SIGMA_CONTEXT = [
+    "", "A", "a", "1", " ", "'", ".", ":", "_", "-", "́", "­", "Σ", "ς", "ʰ", "א", "’", "ǅ",
+    "𐐀", "·", "ͅ",
+  ];
+  for (const p of SIGMA_CONTEXT) for (const q of SIGMA_CONTEXT) for (const f of SIGMA_CONTEXT) yield { fn: "toLowerCase", s: p + q + "Σ" + f };
+  for (const p of SIGMA_CONTEXT) for (const f of SIGMA_CONTEXT) for (const g of SIGMA_CONTEXT) yield { fn: "toLowerCase", s: p + "Σ" + f + g };
+  const CASE_STRINGS: (string | null)[] = [
+    null, "", "abc", "ABC", "Straße", "ß", "İ", "İ", "ı", "ŉ", "ǰ", "ΐ", "ﬃ", "ẞ",
+    "Ǆǅǆ", "K", "Å", "Ω", "ͅ", "𐐀𐐨", "\ud800", "a\udc00b", "ΣΑΣ",
+    "ΟΔΥΣΣΕΥΣ", "Ⴀⴀ", "Ა", "Ⓐ", "Ⅰ", "en-US", "EN-us", "i-klingon", "İstanbul",
+  ];
+  for (const s of CASE_STRINGS) {
+    yield { fn: "toLowerCase", s };
+    yield { fn: "toUpperCase", s };
+  }
+  const IGNORE_CASE = [
+    "", "a", "A", "ß", "SS", "ss", "ẞ", "İ", "i", "I", "ı", "Σ", "σ", "ς", "Ǆ", "ǅ", "ǆ",
+    "K", "k", "K", "Å", "å", "Ω", "ω", "ͅ", "ι", "Ι", "ι", "ﬀ", "FF", "𐐀",
+    "𐐨", "abc", "ABC", "aBc", "Ⴀ", "ⴀ", "Ა", "ა", "µ", "Μ", "μ",
+  ];
+  for (const a of IGNORE_CASE) for (const b of IGNORE_CASE) yield { fn: "equalsIgnoreCase", a, b };
+  yield { fn: "equalsIgnoreCase", a: "a", b: null };
+  yield { fn: "equalsIgnoreCase", a: null, b: "a" };
+  // getBytes("UTF-16"): Java writes a big-endian BOM, then big-endian units; a lone surrogate is malformed
+  // input and becomes the encoder's replacement. Plus the charset name's case, an unknown name, null.
+  for (const s of [null, "", "a", "az", "é", "Ł", "罿", "肀", "﻿", "😀", "\ud800", "a\udc00", "\ud800\ud800", "x\ud83dy"]) {
+    yield { fn: "getBytes", s, cs: "UTF-16" };
+  }
+  for (const cs of [null, "utf-16", "UTF16", "UTF-16BE", "no-such-charset"]) yield { fn: "getBytes", s: "aé", cs };
+
+  // round: the Java 6 / 7+ difference (0.49999999999999994, odd integers above 2^52), ties in both
+  // directions, -0.5, NaN, the long range's edges (clamping) and the values RealRangeValidator makes.
+  for (const x of [
+    ...DOUBLES, 0.49999999999999994, -0.49999999999999994, 0.5, -0.5, 1.5, -1.5, 2.5, -2.5, 4503599627370497, -4503599627370497,
+    9007199254740993, 9223372036854775807, -9223372036854775808, 9.3e18, -9.3e18, 1e300, 123456.4999999, 1.0000005 * 1000000, 0.0000015 * 1000000,
+  ]) {
+    yield { fn: "round", x: bits(x) };
+  }
+
+  yield { fn: "vector", ops: [["add", "a"], ["add", "b"], ["get", 1], ["get", 2], ["elementAt", 2], ["elementAt", -1], ["get", -1]] };
+  yield { fn: "vector", ops: [["add", "a"], ["insertElementAt", "x", 3], ["insertElementAt", "y", 0], ["removeElementAt", 5], ["removeAt", 7], ["set", 4, "z"], ["setElementAt", "q", 9]] };
+  yield { fn: "vector", ops: [["firstElement"], ["lastElement"], ["add", "a"], ["indexOf", "a"], ["indexOf", "b"], ["contains", "a"]] };
+}
+
+export function buildCases(): JdkCase[] {
+  return [...cases()];
+}
+
+if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || process.argv[1]?.endsWith("jdk-cases.ts")) {
+  process.stdout.write(JSON.stringify(buildCases()) + "\n");
+}
