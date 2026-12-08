@@ -66,6 +66,7 @@ export function loadLedger(): Ledger {
   const slice = JSON.parse(readFileSync(join(PORT_ROOT, "ledger/joda-slice.json"), "utf8")) as {
     entryUnits: string[];
     classes: Record<string, { super: string | null; members: string[]; sha256: string }>;
+    resources: Record<string, string>;
   };
   const byId = new Map(ledger.units.map((u) => [u.id, u]));
   const tests = [...new Set(slice.entryUnits.flatMap((id) => byId.get(id)?.tests ?? []))].sort();
@@ -82,6 +83,19 @@ export function loadLedger(): Ledger {
         key,
         kind: !key.includes("(") ? "field" : key.startsWith("<init>(") ? "constructor" : key.startsWith("<clinit>(") ? "static-init" : "method",
       })),
+    });
+  }
+  // The jar resources the slice can open (the zone data), carried byte for byte like ADL's.
+  for (const [path, sha256] of Object.entries(slice.resources)) {
+    ledger.units.push({
+      id: `resource:${path}`,
+      kind: "resource",
+      library: "joda-time-1.1",
+      tests,
+      sha256,
+      locations: ["joda-time-1.1.jar"],
+      references: [],
+      members: [{ key: "content", kind: "content" }],
     });
   }
   return ledger;

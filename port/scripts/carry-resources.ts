@@ -1,5 +1,6 @@
 /**
- * Carries ADL's jar resources (the ledger's resource units) into the port as data, byte for byte.
+ * Carries the jar resources (the ledger's resource units: ADL's, and the Joda zone data the slice can
+ * open, ledger/joda-slice.json "resources") into the port as data, byte for byte.
  *
  *   node --experimental-strip-types scripts/carry-resources.ts          write src/resources/<jar path>.ts
  *   node --experimental-strip-types scripts/carry-resources.ts --check  fail if it is stale or altered
@@ -13,14 +14,13 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { readZipSync } from "./lib/zip.ts";
-import { LEDGER_PATH, SUITE } from "../ledger/generate.ts";
-import type { Ledger } from "../ledger/generate.ts";
-import { PORT_ROOT } from "../ledger/check.ts";
+import { SUITE } from "../ledger/generate.ts";
+import { loadLedger, PORT_ROOT } from "../ledger/check.ts";
 
 const RES = join(PORT_ROOT, "src", "resources");
 
 function build(): Map<string, string> {
-  const ledger = JSON.parse(readFileSync(LEDGER_PATH, "utf8")) as Ledger;
+  const ledger = loadLedger();
   const jars = new Map<string, Map<string, Uint8Array>>();
   const entries: { path: string; sha256: string; b64: string }[] = [];
   for (const u of ledger.units.filter((x) => x.kind === "resource")) {

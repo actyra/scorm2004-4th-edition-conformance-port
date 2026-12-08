@@ -33,8 +33,8 @@
     {
       "name": "library units not marked",
       "file": "ledger/check.ts",
-      "from": "      library: \"joda-time-1.1\",\n",
-      "to": ""
+      "from": "      kind: \"java-class\",\n      library: \"joda-time-1.1\",\n",
+      "to": "      kind: \"java-class\",\n"
     },
     {
       "name": "library units not loaded",
@@ -47,6 +47,18 @@
       "file": "test/ledger.test.ts",
       "from": "u.kind === \"java-class\" && u.library === undefined);\n  assert.equal(java.length, 200);",
       "to": "u.kind === \"java-class\");\n  assert.equal(java.length, 200);"
+    },
+    {
+      "name": "zone data units not marked as library",
+      "file": "ledger/check.ts",
+      "from": "      kind: \"resource\",\n      library: \"joda-time-1.1\",\n",
+      "to": "      kind: \"resource\",\n"
+    },
+    {
+      "name": "zone data units not added",
+      "file": "ledger/check.ts",
+      "from": "  for (const [path, sha256] of Object.entries(slice.resources)) {",
+      "to": "  for (const [path, sha256] of Object.entries({})) {"
     }
   ],
   "equivalent": []
