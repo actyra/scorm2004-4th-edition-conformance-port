@@ -12,7 +12,8 @@
  *             instance counted separately, JDK supertypes' public/protected methods included) is
  *             `name$<letters>` in every class of the family; otherwise `name`. Letters: S String, I int,
  *             J long, D double, Z boolean, C char, B byte, F float, H short, O other object; a leading A
- *             per array dimension. Two lists that would get the same letters use simple class names for
+ *             per array dimension. Two lists whose simple names would still be the same use qualified names
+ *             (dots and $ as _). Two lists that would get the same letters use simple class names for
  *             their object parameters instead of O.
  *   Private   A private instance method whose name would collide with another class's instance method in
  *             the family (Java does not dispatch private methods; a prototype chain would) is
@@ -35,6 +36,7 @@ import type { ClassInfo, MemberInfo } from "./lib/classfile.ts";
 import { readZipSync } from "./lib/zip.ts";
 import { ADL_JARS, SUITE } from "../ledger/generate.ts";
 import { JODA_JAR } from "./joda-slice.ts";
+import { XERCES_JAR, loadXercesClasses } from "./xerces-slice.ts";
 import { PORT_ROOT } from "../ledger/check.ts";
 
 const ACC_PUBLIC = 0x0001;
@@ -64,10 +66,22 @@ for (const e of readZipSync(readFileSync(join(SUITE, "lib", JODA_JAR)), (n) => n
   if (adl.has(info.name)) throw new Error(`ts-names: ${info.name} found twice`);
   adl.set(info.name, info);
 }
+// Every class of xercesImpl.jar the slice analyses (docs/design/cp-xml.md section 2): all of them, not only
+// the slice's, for the reason given for Joda; the API types rt.jar also has are the JDK's, as in the slice.
+// ADL uses Xerces by composition only (ADLDOMParser holds a DOMParser), so no family joins the two.
+const xercesKept = loadXercesClasses();
+for (const e of readZipSync(readFileSync(join(SUITE, "lib", XERCES_JAR)), (n) => n.endsWith(".class"))) {
+  const info = parseClass(e.data);
+  if (!xercesKept.has(info.name)) continue;
+  if (adl.has(info.name)) throw new Error(`ts-names: ${info.name} found twice`);
+  adl.set(info.name, info);
+}
+const library = (n: string) => (n.startsWith("org.adl.") ? "adl" : n.startsWith("org.joda.") ? "joda" : "xerces");
 for (const c of adl.values()) {
-  if (!c.name.startsWith("org.adl.")) continue;
   for (const s of [c.superName, ...c.interfaces]) {
-    if (s !== null && s.startsWith("org.joda.")) throw new Error(`ts-names: ${c.name} extends or implements ${s}; ADL and Joda would share a family`);
+    if (s !== null && adl.has(s) && library(s) !== library(c.name)) {
+      throw new Error(`ts-names: ${c.name} extends or implements ${s}; ${library(c.name)} and ${library(s)} would share a family`);
+    }
   }
 }
 
@@ -150,18 +164,18 @@ function params(desc: string): string[] {
 
 const PRIM: Record<string, string> = { I: "I", J: "J", D: "D", Z: "Z", C: "C", B: "B", F: "F", S: "H" };
 
-function letter(p: string, simple: boolean): string {
+function letter(p: string, simple: boolean | "qualified"): string {
   let dims = 0;
   while (p[dims] === "[") dims++;
   const t = p.slice(dims);
   let l: string;
   if (t === "Ljava/lang/String;") l = "S";
-  else if (t.startsWith("L")) l = simple ? t.slice(t.lastIndexOf("/") + 1, -1).replace(/\$/g, "_") : "O";
+  else if (t.startsWith("L")) l = simple === "qualified" ? t.slice(1, -1).replace(/[/$]/g, "_") : simple ? t.slice(t.lastIndexOf("/") + 1, -1).replace(/\$/g, "_") : "O";
   else l = PRIM[t];
   return "A".repeat(dims) + l;
 }
 
-const suffixOf = (desc: string, simple = false): string => params(desc).map((p) => letter(p, simple)).join("");
+const suffixOf = (desc: string, simple: boolean | "qualified" = false): string => params(desc).map((p) => letter(p, simple)).join("");
 const paramKey = (desc: string): string => desc.slice(0, desc.indexOf(")") + 1);
 const simpleName = (cls: string): string => cls.slice(cls.lastIndexOf(".") + 1);
 const isStatic = (m: MemberInfo): boolean => (m.access & ACC_STATIC) !== 0;
@@ -199,9 +213,16 @@ for (const fam of families.values()) {
     const plain = [...set].map((p) => [p, suffixOf(p + "V")] as const);
     const counts = new Map<string, number>();
     plain.forEach(([, s]) => counts.set(s, (counts.get(s) ?? 0) + 1));
+    const simpleCounts = new Map<string, number>();
     for (const [p, s] of plain) {
       const chosen = counts.get(s)! > 1 ? suffixOf(p + "V", true) : s;
       letters.set(k + " " + p, chosen);
+      simpleCounts.set(chosen, (simpleCounts.get(chosen) ?? 0) + 1);
+    }
+    // Simple names can collide too: Xerces 2.1.0's draft DOM Level 3 types share simple names with JDK 8's
+    // (org.apache.xerces.dom3.UserDataHandler, org.w3c.dom.UserDataHandler). Those lists use qualified names.
+    for (const [p] of plain) {
+      if (simpleCounts.get(letters.get(k + " " + p)!)! > 1) letters.set(k + " " + p, suffixOf(p + "V", "qualified"));
     }
     const all = [...set].map((p) => letters.get(k + " " + p)!);
     if (new Set(all).size !== all.length) throw new Error(`overloads of ${k} in family of ${fam[0].name} still collide: ${all.join(", ")}`);

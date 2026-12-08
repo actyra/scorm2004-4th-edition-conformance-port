@@ -7,7 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tsName } from "../ledger/ts-names.ts";
@@ -52,4 +52,30 @@ test("translated members use the names from ledger/ts-names.json", () => {
   }
   assert.ok(checked > 0);
   assert.equal(problems.length, 0, problems.join("\n"));
+});
+
+/**
+ * Xerces's families (#94) are the first with JDK-declared overloads implemented in translated code: a SAX
+ * Attributes' getValue(int|String|String,String), a Reader's read(), read([C), read([CII), a DocumentBuilder's
+ * parse(...). scripts/ts-names.ts gives every JDK-declared list the bare name, so these collide, and the JDK
+ * shims already suffix such overloads (src/java/io.ts: read$B, read$BII). The naming of each is decided with
+ * the shim it implements, in the pull request that translates the family; until then no Xerces member with
+ * one of these names may carry a tag.
+ */
+const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", "parse", "read", "setCols", "setRows", "setSize", "setValue", "setWidth", "startElement"];
+
+test("the JDK-overload conflicts are the 16 Xerces ones, and none is translated yet", () => {
+  const table = JSON.parse(readFileSync(new URL("../ledger/ts-names.json", import.meta.url), "utf8")) as { conflicts: string[] };
+  assert.equal(table.conflicts.length, 16);
+  assert.deepEqual([...new Set(table.conflicts.map((c) => c.slice(0, c.indexOf(":"))))].sort(), XERCES_CONFLICT_NAMES);
+  for (const c of table.conflicts) assert.match(c, / in the family of org\.apache\.(xerces|html|xml)\./);
+  const tagged: string[] = [];
+  const apache = join(SRC, "apache");
+  for (const f of existsSync(apache) ? files(apache) : []) {
+    for (const line of readFileSync(f, "utf8").split(/\r?\n/)) {
+      const m = TAG.exec(line);
+      if (m && XERCES_CONFLICT_NAMES.includes(m[2].slice(0, m[2].search(/[(:]/)))) tagged.push(`${m[1]}#${m[2]}`);
+    }
+  }
+  assert.deepEqual(tagged, []);
 });
