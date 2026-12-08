@@ -30,6 +30,9 @@
  *   { clock: "<millis>" }   pins the clock from this step on (as a scenario's "clock" does); recorded as ret null
  *   { writeTo: "w", value: "<text>" }   write(text) then flush() on the OutputStreamWriter the ref holds, to show
  *        whether a writer a class was given is still open; recorded as ret null
+ *   { addTo: "l", value: "<text>" | {ref} }   add(value) on the java.util.List the ref holds, to put into a
+ *        list a class hands out what its own methods' parameter types would refuse (any other ref is a
+ *        harness error); recorded as the boolean add returns
  *   { text: "b" }   the current text of the StringBuffer the ref holds (any other ref is a harness error);
  *        recorded as the string
  *   { same: ["a", "b"] }   whether the two refs hold the same object (Java's ==), recorded as a boolean; a
@@ -272,6 +275,7 @@ function stepDescriptor(s, refs) {
   if (s.closeWriter !== undefined) return "V";
   if (s.clock !== undefined) return "V";
   if (s.writeTo !== undefined) return "V";
+  if (s.addTo !== undefined) return "Z";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
   if (s.double !== undefined) return "Ljava/lang/Object;";
@@ -428,6 +432,17 @@ function step(s, refs) {
     wt.flush();
     return null;
   }
+  if (s.addTo !== undefined) {
+    var lst = refs[s.addTo];
+    if (lst === null || typeof lst !== "object" || !(lst instanceof Java.type("java.util.List"))) {
+      throw new Error("addTo step: ref " + s.addTo + " is not a java.util.List");
+    }
+    var av;
+    if (typeof s.value === "string") av = new JString(s.value);
+    else if (s.value !== null && typeof s.value === "object" && s.value.ref !== undefined && s.value.ref in refs) av = refs[s.value.ref];
+    else throw new Error("addTo step: the value must be a string or a ref");
+    return lst["add(java.lang.Object)"](av);
+  }
   if (s.clock !== undefined) {
     pinClock(s.clock, "clock step");
     return null;
@@ -494,7 +509,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo].concat(s.same || []);
+  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);

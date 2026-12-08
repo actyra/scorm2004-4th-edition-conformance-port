@@ -26,7 +26,7 @@ export class Result {
   }
 
   // @port java:org.adl.testsuite.rte.lms.util.Result#<init>()V
-  private init$(): void {
+  protected init$(): void {
     // super(): java.lang.Object
     this.fields();
     this.mValue = "";
