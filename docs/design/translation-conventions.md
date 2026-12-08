@@ -367,7 +367,7 @@ two boxes by reference.
 `docs/design/java-profile-sites.md` together with the decision made for it.
 
 **Host inputs.** What the original read from the machine it ran on is the host's, given to the port at a
-JDK boundary, never guessed by it. Six so far:
+JDK boundary, never guessed by it. Nine so far:
 
 | Input | Boundary | Host hook | Test replay |
 |---|---|---|---|
@@ -377,6 +377,9 @@ JDK boundary, never guessed by it. Six so far:
 | Files and folders | `File` (exists, isDirectory, mkdir, list, getCanonicalPath), `FileOutputStream`, `FileInputStream`, `java.util.logging.FileHandler` | `setHostFileSystem` (src/java/io.ts): a path's attributes, making a folder, a folder's names in the host's order, the canonical path, and open (a handle or the reason Windows gives) for reading, writing or appending, read, write and close; making a file only when none is there (CREATE_NEW, FileHandler's lock) and deleting one; write and close may throw a Java IOException (a full disk) | test/lib/memory-fs.ts, answering as Windows (NTFS) did for the recorded path shapes; a scenario's `files` folder is `${FILES}` |
 | When a started thread runs | `Thread.start()` | `setHostSchedule` (src/java/threads.ts): the thread's work, to run later, never inside the call that started it | the replay runs everything scheduled after each step, as the oracle waits for the writers to park |
 | The time | `System.currentTimeMillis()` as `new Date()` reads it | `setHostClock` (src/java/Date.ts): milliseconds as a Java long, read once per `new Date()`; with none, `new Date()` refuses | the scenario's `clock`, or a `clock` step; none pinned, `new Date()` refuses |
+| What a person answered a message box, and leaving | `JOptionPane.showMessageDialog(Component, Object, String, int)`, `System.exit(int)` | `setHostMessageDialog` (src/java/swing.ts): the parent, String.valueOf(message), the title and the type, returning once shown; `setHostExit` (src/java/system.ts), which must not return; each refused without a host | the replay logs `["message", parent class, message, title, type]` and `["exit", status]` (the exit ends the step as `portoracle.Exit`), read with a `dialogCalls` step |
+| What a person chose in a save dialog | `JFileChooser.showSaveDialog(Component)` | `setHostSaveDialog` (src/java/swing.ts): the parent and the offered file's path in; approve (0) with the folder and a plain file name, cancel (1) or error (-1) out; applied as Swing's approve applies it | the replay logs `["save", parent class, offered path]` and answers from the scenario's `saveAnswer` steps |
+| The JRE's version, the service pack, the system look | `System.getProperty("java.version")`, `("sun.os.patch.level")`, `("swing.systemlaf")` | `setSystemProperty` (src/java/system.ts); unset reads null | the scenario's `props` (only these three keys) |
 | A log record's time | `System.currentTimeMillis()` in `LogRecord`'s constructor | the same clock, read when the record's time is first asked for (`LogRecord.getMillis`, which only SimpleFormatter calls): Java reads it when the record is made, which on the port's one thread is the same moment for any record a handler formats | none: the oracle leaves logging on the real clock (ClockAgent rewrites no java/util/logging class), so no recorded scenario formats a record's time; jdk-oracle case `logging` sets each record's millis |
 
 `CTSEnvironmentVariable` and `EnvironmentVariable` read an environment variable by running
@@ -545,7 +548,13 @@ of a deserialized map is not the writer's and differs between Java 6 and Java 8 
   section 4), so a browser build can keep logs in memory and a Node build can write them to disk. A call
   scenario with `"files": true` gets a folder of its own on the oracle (`${FILES}` in its arguments) and
   records, per step, the text each file gained, decoded from the original's UTF-16; the replay records the
-  in-memory files the same way.
+  in-memory files the same way. The oracle's folder is an absolute temporary folder; the replay's is
+  `C:\ReplayFiles` in the memory file system, absolute too, so `File` treats both alike (before #67 the
+  replay used `${FILES}` itself as a root, which `File` reads as a relative name: `getAbsolutePath` put it
+  under the working folder). Both sides put the folder in for `${FILES}` in the same places (a step's
+  arguments, `vector` elements, `set` values, `outputStreamWriter`'s path, `saveAnswer`'s folder; not
+  `addTo`, `hashtable`, `writeTo` or a double's answers) and write it back as `${FILES}` in every record,
+  also in its "/" spelling.
 
 ## 6. What "the same" means (equivalence tests)
 
@@ -568,8 +577,12 @@ JDK classes a scenario needs as arguments (`new java.util.Vector()`) are constru
 `new$()`, registered under the JDK name. A JDK constructor with arguments is supported only when its
 shim lists it in `static $jdkFactories` (descriptor to factory name): so far `new Locale(String, String)`
 (`JavaLocale.new$SS`), which the GJLocaleSymbols scenarios use to make two equal Locales that are
-different objects. The replay refuses every other JDK constructor rather than guess. The oracle needs no
-change for these: it constructs any class by reflection.
+different objects, and `new File(String)` (`JavaFile.new$S`). The replay refuses every other JDK
+constructor rather than guess. The oracle needs no change for these: it constructs any class by
+reflection. A call step on a JDK object works the same way: the replay calls only the methods its shim
+lists in `static $jdkMethods` (descriptor key to TypeScript name); so far `File.exists()` and
+`File.isDirectory()`, with which the log applet's scenarios check that a failed write left the file made
+(an empty file adds no text, so no file delta shows it).
 
 A scenario may list calls on the result of a step that can throw. When that step throws, its `as` ref is
 left unset, and a later step that names the ref (as target, field holder or argument) is not run on
@@ -655,6 +668,28 @@ answers null, leaving the last answer `getMember` gives as it was; added for SCO
 `endTest` evaluate `loadComplete()`, `step4()` and `showCheck()` on its page and drop the answer. Before it,
 both doubles threw UnsupportedOperationException for `eval`, and no recorded step reached it (every golden
 searched, 2026-12-08: the only UnsupportedOperationException texts are Joda's own).
+
+**Dialogs.** A real dialog waits on a person, so the oracle never shows one. Its agent (oracle/agent/
+ClockAgent.java) rewrites ADL's class files as for the clock: Methodrefs to `System.exit(I)V` and
+`JOptionPane.showMessageDialog(Component, Object, String, I)V` point at `portoracle.Dialogs`, which logs
+the call (exit then throws `portoracle.Exit`, recorded as that step's `thr`); and the class name
+`javax/swing/JFileChooser` becomes `portoracle/StubChooser`, a real JFileChooser whose `showSaveDialog`
+alone is replaced. A `dialogCalls` step (`{ dialogCalls: true }`) records the log since the last one as
+JSON text: `["message", parent class, message, title, type]`, `["exit", status]`, `["save", parent
+class, offered path]`. A `saveAnswer` step queues the next save dialog's answer: `[0, "${FILES}\\folder",
+"name"]` (approve; the folder must exist inside the scenario's own, or the chooser's default, the
+recording user's Documents folder, would reach the record; the name must be a plain file name, since with
+a folder in it, or empty, Java's `setSelectedFile` moves the current directory, which a person's approve
+does not), `[1]` (cancel) or `[-1]` (the dialog's error). A save dialog with no answer queued, an answer
+no dialog took, and an open or custom dialog (which no ADL code shows) are harness errors on both sides.
+The oracle runs headful: a headless Java 8 throws on `new JFrame()`, which MessageBox makes. The replay's
+doubles (test/lib/call-replay.ts) log the same entries and apply the same answers.
+
+**Pinned properties.** A scenario's `props` (`{ "java.version": "1.8.0_491", "sun.os.patch.level":
+"Service Pack 3", "swing.systemlaf": "..." }`, a value null to unset) sets those System properties for
+the scenario on both sides and restores them after; any other key is a harness error. It keeps the
+recording machine's JRE, service pack and look out of the goldens (SupportVerifier reports the first two;
+`UIManager.getSystemLookAndFeelClassName` reads the third first).
 
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the

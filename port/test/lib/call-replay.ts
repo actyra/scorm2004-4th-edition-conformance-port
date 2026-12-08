@@ -29,7 +29,7 @@ import { Level, LogRecord, Logger, forgetFileHandlerLocks } from "../../src/java
 const ADL_LOGGERS = ["org.adl.util.debug.testsuite", "org.adl.util.debug.sequencer", "org.adl.util.debug.samplerte", "org.adl.util.debug.validator", "org.adl.util.debug.datamodel", "org.adl.util.debug.misc"];
 import { JavaAttributes } from "../../src/java/sax.ts";
 import { JavaComponent } from "../../src/java/applet.ts";
-import { setHostMessageDialog } from "../../src/java/swing.ts";
+import { setHostMessageDialog, setHostSaveDialog, type SaveDialogAnswer } from "../../src/java/swing.ts";
 import { setHostExit } from "../../src/java/system.ts";
 import { setHostWindows } from "../../src/java/JSObject.ts";
 import type { JSObject } from "../../src/java/JSObject.ts";
@@ -102,6 +102,8 @@ export interface Step {
   calls?: string;
   /** The message dialogs and exits since the last dialogCalls step, as JSON text (oracle/call-oracle.js header). */
   dialogCalls?: true;
+  /** The answer to the next save dialog: [0, folder, name], [1] or [-1] (oracle/call-oracle.js header). */
+  saveAnswer?: unknown[];
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -219,7 +221,10 @@ class ReplayExit extends Error {
 let dialogLog: unknown[][] = [];
 
 /** The properties a scenario's props may pin (call-oracle.js PINNABLE_PROPS). */
-const PINNABLE_PROPS = ["java.version", "sun.os.patch.level"];
+const PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf"];
+
+/** The save answers saveAnswer steps queued, oldest first (oracle/stubs/portoracle/Dialogs.java). */
+let saveAnswers: SaveDialogAnswer[] = [];
 
 /** Every applet a new step made with "as", by that name (call-oracle.js MADE_COMPONENTS). */
 const madeComponents = new WeakMap<object, string>();
@@ -286,7 +291,14 @@ function cls(name: string): Record<string, unknown> {
 /** The function for a method key on a Java class (resolving inherited members), bound to its receiver. */
 function method(javaClass: string, key: string, receiver: Record<string, unknown>): (...a: unknown[]) => unknown {
   const unit = declaringUnit(ledger, javaClass, key);
-  if (unit === null) throw new Error(`replay: ${javaClass} has no ADL member ${key}`);
+  if (unit === null) {
+    // A JDK shim class (no ledger unit) answers only the methods its $jdkMethods lists (descriptor key to
+    // TypeScript name), as its $jdkFactories lists its constructors.
+    const jdk = ((receiver.constructor as unknown as Record<string, unknown>).$jdkMethods ?? {}) as Record<string, string>;
+    const f = Object.prototype.hasOwnProperty.call(jdk, key) ? receiver[jdk[key]] : undefined;
+    if (typeof f === "function") return (f as (...a: unknown[]) => unknown).bind(receiver);
+    throw new Error(`replay: ${javaClass} has no ADL member ${key}`);
+  }
   const name = tsName(unit.id, key);
   const f = receiver[name];
   if (typeof f !== "function") throw new Error(`replay: ${javaClass} member ${key} should be TypeScript ${name}, which is missing`);
@@ -329,8 +341,11 @@ export function replay(scenario: Scenario): StepRecord[] {
     for (const wake of woken) wake();
     drain();
   };
-  const fs = scenario.files === true ? new MemoryFileSystem([FILES]) : null;
+  const fs = scenario.files === true ? new MemoryFileSystem([FILES_AT]) : null;
   setHostFileSystem(fs);
+  filesAt = fs === null ? null : FILES_AT;
+  // The working folder, for File.getAbsolutePath of a relative path (no recorded step has one).
+  setSystemProperty("user.dir", fs === null ? null : CWD);
   const seen = new Map<string, string>();
   const seenDirs = new Set<string>();
   if (scenario.seed !== undefined) {
@@ -373,6 +388,15 @@ export function replay(scenario: Scenario): StepRecord[] {
       dialogLog.push(["exit", status]);
       throw new ReplayExit();
     });
+    // As the oracle's StubChooser: each save dialog logged with its parent and the offered file, then answered
+    // from the queue; a dialog with none queued is a harness error, as there.
+    saveAnswers = [];
+    setHostSaveDialog((parent, selectedFile) => {
+      dialogLog.push(["save", parent === null ? null : (javaClassOf(parent) ?? null), selectedFile]);
+      const answer = saveAnswers.shift();
+      if (answer === undefined) throw new Error(`replay: ${scenario.name}: a save dialog with no answer queued (saveAnswer)`);
+      return answer;
+    });
     // The host clock, as the oracle pins its JVM's (oracle/agent/ClockAgent.java). The oracle refuses a scenario
     // that reads the clock unpinned, so here a read without one is a harness error too.
     setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));
@@ -409,6 +433,9 @@ export function replay(scenario: Scenario): StepRecord[] {
       }
       return names.some((n) => n !== undefined && unset.has(n));
     };
+    // As the oracle's put (step arguments, vector elements, set values): "${FILES}" in a string is the
+    // scenario's folder. addTo and hashtable build their strings directly there, so they do not substitute.
+    const put = (a: unknown): unknown => arg(typeof a === "string" ? withFiles(a) : a);
     const arg = (a: unknown): unknown => {
       if (a === null || typeof a !== "object" || !("ref" in (a as object))) return a;
       const name = (a as { ref: string }).ref;
@@ -416,7 +443,7 @@ export function replay(scenario: Scenario): StepRecord[] {
       if (!Object.prototype.hasOwnProperty.call(refs, name)) throw new Error(`replay: unknown ref ${name}`);
       return refs[name];
     };
-    return scenario.steps.map((s) => {
+    const records = scenario.steps.map((s) => {
       out = "";
       jul = {};
       const rec: StepRecord = {};
@@ -428,7 +455,7 @@ export function replay(scenario: Scenario): StepRecord[] {
         let v: unknown;
         let retDesc = "L";
         const pds = s.desc !== undefined ? paramDescriptors(s.desc) : [];
-        const args = (s.args ?? []).map((a, i) => arg(convertArg(a, pds[i])));
+        const args = (s.args ?? []).map((a, i) => put(convertArg(a, pds[i])));
         if (s.new !== undefined) {
           const c = cls(s.new);
           // An ADL class's factory name comes from the table. A JDK shim class (no ledger unit) is
@@ -443,6 +470,23 @@ export function replay(scenario: Scenario): StepRecord[] {
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
           // As the oracle does: a component a new step made is recorded by the ref name it was made as.
           if (v instanceof JavaComponent && s.as !== undefined) madeComponents.set(v, s.as);
+        } else if (s.saveAnswer !== undefined) {
+          // As the oracle does: the answer queued for the next save dialog, its folder inside the scenario's own.
+          const sa = s.saveAnswer;
+          if (!Array.isArray(sa) || ![0, 1, -1].includes(sa[0] as number)) throw new Error("replay: saveAnswer step: [0, folder, name], [1] or [-1]");
+          if (sa[0] !== 0) {
+            if (sa.length !== 1) throw new Error("replay: saveAnswer step: a cancel or error answer has no folder or name");
+            saveAnswers.push({ option: sa[0] as number });
+          } else {
+            if (sa.length !== 3 || typeof sa[1] !== "string" || typeof sa[2] !== "string") throw new Error("replay: saveAnswer step: an approve is [0, folder, name]");
+            if (/[\\/:]/.test(sa[2]) || sa[2] === "" || sa[2] === "." || sa[2] === "..") throw new Error("replay: saveAnswer step: the name must be a plain file name");
+            if (!sa[1].startsWith("${FILES}")) throw new Error("replay: saveAnswer step: the folder must be inside the scenario's own (${FILES})");
+            const folder = withFiles(sa[1]);
+            if (fs === null || fs.attributes(folder) !== "directory") throw new Error(`replay: saveAnswer step: folder ${sa[1]} does not exist (seed it)`);
+            saveAnswers.push({ option: 0, directory: folder, name: sa[2] });
+          }
+          v = null;
+          retDesc = "V";
         } else if (s.dialogCalls !== undefined) {
           // As the oracle does: the dialog stub's log as JSON text, emptied.
           if (s.dialogCalls !== true) throw new Error("replay: dialogCalls step: dialogCalls must be true");
@@ -461,7 +505,7 @@ export function replay(scenario: Scenario): StepRecord[] {
         } else if (s.vector !== undefined) {
           // A java.util.Vector holding the given values; recorded by its size, as the oracle does.
           const vec = JavaVector.new$();
-          for (const x of s.vector) vec.add(arg(x));
+          for (const x of s.vector) vec.add(put(x));
           if (s.as !== undefined) refs[s.as] = vec;
           return { ret: { vector: vec.size() } };
         } else if (s.stringBuffer !== undefined) {
@@ -474,7 +518,7 @@ export function replay(scenario: Scenario): StepRecord[] {
         } else if (s.outputStreamWriter !== undefined) {
           // As the oracle does: a UTF-16 writer on a new file; recorded as {"outputStreamWriter": true}.
           if (typeof s.outputStreamWriter !== "string") throw new Error("replay: outputStreamWriter step: the path must be a string");
-          const w = JavaOutputStreamWriter.new$OS(JavaFileOutputStream.new$S(s.outputStreamWriter), "UTF-16");
+          const w = JavaOutputStreamWriter.new$OS(JavaFileOutputStream.new$S(withFiles(s.outputStreamWriter)), "UTF-16");
           if (s.as !== undefined) refs[s.as] = w;
           v = undefined;
           rec.ret = { outputStreamWriter: true };
@@ -633,7 +677,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (owner === null) throw new Error(`replay: no field ${s.field} on ${javaClass} or its superclasses`);
           if (s.set !== undefined) {
             // An assignment, as ADL code assigns public fields directly; recorded as ret null.
-            holder[tsName(owner.id, owner.key)] = arg(s.value);
+            holder[tsName(owner.id, owner.key)] = put(s.value);
             retDesc = "V";
             v = null;
           } else {
@@ -674,9 +718,13 @@ export function replay(scenario: Scenario): StepRecord[] {
         if (Object.keys(files).length > 0) rec.files = files;
         const dirs = dirDeltas(fs, seenDirs);
         if (dirs.length > 0) rec.dirs = dirs;
+        return unFiles(rec) as StepRecord;
       }
       return rec;
     });
+    // As the oracle at a scenario's end: an answer queued that no dialog took is a harness error.
+    if (saveAnswers.length > 0) throw new Error(`replay: ${scenario.name}: ${saveAnswers.length} save answer(s) queued that no dialog took`);
+    return records;
   } finally {
     // As the oracle after a readsLogConfig scenario: the property set again, then LogManager.reset().
     if (scenario.readsLogConfig === true) {
@@ -707,7 +755,7 @@ function walkOrder(rels: string[]): string[] {
 
 /** The oracle's harness dirDeltas(): the folders under ${FILES} not seen before, relative with "/". */
 function dirDeltas(fs: MemoryFileSystem, seen: Set<string>): string[] {
-  const prefix = FILES + "\\";
+  const prefix = FILES_AT + "\\";
   const out: string[] = [];
   for (const r of walkOrder(fs.dirs.filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length)))) {
     const rel = r.replace(/\\/g, "/");
@@ -728,9 +776,9 @@ function seedFiles(fs: MemoryFileSystem, seed: Record<string, string | null>, na
     if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(`replay: ${name}: seed ${rel}: a relative path with / between plain names`);
     const names = rel.replace(/\/$/, "").split("/");
     const dirs = folder ? names : names.slice(0, -1);
-    for (let i = 1; i <= dirs.length; i++) fs.createDirectory([FILES, ...dirs.slice(0, i)].join("\\"));
+    for (let i = 1; i <= dirs.length; i++) fs.createDirectory([FILES_AT, ...dirs.slice(0, i)].join("\\"));
     if (!folder) {
-      const opened = fs.openForWrite([FILES, ...names].join("\\"));
+      const opened = fs.openForWrite([FILES_AT, ...names].join("\\"));
       if (!("handle" in opened)) throw new Error(`replay: ${name}: seed ${rel}: ${opened.reason}`);
       fs.write(opened.handle, Uint8Array.from(v as string, (c) => c.charCodeAt(0)));
       fs.close(opened.handle);
@@ -745,8 +793,37 @@ function pinnedClock(ms: string): () => bigint {
   return () => t;
 }
 
-/** The folder a "files": true scenario writes in, as the replay names it (the oracle writes its own back as this). */
+/** The name scenarios and goldens give a "files": true scenario's folder (call-oracle.js header). */
 const FILES = "${FILES}";
+
+/**
+ * That folder in the memory file system: an absolute path, as the oracle's own folder is (a temporary folder
+ * on the recording machine), so File sees an absolute path where the oracle's JVM did (getAbsolutePath of it
+ * is itself). Substituted for "${FILES}" where the oracle substitutes (withFiles) and written back where the
+ * oracle writes its folder back (unFiles), in both spellings.
+ */
+const FILES_AT = "C:\\ReplayFiles";
+
+/** The memory file system's working folder (test/lib/memory-fs.ts), the replay's user.dir in a files scenario. */
+const CWD = "${CWD}";
+
+/** The current scenario's folder in the memory file system, or null when it has none. */
+let filesAt: string | null = null;
+
+/** As the oracle's withFiles: s with "${FILES}" replaced by the scenario's folder. */
+function withFiles(s: string): string {
+  if (!s.includes(FILES)) return s;
+  if (filesAt === null) throw new Error("replay: ${FILES} in a scenario without files: true");
+  return s.split(FILES).join(filesAt);
+}
+
+/** As the oracle's unFiles: a record with the scenario's folder written back as "${FILES}", also with "/". */
+function unFiles(v: unknown): unknown {
+  if (typeof v === "string") return v.split(FILES_AT).join(FILES).split(FILES_AT.replace(/\\/g, "/")).join(FILES);
+  if (Array.isArray(v)) return v.map(unFiles);
+  if (v !== null && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [unFiles(k), unFiles(x)]));
+  return v;
+}
 
 /**
  * The oracle's harness fileDeltas() over the in-memory files: for each file under ${FILES} whose text changed
@@ -755,7 +832,7 @@ const FILES = "${FILES}";
  * in the order Files.walk lists them on NTFS (each folder's entries by name, case ignored, depth first).
  */
 function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<string, string> {
-  const prefix = FILES + "\\";
+  const prefix = FILES_AT + "\\";
   const rels = walkOrder([...fs.files.keys()].filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length)));
   const out: Record<string, string> = {};
   for (const r of rels) {

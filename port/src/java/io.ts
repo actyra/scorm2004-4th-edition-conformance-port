@@ -13,6 +13,7 @@
  * method, over any JavaInputStream; jdk-oracle case "dataInput" holds it to the JVM's, byte sequences
  * that end early (EOFException) and malformed modified UTF-8 (UTFDataFormatException) included.
  */
+import { registerClass } from "./classes.ts";
 import { JavaException, caught, throwJava } from "./runtime.ts";
 import { System } from "./system.ts";
 
@@ -27,11 +28,20 @@ const isLetter = (c: string): boolean => (c >= "a" && c <= "z") || (c >= "A" && 
  * "z:\", "\", "\\") when there is no "\" past it. jdk-oracle case "fileName" holds both to the JVM's.
  */
 export class JavaFile {
+  static readonly $javaName: string = "java.io.File";
   static readonly separator: string = "\\";
   /** File.separatorChar, a char: carried as its one-character string, as the port carries chars. */
   static readonly separatorChar: string = "\\";
   private readonly path: string;
   private readonly prefixLength: number;
+
+  /** The replay's constructor table (a scenario checks a file ADL's code left: replay log-applet). */
+  static readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/lang/String;)V": "new$S" };
+  /** The replay's method table, the same way: the methods a step may call on a File. */
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "exists()Z": "exists", "isDirectory()Z": "isDirectory" };
+  static new$S(pathname: string | null): JavaFile {
+    return new JavaFile(pathname);
+  }
 
   /** new File(String): null throws NullPointerException. */
   constructor(pathname: string | null) {
@@ -197,6 +207,15 @@ export class JavaFile {
     const index = this.path.lastIndexOf("\\");
     if (index < this.prefixLength) return this.path.substring(this.prefixLength);
     return this.path.substring(index + 1);
+  }
+
+  /**
+   * isAbsolute(): WinNTFileSystem.isAbsolute, a UNC path (prefix 2 starting "\\") or a drive-absolute one
+   * (prefix 3): the paths getAbsolutePath returns unchanged (jdk-oracle case fileAbsolute). No ADL class calls
+   * it; JFileChooser.setSelectedFile does (src/java/swing.ts).
+   */
+  isAbsolute(): boolean {
+    return (this.prefixLength === 2 && this.path.charAt(0) === "\\") || this.prefixLength === 3;
   }
 
   /**
@@ -816,3 +835,5 @@ export interface JavaWriter {
   write$I(c: number): void;
   write$S(s: string | null): void;
 }
+
+registerClass(JavaFile);
