@@ -527,7 +527,16 @@ of a deserialized map is not the writer's and differs between Java 6 and Java 8 
   loop body is translated as written. `Thread.sleep(ms)` in a started thread is
   `sleepCurrentJavaThread(ms, resume)` (src/java/threads.ts): the task ends there, and the host's sleep
   (`setHostSleep`) is handed the time and a wake, which schedules `resume` as that thread, once. A browser
-  can wake it after that many milliseconds; test/threads-sleep.test.ts checks the contract.
+  can wake it after that many milliseconds; test/threads-sleep.test.ts checks the contract. In the call
+  scenarios (oracle/scenarios/scorte-tester.ts) the Timer makes exactly one pass of its loop after each
+  step: the oracle holds the tester's monitor until the Timer is blocked on it in `getLMSInitFlag`, then
+  lets it run until it sleeps or ends (oracle/call-oracle.js header), and the replay wakes each sleeping
+  thread once after the step's work is drained (test/lib/call-replay.ts). A pass that changes nothing
+  records nothing, and a pass that records something ends the thread, so the Timer's own one-second
+  sleeps in the oracle cannot add records.
+- A step's `jul` records are kept per thread, and the threads are written in name order on both sides:
+  which thread logs first within a step is a race once more than one runs, and records of different
+  threads carry no order against each other.
 - `JSObject.getWindow(applet).call(name, args)` / `.eval(s)` becomes the page object the host provides
   for that applet (`host.window(appletName)`). `AccessController.doPrivileged` runs its action
   directly; the `@port-host` tag records the swap.

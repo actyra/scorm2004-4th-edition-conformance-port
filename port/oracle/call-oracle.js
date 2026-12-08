@@ -145,6 +145,16 @@
  * one translation per class name and ignores it.
  * A scenario with "threads": true is captured with the full capture() (waits for ADL writer threads);
  * otherwise captureLight(), which is much faster and refuses to run if an ADL thread is alive.
+ * SCORTETester's "Timer" thread (started by validateSCO, a plain Thread whose target is the tester) is let
+ * make exactly one pass of its loop after each step, before the capture (timerPass below): the harness holds
+ * the tester's monitor, waits until the Timer is blocked on it in getLMSInitFlag (the loop body's first call,
+ * synchronized on the tester) or has ended, releases it, and waits until the Timer sleeps again or ends. So
+ * the pass that sees a step's effects (Initialize, a clock step past the time-out) is recorded with that step,
+ * whatever the Timer's own one-second sleeps did meanwhile; a pass that changes nothing records nothing. The
+ * replay wakes each sleeping thread once after each step (test/lib/call-replay.ts). A second Timer alive at
+ * once is a harness error: both are named "Timer", so their records could not be told apart. At the
+ * scenario's end, before the clock is cleared, a live Timer is ended by setting its tester's mTestComplete
+ * (its loop's test), so it never reads an unpinned clock; it records nothing on the way out.
  */
 load(__DIR__ + "jjs/harness.js");
 
@@ -193,6 +203,79 @@ function paramTypes(desc) {
 
 var Box = Java.type("portoracle.Box");
 var Clock = Java.type("portoracle.Clock");
+
+// ---------------------------------------------------------------- SCORTETester's Timer thread (header)
+var JThread = Java.type("java.lang.Thread");
+var ThreadState = Java.type("java.lang.Thread.State");
+var ThreadMX = Java.type("java.lang.management.ManagementFactory").getThreadMXBean();
+var threadTarget = (function () {
+  var f = JThread.class.getDeclaredField("target");
+  f.setAccessible(true);
+  return f;
+})();
+var TESTER = "org.adl.testsuite.rte.sco.SCORTETester";
+/**
+ * The live Timer threads whose target is a SCORTETester of any loader, each with that tester: read once here,
+ * since Thread.exit() clears the target when the thread ends.
+ */
+function liveTimers() {
+  var out = [];
+  var it = JThread.getAllStackTraces().keySet().iterator();
+  while (it.hasNext()) {
+    var t = it.next();
+    if (String(t.getName()) !== "Timer" || !t.isAlive()) continue;
+    var target = threadTarget.get(t);
+    if (target !== null && String(target.getClass().getName()) === TESTER) out.push({ thread: t, tester: target });
+  }
+  return out;
+}
+/** Waits up to limitMs for t to reach one of states (names), or for test(t); a harness error past it. */
+function awaitThread(t, what, limitMs, ok) {
+  var end = System.currentTimeMillis() + limitMs;
+  for (;;) {
+    if (ok(t)) return;
+    if (System.currentTimeMillis() > end) throw new Error("Timer thread: not " + what + " within " + limitMs + " ms (state " + t.getState() + ")");
+    JThread.sleep(1);
+  }
+}
+function ended(t) {
+  return t.getState() === ThreadState.TERMINATED;
+}
+/** Blocked on the monitor this (main) thread holds: the tester's, in getLMSInitFlag. */
+function blockedOnUs(t) {
+  if (t.getState() !== ThreadState.BLOCKED) return false;
+  var info = ThreadMX.getThreadInfo(t.getId());
+  return info !== null && info.getLockOwnerId() === JThread.currentThread().getId();
+}
+function asleep(t) {
+  var st = t.getState();
+  if (st !== ThreadState.TIMED_WAITING) return false;
+  var trace = t.getStackTrace();
+  return trace.length > 0 && String(trace[0].getClassName()) === "java.lang.Thread" && String(trace[0].getMethodName()) === "sleep";
+}
+/** One pass of the live Timer's loop, started after the step (header). */
+function timerPass() {
+  var timers = liveTimers();
+  if (timers.length > 1) throw new Error("two SCORTETester Timer threads are alive: their records could not be told apart (header)");
+  if (timers.length === 0) return;
+  var t = timers[0].thread;
+  var tester = timers[0].tester;
+  Java.synchronized(function () {
+    awaitThread(t, "blocked in getLMSInitFlag", 3000, function (x) { return ended(x) || blockedOnUs(x); });
+  }, tester)();
+  awaitThread(t, "asleep", 3000, function (x) { return ended(x) || asleep(x); });
+}
+/** Ends every live Timer through its loop's test (header), before the scenario's clock is cleared. */
+function endTimers() {
+  liveTimers().forEach(function (timer) {
+    var t = timer.thread;
+    var tester = timer.tester;
+    var done = tester.getClass().getDeclaredField("mTestComplete");
+    done.setAccessible(true);
+    Java.synchronized(function () { done.setBoolean(tester, true); }, tester)();
+    awaitThread(t, "ended", 3000, ended);
+  });
+}
 
 /**
  * Stores scenario value v into the Java Object[] a at i, boxed for the parameter type (portoracle.Box:
@@ -280,9 +363,21 @@ function withFiles(s) {
   return s.split("${FILES}").join(filesDir);
 }
 /** A record with the scenario's folder written back as "${FILES}". */
+/**
+ * A step's jul records, the threads in name order. Records of different threads are not ordered against each
+ * other, and which thread logs first in a step is a race (two writer threads and the Timer), so the order the
+ * capture met the threads in would differ between runs. test/lib/call-replay.ts orders them the same way.
+ */
+function byThreadName(jul) {
+  var o = {};
+  Object.keys(jul).sort().forEach(function (k) { o[k] = jul[k]; });
+  return o;
+}
+
 function unFiles(v) {
   if (filesDir === null) return v;
-  if (typeof v === "string") return v.split(filesDir).join("${FILES}");
+  // The folder also as a file: URL writes it, with "/" for "\" (HTMLMessageFormatter's detailed-log link).
+  if (typeof v === "string") return v.split(filesDir).join("${FILES}").split(filesDir.replace(/\\/g, "/")).join("${FILES}");
   if (Array.isArray(v)) return v.map(unFiles);
   if (v !== null && typeof v === "object") {
     var o = {};
@@ -729,6 +824,8 @@ var knownZones = {};
 Java.from(TimeZone.getAvailableIDs()).forEach(function (id) { knownZones[String(id)] = true; });
 
 var out = { generator: "call-oracle.js", jvm: String(System.getProperty("java.version")), scenarios: [] };
+// A harness error ends the JVM at once: a writer thread left waiting would otherwise keep it alive.
+try {
 for (var i = 0; i < scenarios.length; i++) {
   var sc = scenarios[i];
   if (sc.userTimezone !== undefined && sc.zone === undefined) throw new Error(sc.name + ": userTimezone needs a zone");
@@ -799,13 +896,15 @@ for (var i = 0; i < scenarios.length; i++) {
       rec.thr = String(t.toString());
       if (s.as !== undefined) unset[s.as] = true;
     }
+    timerPass();
     var ch = cap();
-    if (Object.keys(ch.jul).length > 0) rec.jul = ch.jul;
+    if (Object.keys(ch.jul).length > 0) rec.jul = byThreadName(ch.jul);
     if (ch.out !== "") rec.out = ch.out;
     if (Object.keys(ch.files).length > 0) rec.files = ch.files;
     if (ch.dirs.length > 0) rec.dirs = ch.dirs;
     results.push(rec);
   }
+  endTimers();
   System.clearProperty(Clock.PROPERTY);
   if (Clock.unpinnedReads() !== unpinnedBefore) throw new Error(sc.name + ": reads the clock while nothing pins it (give the scenario a clock)");
   out.scenarios.push({ name: sc.name, results: unFiles(results) });
@@ -822,6 +921,11 @@ for (var i = 0; i < scenarios.length; i++) {
     System.setProperty("user.timezone", pinnedZoneProperty);
     TimeZone.setDefault(pinnedZone);
   }
+}
+} catch (e) {
+  System.err.println("call-oracle: " + (i < scenarios.length ? scenarios[i].name + ": " : "") + e + (e && e.stack ? "\n" + e.stack : ""));
+  if (e instanceof Java.type("java.lang.Throwable")) e.printStackTrace();
+  System.exit(1);
 }
 H.writeJson(args[2], out);
 H.log("call-oracle: " + out.scenarios.length + " scenarios");
