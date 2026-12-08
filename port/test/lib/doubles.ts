@@ -138,7 +138,8 @@ const isText = (v: unknown): v is Text => v === null || typeof v === "string";
  * jsobject: a netscape.javascript.JSObject that answers from the step's table, as the oracle's does
  * (call-oracle.js jsObjectDouble): call(method, args) copies args, logs ["call", method, args] and takes the
  * answer listed for the method and those args, or the step's otherwise; getMember(name) logs ["get", name]
- * and returns the last answer. Every other method throws UnsupportedOperationException, as the adapter's.
+ * and returns the last answer; eval(s) logs ["eval", s] and answers null. Every other method throws
+ * UnsupportedOperationException, as the adapter's.
  */
 class JSObjectDouble extends JSObject {
   readonly log: unknown[] = [];
@@ -162,10 +163,12 @@ class JSObjectDouble extends JSObject {
     this.log.push(["get", name]);
     return this.last;
   }
-  // JSObject.eval, the abstract page method, not the global eval: it evaluates nothing and throws, as the
-  // oracle's adapter does for any method the double does not list.
-  override eval(): unknown {
-    return adapterUnsupported();
+  // JSObject.eval, the abstract page method, not the global eval: it evaluates nothing, logs ["eval", s] and
+  // answers null, as the oracle's double does (oracle/call-oracle.js jsObjectDouble); getMember's last answer
+  // is left as it was.
+  override eval(s: string | null): unknown {
+    this.log.push(["eval", s]);
+    return null;
   }
   override setMember(): void {
     adapterUnsupported();

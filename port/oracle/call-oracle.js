@@ -90,7 +90,7 @@
  *        page's answer the value listed for that method and those args, or otherwise, and getMember gives the
  *        last answer back. Args and values are strings or null.
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
- *        JSON text: ["call", method, [args]] (args copied when called) and ["get", name].
+ *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
@@ -576,6 +576,12 @@ function jsObjectDouble(s) {
     getMember: function (name) {
       state.log.push(["get", text(name)]);
       return state.last === null ? null : new JString(state.last);
+    },
+    // SCORTEDriver's eval("loadComplete()"), eval("step4()"), eval("showCheck()"): logged, answered null; the
+    // last answer getMember gives is left as it was.
+    eval: function (s) {
+      state.log.push(["eval", text(s)]);
+      return null;
     },
   });
   return { made: made, state: state };

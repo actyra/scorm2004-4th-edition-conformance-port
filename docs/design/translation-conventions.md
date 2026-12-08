@@ -650,6 +650,12 @@ page host yet, so `getWindow` refuses outside the replay. It is how SummaryLogWr
 page: an Applet registered in AppletList as "logInterface", a window step, and a `calls` step to read the
 `writeLogEntry` calls back.
 
+The jsobject double's `eval(s)` logs `["eval", s]` (read with a `calls` step, like `call` and `get`) and
+answers null, leaving the last answer `getMember` gives as it was; added for SCORTEDriver, whose `start` and
+`endTest` evaluate `loadComplete()`, `step4()` and `showCheck()` on its page and drop the answer. Before it,
+both doubles threw UnsupportedOperationException for `eval`, and no recorded step reached it (every golden
+searched, 2026-12-08: the only UnsupportedOperationException texts are Joda's own).
+
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the
 element by its runtime type, as a returned `Object` would be, and can name it for later calls
@@ -744,7 +750,15 @@ Four gates stand behind every translated class, and a class is not done until al
 2. **Coverage.** `npm run check` requires 100% line, branch and function coverage of `src/org`. A
    branch that is dead *in the original* (for instance a null test after a dereference that already
    threw) is exempted where it stands, with `/* node:coverage ignore next */` and a comment giving the
-   reason. Anything else uncovered means the scenarios are missing inputs.
+   reason. Anything else uncovered means the scenarios are missing inputs. The one other kind is a branch
+   live in the original only through a second thread, which the port's single thread cannot be: marked
+   `// Unreachable in the port: <reason>` and allowed only at the sites `test/exemptions.test.ts` lists
+   (`UNREACHABLE`). Its first site (2026-12-08) is `SCORTEDriver.start()`'s spin
+   `while (!AppletList.hasApplet("logInterface")) {}`: in the original it waits, with no sleep, for the log
+   window's `LogManagerInterfaceApplet` (Log.htm) to register on its own thread; in the port it would never
+   end. So the page host, when it is written, must register "logInterface" before it calls the driver's
+   `start()`, which is one order the original could also run in. `ContentPackageDriver` has the same spin
+   and will be listed the same way.
 3. **Discrimination.** `npm run plant -- <test> oracle/plants/<group>.json` plants defects one at a time
    (each aimed at a JDK edge the class goes through) and requires the test to fail on each. Read the
    reported first mismatch: it must be the planted defect, not an incidental break. A mutant that cannot
