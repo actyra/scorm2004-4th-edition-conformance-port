@@ -1,0 +1,123 @@
+/**
+ * D2's oracle (docs/design/page-host.md): ADL's page JavaScript and its translation (port/src/pages/) run over
+ * the same page double, and what each does to the page must be equal.
+ *
+ * A double is a window: a plain object holding the page's objects (navigator, document, elements, alert, ...),
+ * each behind a recording proxy. Every property read and write on a page object, and every call of a page
+ * function, is written to the log in order, with the values shown by showValue. The original runs in a
+ * node:vm context made from that object, so its top-level declarations land on it as a browser's land on
+ * window; the translation's install() writes the same names onto another double built from the same page.
+ *
+ * What is compared (test/page-scripts.test.ts), for each step a scenario takes:
+ *  - the log of page reads, writes and calls;
+ *  - the step's return value, or the name of the error it threw;
+ *  - the script globals afterwards: every name the scripts put on the window, sorted, with its value.
+ *
+ * Reads and writes of the script globals are not logged one by one: V8 reports a declaration as a set, a
+ * descriptor lookup and a define, in an order that is the engine's and not ADL's. The snapshot after each step
+ * shows their effect instead.
+ */
+import vm from "node:vm";
+
+/** Shows a value in the log: primitives by type and value, page objects by name, others by kind. */
+type Shower = (v: unknown) => string;
+
+/** One page: its objects by window name. A function is a page function (alert); an object a page object. */
+export type PageSpec = Record<string, unknown>;
+
+export class PageDouble {
+  readonly log: string[] = [];
+  /** The window: the page's objects behind recorders, then whatever the scripts put on it. */
+  readonly window: Record<string, unknown> = {};
+  private readonly pageNames: Set<string>;
+  private readonly proxies = new WeakMap<object, object>();
+  private readonly names = new WeakMap<object, string>();
+  /** The window, and in node:vm the context's global proxy, which a script reaches as `window` or `this`. */
+  private readonly windows = new Set<unknown>();
+
+  constructor(page: PageSpec) {
+    for (const [k, v] of Object.entries(page)) this.window[k] = this.wrap(k, v);
+    // window.window is the window, as in a browser; it is left out of the snapshot.
+    this.window.window = this.window;
+    this.windows.add(this.window);
+    this.pageNames = new Set(Object.keys(this.window));
+  }
+
+  /** A value as the log shows it. */
+  readonly show: Shower = (v) => {
+    if (v === null) return "null";
+    if (typeof v === "string") return JSON.stringify(v);
+    if (typeof v === "number" || typeof v === "boolean" || typeof v === "undefined") return `${typeof v}:${String(v)}`;
+    if (typeof v === "object" || typeof v === "function") {
+      if (this.windows.has(v)) return "<window>";
+      const name = this.names.get(v);
+      if (name !== undefined) return `<${name}>`;
+      return typeof v === "function" ? "function" : Array.isArray(v) ? `array[${v.map((x) => this.show(x)).join(", ")}]` : "object";
+    }
+    return typeof v;
+  };
+
+  /** The recorder of a page object or function, made once per object, named by where it was first reached. */
+  wrap<T>(name: string, v: T): T {
+    if ((typeof v !== "object" && typeof v !== "function") || v === null) return v;
+    const known = this.proxies.get(v as object);
+    if (known !== undefined) return known as T;
+    const log = this.log;
+    const show = this.show;
+    const proxy = new Proxy(v as object, {
+      get: (t, k, r) => {
+        const value: unknown = Reflect.get(t, k, r);
+        if (typeof k === "symbol") return value;
+        log.push(`get ${name}.${k} = ${show(value)}`);
+        return this.wrap(`${name}.${k}`, value);
+      },
+      set: (t, k, value, r) => {
+        if (typeof k !== "symbol") log.push(`set ${name}.${k} = ${show(value)}`);
+        return Reflect.set(t, k, value, r);
+      },
+      apply: (t, self, args) => {
+        // A bare call of a window function (`alert(m)`) has no receiver; the translation's `g.alert(m)` has the
+        // window. A browser gives a function called without one the window, so the two are shown alike.
+        const on = self === undefined || this.windows.has(self) ? "" : ` on ${show(self)}`;
+        log.push(`call ${name}(${args.map((a) => show(a)).join(", ")})${on}`);
+        const result: unknown = Reflect.apply(t as (...a: unknown[]) => unknown, self, args);
+        log.push(`return ${name} ${show(result)}`);
+        return this.wrap(`${name}()`, result);
+      },
+    });
+    this.proxies.set(v as object, proxy);
+    this.names.set(proxy, name);
+    return proxy as T;
+  }
+
+  /** Takes another object as the window: node:vm gives a script the context's global proxy for it. */
+  alsoWindow(w: unknown): void {
+    this.windows.add(w);
+  }
+
+  /** The script globals: every name on the window that the page did not bring, sorted, with its value. */
+  globals(): string[] {
+    return Object.keys(this.window)
+      .filter((k) => !this.pageNames.has(k))
+      .sort()
+      .map((k) => `${k} = ${this.show(this.window[k])}`);
+  }
+
+  /** Takes a step: logs its name, then its value or its error's name, then the script globals. */
+  step(what: string, act: () => unknown): void {
+    this.log.push(`step ${what}`);
+    try {
+      this.log.push(`value ${this.show(act())}`);
+    } catch (e) {
+      this.log.push(`threw ${e instanceof Error || (typeof e === "object" && e !== null && "name" in e) ? String((e as { name: unknown }).name) : this.show(e)}`);
+    }
+    for (const g of this.globals()) this.log.push(`  ${g}`);
+  }
+}
+
+/** Runs ADL's script text on a double, as a page's <script> runs it: in the window's scope, not strict. */
+export function runOriginal(double: PageDouble, source: string, filename: string): void {
+  const context = vm.isContext(double.window) ? double.window : vm.createContext(double.window);
+  double.alsoWindow(vm.runInContext("this", context));
+  vm.runInContext(source, context, { filename });
+}
