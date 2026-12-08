@@ -32,6 +32,8 @@ export interface Step {
   writeTo?: string;
   /** add(value) on the java.util.List the ref holds: a string or a ref (oracle/call-oracle.js header). */
   addTo?: string;
+  /** iterator() of the java.util.List the ref holds, kept undrained for a later step (oracle/call-oracle.js header). */
+  iterate?: string;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */

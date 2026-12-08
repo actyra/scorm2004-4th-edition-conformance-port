@@ -40,6 +40,9 @@
  *        which === compares by content)
  *   { element: "a", index: n, as? }   element n of the array a step returned (an index outside the array is a
  *        harness error); recorded like any other value
+ *   { iterate: "l", as: "it" }   iterator() of the java.util.List the ref holds (any other ref is a harness
+ *        error), kept as it is for a later step to pass on (LMSParser takes the Iterator an Activity hands
+ *        out); recorded as {"iterate": true}, not drained as an Iterator a step yields is
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
  * elements are read with element steps. An Enumeration or an Iterator a step yields is drained and recorded
  * as {"enumeration": [items]} or {"iterator": [items]}, each item recorded like any value; a later step
@@ -283,6 +286,7 @@ function stepDescriptor(s, refs) {
   if (s.clock !== undefined) return "V";
   if (s.writeTo !== undefined) return "V";
   if (s.addTo !== undefined) return "Z";
+  if (s.iterate !== undefined) return "Ljava/util/Iterator;";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
@@ -491,6 +495,13 @@ function step(s, refs) {
     wt.flush();
     return null;
   }
+  if (s.iterate !== undefined) {
+    var itl = refs[s.iterate];
+    if (itl === null || typeof itl !== "object" || !(itl instanceof Java.type("java.util.List"))) {
+      throw new Error("iterate step: ref " + s.iterate + " is not a java.util.List");
+    }
+    return itl.iterator();
+  }
   if (s.addTo !== undefined) {
     var lst = refs[s.addTo];
     if (lst === null || typeof lst !== "object" || !(lst instanceof Java.type("java.util.List"))) {
@@ -586,7 +597,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.calls].concat(s.same || []);
+  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.iterate, s.calls].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);
@@ -661,7 +672,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : retTyped(v, desc);
+      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;

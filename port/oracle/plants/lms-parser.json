@@ -1,0 +1,812 @@
+{
+  "plants": [
+    {
+      "name": "constant: commands bundle",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "COMMAND_RESOURCE_BUNDLE: string = \"commands\";",
+      "to": "COMMAND_RESOURCE_BUNDLE: string = \"userinterface\";"
+    },
+    {
+      "name": "constant: userinterface bundle",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "UI_RESOURCE_BUNDLE: string = \"userinterface\";",
+      "to": "UI_RESOURCE_BUNDLE: string = \"Instructions\";"
+    },
+    {
+      "name": "init: no mRes",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mRes = Result.new$();\n    this.mResSpecial = SpecialResult.new$();\n    this.mRess = Results.new$();\n  }\n  static new$(): LMSParser {",
+      "to": "    this.mResSpecial = SpecialResult.new$();\n    this.mRess = Results.new$();\n  }\n  static new$(): LMSParser {"
+    },
+    {
+      "name": "init: no mResSpecial",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mResSpecial = SpecialResult.new$();\n    this.mRess = Results.new$();\n  }\n  static new$(): LMSParser {",
+      "to": "    this.mRess = Results.new$();\n  }\n  static new$(): LMSParser {"
+    },
+    {
+      "name": "init: no mRess",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mRess = Results.new$();\n  }\n  static new$(): LMSParser {",
+      "to": "  }\n  static new$(): LMSParser {"
+    },
+    {
+      "name": "initOO: no mRes",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mRes = Result.new$();\n    this.mResSpecial = SpecialResult.new$();\n    this.mRess = Results.new$();\n    this.mIter = iterator;",
+      "to": "    this.mResSpecial = SpecialResult.new$();\n    this.mRess = Results.new$();\n    this.mIter = iterator;"
+    },
+    {
+      "name": "initOO: no mResSpecial",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mResSpecial = SpecialResult.new$();\n    this.mRess = Results.new$();\n    this.mIter = iterator;",
+      "to": "    this.mRess = Results.new$();\n    this.mIter = iterator;"
+    },
+    {
+      "name": "initOO: mRess shared",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mRess = Results.new$();\n    this.mIter = iterator;",
+      "to": "    this.mRess = LMSParser.shared ?? (LMSParser.shared = Results.new$());\n    this.mIter = iterator;"
+    },
+    {
+      "name": "initOO: mIter not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mIter = iterator;",
+      "to": "    void iterator;"
+    },
+    {
+      "name": "initOO: mComm not kept",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mComm = command;",
+      "to": "    void command;"
+    },
+    {
+      "name": "parseCommands: one key only",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    while (deref(this.mIter).hasNext()) {",
+      "to": "    if (deref(this.mIter).hasNext()) {"
+    },
+    {
+      "name": "parseCommands: no cast",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "javaCheckCast(deref(this.mIter).next(), isString, \"java.lang.String\")",
+      "to": "String(deref(this.mIter).next())"
+    },
+    {
+      "name": "parseCommands: split on -",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "javaSplit(string, \"->\")",
+      "to": "javaSplit(string, \"-\")"
+    },
+    {
+      "name": "parseCommands: first part unchecked",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const string2 = at(stringArray, 0);",
+      "to": "const string2 = stringArray[0];"
+    },
+    {
+      "name": "parseCommands: no I",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string2 === \"GET\" || string2 === \"I\" || string2 === \"C\"",
+      "to": "string2 === \"GET\" || string2 === \"C\""
+    },
+    {
+      "name": "parseCommands: no C",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string2 === \"GET\" || string2 === \"I\" || string2 === \"C\"",
+      "to": "string2 === \"GET\" || string2 === \"I\""
+    },
+    {
+      "name": "parseCommands: no GET",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string2 === \"GET\" || string2 === \"I\" || string2 === \"C\"",
+      "to": "string2 === \"I\" || string2 === \"C\""
+    },
+    {
+      "name": "parseCommands: SET case",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "} else if (string2 === \"SET\") {",
+      "to": "} else if (string2 === \"Set\") {"
+    },
+    {
+      "name": "parseCommands: no GeDi",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string2 === \"GES\" || string2 === \"GeDi\"",
+      "to": "string2 === \"GES\""
+    },
+    {
+      "name": "parseCommands: no GES",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string2 === \"GES\" || string2 === \"GeDi\"",
+      "to": "string2 === \"GeDi\""
+    },
+    {
+      "name": "parseCommands: GLE as GES",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        this.parseGLECommands(stringArray);",
+      "to": "        this.parseGESCommands(stringArray);"
+    },
+    {
+      "name": "parseCommands: no T",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "} else if (string2 === \"T\") {",
+      "to": "} else if (string2 === \"Terminate\") {"
+    },
+    {
+      "name": "parseCommands: no COI",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "} else if (string2 === \"COI\") {",
+      "to": "} else if (string2 === \"COIs\") {"
+    },
+    {
+      "name": "parseUIKeys: split on ,",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "this.mUIQuestionArray = javaSplit(string, \"~\");",
+      "to": "this.mUIQuestionArray = javaSplit(string, \",\");"
+    },
+    {
+      "name": "parseUIKeys: empty keys dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "this.mUIQuestionArray = javaSplit(string, \"~\");",
+      "to": "this.mUIQuestionArray = javaSplit(string, \"~\").filter((x) => x !== \"\");"
+    },
+    {
+      "name": "parseUIKeys: first with ~",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        stringBuffer += string3;",
+      "to": "        stringBuffer += \"~\" + string3;"
+    },
+    {
+      "name": "parseUIKeys: later without ~",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        stringBuffer += \"~\" + string3;",
+      "to": "        stringBuffer += string3;"
+    },
+    {
+      "name": "getUIMessage: @ at the start ignored",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (deref(string).indexOf(\"@\") !== -1) {",
+      "to": "if (deref(string).indexOf(\"@\") > 0) {"
+    },
+    {
+      "name": "getUIMessage: dot test inverted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (at(stringArray, 1).indexOf(\".\") !== -1) {",
+      "to": "if (at(stringArray, 1).indexOf(\".\") === -1) {"
+    },
+    {
+      "name": "getUIMessage: last dot",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const n = at(stringArray, 1).indexOf(\".\");",
+      "to": "const n = at(stringArray, 1).lastIndexOf(\".\");"
+    },
+    {
+      "name": "getUIMessage: parameter keeps the dot",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const string4 = javaSubstring(at(stringArray, 1), 0, n);",
+      "to": "const string4 = javaSubstring(at(stringArray, 1), 0, n + 1);"
+    },
+    {
+      "name": "getUIMessage: key loses the dot",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string3 = string3 + javaSubstring(at(stringArray, 1), n);",
+      "to": "string3 = string3 + javaSubstring(at(stringArray, 1), n + 1);"
+    },
+    {
+      "name": "getUIMessage: key and parameter swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "getString$SSS(LMSParser.UI_RESOURCE_BUNDLE, string3, string4)",
+      "to": "getString$SSS(LMSParser.UI_RESOURCE_BUNDLE, string4, string3)"
+    },
+    {
+      "name": "getUIMessage: parameter is the key",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "getString$SSS(LMSParser.UI_RESOURCE_BUNDLE, at(stringArray, 0), at(stringArray, 1))",
+      "to": "getString$SSS(LMSParser.UI_RESOURCE_BUNDLE, at(stringArray, 0), at(stringArray, 0))"
+    },
+    {
+      "name": "getUIMessage: plain key from commands",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "getString$SS(LMSParser.UI_RESOURCE_BUNDLE, string)",
+      "to": "getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, string)"
+    },
+    {
+      "name": "COI: parameter read before the call",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandDMCall(at(stringArray, 0));\n    string = at(stringArray, 1);",
+      "to": "    string = at(stringArray, 1);\n    this.setCommandDMCall(at(stringArray, 0));"
+    },
+    {
+      "name": "COI: no parameter",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandParams$S(string);\n    const stringArray2 = javaSplit(string, \",\");",
+      "to": "    const stringArray2 = javaSplit(string, \",\");"
+    },
+    {
+      "name": "COI: split on ;",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "javaSplit(string, \",\")",
+      "to": "javaSplit(string, \";\")"
+    },
+    {
+      "name": "COI: one SpecialResult for all",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mResSpecial = SpecialResult.new$();\n    for",
+      "to": "    for"
+    },
+    {
+      "name": "COI: last object dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    for (let i = 0; i < n; ++i) {",
+      "to": "    for (let i = 0; i < n - 1; ++i) {"
+    },
+    {
+      "name": "COI: result not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    deref(this.mRess).addResult(this.mResSpecial);",
+      "to": "    void this.mResSpecial;"
+    },
+    {
+      "name": "GLE: no parameter",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandParams$();\n    string2 = at(stringArray, 2);",
+      "to": "    string2 = at(stringArray, 2);"
+    },
+    {
+      "name": "GLE: parts swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    string2 = at(stringArray, 2);\n    string = at(stringArray, 3);",
+      "to": "    string2 = at(stringArray, 3);\n    string = at(stringArray, 2);"
+    },
+    {
+      "name": "GLE: result arguments swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "this.mRes = Result.new$SS(string2, string);",
+      "to": "this.mRes = Result.new$SS(string, string2);"
+    },
+    {
+      "name": "GLE: result not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.mRes = Result.new$SS(string2, string);\n    deref(this.mRess).addResult(this.mRes);",
+      "to": "    this.mRes = Result.new$SS(string2, string);"
+    },
+    {
+      "name": "GES: two parts read",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    for (let i = 0; i < stringArray.length; ++i) {\n      string = stringArray[i];",
+      "to": "    for (let i = 0; i < Math.min(2, stringArray.length); ++i) {\n      string = stringArray[i];"
+    },
+    {
+      "name": "GES: parameter from part 2",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      } else if (i === 1) {\n        this.setCommandParams$S(string);",
+      "to": "      } else if (i === 2) {\n        this.setCommandParams$S(string);"
+    },
+    {
+      "name": "GES: value from part 3",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      } else if (i === 2) {\n        string2 = string;",
+      "to": "      } else if (i === 3) {\n        string2 = string;"
+    },
+    {
+      "name": "GES: error code from part 2",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    string3 = at(stringArray, 3);",
+      "to": "    string3 = at(stringArray, 2);"
+    },
+    {
+      "name": "GES: result arguments swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "this.mRes = Result.new$SS(string2, string3);",
+      "to": "this.mRes = Result.new$SS(string3, string2);"
+    },
+    {
+      "name": "T: no parameter",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandParams$();\n    this.mRes = Result.new$SS(\"\", \"\");",
+      "to": "    this.mRes = Result.new$SS(\"\", \"\");"
+    },
+    {
+      "name": "T: a null error code",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "this.mRes = Result.new$SS(\"\", \"\");",
+      "to": "this.mRes = Result.new$SS(\"\", null);"
+    },
+    {
+      "name": "SET: parameter from part 2",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      } else if (i === 1) {\n        this.parseSetCommandsDMParams(string2);",
+      "to": "      } else if (i === 2) {\n        this.parseSetCommandsDMParams(string2);"
+    },
+    {
+      "name": "SET: last part is a middle part",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      } else if (i === stringArray.length - 1) {\n        string4 = string2;\n      } else {\n        string = LMSMessages",
+      "to": "      } else if (i === stringArray.length) {\n        string4 = string2;\n      } else {\n        string = LMSMessages"
+    },
+    {
+      "name": "SET: middle not looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        string = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, string2);\n        string3 = string;",
+      "to": "        string = string2;\n        string3 = string;"
+    },
+    {
+      "name": "SET: first middle part wins",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        string = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, string2);\n        string3 = string;",
+      "to": "        string = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, string2);\n        string3 = string3 === \"\" ? string : string3;"
+    },
+    {
+      "name": "SET: result arguments swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\n    this.mRes = Result.new$SS(string3, string4);",
+      "to": "\n    this.mRes = Result.new$SS(string4, string3);"
+    },
+    {
+      "name": "GET: parameter's type dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        string5 = this.parseGetCommandsDMParams(string2);",
+      "to": "        this.parseGetCommandsDMParams(string2);"
+    },
+    {
+      "name": "GET: parameter from part 2",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      } else if (i === 1) {\n        string5 =",
+      "to": "      } else if (i === 2) {\n        string5 ="
+    },
+    {
+      "name": "GET: error code from the part before the last",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      } else if (i === stringArray.length - 1) {\n        string4 = string2;\n      } else {\n        string = deref(",
+      "to": "      } else if (i === stringArray.length - 2) {\n        string4 = string2;\n      } else {\n        string = deref("
+    },
+    {
+      "name": "GET: a key with no text gives empty",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "=== \"\" && !(string2 === \"\") ? string2 :",
+      "to": "=== \"\" && !(string2 === \"\") ? \"\" :"
+    },
+    {
+      "name": "GET: a key with no text is looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "=== \"\" && !(string2 === \"\") ? string2 :",
+      "to": "=== \"-\" && !(string2 === \"\") ? string2 :"
+    },
+    {
+      "name": "GET: middle never looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "=== \"\" && !(string2 === \"\") ? string2 : LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, string2);",
+      "to": "=== \"\" && !(string2 === \"\") ? string2 : string2;"
+    },
+    {
+      "name": "GET: first middle part wins",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string2);\n        string3 = string;\n      }\n    }\n    if (at(stringArray, 1)",
+      "to": "string2);\n        string3 = string3 === \"\" ? string : string3;\n      }\n    }\n    if (at(stringArray, 1)"
+    },
+    {
+      "name": "GET: LI not learner info",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (at(stringArray, 1).indexOf(\"LN\") > -1 || at(stringArray, 1).indexOf(\"LI\") > -1) {",
+      "to": "if (at(stringArray, 1).indexOf(\"LN\") > -1) {"
+    },
+    {
+      "name": "GET: LN not learner info",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (at(stringArray, 1).indexOf(\"LN\") > -1 || at(stringArray, 1).indexOf(\"LI\") > -1) {",
+      "to": "if (at(stringArray, 1).indexOf(\"LI\") > -1) {"
+    },
+    {
+      "name": "GET: learner info from the first part",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const string6 = at(stringArray, 1);",
+      "to": "const string6 = at(stringArray, 0);"
+    },
+    {
+      "name": "GET: learner info not used",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      string3 = this.getLearnerInfoForResultValue(string6);",
+      "to": "      void this.getLearnerInfoForResultValue(string6);"
+    },
+    {
+      "name": "GET: always two arguments",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (deref(string5) === \"\") {",
+      "to": "if (string5 !== null) {"
+    },
+    {
+      "name": "GET: always three arguments",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (deref(string5) === \"\") {",
+      "to": "if (string5 === null) {"
+    },
+    {
+      "name": "GET: type and error code swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "Result.new$SSS(string3, string4, string5)",
+      "to": "Result.new$SSS(string3, string5, string4)"
+    },
+    {
+      "name": "GET: result not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      string5 = \"\"; // never read again, as in the original\n    }\n    deref(this.mRess).addResult(this.mRes);",
+      "to": "      string5 = \"\"; // never read again, as in the original\n    }"
+    },
+    {
+      "name": "setCommandDMCall: the key itself",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    deref(this.mComm).addCommand(string2);",
+      "to": "    deref(this.mComm).addCommand(string);"
+    },
+    {
+      "name": "setCommandDMCall: not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    deref(this.mComm).addCommand(string2);",
+      "to": "    void string2;"
+    },
+    {
+      "name": "setCommandParams: not empty",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    deref(this.mComm).addParams(\"\");",
+      "to": "    deref(this.mComm).addParams(\"-\");"
+    },
+    {
+      "name": "setCommandParams(String): not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    deref(this.mComm).addParams(string);",
+      "to": "    void string;"
+    },
+    {
+      "name": "SET params: split on !",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const stringArray = javaSplit(string2, \"~\");",
+      "to": "const stringArray = javaSplit(string2, \"!\");"
+    },
+    {
+      "name": "SET params: first part not looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "let string3 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 0));",
+      "to": "let string3: string | null = at(stringArray, 0);"
+    },
+    {
+      "name": "SET params: no 2-part form",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    if (stringArray.length === 2) {",
+      "to": "    if (stringArray.length === 20) {"
+    },
+    {
+      "name": "SET params: no 3-part form",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    } else if (stringArray.length === 3) {",
+      "to": "    } else if (stringArray.length === 30) {"
+    },
+    {
+      "name": "SET params: no 4-part form",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    } else if (stringArray.length === 4) {",
+      "to": "    } else if (stringArray.length === 40) {"
+    },
+    {
+      "name": "SET params: no 5-part form",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    } else if (stringArray.length === 5) {",
+      "to": "    } else if (stringArray.length === 50) {"
+    },
+    {
+      "name": "SET params: no 6-part form",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    } else if (stringArray.length === 6) {",
+      "to": "    } else if (stringArray.length === 60) {"
+    },
+    {
+      "name": "SET params 2: = for !",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "at(stringArray2, 0)) + \"!\" +",
+      "to": "at(stringArray2, 0)) + \"=\" +"
+    },
+    {
+      "name": "SET params 2: value is the name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\"!\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray2, 1));",
+      "to": "\"!\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray2, 0));"
+    },
+    {
+      "name": "SET params 3: middle dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string3 = string3 + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 1)) + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray3, 0))",
+      "to": "string3 = string3 + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray3, 0))"
+    },
+    {
+      "name": "SET params 3: value dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\"!\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray3, 1));",
+      "to": "\"!\";"
+    },
+    {
+      "name": "SET params 4: index looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "+ \".\" + at(stringArray, 2) + \".\" +",
+      "to": "+ \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 2)) + \".\" +"
+    },
+    {
+      "name": "SET params 4: value not looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const string4 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray4, 1));",
+      "to": "const string4 = at(stringArray4, 1);"
+    },
+    {
+      "name": "SET params 4: value is the name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const string4 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray4, 1));",
+      "to": "const string4 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray4, 0));"
+    },
+    {
+      "name": "SET params 4: name dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray4, 0)) + \"!\" + string4;",
+      "to": "\"!\" + string4;"
+    },
+    {
+      "name": "SET params 5: a~n~r test from 1",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (deref(string2).indexOf(\"a~n~r\") > -1) {",
+      "to": "if (deref(string2).indexOf(\"a~n~r\") > 0) {"
+    },
+    {
+      "name": "SET params 5: request split from part 1",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "javaSplit(at(stringArray, 2), \"!\")",
+      "to": "javaSplit(at(stringArray, 1), \"!\")"
+    },
+    {
+      "name": "SET params 5: target from part 4",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "getString$SSS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray5, 1), at(stringArray, 3))",
+      "to": "getString$SSS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray5, 1), at(stringArray, 4))"
+    },
+    {
+      "name": "SET params 5: suffix dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "at(stringArray, 3)) + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 4));",
+      "to": "at(stringArray, 3));"
+    },
+    {
+      "name": "SET params 5: request name dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray5, 0)) + \"!\" +",
+      "to": "\"!\" +"
+    },
+    {
+      "name": "SET params 5: other split on ~",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "javaSplit(at(stringArray, 4), \"!\")",
+      "to": "javaSplit(at(stringArray, 4), \"~\")"
+    },
+    {
+      "name": "SET params 5: other part 3 dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 3)) + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray6, 0))",
+      "to": "\".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray6, 0))"
+    },
+    {
+      "name": "SET params 5: other value dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\"!\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray6, 1));",
+      "to": "\"!\";"
+    },
+    {
+      "name": "SET params 6: part 4 dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "at(stringArray, 4)) + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray7, 0))",
+      "to": "at(stringArray, 4)) + \".\" + \"x\""
+    },
+    {
+      "name": "SET params 6: value dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "\"!\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray7, 1));",
+      "to": "\"!\";"
+    },
+    {
+      "name": "SET params: not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandParams$S(string3);\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "setFinalSplitArray: second part",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    const n = stringArray.length - 1;",
+      "to": "    const n = 1;"
+    },
+    {
+      "name": "setFinalSplitArray: always the ends-with-! form",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (at(stringArray, n).indexOf(\"!\") === at(stringArray, n).length - 1) {",
+      "to": "if (true) {"
+    },
+    {
+      "name": "setFinalSplitArray: name keeps the !",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "aset(stringArray2, 0, javaSubstring(at(stringArray, n), 0, at(stringArray, n).indexOf(\"!\")));",
+      "to": "aset(stringArray2, 0, javaSubstring(at(stringArray, n), 0, at(stringArray, n).indexOf(\"!\") + 1));"
+    },
+    {
+      "name": "setFinalSplitArray: value keeps the !",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "at(stringArray, n).indexOf(\"!\") + 1, at(stringArray, n).length));",
+      "to": "at(stringArray, n).indexOf(\"!\"), at(stringArray, n).length));"
+    },
+    {
+      "name": "setFinalSplitArray: name of the ends-with-! form keeps it",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "aset(stringArray2, 0, javaSubstring(at(stringArray, n), 0, at(stringArray, n).length - 1));",
+      "to": "aset(stringArray2, 0, at(stringArray, n));"
+    },
+    {
+      "name": "GET params: ~ test from 2",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (deref(string4).indexOf(\"~\") !== -1) {",
+      "to": "if (deref(string4).indexOf(\"~\") > 1) {"
+    },
+    {
+      "name": "GET params: no ~ looked up",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "      string2 = string4;\n    }",
+      "to": "      string2 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, string4);\n    }"
+    },
+    {
+      "name": "GET params: INTR is OB",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (at(stringArray, 1) === \"INTR\" &&",
+      "to": "if (at(stringArray, 1) === \"OB\" &&"
+    },
+    {
+      "name": "GET params: last part not stripped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "        for (let i = 0; i < stringArray.length; ++i) {\n          if (stringArray[i].indexOf(\"!\") > -1) {",
+      "to": "        for (let i = 0; i < stringArray.length - 1; ++i) {\n          if (stringArray[i].indexOf(\"!\") > -1) {"
+    },
+    {
+      "name": "GET params: type is the name",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string3 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray2, 1));",
+      "to": "string3 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray2, 0));"
+    },
+    {
+      "name": "GET params: first type wins",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "string3 = LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray2, 1));",
+      "to": "string3 = string3 === \"\" ? LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray2, 1)) : string3;"
+    },
+    {
+      "name": "GET params: part keeps its !",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "            stringArray[i] = at(stringArray2, 0);",
+      "to": "            void stringArray2;"
+    },
+    {
+      "name": "GET params: 6-part form without a~n~r",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (stringArray.length === 6 && deref(string4).indexOf(\"a~n~r\") > -1) {",
+      "to": "if (stringArray.length === 6) {"
+    },
+    {
+      "name": "GET params: 6-part form never",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "if (stringArray.length === 6 && deref(string4).indexOf(\"a~n~r\") > -1) {",
+      "to": "if (stringArray.length === 60 && deref(string4).indexOf(\"a~n~r\") > -1) {"
+    },
+    {
+      "name": "GET params 6: target not a parameter",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "getString$SSS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 4), at(stringArray, 5));",
+      "to": "getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 4)) + \".\" + at(stringArray, 5);"
+    },
+    {
+      "name": "GET params 6: part 3 dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "at(stringArray, 2)) + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 3)) + \".\" + LMSMessages.getInstance$().getString$SSS(",
+      "to": "at(stringArray, 2)) + \".\" + LMSMessages.getInstance$().getString$SSS("
+    },
+    {
+      "name": "GET params 4 (a~n~r): part 3 dropped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "at(stringArray, 2)) + \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, at(stringArray, 3));",
+      "to": "at(stringArray, 2));"
+    },
+    {
+      "name": "GET params: first part with a dot",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "            stringBuffer += LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, stringArray[i]);",
+      "to": "            stringBuffer += \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, stringArray[i]);"
+    },
+    {
+      "name": "GET params: / between parts",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "            stringBuffer += \".\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, stringArray[i]);",
+      "to": "            stringBuffer += \"/\" + LMSMessages.getInstance$().getString$SS(LMSParser.COMMAND_RESOURCE_BUNDLE, stringArray[i]);"
+    },
+    {
+      "name": "GET params: not added",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandParams$S(string2);\n    return string3;",
+      "to": "    return string3;"
+    },
+    {
+      "name": "GET params: no type",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "    this.setCommandParams$S(string2);\n    return string3;",
+      "to": "    this.setCommandParams$S(string2);\n    return \"\";"
+    },
+    {
+      "name": "learner info: DMI is the API",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "getCurrentPackage()) === \"API\"",
+      "to": "getCurrentPackage()) === \"DMI\""
+    },
+    {
+      "name": "learner info: no null package test",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "deref(LMSSession.getInstance().getCurrentPackage()) === \"API\"",
+      "to": "LMSSession.getInstance().getCurrentPackage() === \"API\""
+    },
+    {
+      "name": "learner info: API name and ID swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "=== \"API\" ? (string3.indexOf(\"LN\") > -1 ? LMSSession.getInstance().getL1Name() : LMSSession.getInstance().getL1ID())",
+      "to": "=== \"API\" ? (string3.indexOf(\"LN\") > -1 ? LMSSession.getInstance().getL1ID() : LMSSession.getInstance().getL1Name())"
+    },
+    {
+      "name": "learner info: no L2 name test inverted",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "deref(LMSSession.getInstance().getL2Name()) === \"\"",
+      "to": "deref(LMSSession.getInstance().getL2Name()) !== \"\""
+    },
+    {
+      "name": "learner info: no null L2 name test",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "deref(LMSSession.getInstance().getL2Name()) === \"\"",
+      "to": "LMSSession.getInstance().getL2Name() === \"\""
+    },
+    {
+      "name": "learner info: no L2 gives the L2 values",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "=== \"\" ? (string3.indexOf(\"LN\") > -1 ? LMSSession.getInstance().getL1Name() : LMSSession.getInstance().getL1ID())",
+      "to": "=== \"\" ? (string3.indexOf(\"LN\") > -1 ? LMSSession.getInstance().getL2Name() : LMSSession.getInstance().getL2ID())"
+    },
+    {
+      "name": "learner info: L2 name and ID swapped",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "(string3.indexOf(\"LN\") > -1 ? LMSSession.getInstance().getL2Name() : LMSSession.getInstance().getL2ID()))",
+      "to": "(string3.indexOf(\"LN\") > -1 ? LMSSession.getInstance().getL2ID() : LMSSession.getInstance().getL2Name()))"
+    },
+    {
+      "name": "learner info: LN read as LI",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "const string3 = deref(string);",
+      "to": "const string3 = deref(string).replace(\"LN\", \"LI\");"
+    },
+    {
+      "name": "getExpectedResults: a new one",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "  getExpectedResults(): Results | null {\n    return this.mRess;",
+      "to": "  getExpectedResults(): Results | null {\n    return Results.new$();"
+    },
+    {
+      "name": "getCommands: a new one",
+      "file": "src/org/adl/testsuite/rte/lms/util/LMSParser.ts",
+      "from": "  getCommands(): Command | null {\n    return this.mComm;",
+      "to": "  getCommands(): Command | null {\n    return Command.new$();"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "T: a default Result",
+      "reason": "Result() sets mValue and mErrorCode to \"\" and leaves mType null and mIndex 0, which is what Result(\"\", \"\") does (Result.ts init$ and init$SS, from the same constructors in the decompiled class). Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "GET params 4 (a~n~r): never",
+      "reason": "The 4-part a~n~r branch joins the commands texts of parts 0 to 3 with \".\", which is what the loop after it does for any 4 parts; a null text is \"null\" in both. Planted, run and missed 2026-12-07; the branch is still covered (GET->a~n~r~rv)."
+    }
+  ]
+}
