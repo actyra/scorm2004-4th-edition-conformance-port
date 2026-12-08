@@ -16,7 +16,65 @@
  * GregorianCalendar is a hybrid that uses Julian rules before 15 October 1582, and no ADL path reaches
  * those years.
  */
+import { hostCurrentTimeMillis } from "./Date.ts";
 import { JavaTimeZone } from "./TimeZone.ts";
+
+/**
+ * java.util.Calendar.getInstance() and get(int), the part SCORTETester uses: launchSCO reads
+ * `Calendar.getInstance().get(13)`, the second of the minute, now, in the default zone.
+ *
+ * Java 8's getInstance() (javap -c -p of the 1.8.0_491 rt.jar) reads the default zone first
+ * (TimeZone.getDefault(), which derives it, and writes user.timezone, if nothing did before), then the
+ * default FORMAT locale, and builds the calendar through CalendarProviderImpl, which sets the instant to
+ * System.currentTimeMillis(). The port's default locale is always en_US (src/java/Locale.ts), which gives a
+ * GregorianCalendar; the Buddhist and Japanese calendars (th_TH, ja_JP_JP) cannot be reached. The clock is
+ * the host's (src/java/Date.ts setHostClock).
+ *
+ * get(SECOND) is the second of the local time: the instant plus the zone's offset at that instant, floored
+ * to seconds, modulo 60. A zone moves the second only through an offset that is not whole minutes, and in
+ * Java 8's tzdata none holds after 1972-01-07T00:44:30Z, when Africa/Monrovia left -0:44:30
+ * (oracle/probes/minute-offsets-probe.js, all 632 ids). So from that instant on, any zone gives the second
+ * of the UTC time, and a host in a zone the port does not carry still works. Before it, the port answers
+ * only for a zone whose offsets it carries (all whole minutes) or a custom zone, and refuses any other
+ * (JavaTimeZone.getOffset). Checked by jdk-oracle case "calendarSecond" against Java 8: the carried zones
+ * and custom ones around the epoch, a second, a minute, their offset changes, the cutoff and the carried
+ * range's end, custom zones before the epoch (where the second is floored), and uncarried zones from the
+ * cutoff on. Any other field is refused.
+ */
+/** 1972-01-07T00:44:30Z: from here on, every zone's offset in Java 8's tzdata is whole minutes. */
+const WHOLE_MINUTE_OFFSETS_FROM = 63593070000n;
+
+export class JavaCalendar {
+  static readonly $javaName: string = "java.util.Calendar";
+  /** Calendar.SECOND. */
+  static readonly SECOND = 13;
+
+  private readonly zone: JavaTimeZone;
+  private readonly time: bigint;
+
+  private constructor(zone: JavaTimeZone, time: bigint) {
+    this.zone = zone;
+    this.time = time;
+  }
+
+  /** Calendar.getInstance(): the default zone, then the host's clock. */
+  static getInstance(): JavaCalendar {
+    const zone = JavaTimeZone.getDefault();
+    return new JavaCalendar(zone, hostCurrentTimeMillis());
+  }
+
+  /** get(int): only SECOND. */
+  get(field: number): number {
+    if (field !== JavaCalendar.SECOND) throw new Error(`Calendar.get(${field}): only SECOND is supported by the port`);
+    // Before the cutoff only the carried zones are known to hold whole-minute offsets (every one in
+    // src/java/ZoneOffsets.ts is, test/jdk-shim.test.ts checks them all; a custom zone is by its form):
+    // getOffset refuses any other zone, or an instant it does not carry. A whole-minute offset never moves
+    // the second, so the answer is the UTC time's.
+    if (this.time < WHOLE_MINUTE_OFFSETS_FROM) this.zone.getOffset(this.time);
+    const seconds = this.time >= 0n ? this.time / 1000n : -((-this.time + 999n) / 1000n); // floor
+    return Number(((seconds % 60n) + 60n) % 60n);
+  }
+}
 
 export class JavaGregorianCalendar {
   /** Calendar.DAY_OF_MONTH. */

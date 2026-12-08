@@ -96,6 +96,8 @@ export type JdkCase =
   | { fn: "clock"; read: "now" | "long"; ms: string }
   /** With the default zone set to zone: new SimpleDateFormat(pattern).format(new Date(ms)); ms as decimal text, null for a null Date. */
   | { fn: "format"; zone: string; pattern: string | null; ms: string | null }
+  /** With the default zone set to zone and the clock pinned at ms (decimal text): Calendar.getInstance().get(13). */
+  | { fn: "calendarSecond"; zone: string; ms: string }
   /** new FileInputStream(new File(path)) in the oracle's working folder (path null: a null File), then close(). */
   | { fn: "fisOpen"; path: string | null }
   /** new File(parent === null ? null : new File(parent), child): [getPath(), getParent()]. */
@@ -699,6 +701,35 @@ function* cases(): Generator<JdkCase> {
   // array class's name and the identity hash, the same for every length; null as "null".
   for (const [cls, length] of [["java.io.OutputStreamWriter", 2], ["java.io.OutputStreamWriter", 0], ["java.lang.String", 1], ["java.io.OutputStreamWriter", null]] as const) {
     yield { fn: "arrayString", cls, length };
+  }
+  yield* calendarSecondCases();
+}
+
+/**
+ * Added for phase1/scorte-shims: Calendar.getInstance().get(SECOND) (SCORTETester.launchSCO), the clock pinned
+ * and the default zone set. The carried zones (src/java/ZoneOffsets.ts, from oracle/jdk-zone-rules.json) and
+ * two custom ones at instants around the epoch, a second, a minute, their first offset changes, the
+ * whole-minute cutoff (1972-01-07T00:44:30Z, src/java/calendar.ts), ADL's pinned clocks and the carried
+ * range's end; then past that end, and zones the port does not carry (Chicago, Kathmandu at +5:45,
+ * Chatham at +12:45, Monrovia, whose -0:44:30 ended at the cutoff) from the cutoff on, where the port gives
+ * the UTC second; then custom zones before the epoch.
+ */
+function* calendarSecondCases(): Generator<JdkCase> {
+  const rec = JSON.parse(readFileSync(new URL("./jdk-zone-rules.json", import.meta.url), "utf8")) as { start: number; end: number; zones: { id: string; segments: [number, number][] }[] };
+  const CUTOFF = 63593070000;
+  const ADL_CLOCKS = [1228694400000, 1234567890123];
+  for (const zone of [...rec.zones.map((z) => z.id), "GMT+05:30", "GMT-03:00"]) {
+    const segs = rec.zones.find((z) => z.id === zone)?.segments ?? [];
+    const at = new Set<number>([0, 999, 1000, 59999, 60000, CUTOFF - 1, CUTOFF, CUTOFF + 1, ...ADL_CLOCKS, rec.end - 1]);
+    for (const [s] of segs.slice(1, 4)) for (const d of [-1001, -1, 0, 1000]) at.add(s + d);
+    for (const t of [...at].sort((a, b) => a - b)) yield { fn: "calendarSecond", zone, ms: String(t) };
+  }
+  for (const zone of ["America/New_York", "UTC", "America/Chicago", "Asia/Kathmandu", "Pacific/Chatham", "Africa/Monrovia"]) {
+    for (const t of [CUTOFF, CUTOFF + 59999, ...ADL_CLOCKS, rec.end, 253402300799999]) yield { fn: "calendarSecond", zone, ms: String(t) };
+  }
+  // A custom zone has an offset at any instant, so the port answers before the epoch too: the second floored.
+  for (const zone of ["GMT+05:30", "GMT-03:00"]) {
+    for (const t of [-1, -999, -1000, -1001, -59999, -60000, -60001, -1234567890123]) yield { fn: "calendarSecond", zone, ms: String(t) };
   }
 }
 
