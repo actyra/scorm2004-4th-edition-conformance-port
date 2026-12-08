@@ -54,6 +54,51 @@ the open count (test:sco from 175 open members to 63: its 112 JavaScript members
 would leave the non-browser uses without the pages' logic. That alternative is recorded here so it can be chosen
 instead.
 
+**Built so far (#75, 2026-12-08): the oracle, and the three shared scripts** (BrowserDetect.js, About.js,
+EmulationCode.js: 11 members).
+
+- **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
+  - A page's scripts share one global object, the window, so each free name of the original is a
+    property of the window `g` that every function takes first.
+  - A call of another script function goes through `g`, so it binds late, as on the page (a scenario
+    redefines one on the window and the translation calls the new one).
+  - `install(g)` is the file's top level (the member `toplevel#N`): the function declarations, then the
+    top-level statements in order. An `.htm` file will have one install per `<script>` block.
+  - JavaScript's own semantics are kept where TypeScript would push to change them:
+    - a string compared with a number by `<`, with a cast only for the compiler;
+    - `==` where the original has it;
+    - `substr` past the end;
+    - `this` in the methods EmulationCode.js puts on `HTMLElement.prototype`.
+  - The original's faults are kept, and a scenario reaches each one:
+    - ExtractFullVersion takes a pattern at index 0 as absent;
+    - it gathers every later digit and dot, so "Netscape/8.0.1 b2" gives "8.0.12";
+    - EmulationCode.js matches 'BeforeEnd', not IE's 'beforeEnd'.
+- **The oracle** (test/lib/page-double.ts, test/page-scripts.test.ts):
+  - The double is a window of recording page objects: navigator, document, elements, alert and so on.
+  - The original runs in `node:vm` on a context made from it, so its declarations land on it as a
+    browser's land on window. The translation's `install` runs on another double built from the same page.
+  - Both sides log, in order:
+    - every read, write and call on a page object;
+    - each step's value, or the name of the error it threw;
+    - the script globals after each step.
+
+    The logs must be equal.
+  - Reads and writes of the script globals are compared through that snapshot, not one by one. V8
+    reports a declaration as a set, a descriptor lookup and a define, in the engine's order, not ADL's.
+  - Two things are shown alike, as a browser treats them alike:
+    - a window function called bare (`alert(m)`, no receiver) and one called on the window (`g.alert(m)`);
+    - the `node:vm` context's global proxy, which a script reaches as `window`, and the window object.
+  - The double cannot pass by answering nothing: the scenarios supply real user agents, nodes and offsets,
+    and assert things the page must show, such as the alert text or the scroll position 16, 29.
+- **Gate:**
+  - `src/pages/**` is in the 100% coverage gate.
+  - 67 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 66 caught. The
+    other one is equivalent: `Number(v) < 6` against `v < 6`, where both convert by ToNumber.
+- **Next:**
+  - API_13.js;
+  - then the `.htm` units, which need an element model built from the carried HTML and recording
+    stand-ins for the applets.
+
 ### D3. A service worker puts one script tag into each page it delivers. FOR REVIEW
 
 The site's root page (`site/index.html`, the port's own page, not ADL's) registers a service worker scoped
@@ -470,7 +515,8 @@ box cannot give: H8, open.
    and the disk kept in IndexedDB and seeded with the suite's own files (D8, #72 and #73). Left: D6's six
    browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
-5. ADL's JavaScript translated (D2), with the `node:vm` oracle.
+5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
+   scripts (#75).
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)

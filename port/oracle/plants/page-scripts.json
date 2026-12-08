@@ -1,0 +1,406 @@
+{
+  "plants": [
+    {
+      "name": "DetectBrowser: user agent not lower-cased",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.navigator.userAgent.toLowerCase();",
+      "to": "g.navigator.userAgent;"
+    },
+    {
+      "name": "DetectBrowser: Netscape name",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.browserName = \"Netscape\";",
+      "to": "g.browserName = \"netscape\";"
+    },
+    {
+      "name": "DetectBrowser: Netscape version from the short form",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.browserVersion = g.ExtractFullVersion(browser, \"netscape\");",
+      "to": "g.browserVersion = g.ExtractShortVersion(g.ExtractFullVersion(browser, \"netscape\"));"
+    },
+    {
+      "name": "DetectBrowser: Netscape flag not set",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    g.Netscape = true;\n",
+      "to": ""
+    },
+    {
+      "name": "DetectBrowser: IE before Netscape",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "if (browser.indexOf(\"netscape\") > -1) {",
+      "to": "if (browser.indexOf(\"netscape\") > -1 && browser.indexOf(\"msie\") < 0) {"
+    },
+    {
+      "name": "DetectBrowser: IE full version kept as the version",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.browserVersion = g.ExtractShortVersion(g.fullVersion as string);",
+      "to": "g.browserVersion = g.fullVersion;"
+    },
+    {
+      "name": "DetectBrowser: fullVersion not kept",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.fullVersion = g.ExtractFullVersion(browser, \"msie\");\n    g.browserVersion = g.ExtractShortVersion(g.fullVersion as string);",
+      "to": "g.browserVersion = g.ExtractShortVersion(g.ExtractFullVersion(browser, \"msie\"));"
+    },
+    {
+      "name": "DetectBrowser: IE flag not set",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    g.IE = true;\n",
+      "to": ""
+    },
+    {
+      "name": "DetectBrowser: Firefox name",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.browserName = \"Mozilla Firefox\";",
+      "to": "g.browserName = \"Firefox\";"
+    },
+    {
+      "name": "DetectBrowser: Firefox flag not set",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    g.Firefox = true;\n",
+      "to": ""
+    },
+    {
+      "name": "DetectBrowser: unknown keeps null name",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    g.browserName = \"\";\n    g.browserVersion = \"\";",
+      "to": "    g.browserVersion = \"\";"
+    },
+    {
+      "name": "DetectBrowser: unknown version 0",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    g.browserVersion = \"\";\n  }",
+      "to": "    g.browserVersion = 0;\n  }"
+    },
+    {
+      "name": "DetectBrowser: browserOK not kept",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.browserOK = g.DetectUnsupportedBrowser();",
+      "to": "  g.DetectUnsupportedBrowser();"
+    },
+    {
+      "name": "DetectBrowser: called directly, not through the window",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.browserOK = g.DetectUnsupportedBrowser();",
+      "to": "  g.browserOK = DetectUnsupportedBrowser(g);"
+    },
+    {
+      "name": "DetectBrowser: version extracted directly",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "g.browserVersion = g.ExtractShortVersion(g.fullVersion as string);",
+      "to": "g.browserVersion = ExtractShortVersion(g, g.fullVersion as string);"
+    },
+    {
+      "name": "Unsupported: none known is fine",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "(!g.IE && !g.Netscape && !g.Firefox) ||",
+      "to": "false ||"
+    },
+    {
+      "name": "Unsupported: Opera not refused",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "(g.IE && g.navigator.userAgent.indexOf(\"Opera\") > -1) ||",
+      "to": ""
+    },
+    {
+      "name": "Unsupported: Opera in lower case",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "indexOf(\"Opera\")",
+      "to": "indexOf(\"opera\")"
+    },
+    {
+      "name": "Unsupported: IE 6 refused",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "(g.browserVersion as number) < 6)",
+      "to": "(g.browserVersion as number) <= 6)"
+    },
+    {
+      "name": "Unsupported: IE versions as strings",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "(g.IE && (g.browserVersion as number) < 6)",
+      "to": "(g.IE && String(g.browserVersion) < \"6\")"
+    },
+    {
+      "name": "Unsupported: Netscape 7 refused",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "(g.browserVersion as number) < 7)",
+      "to": "(g.browserVersion as number) <= 7)"
+    },
+    {
+      "name": "Unsupported: no alert",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    g.alert(\"Browser not tested.\");\n",
+      "to": ""
+    },
+    {
+      "name": "Unsupported: alert text",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "\"Browser not tested.\"",
+      "to": "\"Browser not supported.\""
+    },
+    {
+      "name": "Unsupported: refused is true",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    return false;\n  } else {",
+      "to": "    return true;\n  } else {"
+    },
+    {
+      "name": "Unsupported: fine is false",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    return true;\n  }\n}",
+      "to": "    return false;\n  }\n}"
+    },
+    {
+      "name": "Short: empty gives empty",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  let number = \"0\";",
+      "to": "  let number = \"\";"
+    },
+    {
+      "name": "Short: empty not checked",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  if (version != \"\") {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "Short: three parts",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "number = numberList[0] + \".\" + numberList[1];",
+      "to": "number = numberList.slice(0, 3).join(\".\");"
+    },
+    {
+      "name": "Short: one part kept whole",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    if (numberList.length > 1) {",
+      "to": "    if (numberList.length > 0) {"
+    },
+    {
+      "name": "Full: a pattern at index 0 found",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  if (index > 0) {",
+      "to": "  if (index >= 0) {"
+    },
+    {
+      "name": "Full: starts on the pattern",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    index += pattern.length;\n",
+      "to": ""
+    },
+    {
+      "name": "Full: stops at the first non-version character",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "      if ((character >= \"0\" && character <= \"9\") || character == \".\") {\n        version += character;\n      }",
+      "to": "      if ((character >= \"0\" && character <= \"9\") || character == \".\") {\n        version += character;\n      } else if (version !== \"\") break;"
+    },
+    {
+      "name": "Full: no dots",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": " || character == \".\") {",
+      "to": ") {"
+    },
+    {
+      "name": "Full: 9 left out",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "character <= \"9\")",
+      "to": "character < \"9\")"
+    },
+    {
+      "name": "Full: last character left out",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "    while (index <= source.length) {",
+      "to": "    while (index < source.length - 1) {"
+    },
+    {
+      "name": "install: a function left off the window",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.ExtractFullVersion = (source, pattern) => ExtractFullVersion(g, source, pattern);\n",
+      "to": ""
+    },
+    {
+      "name": "install: Netscape starts true",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.Netscape = false;",
+      "to": "  g.Netscape = true;"
+    },
+    {
+      "name": "install: browserName starts empty",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.browserName = null;",
+      "to": "  g.browserName = \"\";"
+    },
+    {
+      "name": "install: browserVersion starts as text",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.browserVersion = 0;",
+      "to": "  g.browserVersion = \"0\";"
+    },
+    {
+      "name": "install: browserOK starts false",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.browserOK = null;",
+      "to": "  g.browserOK = false;"
+    },
+    {
+      "name": "install: fullVersion not declared",
+      "file": "src/pages/TestSuite/scripts/BrowserDetect.ts",
+      "from": "  g.fullVersion = 0;\n",
+      "to": ""
+    },
+    {
+      "name": "displayVersion: the SCORM version",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "  g.document.write(g.version);\n}",
+      "to": "  g.document.write(g.scormVersion);\n}"
+    },
+    {
+      "name": "displayScormVersion: nothing written",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "  g.document.write(g.scormVersion);\n}",
+      "to": "}"
+    },
+    {
+      "name": "displayTestSuiteVersion: auditor inverted",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "  if (g.isAuditorVersion) {",
+      "to": "  if (!g.isAuditorVersion) {"
+    },
+    {
+      "name": "displayTestSuiteVersion: self test text",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "\" (Self Test)\"",
+      "to": "\" (Self-Test)\""
+    },
+    {
+      "name": "displayCertification: the version",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "  g.document.write(g.certificationCode);",
+      "to": "  g.document.write(g.version);"
+    },
+    {
+      "name": "install: auditor version",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "  g.isAuditorVersion = false;",
+      "to": "  g.isAuditorVersion = true;"
+    },
+    {
+      "name": "install: version text",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "  g.version = \"Version 1.0\";",
+      "to": "  g.version = \"Version 1.0.0\";"
+    },
+    {
+      "name": "install: SCORM version text",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "\"2004 4<sup>th</sup> Edition\"",
+      "to": "\"2004 4th Edition\""
+    },
+    {
+      "name": "install: certification text",
+      "file": "src/pages/TestSuite/scripts/About.ts",
+      "from": "\"               unless an ADL Certification Auditor\" +",
+      "to": "\"               unless an ADL Certification Auditor \" +"
+    },
+    {
+      "name": "top: always emulated",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "if (g.document.childNodes && !g.document.childNodes[0].insertAdjacentHTML) {",
+      "to": "if (g.document.childNodes) {"
+    },
+    {
+      "name": "top: childNodes not checked",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "if (g.document.childNodes && !g.document.childNodes[0].insertAdjacentHTML) {",
+      "to": "if (!g.document.childNodes?.[0]?.insertAdjacentHTML) {"
+    },
+    {
+      "name": "Element: beforeBegin on this",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "          this.parentNode.insertBefore(parsedNode, this);",
+      "to": "          this.insertBefore(parsedNode, this);"
+    },
+    {
+      "name": "Element: afterBegin at the end",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "          this.insertBefore(parsedNode, this.firstChild);",
+      "to": "          this.appendChild(parsedNode);"
+    },
+    {
+      "name": "Element: beforeEnd spelled as IE does",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "        case \"BeforeEnd\":",
+      "to": "        case \"beforeEnd\":"
+    },
+    {
+      "name": "Element: afterEnd before this",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "            this.parentNode.insertBefore(parsedNode, this.nextSibling);",
+      "to": "            this.parentNode.insertBefore(parsedNode, this);"
+    },
+    {
+      "name": "Element: afterEnd without a sibling does nothing",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "            this.parentNode.appendChild(parsedNode);",
+      "to": ""
+    },
+    {
+      "name": "Element: falls through",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "          this.appendChild(parsedNode);\n          break;",
+      "to": "          this.appendChild(parsedNode);"
+    },
+    {
+      "name": "HTML: no range start",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      r.setStartBefore(this);\n",
+      "to": ""
+    },
+    {
+      "name": "HTML: text node instead of fragment",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      const parsedHTML = r.createContextualFragment(htmlStr);",
+      "to": "      const parsedHTML = g.document.createTextNode(htmlStr);"
+    },
+    {
+      "name": "HTML: always afterEnd",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      this.insertAdjacentElement(where, parsedHTML);",
+      "to": "      this.insertAdjacentElement(\"afterEnd\", parsedHTML);"
+    },
+    {
+      "name": "Text: the element's document",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      const parsedText = g.document.createTextNode(txtStr);",
+      "to": "      const parsedText = this.ownerDocument.createRange().createContextualFragment(txtStr);"
+    },
+    {
+      "name": "Text: not inserted",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      this.insertAdjacentElement(where, parsedText);\n    };",
+      "to": "    };"
+    },
+    {
+      "name": "Scroll: own offset only",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      } while ((el = el.offsetParent));",
+      "to": "      } while ((el = null));"
+    },
+    {
+      "name": "Scroll: x and y swapped",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "      g.window.scrollTo(coords.x, coords.y);",
+      "to": "      g.window.scrollTo(coords.y, coords.x);"
+    },
+    {
+      "name": "Scroll: top only",
+      "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
+      "from": "        coords.y += el.offsetTop;",
+      "to": "        coords.y = el.offsetTop;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "Unsupported: IE versions as numbers",
+      "reason": "Number(v) < 6 and v < 6 are the same: with a number on one side, < converts the other by ToPrimitive (hint number) and ToNumber, which is what Number() does, for every value browserVersion can hold. Planted, run and missed before this reason was written."
+    }
+  ]
+}
