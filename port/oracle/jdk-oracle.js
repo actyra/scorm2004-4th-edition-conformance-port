@@ -507,6 +507,10 @@ function run(c) {
             case "lastElement": r = v.lastElement(); break;
             case "indexOf": r = v.indexOf(new JString(op[1])); break;
             case "contains": r = v.contains(new JString(op[1])); break;
+            case "isEmpty": r = v.isEmpty(); break;
+            case "clear": v.clear(); r = null; break;
+            case "copy": v = new Vector(v); r = v.size(); break;
+            case "copyNull": v = new (Java.type("java.util.Vector")["(java.util.Collection)"])(null); r = v.size(); break;
             case "size": r = v.size(); break;
             default: throw new Error("bad vector op " + op[0]);
           }

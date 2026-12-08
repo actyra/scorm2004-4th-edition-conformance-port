@@ -91,7 +91,7 @@ function fromBits(bits: string): number {
 }
 
 function vectorOps(ops: [string, ...(string | number)[]][]): Result[] {
-  const v = new JavaVector<string>();
+  let v = new JavaVector<string>();
   return ops.map(([op, a, b]) => {
     try {
       let r: unknown;
@@ -108,6 +108,10 @@ function vectorOps(ops: [string, ...(string | number)[]][]): Result[] {
         case "lastElement": r = v.lastElement(); break;
         case "indexOf": r = v.indexOf(a); break;
         case "contains": r = v.contains(a); break;
+        case "isEmpty": r = v.isEmpty(); break;
+        case "clear": v.clear(); r = null; break;
+        case "copy": v = JavaVector.new$Collection(v); r = v.size(); break;
+        case "copyNull": v = JavaVector.new$Collection<string>(null); r = v.size(); break;
         case "size": r = v.size(); break;
         default: throw new Error("bad op " + op);
       }

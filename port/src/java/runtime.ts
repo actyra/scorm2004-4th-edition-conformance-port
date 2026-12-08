@@ -507,6 +507,17 @@ export class JavaVector<T> {
   static new$(): JavaVector<unknown> {
     return new JavaVector<unknown>();
   }
+  /**
+   * new Vector(Collection): the collection's elements in its toArray() order; NullPointerException for a null
+   * collection, as Java's c.toArray() gives. Its one ADL caller, MessageCollection.add(Collection), throws
+   * right after it in every case (src/org/adl/util/MessageCollection.ts), so the copy is never observed there.
+   */
+  static new$Collection<T>(c: { toArray(): T[] } | null): JavaVector<T> {
+    if (c === null) throwJava("NullPointerException");
+    const v = new JavaVector<T>();
+    v.items = [...c.toArray()];
+    return v;
+  }
 
   private items: T[] = [];
 
