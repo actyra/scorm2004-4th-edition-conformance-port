@@ -28,6 +28,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildPortBundle } from "./build-port-bundle.ts";
 
 const port = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(port, "..", "legacy", "extracted", "PrimaryVolumePath", "ADL", "SCORM_2004_4th_Ed_TS_V1.0_ST");
@@ -200,23 +201,39 @@ writeFileSync(
 <html lang="en" data-version="${version}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=TestSuite/main.htm">
 <title>ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)</title>
 </head>
 <body>
 <p><a href="TestSuite/main.htm">TestSuite/main.htm</a></p>
 <p>v${version}</p>
+<script>
+// The page host's service worker (docs/design/page-host.md, D3) must control the suite's pages before they
+// load, so it is registered here first; then the browser goes on to the page the installer's shortcut opened.
+// Without service workers, or if the worker does not take control in 10 s, the pages show as without Java.
+(function () {
+  var gone = false;
+  function go() { if (!gone) { gone = true; location.replace("TestSuite/main.htm"); } }
+  if (!("serviceWorker" in navigator)) { go(); return; }
+  setTimeout(go, 10000);
+  if (navigator.serviceWorker.controller) { go(); return; }
+  navigator.serviceWorker.addEventListener("controllerchange", go);
+  navigator.serviceWorker.register("sw.js").catch(go);
+})();
+</script>
 </body>
 </html>
 `,
 );
+// The page host (docs/design/page-host.md): the port's classes as one script, each page's host script, the worker.
+const bundle = buildPortBundle(site);
+console.log(`build-web: page host built: ${bundle.modules} modules in port/jvm.js${bundle.restored.length ? `; imports TypeScript dropped, put back: ${bundle.restored.join("; ")}` : ""}`);
 writeFileSync(join(site, "version.txt"), version + "\n");
 const copies = [...plan].filter(([p, f]) => p !== f).sort();
 writeFileSync(join(site, "case-copies.txt"), copies.map(([p, f]) => `${p} <- ${f}`).join("\n") + (copies.length ? "\n" : ""));
 writeFileSync(join(site, ".nojekyll"), "");
 // Every served path in exact case (what the Pages artifact holds on Linux), for web/verify/site-e2e.ts: on a
 // case-blind disk two spellings are one directory entry, so the listing cannot be read back from the disk.
-const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt"].sort();
+const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js"].sort();
 writeFileSync(join(site, "files.txt"), served.join("\n") + "\n");
 
 if (problems.length) {

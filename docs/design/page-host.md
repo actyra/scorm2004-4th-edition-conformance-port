@@ -17,7 +17,8 @@ browsers load none. Three things the pages were written against are gone:
    the windows they open. `SCORTEDriver.start()` spins until the log frame's applet has registered
    `"logInterface"` in `AppletList` (translation-conventions section 6, "Unreachable in the port").
 3. **The local machine.** The applets read and write the local disk (logs, SCO lists), read the
-   `SCORM4ED_TS10ST_HOME` environment variable through `cmd /c set`, and the SCO test loads the SCO from a
+   `SCORM4ED_TS10ST_HOME` environment variable through `cmd.exe /c echo %SCORM4ED_TS10ST_HOME%`
+   (`CTSEnvironmentVariable`; `command.com` on Windows 95, 98 and Me), and the SCO test loads the SCO from a
    local path: `SCOWrapper.htm` navigates its stage frame to `"file://" + top.opener.scoToTest`, where
    `scoToTest` is what the page's `<input type="file">` reports. IE reported the full path; today's browsers
    report `C:\fakepath\<name>`, and no page served over http may navigate to a `file:` URL.
@@ -103,7 +104,15 @@ plug-in, that spin ran on the applet's own thread while the page went on. The ho
 when `AppletList` holds `"logInterface"`, so the spin's loop condition is false on entry. This is the
 precondition the "Unreachable in the port" exemption names.
 
+Every `start()` also waits until the applet's own document is parsed (`DOMContentLoaded`). The plug-in
+started an applet on the applet's thread, seconds after the page had parsed while the JVM loaded, and
+`SCORTEDriver.start()` calls the page's `loadComplete()`, which enables the button `continue1`, parsed after
+the applet's element. Added by the spike (2026-12-08).
+
 `stop()` and `destroy()` are called on `pagehide`, in that order, as the plug-in did when a page was left.
+
+A bound element is drawn as the plug-in drew it: its own box, sized by its `width` and `height` attributes (0
+by 0 on every ADL page), with none of its fallback content (H5).
 
 ### D6. LiveConnect conversions follow each method's Java signature. FOR REVIEW
 
@@ -129,8 +138,9 @@ window with D6's conversions in the other direction (a Java `String` becomes a J
   that logs and saved SCO lists survive a reload. It starts with the files the installer would have put on
   disk that the applets read (`SCORM4ED_TS10ST_HOME` holds the suite folder: the XSL and CSS that
   `LogFileGenerator.copyRequiredFiles` copies, from the built site).
-- **Environment**: `setHostExec` answers `cmd /c set` with `SCORM4ED_TS10ST_HOME=C:\ADL\SCORM_2004_4th_Ed_TS_V1.0_ST`
-  (the folder under the readme's recommended root, `C:\ADL`; CTS_Readme/installInstructions.html), and `os.name` is `Windows XP` (the readme supports Windows XP SP3 and Vista SP1).
+- **Environment**: `setHostExec` answers `cmd.exe /c echo %SCORM4ED_TS10ST_HOME%` with
+  `C:\ADL\SCORM_2004_4th_Ed_TS_V1.0_ST` and any other `%NAME%` with `%NAME%` unchanged, as `cmd` echoes a
+  variable that is not set (the folder under the readme's recommended root, `C:\ADL`; CTS_Readme/installInstructions.html), and `os.name` is `Windows XP` (the readme supports Windows XP SP3 and Vista SP1).
 - **Leaving the browser**: a file the applet writes, and a log the user saves, can be downloaded. The worker
   also serves the disk under `<site>/disk/C/...`, so the log folders' HTML opens in the browser as it opened
   from the disk.
@@ -170,6 +180,26 @@ host adds no dialog of its own.
      port's `SCORTEDriver.setIsBrowserNetscape` with the page's boolean.
 
    The spike stubs what is not yet ported (the log applet) and says so.
+
+   **Result (2026-12-08): passed.** `web/verify/host-spike-e2e.ts` (`npm run verify:host-spike`, in CI) runs
+   it twice: as today's Chrome, which BrowserDetect.js takes for no browser it knows (`Netscape` false), and
+   with a Netscape 8 user agent (`Netscape` true), so the boolean the port receives is shown to be the page's
+   and not the field's default. Planted faults, each seen red, then restored:
+   - the worker inserts no tag: no JVM, the Continue button is never enabled;
+   - `setIsBrowserNetscape` left off the element: the element lacks it, and the port keeps `false` under
+     Netscape;
+   - a JVM per window: the top window's JVM holds only the driver, the log applet is in another realm;
+   - the fallback not hidden: the two "This browser does not have a Java Plug-in" texts show.
+
+   D5's two waits cannot be forced on `SCORTEMain.htm`: its log frame binds before the frameset's `onload`
+   loads the instructions frame, and a page's applets are bound when the parser yields, which for a page this
+   small is after it is parsed. Both plants passed the browser check. They are proven on the JVM instead
+   (`test/page-host-jvm.test.ts`), where the order is forced: without the `logInterface` wait the driver's
+   `start()` spins forever (the test is killed); without the parse wait both tests fail.
+
+   Not yet the full host, and marked SPIKE in the code: the log applet is a stand-in that answers empty
+   strings; arguments and results pass unconverted (D6), with a Java `long` given as a number; the disk is
+   in memory only, with the suite's home as the working directory.
 2. **End to end, SCO test**: a scripted tester runs a test SCO through the live site, and every log line
    the page shows, the Summary and Detailed logs on the disk, and the API results the SCO sees are compared
    with a recording of the original running in Edge IE mode with the Java 8 plug-in (design section 5.4,
@@ -194,4 +224,5 @@ host adds no dialog of its own.
 | H1 | The JVM lives as long as the top-level page that made it | A browser realm ends when its page does; the plug-in's JVM did not |
 | H2 | `JFileChooser.showSaveDialog` answers APPROVE with the suggested file, which is downloaded | The JRE's Swing dialog is not ADL's UI and has no browser equivalent |
 | H3 | A `file:` navigation the browser refuses is completed by the host from the disk (D9) | Pages served over http may not load `file:` URLs |
-| H4 | One `<script>` tag in each delivered page (D3) | The only way to give an unchanged page its applets before its scripts run |
+| H4 | One `<script>` tag in each delivered page (D3); two in a window's page (the bundle, then the host script) | The only way to give an unchanged page its applets before its scripts run |
+| H5 | A bound applet element gets an inline `display`, `width` and `height`, and its document an adopted style sheet hiding the element's children | The plug-in drew a 0 by 0 applet and no fallback; a browser without it draws the fallback text |
