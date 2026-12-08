@@ -34,6 +34,8 @@ export interface Step {
   addTo?: string;
   /** iterator() of the java.util.List the ref holds, kept undrained for a later step (oracle/call-oracle.js header). */
   iterate?: string;
+  /** A new SAX Attributes holding the [qName, value] pairs (oracle/call-oracle.js header). */
+  attributes?: [string | null, string | null][];
   /** A new java.util.logging.LogRecord, the setters called for the keys given (oracle/call-oracle.js header). */
   logRecord?: { level: string; message: string | null; loggerName?: string | null; sourceClassName?: string | null; sourceMethodName?: string | null };
   /** The current text of the StringBuffer the ref holds. */

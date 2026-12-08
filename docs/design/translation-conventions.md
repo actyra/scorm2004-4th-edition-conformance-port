@@ -568,6 +568,15 @@ frame after a `java.util.logging.Logger` frame, and a record built by the script
 stays null on both sides. The constructor reads the clock (the record's millis), so such a scenario pins
 one. Parameters are not offered: no ADL call logs any.
 
+An `attributes` step (`{ attributes: [["result", "INFO~text"], [null, "v"]], as: "a" }`) builds an
+`org.xml.sax.helpers.AttributesImpl` with `addAttribute("", qName, qName, "CDATA", value)` for each pair
+in order (either may be null), recorded as `{"attributes": count}`; the port's `JavaAttributes`
+(`src/java/sax.ts`) reads the pairs back by index. It is how a SAX content handler's scenarios hand
+`startElement` its attributes without a parser: the handler's callbacks are called directly, as a parser
+would call them. A `SAXParseException` for the error callbacks is made with a `new` step (its two
+constructors are `$jdkFactories` of `JavaSAXParseException`; the `Locator` one takes null only), and its
+`toString`, Java 8's (no separator before `publicId: `), is recorded when it is made.
+
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the
 element by its runtime type, as a returned `Object` would be, and can name it for later calls

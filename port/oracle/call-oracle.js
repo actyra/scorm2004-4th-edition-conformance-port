@@ -49,6 +49,9 @@
  *        key left out calls no setter, so the source stays uninferred: built here, with no Logger frame on
  *        the stack, getSourceClassName and getSourceMethodName give null). The level is one of the nine
  *        standard names; parameters are not offered (no ADL record has any). Recorded as {"logRecord": true}
+ *   { attributes: [["qName" | null, "value" | null], ...], as: "a" }   a new org.xml.sax.helpers.AttributesImpl with
+ *        addAttribute("", qName, qName, "CDATA", value) for each pair in order, for a SAX callback's
+ *        Attributes argument; recorded as {"attributes": count}
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
  * elements are read with element steps. An Enumeration or an Iterator a step yields is drained and recorded
  * as {"enumeration": [items]} or {"iterator": [items]}, each item recorded like any value; a later step
@@ -294,6 +297,7 @@ function stepDescriptor(s, refs) {
   if (s.addTo !== undefined) return "Z";
   if (s.iterate !== undefined) return "Ljava/util/Iterator;";
   if (s.logRecord !== undefined) return "Ljava/util/logging/LogRecord;";
+  if (s.attributes !== undefined) return "Lorg/xml/sax/Attributes;";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
@@ -502,6 +506,17 @@ function step(s, refs) {
     wt.flush();
     return null;
   }
+  if (s.attributes !== undefined) {
+    if (!Array.isArray(s.attributes)) throw new Error("attributes step: the attributes must be an array of pairs");
+    var atts = new (Java.type("org.xml.sax.helpers.AttributesImpl"))();
+    s.attributes.forEach(function (qv) {
+      if (!Array.isArray(qv) || qv.length !== 2 || (qv[0] !== null && typeof qv[0] !== "string") || (qv[1] !== null && typeof qv[1] !== "string")) {
+        throw new Error("attributes step: each pair must be [qName or null, value or null]");
+      }
+      atts.addAttribute("", qv[0] === null ? null : new JString(qv[0]), qv[0] === null ? null : new JString(qv[0]), "CDATA", qv[1] === null ? null : new JString(qv[1]));
+    });
+    return atts;
+  }
   if (s.logRecord !== undefined) {
     var lr = s.logRecord;
     var LEVELS = ["OFF", "SEVERE", "WARNING", "INFO", "CONFIG", "FINE", "FINER", "FINEST", "ALL"];
@@ -696,7 +711,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : retTyped(v, desc);
+      rec.ret = s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;

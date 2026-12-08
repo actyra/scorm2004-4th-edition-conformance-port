@@ -1,0 +1,872 @@
+[
+  {
+    "name": "successful-assert results",
+    "steps": [
+      {
+        "new": "org.adl.validator.packagechecker.parsers.SchematronResultContentHandler",
+        "desc": "()V",
+        "args": [],
+        "as": "h"
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": [],
+        "as": "l0"
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "PASSED~all good"
+          ]
+        ],
+        "as": "a0"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a0"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "failed~not good"
+          ]
+        ],
+        "as": "a1"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a1"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "Warning~careful"
+          ]
+        ],
+        "as": "a2"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a2"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "info~note"
+          ]
+        ],
+        "as": "a3"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a3"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "ERROR~unknown type"
+          ]
+        ],
+        "as": "a4"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a4"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "~empty type"
+          ]
+        ],
+        "as": "a5"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a5"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "INFO~a~b~c"
+          ]
+        ],
+        "as": "a6"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a6"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "INFO~"
+          ]
+        ],
+        "as": "a7"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a7"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "id",
+            "x"
+          ],
+          [
+            "result",
+            "PASSED~first"
+          ],
+          [
+            "role",
+            "r"
+          ],
+          [
+            "result",
+            "FAILED~second"
+          ],
+          [
+            "Result",
+            "INFO~not read"
+          ]
+        ],
+        "as": "a8"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a8"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "svrl:result",
+            "INFO~prefixed, not read"
+          ]
+        ],
+        "as": "a9"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a9"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [],
+        "as": "a10"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a10"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          null
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "FAILED~another element"
+          ]
+        ],
+        "as": "a11"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:failed-assert",
+          {
+            "ref": "a11"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "FAILED~another case"
+          ]
+        ],
+        "as": "a12"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "SVRL:successful-assert",
+          {
+            "ref": "a12"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "FAILED~local name only"
+          ]
+        ],
+        "as": "a13"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "successful-assert",
+          {
+            "ref": "a13"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": [],
+        "as": "l1"
+      },
+      {
+        "same": [
+          "l0",
+          "l1"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "results that throw",
+    "steps": [
+      {
+        "new": "org.adl.validator.packagechecker.parsers.SchematronResultContentHandler",
+        "desc": "()V",
+        "args": [],
+        "as": "h"
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "PASSED~kept"
+          ]
+        ],
+        "as": "a14"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a14"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "no separator"
+          ]
+        ],
+        "as": "a15"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a15"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "INFO~before"
+          ],
+          [
+            "result",
+            "PASSED"
+          ],
+          [
+            "result",
+            "INFO~after"
+          ]
+        ],
+        "as": "a16"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a16"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "ERROR~"
+          ]
+        ],
+        "as": "a17"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a17"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            ""
+          ]
+        ],
+        "as": "a18"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a18"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            null
+          ]
+        ],
+        "as": "a19"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a19"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "id",
+            "x"
+          ],
+          [
+            null,
+            "INFO~null name"
+          ]
+        ],
+        "as": "a20"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          "svrl:successful-assert",
+          {
+            "ref": "a20"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "attributes": [
+          [
+            "result",
+            "INFO~null qName"
+          ]
+        ],
+        "as": "a21"
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          null,
+          {
+            "ref": "a21"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      },
+      {
+        "call": "h",
+        "method": "startElement",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V",
+        "args": [
+          "http://purl.oclc.org/dsdl/svrl",
+          "successful-assert",
+          null,
+          null
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      }
+    ]
+  },
+  {
+    "name": "warning, error and fatalError",
+    "steps": [
+      {
+        "new": "org.adl.validator.packagechecker.parsers.SchematronResultContentHandler",
+        "desc": "()V",
+        "args": [],
+        "as": "h"
+      },
+      {
+        "new": "org.xml.sax.SAXParseException",
+        "desc": "(Ljava/lang/String;Lorg/xml/sax/Locator;)V",
+        "args": [
+          "bad element",
+          null
+        ],
+        "as": "e1"
+      },
+      {
+        "new": "org.xml.sax.SAXParseException",
+        "desc": "(Ljava/lang/String;Lorg/xml/sax/Locator;)V",
+        "args": [
+          null,
+          null
+        ],
+        "as": "e2"
+      },
+      {
+        "new": "org.xml.sax.SAXParseException",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V",
+        "args": [
+          "bad",
+          "pub",
+          "sys",
+          3,
+          7
+        ],
+        "as": "e3"
+      },
+      {
+        "new": "org.xml.sax.SAXParseException",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V",
+        "args": [
+          null,
+          null,
+          "file:/x.xml",
+          -1,
+          0
+        ],
+        "as": "e4"
+      },
+      {
+        "new": "org.xml.sax.SAXParseException",
+        "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V",
+        "args": [
+          "first line",
+          "pub",
+          null,
+          0,
+          -1
+        ],
+        "as": "e5"
+      },
+      {
+        "call": "h",
+        "method": "warning",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          {
+            "ref": "e1"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "warning",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          {
+            "ref": "e3"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "warning",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          null
+        ]
+      },
+      {
+        "call": "h",
+        "method": "error",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          {
+            "ref": "e1"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "error",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          {
+            "ref": "e3"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "error",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          null
+        ]
+      },
+      {
+        "call": "h",
+        "method": "fatalError",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          {
+            "ref": "e1"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "fatalError",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          {
+            "ref": "e3"
+          }
+        ]
+      },
+      {
+        "call": "h",
+        "method": "fatalError",
+        "desc": "(Lorg/xml/sax/SAXParseException;)V",
+        "args": [
+          null
+        ]
+      },
+      {
+        "call": "h",
+        "method": "getResultMessages",
+        "desc": "()Ljava/util/List;",
+        "args": []
+      }
+    ]
+  }
+]
