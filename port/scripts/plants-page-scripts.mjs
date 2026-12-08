@@ -1,11 +1,13 @@
 // Writes oracle/plants/page-scripts.json, run against test/page-scripts.test.ts: plants for the statements of
 // the translated page scripts (D2): BrowserDetect.js, About.js, EmulationCode.js, API_13.js and the scripts of
-// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm, the three data-entry pages and Log.htm, with
+// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm, the three data-entry pages, Log.htm and
+// SCORTEInstructions.htm (its plants in plants-page-scripts-instructions.mjs), with
 // src/pages/declare.ts, including the JavaScript
 // semantics a translation could be tempted to "fix" (string < number, the faults kept).
 // Checks that every "from" occurs exactly once in its file.
 // Run from port/: node scripts/plants-page-scripts.mjs
 import { readFileSync, writeFileSync } from "node:fs";
+import { instructionsPlants } from "./plants-page-scripts-instructions.mjs";
 const R = String.raw;
 const p = (file) => (name, from, to) => ({ name, file, from, to });
 const b = p("src/pages/TestSuite/scripts/BrowserDetect.ts");
@@ -506,6 +508,7 @@ const plants = [
 }`, R`  return true;
 }`),
   lg("legend link: the page's own name, not the link's", R`  g.window.open(this.href, "LogLegend"`, R`  g.window.open("LogLegend.htm", "LogLegend"`),
+  ...instructionsPlants,
 ];
 
 for (const pl of plants) {

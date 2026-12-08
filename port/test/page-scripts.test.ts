@@ -22,6 +22,7 @@ import * as ADLDataUI from "../src/pages/TestSuite/scoRTE/ADL_Data_UI.ts";
 import * as CommentsFromLMSUI from "../src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts";
 import * as ObjectivesUI from "../src/pages/TestSuite/scoRTE/Objectives_UI.ts";
 import * as Log from "../src/pages/TestSuite/Log.ts";
+import * as SI from "../src/pages/TestSuite/scoRTE/SCORTEInstructions.ts";
 import * as About from "../src/pages/TestSuite/scripts/About.ts";
 import * as BrowserDetect from "../src/pages/TestSuite/scripts/BrowserDetect.ts";
 import * as EmulationCode from "../src/pages/TestSuite/scripts/EmulationCode.ts";
@@ -311,9 +312,10 @@ interface PageUnit {
   model?: boolean;
   /**
    * Members the model's elements get by id, made fresh for each side: the stand-ins of an applet's methods, or
-   * an element's DOM methods. Getters stay getters.
+   * an element's DOM methods. Getters and setters stay so. `byId` gives the side's model elements, for a member
+   * that changes another (an innerHTML that makes an input afresh).
    */
-  elements?: () => Record<string, object>;
+  elements?: (byId: (id: string) => Record<string, unknown>) => Record<string, object>;
 }
 
 /** Runs a handler of the page on an element double made from its tag's attributes (and `own`), on both sides. */
@@ -328,7 +330,7 @@ function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string
   const dir = unit.path.slice(0, unit.path.lastIndexOf("/") + 1);
   const run = (side: "original" | "translation"): string[] => {
     const model = unit.model === true ? pageModel(text) : null;
-    if (model !== null) for (const [id, own] of Object.entries(unit.elements?.() ?? {})) Object.defineProperties(model.byId(id), Object.getOwnPropertyDescriptors(own));
+    if (model !== null) for (const [id, own] of Object.entries(unit.elements?.((id) => model.byId(id)) ?? {})) Object.defineProperties(model.byId(id), Object.getOwnPropertyDescriptors(own));
     const spec = page();
     if (model !== null) spec.document = Object.assign(model.document, (spec.document as object | undefined) ?? {});
     const d = new PageDouble(spec, model === null ? [] : model.elements.map((e) => [e.name, e.element] as [string, object]));
@@ -364,6 +366,9 @@ function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string
   };
   const want = run("original");
   const got = run("translation");
+  // For reading a scenario's log while writing its assertions (port/.tools/show-line.mjs).
+  const grep = process.env.PAGE_LOG_GREP;
+  if (grep !== undefined) for (const l of want) if (l.includes(grep)) console.log(`PAGE_LOG ${l}`);
   assert.deepEqual(got, want);
   return want;
 }
@@ -727,4 +732,304 @@ test("Log.htm: a browser it does not support is told so at load, and the log sti
   });
   assert.equal(log.filter((l) => l.startsWith("call alert(")).length, 2, "DetectBrowser and initializeTest each ask");
   assert.ok(log.some((l) => l.endsWith('"TestLog_1_1_90") on <#NNlogInterface>')));
+});
+
+// SCORTEInstructions.htm --------------------------------------------------------------------------------------
+
+/** The instructions frame: a browser of one user agent, the SCO test's frames, a fixed clock, and confirm's answers. */
+function instructionsPage(userAgent: string, confirms: boolean[] = [], top: object | null = null): () => PageSpec {
+  return () => {
+    timers = [];
+    let asked = 0;
+    class FixedDate {
+      toLocaleString(): string {
+        return "Tuesday, April 07, 2009 10:05:00 AM";
+      }
+    }
+    return {
+      navigator: { userAgent },
+      alert: (_m: string) => undefined,
+      confirm: (_m: string) => confirms[asked++] ?? false,
+      open: (_u: unknown, _n: unknown, _f: unknown) => ({ close: () => undefined }),
+      setTimeout: (code: unknown, _delay: unknown) => {
+        timers.push(code);
+        return timers.length;
+      },
+      focus: () => undefined,
+      top: top ?? { frames: [{ name: "topframe" }, { name: "instructions" }, { name: "log" }] },
+      Date: FixedDate,
+    };
+  };
+}
+
+/**
+ * The driver's stand-in (src/org/adl/testsuite/rte/sco/SCORTEDriver.ts): its checks answer as the data model's
+ * would for the values the scenarios type, and its file input is a saved list. The rows scroll; scoLocDiv's
+ * innerHTML makes the file input afresh, so its value is empty again.
+ */
+const instructionElements = (byId: (id: string) => Record<string, unknown>): Record<string, object> => {
+  const driver = (): object => ({
+    setIsBrowserNetscape: (_n: unknown) => undefined,
+    abortSCOTest: () => undefined,
+    checkDurationType: (v: unknown) => typeof v === "string" && /^P(\d+Y)?(\d+M)?(\d+D)?(T(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$/.test(v) && v !== "P" && !v.endsWith("T"),
+    checkTimeSpanType: (v: unknown) => typeof v === "string" && /^\d{4}(-\d{2}(-\d{2}(T\d{2}(:\d{2}(:\d{2})?)?)?)?)?$/.test(v),
+    setTestIDInfo: (_d: unknown, _n: unknown, _v: unknown, _w: unknown) => undefined,
+    startTest: (..._args: unknown[]) => undefined,
+    endTest: (_a: unknown, _b: unknown, _c: unknown) => undefined,
+    doWriteLogEntry: (_l: unknown, _t: unknown, _m: unknown) => undefined,
+    doFileOutput: (_p: unknown, _s: unknown) => undefined,
+    doFileInput: (_p: unknown) => "C:\\scos\\b.htm,C:\\scos\\c|d|e.htm,,file:///C:/f.htm,",
+  });
+  let html = '<input size="40" type="file" id="fileLoc" name="fileLoc" />';
+  const row = (): object => ({ scrollIntoView: () => undefined });
+  return {
+    NNAPIImplementation: driver(),
+    APIImplementation: driver(),
+    row_step_2: row(),
+    row_step_3: row(),
+    row_step_4: row(),
+    scoLocDiv: {
+      get innerHTML(): string {
+        return html;
+      },
+      set innerHTML(h: string) {
+        html = h;
+        byId("fileLoc").value = "";
+      },
+    },
+  };
+};
+
+const instructionsUnit: PageUnit = {
+  path: "TestSuite/scoRTE/SCORTEInstructions.htm",
+  model: true,
+  elements: instructionElements,
+  blocks: { 3: SI.block3 },
+  srcs: { "../scripts/EmulationCode.js": EmulationCode.install, "../scripts/BrowserDetect.js": BrowserDetect.install },
+  handlers: {
+    "handler:body.onload@1155": SI.body_onload_1155,
+    "handler:body.onunload@1155": SI.body_onunload_1155,
+    "handler:a.onclick@1231": SI.a_onclick_1231,
+    "handler:input.onclick@1306": SI.input_onclick_1306,
+    "handler:input.onclick@1375": SI.input_onclick_1375,
+    "handler:input.onclick@1408": SI.input_onclick_1408,
+    "handler:input.onclick@1414": SI.input_onclick_1414,
+    "handler:input.onclick@1427": SI.input_onclick_1427,
+    "handler:input.onclick@1526": SI.input_onclick_1526,
+    "handler:input.onclick@1564": SI.input_onclick_1564,
+    "handler:input.onclick@1579": SI.input_onclick_1579,
+    "handler:input.onclick@1651": SI.input_onclick_1651,
+    "handler:input.onclick@1694": SI.input_onclick_1694,
+    "handler:input.onclick@1697": SI.input_onclick_1697,
+    "handler:input.onclick@1706": SI.input_onclick_1706,
+  },
+};
+
+const FIREFOX3 = "Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.9.0.5) Gecko/2008120122 Firefox/3.0.5";
+const IE6 = "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)";
+
+/** The handlers by what a tester clicks. */
+const CLICK = {
+  continue1: "handler:input.onclick@1306",
+  addToList: "handler:input.onclick@1375",
+  saveList: "handler:input.onclick@1408",
+  clearList: "handler:input.onclick@1414",
+  continue2: "handler:input.onclick@1427",
+  comment1: "handler:input.onclick@1526",
+  objective1: "handler:input.onclick@1564",
+  datamap1: "handler:input.onclick@1579",
+  continue3: "handler:input.onclick@1651",
+  begin: "handler:input.onclick@1694",
+  end: "handler:input.onclick@1697",
+  finish: "handler:input.onclick@1706",
+};
+
+test("SCORTEInstructions.htm: a tester's whole run of several SCOs outside IE, with every check refusing first", () => {
+  const log = samePage(instructionsUnit, instructionsPage(FIREFOX3, [false, true]), (w, d, run) => {
+    d.step("onload", () => run("handler:body.onload@1155"));
+    d.step("the timer fires", () => fire(d));
+    d.step("the driver has loaded", () => call(w, "loadComplete"));
+    d.step("step 1", () => {
+      fill(w, { pname: "Sample SCO", pversion: "1.0", pvname: "ADL" });
+      return run(CLICK.continue1);
+    });
+    d.step("step 2 with no SCO listed", () => run(CLICK.continue2));
+    d.step("a SCO added", () => {
+      fill(w, { fileLoc: "C:\\scos\\a,1,2.htm" });
+      return run(CLICK.addToList);
+    });
+    d.step("Add to List with nothing chosen", () => run(CLICK.addToList));
+    d.step("a saved list added", () => {
+      fill(w, { fileLoc: "C:\\lists\\scos.txt" });
+      return run(CLICK.addToList);
+    });
+    d.step("a .txt name too short to be one", () => {
+      fill(w, { fileLoc: "txt" });
+      return run(CLICK.addToList);
+    });
+    for (const timeout of ["abc", "-1", ""]) {
+      d.step(`step 2 with a time-out of ${JSON.stringify(timeout)}`, () => {
+        fill(w, { inittimeout: timeout });
+        return run(CLICK.continue2);
+      });
+    }
+    d.step("Save The List with no file named", () => run(CLICK.saveList));
+    d.step("Save The List to a file, not confirmed, then confirmed", () => {
+      fill(w, { fileLoc: "C:\\lists\\out.txt" });
+      run(CLICK.saveList);
+      fill(w, { fileLoc: "C:\\lists\\out.txt" });
+      return run(CLICK.saveList);
+    });
+    d.step("Save The List to a file named txt: taken as a .txt file, not confirmed", () => {
+      fill(w, { fileLoc: "txt" });
+      return run(CLICK.saveList);
+    });
+    d.step("the list typed with blank and Windows lines", () => fill(w, { ListOfSCOs: "C:\\x.htm\r\n\r\n\nC:\\y,z,w.htm\r\n" }));
+    d.step("step 2 with a straggler in the file box", () => {
+      fill(w, { inittimeout: "30", fileLoc: "C:\\scos\\last.htm" });
+      return run(CLICK.continue2);
+    });
+    d.step("step 3 refused on every field", () => {
+      fill(w, { f_scaledscore: "2", f_maxtimeallowed: "1 hour", f_completionthreshold: "x" });
+      return run(CLICK.continue3);
+    });
+    d.step("step 3 refused on the ranges", () => {
+      fill(w, { f_scaledscore: "-1.5", f_maxtimeallowed: "", f_completionthreshold: "1.5" });
+      return run(CLICK.continue3);
+    });
+    d.step("step 3 refused on a not-a-number score", () => {
+      fill(w, { f_scaledscore: "abc", f_completionthreshold: "-0.1" });
+      return run(CLICK.continue3);
+    });
+    d.step("comments window opened and done", () => {
+      run(CLICK.comment1);
+      return call(w, "doneAddingComments");
+    });
+    d.step("objectives window opened and done", () => {
+      run(CLICK.objective1);
+      return call(w, "doneAddingObjective");
+    });
+    d.step("data map window opened and done", () => {
+      run(CLICK.datamap1);
+      return call(w, "doneAddingDataMap");
+    });
+    for (const time of ["", "2009-04-07T10:05:00", "yesterday"]) {
+      d.step(`validateDateTime(${JSON.stringify(time)})`, () => call(w, "validateDateTime", time));
+    }
+    d.step("step 3 accepted", () => {
+      fill(w, {
+        f_studentid: "u2",
+        f_studentname: "Jane Learner",
+        f_creditflag: "no-credit",
+        f_lessonmodeflag: "browse",
+        f_launchdata: "start=3",
+        f_scaledscore: "0.5",
+        f_maxtimeallowed: "PT1H30M",
+        f_timelimitaction: "exit,message",
+        f_completionthreshold: "0.8",
+      });
+      return run(CLICK.continue3);
+    });
+    d.step("data the other windows handed back", () => {
+      w.commentsFromLMS = "[1c]c[2l]l[3t]2009[EOC]";
+      w.objectivesData = "[4i]o1[5c]0.5[6u]passed[EOO]";
+      w.datamapData = "[5i]m1[6a]true<>false[EODM]";
+    });
+    d.step("Launch SCO", () => run(CLICK.begin));
+    d.step("the driver launches the first SCO", () => call(w, "launchSCO", "C:\\scos\\a,1,2.htm", "0"));
+    d.step("the driver writes to the log", () => call(w, "writeLogEntry", "0", "2", "Initialize passed"));
+    d.step("confirmQuit while testing", () => call(w, "confirmQuit"));
+    d.step("the driver launches the next SCO", () => call(w, "launchSCO", "C:\\scos\\b.htm", "2"));
+    d.step("the driver ends the SCO", () => call(w, "terminateTest", "0"));
+    d.step("confirmQuit when complete", () => call(w, "confirmQuit"));
+    d.step("Complete Test", () => run(CLICK.end));
+    d.step("the timer fires", () => fire(d));
+    d.step("step 4", () => call(w, "step4"));
+    d.step("step 3 for the next SCO: Launch SCO enabled now", () => run(CLICK.continue3));
+    d.step("endTest(\"true\") as text: not == true; the next SCO, no terminate", () => {
+      w.finishedCalled = false;
+      return call(w, "endTest", "true");
+    });
+    d.step("endTest(1), with no terminate", () => {
+      w.finishedCalled = false;
+      return call(w, "endTest", 1);
+    });
+    d.step("endTest(false) past the last SCO", () => call(w, "endTest", false));
+    d.step("the last SCO ended", () => {
+      w.finishedCalled = true;
+      w.currentSCO = (w.totalNumberOfSCOs as number) - 1;
+      return call(w, "endTest", false);
+    });
+    d.step("the last SCO ended again, not finished", () => {
+      w.finishedCalled = false;
+      w.currentSCO = (w.totalNumberOfSCOs as number) - 1;
+      return call(w, "endTest", true);
+    });
+    d.step("Launch SCO when every SCO is done: nothing started", () => run(CLICK.begin));
+    d.step("Launch SCO with a blank entry in the script's list, the fields emptied by step 4", () => {
+      w.scoArray = ["C:\\p.htm", "", "C:\\q.htm"];
+      w.currentSCO = 0;
+      return run(CLICK.begin);
+    });
+    d.step("both timers fire", () => {
+      fire(d);
+      return fire(d);
+    });
+    for (const loc of ["C:\\a\\b.htm", "plain.htm", "\\\\server\\share\\c.htm"]) {
+      d.step(`fixString(${JSON.stringify(loc)})`, () => call(w, "fixString", loc));
+    }
+    d.step("Clear The List", () => {
+      w.scoArray = ["kept by the script"];
+      return run(CLICK.clearList);
+    });
+    d.step("Save The List, now empty", () => run(CLICK.saveList));
+    d.step("Abort Test", () => run(CLICK.finish));
+    d.step("onunload after the abort", () => run("handler:body.onunload@1155"));
+    d.step("the About link", () => run("handler:a.onclick@1231", { href: "http://host/TestSuite/scoRTE/scorteabout.htm#multSCO" }));
+  });
+  assert.ok(log.includes('call setTimeout("API_1484_11.setIsBrowserNetscape(Netscape)", number:20)'));
+  assert.ok(log.includes("call #NNAPIImplementation.setIsBrowserNetscape(boolean:false) on <#NNAPIImplementation>"), "the timer's text found the driver");
+  const started = log.find((l) => l.startsWith("call #NNAPIImplementation.startTest("));
+  assert.ok(started !== undefined && started.includes('y|z,w.htm,') && !started.includes("\\r") && !started.includes("\\n"), "the typed list: its comma made a bar, its line ends gone");
+  assert.ok(
+    started.includes('"30", "u2", "Jane Learner", "no-credit", "browse", "start=3", "[1c]c[2l]l[3t]2009[EOC]", "[4i]o1[5c]0.5[6u]passed[EOO]", "[5i]m1[6a]true<>false[EODM]", "0.5", "PT1H30M", "exit,message", "0.8")'),
+    "the initialization data in the driver's order",
+  );
+  assert.ok(log.includes('call #NNAPIImplementation.setTestIDInfo("Tuesday, April 07, 2009 10:05:00 AM", "Sample SCO", "1.0", "ADL") on <#NNAPIImplementation>'));
+  const saved = log.find((l) => l.startsWith("call #NNAPIImplementation.doFileOutput("));
+  assert.ok(saved !== undefined && saved.includes("a|1,2.htm,") && saved.includes("c|d|e.htm,"), "the first comma of each made a bar again");
+  assert.equal(saved.split("file:///C:/f.htm,").length, 3, "the three-letter name \"txt\" passed as a .txt file and loaded the saved list again");
+  assert.ok(log.includes('call alert("You must select at least one SCO to save a .txt file.")'));
+  assert.ok(log.includes('call setTimeout("API_1484_11.endTest(true, false, true)", number:100)'));
+  assert.ok(log.includes('call setTimeout("API_1484_11.endTest(false, false, false)", number:100)'));
+  assert.ok(log.some((l) => l.startsWith("  scoToTest = ") && l.endsWith('b.htm"')), "scoToTest lands on the window");
+});
+
+test("SCORTEInstructions.htm: in IE the inner object is the driver, the list is not wrapped, and leaving unannounced aborts", () => {
+  const log = samePage(instructionsUnit, instructionsPage(IE6), (w, d, run) => {
+    d.step("onload", () => run("handler:body.onload@1155"));
+    d.step("the timer fires", () => fire(d));
+    d.step("Abort Test before any SCO", () => run(CLICK.finish));
+    d.step("onunload, the abort flag cleared", () => {
+      w.isTestAborted = false;
+      return run("handler:body.onunload@1155");
+    });
+  });
+  assert.ok(log.includes('set #ListOfSCOs.wrap = "off"'));
+  assert.ok(log.includes("call #APIImplementation.abortSCOTest() on <#APIImplementation>"));
+});
+
+test("SCORTEInstructions.htm: before onload no driver is known, and a frame with no frames fails the load after the declarations", () => {
+  samePage(instructionsUnit, instructionsPage(FIREFOX3), (w, d, run) => {
+    d.step("Abort Test before onload", () => run(CLICK.finish));
+    d.step("onunload before onload", () => run("handler:body.onunload@1155"));
+    d.step("validateDateTime before onload", () => call(w, "validateDateTime", "2009"));
+    d.step("Complete Test with no SCO window", () => run(CLICK.end));
+  });
+  const log = samePage(instructionsUnit, instructionsPage(FIREFOX3, [], {}), (w, d) => {
+    d.step("the functions are there", () => typeof w.startTest);
+  });
+  assert.ok(log.includes("threw TypeError"));
+  assert.ok(log.includes("  scoWin = undefined:undefined"), "declared before the statement that threw");
+  assert.ok(log.includes('value "function"'));
 });

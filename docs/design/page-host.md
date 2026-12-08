@@ -58,7 +58,8 @@ instead.
 EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 12 members, #76), **and the first pages** (SCORTEMain.htm,
 SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the three data-entry pages**
 (ADL_Data_UI.htm, CommentsFromLMS_UI.htm, Objectives_UI.htm: 18 members, #78), **and the log page** (Log.htm:
-12 members, #79).
+12 members, #79), **and the instructions page** (SCORTEInstructions.htm: 47 members, #80). With #80 every
+page script the SCO test runs is translated.
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -135,6 +136,22 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
     This exposed a fault in #76: when API_13.js's first statement threw for want of an opener, the
     translation lacked `logWindow` and `mCalledOnce`, which a browser has. The fix is in API_13.ts's
     install.
+- **The instructions page (#80)**:
+  - The SCORTEDriver applet's stand-in has the methods the page calls, named as in
+    src/org/adl/testsuite/rte/sco/SCORTEDriver.ts. Its duration and time checks answer as the data model's
+    would for the values the scenarios type, and its file input is a saved list.
+  - `scoLocDiv`'s `innerHTML` setter empties `#fileLoc`, as a browser's new input is empty. A unit's
+    `elements` factory is given the model's `byId` for this.
+  - The scenarios follow a tester through all four steps for several SCOs, each check refusing before it
+    accepts. The driver's calls back (launchSCO, writeLogEntry, terminateTest, loadComplete) and the
+    endTest timers are included. There is an IE run, and runs before onload and with a frameset that has no
+    frames.
+  - Faults the scenarios show, kept:
+    - a three-letter name such as "txt" passes the `.txt` check (`lastIndexOf` gives -1, and so does
+      `length - 4`), so the saved list is loaded again;
+    - only the first "," of an address becomes "|", and only the first "|" comes back;
+    - `endTest("true")` takes the no-compliance branch, because `"true" == true` is false;
+    - scoToTest and stringHolder land on the window.
 - **The oracle** (test/lib/page-double.ts, test/page-scripts.test.ts):
   - The double is a window of recording page objects: navigator, document, elements, alert and so on.
   - The original runs in `node:vm` on a context made from it, so its declarations land on it as a
@@ -154,7 +171,8 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
   - `src/pages/**` is in the 100% coverage gate.
-  - 236 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 232 caught. The
+  - 385 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs` and
+    `scripts/plants-page-scripts-instructions.mjs`): 381 caught. The
     other four are equivalent, each with its reason in the file:
     - `Number(v) < 6` against `v < 6`, where both convert by ToNumber;
     - `g.opener` against `g.window.opener`, the same property of the same object;
@@ -167,8 +185,7 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the 
   - A window with no opener throws at load and again at the call, on both sides. A window holding its own
     `API_1484_11` shows that the opener's API object is the one called.
 - **Next:**
-  - SCORTEInstructions.htm (47 members), the SCO test's last page, which drives the test through the
-    SCORTEDriver applet and opens the data-entry windows.
+  - The Content Package and LMS tests' page scripts, on the same oracle.
 
 ### D3. A service worker puts one script tag into each page it delivers. FOR REVIEW
 
@@ -588,7 +605,8 @@ box cannot give: H8, open.
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
    scripts (#75), API_13.js (#76), the first four
-   pages (#77), the three data-entry pages (#78), Log.htm (#79).
+   pages (#77), the three data-entry pages (#78), Log.htm (#79), SCORTEInstructions.htm (#80): every page
+   script of the SCO test.
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)

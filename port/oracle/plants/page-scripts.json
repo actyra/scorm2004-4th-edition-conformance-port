@@ -1391,6 +1391,900 @@
       "file": "src/pages/TestSuite/Log.ts",
       "from": "  g.window.open(this.href, \"LogLegend\"",
       "to": "  g.window.open(\"LogLegend.htm\", \"LogLegend\""
+    },
+    {
+      "name": "Instructions initializeTest: wrap set outside IE",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.IE) {\n    g.document.getElementById(\"ListOfSCOs\").wrap = \"off\";",
+      "to": "  if (!g.IE) {\n    g.document.getElementById(\"ListOfSCOs\").wrap = \"off\";"
+    },
+    {
+      "name": "Instructions initializeTest: wrap value",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": ".wrap = \"off\";",
+      "to": ".wrap = \"soft\";"
+    },
+    {
+      "name": "Instructions initializeTest: test not begun",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.DetectBrowser();\n  g.beginTest();",
+      "to": "  g.DetectBrowser();"
+    },
+    {
+      "name": "Instructions beginTest: IE's driver outside IE",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (!g.IE) {\n    g.API_1484_11 = g.document.getElementById(\"NNAPIImplementation\")",
+      "to": "  if (g.IE) {\n    g.API_1484_11 = g.document.getElementById(\"NNAPIImplementation\")"
+    },
+    {
+      "name": "Instructions beginTest: the timer given a function",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.window.setTimeout(\"API_1484_11.setIsBrowserNetscape(Netscape)\", 20);",
+      "to": "g.window.setTimeout((() => g.API_1484_11?.setIsBrowserNetscape(g.Netscape)) as unknown as string, 20);"
+    },
+    {
+      "name": "Instructions beginTest: timer delay",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "\"API_1484_11.setIsBrowserNetscape(Netscape)\", 20);",
+      "to": "\"API_1484_11.setIsBrowserNetscape(Netscape)\", 0);"
+    },
+    {
+      "name": "Instructions beginTest: log frame not read again",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  // Initialize the logWindow\n  g.logWindow = g.top.frames[2];\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions beginTest: vendor kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"pvname\").value = \"\";",
+      "to": ""
+    },
+    {
+      "name": "Instructions beginTest: test marked complete",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.testComplete = false;\n}",
+      "to": "  g.testComplete = true;\n}"
+    },
+    {
+      "name": "Instructions launchSCO: count not kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.scosLaunched++;",
+      "to": ""
+    },
+    {
+      "name": "Instructions launchSCO: the first SCO terminates",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "if (g.scosLaunched > 1)",
+      "to": "if (g.scosLaunched >= 1)"
+    },
+    {
+      "name": "Instructions launchSCO: errors not passed",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.terminateTest(errors);",
+      "to": "    g.terminateTest(\"0\");"
+    },
+    {
+      "name": "Instructions launchSCO: scoToTest not on the window",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.scoToTest = scoLoc;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions launchSCO: log",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.writeLogEntry(g._BOTH, g._INFO, \"Attempting to Launch SCO \"",
+      "to": "g.writeLogEntry(g._DLOG, g._INFO, \"Attempting to Launch SCO \""
+    },
+    {
+      "name": "Instructions launchSCO: finished flag kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.finishedCalled = false;\n\n  if (g.scoWin == null) {",
+      "to": "\n  if (g.scoWin == null) {"
+    },
+    {
+      "name": "Instructions launchSCO: no loading message",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.writeLogEntry(g._SLOG, g._INFO, \"Loading the Sharable Content Object\");\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions launchSCO: the next window not opened",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.scoWin = g.window.open(\"SCOWrapper.htm\");\n  }\n}",
+      "to": "  }\n}"
+    },
+    {
+      "name": "Instructions fixString: split on slashes",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.stringHolder = tmp.split(\"\\\\\");",
+      "to": "g.stringHolder = tmp.split(\"/\");"
+    },
+    {
+      "name": "Instructions fixString: scheme",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "const tmp1 = \"file:\\\\\\\\/\";",
+      "to": "const tmp1 = \"file:///\";"
+    },
+    {
+      "name": "Instructions fixString: separator",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "const tmp2 = \"/\\\\\";",
+      "to": "const tmp2 = \"/\";"
+    },
+    {
+      "name": "Instructions fixString: the last part separated too",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "if (i != size - 1)",
+      "to": "if (i != size)"
+    },
+    {
+      "name": "Instructions abortTest: not flagged",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.isTestAborted = true;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions abortTest: stop icon hidden",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.document.getElementById(\"status_fail_4\").style.visibility = \"visible\";",
+      "to": "g.document.getElementById(\"status_fail_4\").style.visibility = \"hidden\";"
+    },
+    {
+      "name": "Instructions abortTest: Launch SCO left enabled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"begin\").disabled = true;\n  g.document.getElementById(\"comment1\").disabled = true;",
+      "to": "  g.document.getElementById(\"comment1\").disabled = true;"
+    },
+    {
+      "name": "Instructions abortTest: data map left enabled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"datamap1\").disabled = true;\n\n  g.writeLogEntry(g._BOTH, g._TERMINATE",
+      "to": "\n  g.writeLogEntry(g._BOTH, g._TERMINATE"
+    },
+    {
+      "name": "Instructions abortTest: one message",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.writeLogEntry(g._BOTH, g._TERMINATE, \"NON-COMPLIANT Sharable Content Object\");\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions abortTest: driver not told",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  // Report to the driver that the SCO has been aborted\n  api(g).abortSCOTest();",
+      "to": "  // Report to the driver that the SCO has been aborted"
+    },
+    {
+      "name": "Instructions abortTest: SCO window left open",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.scoWin.close();\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions abortTest: errors",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.terminateTest(\"1\");",
+      "to": "  g.terminateTest(\"0\");"
+    },
+    {
+      "name": "Instructions unloadTest: aborts after an abort",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.isTestAborted == false) {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "Instructions validateInput: time-out as a number",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.timeoutValue = g.document.getElementById(\"inittimeout\").value;",
+      "to": "  g.timeoutValue = Number(g.document.getElementById(\"inittimeout\").value);"
+    },
+    {
+      "name": "Instructions validateInput: not-a-number let through",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (isNaN(g.timeoutValue as number) != false) {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Instructions validateInput: negative let through",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if ((g.timeoutValue as number) < 0) {",
+      "to": "    if ((g.timeoutValue as number) < -1) {"
+    },
+    {
+      "name": "Instructions validateInput: list not required",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.scoAddToList == \"\") {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Instructions validateInput: no alert",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    errMsg += \"There are no SCOs listed to test.\\n\";\n    errors++;\n  }\n\n  if (errors != 0) {\n    g.alert(errMsg);",
+      "to": "    errMsg += \"There are no SCOs listed to test.\\n\";\n    errors++;\n  }\n\n  if (errors != 0) {"
+    },
+    {
+      "name": "Instructions validateInput: an empty list not counted",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    errMsg += \"There are no SCOs listed to test.\\n\";\n    errors++;",
+      "to": "    errMsg += \"There are no SCOs listed to test.\\n\";"
+    },
+    {
+      "name": "Instructions validateStep3Data: a score not a number passes",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (isNaN(iScaledScore) != false) {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Instructions validateStep3Data: score below -1",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "iScaledScore < -1.0",
+      "to": "iScaledScore < -2.0"
+    },
+    {
+      "name": "Instructions validateStep3Data: score above 1",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "iScaledScore > 1.0",
+      "to": "iScaledScore > 2.0"
+    },
+    {
+      "name": "Instructions validateStep3Data: duration not checked",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (iMaxTimeAllowed != \"\" && api(g).checkDurationType(iMaxTimeAllowed) != true) {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Instructions validateStep3Data: an empty duration checked",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (iMaxTimeAllowed != \"\" && api(g).checkDurationType(iMaxTimeAllowed) != true) {",
+      "to": "  if (api(g).checkDurationType(iMaxTimeAllowed) != true) {"
+    },
+    {
+      "name": "Instructions validateStep3Data: a threshold not a number passes",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (isNaN(iCompletionThreshold) != false) {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Instructions validateStep3Data: threshold below 0",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "iCompletionThreshold < 0.0",
+      "to": "iCompletionThreshold < -1.0"
+    },
+    {
+      "name": "Instructions validateStep3Data: threshold above 1",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "iCompletionThreshold > 1.0",
+      "to": "iCompletionThreshold > 2.0"
+    },
+    {
+      "name": "Instructions validateStep3Data: no alert",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "      errMsg += \"Completion Threshold must be a numeric value \" + \"between 0.0 and 1.0\\n\";\n      errors++;\n    }\n  }\n\n  if (errors != 0) {\n    g.alert(errMsg);",
+      "to": "      errMsg += \"Completion Threshold must be a numeric value \" + \"between 0.0 and 1.0\\n\";\n      errors++;\n    }\n  }\n\n  if (errors != 0) {"
+    },
+    {
+      "name": "Instructions validateDateTime: an empty time checked",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (checkTime != \"\" && api(g).checkTimeSpanType(checkTime) != true) {",
+      "to": "  if (api(g).checkTimeSpanType(checkTime) != true) {"
+    },
+    {
+      "name": "Instructions validateDateTime: inverted",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (checkTime != \"\" && api(g).checkTimeSpanType(checkTime) != true) {",
+      "to": "  if (checkTime != \"\" && api(g).checkTimeSpanType(checkTime) == true) {"
+    },
+    {
+      "name": "Instructions startTest: Launch SCO left enabled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"begin\").disabled = true;\n  g.document.getElementById(\"end\").disabled = false;",
+      "to": "  g.document.getElementById(\"end\").disabled = false;"
+    },
+    {
+      "name": "Instructions startTest: the machine's clock",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  const cDate = new g.Date();",
+      "to": "  const cDate = new Date();"
+    },
+    {
+      "name": "Instructions startTest: vendor not sent",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"pvname\").value,\n  );",
+      "to": "    \"\",\n  );"
+    },
+    {
+      "name": "Instructions startTest: data not set up",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.setupInitializationData();\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions startTest: started when every SCO is done",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (!(g.currentSCO == g.totalNumberOfSCOs)) {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "Instructions startTest: every comma a bar",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "line = g.scoArray[i].replace(\",\", \"|\");",
+      "to": "line = g.scoArray[i].replace(/,/g, \"|\");"
+    },
+    {
+      "name": "Instructions startTest: carriage return kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "        line = line.replace(\"\\r\", \"\");\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions startTest: blank entries sent",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "      if (g.scoArray[i] != \"\") {\n        line",
+      "to": "      if (true) {\n        line"
+    },
+    {
+      "name": "Instructions startTest: learner id and name swapped",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "      g.studentid,\n      g.studentname,",
+      "to": "      g.studentname,\n      g.studentid,"
+    },
+    {
+      "name": "Instructions startTest: data map not sent",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "      g.datamapData,\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions setupInitializationData: learner id always taken",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.document.getElementById(\"f_studentid\").value != \"\") {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "Instructions setupInitializationData: name not read",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.studentname = g.document.getElementById(\"f_studentname\").value;",
+      "to": "    g.studentname = \"Joe Student\";"
+    },
+    {
+      "name": "Instructions setupInitializationData: credit not read",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.credit = g.document.getElementById(\"f_creditflag\").value;",
+      "to": "    g.credit = \"credit\";"
+    },
+    {
+      "name": "Instructions setupInitializationData: launch data not read",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.launchdata = g.document.getElementById(\"f_launchdata\").value;",
+      "to": "    g.launchdata = \"\";"
+    },
+    {
+      "name": "Instructions setupInitializationData: time limit action not read",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.document.getElementById(\"f_timelimitaction\").value != \"\") {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Instructions setupInitializationData: threshold not read",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.completionthreshold = g.document.getElementById(\"f_completionthreshold\").value;",
+      "to": "    g.completionthreshold = \"\";"
+    },
+    {
+      "name": "Instructions terminateTest: not complete",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.testComplete = true;\n  g.totalError = errors;",
+      "to": "  g.totalError = errors;"
+    },
+    {
+      "name": "Instructions terminateTest: errors not kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.totalError = errors;",
+      "to": "  g.totalError = \"0\";"
+    },
+    {
+      "name": "Instructions terminateTest: finished not marked",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.finishedCalled = true;\n  g.window.focus();",
+      "to": "  g.window.focus();"
+    },
+    {
+      "name": "Instructions terminateTest: no focus",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.window.focus();\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions showCheck: check hidden",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.document.getElementById(\"status_ok_4\").style.visibility = \"visible\";",
+      "to": "g.document.getElementById(\"status_ok_4\").style.visibility = \"hidden\";"
+    },
+    {
+      "name": "Instructions showCheck: stop icon left",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"status_fail_4\").style.visibility = \"hidden\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions endTest: compared strictly",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (reportCompliance == true) {",
+      "to": "  if (reportCompliance === true) {"
+    },
+    {
+      "name": "Instructions endTest: compliance arguments",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "\"API_1484_11.endTest(true, false, true)\"",
+      "to": "\"API_1484_11.endTest(true, true, true)\""
+    },
+    {
+      "name": "Instructions endTest: SCO window left open",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  (g.scoWin as OpenedWindow).close();\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions endTest: count not advanced",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.currentSCO++;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions endTest: never the last",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.currentSCO == g.totalNumberOfSCOs) {\n    g.document.getElementById(\"finish\").disabled = true;",
+      "to": "  if (false) {\n    g.document.getElementById(\"finish\").disabled = true;"
+    },
+    {
+      "name": "Instructions endTest: step 3 not disabled at the end",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"row_step_3\").disabled = true;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions endTest: the check shown unfinished, last",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (g.finishedCalled) {\n      g.showCheck();\n    }\n  } else {",
+      "to": "    if (true) {\n      g.showCheck();\n    }\n  } else {"
+    },
+    {
+      "name": "Instructions endTest: step 3 not run",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.step3();\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions endTest: the check shown unfinished, next",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (g.finishedCalled) {\n      g.showCheck();\n    }\n  }\n}",
+      "to": "    if (true) {\n      g.showCheck();\n    }\n  }\n}"
+    },
+    {
+      "name": "Instructions writeLogEntry: arguments",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "api(g).doWriteLogEntry(log, type, msg);",
+      "to": "api(g).doWriteLogEntry(type, log, msg);"
+    },
+    {
+      "name": "Instructions confirmQuit: always",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.testComplete == false) {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "Instructions confirmQuit: message",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "\"page, \\nthe test will be terminated",
+      "to": "\"page, the test will be terminated"
+    },
+    {
+      "name": "Instructions addComments1: window not kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.commentswin = g.window.open(",
+      "to": "  g.window.open("
+    },
+    {
+      "name": "Instructions addObjectiveData1: window name",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "\"Objectives_UI.htm\", \"ObjectiveData\"",
+      "to": "\"Objectives_UI.htm\", \"Objectives\""
+    },
+    {
+      "name": "Instructions addDataMap1: features",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "\"ADL_Data_UI.htm\", \"DataMap\", \"HEIGHT=185,WIDTH=425\"",
+      "to": "\"ADL_Data_UI.htm\", \"DataMap\", \"HEIGHT=185\""
+    },
+    {
+      "name": "Instructions doneAddingComments: window left open",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  (g.commentswin as OpenedWindow).close();",
+      "to": ""
+    },
+    {
+      "name": "Instructions doneAddingObjective: button left enabled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"objective1\").disabled = true;\n  (g.objectivewin",
+      "to": "  (g.objectivewin"
+    },
+    {
+      "name": "Instructions doneAddingDataMap: window left open",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  (g.datamapwin as OpenedWindow).close();",
+      "to": ""
+    },
+    {
+      "name": "Instructions loadComplete: Continue stays disabled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"continue1\").disabled = false;",
+      "to": "  g.document.getElementById(\"continue1\").disabled = true;"
+    },
+    {
+      "name": "Instructions step1: list hidden",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"ListOfSCOs\").style.visibility = \"visible\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step1: title editable",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"pname\").readOnly = true;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step1: not scrolled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"row_step_2\").scrollIntoView();\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step2: straggler ignored",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (g.document.getElementById(\"fileLoc\").value != \"\") {\n    g.buildList();",
+      "to": "  if (false) {\n    g.buildList();"
+    },
+    {
+      "name": "Instructions step2: list not rebuilt",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.createArray();\n\n  if (g.validateInput() == true) {",
+      "to": "\n  if (g.validateInput() == true) {"
+    },
+    {
+      "name": "Instructions step2: stop icon kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"status_fail_2\").style.visibility = \"hidden\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step2: time-out editable",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"inittimeout\").readOnly = true;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step2: stop icon not shown",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"status_fail_2\").style.visibility = \"visible\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step3: first-SCO flag not cleared",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "      g.multipleSCOFirstSCO = \"false\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step3: Launch SCO enabled the first time",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (g.multipleSCOFirstSCO == \"true\") {",
+      "to": "    if (false) {"
+    },
+    {
+      "name": "Instructions step3: credit editable",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"f_creditflag\").disabled = true;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step3: stop icon not shown",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"status_fail_3\").style.visibility = \"visible\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step4: learner id kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  // Re-initialize all data for the next SCO\n  g.studentid = \"User01\";",
+      "to": "  // Re-initialize all data for the next SCO"
+    },
+    {
+      "name": "Instructions step4: time limit action emptied",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.timelimitaction = \"continue,no message\";\n  g.completionthreshold = \"\";\n\n  g.document.getElementById(\"f_studentid\").value = \"\";",
+      "to": "  g.timelimitaction = \"\";\n  g.completionthreshold = \"\";\n\n  g.document.getElementById(\"f_studentid\").value = \"\";"
+    },
+    {
+      "name": "Instructions step4: credit field emptied",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.document.getElementById(\"f_creditflag\").value = \"credit\";",
+      "to": "g.document.getElementById(\"f_creditflag\").value = \"\";"
+    },
+    {
+      "name": "Instructions step4: Continue left disabled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"continue3\").disabled = false;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions step4: comments kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.commentsFromLMS = \"\";\n  g.objectivesData = \"\";\n  g.datamapData = \"\";\n  g.scaledscore",
+      "to": "  g.objectivesData = \"\";\n  g.datamapData = \"\";\n  g.scaledscore"
+    },
+    {
+      "name": "Instructions buildList: an empty entry added",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  if (entry != \"\") {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "Instructions buildList: only names ending .txt loaded",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (entry.lastIndexOf(\".txt\", entry.length) == entry.length - 4) {",
+      "to": "    if (entry.endsWith(\".txt\")) {"
+    },
+    {
+      "name": "Instructions buildList: no line end",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "      g.document.getElementById(\"ListOfSCOs\").value += \"\\n\";\n    }\n    // reset",
+      "to": "    }\n    // reset"
+    },
+    {
+      "name": "Instructions buildList: file box kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    g.document.getElementById(\"scoLocDiv\").innerHTML = \"<input size ='40' type='file' id='fileLoc' name='fileLoc' />\";\n  }\n}",
+      "to": "  }\n}"
+    },
+    {
+      "name": "Instructions createArray: the old list kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.scoArray = new Array<string>();\n\n  for",
+      "to": "\n  for"
+    },
+    {
+      "name": "Instructions createArray: lines of a carriage return kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "tempArray[i].indexOf(\"\\r\") != 0 && ",
+      "to": ""
+    },
+    {
+      "name": "Instructions createArray: holes left",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "g.scoArray[i - offset] = tempArray[i];",
+      "to": "g.scoArray[i] = tempArray[i];"
+    },
+    {
+      "name": "Instructions createArray: count not kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.totalNumberOfSCOs = g.scoArray.length;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions saveTheList: list not rebuilt",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.createArray();\n  let i = 0;",
+      "to": "  let i = 0;"
+    },
+    {
+      "name": "Instructions saveTheList: not confirmed",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (g.confirm(\"This action will create or overwrite the file:\\n\" + path)) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "Instructions saveTheList: only names ending .txt",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "path.lastIndexOf(\".txt\", path.length) == path.length - 4",
+      "to": "path.endsWith(\".txt\")"
+    },
+    {
+      "name": "Instructions saveTheList: every comma a bar",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "str += g.scoArray[i].replace(\",\", \"|\");",
+      "to": "str += g.scoArray[i].replace(/,/g, \"|\");"
+    },
+    {
+      "name": "Instructions saveTheList: no trailing comma",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "        str += \",\";\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions saveTheList: the wrong alert",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (g.scoArray.length > 0) {\n      g.alert('Choose",
+      "to": "    if (false) {\n      g.alert('Choose"
+    },
+    {
+      "name": "Instructions saveTheList: file box kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "\n  // reset the file input box\n  g.document.getElementById(\"scoLocDiv\").innerHTML = \"<input size ='40' type='file' id='fileLoc' name='fileLoc' />\";\n}",
+      "to": "\n}"
+    },
+    {
+      "name": "Instructions loadTheList: blank entries added",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    if (tempArray[i] != \"\") {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "Instructions loadTheList: every bar a comma",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "tmpStr = tmpStr.replace(\"|\", \",\");",
+      "to": "tmpStr = tmpStr.replace(/\\|/g, \",\");"
+    },
+    {
+      "name": "Instructions loadTheList: split on bars",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "const tempArray = str.split(\",\");",
+      "to": "const tempArray = str.split(\"|\");"
+    },
+    {
+      "name": "Instructions block3: logWindow not declared",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "    \"logWindow\",\n    \"scoWin\",",
+      "to": "    \"scoWin\","
+    },
+    {
+      "name": "Instructions block3: log frame",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.logWindow = g.top.frames[2];\n  g.scoWin = null;",
+      "to": "  g.logWindow = g.top.frames[1];\n  g.scoWin = null;"
+    },
+    {
+      "name": "Instructions block3: time-out default as text",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.timeoutValue = 0;",
+      "to": "  g.timeoutValue = \"0\";"
+    },
+    {
+      "name": "Instructions block3: credit default",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.credit = \"credit\";\n  g.mode = \"normal\";\n  g.launchdata = \"\";\n\n  g.commentsFromLMS",
+      "to": "  g.credit = \"no-credit\";\n  g.mode = \"normal\";\n  g.launchdata = \"\";\n\n  g.commentsFromLMS"
+    },
+    {
+      "name": "Instructions block3: first-SCO flag",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.multipleSCOFirstSCO = \"true\";",
+      "to": "  g.multipleSCOFirstSCO = \"false\";"
+    },
+    {
+      "name": "Instructions block3: terminate constant",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g._TERMINATE = \"4\";",
+      "to": "  g._TERMINATE = \"3\";"
+    },
+    {
+      "name": "Instructions block3: summary log constant",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g._SLOG = \"2\";",
+      "to": "  g._SLOG = \"1\";"
+    },
+    {
+      "name": "Instructions block3: total error as a number",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.totalError = \"0\";",
+      "to": "  g.totalError = 0;"
+    },
+    {
+      "name": "Instructions onload: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function body_onload_1155(this: unknown, g: G, _event: unknown): void {\n  g.initializeTest();",
+      "to": "export function body_onload_1155(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions onunload: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function body_onunload_1155(this: unknown, g: G, _event: unknown): void {\n  g.unloadTest();",
+      "to": "export function body_onunload_1155(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions About link: not cancelled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  return false;\n}",
+      "to": "  return true;\n}"
+    },
+    {
+      "name": "Instructions About link: a target added",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": ".open(this.href);",
+      "to": ".open(this.href, \"_blank\");"
+    },
+    {
+      "name": "Instructions Clear The List: the box kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.document.getElementById(\"ListOfSCOs\").value = \"\";\n  g.scoArray.length = 0;",
+      "to": "  g.scoArray.length = 0;"
+    },
+    {
+      "name": "Instructions Clear The List: the script's list kept",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.scoArray.length = 0;\n",
+      "to": ""
+    },
+    {
+      "name": "Instructions input 1306: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1306(this: unknown, g: G, _event: unknown): void {\n  g.step1();",
+      "to": "export function input_onclick_1306(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1375: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1375(this: unknown, g: G, _event: unknown): void {\n  g.buildList();",
+      "to": "export function input_onclick_1375(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1408: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1408(this: unknown, g: G, _event: unknown): void {\n  g.saveTheList();",
+      "to": "export function input_onclick_1408(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1427: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1427(this: unknown, g: G, _event: unknown): void {\n  g.step2();",
+      "to": "export function input_onclick_1427(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1526: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1526(this: unknown, g: G, _event: unknown): void {\n  g.addComments1();",
+      "to": "export function input_onclick_1526(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1564: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1564(this: unknown, g: G, _event: unknown): void {\n  g.addObjectiveData1();",
+      "to": "export function input_onclick_1564(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1579: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1579(this: unknown, g: G, _event: unknown): void {\n  g.addDataMap1();",
+      "to": "export function input_onclick_1579(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1651: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1651(this: unknown, g: G, _event: unknown): void {\n  g.step3();",
+      "to": "export function input_onclick_1651(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1694: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1694(this: unknown, g: G, _event: unknown): void {\n  g.startTest();",
+      "to": "export function input_onclick_1694(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1697: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1697(this: unknown, g: G, _event: unknown): void {\n  g.endTest(true);",
+      "to": "export function input_onclick_1697(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions input 1706: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "export function input_onclick_1706(this: unknown, g: G, _event: unknown): void {\n  g.abortTest();",
+      "to": "export function input_onclick_1706(this: unknown, g: G, _event: unknown): void {"
+    },
+    {
+      "name": "Instructions Complete Test: without compliance",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEInstructions.ts",
+      "from": "  g.endTest(true);",
+      "to": "  g.endTest(false);"
     }
   ],
   "equivalent": [
