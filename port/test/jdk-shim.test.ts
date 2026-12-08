@@ -17,7 +17,10 @@ import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/java/Random.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
 import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
-import { javaGetBytes } from "../src/java/charset.ts";
+import { javaGetBytes, javaNewString } from "../src/java/charset.ts";
+import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
+import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
+import { javaDigitRadix, parseJavaIntRadix } from "../src/java/runtime.ts";
 import { JavaByteInputStream, JavaDataInputStream, JavaFile, JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../src/java/io.ts";
 import type { JavaOutputStream } from "../src/java/io.ts";
 import { MemoryFileSystem } from "./lib/memory-fs.ts";
@@ -301,6 +304,32 @@ function run(c: JdkCase): unknown {
         }
       });
     }
+    case "newString": return units(javaNewString(c.bytes === null ? null : c.bytes.map((b) => (b > 127 ? b - 256 : b)), c.cs));
+    case "parseIntRadix": return parseJavaIntRadix(c.s, c.radix);
+    case "arrayListIter": {
+      const al = JavaArrayList.new$<string>();
+      let it: JavaIterator<string> | null = null;
+      return c.ops.map(([op, a]) => {
+        try {
+          let r: unknown;
+          switch (op) {
+            case "add": r = al.add(a as string); break;
+            case "it": it = al.iterator(); r = "it"; break;
+            case "hasNext": r = deref(it).hasNext(); break;
+            case "next": r = deref(it).next(); break;
+            case "str": r = al.toString(); break;
+            case "null": r = al.add(null as unknown as string); break;
+            case "self": r = al.add(al as unknown as string); break;
+            default: throw new Error("bad op " + op);
+          }
+          return { ret: r };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { thr: j.toString() };
+        }
+      });
+    }
     case "hashSet": {
       const sa = new JavaHashSet();
       const sb = new JavaHashSet();
@@ -475,6 +504,21 @@ function caseTable(which: string): unknown[] {
       const sp = javaIsSpaceChar(c) ? 1 : 0;
       const ic = javaIsISOControl(c) ? 1 : 0;
       if (sp || ic) out.push([c, sp, ic]);
+    }
+    return out;
+  }
+  if (which === "isCase") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const up = javaIsUpperCase(c) ? 1 : 0;
+      const low = javaIsLowerCase(c) ? 1 : 0;
+      if (up || low) out.push([c, up, low]);
+    }
+    return out;
+  }
+  if (which === "digit16") {
+    for (let c = 0; c <= 0xffff; c++) {
+      const d = javaDigitRadix(String.fromCharCode(c), 16);
+      if (d !== -1) out.push([c, d]);
     }
     return out;
   }

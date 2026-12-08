@@ -4,7 +4,7 @@
  * checked against the JVM by the jdk oracle ("linkedList", "hashSet" and "hashMap" cases). TreeMap,
  * WeakHashMap and WeakReference, as far as Joda-Time's GJLocaleSymbols uses them, are checked by its replay.
  */
-import { javaEquals, javaObjectHashCode, throwJava } from "./runtime.ts";
+import { javaEquals, javaObjectHashCode, javaStringValueOf, throwJava } from "./runtime.ts";
 import { registerClass } from "./classes.ts";
 
 /** java.util.LinkedList: add, removeFirst, size. */
@@ -332,11 +332,39 @@ export class JavaArrayList<T> {
   }
 
   private items: T[] = [];
+  /** AbstractList.modCount: add counts as a structural change (ensureCapacityInternal). */
+  private modCount = 0;
 
   /** add(E): appends; always true. */
   add(v: T): boolean {
+    this.modCount++;
     this.items.push(v);
     return true;
+  }
+  /**
+   * iterator(): ArrayList.Itr. hasNext() is cursor != size(); next() checks the list's modCount first
+   * (ConcurrentModificationException), then the cursor (NoSuchElementException, no message). LaunchInfo
+   * walks its list with it (a for-each loop).
+   */
+  iterator(): JavaIterator<T> {
+    const list = this;
+    const expected = this.modCount;
+    let cursor = 0;
+    return {
+      hasNext: () => cursor !== list.items.length,
+      next: () => {
+        if (list.modCount !== expected) throwJava("ConcurrentModificationException");
+        if (cursor >= list.items.length) throwJava("NoSuchElementException");
+        return list.items[cursor++];
+      },
+    };
+  }
+  /**
+   * AbstractCollection.toString(): "[" and each element's String.valueOf, ", " between, "]"; the list itself
+   * as an element is "(this Collection)". LaunchInfo.getSCOList's list is recorded by it.
+   */
+  toString(): string {
+    return "[" + this.items.map((e) => ((e as unknown) === this ? "(this Collection)" : javaStringValueOf(e))).join(", ") + "]";
   }
   get(index: number): T {
     if (index >= this.items.length) throwJava("IndexOutOfBoundsException", "Index: " + index + ", Size: " + this.items.length);
@@ -346,6 +374,12 @@ export class JavaArrayList<T> {
   size(): number {
     return this.items.length;
   }
+}
+
+/** java.util.Iterator: hasNext() and next(). */
+export interface JavaIterator<T> {
+  hasNext(): boolean;
+  next(): T;
 }
 
 /**

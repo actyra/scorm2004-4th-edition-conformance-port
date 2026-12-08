@@ -50,6 +50,7 @@ const HIERARCHY: Record<string, string> = {
   ArrayIndexOutOfBoundsException: "IndexOutOfBoundsException",
   StringIndexOutOfBoundsException: "IndexOutOfBoundsException",
   NoSuchElementException: "RuntimeException",
+  ConcurrentModificationException: "RuntimeException",
   NullPointerException: "RuntimeException",
   ArithmeticException: "RuntimeException",
   ClassCastException: "RuntimeException",
@@ -80,6 +81,7 @@ export function javaSuperclassName(cls: string): string | null {
 /** Package of each class above, for Throwable.toString(). */
 const PACKAGE: Record<string, string> = {
   NoSuchElementException: "java.util",
+  ConcurrentModificationException: "java.util",
   MissingResourceException: "java.util",
   PatternSyntaxException: "java.util.regex",
   URISyntaxException: "java.net",
@@ -260,6 +262,62 @@ export function javaDigit(unit: string): number {
   let start = cp;
   while (start > 0 && javaGetType(start - 1) === DECIMAL_DIGIT_NUMBER) start--;
   return (cp - start) % 10;
+}
+
+/**
+ * Character.digit(ch, radix) for one UTF-16 code unit: a decimal digit (javaDigit), or a Latin letter, ASCII
+ * or fullwidth (U+FF21..U+FF3A, U+FF41..U+FF5A), as 10 plus its place in the alphabet; -1 when the value is
+ * not below the radix. Checked for every char at radix 16 by jdk-oracle:caseTable digit16.
+ */
+export function javaDigitRadix(unit: string, radix: number): number {
+  const c = unit.charCodeAt(0);
+  let d = javaDigit(unit);
+  if (d < 0) {
+    if (c >= 0x41 && c <= 0x5a) d = c - 0x41 + 10;
+    else if (c >= 0x61 && c <= 0x7a) d = c - 0x61 + 10;
+    else if (c >= 0xff21 && c <= 0xff3a) d = c - 0xff21 + 10;
+    else if (c >= 0xff41 && c <= 0xff5a) d = c - 0xff41 + 10;
+  }
+  return d < radix ? d : -1;
+}
+
+/**
+ * Integer.parseInt(String, int radix), Java 8's code: the radix checked against 2..36, an optional sign
+ * ("+" only under profile "8", site S4, as parseJavaInt), and the overflow tests against limit and multmin,
+ * so every rejected string gives the same message as Java's.
+ */
+export function parseJavaIntRadix(s: string | null, radix: number): number {
+  if (s === null) throwJava("NumberFormatException", "null");
+  if (radix < 2) throwJava("NumberFormatException", "radix " + radix + " less than Character.MIN_RADIX");
+  if (radix > 36) throwJava("NumberFormatException", "radix " + radix + " greater than Character.MAX_RADIX");
+  const bad = `For input string: "${s}"`;
+  const len = s.length;
+  if (len === 0) throwJava("NumberFormatException", bad);
+  let result = 0;
+  let negative = false;
+  let i = 0;
+  let limit = -2147483647;
+  const first = s[0];
+  if (first < "0") {
+    if (first === "-") {
+      negative = true;
+      limit = -2147483648;
+    } else if (first !== "+" || profile !== "8") {
+      throwJava("NumberFormatException", bad);
+    }
+    if (len === 1) throwJava("NumberFormatException", bad);
+    i++;
+  }
+  const multmin = Math.trunc(limit / radix);
+  while (i < len) {
+    const digit = javaDigitRadix(s[i++], radix);
+    if (digit < 0) throwJava("NumberFormatException", bad);
+    if (result < multmin) throwJava("NumberFormatException", bad);
+    result *= radix;
+    if (result < limit + digit) throwJava("NumberFormatException", bad);
+    result -= digit;
+  }
+  return negative ? result : 0 - result;
 }
 
 /** new Integer(String) / Integer.parseInt(String) (radix 10). */
@@ -490,6 +548,23 @@ export function javaObjectHashCode(o: object | null): number {
   const h = (o as { hashCode?: unknown }).hashCode;
   if (typeof h === "function") return (h as () => number).call(o) | 0;
   return JAVA_IDENTITY_HASH;
+}
+
+/**
+ * String.valueOf(Object): "null" for null, a String as itself, an object through its own toString() when its
+ * class defines one, otherwise Object.toString(): the Java class name, "@" and hashCode() in hex (the
+ * identity hash above for a class that does not override hashCode). Numbers and booleans are refused: their
+ * text depends on the box's type, which a bare JavaScript value does not carry.
+ */
+export function javaStringValueOf(o: unknown): string {
+  if (o === null || o === undefined) return "null";
+  if (typeof o === "string") return o;
+  if (typeof o !== "object") throw new Error("javaStringValueOf: not a String or object: " + String(o));
+  const t = (o as { toString(): string }).toString;
+  if (t !== Object.prototype.toString) return t.call(o);
+  const name = javaClassOf(o);
+  if (name === undefined) throw new Error("javaStringValueOf: not an instance of a translated class");
+  return name + "@" + (javaObjectHashCode(o) >>> 0).toString(16);
 }
 
 /** Java equals(): String/number by value, objects through their own equals() when they define one. */

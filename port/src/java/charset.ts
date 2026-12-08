@@ -33,10 +33,57 @@ function utf16be(s: string): number[] {
   return out;
 }
 
-const CHARSETS: { names: string[]; encode: Encoder }[] = [
+type Decoder = (bytes: readonly number[]) => string;
+
+/**
+ * sun.nio.cs.UnicodeDecoder's decodeLoop with CharsetDecoder.decode(in, out, true) and the REPLACE action
+ * that StringCoding sets, so each malformed input becomes one U+FFFD:
+ *  - UTF-16 starts with no byte order: a first unit FE FF (big) or FF FE (little) sets it and is dropped;
+ *    any other first unit sets big-endian and is kept. UTF-16BE starts big-endian and keeps FE FF.
+ *  - a unit FFFE (a reversed mark) after that is malformed, 2 bytes;
+ *  - a high surrogate followed by a unit that is not a low surrogate is malformed, 4 bytes: the second
+ *    unit is lost with it;
+ *  - a lone low surrogate is malformed, 2 bytes;
+ *  - 1 to 3 bytes left at the end (an odd byte, or a high surrogate with no full unit after it) are one
+ *    malformed input.
+ */
+function utf16Decode(bytes: readonly number[], marked: boolean): string {
+  let order = marked ? "none" : "big";
+  let out = "";
+  let i = 0;
+  const n = bytes.length;
+  const unit = (k: number): number => (order === "big" ? ((bytes[k] & 0xff) << 8) | (bytes[k + 1] & 0xff) : ((bytes[k + 1] & 0xff) << 8) | (bytes[k] & 0xff));
+  while (n - i >= 2) {
+    if (order === "none") {
+      const m = ((bytes[i] & 0xff) << 8) | (bytes[i + 1] & 0xff);
+      order = m === 0xfffe ? "little" : "big";
+      if (m === 0xfeff || m === 0xfffe) {
+        i += 2;
+        continue;
+      }
+    }
+    const c = unit(i);
+    if (c === 0xfffe || (c >= 0xdc00 && c <= 0xdfff)) {
+      out += "\ufffd";
+      i += 2;
+    } else if (c >= 0xd800 && c <= 0xdbff) {
+      if (n - i < 4) break;
+      const c2 = unit(i + 2);
+      out += c2 >= 0xdc00 && c2 <= 0xdfff ? String.fromCharCode(c, c2) : "\ufffd";
+      i += 4;
+    } else {
+      out += String.fromCharCode(c);
+      i += 2;
+    }
+  }
+  if (i < n) out += "\ufffd";
+  return out;
+}
+
+const CHARSETS: { names: string[]; decode: Decoder; encode: Encoder }[] = [
   // UTF-16: a big-endian byte-order mark, then big-endian units.
-  { names: ["utf-16", "utf_16", "utf16", "unicode"], encode: (s) => [0xfe, 0xff, ...utf16be(s)] },
-  { names: ["utf-16be", "utf_16be", "iso-10646-ucs-2", "x-utf-16be", "unicodebigunmarked"], encode: utf16be },
+  { names: ["utf-16", "utf_16", "utf16", "unicode"], decode: (b) => utf16Decode(b, true), encode: (s) => [0xfe, 0xff, ...utf16be(s)] },
+  { names: ["utf-16be", "utf_16be", "iso-10646-ucs-2", "x-utf-16be", "unicodebigunmarked"], decode: (b) => utf16Decode(b, false), encode: utf16be },
 ];
 
 /** Names the JDK resolves that this port has not carried (would otherwise read as "unknown"). */
@@ -54,4 +101,22 @@ export function javaGetBytes(s: string | null, charsetName: string | null): numb
   // StringCoding.encode returns an empty array for an empty string before any encoder runs: no BOM.
   if (s.length === 0) return [];
   return cs.encode(s).map((b) => (b > 127 ? b - 256 : b));
+}
+
+/**
+ * new String(bytes, charsetName). Java 8 reads bytes.length first (a null array is a bare
+ * NullPointerException), then refuses a null name with NullPointerException("charsetName"), then looks the
+ * name up as getBytes does (an unknown name, "" included, is UnsupportedEncodingException(name), even for
+ * an empty array).
+ */
+export function javaNewString(bytes: readonly number[] | null, charsetName: string | null): string {
+  if (bytes === null) throwJava("NullPointerException");
+  if (charsetName === null) throwJava("NullPointerException", "charsetName");
+  const name = charsetName.toLowerCase();
+  const cs = CHARSETS.find((c) => c.names.includes(name));
+  if (cs === undefined) {
+    if (KNOWN_UNCARRIED.includes(name)) throw new Error(`port: new String(byte[], "${charsetName}") is not carried yet`);
+    throwJava("UnsupportedEncodingException", charsetName);
+  }
+  return cs.decode(bytes);
 }

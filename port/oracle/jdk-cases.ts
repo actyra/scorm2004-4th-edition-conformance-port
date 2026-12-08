@@ -75,7 +75,13 @@ export type JdkCase =
   /** Math.round(x) -> long; x as raw IEEE bits, the result as decimal text. */
   | { fn: "round"; x: string }
   /** Every non-identity mapping of a Java 8 case table, as [codePoint, utf16Units]. */
-  | { fn: "caseTable"; which: "charUpper" | "charLower" | "strUpper" | "strLower" | "getType" | "digit" | "spaceIso" }
+  | { fn: "caseTable"; which: "charUpper" | "charLower" | "strUpper" | "strLower" | "getType" | "digit" | "spaceIso" | "isCase" | "digit16" }
+  /** new String(bytes, charsetName), bytes unsigned; the result as UTF-16 units. */
+  | { fn: "newString"; bytes: number[] | null; cs: string | null }
+  /** Integer.parseInt(s, radix). */
+  | { fn: "parseIntRadix"; s: string | null; radix: number }
+  /** ArrayList: "add" x, "it" (a new iterator), "hasNext", "next", "str" (toString), "null" (add(null)), "self" (add(the list)); each op's outcome. */
+  | { fn: "arrayListIter"; ops: [string, ...string[]][] }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
@@ -576,6 +582,52 @@ function* cases(): Generator<JdkCase> {
   // A held high surrogate, then a write starting with another high surrogate and going on.
   for (const ops of [[["w", "\ud800"], ["w", "\ud800x"], ["f"], ["c"]], [["w", "a\ud83d"], ["w", "\ud83d\ude00b"], ["f"]], [["w", "\ud800"], ["w", "\ud800\ud800\udc00"], ["f"], ["c"]]]) yield { fn: "osw", ops };
   for (const [out, cs] of [[true, "UTF-16"], [true, null], [false, "UTF-16"], [false, null]] as const) yield { fn: "oswNew", out, cs };
+  // Added for phase1/launch-info, after every earlier case. decodeHandler: Character.isUpperCase(char) and
+  // isLowerCase(char) for every char (encodeObjectiveID), and Character.digit(char, 16) for every char
+  // (Integer.parseInt(s, 16) on the two chars after a "%").
+  for (const which of ["isCase", "digit16"] as const) yield { fn: "caseTable", which };
+  // new String(bytes, cs): decodeHandler and LogFileGenerator.encode decode what getBytes gave; the decoder
+  // itself over byte orders, marks, surrogates and odd lengths. Then the name and null checks.
+  const BYTES: number[][] = [
+    [], [0x61], [0xfe], [0xfe, 0xff], [0xff, 0xfe], [0xfe, 0xff, 0, 0x61], [0xff, 0xfe, 0x61, 0], [0, 0x61, 0, 0x62], [0x61, 0],
+    [0xfe, 0xff, 0xfe, 0xff], [0xfe, 0xff, 0xff, 0xfe], [0xff, 0xfe, 0xff, 0xfe], [0xff, 0xfe, 0xfe, 0xff], [0xd8, 0, 0xdc, 0],
+    [0xd8, 0], [0xd8, 0, 0], [0xd8, 0, 0xdc], [0xd8, 0, 0, 0x61], [0xd8, 0, 0xd8, 0, 0xdc, 0], [0xdc, 0, 0, 0x61], [0, 0x61, 0xd8],
+    [0xfe, 0xff, 0xd8], [0xff, 0xfe, 0, 0xd8, 0, 0xdc], [0xff, 0xfe, 0, 0xd8, 0x61, 0], [0xff, 0xfe, 0x61], [0xfe, 0xff, 0xdb, 0xff, 0xdf, 0xff],
+    [0xff, 0xff], [0, 0], [0xfe, 0xff, 0, 0x25, 0, 0x32, 0, 0x30], [0xfe, 0xff, 0xff, 0xfd], [0xd8, 0x3d, 0xde, 0, 0, 0x7a],
+  ];
+  for (const cs of ["UTF-16", "UTF-16BE"]) for (const bytes of BYTES) yield { fn: "newString", bytes, cs };
+  for (const [bytes, cs] of [
+    [null, "UTF-16"], [[], null], [[0, 0x61], null], [null, null], [[], ""], [[0, 0x61], ""], [[], "bogus"], [[0, 0x61], "utf16"],
+    [[0, 0x61], "UNICODE"], [[0, 0x61], "x-utf-16be"], [[0, 0x61], "unicodebigunmarked"], [[0, 0x61], "ISO-10646-UCS-2"],
+  ] as [number[] | null, string | null][]) {
+    yield { fn: "newString", bytes, cs };
+  }
+  // Integer.parseInt(s, 16) over what decodeHandler hands it (two chars after "%", lowercased), with the
+  // sign, overflow and radix checks.
+  for (const s of [
+    "0", "f", "F", "ff", "FF", "2f", "7fffffff", "80000000", "-80000000", "-80000001", "ffffffff", "+7f", "+", "-", "", "g", "1g",
+    "０", "ｆ", "Ｆ", "٣", "1 ", " 1", "-0", "+0", "00ff", "%2", "2%", "z", "ｚ", "٣٣", "-ｆ", "+-1", "--1", "7ffffff0", "-7ffffff0", null,
+  ]) {
+    yield { fn: "parseIntRadix", s, radix: 16 };
+  }
+  for (const [s, radix] of [["101", 2], ["2", 2], ["zz", 36], ["ZZ", 36], ["1", 1], ["1", 37], ["1", 0], ["1", -16], [null, 1], ["+1", 10], ["2147483647", 10], ["2147483648", 10], ["-2147483648", 10], ["-2147483649", 10], ["1y2p0ij32e8e7", 36], ["-1y2p0ij32e8e8", 36], ["zik0zj", 36], ["-zik0zk", 36], ["zik0zk", 36]] as [string | null, number][]) {
+    yield { fn: "parseIntRadix", s, radix };
+  }
+  // ArrayList's iterator (LaunchInfo's for-each loops): the end, an add after the iterator was made.
+  for (const ops of [
+    [["add", "a"], ["add", "b"], ["it"], ["hasNext"], ["next"], ["hasNext"], ["next"], ["hasNext"], ["next"]],
+    [["it"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["add", "b"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["next"], ["add", "b"], ["hasNext"], ["next"]],
+    [["add", "a"], ["it"], ["next"], ["it"], ["next"], ["next"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "arrayListIter", ops };
+  }
+  for (const msg of [null, "", "years field is unsupported"]) yield { fn: "throwable", cls: "java.util.ConcurrentModificationException", msg };
+  // ArrayList.toString() (the oracle records LaunchInfo.getSCOList's list by it).
+  for (const ops of [[["str"]], [["add", "a"], ["str"], ["add", ""], ["add", "b c"], ["str"]]] as [string, ...string[]][][]) yield { fn: "arrayListIter", ops };
+  // A null element, and the list as its own element (AbstractCollection.toString's two special cases).
+  for (const ops of [[["null"], ["str"]], [["add", "a"], ["self"], ["null"], ["str"]], [["self"], ["str"]]] as [string, ...string[]][][]) yield { fn: "arrayListIter", ops };
 }
 
 export function buildCases(): JdkCase[] {
