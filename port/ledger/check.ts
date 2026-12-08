@@ -54,6 +54,11 @@ function walk(dir: string): string[] {
   return out.sort();
 }
 
+/** A library slice member key as a ledger member: a key without a parameter list is a field. */
+function libraryMember(key: string): { key: string; kind: "field" | "constructor" | "static-init" | "method" } {
+  return { key, kind: !key.includes("(") ? "field" : key.startsWith("<init>(") ? "constructor" : key.startsWith("<clinit>(") ? "static-init" : "method" };
+}
+
 const TAG = /@(port|port-host|port-inlined|port-resource)\s+(\S+)(?:\s+->\s+(.+?))?\s*(?:\*\/)?\s*$/;
 
 /**
@@ -79,10 +84,7 @@ export function loadLedger(): Ledger {
       sha256: c.sha256,
       locations: ["joda-time-1.1.jar"],
       superName: c.super,
-      members: c.members.map((key) => ({
-        key,
-        kind: !key.includes("(") ? "field" : key.startsWith("<init>(") ? "constructor" : key.startsWith("<clinit>(") ? "static-init" : "method",
-      })),
+      members: c.members.map(libraryMember),
     });
   }
   // The jar resources the slice can open (the zone data), carried byte for byte like ADL's.
@@ -98,8 +100,32 @@ export function loadLedger(): Ledger {
       members: [{ key: "content", kind: "content" }],
     });
   }
+  // The Xerces slice's classes from xercesImpl.jar (ledger/xerces-slice.json; docs/design/cp-xml.md), the same
+  // way: each with only the members the slice reaches, assigned to the tests of the ADL units that call into
+  // it. The slice's JDOM classes are not added: whether JDOM is translated is not settled (cp-xml.md section 7).
+  const xerces = JSON.parse(readFileSync(join(PORT_ROOT, "ledger/xerces-slice.json"), "utf8")) as {
+    entryUnits: string[];
+    classes: Record<string, { jar: string; super: string | null; members: string[]; sha256: string }>;
+  };
+  const xercesTests = [...new Set(xerces.entryUnits.flatMap((id) => byId.get(id)?.tests ?? []))].sort();
+  for (const [name, c] of Object.entries(xerces.classes)) {
+    if (c.jar !== "xercesImpl.jar") continue;
+    ledger.units.push({
+      id: `java:${name}`,
+      kind: "java-class",
+      library: XERCES_LIBRARY,
+      tests: xercesTests,
+      sha256: c.sha256,
+      locations: ["xercesImpl.jar"],
+      superName: c.super,
+      members: c.members.map(libraryMember),
+    });
+  }
   return ledger;
 }
+
+/** The library name of the Xerces slice's units in the ledger. */
+export const XERCES_LIBRARY = "xerces-j-2.1.0";
 
 export function loadCompleted(): TestId[] {
   const p = join(PORT_ROOT, "ledger/completed.json");

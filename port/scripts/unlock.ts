@@ -34,7 +34,8 @@ export function loadGroups(): Group[] {
   const started = new Set(measure(ledger).unitsStarted.keys());
   const shims = loadShims();
   const surface = JSON.parse(readFileSync(SURFACE_PATH, "utf8")) as { units: Record<string, string[]> };
-  const units = new Map(ledger.units.filter((u) => u.kind === "java-class" && !started.has(u.id)).map((u) => [u.id, u]));
+  // ADL's units only: a library slice's classes (Joda's, Xerces's) are translated by their own plans.
+  const units = new Map(ledger.units.filter((u) => u.kind === "java-class" && u.library === undefined && !started.has(u.id)).map((u) => [u.id, u]));
   const edges = new Map<string, string[]>();
   for (const [id, u] of units) {
     edges.set(id, [...new Set((u.references ?? []).map((r: string) => `java:${r}`).filter((r: string) => units.has(r) && r !== id))]);

@@ -357,14 +357,27 @@ schema validation, comes last.
 2. The scanner, entity manager, error reporter and XMLMessages: well-formedness and its messages. The
    115 classes whose code runs in `oracle/sax-loaded.json` (verifier off), translated in four parts, each
    closed by its own checks:
-   - (a) the JDK and SAX API members they reference that `ledger/jdk-shims.json` does not cover yet:
-     `ledger/sax-jdk-todo.json` (`npm run sax-jdk`), 101 of the 176 they reference. They come from the
-     slice's per-class references, so the list is an upper bound. (`ledger/jdk-surface.json` lists ADL's
-     own references, not Xerces's; #90 named it here by mistake.)
+   - (a) the gate (#92). The slice's xercesImpl.jar classes join the ledger as library units
+     ("xerces-j-2.1.0"), as Joda's did, and `test/jdk-surface.test.ts` holds every translated Xerces member
+     to the JDK members its own code references, read from the jar member by member: a class is translated
+     in parts (some members in step 2, the rest in step 7), so it is never held to the whole class's list.
+     A shim lands in the part whose translated members reference it, with its Java 8 evidence, as Joda's
+     did. `ledger/sax-jdk-todo.json` (`npm run sax-jdk`; #91) stays as a ceiling, not a work list: it is
+     the slice's per-class references, which reach past the SAX parse (the byte readers' InputStream calls,
+     SAX1's DocumentHandler, URL for external entities), 101 of 176 not shimmed. (`ledger/jdk-surface.json`
+     lists ADL's own references, not Xerces's; #90 named it here by mistake.)
+   - before (b), which members each class contributes: the slice's members come from the whole CP test's
+     entry points, schema validation included, and the coverage gate would need Java 8 scenarios for every
+     branch of every member translated. Java 8's hprof agent (`-agentlib:hprof=cpu=times`, in this JRE)
+     counts every method the SAX parse executes; that record decides the members. (`-XX:+LogTouchedMethods`
+     is not in 8u491.)
    - (b) the leaves, each driven by call scenarios recorded on Java 8: XMLChar over every code point,
      XMLMessageFormatter over every key of XMLMessages.properties and a missing one, SymbolTable,
      XMLString, XMLStringBuffer, QName, XMLErrorReporter, XMLParseException;
-   - (c) the entity manager (no reader or EncodingMap code runs; section 5);
+   - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
+     but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
+     RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which
+     also finishes XMLEntityManager;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.
@@ -385,6 +398,10 @@ schema validation, comes last.
 Steps 2 and 6 to 7 are each likely several PRs.
 
 ## 7. Open, for the user's review
+
+- **Two W3C interfaces in xercesImpl.jar.** The slice holds org.w3c.dom.ls.DOMBuilderFilter and DocumentLS,
+  the DOM Level 3 Load and Save draft, which xercesImpl.jar carries. They are W3C's, not Apache's: their
+  license is to be checked before either is translated. Step 2 needs neither.
 
 - **Size.** Option A is the largest piece of the port. The slice holds 409 Xerces classes, 72 of them type
   only, with 120,671 instructions. Of these, 292 classes load in the original's run with the verifier off.

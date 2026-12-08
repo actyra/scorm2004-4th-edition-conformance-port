@@ -6,14 +6,20 @@
  *  - ledger/jdk-shims.json lists nothing ADL's code does not use;
  *  - the same holds for the translated members of the Joda slice: every class with a member tag, split
  *    classes included, is held to the JDK references of the members it has translated (read from the jar,
- *    method by method; for a whole class these are ledger/joda-slice.json's jdkRefs).
+ *    method by method; for a whole class these are ledger/joda-slice.json's jdkRefs);
+ *  - and for the translated members of the Xerces slice (ledger/xerces-slice.json, xercesImpl.jar), read the
+ *    same way: a Xerces class is translated member by member across step 2 and step 7 (docs/design/cp-xml.md
+ *    section 6), so each is held only to the JDK references of the members it has.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { buildSurface, loadShims, serializeSurface, SURFACE_PATH } from "../scripts/jdk-surface.ts";
-import { loadLedger, measure } from "../ledger/check.ts";
+import { loadLedger, measure, XERCES_LIBRARY } from "../ledger/check.ts";
 import { SLICE_PATH, loadJodaClasses, type Slice } from "../scripts/joda-slice.ts";
+import { XERCES_SLICE_PATH, loadXercesClasses, type XercesSlice } from "../scripts/xerces-slice.ts";
 import { memberRefKey } from "../scripts/lib/classfile.ts";
 import { decode, OP } from "../scripts/lib/bytecode.ts";
 import { JavaException, javaSuperclassName } from "../src/java/runtime.ts";
@@ -21,6 +27,12 @@ import { JavaException, javaSuperclassName } from "../src/java/runtime.ts";
 const surface = buildSurface();
 const shims = loadShims();
 const slice = JSON.parse(readFileSync(SLICE_PATH, "utf8")) as Slice;
+const xslice = JSON.parse(readFileSync(XERCES_SLICE_PATH, "utf8")) as XercesSlice;
+
+/** Whether ADL's classes, the Joda slice or the Xerces slice reference a JDK member: a shim entry must be one of these. */
+function usedByPortedCode(k: string): boolean {
+  return k in surface.refs || k in slice.jdkRefs || k in xslice.jdkRefs;
+}
 
 test("ledger/jdk-surface.json is current", () => {
   assert.ok(readFileSync(SURFACE_PATH, "utf8") === serializeSurface(surface), "stale: run npm run jdk-surface");
@@ -39,7 +51,7 @@ test("every JDK/library member a translated unit uses is covered in ledger/jdk-s
 test("ledger/jdk-shims.json entries are used by ADL code and say what the evidence is", () => {
   const problems: string[] = [];
   for (const [k, v] of Object.entries(shims)) {
-    if (!(k in surface.refs) && !(k in slice.jdkRefs)) problems.push(`${k}: not referenced by any ADL class or by the Joda slice`);
+    if (!usedByPortedCode(k)) problems.push(`${k}: not referenced by any ADL class or by the Joda or Xerces slice`);
     if (!/Evidence: \S/.test(v)) problems.push(`${k}: no "Evidence: ..."`);
   }
   assert.equal(problems.length, 0, problems.join("\n"));
@@ -175,4 +187,117 @@ test("the Joda gate names what a class still needs: FormatUtils nothing, Composi
     shims[key] = saved;
   }
   assert.deepEqual(jodaShimGaps(["java:org.joda.time.format.DateTimeFormatterBuilder$Composite"]), []);
+});
+
+// The Xerces gate (docs/design/cp-xml.md section 6). A class of the slice is translated in parts: step 2 takes
+// the members the SAX parse runs, step 7 the rest, so the gate always reads a class member by member.
+const xerces = loadXercesClasses();
+
+/**
+ * The JDK members one member of an analysed class refers to: none for a field, its code's for a method. A
+ * reference is a JDK one when its owner is not an analysed class (an array owner is java.lang.Object's), as
+ * scripts/lib/rta.ts decides for the slice.
+ */
+function xercesMemberJdkRefs(cls: string, key: string): string[] {
+  const c = xerces.get(cls)!;
+  const m = c.methods.find((x) => x.name + x.descriptor === key);
+  if (m === undefined || !m.code) return [];
+  const out = new Set<string>();
+  for (const insn of decode(m.code)) {
+    if (insn.cp === undefined || !REF_OPS.has(insn.op)) continue;
+    const ref = c.pool.memberRef(insn.cp)!;
+    if (!xerces.has(ref.owner.replace(/^\[.*/, "java/lang/Object").replace(/\//g, "."))) out.add(memberRefKey(ref));
+  }
+  return [...out];
+}
+
+/** The Xerces units with at least one member tag in the given sources (the port's, by default), each with its tagged members. */
+function xercesTagged(files?: string[]): Map<string, string[]> {
+  const ledger = loadLedger();
+  const units = new Set(ledger.units.filter((u) => u.library === XERCES_LIBRARY).map((u) => u.id));
+  const out = new Map<string, string[]>();
+  const coverage = files === undefined ? measure(ledger) : measure(ledger, files);
+  assert.deepEqual(coverage.errors, []);
+  for (const key of coverage.marks.keys()) {
+    const h = key.indexOf("#");
+    const id = key.slice(0, h);
+    if (!units.has(id)) continue;
+    if (!out.has(id)) out.set(id, []);
+    out.get(id)!.push(key.slice(h + 1));
+  }
+  return out;
+}
+
+/** The JDK members the given Xerces units use that ledger/jdk-shims.json does not cover; whole units where members does not list them. */
+function xercesShimGaps(ids: string[], members = new Map<string, string[]>()): string[] {
+  const problems: string[] = [];
+  for (const id of ids) {
+    const cls = id.slice("java:".length);
+    const keys = members.get(id) ?? xslice.classes[cls].members;
+    const refs = [...new Set(keys.flatMap((k) => xercesMemberJdkRefs(cls, k)))].sort();
+    problems.push(...refs.filter((k) => !(k in shims)).map((k) => `${id}: ${k}`));
+  }
+  return problems;
+}
+
+test("every JDK member a translated member of the Xerces slice uses is covered in ledger/jdk-shims.json", () => {
+  const tagged = xercesTagged();
+  const problems = xercesShimGaps([...tagged.keys()].sort(), tagged);
+  assert.equal(problems.length, 0, `not in ledger/jdk-shims.json:\n${problems.join("\n")}`);
+});
+
+test("the Xerces gate reads a member's JDK references from the jar as the slice does, for every xercesImpl.jar class", () => {
+  // Per member, a whole class gives exactly the slice's per-class list. (Two JDOM classes differ, on a field
+  // they inherit from a JDK class; JDOM is not in the ledger, so the gate never reads them.)
+  const differ: string[] = [];
+  let compared = 0;
+  for (const [cls, c] of Object.entries(xslice.classes)) {
+    if (c.jar !== "xercesImpl.jar") continue;
+    const all = [...new Set(c.members.flatMap((k) => xercesMemberJdkRefs(cls, k)))].sort();
+    if (JSON.stringify(all) !== JSON.stringify(c.jdkRefs)) differ.push(cls);
+    compared++;
+  }
+  assert.deepEqual(differ, []);
+  assert.equal(compared, 409);
+});
+
+test("the Xerces gate names what a class needs, member by member: XMLMessageFormatter's MessageFormat", () => {
+  // Nothing of Xerces is translated yet, so the gate above passes on no members; this shows it would name a
+  // gap. XMLMessageFormatter.formatMessage formats with MessageFormat, which no shim covers yet; its
+  // constructor uses no JDK member at all.
+  const id = "java:org.apache.xerces.impl.msg.XMLMessageFormatter";
+  const format = "java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;";
+  assert.ok(xercesShimGaps([id]).includes(`${id}: ${format}`));
+  const formatMessage = xslice.classes[id.slice("java:".length)].members.find((k) => k.startsWith("formatMessage("))!;
+  assert.ok(xercesShimGaps([id], new Map([[id, [formatMessage]]])).includes(`${id}: ${format}`));
+  assert.deepEqual(xercesShimGaps([id], new Map([[id, ["<init>()V"]]])), []);
+});
+
+test("a member tag on a Xerces member brings it under the gate", () => {
+  // End to end, as a translated file would: the ledger accepts the tag (the slice's units are in it), and
+  // the gate then holds that member, and only it, to its JDK references.
+  const id = "java:org.apache.xerces.impl.msg.XMLMessageFormatter";
+  const formatMessage = xslice.classes[id.slice("java:".length)].members.find((k) => k.startsWith("formatMessage("))!;
+  const dir = mkdtempSync(join(tmpdir(), "xerces-gate-"));
+  try {
+    const f = join(dir, "x.ts");
+    writeFileSync(f, `// @port ${id}#${formatMessage}\n`);
+    const tagged = xercesTagged([f]);
+    assert.deepEqual([...tagged], [[id, [formatMessage]]]);
+    assert.ok(xercesShimGaps([...tagged.keys()], tagged).includes(`${id}: java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;`));
+    writeFileSync(f, `// @port ${id}#<init>()V\n`);
+    const ctor = xercesTagged([f]);
+    assert.deepEqual(xercesShimGaps([...ctor.keys()], ctor), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a shim entry may be one only the Xerces slice references", () => {
+  // MessageFormat.format is referenced by Xerces alone (not by ADL's classes or the Joda slice): an entry for it
+  // must be accepted, or the first shim part (b) adds would be refused. A member nothing references is not.
+  const format = "java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;";
+  assert.ok(!(format in surface.refs) && !(format in slice.jdkRefs));
+  assert.equal(usedByPortedCode(format), true);
+  assert.equal(usedByPortedCode("java/lang/Nothing.at:()V"), false);
 });
