@@ -37,9 +37,10 @@ server, as in 1.2, sit on top once the translation is verified.
 - After the SCO translation is verified: a no-install course checker web page and an MCP server, as in 1.2.
 
 **Non-goals**
-- Porting third-party libraries (Xerces, Saxon 8, JDOM, Jaxen, Joda-Time, Ant, xml-apis) or Netscape's
-  `java40.jar`. Where their *behavior* affects a verdict or message (e.g. Joda-Time in the SCO closure), the
-  shim reproduces the used behavior; that code is not counted in the ledger.
+- Porting third-party libraries (Xerces, Saxon 8, JDOM, Jaxen, Ant, xml-apis) or Netscape's `java40.jar`.
+  Where their *behavior* affects a verdict or message, the shim reproduces the used behavior; that code is
+  not counted in the ledger. Joda-Time is the exception (user's decision, 2026-12-05): the members ADL's
+  code can reach are translated, as a separately counted slice (docs/design/joda-slice.md).
 - The Sample Run-Time Environment (SRTE), a separate ADL product.
 - Re-hosting the specification PDFs.
 
@@ -163,6 +164,8 @@ Java 8; the profile the suite shipped for is to be read from `CTS_Readme/install
 - Separate repo named `scorm2004-4th-edition-conformance-port`.
 - Running the installer in administrative (extract-only) mode: approved.
 - License terms of the original: not a concern (archival project, ADL sunset).
+- Joda-Time 1.1 (2026-12-05): port it, rather than shim DateTimeValidator's 12 references with a pinned
+  time zone or leave the SCO data model blocked. Scope and method: docs/design/joda-slice.md.
 
 ## 7. Calls made in this design (check these)
 
