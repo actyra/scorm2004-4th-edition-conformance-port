@@ -1,0 +1,6851 @@
+[
+ {
+  "name": "XMLMessageFormatter: every key, formatted and not",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "BadMessageKey",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "BadMessageKey",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "FormatFailed",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "FormatFailed",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PrematureEOF",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PrematureEOF",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RootElementRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RootElementRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInCDSect",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInCDSect",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInContent",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInContent",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "TwoColonsInQName",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "TwoColonsInQName",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInMisc",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInMisc",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInProlog",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInProlog",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInXMLDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInXMLDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CDEndInContent",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CDEndInContent",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CDSectUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CDSectUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "XMLDeclMustBeFirst",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "XMLDeclMustBeFirst",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInXMLDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInXMLDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInXMLDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInXMLDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "XMLDeclUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "XMLDeclUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "VersionInfoRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "VersionInfoRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeVersionInXMLDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeVersionInXMLDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeEncodingInXMLDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeEncodingInXMLDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeStandalone",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeStandalone",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupNotRecognizedInProlog",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupNotRecognizedInProlog",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupNotRecognizedInMisc",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupNotRecognizedInMisc",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AlreadySeenDoctype",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AlreadySeenDoctype",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ContentIllegalInProlog",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ContentIllegalInProlog",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceIllegalInProlog",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceIllegalInProlog",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ContentIllegalInTrailingMisc",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ContentIllegalInTrailingMisc",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceIllegalInTrailingMisc",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceIllegalInTrailingMisc",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SDDeclInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SDDeclInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "XMLLangInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "XMLLangInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ETagRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ETagRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInAttribute",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInAttribute",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "OpenQuoteExpected",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "OpenQuoteExpected",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CloseQuoteExpected",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CloseQuoteExpected",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeNotUnique",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeNotUnique",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeNSNotUnique",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeNSNotUnique",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ETagUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ETagUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupNotRecognizedInContent",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupNotRecognizedInContent",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DoctypeIllegalInContent",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DoctypeIllegalInContent",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceNotInOneEntity",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceNotInOneEntity",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementEntityMismatch",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementEntityMismatch",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupEntityMismatch",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MarkupEntityMismatch",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInAttValue",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInAttValue",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInComment",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInComment",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInPI",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInPI",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInInternalSubset",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInInternalSubset",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInTextDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInTextDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInAttValue",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInAttValue",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "LessthanInAttValue",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "LessthanInAttValue",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeValueUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeValueUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCommentStart",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCommentStart",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DashDashInComment",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DashDashInComment",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CommentUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CommentUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "COMMENT_NOT_IN_ONE_ENTITY",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "COMMENT_NOT_IN_ONE_ENTITY",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PITargetRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PITargetRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredInPI",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredInPI",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PIUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PIUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReservedPITarget",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReservedPITarget",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PI_NOT_IN_ONE_ENTITY",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PI_NOT_IN_ONE_ENTITY",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "VersionInfoInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "VersionInfoInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "VersionNotSupported",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "VersionNotSupported",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DigitRequiredInCharRef",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DigitRequiredInCharRef",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "HexdigitRequiredInCharRef",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "HexdigitRequiredInCharRef",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SemicolonRequiredInCharRef",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SemicolonRequiredInCharRef",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharRef",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharRef",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NameRequiredInReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NameRequiredInReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SemicolonRequiredInReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SemicolonRequiredInReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "TextDeclMustBeFirst",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "TextDeclMustBeFirst",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInTextDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInTextDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInTextDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInTextDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CloseQuoteMissingInTextDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CloseQuoteMissingInTextDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeVersionInTextDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeVersionInTextDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeEncodingInTextDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBeforeEncodingInTextDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "TextDeclUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "TextDeclUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingDeclRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingDeclRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NoMorePseudoAttributes",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NoMorePseudoAttributes",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MorePseudoAttributes",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MorePseudoAttributes",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PseudoAttrNameExpected",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PseudoAttrNameExpected",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CommentNotInOneEntity",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CommentNotInOneEntity",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PINotInOneEntity",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PINotInOneEntity",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingDeclInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingDeclInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingByteOrderUnsupported",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingByteOrderUnsupported",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidByte",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidByte",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ExpectedByte",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ExpectedByte",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidHighSurrogate",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidHighSurrogate",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "OperationNotSupported",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "OperationNotSupported",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidASCII",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidASCII",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInEntityValue",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInEntityValue",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInExternalSubset",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInExternalSubset",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInIgnoreSect",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInIgnoreSect",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInPublicID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInPublicID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInSystemID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInSystemID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredAfterSYSTEM",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredAfterSYSTEM",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInSystemID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInSystemID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SystemIDUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SystemIDUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredAfterPUBLIC",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredAfterPUBLIC",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInPublicID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "QuoteRequiredInPublicID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PublicIDUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PublicIDUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PubidCharIllegal",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PubidCharIllegal",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBetweenPublicAndSystem",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SpaceRequiredBetweenPublicAndSystem",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ROOT_ELEMENT_TYPE_IN_DOCTYPEDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ROOT_ELEMENT_TYPE_IN_DOCTYPEDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ROOT_ELEMENT_TYPE_REQUIRED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ROOT_ELEMENT_TYPE_REQUIRED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DoctypedeclUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DoctypedeclUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PEReferenceWithinMarkup",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PEReferenceWithinMarkup",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_MARKUP_NOT_RECOGNIZED_IN_DTD",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_MARKUP_NOT_RECOGNIZED_IN_DTD",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_XML_SPACE_DECLARATION_ILLEGAL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_XML_SPACE_DECLARATION_ILLEGAL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ELEMENTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ELEMENTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_TYPE_REQUIRED_IN_ELEMENTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_TYPE_REQUIRED_IN_ELEMENTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_CONTENTSPEC_IN_ELEMENTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_CONTENTSPEC_IN_ELEMENTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CONTENTSPEC_REQUIRED_IN_ELEMENTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CONTENTSPEC_REQUIRED_IN_ELEMENTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementDeclUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementDeclUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_OPEN_PAREN_OR_ELEMENT_TYPE_REQUIRED_IN_CHILDREN",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_OPEN_PAREN_OR_ELEMENT_TYPE_REQUIRED_IN_CHILDREN",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CLOSE_PAREN_REQUIRED_IN_CHILDREN",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CLOSE_PAREN_REQUIRED_IN_CHILDREN",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_TYPE_REQUIRED_IN_MIXED_CONTENT",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_TYPE_REQUIRED_IN_MIXED_CONTENT",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CLOSE_PAREN_REQUIRED_IN_MIXED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CLOSE_PAREN_REQUIRED_IN_MIXED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MixedContentUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MixedContentUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ATTLISTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ATTLISTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_TYPE_REQUIRED_IN_ATTLISTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_TYPE_REQUIRED_IN_ATTLISTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ATTRIBUTE_NAME_IN_ATTDEF",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ATTRIBUTE_NAME_IN_ATTDEF",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttNameRequiredInAttDef",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttNameRequiredInAttDef",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ATTTYPE_IN_ATTDEF",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ATTTYPE_IN_ATTDEF",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttTypeRequiredInAttDef",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttTypeRequiredInAttDef",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_DEFAULTDECL_IN_ATTDEF",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_DEFAULTDECL_IN_ATTDEF",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DUPLICATE_ATTRIBUTE_DEFINITION",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DUPLICATE_ATTRIBUTE_DEFINITION",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_NOTATION_IN_NOTATIONTYPE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_NOTATION_IN_NOTATIONTYPE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_OPEN_PAREN_REQUIRED_IN_NOTATIONTYPE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_OPEN_PAREN_REQUIRED_IN_NOTATIONTYPE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NAME_REQUIRED_IN_NOTATIONTYPE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NAME_REQUIRED_IN_NOTATIONTYPE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NotationTypeUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NotationTypeUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NMTOKEN_REQUIRED_IN_ENUMERATION",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NMTOKEN_REQUIRED_IN_ENUMERATION",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EnumerationUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EnumerationUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_FIXED_IN_DEFAULTDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_FIXED_IN_DEFAULTDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IncludeSectUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IncludeSectUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IgnoreSectUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IgnoreSectUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NameRequiredInPEReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NameRequiredInPEReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SemicolonRequiredInPEReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "SemicolonRequiredInPEReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ENTITY_NAME_IN_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ENTITY_NAME_IN_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_PERCENT_IN_PEDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_PERCENT_IN_PEDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ENTITY_NAME_IN_PEDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_ENTITY_NAME_IN_PEDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ENTITY_NAME_REQUIRED_IN_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ENTITY_NAME_REQUIRED_IN_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_ENTITY_NAME_IN_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_ENTITY_NAME_IN_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_NOTATION_NAME_IN_UNPARSED_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_NOTATION_NAME_IN_UNPARSED_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_NDATA_IN_UNPARSED_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_NDATA_IN_UNPARSED_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NAME_REQUIRED_FOR_UNPARSED_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NAME_REQUIRED_FOR_UNPARSED_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EntityDeclUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EntityDeclUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DUPLICATE_ENTITY_DEFINITION",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DUPLICATE_ENTITY_DEFINITION",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ExternalIDRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ExternalIDRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_PUBIDLITERAL_IN_EXTERNALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_PUBIDLITERAL_IN_EXTERNALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_PUBIDLITERAL_IN_EXTERNALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_PUBIDLITERAL_IN_EXTERNALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_SYSTEMLITERAL_IN_EXTERNALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_SYSTEMLITERAL_IN_EXTERNALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_URI_FRAGMENT_IN_SYSTEMID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_URI_FRAGMENT_IN_SYSTEMID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_NOTATION_NAME_IN_NOTATIONDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_BEFORE_NOTATION_NAME_IN_NOTATIONDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NAME_REQUIRED_IN_NOTATIONDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NAME_REQUIRED_IN_NOTATIONDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_NOTATION_NAME_IN_NOTATIONDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_NOTATION_NAME_IN_NOTATIONDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ExternalIDorPublicIDRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ExternalIDorPublicIDRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NotationDeclUnterminated",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NotationDeclUnterminated",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DuplicateTypeInMixedContent",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "DuplicateTypeInMixedContent",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITIESInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITIESInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDDefaultTypeInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDDefaultTypeInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDNotUnique",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDNotUnique",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDREFInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDREFInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDREFSInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "IDREFSInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ImproperDeclarationNesting",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ImproperDeclarationNesting",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ImproperGroupNesting",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ImproperGroupNesting",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATTRIBUTE_NOT_DECLARED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATTRIBUTE_NOT_DECLARED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATTRIBUTE_VALUE_NOT_IN_LIST",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATTRIBUTE_VALUE_NOT_IN_LIST",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATTVALUE_CHANGED_DURING_NORMALIZATION_WHEN_STANDALONE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATTVALUE_CHANGED_DURING_NORMALIZATION_WHEN_STANDALONE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CONTENT_INCOMPLETE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CONTENT_INCOMPLETE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CONTENT_INVALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_CONTENT_INVALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DEFAULTED_ATTRIBUTE_NOT_SPECIFIED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DEFAULTED_ATTRIBUTE_NOT_SPECIFIED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DUPLICATE_ATTDEF",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_DUPLICATE_ATTDEF",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_ALREADY_DECLARED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_ALREADY_DECLARED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_NOT_DECLARED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_NOT_DECLARED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_GRAMMAR_NOT_FOUND",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_GRAMMAR_NOT_FOUND",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_WITH_ID_REQUIRED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ELEMENT_WITH_ID_REQUIRED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_EXTERNAL_ENTITY_NOT_PERMITTED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_EXTERNAL_ENTITY_NOT_PERMITTED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_FIXED_ATTVALUE_INVALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_FIXED_ATTVALUE_INVALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_MORE_THAN_ONE_ID_ATTRIBUTE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_MORE_THAN_ONE_ID_ATTRIBUTE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_MORE_THAN_ONE_NOTATION_ATTRIBUTE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_MORE_THAN_ONE_NOTATION_ATTRIBUTE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NOT_DECLARED_FOR_NOTATIONTYPE_ATTRIBUTE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NOT_DECLARED_FOR_NOTATIONTYPE_ATTRIBUTE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NOT_DECLARED_FOR_UNPARSED_ENTITYDECL",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_NOTATION_NOT_DECLARED_FOR_UNPARSED_ENTITYDECL",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_REFERENCE_TO_EXTERNALLY_DECLARED_ENTITY_WHEN_STANDALONE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_REFERENCE_TO_EXTERNALLY_DECLARED_ENTITY_WHEN_STANDALONE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_REQUIRED_ATTRIBUTE_NOT_SPECIFIED",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_REQUIRED_ATTRIBUTE_NOT_SPECIFIED",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_WHITE_SPACE_IN_ELEMENT_CONTENT_WHEN_STANDALONE",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_WHITE_SPACE_IN_ELEMENT_CONTENT_WHEN_STANDALONE",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NMTOKENInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NMTOKENInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NMTOKENSInvalid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NMTOKENSInvalid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RootElementTypeMustMatchDoctypedecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RootElementTypeMustMatchDoctypedecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "UndeclaredElementInContentSpec",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "UndeclaredElementInContentSpec",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYFailedInitializeGrammar",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYFailedInitializeGrammar",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYNotUnparsed",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYNotUnparsed",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYNotValid",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ENTITYNotValid",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EmptyList",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EmptyList",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceToExternalEntity",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceToExternalEntity",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EntityNotDeclared",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EntityNotDeclared",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceToUnparsedEntity",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ReferenceToUnparsedEntity",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RecursiveReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RecursiveReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RecursiveGeneralReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RecursiveGeneralReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RecursivePEReference",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "RecursivePEReference",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingNotSupported",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingNotSupported",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingRequired",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EncodingRequired",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementXMLNSPrefix",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementXMLNSPrefix",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementPrefixUnbound",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "ElementPrefixUnbound",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributePrefixUnbound",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributePrefixUnbound",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EmptyPrefixedAttName",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EmptyPrefixedAttName",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PrefixDeclared",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "PrefixDeclared",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CantBindXMLNS",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CantBindXMLNS",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CantBindXML",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "CantBindXML",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATT_DEFAULT_INVALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_ATT_DEFAULT_INVALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_SYSTEMLITERAL_IN_EXTERNALID",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "MSG_SPACE_REQUIRED_AFTER_SYSTEMLITERAL_IN_EXTERNALID",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "OpenQuoteMissingInDecl",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "OpenQuoteMissingInDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInLiteral",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "InvalidCharInLiteral",
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLMessageFormatter: the arguments",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInXMLDecl",
+     []
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInXMLDecl",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInXMLDecl",
+     [
+      null
+     ]
+    ]
+   },
+   {
+    "stringBuffer": "from a buffer",
+    "as": "sb"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "EqRequiredInXMLDecl",
+     [
+      {
+       "ref": "sb"
+      }
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeNotUnique",
+     [
+      "only one"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "AttributeNotUnique",
+     [
+      "x'{1}",
+      "y}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLMessageFormatter: missing and null keys",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NoSuchMessageKey",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "NoSuchMessageKey",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "",
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     null,
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     null,
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "en"
+     },
+     "BadMessageKey",
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLMessageFormatter: the bundle reload, by Locale reference",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "get": "f",
+    "field": "fLocale"
+   },
+   {
+    "get": "f",
+    "field": "fResourceBundle"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     null,
+     "BadMessageKey",
+     null
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale"
+   },
+   {
+    "get": "f",
+    "field": "fResourceBundle",
+    "as": "b0"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     null,
+     "BadMessageKey",
+     null
+    ]
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "l1"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "l1"
+     },
+     "BadMessageKey",
+     null
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale",
+    "as": "x1"
+   },
+   {
+    "same": [
+     "x1",
+     "l1"
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fResourceBundle",
+    "as": "b1"
+   },
+   {
+    "same": [
+     "b1",
+     "b0"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "l1"
+     },
+     "BadMessageKey",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale",
+    "as": "x2"
+   },
+   {
+    "same": [
+     "x2",
+     "l1"
+    ]
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "l2"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "l2"
+     },
+     "BadMessageKey",
+     null
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale",
+    "as": "x3"
+   },
+   {
+    "same": [
+     "x3",
+     "l2"
+    ]
+   },
+   {
+    "same": [
+     "x3",
+     "l1"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     null,
+     "BadMessageKey",
+     null
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale",
+    "as": "x4"
+   },
+   {
+    "same": [
+     "x4",
+     "l2"
+    ]
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "l3"
+   },
+   {
+    "call": "f",
+    "method": "formatMessage",
+    "desc": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "l3"
+     },
+     "BadMessageKey",
+     [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4"
+     ]
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale",
+    "as": "x5"
+   },
+   {
+    "same": [
+     "x5",
+     "l3"
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fResourceBundle",
+    "as": "b3"
+   },
+   {
+    "same": [
+     "b3",
+     "b0"
+    ]
+   }
+  ]
+ }
+]

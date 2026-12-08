@@ -397,7 +397,10 @@ schema validation, comes last.
      can open, a file whose path is a slice class's String constant as written or as a bundle base name
      (five message bundles; XMLMessages.properties by XMLMessageFormatter's base name). They join the
      ledger as resource units and are carried byte for byte (`scripts/carry-resources.ts`), and jdk-oracle
-     case "properties" parses each whole on Java 8 and in the port, key for key;
+     case "properties" parses each whole on Java 8 and in the port, key for key. XMLMessageFormatter (#100):
+     its two members and MessageFormat's shim (jdk-oracle case "messageFormat"); every XMLMessages value
+     formats on Java 8 without throwing, so its FormatFailed catch is exempted as dead, as is its
+     `string2 == null` block; the bundle reload compares Locales by reference (`ledger/xerces-identity.json`);
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which

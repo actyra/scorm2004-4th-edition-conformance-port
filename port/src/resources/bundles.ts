@@ -1,5 +1,5 @@
 /**
- * The ResourceBundles ADL loads with ResourceBundle.getBundle, by base name, over the carried
+ * The ResourceBundles ADL and the Xerces slice load with ResourceBundle.getBundle, by base name, over the carried
  * .properties bytes (read as ISO-8859-1, as Properties.load(InputStream) reads them).
  */
 import { registerBundleSources } from "../java/properties.ts";
@@ -9,6 +9,7 @@ import loggingMessages from "./org/adl/logging/loggingMessages.properties.ts";
 import lmsCommands from "./org/adl/testsuite/rte/lms/properties/commands.properties.ts";
 import lmsInstructions from "./org/adl/testsuite/rte/lms/properties/Instructions.properties.ts";
 import lmsUserInterface from "./org/adl/testsuite/rte/lms/properties/userinterface.properties.ts";
+import xercesXMLMessages from "./org/apache/xerces/impl/msg/XMLMessages.properties.ts";
 
 registerBundleSources({
   "org.adl.util.messages": carriedLatin1(utilMessages),
@@ -16,4 +17,6 @@ registerBundleSources({
   "org.adl.testsuite.rte.lms.properties.commands": carriedLatin1(lmsCommands),
   "org.adl.testsuite.rte.lms.properties.Instructions": carriedLatin1(lmsInstructions),
   "org.adl.testsuite.rte.lms.properties.userinterface": carriedLatin1(lmsUserInterface),
+  // XMLMessageFormatter's; the slice's other four bundles join when their classes are translated.
+  "org.apache.xerces.impl.msg.XMLMessages": carriedLatin1(xercesXMLMessages),
 });

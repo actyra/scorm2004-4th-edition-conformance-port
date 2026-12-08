@@ -93,7 +93,7 @@
     "eq@12"
    ],
    "kind": "object",
-   "reason": "locale != this.fLocale compares Locale objects, not strings: it decides whether the cached bundle is reloaded. Settled with XMLMessageFormatter's translation."
+   "reason": "locale != this.fLocale compares Locale objects, not strings: it decides whether the cached bundle is reloaded. Settled with XMLMessageFormatter's translation (#100): !== on the Locale object, so an equal but distinct Locale reloads the bundle and becomes fLocale, as on Java 8 (replay xerces-message-formatter.test.ts, the reload scenario)."
   },
   "org.apache.xerces.util.NamespaceSupport#declarePrefix(Ljava/lang/String;Ljava/lang/String;)Z": {
    "sites": [

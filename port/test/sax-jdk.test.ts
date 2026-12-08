@@ -30,8 +30,11 @@ test("no member on the list is shimmed; each is referenced by a class whose code
 test("the list counts the classes whose code runs", () => {
   // 178 and 102 since #93: SecuritySupport12's actions, now in the slice, call Thread.currentThread and
   // getContextClassLoader; only the second is not shimmed. 99 since #97: String.getChars and the two
-  // new String(char[]...) constructors are shimmed (src/java/chars.ts).
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 99]);
-  // XMLMessageFormatter formats every message with MessageFormat; the error reporter's text depends on it.
-  assert.deepEqual(todo.missing["java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"], ["org.apache.xerces.impl.msg.XMLMessageFormatter"]);
+  // new String(char[]...) constructors are shimmed (src/java/chars.ts). 97 since #100: MessageFormat.format and
+  // MissingResourceException(String, String, String), XMLMessageFormatter's, are shimmed.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 97]);
+  assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
+  assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
+  // XMLMessageFormatter needs nothing more.
+  assert.ok(Object.values(todo.missing).every((by) => !by.includes("org.apache.xerces.impl.msg.XMLMessageFormatter")));
 });

@@ -199,9 +199,9 @@ export abstract class Formatter {
    * Formatter.formatMessage, as Java 8 has it for a record with no resource bundle (Logger.getLogger(name)
    * gives none, and ADL names none): with no parameters, the message as it is, null included (the null
    * makes no NullPointerException: the method returns before it looks into the message). A record with
-   * parameters goes through java.text.MessageFormat, which is not ported: no ADL call logs parameters
-   * (searched decompiled/cfr for log, logp, logrb and three-argument entering/exiting: every entering and
-   * exiting has two String arguments), so it is refused with a plain Error.
+   * parameters goes through java.text.MessageFormat, which this path does not port: MessageFormat.ts has only the subset Xerces's XMLMessageFormatter uses, and no ADL
+   * call logs parameters (searched decompiled/cfr for log, logp, logrb and three-argument entering/exiting:
+   * every entering and exiting has two String arguments), so it is refused with a plain Error.
    */
   formatMessage(r: LogRecord): string | null {
     const format = r.getMessage();

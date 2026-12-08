@@ -458,6 +458,8 @@ export function replay(scenario: Scenario): StepRecord[] {
     const usesUnset = (s: Step): boolean => {
       const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.calls, ...(s.same ?? [])];
       names.push(s.addTo, s.iterate, s.window ?? undefined, s.page);
+      // As the oracle's usesUnset: top-level arguments only. A ref inside an array argument is resolved by put,
+      // which reports an unset one as unknown on both sides.
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
         if (a !== null && typeof a === "object" && "ref" in (a as object)) names.push((a as { ref: string }).ref);
       }
@@ -465,7 +467,9 @@ export function replay(scenario: Scenario): StepRecord[] {
     };
     // As the oracle's put (step arguments, vector elements, set values): "${FILES}" in a string is the
     // scenario's folder. addTo and hashtable build their strings directly there, so they do not substitute.
-    const put = (a: unknown): unknown => arg(typeof a === "string" ? withFiles(a) : a);
+    // An array argument's elements go through put too, as the oracle's put recurses into arrays: an Object[]
+    // can hold refs (XMLMessageFormatter.formatMessage's arguments, a StringBuffer among them).
+    const put = (a: unknown): unknown => (Array.isArray(a) ? a.map(put) : arg(typeof a === "string" ? withFiles(a) : a));
     const arg = (a: unknown): unknown => {
       if (a === null || typeof a !== "object" || !("ref" in (a as object))) return a;
       const name = (a as { ref: string }).ref;

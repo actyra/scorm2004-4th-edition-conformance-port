@@ -33,6 +33,7 @@ import { JavaCalendar, JavaGregorianCalendar } from "../src/java/calendar.ts";
 import { javaMathAbsLong, javaMathLog } from "../src/java/math.ts";
 import { JavaArrays, JavaHashMap } from "../src/java/collections.ts";
 import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
+import { messageFormat } from "../src/java/MessageFormat.ts";
 import type { HashMapKey, LogOp, LogRec } from "../oracle/jdk-cases.ts";
 import { ConsoleHandler, FileHandler, Formatter, type Handler, Level, LogManager, LogRecord, Logger, SimpleFormatter } from "../src/java/logging.ts";
 import { JavaProperties } from "../src/java/properties.ts";
@@ -476,6 +477,8 @@ function run(c: JdkCase): unknown {
       for (let e = h.elements(); e.hasMoreElements(); ) values.push(e.nextElement());
       return { keys, values };
     }
+    case "messageFormat":
+      return messageFormat(c.pattern, c.args === null ? null : c.args.map((a) => (a === null || typeof a === "string" ? a : JavaStringBuffer.new$S(a.sb))));
     case "properties": {
       const text = Buffer.from(c.text, "latin1").toString("latin1");
       return [...parseProperties(text)].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
