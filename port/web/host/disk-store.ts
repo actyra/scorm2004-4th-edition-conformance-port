@@ -13,6 +13,15 @@ export const DISK_DB = "scorm2004-port-disk";
 export const DISK_DB_VERSION = 1;
 export const DISK_STORE = "entries";
 
+/**
+ * Where the port's own SCO folders page (site/sco-folders.html, D9) puts each folder a tester gives it:
+ * SCO_FOLDERS\\<folder>\\<its files and folders>, so a SCO's relative links resolve to its neighbours.
+ */
+export const SCO_FOLDERS = "C:\\SCOs";
+
+/** The channel on which the SCO folders page says the kept disk has new files (D9): each JVM reads it again. */
+export const DISK_CHANNEL = "scorm2004-port-disk";
+
 /** A record's key: the path in capitals, so one file written again under other capitals replaces one record. */
 export function diskKey(path: string): string {
   return path.toUpperCase();
@@ -56,9 +65,10 @@ export function openDiskDb(idb: IDBFactory): Promise<IDBDatabase> {
  * another so a delete and a later write of the same path land in that order. A change that fails is reported
  * on the console and the queue goes on (the disk in memory still has it).
  */
-export function indexedDbStore(idb: IDBFactory): DiskStore {
+export function indexedDbStore(idb: IDBFactory): DiskStore & { readonly failures: number } {
   const db = openDiskDb(idb);
   let queue: Promise<void> = Promise.resolve();
+  let failures = 0;
   const run = (mode: IDBTransactionMode, act: (s: IDBObjectStore) => IDBRequest): Promise<unknown> =>
     db.then(
       (d) =>
@@ -71,13 +81,20 @@ export function indexedDbStore(idb: IDBFactory): DiskStore {
         }),
     );
   return {
+    /** How many changes failed to be written so far. */
+    get failures() {
+      return failures;
+    },
     save(change) {
       const record = recordOf(change);
       queue = queue
         .then(() => run("readwrite", (s) => (record === null ? s.delete(diskKey(change.path)) : s.put(record))))
         .then(
           () => undefined,
-          (e: unknown) => console.warn(`page host: ${change.kind} ${change.path} not kept in IndexedDB: ${String(e)}`),
+          (e: unknown) => {
+            failures++;
+            console.warn(`page host: ${change.kind} ${change.path} not kept in IndexedDB: ${String(e)}`);
+          },
         );
     },
     async load() {

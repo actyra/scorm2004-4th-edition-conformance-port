@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Multi-file test SCO</title>
+<!--
+  A SCO of three files for the port's browser checks (web/verify/sco-folder-e2e.ts), written for them by Actyra:
+  not ADL's. Its calls are in scripts/sco.js and its look in style.css, both by relative links, so the SCO only
+  works when it is served from its own folder.
+-->
+<link rel="stylesheet" href="style.css">
+<script src="scripts/sco.js"></script>
+</head>
+<body onload="start()">
+<h1>Multi-file test SCO</h1>
+<pre id="calls"></pre>
+</body>
+</html>

@@ -299,9 +299,55 @@ frame blank. The host completes that navigation: in SCOWrapper's window, after `
 stage frame still at `about:blank` while `top.opener.scoToTest` names a file on the disk is sent to that
 file's `<site>/disk/...` URL. That is the browser's half of `file:` support, done by the host.
 
-A SCO made of more than one file needs its folder: the port's root page offers a way to put a folder on the
-disk, and a picked file found in a folder already there is served from that folder, so its relative links
-resolve. That control is on the port's page, not ADL's.
+A SCO made of more than one file needs its folder: a page of the port's own (`sco-folders.html`) puts a
+folder on the disk, and a picked file found in a folder already there is served from
+that folder, so its relative links resolve. That control is on the port's page, not ADL's.
+
+**Built (#74, 2026-12-08): SCOs of more than one file.**
+
+- **Where the folder control is**: a page of the port's own, `<site>/sco-folders.html`
+  (web/sco-folders.ts, bundled into `port/sco-folders.js`). It is not on the root page, because that page
+  goes straight on to `TestSuite/main.htm` as the installer's shortcut did, so a control there would never
+  stay on screen; for the same reason the root page carries no link to it. A tester reaches it by its URL,
+  given in the repo's README. No ADL page is changed.
+- **Its link on to the suite goes through the root page** (`./`), the only page that registers the worker.
+  A link straight to `TestSuite/main.htm` would leave a tester who opened the folders page first with the
+  suite's pages and no page host.
+- **Giving it a folder**: the tester chooses the SCO's folder (an `<input type="file" webkitdirectory>`).
+  The page refuses the whole folder, writing nothing, if any path cannot be a Windows path. Otherwise it
+  writes each folder and file to the kept disk (D8) at `C:\SCOs\<folder>\...`.
+  - It says "Put N files on the disk at C:\SCOs\<folder>.", or how many changes were not kept.
+  - It lists the folders under `C:\SCOs` with their file counts.
+  - It posts news on the `scorm2004-port-disk` BroadcastChannel. The page has no JVM; each open session's
+    JVM reads the kept disk again on that news (`jvm.refresh`), so a folder given while a test is open
+    is served without a reload.
+- **Serving from the folder** (`jvm.servedPathOf`): the tester picks the SCO's launch file in ADL's own
+  input as before, and it goes on the disk at `C:\fakepath\<name>`. When exactly one file under
+  `C:\SCOs` has the same name (in any case) and the same bytes, the stage frame is sent to that file's
+  disk URL, and the SCO's relative links resolve to its neighbours. With no such file, or with more than
+  one (which folder the tester meant cannot be told), the picked copy at `C:\fakepath` is served, as for
+  a one-file SCO. `scoToTest` and ADL's log keep `C:\fakepath\<name>`.
+- **The checks**:
+  - test/sco-folders.test.ts covers:
+    - the plan, folders first;
+    - the refusals;
+    - the folder list;
+    - the refresh on news;
+    - the match: one, none, other bytes, two folders.
+  - web/verify/sco-folder-e2e.ts (`npm run verify:sco-folder`, in CI):
+    - with a session open, the folders page is given a three-file SCO's folder, named "multi file sco" so
+      the URL needs escapes;
+    - the session's JVM gets the files from the news;
+    - the SCO's launch file, picked in ADL's input, runs from `<site>/disk/C/SCOs/multi%20file%20sco/index.htm`;
+    - its style sheet and its script load by relative links, and its calls get the driver's answers;
+    - in a fresh browser context, the folders page is the first page opened: the folder is given, its link
+      on to the suite is followed, and the SCO is launched the same way.
+  - Seen red with `servedPathOf` always answering the picked path (the stage loads `C:\fakepath`'s copy,
+    whose script is a 404, so the SCO makes no calls), and with the JVM not listening for the news (the
+    session never gets the files), and with the folders page linking straight to `TestSuite/main.htm` (the
+    fresh context's suite pages get no worker).
+- **Not built**: removing a folder from the disk (giving the same folder again replaces its files, but a
+  file deleted from the folder stays on the disk).
 
 **Built (#71, 2026-12-08), for one-file SCOs only:**
 
@@ -346,8 +392,6 @@ launches the SCO; a script that clicks Begin Test does not.
 
 **Not built, and reachable by a tester:**
 
-- A SCO of more than one file: its other files are not on the disk, so they are 404s. The folder control
-  above is still to build.
 - A `.txt` list of SCOs (`buildList` calls `loadTheList`, which calls `API_1484_11.doFileInput` on it): a
   picked list is put on the disk at `C:\fakepath\<name>.txt`, where the driver's `File` read should find it
   (not yet checked in a browser), but the paths it names (`C:\Courses\...`) are not on the disk, so those
@@ -422,9 +466,9 @@ box cannot give: H8, open.
    real log applet; the message box, exit and save seams; the machine's properties; a check that the host
    imports every translated applet a page names).
 3. The host: worker, JVM, binding, conversions, JSObject, disk, environment, downloads. Done so far: the
-   conversions (D6, #70), the picked one-file SCO served from the disk and run (D9, #71), and the disk kept in
-   IndexedDB and seeded with the suite's own files (D8, #72 and #73). Left: D9's folder control for SCOs of
-   more than one file, and D6's six browser-side cases (waiting on the IE-mode recording).
+   conversions (D6, #70), the picked SCO served from the disk and run (D9: one file in #71, a folder in #74),
+   and the disk kept in IndexedDB and seeded with the suite's own files (D8, #72 and #73). Left: D6's six
+   browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle.
 6. Content Package, then LMS, on the same host.
@@ -444,4 +488,4 @@ box cannot give: H8, open.
 | H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The SCO under test does not reach an element either: its API is `SCOWrapper.htm`'s `API_1484_11 = new APIObject2004()`, a JavaScript object in its own window whose methods are `API_13.js`'s functions, which call the element by exact name (and the same in `CP_SCOWrapper.htm`). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
 | H10 | The disk is one JVM's, in the memory of its session's first window (D8, D9). The worker asks every ADL page it controls for a `<site>/disk/...` file and serves the first found, so with two sessions open in one browser (two JVMs, two disks), a path both disks hold is served from whichever session answers first. Since #72 both disks are also kept in the one IndexedDB store (H12) | The plug-in's JVM had one disk, the machine's; a browser's sessions do not share memory, and the worker cannot tell which session a frame's request belongs to |
 | H11 | A file served from the disk gets its content type from its extension (web/sw.ts `TYPES`; anything else `application/octet-stream`) | A `file:` URL had no server; the browser typed the file from its extension in the same way |
-| H12 | Every session of a browser keeps its disk in the same IndexedDB store (D8, #72): a new session's JVM restores the files every earlier session kept, and the last write of a path wins. A page with a JVM that does not have a file answers 404 even when the store has it | The plug-in's JVMs all used the one machine's disk, which this is closer to than H10's separate disks; a page's JVM cannot read another window's memory |
+| H12 | Every session of a browser keeps its disk in the same IndexedDB store (D8, #72): a new session's JVM restores the files every earlier session kept, and the last write of a path wins. A page with a JVM that does not have a file answers 404 even when the store has it. Since #74 a live JVM also reads the store again whenever the SCO folders page posts news (D9), so it then takes every file other sessions kept by then, not only the new folder; a path this JVM itself wrote or opened is not replaced. A disk URL asked for while the open JVMs are still reading the store can be a 404; a SCO is launched only after its file is picked, by when the read has finished | The plug-in's JVMs all used the one machine's disk, which this is closer to than H10's separate disks; a page's JVM cannot read another window's memory |
