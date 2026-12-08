@@ -8,7 +8,7 @@
  *   D3  the worker controls the pages and put the host's tags first in each page's <head>: the bundle and the
  *       host script in a window's page, the host script alone in a frame's;
  *   D4  there is one JVM, on the top window, and the frames have none of their own: the log frame's
- *       LogManagerInterfaceApplet (SPIKE: web/host/jvm.ts's stand-in) and the instructions frame's
+ *       LogManagerInterfaceApplet (the port's, since #68) and the instructions frame's
  *       SCORTEDriver were both made in it, and the elements Log.htm and SCORTEInstructions.htm look up
  *       (NNlogInterface, NNAPIImplementation) carry their applets' methods;
  *   D5  both applets started, the driver after "logInterface" was registered, and its start() reached the
@@ -16,7 +16,10 @@
  *       beginTest()'s window.setTimeout("API_1484_11.setIsBrowserNetscape(Netscape)", 20) reached the port's
  *       SCORTEDriver with the page's own Netscape boolean;
  *   and the applets' fallback text ("This browser does not have a Java Plug-in") is not shown, as the plug-in
- *   did not show it.
+ *   did not show it;
+ *   D8  the log frame shows the titles the port's log applet answers, and the log's own save writes it to the
+ *       host's downloads folder and the browser begins one download, TestLog_<m>_<d>_<h><mm>.htm (Chrome's
+ *       downloads are denied, so nothing reaches this machine's disk).
  *
  *   node --experimental-strip-types --no-warnings web/verify/host-spike-e2e.ts
  */
@@ -49,6 +52,10 @@ async function run(label: string, userAgent: string | null, wantNetscape: boolea
     const d = p.exceptionDetails as { text: string; exception?: { description?: string }; url?: string; lineNumber?: number };
     warnings.push(`exception: ${d.exception?.description ?? d.text} (${d.url ?? ""}:${d.lineNumber ?? ""})`);
   });
+  // Downloads are denied, so nothing reaches this machine's disk, but reported, so the check sees each begin.
+  const downloadsBegun: string[] = [];
+  chrome.on("Browser.downloadWillBegin", (p) => void downloadsBegun.push(p.suggestedFilename as string));
+  await chrome.send("Browser.setDownloadBehavior", { behavior: "deny", eventsEnabled: true });
   await send("Page.enable");
   await send("Runtime.enable");
   if (userAgent !== null) await send("Emulation.setUserAgentOverride", { userAgent });
@@ -120,7 +127,25 @@ async function run(label: string, userAgent: string | null, wantNetscape: boolea
   want("the page's Netscape", state.pageNetscape, wantNetscape);
   want("SCORTEDriver's mIsBrowserNetscape (from setIsBrowserNetscape)", state.driverNetscape, wantNetscape);
   want("the fallback texts shown", state.fallbackShown, 0);
-  notes.push(`${label}: dialogs ${JSON.stringify(dialogs)}; warnings ${JSON.stringify(warnings)}`);
+
+  // The log frame is the port's LogManagerInterfaceApplet: Log.htm wrote the titles its getters answer, and
+  // writeEnvInfo reported the host's machine; then the log's own save (Log.htm's button calls appObj.saveLog())
+  // writes the log to the host's downloads folder, which hands it to the browser as a download.
+  const logState = (await evaluate(`(() => {
+    const text = ${log}.document.getElementById("logText").textContent;
+    const titles = ["Advanced Distributed Learning (ADL)", "2004 4th Edition", "Test Suite Version 1.0", "Self Test Log"].map(t => text.includes(t));
+    const before = top.__scorm2004Jvm.downloads.length;
+    ${log}.appObj.saveLog();
+    const saved = top.__scorm2004Jvm.downloads.slice(before);
+    return { titles, saved: saved.map(d => d.path.replace(/_\\d+_\\d+_\\d+\\.htm$/, "_M_D_HM.htm") + (d.bytes > 0 ? " not empty" : " empty")) };
+  })()`)) as Record<string, unknown>;
+  want("the log's titles shown", logState.titles, [true, true, true, true]);
+  want("the log saved and downloaded", logState.saved, ["C:\\Downloads\\TestLog_M_D_HM.htm not empty"]);
+  for (let t = 0; t < 5000 && downloadsBegun.length === 0; t += 100) await new Promise((r) => setTimeout(r, 100));
+  if (downloadsBegun.length !== 1 || !/^TestLog_\d+_\d+_\d+\.htm$/.test(downloadsBegun[0])) {
+    problems.push(`${label}: the browser's downloads begun are ${JSON.stringify(downloadsBegun)}, not one TestLog_<m>_<d>_<hm>.htm`);
+  }
+  notes.push(`${label}: dialogs ${JSON.stringify(dialogs)}; warnings ${JSON.stringify(warnings)}; downloads ${JSON.stringify(downloadsBegun)}`);
   await chrome.send("Target.closeTarget", { targetId });
 }
 
