@@ -52,6 +52,10 @@
  *   { attributes: [["qName" | null, "value" | null], ...], as: "a" }   a new org.xml.sax.helpers.AttributesImpl with
  *        addAttribute("", qName, qName, "CDATA", value) for each pair in order, for a SAX callback's
  *        Attributes argument; recorded as {"attributes": count}
+ *   { window: "a" | null, page: "d" }   makes the page (a jsobject double) the window JSObject.getWindow
+ *        gives for the applet the ref holds (or for a null applet): JSObject.windows.put(applet, page) on the
+ *        boot class path stub (oracle/stubs). Every scenario starts with no windows and a null fallback, so
+ *        getWindow of any other applet gives null. Recorded as {"window": true}
  * A java.awt.Component a step yields (an Applet, which is a Panel) is recorded as {"obj": class, "str":
  * "<component>"}: its toString counts components per JVM ("panel0", "panel1"). One a new step made with
  * "as": "a1" is recorded as "<component a1>" wherever it comes back, so lookups and enumerations show
@@ -136,6 +140,8 @@ var JClass = Java.type("java.lang.Class");
 var JString = Java.type("java.lang.String");
 var Modifier = Java.type("java.lang.reflect.Modifier");
 var InvocationTargetException = Java.type("java.lang.reflect.InvocationTargetException");
+/** The boot class path JSObject stub (oracle/stubs): its window table outlives the per-scenario class loaders. */
+var StubJSObject = Java.type("netscape.javascript.JSObject");
 H.setLib(args[0]);
 var scenarios = H.readJson(args[1]);
 
@@ -302,6 +308,7 @@ function stepDescriptor(s, refs) {
   if (s.iterate !== undefined) return "Ljava/util/Iterator;";
   if (s.logRecord !== undefined) return "Ljava/util/logging/LogRecord;";
   if (s.attributes !== undefined) return "Lorg/xml/sax/Attributes;";
+  if (s.window !== undefined) return "V";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.same !== undefined) return "Z";
@@ -520,6 +527,15 @@ function step(s, refs) {
     wt.flush();
     return null;
   }
+  if (s.window !== undefined) {
+    if ((s.window !== null && typeof s.window !== "string") || typeof s.page !== "string") throw new Error("window step: window must be a ref name or null, and page a ref name");
+    var page = refs[s.page];
+    var isPage = JS_PAGES.some(function (p) { return p[0] === page; });
+    if (!isPage) throw new Error("window step: page " + s.page + " is not a jsobject double");
+    if (s.window !== null && !Object.prototype.hasOwnProperty.call(refs, s.window)) throw new Error("window step: unknown ref " + s.window);
+    StubJSObject.windows.put(s.window === null ? null : refs[s.window], page);
+    return null;
+  }
   if (s.attributes !== undefined) {
     if (!Array.isArray(s.attributes)) throw new Error("attributes step: the attributes must be an array of pairs");
     var atts = new (Java.type("org.xml.sax.helpers.AttributesImpl"))();
@@ -650,7 +666,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.iterate, s.calls].concat(s.same || []);
+  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.iterate, s.calls, s.window === null ? undefined : s.window, s.page].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);
@@ -707,6 +723,9 @@ for (var i = 0; i < scenarios.length; i++) {
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
   var unpinnedBefore = Clock.unpinnedReads();
   H.freshLoader(sc.archive);
+  // The stub lives on the boot class path, so its windows outlive the loader: none at a scenario's start.
+  StubJSObject.windows.clear();
+  StubJSObject.window = null;
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
   cap();
@@ -726,7 +745,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
       if (s.new !== undefined && s.as !== undefined && v instanceof java.awt.Component) MADE_COMPONENTS.push([v, s.as]);
-      rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : retTyped(v, desc);
+      rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : s.window !== undefined ? { window: true } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;

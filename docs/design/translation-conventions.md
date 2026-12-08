@@ -485,7 +485,12 @@ of a deserialized map is not the writer's and differs between Java 6 and Java 8 
   which goes on at the same `hasMessages()` call, now true, without re-testing the outer loop's
   condition, which Java, blocked in the inner loop's test, does not re-test either
   (src/org/adl/logging/DetailedLogWriter.ts, `loop(resumed)`). That is why `stopLogWritingThread()` stops
-  nothing in the original or here.
+  nothing in the original or here. The continuation carries the locals the thread held when it parked,
+  where a later read can see them: SummaryLogWriter's handler prints its text local, which keeps the last
+  message's HTML when the formatter throws on the next message (oracle/golden/summary-log-writer.json,
+  "type 7 with a null name"; `loop(held)`). Restarting them, as a first draft did, failed that replay.
+  DetailedLogWriter's and LmsDetailedLogWriter's loops restart theirs, which cannot be observed: their one
+  loop-body local, the message text, is read only in the inner catch, after the same message assigned it.
 - The oracle waits after each step until every writer that can still drain its queue is parked in
   `hasMessages()` with the queue empty (oracle/jjs/harness.js `quiesce`); a queue whose writer was never
   started, or has left `run()`, is not waited on. The replay runs the host schedule until it is empty after
@@ -586,6 +591,15 @@ in order (either may be null), recorded as `{"attributes": count}`; the port's `
 would call them. A `SAXParseException` for the error callbacks is made with a `new` step (its two
 constructors are `$jdkFactories` of `JavaSAXParseException`; the `Locator` one takes null only), and its
 `toString`, Java 8's (no separator before `publicId: `), is recorded when it is made.
+
+A `window` step (`{ window: "a", page: "p" }`, or `window: null`) makes the jsobject double `p` the page
+`JSObject.getWindow` gives for the applet `a` holds (or for a null applet), recorded as `{"window": true}`.
+In the oracle it fills the window table of the boot class path stub (oracle/stubs/netscape/javascript/
+JSObject.java), cleared at each scenario's start; in the replay it fills a per-scenario map behind
+`setHostWindows` (src/java/JSObject.ts). Either way, an applet no step mapped gets null. The port has no
+page host yet, so `getWindow` refuses outside the replay. It is how SummaryLogWriter's scenarios reach its
+page: an Applet registered in AppletList as "logInterface", a window step, and a `calls` step to read the
+`writeLogEntry` calls back.
 
 An array a method returns is recorded as `{"array": length}`: its `toString` is an identity hash. Its
 elements are read with an `element` step (`{ element: "arr", index: 3, as: "e" }`), which records the
