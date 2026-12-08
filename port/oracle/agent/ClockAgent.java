@@ -36,7 +36,9 @@ import java.util.List;
  * JOptionPane.showMessageDialog(Component, Object, String, int), which ADL's MessageBox calls. The first would
  * end the recording JVM, the second waits on a person; the stub logs each call for the recording instead.
  * Each target class gets its own Utf8 and Class constants, appended in the order of the rules, the clock's
- * first, so a class that calls only the clock is rewritten byte for byte as before.
+ * first, so a class that calls only the clock is rewritten byte for byte as before. And in classes under
+ * org/adl/ the class javax.swing.JFileChooser is replaced by portoracle.StubChooser (ADL_CLASSES below), whose
+ * save dialog answers from the recording instead of waiting on a person.
  *
  * A class already loaded when the agent starts (java.util.Date is) is retransformed; retransformation
  * may change a constant pool. Any failure halts the JVM: a recording must never go on with a real clock
@@ -104,9 +106,22 @@ public final class ClockAgent {
         {"javax/swing/JOptionPane", "showMessageDialog", "(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V", "portoracle/Dialogs"},
     };
 
+    /**
+     * Classes an ADL class uses that the agent replaces outright, in classes under org/adl/ only: every Class
+     * constant naming the first is pointed at a new Utf8 naming the second, so `new`, the constructor call and
+     * every method call go to the stand-in, a subclass that answers for the dialog it would show
+     * (oracle/stubs/portoracle/StubChooser.java). LogManagerInterfaceApplet$PrivilegedSaveLog is the one ADL
+     * class that names JFileChooser (decompiled sources searched, 2026-12-08). A stack map that names the class
+     * by that constant then names the stand-in, which is what the object is.
+     */
+    private static final String[][] ADL_CLASSES = {{"javax/swing/JFileChooser", "portoracle/StubChooser"}};
+
+    private static final String[][] NONE = {};
+
     /** The class file of the class with this internal name, rewritten as the agent does, or null when unchanged. */
     public static byte[] redirect(String name, byte[] b) throws IOException {
-        return redirect(b, name.startsWith("org/adl/") ? ADL : CLOCK);
+        boolean adl = name.startsWith("org/adl/");
+        return redirect(b, adl ? ADL : CLOCK, adl ? ADL_CLASSES : NONE);
     }
 
     /**
@@ -114,14 +129,15 @@ public final class ClockAgent {
      * when it has none (the clock rule alone, as for java.util.Date; oracle/probes/clock-probe.js).
      */
     public static byte[] redirect(byte[] b) throws IOException {
-        return redirect(b, CLOCK);
+        return redirect(b, CLOCK, NONE);
     }
 
     /**
-     * The class file with each Methodref matching a rule pointed at the rule's class, or null when none
-     * matches. Per class the rules name: a Utf8 and a Class constant appended, in the order of the rules.
+     * The class file with each Methodref matching a rule pointed at the rule's class, and each Class constant
+     * naming a renamed class pointed at its stand-in, or null when nothing matches. Per class the rules name: a
+     * Utf8 and a Class constant appended, in the order of the rules; then per stand-in a Utf8.
      */
-    private static byte[] redirect(byte[] b, String[][] rules) throws IOException {
+    private static byte[] redirect(byte[] b, String[][] rules, String[][] renames) throws IOException {
         ByteArrayInputStream bin = new ByteArrayInputStream(b);
         DataInputStream in = new DataInputStream(bin);
         if (in.readInt() != 0xCAFEBABE) {
@@ -154,6 +170,9 @@ public final class ClockAgent {
                     i++;
                     break;
                 case 7:
+                    at[i] = pos + 1;
+                    a[i] = in.readUnsignedShort();
+                    break;
                 case 8:
                 case 16:
                 case 19:
@@ -202,7 +221,22 @@ public final class ClockAgent {
                 }
             }
         }
-        if (targets.isEmpty()) {
+        // The Class constants naming a renamed class, and the stand-ins they take, in the order of the renames.
+        List<Integer> renamed = new ArrayList<Integer>();
+        List<String> renamedTo = new ArrayList<String>();
+        List<String> standIns = new ArrayList<String>();
+        for (String[] r : renames) {
+            for (int i = 1; i < count; i++) {
+                if (tag[i] == 7 && r[0].equals(utf[a[i]])) {
+                    renamed.add(i);
+                    renamedTo.add(r[1]);
+                    if (!standIns.contains(r[1])) {
+                        standIns.add(r[1]);
+                    }
+                }
+            }
+        }
+        if (targets.isEmpty() && renamed.isEmpty()) {
             return null;
         }
         // The owners in rule order, so a class's appended constants do not depend on which call comes first.
@@ -212,7 +246,8 @@ public final class ClockAgent {
                 ordered.add(r[3]);
             }
         }
-        if (count + 2 * ordered.size() > 0xFFFF) {
+        int added = 2 * ordered.size() + standIns.size();
+        if (count + added > 0xFFFF) {
             throw new IOException("constant pool full");
         }
         byte[] pool = new byte[poolEnd - poolStart];
@@ -223,16 +258,26 @@ public final class ClockAgent {
             pool[off] = (byte) (newClass >> 8);
             pool[off + 1] = (byte) newClass;
         }
+        for (int k = 0; k < renamed.size(); k++) {
+            int newName = count + 2 * ordered.size() + standIns.indexOf(renamedTo.get(k));
+            int off = at[renamed.get(k)] - poolStart;
+            pool[off] = (byte) (newName >> 8);
+            pool[off + 1] = (byte) newName;
+        }
         ByteArrayOutputStream bout = new ByteArrayOutputStream(b.length + 32);
         DataOutputStream out = new DataOutputStream(bout);
         out.write(b, 0, 8);
-        out.writeShort(count + 2 * ordered.size());
+        out.writeShort(count + added);
         out.write(pool);
         for (int k = 0; k < ordered.size(); k++) {
             out.writeByte(1);
             out.writeUTF(ordered.get(k));
             out.writeByte(7);
             out.writeShort(count + 2 * k);
+        }
+        for (String s : standIns) {
+            out.writeByte(1);
+            out.writeUTF(s);
         }
         out.write(b, poolEnd, b.length - poolEnd);
         out.flush();

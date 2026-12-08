@@ -63,7 +63,7 @@ function main(): void {
   }
   const stubs = join(PORT, ".tools", "oracle-stubs");
   mkdirSync(stubs, { recursive: true });
-  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java"), join(PORT, "oracle/stubs/portoracle/MathOps.java"), join(PORT, "oracle/stubs/portoracle/Clock.java"), join(PORT, "oracle/stubs/portoracle/Dialogs.java")]);
+  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java"), join(PORT, "oracle/stubs/portoracle/MathOps.java"), join(PORT, "oracle/stubs/portoracle/Clock.java"), join(PORT, "oracle/stubs/portoracle/Dialogs.java"), join(PORT, "oracle/stubs/portoracle/StubChooser.java")]);
   const agentJar = buildClockAgent(stubs);
 
   const work = mkdtempSync(join(tmpdir(), "scorm2004-oracle-"));

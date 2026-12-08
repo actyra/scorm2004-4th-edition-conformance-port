@@ -59,6 +59,8 @@ const HIERARCHY: Record<string, string> = {
   MissingResourceException: "RuntimeException",
   PatternSyntaxException: "IllegalArgumentException",
   CloneNotSupportedException: "Exception",
+  ReflectiveOperationException: "Exception",
+  ClassNotFoundException: "ReflectiveOperationException",
   InterruptedException: "Exception",
   URISyntaxException: "Exception",
   IOException: "Exception",

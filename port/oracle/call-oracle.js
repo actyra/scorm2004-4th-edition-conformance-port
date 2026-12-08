@@ -96,7 +96,15 @@
  *        messageType] and ["exit", status]. oracle/agent/ClockAgent.java sends ADL's
  *        JOptionPane.showMessageDialog(Component, Object, String, int) and System.exit(int) to
  *        portoracle.Dialogs (oracle/stubs), which logs them; the dialog returns as after OK, and exit throws
- *        an Error a step records as thr "portoracle.Exit"
+ *        an Error a step records as thr "portoracle.Exit". A JFileChooser save dialog is logged as ["save",
+ *        parent class or null, the selected file's path or null] (oracle/stubs/portoracle/StubChooser.java)
+ *   { saveAnswer: [0, "${FILES}\\folder", "name"] | [1] | [-1] }   queues the answer to the next save dialog:
+ *        approve with that folder and typed name (the folder must exist inside the scenario's own, or the
+ *        chooser would keep the recording user's Documents folder; the name must be a plain file name, since
+ *        a name with a folder in it, or an empty one, makes Java's setSelectedFile move the current directory,
+ *        which is not what a person's approve does), cancel, or the dialog's error. A save
+ *        dialog with nothing queued, or an answer no dialog took by the scenario's end, is a harness error.
+ *        Recorded as ret null
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
@@ -437,6 +445,7 @@ function stepDescriptor(s, refs) {
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.dialogCalls !== undefined) return "Ljava/lang/String;";
+  if (s.saveAnswer !== undefined) return "V";
   if (s.same !== undefined) return "Z";
   if (s.double !== undefined) return "Ljava/lang/Object;";
   if (s.get !== undefined) {
@@ -763,6 +772,25 @@ function step(s, refs) {
     return page.made;
   }
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
+  if (s.saveAnswer !== undefined) {
+    // The answer to the next save dialog (header). An approve must name a folder inside the scenario's own that
+    // exists: otherwise the chooser keeps its default directory, the recording user's Documents folder.
+    var sa = s.saveAnswer;
+    if (!Array.isArray(sa) || [0, 1, -1].indexOf(sa[0]) < 0) throw new Error("saveAnswer step: [0, folder, name], [1] or [-1]");
+    if (sa[0] !== 0) {
+      if (sa.length !== 1) throw new Error("saveAnswer step: a cancel or error answer has no folder or name");
+      Dialogs.queueSaveAnswer(Java.to([java.lang.Integer.valueOf(sa[0])], "java.lang.Object[]"));
+      return null;
+    }
+    if (sa.length !== 3 || typeof sa[1] !== "string" || typeof sa[2] !== "string") throw new Error("saveAnswer step: an approve is [0, folder, name]");
+    // A plain file name, as a person types one: no folder in it (\ / :), not empty, not . or .. (header).
+    if (/[\\\/:]/.test(sa[2]) || sa[2] === "" || sa[2] === "." || sa[2] === "..") throw new Error("saveAnswer step: the name must be a plain file name");
+    if (sa[1].indexOf("${FILES}") !== 0) throw new Error("saveAnswer step: the folder must be inside the scenario's own (${FILES})");
+    var folder = withFiles(sa[1]);
+    if (!Files.isDirectory(Paths.get(folder))) throw new Error("saveAnswer step: folder " + sa[1] + " does not exist (seed it)");
+    Dialogs.queueSaveAnswer(Java.to([java.lang.Integer.valueOf(0), folder, sa[2]], "java.lang.Object[]"));
+    return null;
+  }
   if (s.dialogCalls !== undefined) {
     // The message dialogs and exits ADL's code made since the last dialogCalls step (header), as JSON text.
     if (s.dialogCalls !== true) throw new Error("dialogCalls step: dialogCalls must be true");
@@ -848,7 +876,7 @@ var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
 var pinnedOsName = System.getProperty("os.name");
 /** The properties a scenario's props may pin (header), and their values in this JVM, put back after each. */
-var PINNABLE_PROPS = ["java.version", "sun.os.patch.level"];
+var PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf"];
 var pinnedProps = {};
 PINNABLE_PROPS.forEach(function (k) {
   var pv = System.getProperty(k);
@@ -913,8 +941,10 @@ for (var i = 0; i < scenarios.length; i++) {
   // The stub lives on the boot class path, so its windows outlive the loader: none at a scenario's start.
   StubJSObject.windows.clear();
   StubJSObject.window = null;
-  // The dialog stub is on the boot class path too: no calls logged at a scenario's start.
+  // The dialog stub is on the boot class path too: no calls logged and no answers queued at a scenario's start.
   Dialogs.take();
+  Dialogs.dropAnswers();
+  Dialogs.unanswered();
   H.captureLogging();
   var cap = sc.threads === true ? H.capture : H.captureLight;
   cap();
@@ -943,6 +973,7 @@ for (var i = 0; i < scenarios.length; i++) {
       if (s.as !== undefined) unset[s.as] = true;
     }
     timerPass();
+    if (Dialogs.unanswered()) throw new Error(sc.name + ": step " + j + " showed a dialog the stubs do not model, or a save dialog with no answer queued (saveAnswer)");
     var ch = cap();
     if (Object.keys(ch.jul).length > 0) rec.jul = byThreadName(ch.jul);
     if (ch.out !== "") rec.out = ch.out;
@@ -951,6 +982,8 @@ for (var i = 0; i < scenarios.length; i++) {
     results.push(rec);
   }
   endTimers();
+  var leftAnswers = Dialogs.dropAnswers();
+  if (leftAnswers !== 0) throw new Error(sc.name + ": " + leftAnswers + " save answer(s) queued that no dialog took");
   System.clearProperty(Clock.PROPERTY);
   if (Clock.unpinnedReads() !== unpinnedBefore) throw new Error(sc.name + ": reads the clock while nothing pins it (give the scenario a clock)");
   out.scenarios.push({ name: sc.name, results: unFiles(results) });
