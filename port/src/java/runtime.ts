@@ -633,6 +633,14 @@ export class JavaVector<T> {
     return new JavaVector<unknown>();
   }
   /**
+   * new Vector(int initialCapacity): an empty Vector; the capacity is not observable apart from the refusal of
+   * a negative one, IllegalArgumentException "Illegal Capacity: <n>" (Vector(int, int)).
+   */
+  static new$I(initialCapacity: number): JavaVector<unknown> {
+    if (initialCapacity < 0) throwJava("IllegalArgumentException", "Illegal Capacity: " + initialCapacity);
+    return new JavaVector<unknown>();
+  }
+  /**
    * new Vector(Collection): the collection's elements in its toArray() order; NullPointerException for a null
    * collection, as Java's c.toArray() gives. Its one ADL caller, MessageCollection.add(Collection), throws
    * right after it in every case (src/org/adl/util/MessageCollection.ts), so the copy is never observed there.

@@ -57,6 +57,19 @@ const KNOWN_DYNAMIC: readonly string[] = [
   // union) and two literal '|'.
   "[[0-9a-zA-Z]|[-_.!*'()]|[%[[0-9a-fA-F](2)]]]*",
 ];
+
+/**
+ * One op of case charIo; objects are named by an id. Ops: fw id p (new FileWriter(new File(p))); bw id w (new
+ * BufferedWriter(the writer w, or null)); write id text n (write(text repeated n times; null text is
+ * write(null))); newLine id; close id (any object); fr id p (new FileReader(new File(p))); br id r (new
+ * BufferedReader(the reader r, or null)); ready id; readLine id; bytes p (the file's bytes now, read with
+ * Files.readAllBytes); put p segs (each seg [bytes, n], the bytes repeated n times, written in order to p with
+ * one FileOutputStream);
+ * str p (new File(p).toString()). A string over 64 chars is recorded as { len, head, tail } and bytes over 64
+ * as { len, head, tail } (16 each end).
+ */
+export type CharIoOp = (string | number | null | [number[], number][])[];
+
 export type JdkCase =
   | { fn: "split"; s: string | null; re: string; limit?: number }
   | { fn: "replaceAll"; s: string | null; re: string; rep: string | null }
@@ -134,6 +147,10 @@ export type JdkCase =
   /** File.separatorChar, as the one-character string the port carries it as. */
   | { fn: "fileSeparatorChar" }
   | { fn: "readLines"; text: string }
+  /** FileWriter / BufferedWriter / FileReader / BufferedReader / File.toString as ops on a fresh temporary folder (oracle/jdk-oracle.js charIo). */
+  | { fn: "charIo"; ops: CharIoOp[] }
+  /** The default charset's decoder (UTF-8) over each byte sequence, as an InputStreamReader reads it; the result as UTF-16 units. */
+  | { fn: "utf8Decode"; seqs: number[][] }
   | { fn: "execMissing"; command: string }
   | { fn: "fileName"; path: string | null }
   | { fn: "filePath"; path: string | null }
@@ -703,6 +720,100 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "arrayString", cls, length };
   }
   yield* calendarSecondCases();
+  yield* charIoCases();
+}
+
+/**
+ * Added for phase1/scorte-driver-shims, after every earlier case: the character I/O SCORTEDriver's
+ * PrivilegedFileOutput and PrivilegedFileInput run (src/java/chario.ts, and readLine / ready / close of
+ * src/java/process.ts JavaBufferedReader), in the default charset, UTF-8. What reaches the file between
+ * operations shows the two write buffers (8192 chars, 8192 bytes) and a chunk that ends short when a
+ * character's bytes do not fit; surrogates split across the char buffer's edge, lone, and held at close;
+ * reading with ready() across line endings, the reader's 8192-char edge and malformed bytes; the closed
+ * states; the missing file and folder; null arguments. Then the decoder over malformed and truncated
+ * sequences, each at the end of input and followed by "Z".
+ */
+function* charIoCases(): Generator<JdkCase> {
+  // Vector(int) (SCORTEDriver's new Vector(12)): an empty Vector of any capacity, and the negative one refused.
+  yield { fn: "vector", ops: [["newCap", 12], ["size"], ["add", "a"], ["get", 0], ["size"], ["newCap", 0], ["size"], ["add", "b"], ["size"], ["newCap", -1], ["size"]] };
+  const T = "${T}";
+  const p = (...names: string[]): string => T + "\\" + names.join("\\");
+  const f = p("a.txt");
+  const writer: CharIoOp[] = [["fw", "w", f], ["bw", "b", "w"]];
+  // Writing: nothing reaches the file before close, then all; a second close; the closed writer.
+  yield { fn: "charIo", ops: [["fw", "w", f], ["bytes", f], ["bw", "b", "w"], ["write", "b", "hello", 1], ["bytes", f], ["newLine", "b"], ["write", "b", "x\u00e9\u20ac\ud83d\ude00", 1], ["bytes", f], ["close", "b"], ["bytes", f], ["close", "b"], ["write", "b", "z", 1], ["newLine", "b"], ["close", "w"], ["write", "b", null, 1], ["str", f]] };
+  // An existing file is truncated by the FileWriter's open; the empty write and the empty file.
+  yield { fn: "charIo", ops: [["put", f, [[[97, 98, 99], 1]]], ["fw", "w", f], ["bytes", f], ["bw", "b", "w"], ["write", "b", "", 1], ["close", "b"], ["bytes", f]] };
+  // The char buffer: 8192 chars pass to the encoder, whose 8192-byte buffer is full but not yet written.
+  yield { fn: "charIo", ops: [...writer, ["write", "b", "a", 8191], ["bytes", f], ["write", "b", "a", 1], ["bytes", f], ["write", "b", "b", 1], ["bytes", f], ["write", "b", "c", 8191], ["bytes", f], ["write", "b", "d", 1], ["bytes", f], ["close", "b"], ["bytes", f]] };
+  // A character whose bytes do not fit the byte buffer's end: the chunk written ends short.
+  for (const ch of ["\u00e9", "\u20ac", "\ud83d\ude00"]) {
+    yield { fn: "charIo", ops: [...writer, ["write", "b", "a", 8191], ["write", "b", ch, 1], ["write", "b", "z", 8190], ["bytes", f], ["write", "b", "y", 8192], ["bytes", f], ["close", "b"], ["bytes", f]] };
+  }
+  // One write longer than the char buffer (BufferedWriter copies it in 8192-char pieces).
+  yield { fn: "charIo", ops: [...writer, ["write", "b", "0123456789", 2000], ["bytes", f], ["close", "b"], ["bytes", f]] };
+  // The FileWriter closed under an open BufferedWriter: the buffer's next pass and its close fail, and the
+  // chars stay; a second close does nothing.
+  yield { fn: "charIo", ops: [...writer, ["write", "b", "x", 1], ["close", "w"], ["bytes", f], ["write", "b", "y", 1], ["write", "b", "z", 8192], ["write", "b", "w", 1], ["close", "b"], ["close", "b"], ["bytes", f]] };
+  // Surrogates: a pair split by the char buffer's edge, a high one there followed by a non-low and by
+  // close, lone ones, a high one before another high one, at the start of a write.
+  for (const [a, b] of [["\ud83d", "\ude00"], ["\ud83d", "b"], ["\ud83d", "\ud83d\ude00"], ["\ud83d", "\udc00"], ["\ud83d", null]] as const) {
+    const ops: CharIoOp[] = [...writer, ["write", "b", "a", 8191], ["write", "b", a, 1]];
+    if (b !== null) ops.push(["write", "b", b, 1]);
+    ops.push(["bytes", f], ["close", "b"], ["bytes", f]);
+    yield { fn: "charIo", ops };
+  }
+  yield { fn: "charIo", ops: [...writer, ["write", "b", "\udc00x\ud800y\ud800\ud800\udc00\ud800", 1], ["write", "b", "q", 1], ["write", "b", "\ude00\ud83d", 1], ["close", "b"], ["bytes", f]] };
+  // The line separator, and a round trip through the reader.
+  yield { fn: "charIo", ops: [...writer, ["write", "b", "line1", 1], ["newLine", "b"], ["write", "b", "line2", 1], ["newLine", "b"], ["close", "b"], ["bytes", f], ["fr", "r", f], ["br", "q", "r"], ["ready", "q"], ["readLine", "q"], ["ready", "q"], ["readLine", "q"], ["ready", "q"], ["readLine", "q"], ["close", "q"], ["close", "q"], ["ready", "q"], ["readLine", "q"], ["close", "r"]] };
+  // The characters at each UTF-8 length's edges written, then read back.
+  yield { fn: "charIo", ops: [...writer, ["write", "b", "\u0000\u007f\u0080߿ࠀ퟿￿𐀀􏿿", 1], ["close", "b"], ["bytes", f], ["fr", "r", f], ["br", "q", "r"], ["readLine", "q"], ["close", "q"]] };
+  // Opening what cannot be opened, the paths' text, and null arguments.
+  for (const path of [p("nodir", "a.txt"), p("missing.txt"), T, p(""), "", p("a\u0000b.txt"), null]) {
+    yield { fn: "charIo", ops: [["fr", "r", path], ["fw", "w", path], ["str", path]] };
+  }
+  yield { fn: "charIo", ops: [["bw", "b", null], ["br", "q", null], ["str", p("x", "..", "y.txt")], ["str", "C:/a//b/"], ["str", "a\\"]] };
+  // Reading: ready() then readLine() until null, over line endings, the reader's 8192-char edge (a "\r" at
+  // its end with the "\n" after it), and bytes the decoder replaces.
+  const texts: number[][] = [
+    [], [97], [97, 13, 10], [97, 13], [97, 10, 10], [13, 10], [97, 13, 98], [10, 13], [13, 13, 10, 10],
+    [97, 0xff, 13, 10, 0xe2, 0x82], [0xc3, 0xa9, 0xe2, 0x82, 0xac, 0xf0, 0x9f, 0x98, 0x80, 10], [0xef, 0xbb, 0xbf, 97], [0xed, 0xa0, 0xbd, 10, 0xc0, 0xaf],
+  ];
+  for (const bytes of texts) {
+    const ops: CharIoOp[] = [["put", f, [[bytes, 1]]], ["fr", "r", f], ["br", "q", "r"]];
+    for (let k = 0; k <= 4; k++) ops.push(["ready", "q"], ["readLine", "q"]);
+    ops.push(["close", "q"], ["readLine", "q"]);
+    yield { fn: "charIo", ops };
+  }
+  for (const tail of [[13, 10, 98], [13, 10], [13], [10, 98]]) {
+    const ops: CharIoOp[] = [["put", f, [[[97], 8191], [tail, 1]]], ["fr", "r", f], ["br", "q", "r"]];
+    for (let k = 0; k <= 3; k++) ops.push(["ready", "q"], ["readLine", "q"]);
+    ops.push(["close", "q"]);
+    yield { fn: "charIo", ops };
+  }
+  // A multi-byte character across the decoder's 8192-byte read, and a long last line.
+  yield { fn: "charIo", ops: [["put", f, [[[97], 8191], [[0xe2, 0x82, 0xac, 10, 98], 1]]], ["fr", "r", f], ["br", "q", "r"], ["readLine", "q"], ["ready", "q"], ["readLine", "q"], ["ready", "q"], ["close", "q"]] };
+  yield { fn: "charIo", ops: [["put", f, [[[120, 121], 9000]]], ["fr", "r", f], ["br", "q", "r"], ["ready", "q"], ["readLine", "q"], ["ready", "q"], ["readLine", "q"], ["close", "q"]] };
+  // The decoder: lead bytes with up to three more bytes, a sequence ending where it stops.
+  const leads = [0x41, 0x7f, 0x80, 0xbf, 0xc0, 0xc1, 0xc2, 0xc3, 0xdf, 0xe0, 0xe1, 0xec, 0xed, 0xee, 0xef, 0xf0, 0xf1, 0xf3, 0xf4, 0xf5, 0xf7, 0xf8, 0xfb, 0xfc, 0xfe, 0xff];
+  const seconds = [0x41, 0x80, 0x8f, 0x90, 0x9f, 0xa0, 0xbf, 0xc0];
+  const thirds = [0x41, 0x80, 0xbf];
+  const fourths = [0x41, 0x80];
+  for (const lead of leads) {
+    const seqs: number[][] = [];
+    const add = (s: number[]): void => {
+      seqs.push(s, [...s, 0x5a]);
+    };
+    add([lead]);
+    for (const b2 of seconds) {
+      add([lead, b2]);
+      for (const b3 of thirds) {
+        add([lead, b2, b3]);
+        for (const b4 of fourths) add([lead, b2, b3, b4]);
+      }
+    }
+    yield { fn: "utf8Decode", seqs };
+  }
 }
 
 /**

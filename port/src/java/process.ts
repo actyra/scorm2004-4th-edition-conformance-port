@@ -93,15 +93,31 @@ export class JavaInputStreamReader {
 /**
  * java.io.BufferedReader(Reader).readLine(), as Java 8 reads lines: a line ends at "\n", "\r" or "\r\n"
  * (one terminator), which is not returned; the last line needs no terminator; null once nothing is left.
- * jdk-oracle case "readLines" holds it to the JVM's.
+ * jdk-oracle case "readLines" holds it to the JVM's. Also ready() and close() as SCORTEDriver's file input
+ * uses them over a FileReader (chario.ts; jdk-oracle case "charIo"): ready() is whether any text is left
+ * (Java's skips a "\n" left after a "\r" first, which this reader has already taken with the "\r"); close()
+ * closes the reader under it once; readLine() and ready() after it are IOException "Stream closed".
  */
 export class JavaBufferedReader {
   private readonly text: string;
   private pos = 0;
-  constructor(reader: JavaInputStreamReader | { readonly text: string }) {
+  private reader: { readonly text: string; close?(): void } | null;
+  constructor(reader: JavaInputStreamReader | { readonly text: string; close?(): void } | null) {
+    // Reader(Object lock) refuses a null lock.
+    if (reader === null) throwJava("NullPointerException");
+    this.reader = reader;
     this.text = reader.text;
   }
+  private ensureOpen(): void {
+    if (this.reader === null) throwJava("IOException", "Stream closed");
+  }
+  /** ready(): whether a read would find text without waiting; for a file, whether any is left. */
+  ready(): boolean {
+    this.ensureOpen();
+    return this.pos < this.text.length;
+  }
   readLine(): string | null {
+    this.ensureOpen();
     if (this.pos >= this.text.length) return null;
     let i = this.pos;
     while (i < this.text.length && this.text[i] !== "\n" && this.text[i] !== "\r") i++;
@@ -112,5 +128,11 @@ export class JavaBufferedReader {
     this.pos = i;
     return line;
   }
-  close(): void {}
+  /** close(): the reader under it closed, once (Java sets its reader to null in a finally). */
+  close(): void {
+    const r = this.reader;
+    if (r === null) return;
+    this.reader = null;
+    r.close?.();
+  }
 }

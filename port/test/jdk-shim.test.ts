@@ -67,7 +67,8 @@ function digitCountRuns(from: number, to: number): string {
   return runs.join(",");
 }
 import { javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
-import type { LongOp } from "../oracle/jdk-cases.ts";
+import type { CharIoOp, LongOp } from "../oracle/jdk-cases.ts";
+import { JavaBufferedWriter, JavaFileReader, JavaFileWriter, javaUtf8Decode } from "../src/java/chario.ts";
 import { JavaBufferedReader, JavaRuntime, setHostExec } from "../src/java/process.ts";
 
 type Result = { ret: unknown } | { thr: string };
@@ -145,6 +146,7 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
         case "clear": v.clear(); r = null; break;
         case "copy": v = JavaVector.new$Collection(v); r = v.size(); break;
         case "copyNull": v = JavaVector.new$Collection<string | null>(null); r = v.size(); break;
+        case "newCap": v = JavaVector.new$I(a as number) as JavaVector<string | null>; r = v.size(); break;
         case "size": r = v.size(); break;
         default: throw new Error("bad op " + op);
       }
@@ -305,6 +307,72 @@ function loggingCase(ops: LogOp[]): { ops: Result[]; err: string } {
     Logger.resetAll();
     for (const k of propsSet) setSystemProperty(k, null);
     setSystemErr(() => {});
+    setHostFileSystem(null);
+  }
+}
+
+/** A string as case charIo records it (oracle/jdk-oracle.js shownText). */
+function shownText(t: string | null): unknown {
+  return t === null || t.length <= 64 ? t : { len: t.length, head: t.substring(0, 16), tail: t.substring(t.length - 16) };
+}
+
+/** Bytes as case charIo records them (oracle/jdk-oracle.js shownBytes). */
+function shownBytes(b: number[]): unknown {
+  return b.length <= 64 ? b : { len: b.length, head: b.slice(0, 16), tail: b.slice(b.length - 16) };
+}
+
+type CharIoObject = JavaFileWriter | JavaBufferedWriter | JavaFileReader | JavaBufferedReader;
+
+/** Jdk-oracle case charIo (oracle/jdk-oracle.js charIo), on a MemoryFileSystem whose root is "${T}". */
+function charIoCase(ops: CharIoOp[]): Result[] {
+  setHostFileSystem(new MemoryFileSystem(["${T}"]));
+  const objs = new Map<string, CharIoObject>();
+  const obj = (id: unknown): CharIoObject | null => (id === null ? null : objs.get(id as string)!);
+  const file = (p: unknown): JavaFile => new JavaFile(p as string | null);
+  try {
+    return ops.map((op) => {
+      try {
+        const id = op[1] as string;
+        switch (op[0]) {
+          case "fw": objs.set(id, JavaFileWriter.new$File(file(op[2]))); return { ret: "made" };
+          case "bw": objs.set(id, JavaBufferedWriter.new$Writer(obj(op[2]) as JavaFileWriter | null)); return { ret: "made" };
+          case "fr": objs.set(id, JavaFileReader.new$File(file(op[2]))); return { ret: "made" };
+          case "br": objs.set(id, new JavaBufferedReader(obj(op[2]) as JavaFileReader | null)); return { ret: "made" };
+          case "write": {
+            const text = op[2] === null ? null : (op[2] as string).repeat(op[3] as number);
+            (obj(id) as JavaBufferedWriter).write$S(text);
+            return { ret: "written" };
+          }
+          case "newLine": (obj(id) as JavaBufferedWriter).newLine(); return { ret: "written" };
+          case "close": deref(obj(id)).close(); return { ret: "closed" };
+          case "ready": return { ret: (obj(id) as JavaBufferedReader).ready() };
+          case "readLine": return { ret: shownText((obj(id) as JavaBufferedReader).readLine()) };
+          case "bytes": {
+            const r = JavaFileInputStream.new$File(file(op[1]));
+            const buf = new Uint8Array(4096);
+            const b: number[] = [];
+            for (let n = r.read$B(buf); n > 0; n = r.read$B(buf)) b.push(...buf.subarray(0, n));
+            r.close();
+            return { ret: shownBytes(b) };
+          }
+          case "put": {
+            const all: number[] = [];
+            for (const [bytes, n] of op[2] as [number[], number][]) for (let k = 0; k < n; k++) all.push(...bytes);
+            const w = JavaFileOutputStream.new$File(file(op[1]));
+            w.write$BII(Uint8Array.from(all), 0, all.length);
+            w.close();
+            return { ret: "put" };
+          }
+          case "str": return { ret: file(op[1]).toString() };
+          default: throw new Error("bad charIo op " + String(op[0]));
+        }
+      } catch (e) {
+        const j = asJava(e);
+        if (j === null) throw e;
+        return { thr: j.toString() };
+      }
+    });
+  } finally {
     setHostFileSystem(null);
   }
 }
@@ -616,6 +684,9 @@ function run(c: JdkCase): unknown {
       return [f.getParent(), pf === null ? null : pf.getPath(), pf === null ? null : pf.getParent()];
     }
     case "logging": return loggingCase(c.ops);
+    case "charIo": return charIoCase(c.ops);
+    case "utf8Decode":
+      return c.seqs.map((seq) => [...javaUtf8Decode(seq)].flatMap((ch) => ch.split("")).map((u) => u.charCodeAt(0).toString(16).padStart(4, "0")).join(" "));
     case "fsOps": {
       // "${T}" stands for the oracle's fresh temporary folder, a root here.
       setHostFileSystem(new MemoryFileSystem(["${T}"]));
