@@ -18,7 +18,7 @@ import { setHostExec } from "../../src/java/process.ts";
 import { setHostClock } from "../../src/java/Date.ts";
 import { cmdEchoRunner } from "./cmd-echo.ts";
 import { JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../../src/java/io.ts";
-import { currentJavaThreadName, setHostSchedule } from "../../src/java/threads.ts";
+import { currentJavaThreadName, setHostSchedule, setHostSleep } from "../../src/java/threads.ts";
 import { MemoryFileSystem } from "./memory-fs.ts";
 
 /** The zone oracle/run-oracle.ts pins for every recording. */
@@ -289,8 +289,22 @@ export function replay(scenario: Scenario): StepRecord[] {
     if (scenario.threads !== true) throw new Error(`replay: ${scenario.name} starts a thread but is not threads: true`);
     tasks.push(t);
   });
-  const settle = (): void => {
+  // Sleeping threads (SCORTETester's Timer): after a step's work is drained, each thread that sleeps then is
+  // woken once and the work drained again, as the oracle lets the Timer make one pass of its loop after each
+  // step (call-oracle.js header). A thread still asleep at the scenario's end is dropped with the scenario.
+  let sleepers: (() => void)[] = [];
+  setHostSleep((_millis, wake) => {
+    sleepers.push(wake);
+  });
+  const drain = (): void => {
     while (tasks.length > 0) tasks.shift()!();
+  };
+  const settle = (): void => {
+    drain();
+    const woken = sleepers;
+    sleepers = [];
+    for (const wake of woken) wake();
+    drain();
   };
   const fs = scenario.files === true ? new MemoryFileSystem([FILES]) : null;
   setHostFileSystem(fs);
@@ -606,7 +620,8 @@ export function replay(scenario: Scenario): StepRecord[] {
         if (s.as !== undefined) unset.add(s.as);
       }
       settle();
-      if (Object.keys(jul).length > 0) rec.jul = jul;
+      // The threads in name order, as the oracle records them (call-oracle.js byThreadName).
+      if (Object.keys(jul).length > 0) rec.jul = Object.fromEntries(Object.keys(jul).sort().map((t) => [t, jul[t]]));
       if (out !== "") rec.out = out;
       if (fs !== null) {
         const files = fileDeltas(fs, seen);
@@ -625,6 +640,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     setSystemOut(() => {});
     Logger.recordSink = prevSink;
     setHostSchedule(null);
+    setHostSleep(null);
     setHostFileSystem(null);
     setHostClock(null);
     setHostWindows(null);
