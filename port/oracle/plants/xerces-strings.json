@@ -1,0 +1,194 @@
+{
+ "plants": [
+  {
+   "name": "hash(String) in double arithmetic, not int",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "      n = (Math.imul(n, 37) + charCode(deref(string), n3)) | 0;",
+   "to": "      n = n * 37 + charCode(deref(string), n3);"
+  },
+  {
+   "name": "hash(String) masked to 28 bits",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    return n & 0x7ffffff;",
+   "to": "    return n & 0xfffffff;"
+  },
+  {
+   "name": "hash(char[]) masked to 31 bits",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    return n3 & 0x7ffffff;",
+   "to": "    return n3 & 0x7fffffff;"
+  },
+  {
+   "name": "the bucket by JavaScript's %",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    const n = javaIntRem(this.hash$S(string), this.fTableSize);",
+   "to": "    const n = this.hash$S(string) % this.fTableSize;"
+  },
+  {
+   "name": "addSymbol(String) matches on length alone",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "            if (charCode(deref(string), n3) === readChar(entry2.characters, n3)) {",
+   "to": "            if (true) {"
+  },
+  {
+   "name": "addSymbol(char[]) compares from index 0, not the offset",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "            if (readChar(cArray, (n + n4) | 0) === readChar(entry2.characters, n4)) {",
+   "to": "            if (readChar(cArray, n4) === readChar(entry2.characters, n4)) {"
+  },
+  {
+   "name": "addSymbol(char[]) does not check the length",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "      block4: {\n        if (n2 === deref(entry2.characters).length) {\n          let n4 = 0;",
+   "to": "      block4: {\n        if (true) {\n          let n4 = 0;"
+  },
+  {
+   "name": "Entry(char[]) copies from index 0",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    arraycopyChars(cArray, n, this.characters, 0, n2);",
+   "to": "    arraycopyChars(cArray, 0, this.characters, 0, n2);"
+  },
+  {
+   "name": "Entry(String) drops the chain",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    this.next = entry;\n  }\n  static new$SO",
+   "to": "    this.next = null;\n  }\n  static new$SO"
+  },
+  {
+   "name": "a negative table size reaches new Array",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    if (n < 0) throwJava(\"NegativeArraySizeException\"); // new Entry[n]; no message on Java 8's HotSpot\n",
+   "to": ""
+  },
+  {
+   "name": "the default table of 100",
+   "file": "src/org/apache/xerces/util/SymbolTable.ts",
+   "from": "    this.init$I(101);",
+   "to": "    this.init$I(100);"
+  },
+  {
+   "name": "toString of an empty XMLString reads the array",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "    return this.length > 0 ? stringFromChars(this.ch, this.offset, this.length) : \"\";",
+   "to": "    return this.length >= 0 ? stringFromChars(this.ch, this.offset, this.length) : \"\";"
+  },
+  {
+   "name": "setValues(XMLString) swaps offset and length",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "    this.setValues$ACII(deref(xMLString).ch, deref(xMLString).offset, deref(xMLString).length);",
+   "to": "    this.setValues$ACII(deref(xMLString).ch, deref(xMLString).length, deref(xMLString).offset);"
+  },
+  {
+   "name": "setValues(XMLString) copies the array",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "    this.setValues$ACII(deref(xMLString).ch, deref(xMLString).offset, deref(xMLString).length);",
+   "to": "    this.setValues$ACII(deref(xMLString).ch?.slice() ?? null, deref(xMLString).offset, deref(xMLString).length);"
+  },
+  {
+   "name": "append(String) grows by 16, not 32",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "      const cArray = newChars((deref(this.ch).length + n + 32) | 0);",
+   "to": "      const cArray = newChars((deref(this.ch).length + n + 16) | 0);"
+  },
+  {
+   "name": "append(String) grows when the array is exactly full",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    if (((this.length + n) | 0) > deref(this.ch).length) {",
+   "to": "    if (((this.length + n) | 0) >= deref(this.ch).length) {"
+  },
+  {
+   "name": "append(char[]) grows when the array is exactly full",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    if (((this.length + n2) | 0) > deref(this.ch).length) {",
+   "to": "    if (((this.length + n2) | 0) >= deref(this.ch).length) {"
+  },
+  {
+   "name": "append(char[]) loses the old text on growth",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "      arraycopyChars(this.ch, 0, cArray2, 0, this.length);",
+   "to": ""
+  },
+  {
+   "name": "append(char) skips the one-char array",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    writeChar(this.fOneCharBuffer, 0, c);\n",
+   "to": ""
+  },
+  {
+   "name": "the one-char array of two",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    this.fOneCharBuffer = newChars(1);",
+   "to": "    this.fOneCharBuffer = newChars(2);"
+  },
+  {
+   "name": "clear keeps the offset",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    this.offset = 0;\n    this.length = 0;",
+   "to": "    this.length = 0;"
+  },
+  {
+   "name": "clear keeps the length",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    this.offset = 0;\n    this.length = 0;\n  }",
+   "to": "    this.offset = 0;\n  }"
+  },
+  {
+   "name": "append(XMLString) from offset 0",
+   "file": "src/org/apache/xerces/util/XMLStringBuffer.ts",
+   "from": "    this.append$ACII(deref(xMLString).ch, deref(xMLString).offset, deref(xMLString).length);",
+   "to": "    this.append$ACII(deref(xMLString).ch, 0, deref(xMLString).length);"
+  },
+  {
+   "name": "setValues(QName) copies localpart into rawname",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    this.rawname = deref(qName).rawname;",
+   "to": "    this.rawname = deref(qName).localpart;"
+  },
+  {
+   "name": "setValues(String x4) swaps prefix and uri",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    this.prefix = string;\n    this.localpart = string2;",
+   "to": "    this.prefix = string4;\n    this.localpart = string2;"
+  },
+  {
+   "name": "clear leaves the uri",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    this.rawname = null;\n    this.uri = null;\n  }",
+   "to": "    this.rawname = null;\n  }"
+  },
+  {
+   "name": "readChar's index message",
+   "file": "src/java/chars.ts",
+   "from": "  if (i < 0 || i >= a.length) throwJava(\"ArrayIndexOutOfBoundsException\", String(i));\n  return a[i];",
+   "to": "  if (i < 0 || i >= a.length) throwJava(\"ArrayIndexOutOfBoundsException\");\n  return a[i];"
+  },
+  {
+   "name": "writeChar without its bounds check",
+   "file": "src/java/chars.ts",
+   "from": "  if (i < 0 || i >= a.length) throwJava(\"ArrayIndexOutOfBoundsException\", String(i));\n  a[i] = c;",
+   "to": "  a[i] = c;"
+  },
+  {
+   "name": "the replay records a char[] element as its number",
+   "file": "test/lib/call-replay.ts",
+   "from": "          v = arr instanceof Uint16Array ? String.fromCharCode(arr[s.index!]) : list[s.index!];",
+   "to": "          v = list[s.index!];"
+  },
+  {
+   "name": "a tag on a member the SAX parse does not run",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "  // @port java:org.apache.xerces.xni.QName#clear()V\n",
+   "to": "  // @port java:org.apache.xerces.xni.QName#hashCode()I\n  hashCode(): number {\n    return 0;\n  }\n\n  // @port java:org.apache.xerces.xni.QName#clear()V\n"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "hash(char[]) without the | 0 after the addition",
+   "reason": "Math.imul converts its operand to int32 on the next round and & on the last, so the sum is reduced mod 2^32 either way and no hash changes. The | 0 is kept for Java int arithmetic in plain sight; hash(String)'s double-arithmetic plant shows the wrap itself is checked."
+  },
+  {
+   "name": "QName() without its clear() call",
+   "reason": "Every field is declared with Java's default, null, so clear() on a new QName changes nothing; the call is kept because the bytecode makes it."
+  }
+ ]
+}

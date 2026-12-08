@@ -391,6 +391,16 @@ export function javaLongDiv(a: bigint, b: bigint): bigint {
   return toJavaLong(a / b);
 }
 
+/**
+ * `a % b` on ints (irem): the sign of the dividend, a zero divisor ArithmeticException "/ by zero" (JavaScript's
+ * % gives NaN), and Integer.MIN_VALUE % -1 is 0 (JavaScript's gives -0). Checked against the JVM's irem
+ * (jdk-oracle case "long", op "irem").
+ */
+export function javaIntRem(a: number, b: number): number {
+  if (b === 0) throwJava("ArithmeticException", "/ by zero");
+  return (a % b) | 0;
+}
+
 /** `a % b` on longs (lrem): the sign of the dividend. */
 export function javaLongRem(a: bigint, b: bigint): bigint {
   if (b === 0n) throwJava("ArithmeticException", "/ by zero");

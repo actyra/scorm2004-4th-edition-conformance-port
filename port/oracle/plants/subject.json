@@ -267,14 +267,14 @@
     {
       "name": "harness (replay): array recorded with a wrong length",
       "file": "test/lib/call-replay.ts",
-      "from": "if (Array.isArray(v)) return { array: v.length };",
-      "to": "if (Array.isArray(v)) return { array: v.length + 1 };"
+      "from": "if (Array.isArray(v) || v instanceof Uint16Array || v instanceof Int8Array) return { array: v.length };",
+      "to": "if (Array.isArray(v) || v instanceof Uint16Array || v instanceof Int8Array) return { array: v.length + 1 };"
     },
     {
       "name": "harness (replay): element step reads the first element",
       "file": "test/lib/call-replay.ts",
-      "from": "v = arr[s.index!];",
-      "to": "v = arr[0];"
+      "from": "v = arr instanceof Uint16Array ? String.fromCharCode(arr[s.index!]) : list[s.index!];",
+      "to": "v = arr instanceof Uint16Array ? String.fromCharCode(arr[0]) : list[0];"
     },
     {
       "name": "harness (replay): element step ignores a null array",

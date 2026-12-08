@@ -183,6 +183,15 @@ export type JdkCase =
   | { fn: "throwable"; cls: string; msg: string | null }
   | { fn: "hashMap"; cap: number; ops: HashMapOp[] }
   | { fn: "stringBuffer"; init?: string | null; ops: (["s", string | null] | ["c", number])[] }
+  /**
+   * char and char[] as src/java/chars.ts gives them to Xerces: arrays are written as their text (null for a
+   * null array) and recorded as the code units they hold afterwards.
+   */
+  | { fn: "chars"; op: "newArray"; n: number }
+  | { fn: "chars"; op: "charAt"; s: string; i: number }
+  | { fn: "chars"; op: "getChars"; s: string; b: number; e: number; dst: string | null; db: number }
+  | { fn: "chars"; op: "arraycopy"; src: string | null; sp: number; dst: string | null | "same"; dp: number; n: number }
+  | { fn: "chars"; op: "newString"; a: string | null; off?: number; n?: number }
   /** n fresh objects' Object.hashCode(), then n fresh objects' System.identityHashCode. */
   | { fn: "identityHash"; n: number }
   /** System.identityHashCode(null). */
@@ -210,7 +219,7 @@ export type JdkCase =
 export type HashMapKey = string | null | { o: number };
 export type HashMapOp = ["put", HashMapKey, string] | ["get", HashMapKey];
 
-export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i" | "abs";
+export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i" | "abs" | "irem";
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
 export const REGEXES: readonly string[] = [
@@ -724,6 +733,44 @@ function* cases(): Generator<JdkCase> {
   yield* calendarSecondCases();
   yield* charIoCases();
   yield* logAppletCases();
+  yield* charsCases();
+}
+
+/**
+ * Added for phase2/xerces-strings (#97), after every earlier case: char and char[] as src/java/chars.ts gives
+ * them to Xerces. Each op at its bounds: a negative or past-the-end index, an empty range, a range one past
+ * either array, a negative length, null arrays, and copies within one array that overlap forward and back.
+ */
+function* charsCases(): Generator<JdkCase> {
+  for (const n of [0, 3, -1]) yield { fn: "chars", op: "newArray", n };
+  for (const i of [-1, 0, 2, 3, 4, 5]) yield { fn: "chars", op: "charAt", s: "a\u00e9\ud800\udc00z", i };
+  for (const [b, e, dst, db] of [
+    [0, 5, "......", 0], [1, 3, "......", 4], [0, 5, "......", 1], [0, 5, "......", 2], [2, 2, "..", 2], [2, 2, "..", 3],
+    [-1, 2, "......", 0], [0, 6, "......", 0], [-1, 6, "......", 0], [3, 2, "......", 0], [0, 2, "......", -1], [0, 2, null, 0],
+  ] as const) {
+    yield { fn: "chars", op: "getChars", s: "hello", b, e, dst, db };
+  }
+  for (const [src, sp, dst, dp, n] of [
+    ["abcdef", 0, "......", 0, 6], ["abcdef", 1, "......", 2, 3], ["abcdef", 6, "......", 6, 0], ["abcdef", 0, "same", 2, 4],
+    ["abcdef", 2, "same", 0, 4], ["abcdef", -1, "......", 0, 1], ["abcdef", 0, "......", -1, 1], ["abcdef", 0, "......", 0, -1],
+    ["abcdef", 3, "......", 0, 4], ["abcdef", 0, "......", 3, 4], [null, 0, "......", 0, 1], ["abcdef", 0, null, 0, 1],
+    ["abcdef", 7, "......", 0, 0],
+  ] as const) {
+    yield { fn: "chars", op: "arraycopy", src, sp, dst, dp, n };
+  }
+  yield { fn: "chars", op: "newString", a: "a\u00e9\ud800\udc00z" };
+  yield { fn: "chars", op: "newString", a: "" };
+  yield { fn: "chars", op: "newString", a: null };
+  for (const [off, n] of [[0, 3], [1, 1], [3, 0], [4, 0], [-1, 0], [0, -1], [2, 2], [0, 0], [1, 2147483647], [2147483647, 1]] as const) {
+    yield { fn: "chars", op: "newString", a: "abc", off, n };
+  }
+  yield { fn: "chars", op: "newString", a: null, off: 0, n: 0 };
+  yield { fn: "chars", op: "newString", a: null, off: 0, n: 1 };
+  yield { fn: "chars", op: "newString", a: null, off: -1, n: 1 };
+  // irem (src/java/runtime.ts javaIntRem; SymbolTable's hash % fTableSize): a zero divisor, both signs, and
+  // Integer.MIN_VALUE % -1, which is 0 (JavaScript's % gives -0 there).
+  const ints = ["-2147483648", "-2147483647", "-101", "-7", "-1", "0", "1", "7", "101", "2039", "2147483647"];
+  for (const a of ints) for (const b of ints) yield { fn: "long", op: "irem", a, b };
 }
 
 /**

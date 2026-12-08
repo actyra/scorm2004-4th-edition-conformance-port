@@ -386,7 +386,13 @@ schema validation, comes last.
      `ledger/ts-names.json`). XMLChar (#95): its static initializer, CHARS and seven predicates. Rather than
      a call per code point, the scenarios read CHARS whole (the call oracle's canon "bytes": all 65,536
      bytes, every mask) and call each predicate where its branches part, -1 and Integer.MIN_VALUE included
-     (ArrayIndexOutOfBoundsException from the table read; the port reads it through `at()`);
+     (ArrayIndexOutOfBoundsException from the table read; the port reads it through `at()`). SymbolTable
+     with its Entry, XMLString, XMLStringBuffer and QName (#97), after the char convention
+     (translation-conventions.md section 4: a char is a number, a char[] a Uint16Array, with the shims of
+     `src/java/chars.ts` checked by jdk-oracle case "chars"). Their scenarios collide every symbol in a
+     one-bucket table, wrap the hash past 2^31, read each bucket's chain back, grow buffers by each append,
+     and throw where Java throws; a zero-size table's `/ by zero` brought `javaIntRem`. Every ledger entry a
+     translated Xerces member relies on now names that class (`test/jdk-surface.test.ts`);
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which

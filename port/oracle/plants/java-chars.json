@@ -1,0 +1,77 @@
+{
+ "plants": [
+  {
+   "name": "charAt one past the end",
+   "file": "src/java/chars.ts",
+   "from": "  if (i < 0 || i >= s.length) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + i);",
+   "to": "  if (i < 0 || i > s.length) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + i);"
+  },
+  {
+   "name": "getChars without the begin-after-end check",
+   "file": "src/java/chars.ts",
+   "from": "  if (srcBegin > srcEnd) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + (srcEnd - srcBegin));\n",
+   "to": ""
+  },
+  {
+   "name": "getChars checks the end before the begin",
+   "file": "src/java/chars.ts",
+   "from": "  if (srcBegin < 0) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + srcBegin);\n  if (srcEnd > s.length) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + srcEnd);",
+   "to": "  if (srcEnd > s.length) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + srcEnd);\n  if (srcBegin < 0) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + srcBegin);"
+  },
+  {
+   "name": "getChars's destination one short",
+   "file": "src/java/chars.ts",
+   "from": "  if (dstBegin < 0 || dstBegin + n > dst.length) throwJava(\"ArrayIndexOutOfBoundsException\");",
+   "to": "  if (dstBegin < 0 || dstBegin + n >= dst.length) throwJava(\"ArrayIndexOutOfBoundsException\");"
+  },
+  {
+   "name": "arraycopy forward, element by element",
+   "file": "src/java/chars.ts",
+   "from": "  dst.set(src.subarray(srcPos, srcPos + length), dstPos);",
+   "to": "  for (let i = 0; i < length; i++) dst[dstPos + i] = src[srcPos + i];"
+  },
+  {
+   "name": "arraycopy accepts a negative length",
+   "file": "src/java/chars.ts",
+   "from": "  if (srcPos < 0 || dstPos < 0 || length < 0 || srcPos + length > src.length",
+   "to": "  if (srcPos < 0 || dstPos < 0 || srcPos + length > src.length"
+  },
+  {
+   "name": "new String(char[], int, int) without the int wrap",
+   "file": "src/java/chars.ts",
+   "from": "\"String index out of range: \" + ((offset + count) | 0));",
+   "to": "\"String index out of range: \" + (offset + count));"
+  },
+  {
+   "name": "an empty new String past the array",
+   "file": "src/java/chars.ts",
+   "from": "    if (offset <= a.length) return \"\";",
+   "to": "    return \"\";"
+  },
+  {
+   "name": "new String(char[], int, int) checks null first",
+   "file": "src/java/chars.ts",
+   "from": "  if (offset < 0) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + offset);\n  if (count <= 0) {",
+   "to": "  if (a === null) throwJava(\"NullPointerException\");\n  if (offset < 0) throwJava(\"StringIndexOutOfBoundsException\", \"String index out of range: \" + offset);\n  if (count <= 0) {"
+  },
+  {
+   "name": "new char[n] without the size check",
+   "file": "src/java/chars.ts",
+   "from": "  if (n < 0) throwJava(\"NegativeArraySizeException\");\n  return new Uint16Array(n);",
+   "to": "  return new Uint16Array(n);"
+  },
+  {
+   "name": "irem as JavaScript's %",
+   "file": "src/java/runtime.ts",
+   "from": "  return (a % b) | 0;\n}",
+   "to": "  return a % b;\n}"
+  },
+  {
+   "name": "irem without the zero check",
+   "file": "src/java/runtime.ts",
+   "from": "  if (b === 0) throwJava(\"ArithmeticException\", \"/ by zero\");\n  return (a % b) | 0;",
+   "to": "  return (a % b) | 0;"
+  }
+ ],
+ "equivalent": []
+}
