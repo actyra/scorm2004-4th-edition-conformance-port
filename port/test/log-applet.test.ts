@@ -48,7 +48,7 @@ test("the replay refuses a save dialog with no answer queued, as the oracle does
 });
 
 test("the replay refuses an answer no dialog took, as the oracle does", () => {
-  assert.throws(() => replay(withSteps("left over", [{ saveAnswer: [1] }])), /1 save answer\(s\) queued that no dialog took/);
+  assert.throws(() => replay(withSteps("left over", [{ saveAnswer: [1] }])), /1 save or confirm answer\(s\) queued that no dialog took/);
 });
 
 test("the replay refuses answers the oracle refuses", () => {

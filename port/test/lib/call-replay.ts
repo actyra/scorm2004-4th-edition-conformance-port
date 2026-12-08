@@ -29,7 +29,7 @@ import { Level, LogRecord, Logger, forgetFileHandlerLocks } from "../../src/java
 const ADL_LOGGERS = ["org.adl.util.debug.testsuite", "org.adl.util.debug.sequencer", "org.adl.util.debug.samplerte", "org.adl.util.debug.validator", "org.adl.util.debug.datamodel", "org.adl.util.debug.misc"];
 import { JavaAttributes } from "../../src/java/sax.ts";
 import { JavaComponent } from "../../src/java/applet.ts";
-import { setHostMessageDialog, setHostSaveDialog, type SaveDialogAnswer } from "../../src/java/swing.ts";
+import { setHostConfirmDialog, setHostMessageDialog, setHostSaveDialog, type SaveDialogAnswer } from "../../src/java/swing.ts";
 import { setHostExit } from "../../src/java/system.ts";
 import { setHostWindows } from "../../src/java/JSObject.ts";
 import type { JSObject } from "../../src/java/JSObject.ts";
@@ -104,6 +104,8 @@ export interface Step {
   dialogCalls?: true;
   /** The answer to the next save dialog: [0, folder, name], [1] or [-1] (oracle/call-oracle.js header). */
   saveAnswer?: unknown[];
+  /** The answer to the next confirm dialog: 0, 1 or -1 (oracle/call-oracle.js header). */
+  confirmAnswer?: unknown;
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -225,6 +227,9 @@ const PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf"]
 
 /** The save answers saveAnswer steps queued, oldest first (oracle/stubs/portoracle/Dialogs.java). */
 let saveAnswers: SaveDialogAnswer[] = [];
+
+/** The confirm answers confirmAnswer steps queued, oldest first (oracle/stubs/portoracle/Dialogs.java). */
+let confirmAnswers: number[] = [];
 
 /** Every applet a new step made with "as", by that name (call-oracle.js MADE_COMPONENTS). */
 const madeComponents = new WeakMap<object, string>();
@@ -397,6 +402,14 @@ export function replay(scenario: Scenario): StepRecord[] {
       if (answer === undefined) throw new Error(`replay: ${scenario.name}: a save dialog with no answer queued (saveAnswer)`);
       return answer;
     });
+    // As the oracle's Dialogs.showConfirmDialog: logged, then answered from the queue; none queued is a harness error.
+    confirmAnswers = [];
+    setHostConfirmDialog((parent, message, title, optionType) => {
+      dialogLog.push(["confirm", parent === null ? null : (javaClassOf(parent) ?? null), message, title, optionType]);
+      const answer = confirmAnswers.shift();
+      if (answer === undefined) throw new Error(`replay: ${scenario.name}: a confirm dialog with no answer queued (confirmAnswer)`);
+      return answer;
+    });
     // The host clock, as the oracle pins its JVM's (oracle/agent/ClockAgent.java). The oracle refuses a scenario
     // that reads the clock unpinned, so here a read without one is a harness error too.
     setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));
@@ -485,6 +498,12 @@ export function replay(scenario: Scenario): StepRecord[] {
             if (fs === null || fs.attributes(folder) !== "directory") throw new Error(`replay: saveAnswer step: folder ${sa[1]} does not exist (seed it)`);
             saveAnswers.push({ option: 0, directory: folder, name: sa[2] });
           }
+          v = null;
+          retDesc = "V";
+        } else if (s.confirmAnswer !== undefined) {
+          // As the oracle does: the answer queued for the next confirm dialog.
+          if (![0, 1, -1].includes(s.confirmAnswer as number)) throw new Error("replay: confirmAnswer step: 0, 1 or -1");
+          confirmAnswers.push(s.confirmAnswer as number);
           v = null;
           retDesc = "V";
         } else if (s.dialogCalls !== undefined) {
@@ -723,7 +742,8 @@ export function replay(scenario: Scenario): StepRecord[] {
       return rec;
     });
     // As the oracle at a scenario's end: an answer queued that no dialog took is a harness error.
-    if (saveAnswers.length > 0) throw new Error(`replay: ${scenario.name}: ${saveAnswers.length} save answer(s) queued that no dialog took`);
+    const left = saveAnswers.length + confirmAnswers.length;
+    if (left > 0) throw new Error(`replay: ${scenario.name}: ${left} save or confirm answer(s) queued that no dialog took`);
     return records;
   } finally {
     // As the oracle after a readsLogConfig scenario: the property set again, then LogManager.reset().

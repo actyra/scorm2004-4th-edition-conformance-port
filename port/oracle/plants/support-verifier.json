@@ -45,8 +45,8 @@
     {
       "name": "shim JOptionPane: a null message shown as empty",
       "file": "src/java/swing.ts",
-      "from": "message === null ? \"null\" : message",
-      "to": "message === null ? \"\" : message"
+      "from": "messageDialog(parent, message === null ? \"null\" : message",
+      "to": "messageDialog(parent, message === null ? \"\" : message"
     },
     {
       "name": "SupportVerifier: one piece supported from 1",
