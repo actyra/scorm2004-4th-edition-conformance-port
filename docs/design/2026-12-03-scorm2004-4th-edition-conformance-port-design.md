@@ -153,7 +153,7 @@ Java 8; the profile the suite shipped for is to be read from `CTS_Readme/install
 | 0 | Repo skeleton, `legacy/` + `SHA256SUMS`, decompile script, ledger generator + check, shim copied from 1.2, CI | Ledger lists all 217 classes; check runs red with everything untranslated |
 | 1 | SCO RTE translation (slice in 5.2) | Slice 100% in ledger; golden, validator, live, planted-difference checks pass |
 | 1b | Course checker web page + MCP server for 2004 SCOs | Same verification bar as 1.2's checker |
-| 2 | Content Package test (`ContentPackageTest`, `adlvalidator`) | Needs its own design: XML Schema validation strategy (Xerces messages) |
+| 2 | Content Package test (`ContentPackageTest`, `adlvalidator`) | Needs its own design: XML Schema validation strategy (Xerces messages). Written: docs/design/cp-xml.md (2026-12-08) |
 | 3 | LMS RTE test (`LMSTest`, 188 test packages, applet replacement) | Needs its own design |
 | - | Ledger at 217/217 | The "100% port" claim can be made |
 
