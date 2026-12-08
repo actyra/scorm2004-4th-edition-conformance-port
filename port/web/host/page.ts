@@ -27,6 +27,7 @@
     readFile(path: string): Uint8Array | null;
     diskSitePath(path: string): string | null;
     serveDisk(sitePath: string): Uint8Array | null;
+    readonly restored: Promise<void>;
   }
   type HostWindow = Window & { __scorm2004Jvm?: PageJvm; __scorm2004PortCreateJvm?: () => PageJvm };
 
@@ -176,16 +177,25 @@
     true,
   );
 
-  // D8, D9: the worker asks the session's pages for a file of the disk ("disk/..." under the site); a page with a
-  // JVM answers on the request's port, found or not.
+  // D8, D9: the worker asks the session's pages for a file of the disk ("disk/..." under the site). A page answers
+  // on the request's port: with a JVM, once the JVM's disk has its kept files back, found or not ("jvm": true,
+  // and "not found" is final); with none, "jvm": false, and the worker reads the kept disk itself.
   const container = navigator.serviceWorker as ServiceWorkerContainer | undefined;
   if (container !== undefined) {
     container.addEventListener("message", (e: MessageEvent) => {
       const d = e.data as { type?: string; sitePath?: string } | null;
       if (d === null || d.type !== "scorm2004-disk-read" || typeof d.sitePath !== "string" || e.ports.length === 0) return;
+      const port = e.ports[0];
+      const sitePath = d.sitePath;
       const j = pageJvm();
-      const bytes = j === null ? null : j.serveDisk(d.sitePath);
-      e.ports[0].postMessage(bytes === null ? { found: false } : { found: true, bytes });
+      if (j === null) {
+        port.postMessage({ found: false, jvm: false });
+        return;
+      }
+      void j.restored.then(() => {
+        const bytes = j.serveDisk(sitePath);
+        port.postMessage(bytes === null ? { found: false, jvm: true } : { found: true, jvm: true, bytes });
+      });
     });
     container.startMessages();
   }
@@ -205,13 +215,18 @@
           return; // an opener of another origin
         }
         if (typeof picked !== "string" || picked === "" || siteRoot === null) return;
-        const stage = (window as unknown as { frames: Record<string, Window | undefined> }).frames["stagearea"];
-        if (stage === undefined || stage.location.href !== "about:blank") return;
+        const root = siteRoot;
         const j = pageJvm();
-        if (j === null || j.readFile(picked) === null) return;
-        const sitePath = j.diskSitePath(picked);
-        if (sitePath === null) return;
-        stage.location.href = siteRoot + sitePath;
+        if (j === null) return;
+        // The kept disk's files are back in the JVM first (D8): a SCO picked before a reload is still there.
+        void j.restored.then(() => {
+          const stage = (window as unknown as { frames: Record<string, Window | undefined> }).frames["stagearea"];
+          if (stage === undefined || stage.location.href !== "about:blank") return;
+          if (j.readFile(picked) === null) return;
+          const sitePath = j.diskSitePath(picked);
+          if (sitePath === null) return;
+          stage.location.href = root + sitePath;
+        });
       }, 0),
     );
   }

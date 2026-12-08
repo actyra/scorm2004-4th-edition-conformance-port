@@ -40,6 +40,8 @@ jobs:
         run: npm run verify:host-spike
       - name: D9 of docs/design/page-host.md, a picked SCO served from the page host's disk and run (headless Chrome)
         run: npm run verify:sco-launch
+      - name: D8 of docs/design/page-host.md, the disk kept in IndexedDB across a reload and with no page open (headless Chrome)
+        run: npm run verify:disk-store
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

@@ -113,7 +113,9 @@ export class Chrome {
         if (p && path) {
           const ws = new WebSocket(`ws://127.0.0.1:${p}${path}`);
           await new Promise((r) => ws.addEventListener("open", r, { once: true }));
-          return new Chrome(ws, profile);
+          const chrome = new Chrome(ws, profile);
+          await chrome.killOnExit();
+          return chrome;
         }
       }
       await new Promise((r) => setTimeout(r, 250));
@@ -131,8 +133,34 @@ export class Chrome {
     (this.listeners.get(method) ?? this.listeners.set(method, []).get(method)!).push(l);
   }
 
+  private browserPid: number | null = null;
+
+  /**
+   * A check that ends without close() (an uncaught error, a timeout's kill of node) would leave its headless
+   * Chrome running, with the profile locked. The process the harness started may have handed over to another
+   * (Windows), so the browser's own process id is asked of Chrome, and killed when node exits if close() has
+   * not run. A Chrome that will not say is left to close().
+   */
+  private async killOnExit(): Promise<void> {
+    try {
+      const info = (await this.send("SystemInfo.getProcessInfo")) as { processInfo?: { type: string; id: number }[] };
+      this.browserPid = info.processInfo?.find((q) => q.type === "browser")?.id ?? null;
+    } catch {
+      this.browserPid = null;
+    }
+    process.on("exit", () => {
+      if (this.browserPid === null) return;
+      try {
+        process.kill(this.browserPid);
+      } catch {
+        /* already gone */
+      }
+    });
+  }
+
   /** Closes the browser and removes its profile (a profile Chrome still holds is left; web/verify/out is ignored by git). */
   async close(): Promise<void> {
+    this.browserPid = null;
     await this.send("Browser.close").catch(() => undefined);
     await new Promise((r) => setTimeout(r, 1500));
     try {

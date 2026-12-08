@@ -89,6 +89,12 @@ export class MemoryFileSystem implements HostFileSystem {
     return out;
   }
 
+  /** The path of the file or folder at path, spelled as on disk (each name as it was made), or null when none is there. */
+  spelled(path: string): string | null {
+    const e = this.entries.get(MemoryFileSystem.key(this.abs(path)));
+    return e === undefined ? null : this.spell(e.abs);
+  }
+
   attributes(path: string): "file" | "directory" | null {
     if (path === "") return null;
     if (this.forbidden(path) !== null) return null;
