@@ -56,7 +56,15 @@ export class Messages {
   replaces. The rest of the member is still translated, and the tag says which host call stands in.
 - `@port-inlined <member> -> <where>`: compiler artifacts (`access$000`, synthetic bridges, `this$0`) and
   constants javac folded into their users.
-- A unit is either fully accounted for or not started (rule R4). Nothing is half-translated.
+- A unit with its unit-level tag is fully accounted for (rule R4). ADL's classes are never split.
+- A Joda class may be split across pull requests when its reached members fall on both sides of a
+  batch boundary (docs/design/joda-slice.md section 11; `FieldUtils` is the first). Until its last
+  member lands, its file has member tags only and **no** unit-level tag; the pull request that accounts
+  for its last member adds the unit-level tag, and from then on R4 holds the file to every member. The
+  ledger report counts member tags either way. Every other gate sees a split class by its member tags:
+  coverage and plants by its lines, and the Joda JDK gate (`test/jdk-surface.test.ts`) by the JDK
+  references of the members it has translated, read method by method from the jar. A split file says
+  in its header which members are still to come and in which batch.
 
 ## 3. Names, overloads, constructors
 
@@ -179,6 +187,7 @@ own oracle-checked tests.
 | `StringTokenizer` | `StringTokenizer`. |
 | `StringBuffer` | Two kinds. A buffer that lives in one method (javac's string concatenation, ADL's local buffers) is a string built with `+=`. A buffer one method passes to another (Joda's `FormatUtils` and printers append to a buffer their caller owns) is a `JavaStringBuffer` (port/src/java/StringBuffer.ts): `append(String)` is `append` (null appends `"null"`), `append(char)` is `appendChar` (one UTF-16 unit), `append(Object)` is `append(String(o))`. Evidence: jdk-oracle case "stringBuffer" and the joda-singles replay, whose `stringBuffer` and `text` steps make a buffer and read it back. |
 | `HashMap` | `JavaHashMap` (port/src/java/collections.ts): `new$I` (IllegalArgumentException for a negative capacity), `get` (null when absent), `put` (the previous value or null). Keys are strings, null, or objects that do not override `equals`, compared by identity; any other key is refused, since its `equals` would need modeling. `toString()` of a non-empty map is refused (its order is the hash order). Evidence: jdk-oracle case "hashMap". |
+| `o.hashCode()`, `a.equals(b)` on a class that may keep Object's | `javaObjectHashCode(o)` and `javaEquals(a, b)` (runtime.ts): the translated class's own `hashCode` / `equals` when it has one, otherwise Object's, the identity hash and `===`. Joda's `ScaledDurationField` needs the dispatch: its wrapped field is a `PreciseDurationField` (own methods) or `MillisDurationField` (Object's). See "Identity hash codes" below. |
 | `int` arithmetic | `(a / b) \| 0` for integer division; `Math.imul` / `\| 0` where overflow is reachable. Negation is `-v \| 0` even where a guard makes `-Integer.MIN_VALUE` unreachable (`FormatUtils.appendPaddedInteger`): with plain `-v`, the guard's removal would change nothing in JavaScript, so no replay could show that the guard is there. |
 | `long` values and arithmetic | `bigint`. Every long-typed `+`, `-`, `*` result goes through `toJavaLong` (64-bit two's-complement wrap): `l = toJavaLong(l + toJavaLong(a * 60n))`. `Long.parseLong` is `parseJavaLong`; `Long.toString(l)` is `l.toString()`. Overflow is real behavior: `DurationValidator` returns null once the wrap makes the total negative. The instructions BigInt does not match have helpers in `runtime.ts`: `/` is `javaLongDiv` and `%` is `javaLongRem` (ArithmeticException "/ by zero"; `MIN_VALUE / -1` wraps), `<<`, `>>`, `>>>` are `javaLongShl`, `javaLongShr`, `javaLongUshr` (count masked to 6 bits), `(int) l` is `javaLongToInt`; `l1 < l2` and the other comparisons are BigInt's own. All checked against the JVM's own instructions (jdk-oracle case "long", 6,690 cases at the long, 2^53 and int edges). |
 | `Pattern.compile(re)`, `p.matcher(s)`, `m.matches()` | `Pattern.compile`, `.matcher`, `.matches()` from regex.ts, statement for statement. They delegate to the parity-tested `javaMatches`; `matcher(null)` throws NullPointerException where Java does. |
@@ -221,6 +230,26 @@ have their own sites; the greps above do not cover them, since they run on ADL's
 | R3 | `URI.equals`: `if (this.authority == that.authority) return true;` | Two parsed authorities, usually different objects with equal text. | `===` (content). Same result: when the text is equal, the checks after the fast path also return true, because the same authority text always parses to the same userInfo, host and port (or the same registry name). |
 | R4 | `URI.equal` / `equalIgnoringCase`: `if (s == t) return true;` | Two components (path, query, fragment, user info, host, registry authority). | `===` (content). Same result: equal text passes the content comparison that follows (`equals`, or the per-char loop, where every char matches itself, so profile site S8a's `d != '%'` check cannot fire). |
 
+**Identity hash codes.** `Object.hashCode()` (and `System.identityHashCode`) of an object whose class
+does not override it is unspecified in Java: the JVM picks it. The port gives every such object 1
+(`runtime.JAVA_IDENTITY_HASH`), which is what HotSpot itself gives every object when run with
+`-XX:hashCode=2`, and `oracle/run-oracle.ts` records every golden with that flag. So a value that mixes
+an identity hash in (Joda's `PreciseDurationField.hashCode` adds its `DurationFieldType`'s) is recorded
+and replayed exactly, not normalized. Evidence: jdk-oracle case `identityHash` (ten fresh objects, all 1
+under the flag). Adding the flag changed no record of any golden: all twelve call goldens and the jdk
+golden were regenerated with it and compared byte for byte (2026-12-05). Where an identity hash decides
+something other than a value (a hash map's bucket, `GJLocaleSymbols`' fast cache slot), 1 is still a
+choice the JVM can make, so the port follows a run the original could have had.
+
+**Abstract methods of a partly reached class.** A Joda abstract class declares, in TypeScript, the
+abstract methods that reached code calls through a reference of its type. Such a call reaches the method
+in every instantiated subclass (ledger/joda-slice.json), so each concrete translated subclass has it
+among its reached members and implements it. A Java abstract method no reached code calls through the
+type is not declared: `DurationField.getName` is abstract in Java, but `MillisDurationField` (instantiated)
+does not reach it, which shows that no reached call goes through `DurationField`, and
+`BaseDurationField` and `UnsupportedDurationField` declare their own. A concrete Java class that the slice
+never instantiates may be abstract here (`DecoratedDurationField`, `"instantiated": false`).
+
 **Casts.** A checked reference cast `(T) x` throws `ClassCastException` when `x` is not a `T`; a
 TypeScript `x as T` checks nothing. A cast is translated as `as T` only where every value that can reach
 it is a `T` (or null, which every cast passes), shown from where the values come from, and each such site
@@ -238,6 +267,12 @@ the first one is met.
 | C7 | `Children.equals/getValue`: `(String) mChildrenList.elementAt(i)` | `mChildrenList` is private and set only from the constructor's Vector; the only callers, `SCORM_2004_DMElement` and `SCORM_2004_NAV_DMElement.processRequest`, pass their `mChildrenBindings` (C6). |
 | C8 | `SCORM_2004_NAV_DMElement` and `SCORM_2004_DMElement`: `(DMElementDescriptor)` on a descriptor's `mChildren`, `(DMDelimiterDescriptor)` on its `mDelimiters`, `(String)` on its `mDependentOn` | The descriptor Vectors are filled only by the data models' constructors (`SCORM_2004_DM`, `SCORM_2004_NAV_DM`) and by `SCORM_2004_DMElement` for interactions, each with the one type. A scenario may build descriptors itself; it fills them with the same types. |
 | C9 | `SCORM_2004_NAV_DMElement.getValue`: `(ADLTOC)` on a value of `ADLValidRequests.mChoice` | No class in the Test Suite's jars writes `mChoice` or calls `SCORM_2004_NAV_DM.setValidRequests` (grep over `decompiled/cfr`: the only hits are the field, the setter and this cast); `ADLSequencer`, which fills it with `ADLTOC` values in the ADL run-time, is not in the suite. The cast is reached only when the embedding code supplies an `ADLValidRequests`; the scenarios fill `mChoice` with `ADLTOC` objects, the type the cast names. If an embedder can put another type there, this becomes a checking cast. |
+
+Joda's casts (joda-time-1.1, the reached slice only):
+
+| Id | Site | Why it cannot fail |
+|---|---|---|
+| C10 | `BaseDurationField.compareTo` and `MillisDurationField.compareTo`: `(DurationField) durationField` | The one reached caller of `DurationField.compareTo` is `DateTimeParserBucket$SavedField.compareReverse(DurationField a, DurationField b)`, which passes `b`, typed `DurationField`, after checking it is non-null and supported (`decompiled/cfr/joda-time-1.1/org/joda/time/format/DateTimeParserBucket.java`, lines 209-219). The other files in the jar that call a `compareTo` near a `DurationField` (`AbstractPartial`, `Partial`, `DelegatedDurationField`) are outside the slice (ledger/joda-slice.json). A cast of null succeeds in Java, and the dereference after it throws; the translation keeps that (`otherField!.getUnitMillis()`), and the scenarios record the NullPointerException of a direct call. |
 
 Where the Vector is typed (`JavaVector<RequestToken>`), the translation has no `as` at all; the site is
 listed all the same, since the Java cast is what the type stands in for.
@@ -334,6 +369,26 @@ oracle and the replay with a throwaway scenario and stopped both. The null text 
 `NullPointerException` in the replay, from `JavaStringBuffer`'s constructor; the replay now refuses it as
 the oracle does.
 
+**Long arguments.** A `long` parameter takes a JSON number only when it is a safe integer (|v| < 2^53);
+past that JSON has already rounded it, so a larger long is given as `{"long": "<decimal>"}`. The replay
+passes a long to the translation as a `bigint`. A long number past 2^53, a `{long}` that is not decimal
+text or lies outside the long range, and a `{long}` for a parameter that is not a long are harness
+errors on both sides (the oracle checks the range itself, so that it is not `Long.parseLong`'s recorded
+exception); `test/joda-durations.test.ts` runs each through the replay, and the oracle's checks were run
+with the same inputs.
+
+**Unknown refs.** An argument naming a ref that no earlier step set is a harness error on both sides.
+Until phase1/joda-durations neither side checked: the oracle passed `undefined` to reflection and recorded
+reflection's own "argument type mismatch" as if the class had thrown it, and the replay passed
+`undefined` on. A scenario typo found it; every committed golden was regenerated after the change and
+none changed.
+
+**Logging capture.** `java.util.logging.LogManager` holds loggers only weakly. The harness
+(`oracle/jjs/harness.js`) holds the ADL loggers it configures, so that a garbage collection between
+`captureLogging()` and ADL's own `Logger.getLogger` cannot hand ADL a fresh logger without the capture
+handler. Before the fix, regenerating the formatter golden lost all 756 FINER records of its first
+scenario on two runs in a row; with it, two runs reproduce the committed golden byte for byte.
+
 **Canonical forms.** The one value compared in a normalized form is a value drawn from an unseeded
 `java.util.Random`: `Children.getValue` lists the children in a random order. A step marked
 `canon: "commaParts"` records a String return as its comma-separated parts, sorted, on both sides, so
@@ -341,7 +396,7 @@ the comparison checks the set of children and not their order. The generator its
 the JVM with fixed seeds (`random` and `randomAbsRem` in `oracle/jdk-cases.ts`); only the unseeded draw
 is order-free.
 
-Four gates stand behind every translated class, and a class is not done until all three pass:
+Four gates stand behind every translated class, and a class is not done until all four pass:
 
 1. **Equivalence.** Its call scenarios replay equal to the golden records (`test/*.test.ts`).
 2. **Coverage.** `npm run check` requires 100% line, branch and function coverage of `src/org`. A
@@ -368,3 +423,14 @@ Four gates stand behind every translated class, and a class is not done until al
   accounted for by a tag that names the carried file.
 - ADL's JavaScript is translated function by function into TypeScript modules that act on a page
   model. HTML structure the scripts rely on (element ids) is part of that model.
+- **The user interface is the original's, 100%** (the user's requirement, 2026-12-05). Keeping the
+  element ids is not enough: the port does not restyle, re-lay-out, reword or reorder anything a person
+  sees. The SCORM 1.2 port is not a precedent here: its UI was found to differ from its original and
+  is being fixed. Concretely:
+  - the original's HTML, CSS, images and XSL are carried byte for byte, guarded by a SHA-256 test
+    against the installer's files, as the jar resources are;
+  - what ADL draws itself (an applet's panels, labels and dialogs) is translated so that it shows the
+    same components, text, order and layout;
+  - the proof is a side-by-side rendering of each screen against the original running in a browser and
+    JRE of its era, and any visible difference fails it. How that rendering is captured and compared is
+    still open; it follows whatever check the SCORM 1.2 port's UI fix adopts.

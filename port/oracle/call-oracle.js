@@ -39,7 +39,9 @@
  * on the result. Using a ref that no step ever named is still a harness error.
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
- * null, and {"ref": "x"} for an object saved by an earlier step.
+ * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
+ * parameter. A long given as a number must be a safe integer (|v| < 2^53); past that JSON has already
+ * rounded it, so it is a harness error and the long must be given as text.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
  * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
  * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
@@ -102,7 +104,22 @@ var Box = Java.type("portoracle.Box");
  */
 function put(a, i, v, type, refs) {
   if (v === null) { Box.set(a, i, null); return; }
-  if (typeof v === "object" && v.ref !== undefined) { Box.set(a, i, refs[v.ref]); return; }
+  if (typeof v === "object" && v.ref !== undefined) {
+    // A ref no earlier step named is a harness error (header), not the reflection error it would cause.
+    if (!Object.prototype.hasOwnProperty.call(refs, v.ref)) throw new Error("call-oracle: unknown ref " + v.ref);
+    Box.set(a, i, refs[v.ref]);
+    return;
+  }
+  // A long given as decimal text, {"long": "-9223372036854775808"}: a JSON number cannot hold every long.
+  if (typeof v === "object" && v.long !== undefined) {
+    var ln = String(type.getName());
+    if (ln !== "long" && ln !== "java.lang.Long") throw new Error("call-oracle: {long} argument for parameter type " + ln);
+    if (typeof v.long !== "string" || !/^-?[0-9]+$/.test(v.long)) throw new Error("call-oracle: {long} argument must be decimal text");
+    // Checked here, so that it is a harness error (as in the replay), not Long.parseLong's recorded exception.
+    if (new java.math.BigInteger(v.long).bitLength() > 63) throw new Error("call-oracle: {long} argument " + v.long + " is outside the long range");
+    Box.setLong(a, i, v.long);
+    return;
+  }
   if (Array.isArray(v)) {
     if (!type.isArray()) throw new Error("call-oracle: array argument for non-array parameter " + type.getName());
     var comp = type.getComponentType();
@@ -120,7 +137,11 @@ function put(a, i, v, type, refs) {
     switch (n) {
       case "double": case "java.lang.Double": Box.setDouble(a, i, v); return;
       case "float": case "java.lang.Float": Box.setFloat(a, i, v); return;
-      case "long": case "java.lang.Long": Box.setLong(a, i, String(v)); return;
+      case "long": case "java.lang.Long":
+        // Past 2^53 a JSON number has already lost digits: such a long must be given as {"long": "<text>"}.
+        if (!(Math.floor(v) === v && Math.abs(v) <= 9007199254740991)) throw new Error("call-oracle: long argument " + v + " is not a safe integer; use {\"long\": \"...\"}");
+        Box.setLong(a, i, String(v));
+        return;
       case "short": case "java.lang.Short": Box.setShort(a, i, v | 0); return;
       case "byte": case "java.lang.Byte": Box.setByte(a, i, v | 0); return;
       case "int": case "java.lang.Integer": Box.setInt(a, i, v | 0); return;

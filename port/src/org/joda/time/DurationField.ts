@@ -3,9 +3,12 @@
 // the same). implements java.lang.Comparable: compareTo(Object) keeps its bare name.
 //
 // The slice reaches only the constructor (docs/design/joda-slice.md): the concrete subtract methods are
-// not reached. The abstract methods are declared as the translated subclasses implement them, with the
-// names ledger/ts-names.json gives the family (add's two overloads are add$JI and add$JJ); the others are
-// declared when a translated class implements or calls them.
+// not reached. An abstract method is declared here when reached code calls it through a DurationField
+// reference, with the name ledger/ts-names.json gives the family (add's two overloads are add$JI and
+// add$JJ). Such a call reaches the method in every instantiated subclass, so each concrete translated
+// subclass has it among its reached members and implements it. getName is not declared: no reached code
+// calls it through a DurationField (MillisDurationField, which is instantiated, does not reach it), so
+// BaseDurationField and UnsupportedDurationField declare their own.
 import { registerClass } from "../../../java/classes.ts";
 import type { DurationFieldType } from "./DurationFieldType.ts";
 
@@ -18,7 +21,6 @@ export abstract class DurationField {
   }
 
   abstract getType(): DurationFieldType | null;
-  abstract getName(): string | null;
   abstract isSupported(): boolean;
   abstract isPrecise(): boolean;
   abstract getUnitMillis(): bigint;

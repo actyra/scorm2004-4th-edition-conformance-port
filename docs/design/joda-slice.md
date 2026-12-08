@@ -324,3 +324,58 @@ request, and two anchors had gone stale without notice. `javaRegionMatches` (PR 
 `javaEqualsIgnoreCase`, so the whole jdk-shim plant file stopped at that plant. And this PR's own change
 to the replay's `usesUnset` line broke a `subject.json` anchor. Both are fixed, and both files' plants
 were rerun: jdk-shim 74 of 74 caught, subject 52 of 52.
+
+## 11. Splitting the cycle: member order and batches (PR #18)
+
+The 66-class cycle is too large for one reviewable pull request, so it is translated in batches. Two ways
+of cutting it were measured with `npm run -s joda-member-order` (`scripts/joda-member-order.ts`), which
+builds the graph of the slice's reached members and finds its strongly connected components:
+
+| Graph | Nodes (members) | Edges | Components | Largest component |
+|---|---|---|---|---|
+| Run-time: a virtual call needs every instantiated override (as RTA reaches them) | 1,175 (1,084) | 6,978 | 800 | 371 members, 10,033 instructions, 69 classes |
+| `--typed`: a virtual call needs only the declaring type | 1,175 (1,084) | 4,285 | 481 | 428 members, 6,203 instructions, 36 classes |
+
+Neither largest component is a translation unit that can be replayed on its own. The typed core is a
+dispatch-completeness core: it says what must be declared for the TypeScript to typecheck, not what must
+exist for a scenario to run. A member can only be replayed when an object of its class can be built from
+translated code, so batches follow constructible receivers, and 100% coverage plus the replay are the
+check that a batch is complete.
+
+**Batch A (this PR).** The duration fields, whose receivers need only `DurationFieldType` (PR #17):
+`BaseDurationField`, `PreciseDurationField`, `MillisDurationField`, `DecoratedDurationField`,
+`ScaledDurationField`, and `FieldUtils`' four overflow checks (`safeAdd` x2, `safeMultiply`, `safeToInt`).
+`FieldUtils` is the first split class (translation-conventions.md section 2): its two `verifyValueBounds`
+overloads build an `IllegalFieldValueException`, which comes in Batch B. Replay: `test/joda-durations.test.ts`,
+4 scenarios, 356 calls equal to the jar; 70 plants, all caught (`oracle/plants/joda-durations.json`), and 2
+equivalent mutants with their reasons.
+
+**Batch B (next).** The date-time fields that need no chronology: `DateTimeFieldType`'s remainder
+(`<clinit>`, 23 accessors, `toString`), `StandardDateTimeFieldType` without `getField`, `BaseDateTimeField`,
+`PreciseDurationDateTimeField`, `PreciseDateTimeField`, `OffsetDateTimeField`, `DividedDateTimeField`,
+`RemainderDateTimeField`, `ZeroIsMaxDateTimeField`, `DecoratedDateTimeField`, `UnsupportedDateTimeField`,
+`IllegalFieldValueException`, and `FieldUtils.verifyValueBounds` x2 (which completes `FieldUtils` and adds
+its unit tag).
+
+**Deferred past B.** `ImpreciseDateTimeField` (its linked duration field needs a chronology's field),
+`GJLocaleSymbols`, reading the zone data and setting up the `DateTimeZone` provider, and
+`DateTimeFormatterBuilder`.
+
+What Batch A settled, besides the translation:
+
+- **Identity hash codes.** `PreciseDurationField.hashCode` adds its type's `Object.hashCode()`. The oracle
+  now runs the JVM with `-XX:hashCode=2`, under which every identity hash is 1, and the port models it as 1
+  (translation-conventions.md section 4, "Identity hash codes"). No existing golden changed.
+- **Long arguments.** A scenario gives a long past 2^53 as `{"long": "<decimal>"}`; both sides refuse an
+  unsafe number or an out-of-range text (section 6).
+- **A Joda 1.1 defect kept.** `FieldUtils.safeMultiply(Long.MIN_VALUE, -1)` returns `Long.MIN_VALUE`: the
+  product wraps, and the check `total / val2 != val1` wraps the same way, so it passes. The golden records
+  it, and a plant that divides without wrapping is caught.
+- **The JDK gate saw split classes too late.** It held a Joda class to its JDK references only once the
+  class had its unit tag, so `FieldUtils` passed while `ArithmeticException(String)` and
+  `StringBuffer.append(long)` had no shim entry. The gate now reads, from the jar, the JDK references of
+  each translated member of every class with a member tag. It failed naming both, and both entries are now
+  in `ledger/jdk-shims.json`; three plants in `oracle/plants/joda-gate.json` keep it honest.
+- **The oracle lost log records.** `LogManager` holds loggers weakly, and a collection could replace an ADL
+  logger before ADL fetched it, without the capture handler. The harness now holds them (section 6,
+  "Logging capture").

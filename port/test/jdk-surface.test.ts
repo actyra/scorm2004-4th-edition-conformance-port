@@ -4,15 +4,18 @@
  *  - every member reference of a translated unit is listed in ledger/jdk-shims.json, with how it is
  *    ported and the evidence for it (a translated class may not quietly approximate a JDK call);
  *  - ledger/jdk-shims.json lists nothing ADL's code does not use;
- *  - the same holds for the translated classes of the Joda slice, whose JDK references are those of their
- *    reached methods (ledger/joda-slice.json, per class).
+ *  - the same holds for the translated members of the Joda slice: every class with a member tag, split
+ *    classes included, is held to the JDK references of the members it has translated (read from the jar,
+ *    method by method; for a whole class these are ledger/joda-slice.json's jdkRefs).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildSurface, loadShims, serializeSurface, SURFACE_PATH } from "../scripts/jdk-surface.ts";
 import { loadLedger, measure } from "../ledger/check.ts";
-import { SLICE_PATH, type Slice } from "../scripts/joda-slice.ts";
+import { SLICE_PATH, loadJodaClasses, type Slice } from "../scripts/joda-slice.ts";
+import { memberRefKey } from "../scripts/lib/classfile.ts";
+import { decode, OP } from "../scripts/lib/bytecode.ts";
 
 const surface = buildSurface();
 const shims = loadShims();
@@ -41,21 +44,75 @@ test("ledger/jdk-shims.json entries are used by ADL code and say what the eviden
   assert.equal(problems.length, 0, problems.join("\n"));
 });
 
-/** The JDK members the given Joda units' reached methods use that ledger/jdk-shims.json does not cover. */
-function jodaShimGaps(ids: string[]): string[] {
+const joda = loadJodaClasses();
+const REF_OPS = new Set<number>([OP.getstatic, OP.putstatic, OP.getfield, OP.putfield, OP.invokevirtual, OP.invokespecial, OP.invokestatic, OP.invokeinterface]);
+
+/** The JDK members one reached member of a Joda class refers to: none for a field, its code's for a method. */
+function memberJdkRefs(cls: string, key: string): string[] {
+  const m = joda.get(cls)!.methods.find((x) => x.name + x.descriptor === key);
+  if (m === undefined || !m.code) return [];
+  const pool = joda.get(cls)!.pool;
+  const out = new Set<string>();
+  for (const insn of decode(m.code)) {
+    if (insn.cp === undefined || !REF_OPS.has(insn.op)) continue;
+    const ref = pool.memberRef(insn.cp)!;
+    if (!ref.owner.startsWith("org/joda/")) out.add(memberRefKey(ref));
+  }
+  return [...out];
+}
+
+/**
+ * The JDK members the given Joda units use that ledger/jdk-shims.json does not cover. members gives, per
+ * unit, the reached members translated so far; a unit it does not list is taken whole (all reached members).
+ */
+function jodaShimGaps(ids: string[], members = new Map<string, string[]>()): string[] {
   const problems: string[] = [];
   for (const id of ids) {
-    for (const k of slice.classes[id.slice("java:".length)].jdkRefs) if (!(k in shims)) problems.push(`${id}: ${k}`);
+    const cls = id.slice("java:".length);
+    const keys = members.get(id) ?? slice.classes[cls].members;
+    const refs = new Set(keys.flatMap((k) => memberJdkRefs(cls, k)));
+    for (const k of [...refs].sort()) if (!(k in shims)) problems.push(`${id}: ${k}`);
   }
   return problems;
 }
 
-test("every JDK member a translated class of the Joda slice uses is covered in ledger/jdk-shims.json", () => {
+/** The Joda units with at least one member tag, each with its tagged members. */
+function jodaTagged(): Map<string, string[]> {
   const ledger = loadLedger();
   const library = new Set(ledger.units.filter((u) => u.library !== undefined).map((u) => u.id));
-  const started = [...measure(ledger).unitsStarted.keys()].filter((id) => library.has(id)).sort();
-  const problems = jodaShimGaps(started);
+  const out = new Map<string, string[]>();
+  for (const key of measure(ledger).marks.keys()) {
+    const h = key.indexOf("#");
+    const id = key.slice(0, h);
+    if (!library.has(id)) continue;
+    if (!out.has(id)) out.set(id, []);
+    out.get(id)!.push(key.slice(h + 1));
+  }
+  return out;
+}
+
+test("every JDK member a translated member of the Joda slice uses is covered in ledger/jdk-shims.json", () => {
+  const tagged = jodaTagged();
+  const problems = jodaShimGaps([...tagged.keys()].sort(), tagged);
   assert.equal(problems.length, 0, `not in ledger/jdk-shims.json:\n${problems.join("\n")}`);
+});
+
+test("the Joda gate covers a class split across pull requests, by the members it has translated", () => {
+  // FieldUtils has member tags only (its verifyValueBounds overloads come in a later batch): the gate must
+  // still see it, and hold it to its four overflow checks' references, not to the whole class's.
+  const tagged = jodaTagged();
+  assert.deepEqual(tagged.get("java:org.joda.time.field.FieldUtils")?.sort(), ["safeAdd(II)I", "safeAdd(JJ)J", "safeMultiply(JJ)J", "safeToInt(J)I"]);
+  const id = "java:org.joda.time.field.FieldUtils";
+  const own = new Set(tagged.get(id)!.flatMap((k) => memberJdkRefs("org.joda.time.field.FieldUtils", k)));
+  assert.ok(own.has("java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V"));
+  assert.ok(own.has("java/lang/StringBuffer.append:(J)Ljava/lang/StringBuffer;"));
+  // verifyValueBounds' own references are not the translated members' business yet.
+  const whole = new Set(slice.classes["org.joda.time.field.FieldUtils"].jdkRefs);
+  const later = [...whole].filter((k) => !own.has(k));
+  assert.ok(later.length > 0, "verifyValueBounds refers to JDK members the overflow checks do not");
+  // Per member, a whole class gives exactly the slice's per-class list.
+  const all = new Set(slice.classes["org.joda.time.field.FieldUtils"].members.flatMap((k) => memberJdkRefs("org.joda.time.field.FieldUtils", k)));
+  assert.deepEqual([...all].sort(), [...whole].sort());
 });
 
 test("the Joda gate names what a class still needs: Composite lacks the List shims, FormatUtils nothing", () => {

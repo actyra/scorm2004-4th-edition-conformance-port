@@ -64,7 +64,7 @@ export class UnsupportedDurationField extends DurationField {
   }
 
   // @port java:org.joda.time.field.UnsupportedDurationField#getName()Ljava/lang/String;
-  override getName(): string | null {
+  getName(): string | null {
     return this.iType$$UnsupportedDurationField!.getName();
   }
 

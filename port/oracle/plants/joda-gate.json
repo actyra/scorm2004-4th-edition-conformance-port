@@ -11,7 +11,30 @@
       "file": "test/jdk-surface.test.ts",
       "from": "if (!(k in shims)) problems.push(`${id}: ${k}`);\n  }\n  return problems;",
       "to": "if (!(k in shims) && false) problems.push(`${id}: ${k}`);\n  }\n  return problems;"
+    },
+    {
+      "name": "Joda gate: only classes with a class-level tag checked (split classes skipped, as before phase1/joda-durations)",
+      "file": "test/jdk-surface.test.ts",
+      "from": "    if (!library.has(id)) continue;\n",
+      "to": "    if (!library.has(id) || !measure(ledger).unitsStarted.has(id)) continue;\n"
+    },
+    {
+      "name": "Joda gate: the ArithmeticException(String) shim entry missing",
+      "file": "ledger/jdk-shims.json",
+      "from": "\"java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V\":",
+      "to": "\"java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V (removed)\":"
+    },
+    {
+      "name": "Joda gate: a method's JDK references read from the wrong method (the first of the class)",
+      "file": "test/jdk-surface.test.ts",
+      "from": "const m = joda.get(cls)!.methods.find((x) => x.name + x.descriptor === key);",
+      "to": "const m = joda.get(cls)!.methods[0];"
     }
   ],
-  "equivalent": []
+  "equivalent": [
+    {
+      "name": "Joda gate: a split class held to all of its reached members' JDK references, not only the translated ones",
+      "reason": "Stricter, never looser: the whole class's references include the translated members' ones, so no gap can hide. Today it also changes nothing, since every reference of FieldUtils' untranslated verifyValueBounds is already in ledger/jdk-shims.json (ADL uses new Integer(int) and StringBuffer). The test 'the Joda gate covers a class split across pull requests' pins the per-member reading instead."
+    }
+  ]
 }
