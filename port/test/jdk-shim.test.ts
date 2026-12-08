@@ -18,6 +18,7 @@ import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/ja
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
 import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
 import { javaGetBytes } from "../src/java/charset.ts";
+import { JavaFile } from "../src/java/io.ts";
 
 type Result = { ret: unknown } | { thr: string };
 
@@ -135,6 +136,7 @@ function run(c: JdkCase): unknown {
       return { addsA, addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals("x") };
     }
     case "lastIndexOf": return deref(c.s).lastIndexOf(deref(c.t));
+    case "fileSeparator": return JavaFile.separator;
     case "random": {
       const r = new JavaRandom(BigInt(c.seed));
       const scrambled = String((r as unknown as { seed: bigint }).seed);

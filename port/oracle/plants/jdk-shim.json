@@ -263,6 +263,12 @@
       "file": "src/java/runtime.ts",
       "from": "// System.arraycopy: no message\n    this.items.splice(i, 0, v);",
       "to": "// System.arraycopy: no message\n    this.items.splice(i, 1, v);"
+    },
+    {
+      "name": "File.separator: \"/\" (jdk-oracle:fileSeparator)",
+      "file": "src/java/io.ts",
+      "from": "  separator: \"\\\\\",",
+      "to": "  separator: \"/\","
     }
   ],
   "equivalent": []

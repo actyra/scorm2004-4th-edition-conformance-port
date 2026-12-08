@@ -89,6 +89,7 @@ export type JdkCase =
   | { fn: "linkedList"; ops: [string, ...string[]][] }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
   | { fn: "lastIndexOf"; s: string | null; t: string | null }
+  | { fn: "fileSeparator" }
   | { fn: "tokenizer"; s: string | null; d: string }
   | { fn: "random"; seed: string; n: number }
   | { fn: "seedUniquifier"; n: number }
@@ -286,6 +287,9 @@ function* cases(): Generator<JdkCase> {
   for (const s of ["", "a", "a[,]b[,]", "[,][,]", "[,", "x[,]"]) for (const t of ["", "[,]", "[", "zz"]) yield { fn: "lastIndexOf", s, t };
   yield { fn: "lastIndexOf", s: null, t: "a" };
   yield { fn: "lastIndexOf", s: "a", t: null };
+  // File.separator, and lastIndexOf on it as XMLMessageFormatter uses it (the file name of a path).
+  yield { fn: "fileSeparator" };
+  for (const s of ["C:\\dir\\sco.htm", "sco.htm", "\\", "a\\", "a/b"]) yield { fn: "lastIndexOf", s, t: "\\" };
   // StringTokenizer(s, ".") as DMRequest.parseElement uses it: empty and all-delimiter input (no token at
   // all), leading/trailing/doubled dots, surrogate pairs and a lone surrogate, other delimiters left alone.
   for (const s of TOKENIZER_INPUTS) yield { fn: "tokenizer", s, d: "." };

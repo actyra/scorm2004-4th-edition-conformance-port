@@ -1,0 +1,269 @@
+{
+  "plants": [
+    {
+      "name": "MessageFormatter: \"&lt;HR&gt;\" escaped like any other text",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "      if (string === \"&lt;HR&gt;\") {\n        return string;\n      }\n",
+      "to": ""
+    },
+    {
+      "name": "MessageFormatter: the HR test is a prefix test",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "if (string === \"&lt;HR&gt;\") {",
+      "to": "if (deref(string).startsWith(\"&lt;HR&gt;\")) {"
+    },
+    {
+      "name": "MessageFormatter: & escaped without its semicolon",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "this.replace(string, \"&\", \"&amp;\")",
+      "to": "this.replace(string, \"&\", \"&amp\")"
+    },
+    {
+      "name": "MessageFormatter: the & pass runs after the < pass (entities escaped twice)",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "    if (deref(string).indexOf(\"&\") !== -1) {\n      if (string === \"&lt;HR&gt;\") {\n        return string;\n      }\n      string = this.replace(string, \"&\", \"&amp;\");\n    }\n    if (deref(string).indexOf(\"\\\"\") !== -1) {\n      string = this.replace(string, \"\\\"\", \"&quot;\");\n    }\n    if (deref(string).indexOf(\"<\") !== -1) {\n      string = this.replace(string, \"<\", \"&lt;\");\n    }\n",
+      "to": "    if (deref(string).indexOf(\"\\\"\") !== -1) {\n      string = this.replace(string, \"\\\"\", \"&quot;\");\n    }\n    if (deref(string).indexOf(\"<\") !== -1) {\n      string = this.replace(string, \"<\", \"&lt;\");\n    }\n    if (deref(string).indexOf(\"&\") !== -1) {\n      if (string === \"&lt;HR&gt;\") {\n        return string;\n      }\n      string = this.replace(string, \"&\", \"&amp;\");\n    }\n"
+    },
+    {
+      "name": "MessageFormatter: quote escaped as &#34;",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "\"&quot;\"",
+      "to": "\"&#34;\""
+    },
+    {
+      "name": "MessageFormatter: < escaped as &#60;",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "this.replace(string, \"<\", \"&lt;\")",
+      "to": "this.replace(string, \"<\", \"&#60;\")"
+    },
+    {
+      "name": "MessageFormatter: > not escaped",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "      string = this.replace(string, \">\", \"&gt;\");\n",
+      "to": ""
+    },
+    {
+      "name": "MessageFormatter: [ escaped as &#091;",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "\"&#91;\"",
+      "to": "\"&#091;\""
+    },
+    {
+      "name": "MessageFormatter: ] not escaped",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "      string = this.replace(string, \"]\", \"&#93;\");\n",
+      "to": ""
+    },
+    {
+      "name": "MessageFormatter: apostrophe escaped as &apos;",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "\"&#39;\"",
+      "to": "\"&apos;\""
+    },
+    {
+      "name": "MessageFormatter: backslash escaped (the original's block is empty)",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "      // empty if block (as in the class file)\n",
+      "to": "      string = this.replace(string, \"\\\\\", \"&#92;\");\n"
+    },
+    {
+      "name": "MessageFormatter.replace: resumes one past the inserted text",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "n = n2 + deref(string3).length;",
+      "to": "n = n2 + deref(string3).length + 1;"
+    },
+    {
+      "name": "MessageFormatter.replace: skips one character of the target, not all of it",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "javaSubstring(deref(string), n2 + deref(string2).length)",
+      "to": "javaSubstring(deref(string), n2 + 1)"
+    },
+    {
+      "name": "MessageFormatter.replace: a null replacement inserts nothing",
+      "file": "src/org/adl/logging/MessageFormatter.ts",
+      "from": "n = n2 + deref(string3).length;",
+      "to": "n = n2 + (string3 ?? \"\").length;"
+    },
+    {
+      "name": "XMLMessageFormatter: &nbsp; removed instead of becoming a space",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"&nbsp;\", \" \")",
+      "to": "\"&nbsp;\", \"\")"
+    },
+    {
+      "name": "XMLMessageFormatter: type 13 formats as a plain message",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "      case 10:\n      case 13:\n",
+      "to": "      case 10:\n"
+    },
+    {
+      "name": "XMLMessageFormatter: type 12 formats as a header",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "      case 14: {",
+      "to": "      case 14:\n      case 12: {"
+    },
+    {
+      "name": "XMLMessageFormatter: header element written as a title element",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"XMLMessageFormatter.headerElement\"",
+      "to": "\"XMLMessageFormatter.titleElement\""
+    },
+    {
+      "name": "XMLMessageFormatter: slot 22 holds the retry text",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"MessageFormatter.save\"",
+      "to": "\"MessageFormatter.retry\""
+    },
+    {
+      "name": "XMLMessageFormatter: slot 9 holds the info text",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"MessageFormatter.other\"",
+      "to": "\"MessageFormatter.info\""
+    },
+    {
+      "name": "XMLMessageFormatter: slot 6 filled (types 6 format instead of throwing)",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "    aset(this.msgTypes, 9, ",
+      "to": "    aset(this.msgTypes, 6, \"x\");\n    aset(this.msgTypes, 9, "
+    },
+    {
+      "name": "XMLMessageFormatter: msgTypes has 28 slots",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "new Array<string | null>(27)",
+      "to": "new Array<string | null>(28)"
+    },
+    {
+      "name": "XMLMessageFormatter: MD link labelled SCO",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"XMLMessageFormatter.linkElement\", \"MD\"",
+      "to": "\"XMLMessageFormatter.linkElement\", \"SCO\""
+    },
+    {
+      "name": "XMLMessageFormatter: MD link keeps the separator",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "const string4 = javaSubstring(deref(string), deref(string).lastIndexOf(JavaFile.separator) + 1,",
+      "to": "const string4 = javaSubstring(deref(string), deref(string).lastIndexOf(JavaFile.separator) + 0,"
+    },
+    {
+      "name": "XMLMessageFormatter: LMS link labelled CP",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"XMLMessageFormatter.linkElement\", \"LMS\"",
+      "to": "\"XMLMessageFormatter.linkElement\", \"CP\""
+    },
+    {
+      "name": "XMLMessageFormatter: retry element gets the escaped text",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"retry\", deref(logMessage).getMessageText())",
+      "to": "\"retry\", string)"
+    },
+    {
+      "name": "XMLMessageFormatter: type 16 element without the test ID",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"XMLMessageFormatter.otherElement\", string, deref(logMessage).getTestID())",
+      "to": "\"XMLMessageFormatter.otherElement\", string, \"\")"
+    },
+    {
+      "name": "XMLMessageFormatter: header case logs no exiting record",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "\"XMLMessageFormatter.headerElement\", at(this.msgTypes, n), string) + \"\\n\";\n        deref(this.mLogger$$XMLMessageFormatter).exiting(\"XMLMessageFormatter\", \"formatMessage\");\n",
+      "to": "\"XMLMessageFormatter.headerElement\", at(this.msgTypes, n), string) + \"\\n\";\n"
+    },
+    {
+      "name": "XMLMessageFormatter: default case logs exiting before formatting (an exiting record before the exception)",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "    const string14 = LoggingMessages.getString$SSS(\"XMLMessageFormatter.msgElement\", at(this.msgTypes, n), string) + \"\\n\";\n    deref(this.mLogger$$XMLMessageFormatter).exiting(\"XMLMessageFormatter\", \"formatMessage\");\n",
+      "to": "    deref(this.mLogger$$XMLMessageFormatter).exiting(\"XMLMessageFormatter\", \"formatMessage\");\n    const string14 = LoggingMessages.getString$SSS(\"XMLMessageFormatter.msgElement\", at(this.msgTypes, n), string) + \"\\n\";\n"
+    },
+    {
+      "name": "XMLMessageFormatter: entering logged after reading the message type",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "    deref(this.mLogger$$XMLMessageFormatter).entering(\"XMLMessageFormatter\", \"formatMessage\");\n    const n = deref(logMessage).getMessageType();\n",
+      "to": "    const n = deref(logMessage).getMessageType();\n    deref(this.mLogger$$XMLMessageFormatter).entering(\"XMLMessageFormatter\", \"formatMessage\");\n"
+    },
+    {
+      "name": "XMLMessageFormatter: logs on the misc logger",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": "Logger.getLogger(\"org.adl.util.debug.testsuite\")",
+      "to": "Logger.getLogger(\"org.adl.util.debug.misc\")"
+    },
+    {
+      "name": "XMLMessageFormatter: entering names the class by its full name",
+      "file": "src/org/adl/logging/XMLMessageFormatter.ts",
+      "from": ".entering(\"XMLMessageFormatter\", \"formatMessage\")",
+      "to": ".entering(\"org.adl.logging.XMLMessageFormatter\", \"formatMessage\")"
+    },
+    {
+      "name": "shim File.separator: \"/\"",
+      "file": "src/java/io.ts",
+      "from": "  separator: \"\\\\\",",
+      "to": "  separator: \"/\","
+    },
+    {
+      "name": "shim Logger.entering: message \"ENTER\"",
+      "file": "src/java/logging.ts",
+      "from": "this.logp(Level.FINER, cls, method, \"ENTRY\");",
+      "to": "this.logp(Level.FINER, cls, method, \"ENTER\");"
+    },
+    {
+      "name": "shim Logger.exiting: level FINE",
+      "file": "src/java/logging.ts",
+      "from": "this.logp(Level.FINER, cls, method, \"RETURN\");",
+      "to": "this.logp(Level.FINE, cls, method, \"RETURN\");"
+    },
+    {
+      "name": "ComplianceLabel: 12 reads key 14",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "Messages.getString$S(\"ComplianceLabel.13\")",
+      "to": "Messages.getString$S(\"ComplianceLabel.14\")"
+    },
+    {
+      "name": "ComplianceLabel: 13 (ADLCP1) given a label",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "      case 15: {",
+      "to": "      case 13:\n      case 15: {"
+    },
+    {
+      "name": "ComplianceLabel: 19 reads key 19 (missing: \"!ComplianceLabel.19!\")",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "Messages.getString$S(\"ComplianceLabel.18\")",
+      "to": "Messages.getString$S(\"ComplianceLabel.19\")"
+    },
+    {
+      "name": "ComplianceLabel: 0 falls through to 1",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "        string = Messages.getString$S(\"ComplianceLabel.1\");\n        break;\n",
+      "to": "        string = Messages.getString$S(\"ComplianceLabel.1\");\n"
+    },
+    {
+      "name": "ComplianceLabel: unknown numbers give null",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "    let string = \"\";",
+      "to": "    let string = null as unknown as string;"
+    },
+    {
+      "name": "ComplianceLabel: text starts \"the \"",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "\"The \" + String(string)",
+      "to": "\"the \" + String(string)"
+    },
+    {
+      "name": "ComplianceLabel: a null subject prints as empty",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "\"The \" + String(string)",
+      "to": "\"The \" + (string ?? \"\")"
+    },
+    {
+      "name": "ComplianceLabel: certification statement is the utility one",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "return VersionHandler.getCertStmt();",
+      "to": "return VersionHandler.getCertStmtUtil();"
+    },
+    {
+      "name": "ComplianceLabel: CPCAM0 is 17",
+      "file": "src/org/adl/testsuite/util/ComplianceLabel.ts",
+      "from": "static readonly CPCAM0: number = 16;",
+      "to": "static readonly CPCAM0: number = 17;"
+    }
+  ],
+  "equivalent": []
+}
