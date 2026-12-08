@@ -13,6 +13,9 @@
  *
  * Every applet class ADL's pages name that the port has translated is imported here
  * (test/page-host-applets.test.ts): a page's element naming one that is not gets "not ported".
+ *
+ * A page calls an applet through its element as through the plug-in's LiveConnect (D6): the element answers the
+ * class's public methods (web/host/applet-methods.ts), and a call is made by web/host/liveconnect.ts.
  */
 import { JavaApplet, type JavaComponent } from "../../src/java/applet.ts";
 import { classForName, javaClassOf } from "../../src/java/classes.ts";
@@ -28,6 +31,8 @@ import { AppletList } from "../../src/org/adl/testsuite/util/AppletList.ts";
 import "../../src/org/adl/logging/LogManagerInterfaceApplet.ts";
 import "../../src/org/adl/testsuite/rte/sco/SCORTEDriver.ts";
 import { MemoryFileSystem } from "../../test/lib/memory-fs.ts";
+import { APPLET_METHODS } from "./applet-methods.ts";
+import { fromJs, invokeJava } from "./liveconnect.ts";
 
 /** Where the installer put the suite, under the readme's recommended root (page-host.md D8). */
 export const SUITE_HOME = "C:\\ADL\\SCORM_2004_4th_Ed_TS_V1.0_ST";
@@ -177,6 +182,10 @@ class WindowJSObject extends JSObject {
 export interface Jvm {
   /** Makes the applet a page's element names and runs init(); start() follows when it may (D5). */
   createApplet(javaName: string, win: Window): AppletInstance;
+  /** The Java names of the methods an applet's element answers (D6). */
+  methodNames(javaName: string): string[];
+  /** A page's call of an applet's method, with the page's values, as the plug-in made it (D6). */
+  call(applet: AppletInstance, javaName: string, name: string, args: unknown[]): unknown;
   /** Says a page's document is parsed: its applets may start (D5). */
   parsed(win: Window): void;
   /** The applets made so far, by class name and in order, for the checks. */
@@ -272,6 +281,14 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
       applet.init();
       startReady();
       return applet;
+    },
+    methodNames(javaName) {
+      return [...new Set((APPLET_METHODS[javaName] ?? []).map((m) => m.name))];
+    },
+    call(applet, javaName, name, args) {
+      const methods = APPLET_METHODS[javaName];
+      if (methods === undefined) throw new Error(`page host: ${javaName} has no method table (scripts/applet-methods.ts)`);
+      return invokeJava(methods, javaName, applet, name, args.map(fromJs));
     },
     parsed(win) {
       parsedWindows.add(win);

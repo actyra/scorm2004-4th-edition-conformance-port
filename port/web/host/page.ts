@@ -10,13 +10,17 @@
  * as it does without Java.
  *
  * Each applet element (an <object> or <applet> naming a Java class, not inside another one) is bound once: the
- * JVM makes the applet and runs init() (and start() when it may), and the element gets the applet's methods.
- * SPIKE: every method of the translated class is put on the element, and arguments and results pass as they
- * are, with a Java long given as a number; D6's conversions by method descriptor replace this.
+ * JVM makes the applet and runs init() (and start() when it may), and the element gets the class's public
+ * methods by their Java names (D6). A call goes to the JVM, which picks the method and converts the page's
+ * arguments and the result as the plug-in did (web/host/liveconnect.ts). The plug-in also found a method named
+ * in another case ("GETPATH" for getPath) and offered the methods the class inherits from the JDK: an element
+ * answers neither (H9).
  */
 (() => {
   interface PageJvm {
-    createApplet(javaName: string, win: Window): Record<string, unknown>;
+    createApplet(javaName: string, win: Window): object;
+    methodNames(javaName: string): string[];
+    call(applet: object, javaName: string, name: string, args: unknown[]): unknown;
     parsed(win: Window): void;
     leave(win: Window): void;
   }
@@ -78,7 +82,7 @@
     for (let a = el.parentElement; a !== null; a = a.parentElement) if (bound.has(a)) return; // an inner fallback
     if (jvm === undefined) jvm = sessionJvm();
     if (jvm === null) return;
-    let applet: Record<string, unknown>;
+    let applet: object;
     try {
       applet = jvm.createApplet(javaName, window);
     } catch (e) {
@@ -99,19 +103,11 @@
     html.style.setProperty("height", px("height"));
     const attr = el.getAttribute("classid") !== null ? "classid" : el.tagName === "APPLET" ? "code" : null;
     if (attr !== null) hideFallback(`${el.tagName.toLowerCase()}[${attr}="${el.getAttribute(attr)!.replace(/["\\]/g, "\\$&")}"] > *`);
-    const names = new Set<string>();
-    for (let p = Object.getPrototypeOf(applet) as object | null; p !== null && p !== Object.prototype; p = Object.getPrototypeOf(p) as object | null) {
-      for (const n of Object.getOwnPropertyNames(p)) if (n !== "constructor" && !n.startsWith("init$") && !n.startsWith("$")) names.add(n);
-    }
-    for (const n of names) {
-      const f = applet[n];
-      if (typeof f !== "function") continue;
+    const pageJvm = jvm;
+    for (const n of pageJvm.methodNames(javaName)) {
       Object.defineProperty(el, n, {
         configurable: true,
-        value: (...args: unknown[]): unknown => {
-          const r = (f as (...a: unknown[]) => unknown).apply(applet, args);
-          return typeof r === "bigint" ? Number(r) : r;
-        },
+        value: (...args: unknown[]): unknown => pageJvm.call(applet, javaName, n, args),
       });
     }
   }

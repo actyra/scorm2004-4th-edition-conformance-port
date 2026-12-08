@@ -116,14 +116,77 @@ by 0 on every ADL page), with none of its fallback content (H5).
 
 ### D6. LiveConnect conversions follow each method's Java signature. FOR REVIEW
 
-The element's methods are the applet class's public methods. Each converts its JavaScript arguments to
-the Java parameter types of the method's JVM descriptor (ledger `java:<class>#<name><descriptor>`), by the
-Java Plug-in 2 LiveConnect rules, and converts the result back. Overloads are chosen as the plug-in chose
-them: by argument count, then by conversion cost.
+The element's methods are the applet class's public methods, by their Java names: `web/host/applet-methods.ts`,
+generated from ADL's jars by `scripts/applet-methods.ts` (113 methods of the four classes the pages name;
+`test/applet-methods.test.ts` checks it is current and that each ported class has every method). A call goes
+to `web/host/liveconnect.ts`, a translation of the plug-in's own code, plugin.jar of JRE 8u491 decompiled with
+CFR 0.152:
 
-The conversions ADL's pages exercise are few: strings, JavaScript booleans to `boolean`, numbers to `int`,
-and `null`/`undefined`. The equivalence reference is the original running in Edge IE mode with the Java 8
-plug-in (design section 5.4, item 3), recorded once per conversion the pages make.
+- `sun.plugin2.liveconnect.JavaClass`: the method by its name, else by the name in lower case
+  (`NoSuchMethodException: <name> in class: <class>`); among those, the ones with as many parameters as
+  arguments, then the least total conversion cost (`IllegalArgumentException: No method found matching name
+  <first method's name> and arguments [<argument classes>]`).
+- `sun.plugin2.main.client.LiveConnectSupport$PerAppletInfo$DefaultConversionDelegate`: each argument's cost
+  and conversion. It is an applet's one conversion delegate; no ADL class registers another.
+
+The equivalence evidence is the plug-in itself. `oracle/liveconnect-oracle.js` runs the plug-in's `JavaClass`
+and delegate on Java 8 against a probe class, `portoracle.LiveConnectProbe`, with one method per parameter
+shape the page applets have. The golden, `oracle/golden/liveconnect.json`, holds 145 calls in 9 scenarios,
+recorded twice byte for byte. `test/liveconnect.test.ts` replays it on a mirror of the probe, and 36 plants
+are caught.
+
+What the golden shows, for the types ADL's applets have (all of their parameters are `String`, `boolean` or
+`File`):
+
+- **To `String`.** A string is kept as it is, and a Boolean becomes `"true"` or `"false"`. A number becomes
+  `NumberFormat.getNumberInstance().parse(n.toString()).toString()`, as follows:
+  - an integer up to 2^53 becomes its digits, so 85.0 is `"85"`;
+  - -0 becomes `"-0.0"`;
+  - NaN, Infinity and -Infinity become `"NaN"`, `"Infinity"` and `"-Infinity"`.
+
+  A page object becomes the page's `String(value)`, and null stays null.
+- **To `boolean`.** A Boolean is kept as it is. A number is false for 0, -0 and NaN. A string is false only
+  when empty, so `"false"` is **true**: `ContentPackageInstructions.htm`'s End Test button passes `'true'`,
+  which comes through, and the same path would make `'false'` true. null and page objects fit no `boolean`
+  parameter: "No method found".
+- **To `File`.** Only null fits. The one `File` parameter is `ContentPackageDriver.deleteDir`, which no page
+  calls.
+- **Results.** A String comes back as a string or null, a boolean as a boolean, and void as `undefined`.
+
+Refused rather than guessed (an error naming `web/host/liveconnect.ts`):
+
+- Every other parameter or result type. In the table that is two array results no page calls:
+  `LMSTestApplet.getPackageArray` and `SCORTEDriver.getParameterInfo`.
+- A number whose text needs Java 8's `Double.toString`: one that is not an integer, or one beyond 2^53.
+  Java 8's digits are not always the shortest; the golden shows 2e23 as `"1.9999999999999998E23"` and 2^62 as
+  `"4611686018427387900"`.
+- Two methods at the same least cost. The plug-in's message lists them in reflection's order, which was not
+  recorded, and no page applet has two methods of one name (the generator fails on two names that differ only
+  in case).
+
+The number text reads the default locale: under de_DE, "85.5" would come back as "855". The host's machine is
+en_US, as the oracle pins it.
+
+**Open: the browser's side.** Which Java value the browser hands over for each JavaScript value is not in the
+plug-in's Java code. `fromJs` assumes the following: a string becomes a String; a boolean a Boolean; an
+integer in int's range other than -0 an Integer, any other number a Double; null and undefined become null;
+an object or function becomes a page object. These cases remain to be recorded:
+
+1. `undefined` into a `String` parameter. `API_13.js` passes it when a SCO calls `Initialize()` with no
+   argument; the assumption is null.
+2. `undefined` into a `boolean` parameter; the assumption is null, which fits no method.
+3. -0 into a `String` parameter; the assumption is a Double, giving `"-0.0"`.
+4. Whether an integer arrives as an Integer or a Double. This shows only in a "No method found" message's
+   class names.
+5. A JavaScript object or array into a `String` parameter; the assumption is `String(value)`.
+6. What the page sees of a Java exception: the plug-in's own (no method, wrong count) and one the method
+   throws. The assumption is an `Error` with `Throwable.toString()`'s text; the port's own exception passes
+   as it is.
+
+The reference for these is the original in Edge IE mode with the Java 8 plug-in (design section 5.4,
+item 3). The plug-in is installed on the recording machine (JRE 8u491's `jp2iexp.dll` is registered for IE),
+so no installer is needed. It does need Edge's IE mode and Java's exception site list set up, which waits
+for the owner's OK (HANDOFF.md).
 
 ### D7. JSObject is the real page.
 
@@ -219,8 +282,9 @@ box cannot give: H8, open.
    (`test/page-host-jvm.test.ts`), where the order is forced: without the `logInterface` wait the driver's
    `start()` spins forever (the test is killed); without the parse wait both tests fail.
 
-   Not yet the full host: arguments and results pass unconverted (D6), with a Java `long` given as a
-   number; the disk is in memory only, with the suite's home as the working directory. The spike's log
+   Not yet the full host: the disk is in memory only, with the suite's home as the working directory.
+   Arguments and results passed unconverted until #70, which put D6's conversions in; with the element's
+   methods withheld, the check fails (`api.getAppletInfo is not a function`, checked by hand in #70). The spike's log
    applet stand-in, which answered empty strings, was replaced by the port's LogManagerInterfaceApplet in
    #68, and the check now also asserts the log's titles and a save reaching the browser as a download.
 2. **End to end, SCO test**: a scripted tester runs a test SCO through the live site, and every log line
@@ -254,3 +318,4 @@ box cannot give: H8, open.
 | H6 | A Swing message box is a box the host draws over the JVM's page, and the applet carries on without waiting for OK (D10) | The JRE's window has no browser equivalent, and the port's thread cannot block in a page |
 | H7 | `System.exit` stops and destroys the JVM's applets and refuses any later one; the pages stay open | The plug-in's JVM ended with the browser's Java; a page cannot end its own browser |
 | H8 | OPEN (2026-12-08): a Swing confirm dialog (`JOptionPane.showConfirmDialog`, LMSTestCaseInterface.askAboutSequencingStuff) needs the person's answer before the call returns. H6's box returns at once, which is right only for a method that returns nothing; `window.confirm()` blocks but is ruled out for code Actyra writes. The page host installs no confirm dialog yet, so the call is refused. Candidates, to decide when LMSTestApplet is ported: run the JVM's calls off the page's thread and block it on the answer (a worker waiting with Atomics.wait, which needs cross-origin isolation; the service worker could add the COOP and COEP headers GitHub Pages does not send), or make the calls that can reach a dialog resumable | The JRE's modal box blocks the applet's thread; a page's script cannot block for a person without `alert`-family dialogs |
+| H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
