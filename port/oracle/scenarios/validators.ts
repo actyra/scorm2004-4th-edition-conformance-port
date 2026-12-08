@@ -10,6 +10,7 @@
  */
 import type { Scenario, Step } from "./messages.ts";
 import { URI_EDGES, URI_NON_ASCII, URI_PAIRS } from "../uri-cases.ts";
+import { INTERACTION_SCENARIOS } from "./interaction.ts";
 
 /**
  * URIValidator.validate inputs: the URI edge corpus (oracle/uri-cases.ts), blanks, the non-ASCII edges in
@@ -365,6 +366,7 @@ export const scenarios: Scenario[] = [
       ),
     ],
   },
+  ...INTERACTION_SCENARIOS,
 ];
 
 if (process.argv[1]?.endsWith("validators.ts")) process.stdout.write(JSON.stringify(scenarios) + "\n");

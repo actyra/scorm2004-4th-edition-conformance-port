@@ -10,7 +10,8 @@ import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
-import { JavaVector, asJava, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
+import { JavaVector, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
@@ -53,6 +54,7 @@ function vectorOps(ops: [string, ...(string | number)[]][]): Result[] {
         case "lastElement": r = v.lastElement(); break;
         case "indexOf": r = v.indexOf(a); break;
         case "contains": r = v.contains(a); break;
+        case "size": r = v.size(); break;
         default: throw new Error("bad op " + op);
       }
       return { ret: r };
@@ -105,6 +107,33 @@ function run(c: JdkCase): unknown {
     case "floor": return doubleBits(Math.floor(fromBits(c.x)));
     case "round": return javaRound(fromBits(c.x)).toString();
     case "vector": return vectorOps(c.ops);
+    case "linkedList": {
+      const ll = new JavaLinkedList<string>();
+      return c.ops.map(([op, a]) => {
+        try {
+          let r: unknown;
+          switch (op) {
+            case "add": r = ll.add(a as string); break;
+            case "removeFirst": r = ll.removeFirst(); break;
+            case "size": r = ll.size(); break;
+            default: throw new Error("bad op " + op);
+          }
+          return { ret: r };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { thr: j.toString() };
+        }
+      });
+    }
+    case "hashSet": {
+      const sa = new JavaHashSet();
+      const sb = new JavaHashSet();
+      const addsA = c.a.map((x) => sa.add(x));
+      const addsB = c.b.map((x) => sb.add(x));
+      return { addsA, addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals("x") };
+    }
+    case "lastIndexOf": return deref(c.s).lastIndexOf(deref(c.t));
     case "caseTable": return caseTable(c.which);
     case "toLowerCase": return units(javaToLowerCase(c.s));
     case "toUpperCase": return units(javaToUpperCase(c.s));

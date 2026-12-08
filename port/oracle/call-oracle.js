@@ -9,6 +9,11 @@
  *   { static: "<class>", method: "getString", desc: "(Ljava/lang/String;)Ljava/lang/String;", args: [...], as? }
  *   { call: "x", method: "validate", desc: "(Ljava/lang/String;)I", args: [...], as? }
  *   { get: "x" | "<class>", field: "mValue" }   read a field (declared on the class or a superclass)
+ *   { set: "x" | "<class>", field: "mValue", value: ... }   assign a field, as ADL code assigns public
+ *        fields directly (DMDelimiter.mValue); recorded as ret null
+ *   { vector: [...], as: "v" }   a new java.util.Vector holding the given values (strings, booleans,
+ *        null, refs; a number has no parameter type to box it by, and is refused); recorded as {"vector": size}, since its toString would print
+ *        the identity hashes of its elements
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, and {"ref": "x"} for an object saved by an earlier step.
@@ -114,6 +119,8 @@ function typeDescriptor(c) {
 /** The declared type of what a step yields: the return descriptor, the field's type, or an object. */
 function stepDescriptor(s, refs) {
   if (s.new !== undefined) return "L" + s.new.replace(/\./g, "/") + ";";
+  if (s.set !== undefined) return "V";
+  if (s.vector !== undefined) return "Ljava/util/Vector;";
   if (s.get !== undefined) {
     var holder = refs[s.get];
     return typeDescriptor((holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field)).getType());
@@ -183,6 +190,23 @@ function step(s, refs) {
     var f = holder !== undefined ? findField(holder.getClass(), s.field) : findField(H.cls(s.get), s.field);
     return f.get(holder !== undefined ? holder : null);
   }
+  if (s.set !== undefined) {
+    var target0 = refs[s.set];
+    var f0 = target0 !== undefined ? findField(target0.getClass(), s.field) : findField(H.cls(s.set), s.field);
+    var box0 = Box.newArgs(1);
+    put(box0, 0, s.value, f0.getType(), refs);
+    Box.fieldSet(f0, target0 !== undefined ? target0 : null, box0, 0);
+    return null;
+  }
+  if (s.vector !== undefined) {
+    var vec = new (Java.type("java.util.Vector"))();
+    var box1 = Box.newArgs(1);
+    for (var q = 0; q < s.vector.length; q++) {
+      put(box1, 0, s.vector[q], java.lang.Object.class, refs);
+      Box.vectorAdd(vec, box1, 0);
+    }
+    return vec;
+  }
   var target = s.call !== undefined ? refs[s.call] : null;
   var c = s.static !== undefined ? H.cls(s.static) : target.getClass();
   var m = null;
@@ -215,7 +239,7 @@ for (var i = 0; i < scenarios.length; i++) {
       var desc = stepDescriptor(s, refs);
       var v = step(s, refs);
       if (s.as !== undefined) refs[s.as] = v;
-      rec.ret = retTyped(v, desc);
+      rec.ret = s.vector !== undefined ? { vector: v.size() } : retTyped(v, desc);
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;

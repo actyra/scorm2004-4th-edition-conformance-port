@@ -18,6 +18,9 @@ export interface Step {
   static?: string;
   call?: string;
   get?: string;
+  set?: string;
+  value?: unknown;
+  vector?: unknown[];
   field?: string;
   method?: string;
   desc?: string;

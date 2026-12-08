@@ -16,6 +16,8 @@ var JLong = Java.type("java.lang.Long");
 var JDouble = Java.type("java.lang.Double");
 var Hashtable = Java.type("java.util.Hashtable");
 var Vector = Java.type("java.util.Vector");
+var LinkedList = Java.type("java.util.LinkedList");
+var HashSet = Java.type("java.util.HashSet");
 var Properties = Java.type("java.util.Properties");
 var Pattern = Java.type("java.util.regex.Pattern");
 var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
@@ -74,7 +76,7 @@ var M = {
   replaceFirst: m("replaceFirst", [STR, STR]), substring1: m("substring", [INT]), substring2: m("substring", [INT, INT]),
   charAt: m("charAt", [INT]), trim: m("trim", []),
   toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
-  getBytes: m("getBytes", [STR]),
+  getBytes: m("getBytes", [STR]), lastIndexOf: m("lastIndexOf", [STR]),
 };
 var Character = Java.type("java.lang.Character");
 
@@ -243,6 +245,34 @@ function run(c) {
     case "compareDouble": return JDouble.compare(JDouble.longBitsToDouble(JLong.parseLong(c.a)), JDouble.longBitsToDouble(JLong.parseLong(c.b)));
     case "floor": return String(JDouble.doubleToRawLongBits(java.lang.Math.floor(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
     case "round": return String(java.lang.Long.toString(java.lang.Math.round(JDouble.longBitsToDouble(JLong.parseLong(c.x)))));
+    case "linkedList": {
+      var ll = new LinkedList();
+      var llog = [];
+      c.ops.forEach(function (op) {
+        try {
+          var r;
+          switch (op[0]) {
+            case "add": r = ll.add(new JString(op[1])); break;
+            case "removeFirst": r = ll.removeFirst(); break;
+            case "size": r = ll.size(); break;
+            default: throw new Error("bad linkedList op " + op[0]);
+          }
+          llog.push({ ret: js(r) });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          llog.push({ thr: String(e.toString()) });
+        }
+      });
+      return llog;
+    }
+    case "hashSet": {
+      var sa = new HashSet();
+      var sb = new HashSet();
+      var addsA = c.a.map(function (x) { return sa.add(x === null ? null : new JString(x)); });
+      var addsB = c.b.map(function (x) { return sb.add(x === null ? null : new JString(x)); });
+      return { addsA: addsA, addsB: addsB, ab: sa.equals(sb), ba: sb.equals(sa), self: sa.equals(sa), other: sa.equals(new JString("x")) };
+    }
+    case "lastIndexOf": return call(M.lastIndexOf, recv(c.s), str(c.t));
     case "vector": {
       var v = new Vector();
       var log = [];
@@ -262,6 +292,7 @@ function run(c) {
             case "lastElement": r = v.lastElement(); break;
             case "indexOf": r = v.indexOf(new JString(op[1])); break;
             case "contains": r = v.contains(new JString(op[1])); break;
+            case "size": r = v.size(); break;
             default: throw new Error("bad vector op " + op[0]);
           }
           log.push({ ret: js(r) });

@@ -10,7 +10,7 @@
  * oracle's JVM, and records the same channels: ret / thr, System.out, java.util.logging records.
  */
 import { readFileSync } from "node:fs";
-import { asJava, setJavaProfile } from "../../src/java/runtime.ts";
+import { JavaVector, asJava, setJavaProfile } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemOut } from "../../src/java/system.ts";
 import { Logger } from "../../src/java/logging.ts";
@@ -25,6 +25,9 @@ export interface Step {
   static?: string;
   call?: string;
   get?: string;
+  set?: string;
+  value?: unknown;
+  vector?: unknown[];
   field?: string;
   method?: string;
   desc?: string;
@@ -131,9 +134,16 @@ export function replay(scenario: Scenario): StepRecord[] {
           const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : "new$"];
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
-        } else if (s.get !== undefined) {
-          const holder = (refs[s.get] ?? cls(s.get)) as Record<string, unknown>;
-          const javaClass = s.get in refs ? javaClassOf(holder)! : s.get;
+        } else if (s.vector !== undefined) {
+          // A java.util.Vector holding the given values; recorded by its size, as the oracle does.
+          const vec = JavaVector.new$();
+          for (const x of s.vector) vec.add(arg(x));
+          if (s.as !== undefined) refs[s.as] = vec;
+          return { ret: { vector: vec.size() } };
+        } else if (s.get !== undefined || s.set !== undefined) {
+          const name0 = (s.get ?? s.set)!;
+          const holder = (refs[name0] ?? cls(name0)) as Record<string, unknown>;
+          const javaClass = name0 in refs ? javaClassOf(holder)! : name0;
           // Java finds a field in the class or the nearest superclass declaring it.
           let owner: { id: string; key: string } | null = null;
           for (let name: string | null | undefined = javaClass; name && owner === null; ) {
@@ -143,8 +153,15 @@ export function replay(scenario: Scenario): StepRecord[] {
             name = unit?.superName;
           }
           if (owner === null) throw new Error(`replay: no field ${s.field} on ${javaClass} or its superclasses`);
-          retDesc = owner.key.slice(owner.key.indexOf(":") + 1);
-          v = holder[tsName(owner.id, owner.key)];
+          if (s.set !== undefined) {
+            // An assignment, as ADL code assigns public fields directly; recorded as ret null.
+            holder[tsName(owner.id, owner.key)] = arg(s.value);
+            retDesc = "V";
+            v = null;
+          } else {
+            retDesc = owner.key.slice(owner.key.indexOf(":") + 1);
+            v = holder[tsName(owner.id, owner.key)];
+          }
         } else if (s.call !== undefined) {
           const target = refs[s.call] as Record<string, unknown>;
           if (target === null) throw new TypeError("Cannot read properties of null (replay receiver)");

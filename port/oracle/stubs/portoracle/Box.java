@@ -57,4 +57,15 @@ public final class Box {
     public static void arraySet(Object array, int k, Object[] src, int si) {
         java.lang.reflect.Array.set(array, k, src[si]);
     }
+
+    /** v.add(src[si]), for the "vector" step, so a box reaches the Vector unchanged. */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static void vectorAdd(java.util.Vector v, Object[] src, int si) {
+        v.add(src[si]);
+    }
+
+    /** f.set(holder, src[si]), for the "set" step (an ADL field assigned directly, as ADL code does). */
+    public static void fieldSet(java.lang.reflect.Field f, Object holder, Object[] src, int si) throws IllegalAccessException {
+        f.set(holder, src[si]);
+    }
 }

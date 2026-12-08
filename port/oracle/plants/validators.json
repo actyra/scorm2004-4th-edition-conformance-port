@@ -293,6 +293,192 @@
       "file": "src/org/adl/datamodels/datatypes/URIValidator.ts",
       "from": "bl = uRI.equals(uRI2);",
       "to": "bl = string === string2;"
+    },
+    {
+      "name": "InteractionValidator.compare case 5: the original's stringArray[i] in the j loop 'fixed' to [j]",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "              n = at(stringArray, i).indexOf(\"[.]\");\n              const string9 = javaSubstring(at(stringArray, i), 0, n);\n              const string10 = javaSubstring(at(stringArray, i), n + 3, at(stringArray, i).length);",
+      "to": "              n = at(stringArray, j).indexOf(\"[.]\");\n              const string9 = javaSubstring(at(stringArray, j), 0, n);\n              const string10 = javaSubstring(at(stringArray, j), n + 3, at(stringArray, j).length);"
+    },
+    {
+      "name": "InteractionValidator.compare case 8: the NullPointerException when a pattern has no [:] guarded away",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "if (javaTrim(deref(string11)).length > 0 || javaTrim(deref(string13)).length > 0) {",
+      "to": "if (javaTrim(string11 ?? \"\").length > 0 || javaTrim(string13 ?? \"\").length > 0) {"
+    },
+    {
+      "name": "InteractionValidator.compare case 1: set equality reduced to equal sizes",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "bl = hashSet.equals(hashSet2);",
+      "to": "bl = hashSet.size() === hashSet2.size();"
+    },
+    {
+      "name": "InteractionValidator.compare case 2: case-insensitive default made case-sensitive (in order)",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "                bl = javaEqualsIgnoreCase(string4, object);\n                continue;",
+      "to": "                bl = string4 === object;\n                continue;"
+    },
+    {
+      "name": "InteractionValidator.compare case 2: a set order_matters value left order mattering",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "                if (delimiter.mValue === null) continue;\n                bl4 = false;",
+      "to": "                if (delimiter.mValue === null) continue;\n                bl4 = true;"
+    },
+    {
+      "name": "InteractionValidator.compare case 2: the language tags not compared",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "              bl = langStringValidator.compare$SSO(string5, string6, null);\n              if (bl) {\n                if (bl3) {",
+      "to": "              bl = true;\n              if (bl) {\n                if (bl3) {"
+    },
+    {
+      "name": "InteractionValidator.compare case 3: case_matters looked up under another name",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "if (!(deref(deref(dMDelimiter.mDescription).mName) === \"case_matters\") || dMDelimiter.mValue === null) continue;\n            bl6 = true;",
+      "to": "if (!(deref(deref(dMDelimiter.mDescription).mName) === \"case-matters\") || dMDelimiter.mValue === null) continue;\n            bl6 = true;"
+    },
+    {
+      "name": "InteractionValidator.compare case 6: unordered match reuses an already matched item",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "                const bl9 = vector4.elementAt(j);\n                if (!bl9) {",
+      "to": "                const bl9 = vector4.elementAt(j) && false;\n                if (!bl9) {"
+    },
+    {
+      "name": "InteractionValidator.validate case 1: trailing [,] tested on the untrimmed value",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "        const string4 = javaTrim(string);",
+      "to": "        const string4 = string;"
+    },
+    {
+      "name": "InteractionValidator.validate case 5: trailing [,] tested on the untrimmed value",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "if ((n2 = (string7 = javaTrim(string)).lastIndexOf(\"[,]\")) !== -1 && n2 === string7.length - 3) {",
+      "to": "if ((n2 = (string7 = string).lastIndexOf(\"[,]\")) !== -1 && n2 === string7.length - 3) {"
+    },
+    {
+      "name": "InteractionValidator.validate case 6: trailing [,] tested on the untrimmed value",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "        const string10 = javaTrim(string);",
+      "to": "        const string10 = string;"
+    },
+    {
+      "name": "InteractionValidator.validate case 1: more-than-36 warning at 36",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "        if (stringArray.length > 36) {\n          string3 = Messages.getString$SS(\"InteractionValidator.0\", this.mElement);",
+      "to": "        if (stringArray.length > 35) {\n          string3 = Messages.getString$SS(\"InteractionValidator.0\", this.mElement);"
+    },
+    {
+      "name": "InteractionValidator.validate case 4: warning logged as INFO (type 0) not WARNING",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "Messages.getString$SS(\"InteractionValidator.48\", this.mElement);\n          DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(1, string3));",
+      "to": "Messages.getString$SS(\"InteractionValidator.48\", this.mElement);\n          DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(0, string3));"
+    },
+    {
+      "name": "InteractionValidator.validate case 5: source and target message ids swapped",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "Messages.getString$SSI(\"InteractionValidator.53\", this.mElement, i);",
+      "to": "Messages.getString$SSI(\"InteractionValidator.55\", this.mElement, i);"
+    },
+    {
+      "name": "InteractionValidator.validate case 5: allowEmpty read the wrong way round",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "        if (!this.mAllowEmpty$$InteractionValidator) {\n          if (javaTrim(string).length === 0) {",
+      "to": "        if (this.mAllowEmpty$$InteractionValidator) {\n          if (javaTrim(string).length === 0) {"
+    },
+    {
+      "name": "InteractionValidator.validate case 6: empty-step test with || for &&",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "if (string11.length === 0 && string12.length === 0) {",
+      "to": "if (string11.length === 0 || string12.length === 0) {"
+    },
+    {
+      "name": "InteractionValidator.validate case 6: a range lo == hi rejected (> made >=)",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "              if (d === null || d2 === null || !(d > d2)) continue;",
+      "to": "              if (d === null || d2 === null || !(d >= d2)) continue;"
+    },
+    {
+      "name": "InteractionValidator.validate case 6: JS Number() in place of new Double(String)",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "                d = parseJavaDouble(string13); // new Double(string13)",
+      "to": "                d = Number(string13); if (Number.isNaN(d)) parseJavaDouble(\"x\");"
+    },
+    {
+      "name": "InteractionValidator.validate case 7: trailing [,] tested with endsWith (loses the two-character case)",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "if (string.lastIndexOf(\"[,]\") === string.length - 3) {",
+      "to": "if (string.endsWith(\"[,]\")) {"
+    },
+    {
+      "name": "InteractionValidator.validate case 8: range branch keyed on the learner_response element",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "        if (deref(this.mElement) === \"cmi.interactions.n.correct_responses.n.pattern\") {\n          n2 = string.indexOf(\"[:]\");",
+      "to": "        if (deref(this.mElement) === \"cmi.interactions.n.learner_response\") {\n          n2 = string.indexOf(\"[:]\");"
+    },
+    {
+      "name": "InteractionValidator.validate: an unknown type accepted (default 9001 made 0)",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "      default: {\n        n = 9001;",
+      "to": "      default: {\n        n = 0;"
+    },
+    {
+      "name": "InteractionValidator.validate: null accepted",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "    if (string === null) {\n      return 9001;",
+      "to": "    if (string === null) {\n      return 0;"
+    },
+    {
+      "name": "InteractionValidator.trunc: always truncates as a choice",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "return InteractionTrunc.trunc(string, this.mInteractionType);",
+      "to": "return InteractionTrunc.trunc(string, 1);"
+    },
+    {
+      "name": "InteractionValidator(int, boolean, String): the boolean ignored",
+      "file": "src/org/adl/datamodels/datatypes/InteractionValidator.ts",
+      "from": "    this.mInteractionType = n;\n    this.mAllowEmpty$$InteractionValidator = bl;",
+      "to": "    this.mInteractionType = n;"
+    },
+    {
+      "name": "LogMessage.toString: PASSED and FAILED swapped",
+      "file": "src/org/adl/util/LogMessage.ts",
+      "from": "this.mMessageType === 2 ? \"PASSED\" : this.mMessageType === 3 ? \"FAILED\"",
+      "to": "this.mMessageType === 2 ? \"FAILED\" : this.mMessageType === 3 ? \"PASSED\""
+    },
+    {
+      "name": "LogMessage(int, String, String): the test id not stored",
+      "file": "src/org/adl/util/LogMessage.ts",
+      "from": "    this.mTestID = string2;\n",
+      "to": ""
+    },
+    {
+      "name": "LogMessage(int, String): field initializer mTestID = \"\" dropped",
+      "file": "src/org/adl/util/LogMessage.ts",
+      "from": "  private init$IS(n: number, string: string | null): void {\n    // super(): java.lang.Object\n    this.mMessageText = \"\";\n    this.mTestID = \"\";\n",
+      "to": "  private init$IS(n: number, string: string | null): void {\n    // super(): java.lang.Object\n    this.mMessageText = \"\";\n"
+    },
+    {
+      "name": "JavaLinkedList.removeFirst takes the last element (a LIFO log)",
+      "file": "src/java/collections.ts",
+      "from": "return this.items.shift() as T;",
+      "to": "return this.items.pop() as T;"
+    },
+    {
+      "name": "JavaHashSet.add reports a duplicate as added",
+      "file": "src/java/collections.ts",
+      "from": "    if (this.items.has(v)) return false;\n",
+      "to": ""
+    },
+    {
+      "name": "DMDelimiter.getDotNotation: the default printed when not asked for",
+      "file": "src/org/adl/datamodels/DMDelimiter.ts",
+      "from": "} else if (bl) {",
+      "to": "} else if (!bl) {"
+    },
+    {
+      "name": "DMDelimiterDescriptor(String, String, DMTypeValidator): field initializer mValueSPM = -1 dropped",
+      "file": "src/org/adl/datamodels/DMDelimiterDescriptor.ts",
+      "from": "  private init$SSO(string: string | null, string2: string | null, dMTypeValidator: DMTypeValidator | null): void {\n    // super(): java.lang.Object\n    this.mName = null;\n    this.mDefault = null;\n    this.mValueSPM = -1;\n",
+      "to": "  private init$SSO(string: string | null, string2: string | null, dMTypeValidator: DMTypeValidator | null): void {\n    // super(): java.lang.Object\n    this.mName = null;\n    this.mDefault = null;\n"
     }
   ],
   "equivalent": [
@@ -331,6 +517,10 @@
     {
       "name": "InteractionTrunc.trunc case 3: length > 4000 as length >= 4000",
       "reason": "At exactly 4000 characters the mutant takes substring(0, 4000), which is the whole string: equal text, and the identity difference is never observed (translation-conventions.md 4, Reference identity: no ADL code compares trunc results by reference)."
+    },
+    {
+      "name": "InteractionValidator.validate case 5: second [.] searched from n2 + 3 instead of the original's n2 + 2",
+      "reason": "A \"[.]\" found from n2 + 2 must start at n2 + 2 or later; one starting exactly at n2 + 2 would need the character there to be '[', but it is the ']' that closes the first \"[.]\" at n2. So both searches find the same match or none. Planted and run once (port/.tools, 2026-12-04): survives the replay."
     }
   ]
 }
