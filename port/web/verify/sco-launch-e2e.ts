@@ -21,6 +21,10 @@
  *     And a disk URL for a file not on the disk is a 404.
  *  5. In a new session, Begin Test clicked without a user gesture: the popup blocker stops SCOWrapper.htm, so
  *     the check above is not passing only because popups were allowed.
+ *  6. (D11, H3, run in the first session before 5) The end of the test: Complete Test, and the log's link to
+ *     the detailed log, a file:/// URL, clicked with real mouse events, opens the log's disk URL as the log
+ *     view's HTML; the log's HTML keeps the link; a file:/// link to a missing file opens a 404, and an
+ *     ordinary link is left to the browser (endOfTest).
  *
  *   node --experimental-strip-types --no-warnings web/verify/sco-launch-e2e.ts
  */
@@ -63,6 +67,8 @@ interface TabState {
   dialogs: string[];
 }
 const tabsByTarget = new Map<string, TabState>();
+/** Every window a tab of this check opened, in order: its CDP session, and the label of the tab. */
+const openedWindows: { sessionId: string; label: string }[] = [];
 chrome.on("Target.attachedToTarget", (p, s) => {
   if (s !== undefined) return;
   const child = p.sessionId as string;
@@ -71,6 +77,7 @@ chrome.on("Target.attachedToTarget", (p, s) => {
   if (owner !== undefined) {
     owner.sessions.add(child);
     tabsByTarget.set(info.targetId, owner);
+    openedWindows.push({ sessionId: child, label: owner.label });
     step(`${owner.label}: a window opened (${info.url})`);
   }
   void (owner === undefined ? Promise.resolve({}) : chrome.send("Page.enable", {}, child))
@@ -160,6 +167,139 @@ async function readyToBegin(label: string): Promise<Tab | null> {
   return tab;
 }
 
+/** Log.htm's window: the frame of the tab whose document has the log's #logText. */
+const LOG_WIN = `(() => { const find = (w) => { try { if (w.document.getElementById("logText")) return w; } catch (e) {} for (let i = 0; i < w.frames.length; i++) { const r = find(w.frames[i]); if (r) return r; } return null; }; return find(top); })()`;
+
+/** Evaluates an expression in a window this check's tab opened. */
+async function inWindow(sessionId: string, expr: string): Promise<unknown> {
+  const limit = new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`no answer in 10 s in an opened window to ${expr.slice(0, 80)}`)), 10000).unref());
+  const r = (await Promise.race([chrome.send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }, sessionId), limit])) as { result: { value?: unknown }; exceptionDetails?: { text: string } };
+  if (r.exceptionDetails) throw new Error(`${expr}: ${r.exceptionDetails.text}`);
+  return r.result.value;
+}
+
+/**
+ * Clicks the element an expression finds in Log.htm's window as a person does: a real mouse press and release at
+ * its middle, in the tab's coordinates (a user gesture, which the popup blocker asks of a new window). Then
+ * waits for a window to open, and answers its session, or null when none opens.
+ */
+async function clickInLog(tab: Tab, elementExpr: string, what: string): Promise<string | null> {
+  const at = (await tab.evaluate(`(() => { const lw = ${LOG_WIN}; const el = (${elementExpr})(lw); el.scrollIntoView({ block: "center" }); const r = el.getBoundingClientRect(); let x = r.left + r.width / 2, y = r.top + r.height / 2; for (let w = lw; w !== w.top; w = w.parent) { const f = w.frameElement.getBoundingClientRect(); x += f.left + w.frameElement.clientLeft; y += f.top + w.frameElement.clientTop; } return { x, y }; })()`)) as { x: number; y: number };
+  const before = openedWindows.length;
+  for (const type of ["mouseMoved", "mousePressed", "mouseReleased"]) await tab.send("Input.dispatchMouseEvent", { type, x: at.x, y: at.y, button: "left", clickCount: 1 });
+  for (let t = 0; t < 10000; t += 250) {
+    if (openedWindows.length > before) return openedWindows[before].sessionId;
+    await sleep(250);
+  }
+  notes.push(`no window opened for ${what}`);
+  return null;
+}
+
+/** Waits for a window's page to finish loading, and answers its URL, content type, text, and image states. */
+async function windowPage(sessionId: string): Promise<{ href: string; type: string; text: string; status: number; imgs: string[] } | null> {
+  let last = "";
+  for (const end = Date.now() + 15000; Date.now() < end; ) {
+    try {
+      const ready = (await inWindow(sessionId, `location.href !== "about:blank" && document.readyState === "complete"`)) as boolean;
+      if (ready) {
+        return (await inWindow(
+          sessionId,
+          `Promise.all([...document.images].map((im) => im.complete ? im : new Promise((r) => { im.onload = im.onerror = () => r(im); }))).then((ims) => ({ href: location.href, type: document.contentType, text: document.body ? document.body.innerText : "", status: performance.getEntriesByType("navigation")[0]?.responseStatus ?? 0, imgs: ims.map((im) => im.getAttribute("src") + " " + im.naturalWidth) }))`,
+        )) as { href: string; type: string; text: string; status: number; imgs: string[] };
+      }
+    } catch (e) {
+      // the window is between documents
+      last = String(e);
+    }
+    await sleep(250);
+  }
+  step(`a window's page did not load: ${last}`);
+  return null;
+}
+
+/** The disk URL the page host opens for a file: link's href: the drive path read as written, "/" as "\". */
+function diskUrlOf(href: string): string {
+  const names = href.slice("file:///".length).split("/");
+  return origin + BASE + ["disk", names[0].slice(0, 1).toUpperCase(), ...names.slice(1).filter((n) => n !== "").map(encodeURIComponent)].join("/");
+}
+
+/**
+ * 6 (D11, H13): the end of the test. Complete Test runs ADL's endTest, the port's driver writes the logs, and
+ * Log.htm shows HTMLMessageFormatter's link to the detailed log, a file:/// URL. Clicked as a person clicks, it
+ * opens a window at the log's disk URL, served by the log view: HTML, not the browser's XSLT banner, with this
+ * run's product name and its icons. The log's HTML, which saveLog writes, still holds the file:/// link. A
+ * file:/// link to a file not on the disk opens its disk URL, a 404; an ordinary link opens as it is.
+ */
+async function endOfTest(tab: Tab, label: string): Promise<void> {
+  step(`${label}: Complete Test`);
+  await tab.evaluate(`${instr}.document.getElementById("end").click()`, true);
+  if (!(await tab.waitFor("the log's link to the detailed log", `${LOG_WIN}.document.querySelector('#logText a[href^="file:///"]') !== null`))) return;
+  await sleep(1000);
+  const links = (await tab.evaluate(`[...${LOG_WIN}.document.querySelectorAll('#logText a[href^="file:///"]')].map((a) => ({ href: a.getAttribute("href"), target: a.getAttribute("target"), text: a.textContent }))`)) as { href: string; target: string; text: string }[];
+  notes.push(`${label}: the log's file: links: ${JSON.stringify(links)}`);
+  const detailed = links.find((l) => /_DetailedLog\.xml$/.test(l.href));
+  if (detailed === undefined) {
+    problems.push(`${label}: no link to a detailed log in the log`);
+    return;
+  }
+  if (!detailed.href.startsWith("file:///C:/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/TestSuite/Logs/SCO/")) problems.push(`${label}: the detailed log's link is ${detailed.href}`);
+  if (detailed.target !== "_blank") problems.push(`${label}: the detailed log's link has target ${detailed.target}`);
+
+  step(`${label}: clicking the log's link to the detailed log`);
+  const win = await clickInLog(tab, `(lw) => [...lw.document.querySelectorAll('#logText a[href^="file:///"]')].find((a) => /_DetailedLog\\.xml$/.test(a.getAttribute("href")))`, "the detailed log's link");
+  if (win === null) {
+    problems.push(`${label}: clicking the log's link to the detailed log opened no window`);
+  } else {
+    const page = await windowPage(win);
+    const want = diskUrlOf(detailed.href);
+    if (page === null) problems.push(`${label}: the detailed log's window did not load`);
+    else {
+      if (page.href !== want) problems.push(`${label}: the link opened ${page.href}, not ${want}`);
+      if (page.type !== "text/html") problems.push(`${label}: the detailed log opened as ${page.type}, not text/html`);
+      if (/cannot be formatted|does not support/.test(page.text)) problems.push(`${label}: the detailed log shows the browser's XSLT banner`);
+      if (!page.text.includes("Check product")) problems.push(`${label}: the detailed log does not name this run's product`);
+      const broken = page.imgs.filter((s) => / 0$/.test(s));
+      if (page.imgs.length === 0 || broken.length > 0) problems.push(`${label}: the detailed log's icons: ${page.imgs.length} shown, not loaded: ${broken.join(", ")}`);
+      notes.push(`${label}: the log's link opened ${page.href} as ${page.type}, ${page.imgs.length} icons loaded`);
+    }
+  }
+  const kept = (await tab.evaluate(`${LOG_WIN}.document.getElementById("logText").innerHTML.includes(${JSON.stringify(`href="${detailed.href}"`)})`)) as boolean;
+  if (!kept) problems.push(`${label}: the log's HTML (what saveLog writes) no longer holds the file:/// link`);
+
+  // The routes that must not change, each with a link put in Log.htm's page outside the log and taken away
+  // after. A file: link to a file not on the disk opens its disk URL, which answers 404.
+  const putLink = (href: string): Promise<unknown> =>
+    tab.evaluate(`(() => { const d = ${LOG_WIN}.document; const a = d.createElement("a"); a.id = "__checkLink"; a.href = ${JSON.stringify(href)}; a.target = "_blank"; a.textContent = "check link"; d.body.appendChild(a); })()`);
+  const takeLink = (): Promise<unknown> => tab.evaluate(`${LOG_WIN}.document.getElementById("__checkLink").remove()`);
+  {
+    const what = "a file: link to a file not on the disk";
+    const want = diskUrlOf("file:///C:/ADL/not there #1 100%.xml");
+    step(`${label}: clicking ${what}`);
+    await putLink("file:///C:/ADL/not there #1 100%.xml");
+    const w = await clickInLog(tab, `(lw) => lw.document.getElementById("__checkLink")`, what);
+    await takeLink();
+    const page = w === null ? null : await windowPage(w);
+    if (page === null) problems.push(`${label}: ${what} opened no page`);
+    else if (page.href !== want || page.status !== 404) problems.push(`${label}: ${what} opened ${page.href} (${page.status}), not ${want} (404)`);
+    else notes.push(`${label}: ${what} opened ${page.href} (${page.status})`);
+  }
+  // An ordinary link is left to the browser: the click reaches the window with its default action not cancelled.
+  // (The window it would open is a noopener one, which this check cannot read, so the window's own listener
+  // records the click and cancels it there.)
+  {
+    const what = "an ordinary link";
+    step(`${label}: clicking ${what}`);
+    await putLink(BASE + "TestSuite/css/LogFrame.css");
+    await tab.evaluate(`(() => { const lw = ${LOG_WIN}; lw.__checkClicks = []; lw.__checkListener = (e) => { lw.__checkClicks.push(e.defaultPrevented); e.preventDefault(); }; lw.addEventListener("click", lw.__checkListener); })()`);
+    const w = await clickInLog(tab, `(lw) => lw.document.getElementById("__checkLink")`, what);
+    const clicks = (await tab.evaluate(`(() => { const lw = ${LOG_WIN}; lw.removeEventListener("click", lw.__checkListener); return lw.__checkClicks; })()`)) as boolean[];
+    await takeLink();
+    if (JSON.stringify(clicks) !== "[false]") problems.push(`${label}: ${what}: the click reached the window as ${JSON.stringify(clicks)} (cancelled?), not [false]`);
+    else if (w !== null) problems.push(`${label}: ${what}: a window opened, though the click's default action was cancelled`);
+    else notes.push(`${label}: ${what} was left to the browser (its click not cancelled, no window opened by the host)`);
+  }
+}
+
 // 1 to 4: a person's run.
 {
   const label = "launch";
@@ -206,6 +346,8 @@ async function readyToBegin(label: string): Promise<Tab | null> {
     }
     const missing = (await tab.evaluate(`fetch(${JSON.stringify(BASE + "disk/C/fakepath/missing.htm")}).then(r => r.status)`)) as number;
     if (missing !== 404) problems.push(`${label}: a disk URL for a file not on the disk answered ${missing}, not 404`);
+
+    await endOfTest(tab, label);
     await tab.close();
   }
 }

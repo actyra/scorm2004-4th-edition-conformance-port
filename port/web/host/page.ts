@@ -201,6 +201,30 @@
     container.startMessages();
   }
 
+  // D11 (H13): the tests' own pages link to their logs with file: URLs. HTMLMessageFormatter's ahrefElement,
+  // <a href="file:///p1" target="_blank">, with p1 the log's drive path and its "\" as "/" (the links to the SCO,
+  // MD, CP, Manifest and LMS test logs), is put in Log.htm's log with insertAdjacentHTML. An http page may
+  // not open a file: URL, so a click on such a link opens the file's disk URL in the link's target instead,
+  // where the worker serves it (a log through the log view). The link itself is left as it is: Log.htm saves
+  // its log from the log's innerHTML. The href is read as written, not parsed as a URL: a log's name can hold
+  // a test's resource ID, and "#" or "%" there is part of the name. Nothing is done for a link to anything
+  // else, a file: URL that names no drive path, a click a page's handler has already cancelled, or a button
+  // other than the first; nor in a page with no JVM.
+  document.addEventListener("click", (e: MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || siteRoot === null) return;
+    const target = e.target as Element | null;
+    const a = target !== null && typeof target.closest === "function" ? target.closest("a[href]") : null;
+    if (a === null) return;
+    const m = /^file:\/\/\/([A-Za-z]:\/.*)$/i.exec(a.getAttribute("href") ?? "");
+    if (m === null) return;
+    const j = pageJvm();
+    if (j === null) return;
+    const sitePath = j.diskSitePath(m[1].replace(/\//g, "\\"));
+    if (sitePath === null) return;
+    e.preventDefault();
+    window.open(siteRoot + sitePath, a.getAttribute("target") || "_self");
+  });
+
   // D9 (H3): SCOWrapper.htm's launchSCO() sends its stage frame to "file://" + the picked path, which a page
   // served over http may not load, so the frame stays blank. Once the page's onload has run launchSCO(), a stage
   // frame still at about:blank, while the opener's scoToTest names a file on the disk, is sent to that file's
