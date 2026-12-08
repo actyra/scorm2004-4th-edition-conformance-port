@@ -690,7 +690,14 @@ export class JavaDataInputStream {
 
   /** DataInputStream.readUTF(DataInput) of Java 8: a two-byte length, then modified UTF-8. */
   readUTF(): string {
-    const utflen = this.readUnsignedShort();
+    return this.readUTFBody(this.readUnsignedShort());
+  }
+
+  /**
+   * utflen bytes of modified UTF-8, decoded: readUTF's body after its two-byte length, and the body of a
+   * serialization stream's TC_LONGSTRING after its eight-byte length (ObjectInputStream.readLongUTF).
+   */
+  readUTFBody(utflen: number): string {
     const bytearr = new Uint8Array(utflen);
     this.readFully(bytearr, 0, utflen);
     let out = "";

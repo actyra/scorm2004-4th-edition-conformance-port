@@ -11,7 +11,8 @@
 //   resetState() (after it has set the index to 0), is then a NullPointerException, as is every activity
 //   getter, since no activity was taken.
 // - The index is an int: one step past Integer.MAX_VALUE wraps to a negative index, which counts as done.
-// Serializable in the original; Java serialization is not translated.
+// Serializable in the original: LMSInfo reads the test cases from the serialized LMSTestCases.obj, which
+// src/java/ObjectInputStream.ts reads into this class by its field names (no constructor runs).
 import { Activity } from "./Activity.ts";
 import type { JavaIterator } from "../../../../../../java/collections.ts";
 import { deref, javaCheckCast } from "../../../../../../java/runtime.ts";
