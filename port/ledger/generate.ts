@@ -14,7 +14,10 @@
  *  - xsl-file    ADL's XSL stylesheets. Members: templates.
  *
  * Each unit is assigned to the tests ("sco", "lms", "cp") whose entry points reach it; Java by class
- * reference closure from the constant pools, pages by folder and script includes.
+ * reference closure from the constant pools, pages by folder and script includes. A page's tests also reach
+ * the pages it loads in frames (transitively: every frameset's ../Log.htm), and the applet classes a page
+ * names (<object classid="java:...">, <param name="code">, <applet code>) are Java entry points of its tests
+ * (the log window's org.adl.logging.LogManagerInterfaceApplet is reached by no package prefix).
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -272,10 +275,17 @@ function dedupeMemberKeys(members: LedgerMember[]): LedgerMember[] {
   });
 }
 
+/** The applet classes the pages of each test name (filled by webUnits, read by assignJavaTests). */
+const appletEntries = new Map<TestId, Set<string>>();
+
 function webUnits(): LedgerUnit[] {
   const units: LedgerUnit[] = [];
   const suiteRoot = join(SUITE, "TestSuite");
   const includes = new Map<string, Set<string>>(); // script path -> pages including it
+  const frames = new Map<string, Set<string>>(); // page -> pages it loads in <frame>/<iframe> (as written)
+  const applets = new Map<string, Set<string>>(); // page -> applet classes it names (binary names)
+  const pageNames = new Map<string, string>(); // page path in lower case -> its path (Windows ignored case)
+  const addTo = (m: Map<string, Set<string>>, k: string, v: string): void => void (m.get(k) ?? m.set(k, new Set()).get(k)!).add(v);
   for (const abs of walk(suiteRoot).sort()) {
     const rel = posix.join("TestSuite", relative(suiteRoot, abs).split("\\").join("/"));
     const isPage = /\.html?$/i.test(rel);
@@ -285,6 +295,7 @@ function webUnits(): LedgerUnit[] {
     const bytes = readFileSync(abs);
     const text = new TextDecoder("latin1").decode(bytes);
     if (isPage) {
+      pageNames.set(rel.toLowerCase(), rel);
       const srcRe = /<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi;
       let m: RegExpExecArray | null;
       while ((m = srcRe.exec(text)) !== null) {
@@ -292,6 +303,13 @@ function webUnits(): LedgerUnit[] {
         if (!includes.has(target)) includes.set(target, new Set());
         includes.get(target)!.add(rel);
       }
+      for (const f of text.matchAll(/<i?frame\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
+        if (/^[a-z][a-z0-9+.-]*:/i.test(f[1])) continue; // about:blank, http:, ...
+        addTo(frames, rel, posix.normalize(posix.join(posix.dirname(rel), f[1].replaceAll("\\", "/"))));
+      }
+      for (const a of text.matchAll(/\bclassid\s*=\s*["']java:([^"']+?)\.class["']/gi)) addTo(applets, rel, a[1].replaceAll("/", "."));
+      for (const a of text.matchAll(/<param\b[^>]*\bname\s*=\s*["']code["'][^>]*\bvalue\s*=\s*["']([^"']+?)(?:\.class)?["']/gi)) addTo(applets, rel, a[1].replaceAll("/", "."));
+      for (const a of text.matchAll(/<applet\b[^>]*\bcode\s*=\s*["']([^"']+?)(?:\.class)?["']/gi)) addTo(applets, rel, a[1].replaceAll("/", "."));
     }
     const errors: string[] = [];
     const members = isXsl ? xslMembers(text) : dedupeMemberKeys(jsMembersOfFile(rel, text, errors));
@@ -306,15 +324,35 @@ function webUnits(): LedgerUnit[] {
       members,
     });
   }
+  // a page's tests: its folder's, and those of every page that loads it in a frame, to a fixed point
+  const pageTests = new Map<string, Set<TestId>>();
+  for (const rel of pageNames.values()) pageTests.set(rel, new Set(suiteTests(rel)));
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const [page, targets] of frames) {
+      for (const t of targets) {
+        const target = pageNames.get(t.toLowerCase());
+        if (target === undefined) continue;
+        const into = pageTests.get(target)!;
+        for (const x of pageTests.get(page)!) if (!into.has(x)) (into.add(x), (changed = true));
+      }
+    }
+  }
+  for (const u of units) {
+    const rel = u.locations[0];
+    if (pageTests.has(rel)) u.tests = [...pageTests.get(rel)!].sort() as TestId[];
+  }
   // shared scripts inherit the tests of the pages that include them
   for (const u of units) {
     const rel = u.locations[0];
     const pages = includes.get(rel);
     if (!pages) continue;
     const t = new Set(u.tests);
-    for (const pg of pages) for (const x of suiteTests(pg)) t.add(x);
+    for (const pg of pages) for (const x of pageTests.get(pg) ?? suiteTests(pg)) t.add(x);
     u.tests = [...t].sort() as TestId[];
   }
+  // the applets a page names are entry points of its tests
+  for (const [page, classes] of applets) for (const x of pageTests.get(page) ?? []) for (const c of classes) addTo(appletEntries as Map<string, Set<string>>, x, c);
 
   // LMS test packages: nested zips; unique files by content
   const byHash = new Map<string, { path: string; text: string; bytes: Uint8Array; where: string[] }>();
@@ -368,6 +406,7 @@ function assignJavaTests(units: LedgerUnit[]): void {
   for (const test of Object.keys(JAVA_ENTRY) as TestId[]) {
     const prefix = JAVA_ENTRY[test];
     const queue = [...java.keys()].filter((n) => n.startsWith(prefix));
+    for (const c of appletEntries.get(test) ?? []) if (java.has(c)) queue.push(c);
     const seen = new Set<string>();
     while (queue.length) {
       const n = queue.pop()!;
