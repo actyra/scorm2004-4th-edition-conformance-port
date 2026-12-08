@@ -579,6 +579,72 @@ the one ported caller, is not called from an applet); LmsLogger and LMSTestApple
 (LMSTestCaseInterface.askAboutSequencingStuff, translated in #69) also needs the answer back, which this
 box cannot give: H8, open.
 
+### D11. The log view: the worker runs a log's stylesheet (#85).
+
+Every log the suite writes (DetailedLogWriter, SummaryLogWriter, the LMS writers) starts with
+`<?xml-stylesheet type="text/xsl" href="util/LogMessageTranslater{Detailed,Summary}.xsl"?>`, and
+LogFileGenerator.copyRequiredFiles copies `TestSuite\xsl` and `TestSuite\images` into the log folder's `util\`.
+IE ran the stylesheet (MSXML) and showed the HTML it makes. Current Chrome has no XSLT: on 2026-12-08, headless
+Chrome 158.0.8127.88 showed a log, served as `text/xml` with its stylesheet beside it, as the raw tree under
+"This document cannot be formatted as intended. It uses XSLT, which the browser does not support.", with
+`typeof XSLTProcessor === "undefined"`.
+
+So the worker does it. For a disk `.xml` file it calls `web/log-view` (bundled as `port/log-view.js`, loaded with
+`importScripts`). That parses the file, reads the stylesheet its xml-stylesheet instruction names from the disk
+(the `util\` copy beside the log, as IE read it), runs it, and the worker answers `text/html`. The engine
+implements XSLT 1.0 and XPath only as far as the two stylesheets use them (a test pins their constructs, parsed,
+and another shows everything else is refused). The worker serves the file as it is, which Chrome shows as XML or
+as its XML error, when:
+- the bytes are not valid in their encoding, or the file is not well-formed. The encoding is detected as XML 1.0
+  Appendix F does: a UTF-16 byte order mark (the writers' `OutputStreamWriter(.., "UTF-16")` writes FE FF and
+  big-endian units, as the port's `src/java/io.ts` does), a UTF-8 one, or none, which is UTF-8; a declared
+  encoding must agree. The not-well-formed case covers a log still being written, which has no end tag yet, and
+  the four logs in the recorded runs that the original wrote with an unescaped `&` or with markup after the root
+  element. IE showed an error for those too.
+- it names no stylesheet on the disk;
+- the stylesheet uses anything else.
+
+Proof:
+- **Oracles.** Two processors, each given every log as the writers' UTF-16 bytes (`scripts/log-view-golden.ts`,
+  `oracle/golden/log-view.json`), over the 180 finished logs the recorded runs of the original wrote plus
+  `oracle/log-view-cases.ts`, which reaches every branch of both stylesheets:
+  - **MSXML 3.0, the reference**: what IE's XML viewer ran, through COM (`oracle/log-view-msxml.ps1`:
+    `Msxml2.DOMDocument.3.0`, async off, the parser's defaults, `transformNode` with the `util\` stylesheet
+    beside the log). MSXML 6.0 is run too and recorded per case; it differs from 3.0 on 15 logs, all 15 the same
+    once white space is collapsed (the first: `<td>\r\n</td>` against `<td></td>`), which renders the same.
+  - **XSLTC**, the JDK's own, named explicitly (with ADL's class path, services would find saxon8.jar's
+    XSLT 2.0): a second processor.
+
+  MSXML 3.0 and XSLTC refuse the same four logs.
+- **Node test** (`test/log-view.test.ts`). Every log MSXML renders, the port renders the same, compared after
+  normalizing what renders the same (references decoded, white space collapsed). Every log it refuses, the port
+  refuses. Against XSLTC the same, with its %-escaped control characters in `href` and `src` put back. The
+  writers' bytes, UTF-16 little-endian, and UTF-8 with or without a byte order mark render one page. 58 plants,
+  all caught; 2 equivalent, with reasons.
+- **Real build** (`web/verify/log-view-e2e.ts`, headless Chrome). A recorded run's summary and detailed logs, put
+  on the disk as the writers' UTF-16 bytes with `util\` copied from the JVM's seeded files, render with the same
+  DOM as MSXML 3.0's output parsed by Chrome, and the detailed log's icons load. The summary's link opens the
+  detailed log. A log still being written stays XML. With no ADL page open, the kept disk answers both files.
+  Seen red with the engine not loaded, with literal attributes dropped, and with the UTF-16 byte order mark not
+  read. It places the files itself: the test's own way to a log, a `file:///` link, is not mapped yet (#86).
+
+Where MSXML and XSLTC differ, checked on 2026-12-08 through COM (msxml3.dll and msxml6.dll, the same output), and
+what the port does:
+- **URI attributes.** Both %-escape non-ASCII characters in `href` and `src` as UTF-8 (`caf%C3%A9`); the port
+  does too. XSLTC also escapes control characters (XSLT 1.0 section 16.2 says "should"), which turns the newline
+  starting the stylesheets' link href (`"\n    ./"` and the file name) into `%0A`, so the summary log's
+  "Click here to view detailed ... log" names no file. MSXML keeps the newline, and spaces, as they are; so does
+  the port, and the link opens the detailed log.
+- **Source white space.** MSXML loads with `preserveWhiteSpace` false (its default, read through COM).
+  White-space-only text in a log never reaches the output: the only `apply-templates` without a select is at the
+  root, whose children are the instruction and the element.
+- **Encoding.** MSXML refuses a log of cp1252 bytes with no declaration ("An invalid character was found in text
+  content"); the port refuses it too. The suite never writes one: its writers write UTF-16.
+- **Output bytes.** XSLTC indents and writes entity names (`&reg;`); MSXML writes CRLF between elements. The port
+  writes neither, and the pages are compared as rendered. `xsl:output encoding="UTF-16"` is not followed: the
+  worker sends UTF-8 and says so in the content type. With no `<head>` in the result, html output adds no meta
+  tag on any side.
+
 ## 3. Proof
 
 1. **Spike (first)**: D3 to D5 in headless Chrome on the built site, using `web/verify/site-e2e.ts`'s
@@ -652,5 +718,6 @@ box cannot give: H8, open.
 | H8 | OPEN (2026-12-08): a Swing confirm dialog (`JOptionPane.showConfirmDialog`, LMSTestCaseInterface.askAboutSequencingStuff) needs the person's answer before the call returns. H6's box returns at once, which is right only for a method that returns nothing; `window.confirm()` blocks but is ruled out for code Actyra writes. The page host installs no confirm dialog yet, so the call is refused. Candidates, to decide when LMSTestApplet is ported: run the JVM's calls off the page's thread and block it on the answer (a worker waiting with Atomics.wait, which needs cross-origin isolation; the service worker could add the COOP and COEP headers GitHub Pages does not send), or make the calls that can reach a dialog resumable | The JRE's modal box blocks the applet's thread; a page's script cannot block for a person without `alert`-family dialogs |
 | H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The SCO under test does not reach an element either: its API is `SCOWrapper.htm`'s `API_1484_11 = new APIObject2004()`, a JavaScript object in its own window whose methods are `API_13.js`'s functions, which call the element by exact name (and the same in `CP_SCOWrapper.htm`). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
 | H10 | The disk is one JVM's, in the memory of its session's first window (D8, D9). The worker asks every ADL page it controls for a `<site>/disk/...` file and serves the first found, so with two sessions open in one browser (two JVMs, two disks), a path both disks hold is served from whichever session answers first. Since #72 both disks are also kept in the one IndexedDB store (H12) | The plug-in's JVM had one disk, the machine's; a browser's sessions do not share memory, and the worker cannot tell which session a frame's request belongs to |
-| H11 | A file served from the disk gets its content type from its extension (web/sw.ts `TYPES`; anything else `application/octet-stream`) | A `file:` URL had no server; the browser typed the file from its extension in the same way |
+| H11 | A file served from the disk gets its content type from its extension (web/sw.ts `TYPES`; anything else `application/octet-stream`). Since #85 a `.xml` file whose stylesheet the log view runs is served as `text/html` instead (H13) | A `file:` URL had no server; the browser typed the file from its extension in the same way |
 | H12 | Every session of a browser keeps its disk in the same IndexedDB store (D8, #72): a new session's JVM restores the files every earlier session kept, and the last write of a path wins. A page with a JVM that does not have a file answers 404 even when the store has it. Since #74 a live JVM also reads the store again whenever the SCO folders page posts news (D9), so it then takes every file other sessions kept by then, not only the new folder; a path this JVM itself wrote or opened is not replaced. A disk URL asked for while the open JVMs are still reading the store can be a 404; a SCO is launched only after its file is picked, by when the read has finished | The plug-in's JVMs all used the one machine's disk, which this is closer to than H10's separate disks; a page's JVM cannot read another window's memory |
+| H13 | A log file of the disk is shown as the HTML the port's own XSLT makes of it with the stylesheet beside it (D11, #85), sent as UTF-8 `text/html`; the browser's address is still the `.xml` file's | IE ran the log's stylesheet itself; current Chrome has no XSLT |

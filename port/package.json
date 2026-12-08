@@ -1,6 +1,6 @@
 {
   "name": "scorm2004-4th-edition-conformance",
-  "version": "0.99.0",
+  "version": "0.100.0",
   "private": true,
   "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
   "type": "module",
@@ -32,7 +32,9 @@
     "verify:host-spike": "node --experimental-strip-types --no-warnings web/verify/host-spike-e2e.ts",
     "verify:sco-launch": "node --experimental-strip-types --no-warnings web/verify/sco-launch-e2e.ts",
     "verify:disk-store": "node --experimental-strip-types --no-warnings web/verify/disk-store-e2e.ts",
-    "verify:sco-folder": "node --experimental-strip-types --no-warnings web/verify/sco-folder-e2e.ts"
+    "verify:sco-folder": "node --experimental-strip-types --no-warnings web/verify/sco-folder-e2e.ts",
+    "verify:log-view": "node --experimental-strip-types --no-warnings web/verify/log-view-e2e.ts",
+    "log-view-golden": "node --experimental-strip-types --no-warnings scripts/log-view-golden.ts"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

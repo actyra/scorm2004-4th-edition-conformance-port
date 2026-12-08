@@ -1,0 +1,362 @@
+{
+  "plants": [
+    {
+      "name": "line ends not normalized",
+      "file": "web/log-view/xml.ts",
+      "from": ".replace(/\\r\\n?/g, \"\\n\");",
+      "to": ";"
+    },
+    {
+      "name": "attribute white space not normalized",
+      "file": "web/log-view/xml.ts",
+      "from": "v += ch === \"\\t\" || ch === \"\\n\" ? \" \" : ch;",
+      "to": "v += ch;"
+    },
+    {
+      "name": "&apos; read as a quote",
+      "file": "web/log-view/xml.ts",
+      "from": "quot: '\"', apos: \"'\" };",
+      "to": "quot: '\"', apos: '\"' };"
+    },
+    {
+      "name": "an undeclared entity read as empty",
+      "file": "web/log-view/xml.ts",
+      "from": "if (v === undefined) fail(`the entity \"${body}\" was referenced but not declared`);\n      out = v!;",
+      "to": "out = v ?? \"\";"
+    },
+    {
+      "name": "a bare & taken as text",
+      "file": "web/log-view/xml.ts",
+      "from": "if (!/^[A-Za-z_:][-.\\w:]*$/.test(body)) fail(\"the entity name must immediately follow the '&'\");",
+      "to": "if (!/^[A-Za-z_:][-.\\w:]*$/.test(body)) { pos--; return \"&\"; }"
+    },
+    {
+      "name": "markup after the root element allowed",
+      "file": "web/log-view/xml.ts",
+      "from": "if (pos < s.length) fail(\"the markup in the document following the root element must be well-formed\");",
+      "to": ""
+    },
+    {
+      "name": "an unclosed element taken as closed",
+      "file": "web/log-view/xml.ts",
+      "from": "if (pos >= s.length) fail(`the element \"${qname}\" is not closed`);",
+      "to": "if (pos >= s.length) { flush(); return el; }"
+    },
+    {
+      "name": "end tags not matched",
+      "file": "web/log-view/xml.ts",
+      "from": "if (end !== qname) fail(`the end tag \"${end}\" does not match \"${qname}\"`);",
+      "to": ""
+    },
+    {
+      "name": "CDATA content dropped",
+      "file": "web/log-view/xml.ts",
+      "from": "text += s.slice(pos + 9, end);",
+      "to": ""
+    },
+    {
+      "name": "character references in decimal read as hexadecimal",
+      "file": "web/log-view/xml.ts",
+      "from": "const c = parseInt(body.slice(1), 10);",
+      "to": "const c = parseInt(body.slice(1), 16);"
+    },
+    {
+      "name": "a duplicate attribute allowed",
+      "file": "web/log-view/xml.ts",
+      "from": "if (raw.some(([n]) => n === an)) fail(`the attribute \"${an}\" twice`);",
+      "to": ""
+    },
+    {
+      "name": "the declared encoding not checked",
+      "file": "web/log-view/xml.ts",
+      "from": "if (enc !== null && !(detected === \"UTF-8\" ? /^utf-?8$/i : /^utf-?16(be|le)?$/i).test(enc[2]))",
+      "to": "if (false)"
+    },
+    {
+      "name": "a document type declaration allowed",
+      "file": "web/log-view/xml.ts",
+      "from": "if (s.startsWith(\"<!DOCTYPE\", pos)) fail(\"a document type declaration (not supported)\");",
+      "to": "if (s.startsWith(\"<!DOCTYPE\", pos)) pos = s.indexOf(\">\", pos) + 1, misc();"
+    },
+    {
+      "name": "text after a child element dropped",
+      "file": "web/log-view/xml.ts",
+      "from": "  const flush = (): void => {\n      if (text === \"\") return;",
+      "to": "  const flush = (): void => {\n      if (text === \"\" || el.children.length > 0) { text = \"\"; return; }"
+    },
+    {
+      "name": "an element's string-value only its own text",
+      "file": "web/log-view/xml.ts",
+      "from": "else if (c.kind === \"element\") walk(c);",
+      "to": ""
+    },
+    {
+      "name": "namespaces not resolved: xsl elements in no namespace",
+      "file": "web/log-view/xml.ts",
+      "from": "const uri = namespaces.get(prefix);",
+      "to": "const uri = namespaces.get(prefix) === undefined ? undefined : \"\";"
+    },
+    {
+      "name": "a control character allowed",
+      "file": "web/log-view/xml.ts",
+      "from": "if (!isXmlChar(c)) throw new XmlError(`character U+${c.toString(16).toUpperCase().padStart(4, \"0\")} is not allowed in XML`);",
+      "to": ""
+    },
+    {
+      "name": "// from the context node, not the root",
+      "file": "web/log-view/xslt.ts",
+      "from": "walk(rootOf(node));\n      return { t: \"nodes\", nodes: out };",
+      "to": "walk(node.kind === \"element\" ? node : rootOf(node));\n      return { t: \"nodes\", nodes: out };"
+    },
+    {
+      "name": "a child step of any name",
+      "file": "web/log-view/xslt.ts",
+      "from": "node.children.filter((c) => c.kind === \"element\" && c.name === e.name)",
+      "to": "node.children.filter((c) => c.kind === \"element\")"
+    },
+    {
+      "name": "an attribute step of any name",
+      "file": "web/log-view/xslt.ts",
+      "from": "node.attrs.filter((a: XAttr) => a.name === e.name)",
+      "to": "node.attrs"
+    },
+    {
+      "name": "a union not in document order",
+      "file": "web/log-view/xslt.ts",
+      "from": "return { t: \"nodes\", nodes: [...all].sort((x, y) => x.order - y.order) };",
+      "to": "return { t: \"nodes\", nodes: [...all] };"
+    },
+    {
+      "name": "node-set = string needs every node equal",
+      "file": "web/log-view/xslt.ts",
+      "from": "return set.some((x) => eq(x, toStringValue(other)));",
+      "to": "return set.length > 0 && set.every((x) => eq(x, toStringValue(other)));"
+    },
+    {
+      "name": "!= taken as not =",
+      "file": "web/log-view/xslt.ts",
+      "from": "const eq = (x: string, y: string): boolean => (op === \"=\" ? x === y : x !== y);",
+      "to": "const eq = (x: string, y: string): boolean => x === y;"
+    },
+    {
+      "name": "node-set against boolean compared as strings",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (other.t === \"boolean\") return op === \"=\" ? toBoolean(sa !== null ? a : b) === other.v : toBoolean(sa !== null ? a : b) !== other.v;",
+      "to": ""
+    },
+    {
+      "name": "a result tree fragment false when its text is empty",
+      "file": "web/log-view/xslt.ts",
+      "from": "      // A result tree fragment is a node-set of one root node (XSLT 1.0 section 11.1): always true.\n      return true;",
+      "to": "      return v.v.length > 0;"
+    },
+    {
+      "name": "not() not negated",
+      "file": "web/log-view/xslt.ts",
+      "from": "return { t: \"boolean\", v: !toBoolean(evaluate(e.arg, node, env)) };",
+      "to": "return { t: \"boolean\", v: toBoolean(evaluate(e.arg, node, env)) };"
+    },
+    {
+      "name": "concat() with a separator",
+      "file": "web/log-view/xslt.ts",
+      "from": "v: e.args.map((a) => toStringValue(evaluate(a, node, env))).join(\"\") };",
+      "to": "v: e.args.map((a) => toStringValue(evaluate(a, node, env))).join(\" \") };"
+    },
+    {
+      "name": "a node-set's string its last node's",
+      "file": "web/log-view/xslt.ts",
+      "from": "return v.nodes.length === 0 ? \"\" : stringValue(v.nodes[0]);",
+      "to": "return v.nodes.length === 0 ? \"\" : stringValue(v.nodes[v.nodes.length - 1]);"
+    },
+    {
+      "name": "literals with their quotes",
+      "file": "web/log-view/xslt.ts",
+      "from": "out.push({ t: \"literal\", v: src.slice(i + 1, end) });",
+      "to": "out.push({ t: \"literal\", v: src.slice(i, end + 1) });"
+    },
+    {
+      "name": "patterns not trimmed",
+      "file": "web/log-view/xslt.ts",
+      "from": "const p = src.replace(/^[ \\t\\r\\n]+|[ \\t\\r\\n]+$/g, \"\");",
+      "to": "const p = src;"
+    },
+    {
+      "name": "white space text in the stylesheet kept",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (!isWhite(c.value)) out.push({ kind: \"text\", value: c.value });",
+      "to": "out.push({ kind: \"text\", value: c.value });"
+    },
+    {
+      "name": "literal result attributes dropped",
+      "file": "web/log-view/xslt.ts",
+      "from": "attrs.push([a.name, a.value]);",
+      "to": ""
+    },
+    {
+      "name": "the first matching template, not the last",
+      "file": "web/log-view/xslt.ts",
+      "from": "for (const c of sheet.templates) if (matches(c.match, n)) t = c;",
+      "to": "for (const c of sheet.templates) if (t === undefined && matches(c.match, n)) t = c;"
+    },
+    {
+      "name": "built-in rule: text not copied",
+      "file": "web/log-view/xslt.ts",
+      "from": "else if (n.kind === \"text\" || n.kind === \"attr\") into.push({ kind: \"text\", value: n.value, raw: false });",
+      "to": ""
+    },
+    {
+      "name": "built-in rule: elements not descended",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (n.kind === \"root\" || n.kind === \"element\") applyTo(n.children, into);",
+      "to": ""
+    },
+    {
+      "name": "disable-output-escaping ignored",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (s !== \"\") into.push({ kind: \"text\", value: s, raw: ins.doe });",
+      "to": "if (s !== \"\") into.push({ kind: \"text\", value: s, raw: false });"
+    },
+    {
+      "name": "xsl:if always true",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (toBoolean(evaluate(ins.test, node, scope))) run(ins.body, node, scope, into, owner);",
+      "to": "run(ins.body, node, scope, into, owner);"
+    },
+    {
+      "name": "a variable's content from its select only",
+      "file": "web/log-view/xslt.ts",
+      "from": "v = { t: \"rtf\", v: textOf(frag) };",
+      "to": "v = { t: \"rtf\", v: \"\" };"
+    },
+    {
+      "name": "xsl:attribute appended twice, not replaced",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (at >= 0) owner.attrs[at] = [ins.name, value];",
+      "to": "if (false) owner.attrs[at] = [ins.name, value];"
+    },
+    {
+      "name": "xsl:attribute dropped",
+      "file": "web/log-view/xslt.ts",
+      "from": "else owner.attrs.push([ins.name, value]);",
+      "to": ""
+    },
+    {
+      "name": "apply-templates with no select applies nothing",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (ins.select === null) nodes = node.kind === \"root\" || node.kind === \"element\" ? node.children : [];",
+      "to": "if (ins.select === null) nodes = [];"
+    },
+    {
+      "name": "text: < not escaped",
+      "file": "web/log-view/xslt.ts",
+      "from": ".replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\n}",
+      "to": ".replace(/>/g, \"&gt;\");\n}"
+    },
+    {
+      "name": "text: > not escaped",
+      "file": "web/log-view/xslt.ts",
+      "from": "return s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");",
+      "to": "return s.replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\");"
+    },
+    {
+      "name": "attributes: quotes not escaped",
+      "file": "web/log-view/xslt.ts",
+      "from": "const v = s.replace(/&(?!\\{)/g, \"&amp;\").replace(/\"/g, \"&quot;\");",
+      "to": "const v = s.replace(/&(?!\\{)/g, \"&amp;\");"
+    },
+    {
+      "name": "URI attributes: control characters %-escaped as XSLTC does",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (ch.codePointAt(0)! < 0x80) out += ch;",
+      "to": "if (ch.codePointAt(0)! < 0x80 && ch.codePointAt(0)! >= 0x20) out += ch;"
+    },
+    {
+      "name": "URI attributes: non-ASCII not %-escaped",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (!URI_ATTRS.has(name.toLowerCase())) return v;",
+      "to": "return v;"
+    },
+    {
+      "name": "every attribute treated as a URI attribute",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (!URI_ATTRS.has(name.toLowerCase())) return v;",
+      "to": "if (false) return v;"
+    },
+    {
+      "name": "%-escapes in lower case",
+      "file": "web/log-view/xslt.ts",
+      "from": "out += \"%\" + b.toString(16).toUpperCase().padStart(2, \"0\");",
+      "to": "out += \"%\" + b.toString(16).padStart(2, \"0\");"
+    },
+    {
+      "name": "empty elements given end tags",
+      "file": "web/log-view/xslt.ts",
+      "from": "if (VOID.has(n.name.toLowerCase())) continue;",
+      "to": ""
+    },
+    {
+      "name": "bytes not valid in their encoding read anyway",
+      "file": "web/log-view/index.ts",
+      "from": "const text = new TextDecoder(label, { fatal: true, ignoreBOM: true }).decode(bytes.subarray(start));",
+      "to": "const text = new TextDecoder(label, { fatal: false, ignoreBOM: true }).decode(bytes.subarray(start));"
+    },
+    {
+      "name": "a UTF-16 byte order mark not read",
+      "file": "web/log-view/index.ts",
+      "from": "if (bytes[0] === 0xfe && bytes[1] === 0xff) {",
+      "to": "if (false) {"
+    },
+    {
+      "name": "UTF-16 little-endian read as big-endian",
+      "file": "web/log-view/index.ts",
+      "from": "label = \"utf-16le\";",
+      "to": "label = \"utf-16be\";"
+    },
+    {
+      "name": "UTF-16 text checked as declared UTF-8",
+      "file": "web/log-view/index.ts",
+      "from": "return { text, encoding: label === \"utf-8\" ? \"UTF-8\" : \"UTF-16\" };",
+      "to": "return { text, encoding: \"UTF-8\" };"
+    },
+    {
+      "name": "any xml-stylesheet type",
+      "file": "web/log-view/index.ts",
+      "from": "if ((type === \"text/xsl\" || type === \"text/xml\") && attrs.has(\"href\")) return attrs.get(\"href\")!;",
+      "to": "if (attrs.has(\"href\")) return attrs.get(\"href\")!;"
+    },
+    {
+      "name": "a stylesheet outside the disk read",
+      "file": "web/log-view/index.ts",
+      "from": "return path.startsWith(\"disk/\") ? path : null;",
+      "to": "return path;"
+    },
+    {
+      "name": "a stylesheet on another host read",
+      "file": "web/log-view/index.ts",
+      "from": "if (url.origin !== \"http://disk.invalid\") return null;",
+      "to": ""
+    },
+    {
+      "name": "xml output shown as HTML",
+      "file": "web/log-view/index.ts",
+      "from": "if (sheet.method !== \"html\") return null;",
+      "to": ""
+    },
+    {
+      "name": "the stylesheet's folder ignored (the site's copy)",
+      "file": "web/log-view/index.ts",
+      "from": "const at = resolveOnDisk(sitePath, href);",
+      "to": "const at = resolveOnDisk(\"disk/C/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/TestSuite/Logs/SCO/2009-02-13_18.31.30123-sco01/x.xml\", href);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "a byte order mark kept by decodeXml (start = 0 for EF BB BF, or for FE FF)",
+      "reason": "parseXml drops a leading U+FEFF itself (it is also called on text that never went through decodeXml), so the mark kept by the decoder is dropped there: the page is the same."
+    },
+    {
+      "name": "value-of pushes an empty text node",
+      "reason": "An empty text node serializes to nothing and adds nothing to a variable's or an attribute's text, so `if (s !== \"\")` only keeps the result tree smaller."
+    }
+  ]
+}
