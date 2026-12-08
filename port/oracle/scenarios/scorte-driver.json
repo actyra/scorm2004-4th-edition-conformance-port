@@ -1,0 +1,7140 @@
+[
+ {
+  "name": "constructed: the fields before init",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "get": "d",
+    "field": "mIsScoInContentPackage"
+   },
+   {
+    "get": "d",
+    "field": "mSCORTETester"
+   },
+   {
+    "get": "d",
+    "field": "mJsroot"
+   },
+   {
+    "get": "d",
+    "field": "mLogger"
+   },
+   {
+    "get": "d",
+    "field": "mIsBrowserNetscape"
+   },
+   {
+    "get": "d",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "get": "d",
+    "field": "mNumberOfScos"
+   },
+   {
+    "call": "d",
+    "method": "getResourceType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q0"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "q0",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q2"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "q2",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m3"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "init: the window, the home, logging configured, registered as APIImplementation",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "get": "d",
+    "field": "mSCORTETester"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "hasApplet",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "APIImplementation"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "getApplet",
+    "desc": "(Ljava/lang/String;)Ljava/applet/Applet;",
+    "args": [
+     "APIImplementation"
+    ],
+    "as": "back"
+   },
+   {
+    "same": [
+     "back",
+     "d"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q4"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m5"
+   },
+   {
+    "call": "q4",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m5"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q6"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m7"
+   },
+   {
+    "call": "q6",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m7"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "init with no window for the driver",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "d",
+    "field": "mEnvironmentVariable"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q8"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m9"
+   },
+   {
+    "call": "q8",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m9"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q10"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m11"
+   },
+   {
+    "call": "q10",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m11"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "start: loadComplete() on the page",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "start",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "call": "d",
+    "method": "start",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q12"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m13"
+   },
+   {
+    "call": "q12",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m13"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q14"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m15"
+   },
+   {
+    "call": "q14",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m15"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "start before init: NullPointerException after the wait",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "start",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q16"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m17"
+   },
+   {
+    "call": "q16",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m17"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q18"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m19"
+   },
+   {
+    "call": "q18",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m19"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "the applet methods",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "getAppletInfo",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getParameterInfo",
+    "desc": "()[[Ljava/lang/String;",
+    "args": [],
+    "as": "info"
+   },
+   {
+    "element": "info",
+    "index": 0,
+    "as": "row"
+   },
+   {
+    "element": "row",
+    "index": 0
+   },
+   {
+    "element": "row",
+    "index": 1
+   },
+   {
+    "element": "row",
+    "index": 2
+   },
+   {
+    "call": "d",
+    "method": "stop",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "destroy",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setIsBrowserNetscape",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mIsBrowserNetscape"
+   },
+   {
+    "call": "d",
+    "method": "setIsBrowserNetscape",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mIsBrowserNetscape"
+   },
+   {
+    "call": "d",
+    "method": "setResourceType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "asset"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getResourceType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setResourceType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getResourceType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setIsScoPartOfCP",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mIsScoInContentPackage"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q20"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m21"
+   },
+   {
+    "call": "q20",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m21"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q22"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m23"
+   },
+   {
+    "call": "q22",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m23"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "checkDurationType and checkTimeSpanType",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "PT1H"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "P1Y2M3DT4H5M6.78S"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "PT"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "1H"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "P-1D"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkDurationType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009-02-13T18:31:30"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009-02-13T18:31:30Z"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009-02-13T18:31:30+05:00"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009-02-13T18:31:30.1-05"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009-02-13"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "2009-13-01"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "yesterday"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "checkTimeSpanType",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q24"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m25"
+   },
+   {
+    "call": "q24",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m25"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q26"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m27"
+   },
+   {
+    "call": "q26",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m27"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "setTestIDInfo, with nulls",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "setTestIDInfo",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "2009-02-13",
+     "Product",
+     "1.0",
+     "Vendor"
+    ]
+   },
+   {
+    "static": "org.adl.testsuite.util.TestSubjectData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/testsuite/util/TestSubjectData;",
+    "args": [],
+    "as": "tsd"
+   },
+   {
+    "call": "tsd",
+    "method": "getDate",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "tsd",
+    "method": "getProduct",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "tsd",
+    "method": "getVersion",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "tsd",
+    "method": "getVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setTestIDInfo",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "call": "tsd",
+    "method": "getDate",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "tsd",
+    "method": "getVendor",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q28"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m29"
+   },
+   {
+    "call": "q28",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m29"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q30"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m31"
+   },
+   {
+    "call": "q30",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m31"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "before init: the methods that log throw NullPointerException",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "abortSCOTest",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_id",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "SetValue",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.location",
+     "x",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Commit",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetLastError",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "GetErrorString",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetDiagnostic",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "isTestCompliant",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     "a,b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q32"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m33"
+   },
+   {
+    "call": "q32",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m33"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q34"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m35"
+   },
+   {
+    "call": "q34",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m35"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "before init: doWriteLogEntry makes the tester (a null home)",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "2",
+     "3",
+     "to the summary log"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mSCORTETester"
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "3",
+     "4",
+     "to neither"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q36"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m37"
+   },
+   {
+    "call": "q36",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m37"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q38"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m39"
+   },
+   {
+    "call": "q38",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m39"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "after init, before startTest: the API methods log, then NullPointerException",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_id",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "SetValue",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.location",
+     "x",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Commit",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetLastError",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "GetErrorString",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetDiagnostic",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "isTestCompliant",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q40"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m41"
+   },
+   {
+    "call": "q40",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m41"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q42"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m43"
+   },
+   {
+    "call": "q42",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m43"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doWriteLogEntry: the tester made with the home, numbers that do not parse",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "2",
+     "3",
+     "to the summary log"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "3",
+     "4",
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "",
+     "1",
+     "x"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "1",
+     "x"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "2",
+     "two",
+     "x"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     " 2",
+     "3",
+     "x"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "+2",
+     "3",
+     "plus"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q44"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m45"
+   },
+   {
+    "call": "q44",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m45"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q46"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m47"
+   },
+   {
+    "call": "q46",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m47"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: started, the API through the driver, endTest with step4",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "get": "d",
+    "field": "mNumberOfScos"
+   },
+   {
+    "get": "d",
+    "field": "mTimeoutPeriod"
+   },
+   {
+    "get": "d",
+    "field": "mSCORTETester",
+    "as": "t"
+   },
+   {
+    "get": "t",
+    "field": "mResourceType"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_id",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_name",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.credit",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.mode",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.launch_data",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.scaled_passing_score",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.max_time_allowed",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.time_limit_action",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.completion_threshold",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "SetValue",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.location",
+     "page 2",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.location",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Commit",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetLastError",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "GetErrorString",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetDiagnostic",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "SetValue",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.completion_status",
+     "completed",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "isTestCompliant",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "0",
+     "1",
+     "to both"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doWriteLogEntry",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "1",
+     "2",
+     "to the detailed log"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q48"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m49"
+   },
+   {
+    "call": "q48",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m49"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: endTest with the second flag set, no step4",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q50"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m51"
+   },
+   {
+    "call": "q50",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m51"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: endTest(false, true, false), the tester given (false, false)",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q52"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m53"
+   },
+   {
+    "call": "q52",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m53"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: endTest(false, false, true), the tester given (false, true)",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q54"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m55"
+   },
+   {
+    "call": "q54",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m55"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: the API's flags false, passed on to the tester",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_id",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "SetValue",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.location",
+     "p",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Commit",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetErrorString",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetDiagnostic",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "0",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q56"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m57"
+   },
+   {
+    "call": "q56",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m57"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: Initialize with its flag false, then true",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q58"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m59"
+   },
+   {
+    "call": "q58",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m59"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "a list of two, then one SCO: the list's array kept, its first name replaced",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm,C:/course/sco02.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco03.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoList",
+    "as": "list"
+   },
+   {
+    "element": "list",
+    "index": 0
+   },
+   {
+    "element": "list",
+    "index": 1
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "get": "d",
+    "field": "mNumberOfScos"
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q60"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m61"
+   },
+   {
+    "call": "q60",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m61"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "one SCO: started twice, the count reset",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco02.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q62"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m63"
+   },
+   {
+    "call": "q62",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m63"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "a list of two: each launched, then no more SCOs: the summary log ended and showCheck",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm,C:/course/sco|02.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoList",
+    "as": "list"
+   },
+   {
+    "element": "list",
+    "index": 0
+   },
+   {
+    "element": "list",
+    "index": 1
+   },
+   {
+    "get": "d",
+    "field": "mNumberOfScos"
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm,C:/course/sco|02.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm,C:/course/sco|02.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "a list with empty and trailing names",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a.htm,,b.htm,,",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoList",
+    "as": "list"
+   },
+   {
+    "get": "d",
+    "field": "mNumberOfScos"
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q64"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m65"
+   },
+   {
+    "call": "q64",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m65"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "startTest with a null list",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoList",
+    "as": "list"
+   },
+   {
+    "element": "list",
+    "index": 0
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q66"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m67"
+   },
+   {
+    "call": "q66",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m67"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q68"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m69"
+   },
+   {
+    "call": "q68",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m69"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "startTest with a null time-out: abortTest",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     null,
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mTimeoutPeriod"
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q70"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m71"
+   },
+   {
+    "call": "q70",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m71"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q72"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m73"
+   },
+   {
+    "call": "q72",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m73"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "startTest with null values, read back as empty",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_id",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.learner_name",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.credit",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.mode",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.launch_data",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.scaled_passing_score",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.max_time_allowed",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.time_limit_action",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "GetValue",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "cmi.completion_threshold",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q74"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m75"
+   },
+   {
+    "call": "q74",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m75"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "startTest with a null resource type: validateSCO throws, the count not moved",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setResourceType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoCount"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q76"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m77"
+   },
+   {
+    "call": "q76",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m77"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q78"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m79"
+   },
+   {
+    "call": "q78",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m79"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "a SCO in a content package, initialized and not terminated: not compliant",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setIsScoPartOfCP",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "isTestCompliant",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "isTestCompliant",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q80"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m81"
+   },
+   {
+    "call": "q80",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m81"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "startTest with one name holding a |",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course|x/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mScoList",
+    "as": "list"
+   },
+   {
+    "element": "list",
+    "index": 0
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q82"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m83"
+   },
+   {
+    "call": "q82",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m83"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "an asset in a content package: the type and flag reach the tester",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setResourceType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "asset"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setIsScoPartOfCP",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/asset01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "mSCORTETester",
+    "as": "t"
+   },
+   {
+    "get": "t",
+    "field": "mResourceType"
+   },
+   {
+    "get": "t",
+    "field": "mIsScoInContentPackage"
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q84"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m85"
+   },
+   {
+    "call": "q84",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m85"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "abortSCOTest: both logs ended",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "abortSCOTest",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "the Timer through the driver: a 3-second time-out",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "3",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "clock": "1234567893122"
+   },
+   {
+    "clock": "1234567893123"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q86"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m87"
+   },
+   {
+    "call": "q86",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m87"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "the Timer through the driver: a time-out",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "clock": "1234567896122"
+   },
+   {
+    "clock": "1234567896123"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q88"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m89"
+   },
+   {
+    "call": "q88",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m89"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "the Timer through the driver: Initialize in time",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "startTest",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "C:/course/sco01.htm",
+     "5",
+     "learner-1",
+     "Doe, Jane",
+     "credit",
+     "normal",
+     "launch data",
+     "",
+     "",
+     "",
+     "0.8",
+     "PT1H",
+     "continue,no message",
+     "0.75"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "Initialize",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "clock": "1234567950123"
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "call": "d",
+    "method": "Terminate",
+    "desc": "(Ljava/lang/String;Z)Ljava/lang/String;",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "endTest",
+    "desc": "(ZZZ)V",
+    "args": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q90"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m91"
+   },
+   {
+    "call": "q90",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m91"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doFileOutput then doFileInput: two names, one with |",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     "C:/course/sco01.htm,C:/course/sco|02.htm"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q92"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m93"
+   },
+   {
+    "call": "q92",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m93"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q94"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m95"
+   },
+   {
+    "call": "q94",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m95"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doFileOutput: empty pieces, trailing commas, an empty text, only commas",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     "a,,b,,"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     ",,,"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q96"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m97"
+   },
+   {
+    "call": "q96",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m97"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q98"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m99"
+   },
+   {
+    "call": "q98",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m99"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doFileOutput: non-ASCII text round trip",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.txt",
+     "café,€5,😀"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.txt"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q100"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m101"
+   },
+   {
+    "call": "q100",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m101"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q102"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m103"
+   },
+   {
+    "call": "q102",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m103"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doFileOutput: a name not ending in .txt is emptied, not written",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "seed": {
+   "scos.dat": "old text\r\n",
+   "scos.TXT": "old text\r\n",
+   "keep.dat": "x\r\n",
+   "keep.TXT": "y\r\n"
+  },
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\keep.dat"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\keep.TXT"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.dat",
+     "a,b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\scos.TXT",
+     "a,b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.dat"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\scos.TXT"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q104"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m105"
+   },
+   {
+    "call": "q104",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m105"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q106"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m107"
+   },
+   {
+    "call": "q106",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m107"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doFileOutput and doFileInput: a missing folder, a missing file, the empty path, null",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\nodir\\scos.txt",
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\nodir\\scos.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\missing.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "",
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileOutput",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "${FILES}",
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}"
+    ]
+   },
+   {
+    "calls": "r"
+   },
+   {
+    "calls": "pl"
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "q108"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m109"
+   },
+   {
+    "call": "q108",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m109"
+     }
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "q110"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     ""
+    ],
+    "as": "m111"
+   },
+   {
+    "call": "q110",
+    "method": "addMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m111"
+     }
+    ]
+   },
+   {
+    "calls": "pl"
+   }
+  ]
+ },
+ {
+  "name": "doFileInput: blank lines, \\r and \\r\\n endings, no last ending, commas in a line",
+  "osName": "Windows 11",
+  "env": {
+   "SCORM4ED_TS10ST_HOME": "C:\\zz-port-missing-home"
+  },
+  "files": true,
+  "threads": true,
+  "clock": "1234567890123",
+  "seed": {
+   "a.txt": "one\r\n\r\ntwo\r\n",
+   "b.txt": "x,y\ry\n\nz",
+   "c.txt": "",
+   "d.txt": "\r\n",
+   "e.txt": "last"
+  },
+  "steps": [
+   {
+    "new": "org.adl.logging.LogFileGenerator",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "setTestLogFolder",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "java.applet.Applet",
+    "desc": "()V",
+    "args": [],
+    "as": "a1"
+   },
+   {
+    "static": "org.adl.testsuite.util.AppletList",
+    "method": "register",
+    "desc": "(Ljava/lang/String;Ljava/applet/Applet;)V",
+    "args": [
+     "logInterface",
+     {
+      "ref": "a1"
+     }
+    ]
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "pl"
+   },
+   {
+    "window": "a1",
+    "page": "pl"
+   },
+   {
+    "new": "org.adl.testsuite.rte.sco.SCORTEDriver",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "double": "jsobject",
+    "answers": [],
+    "otherwise": null,
+    "as": "r"
+   },
+   {
+    "window": "d",
+    "page": "r"
+   },
+   {
+    "call": "d",
+    "method": "init",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\a.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\b.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\c.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\d.txt"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "doFileInput",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "${FILES}\\e.txt"
+    ]
+   }
+  ]
+ }
+]

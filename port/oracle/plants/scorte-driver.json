@@ -1,0 +1,559 @@
+{
+  "plants": [
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#<init>: constant (SCORTEDriver.ts line 95)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    this.mIsBrowserNetscape = false;\n    this.mScoCount = 0;",
+      "to": "    this.mIsBrowserNetscape = false;\n    this.mScoCount = 1;"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#startTest: equality (SCORTEDriver.ts line 183)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    if (Messages.unNull(var1).indexOf(\",\") === -1) {",
+      "to": "    if (Messages.unNull(var1).indexOf(\",\") !== -1) {"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#endTest: relational (SCORTEDriver.ts line 210)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    if (this.mScoCount < this.mNumberOfScos) {",
+      "to": "    if (this.mScoCount <= this.mNumberOfScos) {"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#endTest: constant (SCORTEDriver.ts line 217)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      deref(this.mLogger).finer(\"In SCORTEDriver.endTest(): No more SCOs to launch, sending ENDLOG message\", at(\"endTest\"));\n      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(8, \"\"));",
+      "to": "      deref(this.mLogger).finer(\"In SCORTEDriver.endTest(): No more SCOs to launch, sending ENDLOG message\", at(\"endTest\"));\n      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(9, \"\"));"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#abortSCOTest: constant (SCORTEDriver.ts line 229)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    try {\n      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(8, \"\"));",
+      "to": "    try {\n      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(9, \"\"));"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#checkDurationType: equality (SCORTEDriver.ts line 258)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    const var3 = DurationValidator.new$();\n    const var4 = var3.validate(var1);\n    if (var4 === 0) {",
+      "to": "    const var3 = DurationValidator.new$();\n    const var4 = var3.validate(var1);\n    if (var4 !== 0) {"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#checkTimeSpanType: equality (SCORTEDriver.ts line 270)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    const var3 = DateTimeValidator.new$Z(true);\n    const var4 = var3.validate(var1);\n    if (var4 === 0) {",
+      "to": "    const var3 = DateTimeValidator.new$Z(true);\n    const var4 = var3.validate(var1);\n    if (var4 !== 0) {"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#doWriteLogEntry: equality (SCORTEDriver.ts line 332)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    if (this.mSCORTETester === null) {",
+      "to": "    if (this.mSCORTETester !== null) {"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run: relational (SCORTEDriver.ts line 485)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "        for (let var3 = 0; var3 < var2.length; var3++) {",
+      "to": "        for (let var3 = 0; var3 <= var2.length; var3++) {"
+    },
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run: equality (SCORTEDriver.ts line 562)",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    if (d.mSCORTETester === null) {",
+      "to": "    if (d.mSCORTETester !== null) {"
+    },
+    {
+      "name": "init: registered under another name",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "AppletList.register(\"APIImplementation\", this);",
+      "to": "AppletList.register(\"APIImpl\", this);"
+    },
+    {
+      "name": "init: no registration",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    AppletList.register(\"APIImplementation\", this);\n",
+      "to": ""
+    },
+    {
+      "name": "init: the logger's name",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "this.mLogger = Logger.getLogger(\"org.adl.util.debug.testsuite\");",
+      "to": "this.mLogger = Logger.getLogger(\"org.adl.util.debug\");"
+    },
+    {
+      "name": "start: another eval text",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "eval(\"loadComplete()\")",
+      "to": "eval(\"loadComplete();\")"
+    },
+    {
+      "name": "getAppletInfo: one space dropped",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "\"Title: SCORTEDriver Implementation \\nAuthor",
+      "to": "\"Title: SCORTEDriver Implementation\\nAuthor"
+    },
+    {
+      "name": "getParameterInfo: the middle cell",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "[[\"None\", \"\", \"This applet",
+      "to": "[[\"None\", null as unknown as string, \"This applet"
+    },
+    {
+      "name": "setTestIDInfo: the date without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "setDate(Messages.unNull(var1))",
+      "to": "setDate(var1)"
+    },
+    {
+      "name": "setTestIDInfo: the version from the product",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "setVersion(Messages.unNull(var3))",
+      "to": "setVersion(Messages.unNull(var2))"
+    },
+    {
+      "name": "setTestIDInfo: the vendor without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "setVendor(Messages.unNull(var4))",
+      "to": "setVendor(var4)"
+    },
+    {
+      "name": "startTest: the time-out without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "this.mTimeoutPeriod = Messages.unNull(var2);",
+      "to": "this.mTimeoutPeriod = var2;"
+    },
+    {
+      "name": "startTest: the first value without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "this.mInitData.add(Messages.unNull(var3));",
+      "to": "this.mInitData.add(var3);"
+    },
+    {
+      "name": "startTest: the last value without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "this.mInitData.add(Messages.unNull(var14));",
+      "to": "this.mInitData.add(var14);"
+    },
+    {
+      "name": "startTest: two values swapped",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    this.mInitData.add(Messages.unNull(var4));\n    this.mInitData.add(Messages.unNull(var5));",
+      "to": "    this.mInitData.add(Messages.unNull(var5));\n    this.mInitData.add(Messages.unNull(var4));"
+    },
+    {
+      "name": "startTest: one SCO counted as one",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "this.mNumberOfScos = 2;",
+      "to": "this.mNumberOfScos = 1;"
+    },
+    {
+      "name": "startTest: one SCO, the count not reset",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      this.mScoCount = 0;\n      this.mNumberOfScos = 2;",
+      "to": "      this.mNumberOfScos = 2;"
+    },
+    {
+      "name": "startTest: one SCO, a new array every time",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      if (this.mScoList === null) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "startTest: a list, the count reset",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      this.mNumberOfScos = this.mScoList.length;",
+      "to": "      this.mNumberOfScos = this.mScoList.length;\n      this.mScoCount = 0;"
+    },
+    {
+      "name": "startTest: a list split keeping trailing empties",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "javaSplit(Messages.unNull(var1), \",\", 0)",
+      "to": "javaSplit(Messages.unNull(var1), \",\", -1)"
+    },
+    {
+      "name": "startTest: a list's | not made ,",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "this.mScoList[var15] = javaReplaceChar(this.mScoList[var15], \"|\", \",\");",
+      "to": "this.mScoList[var15] = this.mScoList[var15];"
+    },
+    {
+      "name": "startTest: a list's last name not made ,",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "var15 < this.mScoList.length; var15++",
+      "to": "var15 < this.mScoList.length - 1; var15++"
+    },
+    {
+      "name": "startTest: the SCO list read without bounds",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "arrayAt(this.mScoList, this.mScoCount)",
+      "to": "(this.mScoList[this.mScoCount] ?? null)"
+    },
+    {
+      "name": "startTest: the list's first name always",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "arrayAt(this.mScoList, this.mScoCount)",
+      "to": "arrayAt(this.mScoList, 0)"
+    },
+    {
+      "name": "startTest: the list's , test",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "indexOf(\",\") === -1",
+      "to": "indexOf(\"|\") === -1"
+    },
+    {
+      "name": "endTest: the tester given the first and second flags",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "deref(this.mSCORTETester).endTest(var1, var3);",
+      "to": "deref(this.mSCORTETester).endTest(var1, var2);"
+    },
+    {
+      "name": "endTest: the tester given the flags swapped",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "deref(this.mSCORTETester).endTest(var1, var3);",
+      "to": "deref(this.mSCORTETester).endTest(var3, var1);"
+    },
+    {
+      "name": "endTest: step4 on the second flag set",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      if (!var2) {",
+      "to": "      if (var2) {"
+    },
+    {
+      "name": "endTest: step4's text",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "eval(\"step4()\")",
+      "to": "eval(\"step4();\")"
+    },
+    {
+      "name": "endTest: showCheck's text",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "eval(\"showCheck()\")",
+      "to": "eval(\"showCheck();\")"
+    },
+    {
+      "name": "endTest: no ENDLOG",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(8, \"\"));\n      deref(this.mJsroot).eval(\"showCheck()\");",
+      "to": "      deref(this.mJsroot).eval(\"showCheck()\");"
+    },
+    {
+      "name": "endTest: the ENDLOG to the detailed log",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(8, \"\"));\n      deref(this.mJsroot).eval(\"showCheck()\");",
+      "to": "      DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(8, \"\"));\n      deref(this.mJsroot).eval(\"showCheck()\");"
+    },
+    {
+      "name": "endTest: the more-SCOs message",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "\"In SCORTEDriver.endTest(): More SCOs to launch, launching next SCO\"",
+      "to": "\"In SCORTEDriver.endTest(): More SCOs to launch\""
+    },
+    {
+      "name": "endTest: the no-more-SCOs message's level",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      deref(this.mLogger).finer(\"In SCORTEDriver.endTest(): No more SCOs",
+      "to": "      deref(this.mLogger).fine(\"In SCORTEDriver.endTest(): No more SCOs"
+    },
+    {
+      "name": "abortSCOTest: the detailed log not ended",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(8, \"\"));\n",
+      "to": ""
+    },
+    {
+      "name": "abortSCOTest: the summary log not ended",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "      deref(SummaryLogMessageCollection.getInstance()).addMessage(LogMessage.new$IS(8, \"\"));\n      DetailedLogMessageCollection",
+      "to": "      DetailedLogMessageCollection"
+    },
+    {
+      "name": "abortSCOTest: the exit not logged",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    deref(this.mLogger).exiting(\"SCORTEDriver\", \"abortSCOTest()\");\n",
+      "to": ""
+    },
+    {
+      "name": "setResourceType: nothing kept",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    this.mResourceType = var1;\n",
+      "to": ""
+    },
+    {
+      "name": "setIsBrowserNetscape: nothing kept",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    this.mIsBrowserNetscape = var1;\n",
+      "to": ""
+    },
+    {
+      "name": "setIsScoPartOfCP: nothing kept",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "    this.mIsScoInContentPackage = var1;\n",
+      "to": ""
+    },
+    {
+      "name": "checkTimeSpanType: the validator told no time zone",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "DateTimeValidator.new$Z(true)",
+      "to": "DateTimeValidator.new$Z(false)"
+    },
+    {
+      "name": "Initialize: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#Initialize(Ljava/lang/String;Z)Ljava/lang/String;\n  Initialize(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"initialize()\");\n    return deref(this.mSCORTETester).Initialize(var1, var2)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#Initialize(Ljava/lang/String;Z)Ljava/lang/String;\n  Initialize(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"initialize()\");\n    return deref(this.mSCORTETester).Initialize(var1, true)"
+    },
+    {
+      "name": "Terminate: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#Terminate(Ljava/lang/String;Z)Ljava/lang/String;\n  Terminate(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"terminate()\");\n    return deref(this.mSCORTETester).Terminate(var1, var2)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#Terminate(Ljava/lang/String;Z)Ljava/lang/String;\n  Terminate(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"terminate()\");\n    return deref(this.mSCORTETester).Terminate(var1, true)"
+    },
+    {
+      "name": "GetValue: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetValue(Ljava/lang/String;Z)Ljava/lang/String;\n  GetValue(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getValue()\");\n    return deref(this.mSCORTETester).GetValue(var1, var2)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetValue(Ljava/lang/String;Z)Ljava/lang/String;\n  GetValue(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getValue()\");\n    return deref(this.mSCORTETester).GetValue(var1, true)"
+    },
+    {
+      "name": "SetValue: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#SetValue(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;\n  SetValue(var1: string | null, var2: string | null, var3: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"setValue()\");\n    return deref(this.mSCORTETester).SetValue(var1, var2, var3)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#SetValue(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;\n  SetValue(var1: string | null, var2: string | null, var3: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"setValue()\");\n    return deref(this.mSCORTETester).SetValue(var1, var2, true)"
+    },
+    {
+      "name": "Commit: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#Commit(Ljava/lang/String;Z)Ljava/lang/String;\n  Commit(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"commit()\");\n    return deref(this.mSCORTETester).Commit(var1, var2)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#Commit(Ljava/lang/String;Z)Ljava/lang/String;\n  Commit(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"commit()\");\n    return deref(this.mSCORTETester).Commit(var1, true)"
+    },
+    {
+      "name": "GetErrorString: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetErrorString(Ljava/lang/String;Z)Ljava/lang/String;\n  GetErrorString(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getErrorString()\");\n    return deref(this.mSCORTETester).GetErrorString(var1, var2)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetErrorString(Ljava/lang/String;Z)Ljava/lang/String;\n  GetErrorString(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getErrorString()\");\n    return deref(this.mSCORTETester).GetErrorString(var1, true)"
+    },
+    {
+      "name": "GetDiagnostic: the flag not passed on",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetDiagnostic(Ljava/lang/String;Z)Ljava/lang/String;\n  GetDiagnostic(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getDiagnostic()\");\n    return deref(this.mSCORTETester).GetDiagnostic(var1, var2)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetDiagnostic(Ljava/lang/String;Z)Ljava/lang/String;\n  GetDiagnostic(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getDiagnostic()\");\n    return deref(this.mSCORTETester).GetDiagnostic(var1, true)"
+    },
+    {
+      "name": "GetValue: logged as setValue",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetValue(Ljava/lang/String;Z)Ljava/lang/String;\n  GetValue(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getValue()\")",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetValue(Ljava/lang/String;Z)Ljava/lang/String;\n  GetValue(var1: string | null, var2: boolean): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"setValue()\")"
+    },
+    {
+      "name": "GetLastError: not logged",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetLastError()Ljava/lang/String;\n  GetLastError(): string | null {\n    deref(this.mLogger).entering(\"SCORTEDriver\", \"getLastError()\");\n",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#GetLastError()Ljava/lang/String;\n  GetLastError(): string | null {\n"
+    },
+    {
+      "name": "isTestCompliant: always true",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver#isTestCompliant()Z\n  isTestCompliant(): boolean {\n    return deref(this.mSCORTETester).isTestCompliant();",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver#isTestCompliant()Z\n  isTestCompliant(): boolean {\n    deref(this.mSCORTETester); return true;"
+    },
+    {
+      "name": "doWriteLogEntry: the numbers swapped",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "writeLogEntry(parseJavaInt(Messages.unNull(var1)), parseJavaInt(Messages.unNull(var2)), Messages.unNull(var3))",
+      "to": "writeLogEntry(parseJavaInt(Messages.unNull(var2)), parseJavaInt(Messages.unNull(var1)), Messages.unNull(var3))"
+    },
+    {
+      "name": "doWriteLogEntry: the text without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "parseJavaInt(Messages.unNull(var2)), Messages.unNull(var3))",
+      "to": "parseJavaInt(Messages.unNull(var2)), var3)"
+    },
+    {
+      "name": "doWriteLogEntry: a lenient parse",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "writeLogEntry(parseJavaInt(Messages.unNull(var1))",
+      "to": "writeLogEntry((Number.parseInt(Messages.unNull(var1)) | 0)"
+    },
+    {
+      "name": "doFileOutput: the path without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "new$OOSS(this, this, Messages.unNull(var1), Messages.unNull(var2))",
+      "to": "new$OOSS(this, this, var1, Messages.unNull(var2))"
+    },
+    {
+      "name": "doFileOutput: the text without unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "new$OOSS(this, this, Messages.unNull(var1), Messages.unNull(var2))",
+      "to": "new$OOSS(this, this, Messages.unNull(var1), var2)"
+    },
+    {
+      "name": "doFileInput: the path with unNull",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "SCORTEDriver$PrivilegedFileInput.new$OOS(this, this, var1)",
+      "to": "SCORTEDriver$PrivilegedFileInput.new$OOS(this, this, Messages.unNull(var1))"
+    },
+    {
+      "name": "FileInput: , not made |",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;\n          this.mTxtDocument = this.mTxtDocument + javaReplaceChar(deref(var1), \",\", \"|\")",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;\n          this.mTxtDocument = this.mTxtDocument + deref(var1)"
+    },
+    {
+      "name": "FileInput: no , after a line",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;\n          this.mTxtDocument = this.mTxtDocument + javaReplaceChar(deref(var1), \",\", \"|\") + \",\"",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;\n          this.mTxtDocument = this.mTxtDocument + javaReplaceChar(deref(var1), \",\", \"|\")"
+    },
+    {
+      "name": "FileInput: blank lines skipped",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (var1 === \"\") continue;"
+    },
+    {
+      "name": "FileInput: any name read",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (true) {"
+    },
+    {
+      "name": "FileInput: .txt in any case",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().toLowerCase().endsWith(\".txt\")) {"
+    },
+    {
+      "name": "FileInput: the entry's logger name",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\")",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\")"
+    },
+    {
+      "name": "FileInput: the exit not logged",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;\n          this.mTxtDocument = this.mTxtDocument + javaReplaceChar(deref(var1), \",\", \"|\") + \",\";\n        }\n      }\n\n      var2.close();\n    } catch ($e) {\n      const var3 = caught($e, \"Exception\");\n      var3.printStackTrace();\n    }\n\n    deref(deref(this.this$0).mLogger).exiting(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileInput#run()Ljava/lang/Object;\n  run(): unknown {\n    this.mTxtDocument = \"\";\n    let var1: string | null = \"\";\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileInput\", \"run()\");\n\n    try {\n      const var2 = new JavaBufferedReader(JavaFileReader.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        while (var2.ready()) {\n          var1 = var2.readLine();\n          // Dead in the original: site R1 (translation-conventions.md), readLine's String is a new object, never the interned \"\", so var1 != \"\" always holds.\n          /* node:coverage ignore next */\n          if (false /* var1 == \"\" */) continue;\n          this.mTxtDocument = this.mTxtDocument + javaReplaceChar(deref(var1), \",\", \"|\") + \",\";\n        }\n      }\n\n      var2.close();\n    } catch ($e) {\n      const var3 = caught($e, \"Exception\");\n      var3.printStackTrace();\n    }\n\n"
+    },
+    {
+      "name": "FileOutput: | not made ,",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = var2[var3];"
+    },
+    {
+      "name": "FileOutput: no newLine after the last piece",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length - 1) continue;"
+    },
+    {
+      "name": "FileOutput: no newLine",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;\n          var1.newLine();\n",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;\n"
+    },
+    {
+      "name": "FileOutput: trailing empty pieces kept",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\")",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\", -1)"
+    },
+    {
+      "name": "FileOutput: any name written",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (true) {"
+    },
+    {
+      "name": "FileOutput: .txt in any case",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().toLowerCase().endsWith(\".txt\")) {"
+    },
+    {
+      "name": "FileOutput: not closed",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;\n          var1.newLine();\n        }\n      }\n\n      var1.close();\n",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;\n          var1.newLine();\n        }\n      }\n\n"
+    },
+    {
+      "name": "FileOutput: the entry's logger name spelled",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\")",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileOutput\", \"run()\")"
+    },
+    {
+      "name": "FileOutput: the exit's logger name spelled",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;\n          var1.newLine();\n        }\n      }\n\n      var1.close();\n    } catch ($e) {\n      const var4 = caught($e, \"Exception\");\n      var4.printStackTrace();\n    }\n\n    deref(deref(this.this$0).mLogger).exiting(\"SCORTEDriver.PrivilegedFileOoutput\", \"run()\")",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedFileOutput#run()Ljava/lang/Object;\n  run(): unknown {\n    deref(deref(this.this$0).mLogger).entering(\"SCORTEDriver.PrivilegedFileIO\", \"run()\");\n\n    try {\n      const var1 = JavaBufferedWriter.new$Writer(JavaFileWriter.new$File(this.mFile));\n      if (deref(this.mFile).toString().endsWith(\".txt\")) {\n        const var2 = javaSplit(this.mTxtDocument, \",\");\n\n        for (let var3 = 0; var3 < var2.length; var3++) {\n          var2[var3] = javaReplaceChar(var2[var3], \"|\", \",\");\n          var1.write$S(var2[var3]);\n          // Dead in the original: the loop runs only while var3 < var2.length, so var3 != var2.length always holds.\n          /* node:coverage ignore next */\n          if (var3 === var2.length) continue;\n          var1.newLine();\n        }\n      }\n\n      var1.close();\n    } catch ($e) {\n      const var4 = caught($e, \"Exception\");\n      var4.printStackTrace();\n    }\n\n    deref(deref(this.this$0).mLogger).exiting(\"SCORTEDriver.PrivilegedFileOutput\", \"run()\")"
+    },
+    {
+      "name": "LogSetup: the resource type not passed",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n"
+    },
+    {
+      "name": "LogSetup: never in a content package",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, false);"
+    },
+    {
+      "name": "LogSetup: no page for the tester",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d)",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(null"
+    },
+    {
+      "name": "LogSetup: the time-out not passed",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), SCORTEDriver.access$300(d))",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, \"5\", SCORTEDriver.access$300(d))"
+    },
+    {
+      "name": "LogSetup: the values not passed",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), SCORTEDriver.access$300(d))",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), null)"
+    },
+    {
+      "name": "LogSetup: the count not moved",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), SCORTEDriver.access$300(d));\n    d.mScoCount++;\n",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), SCORTEDriver.access$300(d));\n"
+    },
+    {
+      "name": "LogSetup: the count moved before validateSCO",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), SCORTEDriver.access$300(d));\n    d.mScoCount++;",
+      "to": "java:org.adl.testsuite.rte.sco.SCORTEDriver$PrivilegedLogSetup#run()Ljava/lang/Object;\n  run(): unknown {\n    const d = deref(this.this$0);\n    deref(d.mLogger).entering(\"SCORTEDriver.PrivilegedLogSetup\", \"run()\");\n    if (d.mSCORTETester === null) {\n      d.initializeSCOTesterClass();\n    }\n\n    deref(d.mSCORTETester).setResourceType(SCORTEDriver.access$000(d));\n    deref(d.mSCORTETester).initializeSCOTester(SCORTEDriver.access$100(d), this.scoDocument, d.mIsScoInContentPackage);\n    d.mScoCount++;\n    deref(d.mSCORTETester).validateSCO(this.scoDocument, SCORTEDriver.access$200(d), SCORTEDriver.access$300(d));"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "org.adl.testsuite.rte.sco.SCORTEDriver#startTest: constant (SCORTEDriver.ts line 170)",
+      "reason": "Vector(13) instead of Vector(12): a Vector's initial capacity is not observable through anything the tester or the scenarios read (size, get, elements); it only decides when the array grows."
+    },
+    {
+      "name": "init: LogConfig told it is the LMS side",
+      "reason": "Not observable here: configure's flag is read only after adllog.properties loads, and init() reads it from the test home cmd.exe reports, which these scenarios point at a missing folder (the replay's file system cannot hold the oracle's real home, and a loaded configuration resets the log capture). LogConfig's own replay (log-config.test.ts) pins what the flag does."
+    },
+    {
+      "name": "FileInput: the text kept from before",
+      "reason": "Equivalent: each doFileInput makes a new PrivilegedFileInput, whose constructor sets mTxtDocument to \"\", and runs it once, so run()'s own reset always finds \"\" already there."
+    },
+    {
+      "name": "InitSCOTestClass: the tester without the home",
+      "reason": "Not observable here: the tester's LogFileGenerator reads its home only to name and fill a log folder when none was set (LogFileGenerator.createTestFolderName, copyRequiredFiles), and every scenario sets one with setTestLogFolder first, as it must, or the oracle would write logs under the home, outside the scenario's folder. LogFileGenerator's own replay covers both paths."
+    }
+  ],
+  "hangs": [
+    {
+      "name": "start: the spin's test inverted",
+      "file": "src/org/adl/testsuite/rte/sco/SCORTEDriver.ts",
+      "from": "while (!AppletList.hasApplet(\"logInterface\")) { /* spin */ }",
+      "to": "while (AppletList.hasApplet(\"logInterface\")) { /* spin */ }",
+      "observed": "Not run: every scenario that calls start() registers \"logInterface\" first, so the inverted test spins forever on the port's one thread (the plant runner has no timeout). The original with this change would spin too, until the log applet was removed."
+    }
+  ]
+}
