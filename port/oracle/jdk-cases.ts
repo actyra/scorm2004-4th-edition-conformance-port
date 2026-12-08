@@ -668,6 +668,30 @@ function* fileCases(): Generator<JdkCase> {
   yield { fn: "fsOps", ops: [["mkdir", p("b")], ["write", p("A.txt"), ""], ["write", p("c.TXT"), "x"], ["mkdir", p("_u")], ["write", p("10.txt"), "y"], ["write", p("9.txt"), "z"], ["mkdir", p("a b")], ["list", T], ["listFiles", T], ["read", p("A.txt"), 8], ["mkdirs", p("B", "n")], ["list", p("b")], ["read", p("C.txt"), 8]] };
   // The canonical spelling mkdirs builds on: an existing folder in another case.
   yield { fn: "fsOps", ops: [["mkdir", p("Sub")], ["mkdirs", p("SUB", "x", "y")], ["list", p("Sub")], ["listFiles", p("sub")], ["exists", p("sub", "X", "Y")], ["listFiles", p("sub", "x")], ["mkdir", p("SUB", "z")], ["canonical", p("sub", "Z", "new.txt")], ["canonical", p("sub", "x", "..", "X", "Y")], ["canonical", p("nothere", "a")], ["write", p("SUB", "z", "F.txt"), "q"], ["canonical", p("sub", "z", "f.TXT")], ["write", p("sub", "z", "f.TXT"), "r"], ["canonical", p("SUB", "Z", "F.TXT")], ["list", p("Sub", "z")], ["canonical", T], ["canonical", p("n\u0000")]] };
+  // Names Windows forbids (LogFileGenerator puts a test name in a folder name: encode keeps these, and
+  // "http:x" keeps its colon). One fresh folder per character: mkdirs whose missing parents are fine and whose
+  // last name is not (as LogFileGenerator's log folder), then each operation on the bad name, and what exists.
+  // getCanonicalPath of a path with "?" or "*" throws IOException, but its message is not repeatable (the same
+  // op recorded "The filename, directory name, or volume label syntax is incorrect" in one run and "Invalid
+  // argument" in another, 2026-12-07), so those two characters have no canonical op; mkdirs, which discards
+  // the exception, records them. For ":" the write and read of "w:x.txt" are left out too: a colon in the last
+  // name opens an NTFS alternate data stream (oracle/probes/ads-probe.js), which test/lib/memory-fs.ts refuses
+  // rather than model, since no ADL path opens one.
+  for (const c of ["<", ">", ":", "\"", "|", "?", "*"]) {
+    const wild = c === "?" || c === "*";
+    const ops: (string | number)[][] = [["mkdirs", p("m", "n" + c + "o")], ["list", T], ["list", p("m")], ["canonical", p("m", "n" + c + "o")], ["exists", p("m", "n" + c + "o")], ["mkdirs", p("d" + c + "e", "f")], ["exists", p("d" + c + "e")], ["isDirectory", p("d" + c + "e")], ["mkdir", p("d" + c + "e")], ["canonical", p("d" + c + "e", "f")], ["write", p("d" + c + "e", "f", "g.txt"), "x"], ["write", p("w" + c + "x.txt"), "x"], ["read", p("w" + c + "x.txt"), 4], ["list", p("d" + c + "e")], ["listFiles", p("d" + c + "e")], ["list", T]];
+    const ads = (op: (string | number)[]): boolean => c === ":" && (op[0] === "write" || op[0] === "read") && String(op[1]).endsWith("x.txt") && String(op[1]).includes("\\w:");
+    yield { fn: "fsOps", ops: ops.filter((op) => !(wild && op[0] === "canonical") && !ads(op)) };
+  }
+  // The same names below a folder that is missing, as LogFileGenerator's copies meet them when mkdirs could not
+  // make the test folder: in an earlier name ("q\r?s\t.txt") and in the last ("u\v?w.txt"), each written and
+  // read. The ":" in the last name is left out, as above (an alternate data stream).
+  for (const c of ["<", ">", ":", "\"", "|", "?", "*"]) {
+    const ops: (string | number)[][] = [["write", p("q", "r" + c + "s", "t.txt"), "x"], ["read", p("q", "r" + c + "s", "t.txt"), 4]];
+    if (c !== ":") ops.push(["write", p("u", "v" + c + "w.txt"), "x"], ["read", p("u", "v" + c + "w.txt"), 4]);
+    ops.push(["list", T]);
+    yield { fn: "fsOps", ops };
+  }
 }
 
 /**
