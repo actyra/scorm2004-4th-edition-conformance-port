@@ -1,0 +1,960 @@
+{
+  "plants": [
+    {
+      "name": "init: no log manager",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    this.mLogManager = LogManager.getLogManager();",
+      "to": "    this.mLogManager = null;"
+    },
+    {
+      "name": "configure: another file name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    const var3 = \"\\\\adllog.properties\";",
+      "to": "    const var3 = \"\\\\adllog.props\";"
+    },
+    {
+      "name": "configure: another property",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    System.setProperty(\"java.util.logging.config.file\", var4);",
+      "to": "    System.setProperty(\"java.util.logging.config.files\", var4);"
+    },
+    {
+      "name": "configure: no readConfiguration",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLogManager).readConfiguration();",
+      "to": ""
+    },
+    {
+      "name": "configure: readConfiguration message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"IOException Error: \" + var41);",
+      "to": "        System.out.println(\"IOException Error:\" + var41);"
+    },
+    {
+      "name": "configure: readConfiguration failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var41 = deref(asJava($e));",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: flags start null (print.console.testsuite)",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    let var6: string | null = \"\";",
+      "to": "    let var6: string | null = null;"
+    },
+    {
+      "name": "configure: flags start null (print.file.sequencer)",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    let var12: string | null = \"\";",
+      "to": "    let var12: string | null = null;"
+    },
+    {
+      "name": "configure: flags start null (print.file.misc)",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    let var28: string | null = \"\";",
+      "to": "    let var28: string | null = null;"
+    },
+    {
+      "name": "configure: flags start true",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    let var8: string | null = \"\";",
+      "to": "    let var8: string | null = \"true\";"
+    },
+    {
+      "name": "configure: properties not loaded",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var5.load(var30);",
+      "to": ""
+    },
+    {
+      "name": "configure: not found message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"FileNotFoundException \" + var38);",
+      "to": "        System.out.println(\"FileNotFoundException: \" + var38);"
+    },
+    {
+      "name": "configure: not found taken as IOException",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (isJava($e, \"FileNotFoundException\")) {",
+      "to": "      if (isJava($e, \"FileNotFoundExceptionX\")) {"
+    },
+    {
+      "name": "configure: not found not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var38 = deref(asJava($e));",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: case-sensitive flags",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var18, \"true\")) {",
+      "to": "    if (var18 === \"true\") {"
+    },
+    {
+      "name": "configure: trimmed flags",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var22, \"true\")) {",
+      "to": "    if (javaEqualsIgnoreCase(var22 === null ? null : var22.trim(), \"true\")) {"
+    },
+    {
+      "name": "configure: print.console.testsuite misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var6 = var5.getProperty(\"org.adl.util.debug.print.console.testsuite\");",
+      "to": "      var6 = var5.getProperty(\"org.adl.util.debug.print.console.testsuitex\");"
+    },
+    {
+      "name": "configure: timestamp.console.testsuite misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var7 = var5.getProperty(\"org.adl.util.debug.timestamp.console.testsuite\");",
+      "to": "      var7 = var5.getProperty(\"org.adl.util.debug.timestamp.console.testsuitex\");"
+    },
+    {
+      "name": "configure: print.file.testsuite misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var8 = var5.getProperty(\"org.adl.util.debug.print.file.testsuite\");",
+      "to": "      var8 = var5.getProperty(\"org.adl.util.debug.print.file.testsuitex\");"
+    },
+    {
+      "name": "configure: timestamp.file.testsuite misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var9 = var5.getProperty(\"org.adl.util.debug.timestamp.file.testsuite\");",
+      "to": "      var9 = var5.getProperty(\"org.adl.util.debug.timestamp.file.testsuitex\");"
+    },
+    {
+      "name": "testsuite: console always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var6, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "testsuite: console never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var6, \"true\")) {",
+      "to": "    if (var6 === \"never\") {"
+    },
+    {
+      "name": "testsuite: console timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var7, \"true\")) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "testsuite: console timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var7, \"true\")) {",
+      "to": "      if (var7 === \"never\") {"
+    },
+    {
+      "name": "testsuite: console on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerTestSuite).addHandler(var43);",
+      "to": "      deref(this.mLoggerSequencer).addHandler(var43);"
+    },
+    {
+      "name": "testsuite: console not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerTestSuite).addHandler(var43);",
+      "to": ""
+    },
+    {
+      "name": "testsuite: file always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var8, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "testsuite: file never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var8, \"true\")) {",
+      "to": "    if (var8 === \"never\") {"
+    },
+    {
+      "name": "testsuite: file timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var9, \"true\")) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "testsuite: file timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var9, \"true\")) {",
+      "to": "        if (var9 === \"never\") {"
+    },
+    {
+      "name": "testsuite: another log name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "\"debug_testsuite.log\";",
+      "to": "\"debug-testsuite.log\";"
+    },
+    {
+      "name": "testsuite: log outside config",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var44 = javaValueOf(var1) + JavaFile.separator + \"config\" + JavaFile.separator",
+      "to": "        const var44 = javaValueOf(var1) + JavaFile.separator + \"configs\" + JavaFile.separator"
+    },
+    {
+      "name": "testsuite: always append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var44, var2);",
+      "to": "FileHandler.new$SZ(var44, true);"
+    },
+    {
+      "name": "testsuite: never append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var44, var2);",
+      "to": "FileHandler.new$SZ(var44, false);"
+    },
+    {
+      "name": "testsuite: file on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerTestSuite).addHandler(var31);",
+      "to": "        deref(this.mLoggerSequencer).addHandler(var31);"
+    },
+    {
+      "name": "testsuite: file not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerTestSuite).addHandler(var31);",
+      "to": ""
+    },
+    {
+      "name": "testsuite: another catch message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"Handler IOException Error TestSuite: \" + var37);",
+      "to": "        System.out.println(\"Handler IOException error TestSuite: \" + var37);"
+    },
+    {
+      "name": "testsuite: handler failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var37 = caught($e, \"IOException\");",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: print.console.sequencer misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var10 = var5.getProperty(\"org.adl.util.debug.print.console.sequencer\");",
+      "to": "      var10 = var5.getProperty(\"org.adl.util.debug.print.console.sequencerx\");"
+    },
+    {
+      "name": "configure: timestamp.console.sequencer misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var11 = var5.getProperty(\"org.adl.util.debug.timestamp.console.sequencer\");",
+      "to": "      var11 = var5.getProperty(\"org.adl.util.debug.timestamp.console.sequencerx\");"
+    },
+    {
+      "name": "configure: print.file.sequencer misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var12 = var5.getProperty(\"org.adl.util.debug.print.file.sequencer\");",
+      "to": "      var12 = var5.getProperty(\"org.adl.util.debug.print.file.sequencerx\");"
+    },
+    {
+      "name": "configure: timestamp.file.sequencer misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var13 = var5.getProperty(\"org.adl.util.debug.timestamp.file.sequencer\");",
+      "to": "      var13 = var5.getProperty(\"org.adl.util.debug.timestamp.file.sequencerx\");"
+    },
+    {
+      "name": "sequencer: console always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var10, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "sequencer: console never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var10, \"true\")) {",
+      "to": "    if (var10 === \"never\") {"
+    },
+    {
+      "name": "sequencer: console timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var11, \"true\")) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "sequencer: console timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var11, \"true\")) {",
+      "to": "      if (var11 === \"never\") {"
+    },
+    {
+      "name": "sequencer: console on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerSequencer).addHandler(var45);",
+      "to": "      deref(this.mLoggerSampleRTE).addHandler(var45);"
+    },
+    {
+      "name": "sequencer: console not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerSequencer).addHandler(var45);",
+      "to": ""
+    },
+    {
+      "name": "sequencer: file always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var12, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "sequencer: file never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var12, \"true\")) {",
+      "to": "    if (var12 === \"never\") {"
+    },
+    {
+      "name": "sequencer: file timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var13, \"true\")) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "sequencer: file timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var13, \"true\")) {",
+      "to": "        if (var13 === \"never\") {"
+    },
+    {
+      "name": "sequencer: another log name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "\"debug_sequencer.log\";",
+      "to": "\"debug-sequencer.log\";"
+    },
+    {
+      "name": "sequencer: log outside config",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var46 = javaValueOf(var1) + JavaFile.separator + \"config\" + JavaFile.separator",
+      "to": "        const var46 = javaValueOf(var1) + JavaFile.separator + \"configs\" + JavaFile.separator"
+    },
+    {
+      "name": "sequencer: always append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var46, var2);",
+      "to": "FileHandler.new$SZ(var46, true);"
+    },
+    {
+      "name": "sequencer: never append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var46, var2);",
+      "to": "FileHandler.new$SZ(var46, false);"
+    },
+    {
+      "name": "sequencer: file on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerSequencer).addHandler(var55);",
+      "to": "        deref(this.mLoggerSampleRTE).addHandler(var55);"
+    },
+    {
+      "name": "sequencer: file not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerSequencer).addHandler(var55);",
+      "to": ""
+    },
+    {
+      "name": "sequencer: another catch message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"Handler IOException Error Sequencer: \" + var36);",
+      "to": "        System.out.println(\"Handler IOException error Sequencer: \" + var36);"
+    },
+    {
+      "name": "sequencer: handler failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var36 = caught($e, \"IOException\");",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: print.console.samplerte misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var14 = var5.getProperty(\"org.adl.util.debug.print.console.samplerte\");",
+      "to": "      var14 = var5.getProperty(\"org.adl.util.debug.print.console.samplertex\");"
+    },
+    {
+      "name": "configure: timestamp.console.samplerte misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var15 = var5.getProperty(\"org.adl.util.debug.timestamp.console.samplerte\");",
+      "to": "      var15 = var5.getProperty(\"org.adl.util.debug.timestamp.console.samplertex\");"
+    },
+    {
+      "name": "configure: print.file.samplerte misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var16 = var5.getProperty(\"org.adl.util.debug.print.file.samplerte\");",
+      "to": "      var16 = var5.getProperty(\"org.adl.util.debug.print.file.samplertex\");"
+    },
+    {
+      "name": "configure: timestamp.file.samplerte misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var17 = var5.getProperty(\"org.adl.util.debug.timestamp.file.samplerte\");",
+      "to": "      var17 = var5.getProperty(\"org.adl.util.debug.timestamp.file.samplertex\");"
+    },
+    {
+      "name": "samplerte: console always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var14, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "samplerte: console never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var14, \"true\")) {",
+      "to": "    if (var14 === \"never\") {"
+    },
+    {
+      "name": "samplerte: console timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var15, \"true\")) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "samplerte: console timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var15, \"true\")) {",
+      "to": "      if (var15 === \"never\") {"
+    },
+    {
+      "name": "samplerte: console on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerSampleRTE).addHandler(var47);",
+      "to": "      deref(this.mLoggerValidator).addHandler(var47);"
+    },
+    {
+      "name": "samplerte: console not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerSampleRTE).addHandler(var47);",
+      "to": ""
+    },
+    {
+      "name": "samplerte: file always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var16, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "samplerte: file never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var16, \"true\")) {",
+      "to": "    if (var16 === \"never\") {"
+    },
+    {
+      "name": "samplerte: file timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var17, \"true\")) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "samplerte: file timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var17, \"true\")) {",
+      "to": "        if (var17 === \"never\") {"
+    },
+    {
+      "name": "samplerte: another log name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "\"debug_samplerte.log\";",
+      "to": "\"debug-samplerte.log\";"
+    },
+    {
+      "name": "samplerte: log outside config",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var48 = javaValueOf(var1) + JavaFile.separator + \"config\" + JavaFile.separator",
+      "to": "        const var48 = javaValueOf(var1) + JavaFile.separator + \"configs\" + JavaFile.separator"
+    },
+    {
+      "name": "samplerte: always append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var48, var2);",
+      "to": "FileHandler.new$SZ(var48, true);"
+    },
+    {
+      "name": "samplerte: never append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var48, var2);",
+      "to": "FileHandler.new$SZ(var48, false);"
+    },
+    {
+      "name": "samplerte: file on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerSampleRTE).addHandler(var56);",
+      "to": "        deref(this.mLoggerValidator).addHandler(var56);"
+    },
+    {
+      "name": "samplerte: file not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerSampleRTE).addHandler(var56);",
+      "to": ""
+    },
+    {
+      "name": "samplerte: another catch message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"Handler IOException Error: \" + var35);",
+      "to": "        System.out.println(\"Handler IOException error: \" + var35);"
+    },
+    {
+      "name": "samplerte: handler failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var35 = caught($e, \"IOException\");",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: print.console.validator misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var18 = var5.getProperty(\"org.adl.util.debug.print.console.validator\");",
+      "to": "      var18 = var5.getProperty(\"org.adl.util.debug.print.console.validatorx\");"
+    },
+    {
+      "name": "configure: timestamp.console.validator misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var19 = var5.getProperty(\"org.adl.util.debug.timestamp.console.validator\");",
+      "to": "      var19 = var5.getProperty(\"org.adl.util.debug.timestamp.console.validatorx\");"
+    },
+    {
+      "name": "configure: print.file.validator misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var20 = var5.getProperty(\"org.adl.util.debug.print.file.validator\");",
+      "to": "      var20 = var5.getProperty(\"org.adl.util.debug.print.file.validatorx\");"
+    },
+    {
+      "name": "configure: timestamp.file.validator misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var21 = var5.getProperty(\"org.adl.util.debug.timestamp.file.validator\");",
+      "to": "      var21 = var5.getProperty(\"org.adl.util.debug.timestamp.file.validatorx\");"
+    },
+    {
+      "name": "validator: console always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var18, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "validator: console never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var18, \"true\")) {",
+      "to": "    if (var18 === \"never\") {"
+    },
+    {
+      "name": "validator: console timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var19, \"true\")) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "validator: console timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var19, \"true\")) {",
+      "to": "      if (var19 === \"never\") {"
+    },
+    {
+      "name": "validator: console on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerValidator).addHandler(var49);",
+      "to": "      deref(this.mLoggerDataModel).addHandler(var49);"
+    },
+    {
+      "name": "validator: console not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerValidator).addHandler(var49);",
+      "to": ""
+    },
+    {
+      "name": "validator: file always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var20, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "validator: file never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var20, \"true\")) {",
+      "to": "    if (var20 === \"never\") {"
+    },
+    {
+      "name": "validator: file timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var21, \"true\")) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "validator: file timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var21, \"true\")) {",
+      "to": "        if (var21 === \"never\") {"
+    },
+    {
+      "name": "validator: another log name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "\"debug_validator.log\";",
+      "to": "\"debug-validator.log\";"
+    },
+    {
+      "name": "validator: log outside config",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var50 = javaValueOf(var1) + JavaFile.separator + \"config\" + JavaFile.separator",
+      "to": "        const var50 = javaValueOf(var1) + JavaFile.separator + \"configs\" + JavaFile.separator"
+    },
+    {
+      "name": "validator: always append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var50, var2);",
+      "to": "FileHandler.new$SZ(var50, true);"
+    },
+    {
+      "name": "validator: never append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var50, var2);",
+      "to": "FileHandler.new$SZ(var50, false);"
+    },
+    {
+      "name": "validator: file on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerValidator).addHandler(var57);",
+      "to": "        deref(this.mLoggerDataModel).addHandler(var57);"
+    },
+    {
+      "name": "validator: file not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerValidator).addHandler(var57);",
+      "to": ""
+    },
+    {
+      "name": "validator: another catch message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"Handler IOException Error: \" + var34);",
+      "to": "        System.out.println(\"Handler IOException error: \" + var34);"
+    },
+    {
+      "name": "validator: handler failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var34 = caught($e, \"IOException\");",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: print.console.datamodel misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var22 = var5.getProperty(\"org.adl.util.debug.print.console.datamodel\");",
+      "to": "      var22 = var5.getProperty(\"org.adl.util.debug.print.console.datamodelx\");"
+    },
+    {
+      "name": "configure: timestamp.console.datamodel misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var23 = var5.getProperty(\"org.adl.util.debug.timestamp.console.datamodel\");",
+      "to": "      var23 = var5.getProperty(\"org.adl.util.debug.timestamp.console.datamodelx\");"
+    },
+    {
+      "name": "configure: print.file.datamodel misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var24 = var5.getProperty(\"org.adl.util.debug.print.file.datamodel\");",
+      "to": "      var24 = var5.getProperty(\"org.adl.util.debug.print.file.datamodelx\");"
+    },
+    {
+      "name": "configure: timestamp.file.datamodel misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var25 = var5.getProperty(\"org.adl.util.debug.timestamp.file.datamodel\");",
+      "to": "      var25 = var5.getProperty(\"org.adl.util.debug.timestamp.file.datamodelx\");"
+    },
+    {
+      "name": "datamodel: console always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var22, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "datamodel: console never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var22, \"true\")) {",
+      "to": "    if (var22 === \"never\") {"
+    },
+    {
+      "name": "datamodel: console timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var23, \"true\")) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "datamodel: console timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var23, \"true\")) {",
+      "to": "      if (var23 === \"never\") {"
+    },
+    {
+      "name": "datamodel: console on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerDataModel).addHandler(var51);",
+      "to": "      deref(this.mLoggerMisc).addHandler(var51);"
+    },
+    {
+      "name": "datamodel: console not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerDataModel).addHandler(var51);",
+      "to": ""
+    },
+    {
+      "name": "datamodel: file always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var24, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "datamodel: file never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var24, \"true\")) {",
+      "to": "    if (var24 === \"never\") {"
+    },
+    {
+      "name": "datamodel: file timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var25, \"true\")) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "datamodel: file timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var25, \"true\")) {",
+      "to": "        if (var25 === \"never\") {"
+    },
+    {
+      "name": "datamodel: another log name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "\"debug_datamodel.log\";",
+      "to": "\"debug-datamodel.log\";"
+    },
+    {
+      "name": "datamodel: log outside config",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var52 = javaValueOf(var1) + JavaFile.separator + \"config\" + JavaFile.separator",
+      "to": "        const var52 = javaValueOf(var1) + JavaFile.separator + \"configs\" + JavaFile.separator"
+    },
+    {
+      "name": "datamodel: always append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var52, var2);",
+      "to": "FileHandler.new$SZ(var52, true);"
+    },
+    {
+      "name": "datamodel: never append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var52, var2);",
+      "to": "FileHandler.new$SZ(var52, false);"
+    },
+    {
+      "name": "datamodel: file on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerDataModel).addHandler(var58);",
+      "to": "        deref(this.mLoggerMisc).addHandler(var58);"
+    },
+    {
+      "name": "datamodel: file not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerDataModel).addHandler(var58);",
+      "to": ""
+    },
+    {
+      "name": "datamodel: another catch message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"Handler IOException Error: \" + var33);",
+      "to": "        System.out.println(\"Handler IOException error: \" + var33);"
+    },
+    {
+      "name": "datamodel: handler failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var33 = caught($e, \"IOException\");",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "configure: print.console.misc misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var26 = var5.getProperty(\"org.adl.util.debug.print.console.misc\");",
+      "to": "      var26 = var5.getProperty(\"org.adl.util.debug.print.console.miscx\");"
+    },
+    {
+      "name": "configure: timestamp.console.misc misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var27 = var5.getProperty(\"org.adl.util.debug.timestamp.console.misc\");",
+      "to": "      var27 = var5.getProperty(\"org.adl.util.debug.timestamp.console.miscx\");"
+    },
+    {
+      "name": "configure: print.file.misc misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var28 = var5.getProperty(\"org.adl.util.debug.print.file.misc\");",
+      "to": "      var28 = var5.getProperty(\"org.adl.util.debug.print.file.miscx\");"
+    },
+    {
+      "name": "configure: timestamp.file.misc misspelled",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var29 = var5.getProperty(\"org.adl.util.debug.timestamp.file.misc\");",
+      "to": "      var29 = var5.getProperty(\"org.adl.util.debug.timestamp.file.miscx\");"
+    },
+    {
+      "name": "misc: console always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var26, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "misc: console never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var26, \"true\")) {",
+      "to": "    if (var26 === \"never\") {"
+    },
+    {
+      "name": "misc: console timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var27, \"true\")) {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "misc: console timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      if (javaEqualsIgnoreCase(var27, \"true\")) {",
+      "to": "      if (var27 === \"never\") {"
+    },
+    {
+      "name": "misc: console on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerMisc).addHandler(var53);",
+      "to": "      deref(this.mLoggerTestSuite).addHandler(var53);"
+    },
+    {
+      "name": "misc: console not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      deref(this.mLoggerMisc).addHandler(var53);",
+      "to": ""
+    },
+    {
+      "name": "misc: file always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var28, \"true\")) {",
+      "to": "    if (true) {"
+    },
+    {
+      "name": "misc: file never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "    if (javaEqualsIgnoreCase(var28, \"true\")) {",
+      "to": "    if (var28 === \"never\") {"
+    },
+    {
+      "name": "misc: file timestamp always",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var29, \"true\")) {",
+      "to": "        if (true) {"
+    },
+    {
+      "name": "misc: file timestamp never",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        if (javaEqualsIgnoreCase(var29, \"true\")) {",
+      "to": "        if (var29 === \"never\") {"
+    },
+    {
+      "name": "misc: another log name",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "\"debug_misc.log\";",
+      "to": "\"debug-misc.log\";"
+    },
+    {
+      "name": "misc: log outside config",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var54 = javaValueOf(var1) + JavaFile.separator + \"config\" + JavaFile.separator",
+      "to": "        const var54 = javaValueOf(var1) + JavaFile.separator + \"configs\" + JavaFile.separator"
+    },
+    {
+      "name": "misc: always append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var54, var2);",
+      "to": "FileHandler.new$SZ(var54, true);"
+    },
+    {
+      "name": "misc: never append",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "FileHandler.new$SZ(var54, var2);",
+      "to": "FileHandler.new$SZ(var54, false);"
+    },
+    {
+      "name": "misc: file on another logger",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerMisc).addHandler(var59);",
+      "to": "        deref(this.mLoggerTestSuite).addHandler(var59);"
+    },
+    {
+      "name": "misc: file not added",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        deref(this.mLoggerMisc).addHandler(var59);",
+      "to": ""
+    },
+    {
+      "name": "misc: another catch message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"Handler IOException Error: \" + var32);",
+      "to": "        System.out.println(\"Handler IOException error: \" + var32);"
+    },
+    {
+      "name": "misc: handler failure not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var32 = caught($e, \"IOException\");",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "harness: ADL loggers keep their level",
+      "file": "test/lib/call-replay.ts",
+      "from": "      l.setLevel(Level.ALL);\n      l.setUseParentHandlers(false);",
+      "to": "      l.setUseParentHandlers(false);"
+    },
+    {
+      "name": "harness: ADL loggers keep their handlers",
+      "file": "test/lib/call-replay.ts",
+      "from": "      for (const h of l.getHandlers()) l.removeHandler(h);",
+      "to": ""
+    },
+    {
+      "name": "harness: locks kept across scenarios",
+      "file": "test/lib/call-replay.ts",
+      "from": "    forgetFileHandlerLocks();",
+      "to": ""
+    },
+    {
+      "name": "harness: readsLogConfig ignored",
+      "file": "test/lib/call-replay.ts",
+      "from": "      setSystemProperty(\"java.util.logging.config.class\", null);",
+      "to": ""
+    },
+    {
+      "name": "harness: no reset after readsLogConfig",
+      "file": "test/lib/call-replay.ts",
+      "from": "      Logger.reset();",
+      "to": ""
+    },
+    {
+      "name": "harness: log step FINER as FINEST",
+      "file": "test/lib/call-replay.ts",
+      "from": "            case \"FINER\": l.finer(msg, src); break;",
+      "to": "            case \"FINER\": l.finest(msg, src); break;"
+    },
+    {
+      "name": "harness: handlers step without levels",
+      "file": "test/lib/call-replay.ts",
+      "from": "              return [javaName(h), f === null ? null : javaName(f), h.getLevel().getName()];",
+      "to": "              return [javaName(h), f === null ? null : javaName(f), \"ALL\"];"
+    },
+    {
+      "name": "harness: handlers step without formatters",
+      "file": "test/lib/call-replay.ts",
+      "from": "              return [javaName(h), f === null ? null : javaName(f), h.getLevel().getName()];",
+      "to": "              return [javaName(h), null, h.getLevel().getName()];"
+    },
+    {
+      "name": "harness: files decoded as Latin-1",
+      "file": "test/lib/call-replay.ts",
+      "from": "      return new TextDecoder(\"utf-8\", { fatal: true, ignoreBOM: true }).decode(b);",
+      "to": "      return new TextDecoder(\"latin1\").decode(b);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "configure: / before config",
+      "reason": "On Windows java.io.File normalizes \"/\" to \"\\\" (WinNTFileSystem.normalize) before FileInputStream opens the path or names it in its FileNotFoundException, and LogManager opens the property's value through File too; the port's JavaFile normalizes the same way, so the file opened and every recorded message are the same. The property's own text differs, and nothing reads it but LogManager. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "harness: ADL loggers keep parent handlers",
+      "reason": "No scenario gives the root logger a handler: the harness reads no configuration (java.util.logging.config.class java.lang.Object), and no file a readsLogConfig scenario reads has a handlers key (those scenarios have no log steps besides). A record passed on to the root reaches nothing, on both sides. Planted, run and missed 2026-12-07."
+    },
+    {
+      "name": "harness: lock files reported",
+      "reason": "The port's FileHandler never writes to its .lck file, and an empty file is never reported (a new file's text \"\" equals the empty start). The skip exists for the oracle, where reading a lock file an open handler region-locks fails on Windows. Planted, run and missed 2026-12-07."
+    }
+  ]
+}

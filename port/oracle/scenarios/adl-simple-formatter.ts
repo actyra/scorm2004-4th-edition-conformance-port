@@ -14,8 +14,9 @@
  *   text with a line break and non-ASCII characters;
  * - every standard level, for its localized name;
  * - the same record twice, and a second formatter; format(null).
- * Each scenario pins the clock: LogRecord's constructor reads it (its millis field, which the formatter
- * never prints).
+ * Each scenario pins the clock: the formatter's constructor reads it (SimpleFormatter's new Date(), which
+ * the clock agent rewrites; the formatter never prints it). LogRecord's constructor reads the real clock,
+ * which the agent leaves alone (docs/design/translation-conventions.md, the logRecord step).
  */
 import type { Scenario, Step } from "./messages.ts";
 

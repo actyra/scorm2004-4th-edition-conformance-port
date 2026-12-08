@@ -581,8 +581,35 @@ sourceMethodName? }, as: "r" }`) builds `new LogRecord(Level.parse(level), messa
 for each key given, recorded as `{"logRecord": true}`; it is how ADLSimpleFormatter's scenarios hand
 `format` a record. A key left out calls no setter: Java 8 then infers the source lazily from the first
 frame after a `java.util.logging.Logger` frame, and a record built by the script has none, so the source
-stays null on both sides. The constructor reads the clock (the record's millis), so such a scenario pins
-one. Parameters are not offered: no ADL call logs any.
+stays null on both sides. Parameters are not offered: no ADL call logs any. The record's constructor reads
+the clock, but in `java.util.logging`, which the clock agent does not rewrite, so that read is the real
+clock and is not counted. What makes such a scenario pin one is the formatter: Java 8's `SimpleFormatter`
+constructor (so `ADLSimpleFormatter`'s, and `ConsoleHandler`'s default one) makes a `new Date()` (rt.jar,
+javap), which is rewritten. Until phase1/log-config this paragraph gave the record as the reason; the
+first LogConfig recording showed otherwise (scenarios that logged with no clock passed the unpinned-read
+check, and the first one to make a formatter failed it).
+
+A `log` step (`{ log: { logger: "org.adl.util.debug.testsuite", level: "FINE", message: "m" } }`) sends a
+record through a named logger, `logp(level, "C", "m", message)`, and so through the handlers ADL's code put
+on it; recorded as `{"log": true}`, with the record in `jul` and what a handler wrote in `files`. A
+`handlers` step (`{ handlers: "<logger name>" }`) records the handlers on a logger, in order, as
+`[handler class, formatter class, level name]`, the harness's capture left out. Together they are how
+LogConfig's scenarios read back what `configure` set up: a `ConsoleHandler` prints to System.err, which is
+not recorded, and a record through `SimpleFormatter` carries the oracle's real time (above), so those are
+read back as handlers, and only `ADLSimpleFormatter` lines as file text. At each scenario's start the
+replay leaves the six ADL loggers as the harness's `captureLogging()` does (no handler, level ALL, no
+parent handlers) and forgets the FileHandler locks the earlier scenarios took: in the oracle those handlers
+stay open, but on files in an earlier scenario's folder, so their locks never meet a later scenario's.
+A file a FileHandler locks (`*.lck`) is never reported: an open handler holds a region lock on it, which
+makes reading it fail on Windows, and it is always empty. A file without a byte order mark is decoded as
+UTF-8 on both sides (well-formed only; the replay refuses malformed bytes), and a seed may hold "\r".
+
+A scenario marked `"readsLogConfig": true` runs with `java.util.logging.config.class` cleared, so
+`LogManager.readConfiguration()` reads the file `java.util.logging.config.file` names, as in the Test
+Suite; the harness otherwise makes it read nothing, so that `LogConfig.configure` cannot reset the capture.
+Its reset does remove the capture, so such a scenario has no `log` steps. After it the property is set again
+and `LogManager.reset()` runs (Java 8: an empty configuration, every handler closed and removed, the
+root at INFO), in the replay `Logger.reset()`.
 
 An `attributes` step (`{ attributes: [["result", "INFO~text"], [null, "v"]], as: "a" }`) builds an
 `org.xml.sax.helpers.AttributesImpl` with `addAttribute("", qName, qName, "CDATA", value)` for each pair

@@ -33,7 +33,9 @@ test("the replay refuses a seed the oracle would refuse", () => {
   const seeded = (seed: Record<string, string | null>): Scenario => ({ name: "s", files: true, seed, steps: [] });
   assert.throws(() => replay(seeded({ "a/": "x" })), /a folder ends in \/ with null, a file is text/);
   assert.throws(() => replay(seeded({ "a.txt": null })), /a folder ends in \/ with null, a file is text/);
-  assert.throws(() => replay(seeded({ "a.txt": "caf\u00e9" })), /printable ASCII or newlines/);
+  assert.throws(() => replay(seeded({ "a.txt": "caf\u00e9" })), /printable ASCII or line breaks/);
+  assert.throws(() => replay(seeded({ "a.txt": "a\tb" })), /printable ASCII or line breaks/);
+  assert.doesNotThrow(() => replay(seeded({ "a.txt": "a\r\nb\n" })));
   for (const rel of ["../a.txt", "a/./b.txt", "a\\b.txt", "/a.txt"]) assert.throws(() => replay(seeded({ [rel]: "x" })), /a relative path with \/ between plain names/);
 });
 

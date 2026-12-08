@@ -290,6 +290,9 @@ var H = (function () {
       var p = it.next();
       if (!Files.isRegularFile(p)) continue;
       var rel = String(home.relativize(p)).replace(/\\/g, "/");
+      // A FileHandler's lock file: an open handler holds a region lock on it, which makes reading it fail on
+      // Windows, and it is always empty (a new empty file is not reported anyway).
+      if (/\.lck$/i.test(rel)) continue;
       if (/\.(gif|jpg|png|xsl|css|js)$/i.test(rel)) {
         if (!(rel in seen)) { seen[rel] = "copied"; out[rel] = "<copied " + Files.size(p) + " bytes>"; }
         continue;
@@ -367,7 +370,7 @@ var H = (function () {
   return {
     U: U, setLib: setLib, freshLoader: freshLoader, cls: cls, type: type, field: field, getStatic: getStatic,
     allocate: allocate, recordingWindow: recordingWindow, captureLogging: captureLogging, capture: capture_,
-    captureLight: captureLight, adlThreads: adlThreads,
+    captureLight: captureLight, adlThreads: adlThreads, isCapture: function (h) { return h === capture; },
     setHome: setHome, thrown: thrown, jstr: jstr, readJson: readJson, writeJson: writeJson, log: log,
     JSObject: JSObject,
   };

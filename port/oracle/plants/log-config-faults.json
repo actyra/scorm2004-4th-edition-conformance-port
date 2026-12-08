@@ -1,0 +1,29 @@
+{
+  "plants": [
+    {
+      "name": "faults: stream not closed",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var30.close();",
+      "to": ""
+    },
+    {
+      "name": "faults: IOException message",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        System.out.println(\"IOException \" + var39);",
+      "to": "        System.out.println(\"IOException: \" + var39);"
+    },
+    {
+      "name": "faults: IOException not caught",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "        const var39 = deref(asJava($e));",
+      "to": "        throw $e;"
+    },
+    {
+      "name": "faults: close before the flags",
+      "file": "src/org/adl/util/debug/LogConfig.ts",
+      "from": "      var6 = var5.getProperty(\"org.adl.util.debug.print.console.testsuite\");",
+      "to": "      var30.close();\n      var6 = var5.getProperty(\"org.adl.util.debug.print.console.testsuite\");"
+    }
+  ],
+  "equivalent": []
+}
