@@ -13,10 +13,14 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { PageDouble, runOriginal, runOriginalHandler, type PageSpec } from "./lib/page-double.ts";
 import { handler, scriptBlocks } from "./lib/page-html.ts";
+import { pageModel } from "./lib/page-model.ts";
 import * as SCORTEMain from "../src/pages/TestSuite/scoRTE/SCORTEMain.ts";
 import * as SCORTETopframe from "../src/pages/TestSuite/scoRTE/SCORTETopframe.ts";
 import * as aboutIntro from "../src/pages/TestSuite/scoRTE/aboutIntro.ts";
 import * as SCOWrapper from "../src/pages/TestSuite/scoRTE/SCOWrapper.ts";
+import * as ADLDataUI from "../src/pages/TestSuite/scoRTE/ADL_Data_UI.ts";
+import * as CommentsFromLMSUI from "../src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts";
+import * as ObjectivesUI from "../src/pages/TestSuite/scoRTE/Objectives_UI.ts";
 import * as About from "../src/pages/TestSuite/scripts/About.ts";
 import * as BrowserDetect from "../src/pages/TestSuite/scripts/BrowserDetect.ts";
 import * as EmulationCode from "../src/pages/TestSuite/scripts/EmulationCode.ts";
@@ -302,6 +306,8 @@ interface PageUnit {
   blocks: Record<number, (g: never) => void>;
   srcs: Record<string, (g: never) => void>;
   handlers: Record<string, (this: never, g: never, event: unknown) => unknown>;
+  /** The page's elements and forms from its HTML (test/lib/page-model.ts), a handler run on its own element. */
+  model?: boolean;
 }
 
 /** Runs a handler of the page on an element double made from its tag's attributes (and `own`), on both sides. */
@@ -315,7 +321,10 @@ function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string
   const text = original(unit.path);
   const dir = unit.path.slice(0, unit.path.lastIndexOf("/") + 1);
   const run = (side: "original" | "translation"): string[] => {
-    const d = new PageDouble(page());
+    const model = unit.model === true ? pageModel(text) : null;
+    const spec = page();
+    if (model !== null) spec.document = Object.assign(model.document, (spec.document as object | undefined) ?? {});
+    const d = new PageDouble(spec, model === null ? [] : model.elements.map((e) => [e.name, e.element] as [string, object]));
     for (const b of scriptBlocks(text)) {
       d.step(`block ${b.block}${"src" in b ? ` (${b.src})` : ""}`, () => {
         if ("src" in b) {
@@ -332,7 +341,12 @@ function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string
     }
     const handle: RunHandler = (key, own = {}, form = null, event = undefined) => {
       const h = handler(text, key);
-      const element = d.wrap(`<${key}>`, { ...h.attributes, ...own });
+      let element: unknown;
+      if (model !== null) {
+        const at = model.elementOf(key);
+        element = d.wrap(key, Object.assign(at.element, own));
+        form = form ?? (at.form === null ? null : d.wrap(`form of ${key}`, at.form));
+      } else element = d.wrap(`<${key}>`, { ...h.attributes, ...own });
       if (side === "original") return runOriginalHandler(d, h.code, element, form, event);
       const fn = unit.handlers[key] as ((this: unknown, g: unknown, event: unknown) => unknown) | undefined;
       if (fn === undefined) throw new Error(`${unit.path}: no translation of ${key}`);
@@ -446,4 +460,111 @@ test("SCOWrapper.htm: the file URL replaces only the first backslash", () => {
   const log = samePage(wrapperUnit, wrapperPage("5.0", { scoToTest: "C:\\fakepath\\a\\sco.htm", href: "h" }), (_w, d, run) => d.step("onload", () => run("handler:frameset.onload@172")));
   assert.ok(log.includes("get parent.frames.stagearea = <stagearea>"));
   assert.ok(log.includes('set stagearea.location = "file://C:/fakepath\\\\a\\\\sco.htm"'));
+});
+
+// The data-entry windows SCORTEInstructions.htm opens ----------------------------------------------------------
+
+/** One of the data-entry windows: its opener (SCORTEInstructions.htm), which validates and takes the collection. */
+function entryPage(validDates: boolean[] = []): () => PageSpec {
+  return () => {
+    let i = 0;
+    return {
+      alert: (_m: string) => undefined,
+      opener: {
+        validateDateTime: (_v: unknown) => validDates[i++ % Math.max(validDates.length, 1)] ?? false,
+        doneAddingDataMap: () => undefined,
+        doneAddingComments: () => undefined,
+        doneAddingObjective: () => undefined,
+      },
+    };
+  };
+}
+
+/** Sets form fields as a person types them: through the page's own document, on both sides alike. */
+const fill = (w: Record<string, unknown>, values: Record<string, string>): void => {
+  const doc = w.document as { getElementById(id: string): { value: string } };
+  for (const [id, v] of Object.entries(values)) doc.getElementById(id).value = v;
+};
+
+test("ADL_Data_UI.htm: data maps checked, collected and handed to the opener", () => {
+  const unit: PageUnit = {
+    path: "TestSuite/scoRTE/ADL_Data_UI.htm",
+    model: true,
+    blocks: { 2: ADLDataUI.block2 },
+    srcs: { "../scripts/EmulationCode.js": EmulationCode.install },
+    handlers: { "handler:input.onclick@192": ADLDataUI.input_onclick_192, "handler:input.onclick@198": ADLDataUI.input_onclick_198 },
+  };
+  const log = samePage(unit, entryPage(), (w, d, run) => {
+    d.step("Set with nothing typed (the selects start at true)", () => run("handler:input.onclick@192"));
+    for (const values of [
+      { datamap_id: "", datamap_read: "", datamap_write: "" },
+      { datamap_id: "m1", datamap_read: "", datamap_write: "false" },
+      { datamap_id: "m1", datamap_read: "true", datamap_write: "" },
+      { datamap_id: "m1", datamap_read: "true", datamap_write: "false" },
+      { datamap_id: "m2", datamap_read: "false", datamap_write: "true" },
+    ]) {
+      d.step(`Set ${JSON.stringify(values)}`, () => {
+        fill(w, values);
+        return run("handler:input.onclick@192");
+      });
+    }
+    d.step("Done", () => run("handler:input.onclick@198"));
+  });
+  assert.ok(log.includes('set opener.datamapData = "[5i]m1[6a]true<>false[EODM][5i]m2[6a]false<>true[EODM]"'));
+  assert.ok(log.some((l) => l.startsWith('call alert("The following errors were encountered:\\nThe DataMap Identifier is required\\nThe Read Shared Data')));
+});
+
+test("CommentsFromLMS_UI.htm: comments added when the opener accepts the time stamp", () => {
+  const unit: PageUnit = {
+    path: "TestSuite/scoRTE/CommentsFromLMS_UI.htm",
+    model: true,
+    blocks: { 2: CommentsFromLMSUI.block2 },
+    srcs: { "../scripts/EmulationCode.js": EmulationCode.install },
+    handlers: { "handler:input.onclick@171": CommentsFromLMSUI.input_onclick_171, "handler:input.onclick@177": CommentsFromLMSUI.input_onclick_177 },
+  };
+  const log = samePage(unit, entryPage([false, true, true]), (w, d, run) => {
+    for (const values of [
+      { comment: "c0", location: "l0", timestamp: "bad" },
+      { comment: "c1", location: "l1", timestamp: "2009-04-07T12:00:00" },
+      { comment: "", location: "", timestamp: "2009" },
+    ]) {
+      d.step(`Add ${JSON.stringify(values)}`, () => {
+        fill(w, values);
+        return run("handler:input.onclick@171");
+      });
+    }
+    d.step("Done", () => run("handler:input.onclick@177"));
+  });
+  assert.ok(log.includes('set opener.commentsFromLMS = "[1c]c1[2l]l1[3t]2009-04-07T12:00:00[EOC][1c][2l][3t]2009[EOC]"'));
+  assert.ok(log.includes('call opener.validateDateTime("bad") on <opener>'));
+});
+
+test("Objectives_UI.htm: objectives checked as JavaScript compares text with numbers, collected, handed back", () => {
+  const unit: PageUnit = {
+    path: "TestSuite/scoRTE/Objectives_UI.htm",
+    model: true,
+    blocks: { 2: ObjectivesUI.block2 },
+    srcs: { "../scripts/EmulationCode.js": EmulationCode.install },
+    handlers: { "handler:input.onclick@194": ObjectivesUI.input_onclick_194, "handler:input.onclick@200": ObjectivesUI.input_onclick_200 },
+  };
+  const log = samePage(unit, entryPage(), (w, d, run) => {
+    for (const [id, score, status] of [
+      ["", "0.5", ""],
+      ["o1", "2", "passed"],
+      ["o1", "-1.5", "passed"],
+      ["o1", "abc", "passed"],
+      ["", "abc", "failed"],
+      ["o1", "1.0", "passed"],
+      ["o2", "", "unknown"],
+      ["o3", " ", ""],
+      ["o4", "-1", "failed"],
+    ]) {
+      d.step(`Add ${id}/${JSON.stringify(score)}/${status}`, () => {
+        fill(w, { obj_id: id, obj_scaled_score: score, obj_success_status: status });
+        return run("handler:input.onclick@194");
+      });
+    }
+    d.step("Done", () => run("handler:input.onclick@200"));
+  });
+  assert.ok(log.includes('set opener.objectivesData = "[4i]o1[5c]1.0[6u]passed[EOO][4i]o2[5c][6u]unknown[EOO][4i]o3[5c] [6u][EOO][4i]o4[5c]-1[6u]failed[EOO]"'), "an empty and a blank score let through");
 });

@@ -35,7 +35,9 @@ export class PageDouble {
   /** The window, and in node:vm the context's global proxy, which a script reaches as `window` or `this`. */
   private readonly windows = new Set<unknown>();
 
-  constructor(page: PageSpec) {
+  /** `named`: page objects to name before any is reached (a page's elements, "#id"), so each keeps its name. */
+  constructor(page: PageSpec, named: [string, object][] = []) {
+    for (const [n, o] of named) this.wrap(n, o);
     // A browser's window always has a document; a page that gives none gets an empty one.
     for (const [k, v] of Object.entries({ document: {}, ...page })) this.window[k] = this.wrap(k, v);
     // window.window is the window, as in a browser; it is left out of the snapshot.

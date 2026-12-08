@@ -56,7 +56,8 @@ instead.
 
 **Built so far (#75 and #76, 2026-12-08): the oracle, the three shared scripts** (BrowserDetect.js, About.js,
 EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 12 members, #76), **and the first pages** (SCORTEMain.htm,
-SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77).
+SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the three data-entry pages**
+(ADL_Data_UI.htm, CommentsFromLMS_UI.htm, Objectives_UI.htm: 18 members, #78).
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -98,6 +99,18 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77).
     call.
   - Script objects (an API object made with `new`) are shown by their own properties, so the snapshot
     compares their members. A page object is shown by the name it was first reached by.
+- **Forms (#78)**: test/lib/page-model.ts makes a page's elements from its own HTML.
+  - Every tag outside the scripts that has an id, a name or a handler becomes an element. Its properties
+    come from its attributes, and its starting value is the one a browser gives:
+    - an input's value attribute, or "on" for a checkbox;
+    - a select's selected option, or its first;
+    - a textarea's text.
+  - A form exposes its controls by name and by id, the document finds elements by id, and the document holds
+    each form under its name.
+  - An element is named `#id` in the log.
+  - A handler runs on its own element, with that element's form in its scope.
+  - Shown red by hand: a form given a `done` property makes the original call the form's `done`, while
+    the translation calls the window's, and the logs differ.
 - **The oracle** (test/lib/page-double.ts, test/page-scripts.test.ts):
   - The double is a window of recording page objects: navigator, document, elements, alert and so on.
   - The original runs in `node:vm` on a context made from it, so its declarations land on it as a
@@ -117,7 +130,7 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77).
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
   - `src/pages/**` is in the 100% coverage gate.
-  - 151 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 147 caught. The
+  - 194 plants (`oracle/plants/page-scripts.json`, from `scripts/plants-page-scripts.mjs`): 190 caught. The
     other four are equivalent, each with its reason in the file:
     - `Number(v) < 6` against `v < 6`, where both convert by ToNumber;
     - `g.opener` against `g.window.opener`, the same property of the same object;
@@ -130,9 +143,8 @@ SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77).
   - A window with no opener throws at load and again at the call, on both sides. A window holding its own
     `API_1484_11` shows that the opener's API object is the one called.
 - **Next:**
-  - the SCO test's other pages: the three data-entry pages (ADL_Data_UI.htm, CommentsFromLMS_UI.htm,
-    Objectives_UI.htm), Log.htm, and SCORTEInstructions.htm. These use forms and the log and driver
-    applets, so they need an element model of their forms and recording stand-ins for the applets.
+  - Log.htm and SCORTEInstructions.htm, the SCO test's last two pages, which call the log and driver
+    applets: they need recording stand-ins for the applets.
 
 ### D3. A service worker puts one script tag into each page it delivers. FOR REVIEW
 
@@ -552,7 +564,7 @@ box cannot give: H8, open.
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
    scripts (#75), API_13.js (#76), the first four
-   pages (#77).
+   pages (#77), the three data-entry pages (#78).
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)

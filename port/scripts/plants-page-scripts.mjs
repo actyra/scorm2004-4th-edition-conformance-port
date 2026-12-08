@@ -1,6 +1,6 @@
 // Writes oracle/plants/page-scripts.json, run against test/page-scripts.test.ts: plants for the statements of
 // the translated page scripts (D2): BrowserDetect.js, About.js, EmulationCode.js, API_13.js and the scripts of
-// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm and SCOWrapper.htm, including the JavaScript
+// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm and the three data-entry pages, including the JavaScript
 // semantics a translation could be tempted to "fix" (string < number, the faults kept).
 // Checks that every "from" occurs exactly once in its file.
 // Run from port/: node scripts/plants-page-scripts.mjs
@@ -15,6 +15,11 @@ const main = p("src/pages/TestSuite/scoRTE/SCORTEMain.ts");
 const topf = p("src/pages/TestSuite/scoRTE/SCORTETopframe.ts");
 const intro = p("src/pages/TestSuite/scoRTE/aboutIntro.ts");
 const wrap = p("src/pages/TestSuite/scoRTE/SCOWrapper.ts");
+// The three data-entry pages share function names, so their plants are named with the page.
+const named = (page, file) => (name, from, to) => p(file)(`${page} ${name}`, from, to);
+const dm = named("ADL_Data_UI", "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts");
+const cm = named("CommentsFromLMS_UI", "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts");
+const ob = named("Objectives_UI", "src/pages/TestSuite/scoRTE/Objectives_UI.ts");
 // The functions with the same shape (Initialize, Terminate, Commit) are planted one by one, each in its own text.
 const shaped = (fn) => [
   api(`${fn}: null accepted`, R`    result = api13.${fn}(iInParameter, false);`, R`    result = api13.${fn}(iInParameter, iInParameter === null);`),
@@ -359,6 +364,86 @@ const plants = [
   wrap("block2: the 2004 constructor fills nothing", R`    APIObject2004.call(this, g);`, R``),
   wrap("onload: nothing launched", R`  g.launchSCO();
 }`, R`}`),
+
+  dm("add: read from the write field", R`const mapread = g.document.getElementById("datamap_read").value;`, R`const mapread = g.document.getElementById("datamap_write").value;`),
+  dm("add: identifier not required", R`  if (identifier == "") {
+    errors++;
+    errMsg += "The DataMap Identifier is required\n";
+  }`, R``),
+  dm("add: read not required", R`  if (mapread == "") {`, R`  if (false) {`),
+  dm("add: write not required", R`  if (mapwrite == "") {`, R`  if (false) {`),
+  dm("add: one message line lost", R`    errMsg += "The Read Shared Data must be set to true or false \n";`, R``),
+  dm("add: no alert", R`    g.alert(errMsg);`, R``),
+  dm("add: collected even with errors", R`  if (errors != 0) {
+    g.alert(errMsg);
+  } else {`, R`  if (errors != 0) {
+    g.alert(errMsg);
+  }
+  {`),
+  dm("add: read and write swapped", R`"[6a]" + mapread + "<>" + mapwrite`, R`"[6a]" + mapwrite + "<>" + mapread`),
+  dm("add: no end mark", R`    g.myDataMap += "[EODM]";
+`, ""),
+  dm("add: form kept", R`  if (!errors) {
+    g.clearForm();
+  }`, R``),
+  dm("add: form cleared on errors", R`  if (!errors) {
+    g.clearForm();
+  }`, R`  g.clearForm();`),
+  dm("clearForm: write kept", R`  g.document.getElementById("datamap_write").value = "";
+`, ""),
+  dm("done: not handed over", R`  g.window.opener.datamapData = g.myDataMap;
+`, ""),
+  dm("done: opener not told", R`  g.window.opener.doneAddingDataMap();
+`, ""),
+  dm("block2: starts with text", R`  g.myDataMap = "";`, R`  g.myDataMap = " ";`),
+  dm("Set: does Done", R`export function input_onclick_192(this: unknown, g: ADLDataUIWindow, _event: unknown): void {
+  g.addToCollectionOfMaps();`, R`export function input_onclick_192(this: unknown, g: ADLDataUIWindow, _event: unknown): void {
+  g.done();`),
+  dm("Done: does nothing", R`export function input_onclick_198(this: unknown, g: ADLDataUIWindow, _event: unknown): void {
+  g.done();`, R`export function input_onclick_198(this: unknown, g: ADLDataUIWindow, _event: unknown): void {`),
+
+  cm("add: the comment as the time stamp", R`  iTimestamp = g.document.getElementById("timestamp").value;`, R`  iTimestamp = g.document.getElementById("comment").value;`),
+  cm("add: not validated", R`  if (g.window.opener.validateDateTime(iTimestamp)) {`, R`  if (true) {`),
+  cm("add: validation inverted", R`  if (g.window.opener.validateDateTime(iTimestamp)) {`, R`  if (!g.window.opener.validateDateTime(iTimestamp)) {`),
+  cm("add: location mark", R`"[2l]"`, R`"[2L]"`),
+  cm("add: time stamp from the kept value", R`    g.myCommentsFromLMS += "[3t]" + g.document.getElementById("timestamp").value;`, R`    g.myCommentsFromLMS += "[3t]" + String(iTimestamp);`),
+  cm("add: no alert", R`    g.alert("Date Time must be a Valid TimeInterval of the " + "form P[yY][mM][dD][T[hH][mM][s[.s]S]\n");`, R``),
+  cm("add: alert without the line end", R`[s[.s]S]\n");`, R`[s[.s]S]");`),
+  cm("add: no error counted", R`    errors++;
+  }
+
+  if (!errors) {`, R`  }
+
+  if (!errors) {`),
+  cm("clearForm: location kept", R`  g.document.getElementById("location").value = "";
+`, ""),
+  cm("done: opener not told", R`  g.window.opener.doneAddingComments();
+`, ""),
+  cm("Add: does Done", R`export function input_onclick_171(this: unknown, g: CommentsFromLMSUIWindow, _event: unknown): void {
+  g.addToCollectionOfLMSComments();`, R`export function input_onclick_171(this: unknown, g: CommentsFromLMSUIWindow, _event: unknown): void {
+  g.done();`),
+
+  ob("add: identifier not required", R`  if (identifier == "") {`, R`  if (false) {`),
+  ob("add: score from the identifier", R`const scaled_score = g.document.getElementById("obj_scaled_score").value;`, R`const scaled_score = g.document.getElementById("obj_id").value;`),
+  ob("add: score as a number", R`const scaled_score = g.document.getElementById("obj_scaled_score").value;`, R`const scaled_score = Number(g.document.getElementById("obj_scaled_score").value) as unknown as string;`),
+  ob("add: -1 refused", R`(scaled_score as unknown as number) < -1.0`, R`(scaled_score as unknown as number) <= -1.0`),
+  ob("add: 1 refused", R`(scaled_score as unknown as number) > 1.0`, R`(scaled_score as unknown as number) >= 1.0`),
+  ob("add: NaN let through", R` || isNaN(scaled_score as unknown as number) != false`, R``),
+  ob("add: empty refused", R`isNaN(scaled_score as unknown as number) != false`, R`(isNaN(scaled_score as unknown as number) || scaled_score.trim() === "") != false`),
+  ob("add: no alert", R`    g.alert(errMsg);`, R``),
+  ob("add: score mark", R`"[5c]"`, R`"[5s]"`),
+  ob("add: status not read", R`    const success_status = g.document.getElementById("obj_success_status").value;`, R`    const success_status = "";`),
+  ob("add: no end mark", R`    g.myObjectives += "[EOO]";
+`, ""),
+  ob("add: form kept", R`  if (!errors) {
+    g.clearForm();
+  }`, R``),
+  ob("clearForm: status kept", R`  g.document.getElementById("obj_success_status").value = "";
+`, ""),
+  ob("done: not handed over", R`  g.window.opener.objectivesData = g.myObjectives;
+`, ""),
+  ob("Done: does nothing", R`export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {
+  g.done();`, R`export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {`),
 ];
 
 for (const pl of plants) {
