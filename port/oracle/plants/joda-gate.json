@@ -13,12 +13,6 @@
       "to": "if (!(k in shims) && false) problems.push(`${id}: ${k}`);\n  }\n  return problems;"
     },
     {
-      "name": "Joda gate: only classes with a class-level tag checked (split classes skipped, as before phase1/joda-durations)",
-      "file": "test/jdk-surface.test.ts",
-      "from": "    if (!library.has(id)) continue;\n",
-      "to": "    if (!library.has(id) || !measure(ledger).unitsStarted.has(id)) continue;\n"
-    },
-    {
       "name": "Joda gate: the ArithmeticException(String) shim entry missing",
       "file": "ledger/jdk-shims.json",
       "from": "\"java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V\":",
@@ -39,14 +33,18 @@
     {
       "name": "Joda exception check: a class whose superclass leaves the slice at a JDK exception not seen as a Throwable",
       "file": "test/jdk-surface.test.ts",
-      "from": "!/(Exception|Error|Throwable)$/.test(top)",
-      "to": "!/(Error|Throwable)$/.test(top)"
+      "from": " = slice.classes[top].super;\n    if (top === null || !/(Exception|Error|Throwable)$/.test(top))",
+      "to": " = slice.classes[top].super;\n    if (top === null || !/(Error|Throwable)$/.test(top))"
     }
   ],
   "equivalent": [
     {
       "name": "Joda gate: a split class held to all of its reached members' JDK references, not only the translated ones",
       "reason": "Stricter, never looser: the whole class's references include the translated members' ones, so no gap can hide. Today it also changes nothing, since every reference of FieldUtils' untranslated verifyValueBounds is already in ledger/jdk-shims.json (ADL uses new Integer(int) and StringBuffer). The test 'the Joda gate covers a class split across pull requests' pins the per-member reading instead."
+    },
+    {
+      "name": "Joda gate: only classes with a class-level tag checked (split classes skipped, as before phase1/joda-durations)",
+      "reason": "Equivalent since phase1/joda-core: every Joda class with a member tag has its unit tag (the jdk-surface test that no class of the slice is left split), so limiting the gate to unit-tagged classes skips none. Found missed at main in #101, by running this plant alone on main."
     }
   ]
 }

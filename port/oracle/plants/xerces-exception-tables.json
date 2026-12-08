@@ -1,0 +1,9 @@
+{
+ "plants": [
+  { "name": "XNIException under Exception", "file": "src/java/runtime.ts", "from": "  XNIException: \"RuntimeException\",", "to": "  XNIException: \"Exception\"," },
+  { "name": "XNIException in another package", "file": "src/java/runtime.ts", "from": "  XNIException: \"org.apache.xerces.xni\",", "to": "  XNIException: \"org.apache.xerces\"," },
+  { "name": "XMLParseException in XNIException's package", "file": "src/java/runtime.ts", "from": "  XMLParseException: \"org.apache.xerces.xni.parser\",", "to": "  XMLParseException: \"org.apache.xerces.xni\"," },
+  { "name": "Xerces exception check: a class whose superclass leaves the slice at a JDK exception not seen as a Throwable", "file": "test/jdk-surface.test.ts", "from": " = xslice.classes[top].super;\n    if (top === null || !/(Exception|Error|Throwable)$/.test(top))", "to": " = xslice.classes[top].super;\n    if (top === null || !/(Error|Throwable)$/.test(top))" }
+ ],
+ "equivalent": []
+}

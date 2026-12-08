@@ -1,0 +1,19 @@
+{
+ "plants": [
+  { "name": "no field copied from a locator", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "    if (xMLLocator !== null) {", "to": "    if (false) {" },
+  { "name": "the literal system id from the base", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "this.fLiteralSystemId = xMLLocator.getLiteralSystemId();", "to": "this.fLiteralSystemId = xMLLocator.getBaseSystemId();" },
+  { "name": "the base system id not copied", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "      this.fBaseSystemId = xMLLocator.getBaseSystemId();\n", "to": "" },
+  { "name": "the line number from the column", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "this.fLineNumber = xMLLocator.getLineNumber();", "to": "this.fLineNumber = xMLLocator.getColumnNumber();" },
+  { "name": "the column number not copied", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "      this.fColumnNumber = xMLLocator.getColumnNumber();\n", "to": "" },
+  { "name": "line number initialized to 0", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "  protected fLineNumber: number = -1;", "to": "  protected fLineNumber: number = 0;" },
+  { "name": "column number initialized to 0", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "  protected fColumnNumber: number = -1;", "to": "  protected fColumnNumber: number = 0;" },
+  { "name": "getPublicId answers the expanded id", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "    return this.fPublicId;", "to": "    return this.fExpandedSystemId;" },
+  { "name": "getLineNumber answers the column", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "    return this.fLineNumber;", "to": "    return this.fColumnNumber;" },
+  { "name": "an XMLParseException built as an XNIException", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "new XMLParseException(\"XMLParseException\", string)", "to": "new XMLParseException(\"XNIException\", string)" },
+  { "name": "toString() not refused", "file": "src/org/apache/xerces/xni/parser/XMLParseException.ts", "from": "    throw new Error(\"XMLParseException.toString() is not translated yet", "to": "    return \"\";\n    throw new Error(\"XMLParseException.toString() is not translated yet" },
+  { "name": "the message dropped", "file": "src/org/apache/xerces/xni/XNIException.ts", "from": "new XNIException(\"XNIException\", string)", "to": "new XNIException(\"XNIException\", null)" },
+  { "name": "getException answers something", "file": "src/org/apache/xerces/xni/XNIException.ts", "from": "    return this.fException;", "to": "    return this as unknown as JavaException;" },
+  { "name": "XMLParseException under RuntimeException", "file": "src/java/runtime.ts", "from": "  XMLParseException: \"XNIException\",", "to": "  XMLParseException: \"RuntimeException\"," }
+ ],
+ "equivalent": []
+}

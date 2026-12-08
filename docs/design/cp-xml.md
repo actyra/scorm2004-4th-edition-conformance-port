@@ -400,7 +400,15 @@ schema validation, comes last.
      case "properties" parses each whole on Java 8 and in the port, key for key. XMLMessageFormatter (#100):
      its two members and MessageFormat's shim (jdk-oracle case "messageFormat"); every XMLMessages value
      formats on Java 8 without throwing, so its FormatFailed catch is exempted as dead, as is its
-     `string2 == null` block; the bundle reload compares Locales by reference (`ledger/xerces-identity.json`);
+     `string2 == null` block; the bundle reload compares Locales by reference (`ledger/xerces-identity.json`).
+     XNIException and XMLParseException (#101): library exception classes (runtime.ts HIERARCHY and PACKAGE,
+     held to the class files by `test/jdk-surface.test.ts`), split to the members the parse runs, with the
+     XMLLocator and XMLResourceIdentifier interfaces they read through. The call oracle's `xmlLocator` double
+     gives a distinct value per getter, so each copied field is told apart. XMLParseException.toString(),
+     overridden in the original and not run by the parse, refuses with a plain Error until it is translated.
+     XMLErrorReporter follows in two steps: DefaultErrorHandler first, which reportError falls back to when no
+     handler is set and which writes to System.err, so the harness must capture System.err on both sides
+     before it can compare what that class prints; then XMLErrorReporter itself;
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which
