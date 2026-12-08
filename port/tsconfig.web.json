@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": false,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "outDir": ".build/web-emit",
+    "rootDir": ".",
+    "types": [],
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["web/host/jvm.ts", "web/host/page.ts", "web/sw.ts", "web-types/*.d.ts"]
+}

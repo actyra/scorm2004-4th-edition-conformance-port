@@ -1,0 +1,139 @@
+/**
+ * The page host's script in each of ADL's pages (docs/design/page-host.md, D3 to D6), served as site/port/host.js
+ * and put first in the page's <head> by the service worker (web/sw.ts). A classic script with no imports: it
+ * runs before ADL's scripts and before the page's applet elements are parsed.
+ *
+ * It finds the session's JVM (web/host/jvm.ts): the one on the outermost same-origin top-level window along
+ * this window's opener chain (the session's first window). If none is made yet, it has that window make it:
+ * every applet of every frame and window then lives in that window's realm, as the plug-in's applets lived in
+ * one JVM. A page with no JVM to reach (opened before the bundle was served) is left as it is: the page shows
+ * as it does without Java.
+ *
+ * Each applet element (an <object> or <applet> naming a Java class, not inside another one) is bound once: the
+ * JVM makes the applet and runs init() (and start() when it may), and the element gets the applet's methods.
+ * SPIKE: every method of the translated class is put on the element, and arguments and results pass as they
+ * are, with a Java long given as a number; D6's conversions by method descriptor replace this.
+ */
+(() => {
+  interface PageJvm {
+    createApplet(javaName: string, win: Window): Record<string, unknown>;
+    parsed(win: Window): void;
+    leave(win: Window): void;
+  }
+  type HostWindow = Window & { __scorm2004Jvm?: PageJvm; __scorm2004PortCreateJvm?: () => PageJvm };
+
+  /** The JVM on the session's first window, made there if it is not yet; null when no window can make one. */
+  function sessionJvm(): PageJvm | null {
+    let withJvm: HostWindow | null = null;
+    let withFactory: HostWindow | null = null;
+    let t: HostWindow | null = window.top as HostWindow | null;
+    for (let i = 0; t !== null && i < 100; i++) {
+      try {
+        if (t.__scorm2004Jvm !== undefined) withJvm = t;
+        if (typeof t.__scorm2004PortCreateJvm === "function") withFactory = t;
+        const o = t.opener as HostWindow | null;
+        t = o === null ? null : (o.top as HostWindow | null);
+      } catch {
+        break; // another origin: the session's windows end here
+      }
+    }
+    if (withJvm !== null) return withJvm.__scorm2004Jvm!;
+    if (withFactory === null) return null;
+    withFactory.__scorm2004Jvm = withFactory.__scorm2004PortCreateJvm!();
+    return withFactory.__scorm2004Jvm;
+  }
+
+  /** The Java binary name an applet element names, or null when it names none. */
+  function appletClass(el: Element): string | null {
+    const binary = (s: string): string => s.trim().replace(/\.class$/i, "").replace(/\//g, ".");
+    const classid = el.getAttribute("classid");
+    if (el.tagName === "OBJECT" && classid !== null && /^java:/i.test(classid)) return binary(classid.slice(5));
+    if (el.tagName === "OBJECT" && (el.getAttribute("type") ?? "").toLowerCase() === "application/x-java-applet") {
+      for (const p of Array.from(el.children)) {
+        if (p.tagName === "PARAM" && (p.getAttribute("name") ?? "").toLowerCase() === "code") return binary(p.getAttribute("value") ?? "");
+      }
+    }
+    if (el.tagName === "APPLET" && el.getAttribute("code") !== null) return binary(el.getAttribute("code")!);
+    return null;
+  }
+
+  const bound = new WeakSet<Element>();
+  const hidden = new Set<string>();
+  let sheet: CSSStyleSheet | null = null;
+  function hideFallback(selector: string): void {
+    if (hidden.has(selector)) return;
+    hidden.add(selector);
+    if (sheet === null) {
+      sheet = new CSSStyleSheet();
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    }
+    sheet.insertRule(`${selector} { display: none !important; }`, sheet.cssRules.length);
+  }
+  let jvm: PageJvm | null | undefined;
+
+  function bind(el: Element): void {
+    if (bound.has(el)) return;
+    const javaName = appletClass(el);
+    if (javaName === null) return;
+    for (let a = el.parentElement; a !== null; a = a.parentElement) if (bound.has(a)) return; // an inner fallback
+    if (jvm === undefined) jvm = sessionJvm();
+    if (jvm === null) return;
+    let applet: Record<string, unknown>;
+    try {
+      applet = jvm.createApplet(javaName, window);
+    } catch (e) {
+      // Not ported yet: the element is left as it is, and the page shows what it shows without Java.
+      console.warn(`page host: ${javaName} not bound: ${String(e)}`);
+      return;
+    }
+    bound.add(el);
+    // The plug-in drew the applet in the element's own box (0 by 0 on every ADL page) and none of the element's
+    // fallback content ("This browser does not have a Java Plug-in"): the host shows the same.
+    // The element is sized as its attributes say; its children (the fallback, parsed after this runs) are hidden
+    // by a rule of this document's own adopted style sheet, which adds no node to the page, for the elements that
+    // name this class in the same attribute (only bound classes: an unported applet keeps its fallback).
+    const html = el as HTMLElement;
+    const px = (a: string): string => (/^\d+$/.test(el.getAttribute(a) ?? "") ? `${el.getAttribute(a)}px` : "auto");
+    html.style.setProperty("display", "inline-block");
+    html.style.setProperty("width", px("width"));
+    html.style.setProperty("height", px("height"));
+    const attr = el.getAttribute("classid") !== null ? "classid" : el.tagName === "APPLET" ? "code" : null;
+    if (attr !== null) hideFallback(`${el.tagName.toLowerCase()}[${attr}="${el.getAttribute(attr)!.replace(/["\\]/g, "\\$&")}"] > *`);
+    const names = new Set<string>();
+    for (let p = Object.getPrototypeOf(applet) as object | null; p !== null && p !== Object.prototype; p = Object.getPrototypeOf(p) as object | null) {
+      for (const n of Object.getOwnPropertyNames(p)) if (n !== "constructor" && !n.startsWith("init$") && !n.startsWith("$")) names.add(n);
+    }
+    for (const n of names) {
+      const f = applet[n];
+      if (typeof f !== "function") continue;
+      Object.defineProperty(el, n, {
+        configurable: true,
+        value: (...args: unknown[]): unknown => {
+          const r = (f as (...a: unknown[]) => unknown).apply(applet, args);
+          return typeof r === "bigint" ? Number(r) : r;
+        },
+      });
+    }
+  }
+
+  function scan(root: ParentNode): void {
+    for (const el of Array.from(root.querySelectorAll("object, applet"))) bind(el);
+  }
+
+  new MutationObserver((records) => {
+    for (const r of records) {
+      for (const n of Array.from(r.addedNodes)) {
+        if (n.nodeType !== 1) continue;
+        bind(n as Element);
+        scan(n as Element);
+      }
+    }
+  }).observe(document, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", () => {
+    scan(document);
+    if (jvm) jvm.parsed(window);
+  });
+  window.addEventListener("pagehide", () => {
+    if (jvm) jvm.leave(window);
+  });
+})();

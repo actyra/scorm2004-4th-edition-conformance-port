@@ -12,16 +12,9 @@
  *
  *   node --experimental-strip-types --no-warnings web/verify/site-e2e.ts
  */
-import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
-import type { AddressInfo } from "node:net";
-import { dirname, extname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const port = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const site = join(port, "site");
-const BASE = "/scorm2004-4th-edition-conformance-port/";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { BASE, Chrome, port, serveSite, servedPaths } from "./harness.ts";
 
 /** Requests that fail in the original too, with why (each was checked absent from the installer). */
 const DEAD: Record<string, string> = {
@@ -42,97 +35,10 @@ const DIALOGS: Record<string, string[]> = {
   "TestSuite/Log.htm": [NOT_TESTED, NOT_TESTED],
 };
 
-const TYPES: Record<string, string> = {
-  ".htm": "text/html", ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".jpg": "image/jpeg",
-  ".gif": "image/gif", ".png": "image/png", ".xml": "text/xml", ".xsl": "text/xml", ".jar": "application/java-archive",
-  ".txt": "text/plain",
-};
-
-/**
- * The served paths, in exact case, from the build's site/files.txt. On Linux (CI) each must be a file on disk
- * under exactly that name; on a case-blind disk two spellings share one entry, so only the listing can say which
- * spellings are served.
- */
-const served = new Set(readFileSync(join(site, "files.txt"), "utf8").split("\n").filter((l) => l !== ""));
-if (process.platform === "linux") {
-  const walk = (d: string, pre: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n), pre + n + "/") : [pre + n]));
-  const onDisk = new Set(walk(site, ""));
-  for (const p of served) if (!onDisk.has(p)) throw new Error(`site-e2e: files.txt lists ${p}, not on disk in that case`);
-  for (const p of onDisk) if (!served.has(p)) throw new Error(`site-e2e: ${p} is on disk but not in files.txt`);
-}
-/** The file served at a path under the site, in exact case, else null (a folder serves its index.html). */
-function exactFile(rel: string): string | null {
-  const p = rel === "" || rel.endsWith("/") ? rel + "index.html" : rel;
-  return served.has(p) ? join(site, p) : null;
-}
-
-const server = createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
-  const file = path.startsWith(BASE) ? exactFile(path.slice(BASE.length)) : null;
-  if (file === null) {
-    res.writeHead(404, { "content-type": "text/plain" }).end("404");
-    return;
-  }
-  res.writeHead(200, { "content-type": TYPES[extname(file).toLowerCase()] ?? "application/octet-stream" }).end(readFileSync(file));
-});
-await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
-const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-
-function findChrome(): string {
-  const c = [
-    process.env.CHROME_PATH,
-    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
-    "/usr/bin/google-chrome",
-    "/usr/bin/google-chrome-stable",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  ].find((p) => p !== undefined && existsSync(p));
-  if (c === undefined) throw new Error("site-e2e: Chrome not found; set CHROME_PATH");
-  return c;
-}
-
-// A fresh profile each run. Chrome writes its DevTools port to DevToolsActivePort there; on Windows the process
-// started can hand over to another and exit at once, so its stderr and exit say nothing. It is closed through
-// the protocol (Browser.close), not by killing the process started.
-const profile = join(port, "web", "verify", "out", `chrome-profile-${process.pid}`);
-rmSync(profile, { recursive: true, force: true });
-mkdirSync(profile, { recursive: true });
-spawn(findChrome(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--disable-extensions", "about:blank"], { stdio: "ignore", detached: true }).unref();
-const wsUrl = await (async (): Promise<string> => {
-  const file = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 120; i++) {
-    if (existsSync(file)) {
-      const [p, path] = readFileSync(file, "utf8").split(/\r?\n/);
-      if (p && path) return `ws://127.0.0.1:${p}${path}`;
-    }
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  throw new Error("site-e2e: Chrome did not start (no DevToolsActivePort after 30 s)");
-})();
-
-const ws = new WebSocket(wsUrl);
-await new Promise((r) => ws.addEventListener("open", r, { once: true }));
-let nextId = 1;
-const pending = new Map<number, { resolve: (v: Record<string, unknown>) => void; reject: (e: Error) => void }>();
-type Listener = (params: Record<string, unknown>, sessionId?: string) => void;
-const listeners = new Map<string, Listener[]>();
-ws.addEventListener("message", (ev) => {
-  const msg = JSON.parse(String(ev.data)) as { id?: number; result?: Record<string, unknown>; error?: { message: string }; method?: string; params?: Record<string, unknown>; sessionId?: string };
-  if (msg.id !== undefined) {
-    const p = pending.get(msg.id);
-    pending.delete(msg.id);
-    if (msg.error) p?.reject(new Error(msg.error.message));
-    else p?.resolve(msg.result ?? {});
-  } else if (msg.method) for (const l of listeners.get(msg.method) ?? []) l(msg.params ?? {}, msg.sessionId);
-});
-function send(method: string, params: Record<string, unknown> = {}, sessionId?: string): Promise<Record<string, unknown>> {
-  const id = nextId++;
-  ws.send(JSON.stringify({ id, method, params, sessionId }));
-  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
-}
-const on = (method: string, l: Listener): void => void (listeners.get(method) ?? listeners.set(method, []).get(method)!).push(l);
+const { origin, server } = await serveSite(servedPaths("site-e2e"));
+const chrome = await Chrome.launch("site-e2e");
+const send = chrome.send.bind(chrome);
+const on = chrome.on.bind(chrome);
 
 const { targetId } = (await send("Target.createTarget", { url: "about:blank" })) as { targetId: string };
 const { sessionId } = (await send("Target.attachToTarget", { targetId, flatten: true })) as { sessionId: string };
@@ -241,14 +147,8 @@ if (bad.length) problems.push(...bad.map((b) => `request failed: ${b}`));
 for (const d of Object.keys(DEAD)) if (!deadSeen.has(d)) problems.push(`DEAD lists ${d}, which no page requested`);
 if (JSON.stringify(dialogs) !== JSON.stringify(DIALOGS)) problems.push(`dialogs raised ${JSON.stringify(dialogs)}, not ${JSON.stringify(DIALOGS)}`);
 
-await send("Browser.close").catch(() => undefined);
+await chrome.close();
 server.close();
-await new Promise((r) => setTimeout(r, 1500));
-try {
-  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-} catch {
-  /* a profile Chrome still holds is left in web/verify/out (ignored by git) */
-}
 console.log(`site-e2e: ${visited.length} pages opened, ${ours} requests to the site, ${ours - bad.length} as expected (${deadSeen.size} the original's dead references)`);
 if (problems.length) {
   console.error("site-e2e: FAILED\n  " + [...new Set(problems)].join("\n  "));

@@ -36,6 +36,8 @@ jobs:
         run: npm run build:web
       - name: Browser check of the built site, served in exact case as Pages serves it (headless Chrome)
         run: npm run verify:web
+      - name: Page host spike, D3 to D5 of docs/design/page-host.md (headless Chrome)
+        run: npm run verify:host-spike
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
