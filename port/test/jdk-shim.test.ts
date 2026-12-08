@@ -32,7 +32,11 @@ import { JavaGregorianCalendar } from "../src/java/calendar.ts";
 import { javaMathAbsLong, javaMathLog } from "../src/java/math.ts";
 import { JavaArrays, JavaHashMap } from "../src/java/collections.ts";
 import { JavaStringBuffer } from "../src/java/StringBuffer.ts";
-import type { HashMapKey } from "../oracle/jdk-cases.ts";
+import type { HashMapKey, LogOp, LogRec } from "../oracle/jdk-cases.ts";
+import { ConsoleHandler, FileHandler, Formatter, type Handler, Level, LogManager, LogRecord, Logger, SimpleFormatter } from "../src/java/logging.ts";
+import { JavaProperties } from "../src/java/properties.ts";
+import { setSystemErr } from "../src/java/system.ts";
+import { javaValueOf } from "../src/java/runtime.ts";
 import { JavaException, javaConcat, javaIdentityHashCode, javaObjectHashCode, javaSuperclassName } from "../src/java/runtime.ts";
 import { javaCaseInsensitiveCompare, javaRegionMatches } from "../src/java/casing.ts";
 import { JavaDateFormatSymbols, JavaLocale } from "../src/java/Locale.ts";
@@ -150,6 +154,158 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
       return { thr: j.toString() };
     }
   });
+}
+
+/** The jdk-oracle's "plain" formatter (oracle/jdk-oracle.js loggingOps): "<logger> <level> <message>". */
+class PlainFormatter extends Formatter {
+  format(r: LogRecord): string {
+    return javaValueOf(r.getLoggerName()) + " " + r.getLevel().getName() + " " + javaValueOf(r.getMessage());
+  }
+}
+
+/** The jdk-oracle's "npe" formatter: the message, NullPointerException for a null one (Objects.requireNonNull). */
+class NpeFormatter extends Formatter {
+  format(r: LogRecord): string {
+    return deref(r.getMessage());
+  }
+}
+
+/** The jdk-oracle's "headed" formatter: the message, the head "<head>" and the tail "<tail>". */
+class HeadedFormatter extends Formatter {
+  format(r: LogRecord): string {
+    return javaValueOf(r.getMessage());
+  }
+  override getHead(): string {
+    return "<head>";
+  }
+  override getTail(): string {
+    return "<tail>";
+  }
+}
+
+/**
+ * jdk-oracle case logging (oracle/jdk-oracle.js loggingOps), on a fresh MemoryFileSystem with "${T}": the
+ * logging reset first (Logger.resetAll, a fresh JVM's, then LogManager.reset, as the oracle runs it), System.err
+ * recorded, no host clock (no record here is formatted with the time unless its millis were set).
+ */
+function loggingCase(ops: LogOp[]): { ops: Result[]; err: string } {
+  const fs = new MemoryFileSystem(["${T}"]);
+  setHostFileSystem(fs);
+  let err = "";
+  setSystemErr((t) => (err += t));
+  Logger.resetAll();
+  Logger.reset();
+  const handlers = new Map<string, Handler>();
+  const propsSet: string[] = [];
+  const record = (rec: LogRec | null): LogRecord | null => {
+    if (rec === null) return null;
+    const r = LogRecord.new$OS(Level.parse(rec.level), rec.msg);
+    r.setMillis(BigInt(rec.millis));
+    r.setSourceClassName(rec.cls);
+    r.setSourceMethodName(rec.method);
+    r.setLoggerName(rec.logger);
+    return r;
+  };
+  const onHandler = new Set(["handlerLevel", "setFormatter", "close", "publish"]);
+  try {
+    const out = ops.map((op): Result => {
+      const [name, a, b, c] = op as [string, ...any[]];
+      if ((onHandler.has(name) && !handlers.has(a)) || (name === "addHandler" && b !== null && !handlers.has(b))) return { ret: "no handler" };
+      try {
+        switch (name) {
+          case "write": {
+            const h = fs.openForWrite(a);
+            if ("reason" in h) throw new Error(h.reason);
+            fs.write(h.handle, Uint8Array.from(b as string, (ch) => ch.charCodeAt(0)));
+            fs.close(h.handle);
+            return { ret: "written" };
+          }
+          case "mkdir": return { ret: new JavaFile(a).mkdir() };
+          case "setProp": {
+            const prev = JavaSystem.setProperty(a, b);
+            propsSet.push(a);
+            return { ret: prev };
+          }
+          case "clearProp": {
+            const prev = JavaSystem.getProperty(a);
+            setSystemProperty(a, null);
+            return { ret: prev };
+          }
+          case "readConfig": LogManager.getLogManager().readConfiguration(); return { ret: "read" };
+          case "getProperty": return { ret: LogManager.getLogManager().getProperty(a) };
+          case "level": return { ret: Logger.getLogger(a).getLevel()?.getName() ?? null };
+          case "handlers": return { ret: Logger.getLogger(a).getHandlers().map((h) => (h.constructor as unknown as { $javaName: string }).$javaName) };
+          case "noParent": Logger.getLogger(a).setUseParentHandlers(false); return { ret: "set" };
+          case "fileHandler": handlers.set(a, FileHandler.new$SZ(b, c)); return { ret: "made" };
+          case "consoleHandler": handlers.set(a, ConsoleHandler.new$()); return { ret: "made" };
+          case "handlerLevel": return { ret: handlers.get(a)!.getLevel().getName() };
+          case "setFormatter": handlers.get(a)!.setFormatter(b === "simple" ? new SimpleFormatter() : b === "plain" ? new PlainFormatter() : b === "npe" ? new NpeFormatter() : b === "headed" ? new HeadedFormatter() : null); return { ret: "set" };
+          case "addHandler": Logger.getLogger(a).addHandler(b === null ? null : handlers.get(b)!); return { ret: "added" };
+          case "close": handlers.get(a)!.close(); return { ret: "closed" };
+          case "many": {
+            for (let i = 0; i < (a as number); i++) handlers.set("many" + i, FileHandler.new$SZ(b, false));
+            return { ret: a };
+          }
+          case "log": {
+            // logp(level, "C", "m", msg): the port's level methods take the source explicitly.
+            const l = Logger.getLogger(a);
+            const src = { cls: "C", method: "m" };
+            const level = b as string;
+            if (level === "FINER") l.finer(c, src);
+            else if (level === "FINE") l.fine(c, src);
+            else if (level === "INFO") l.info(c, src);
+            else if (level === "WARNING") l.warning(c, src);
+            else if (level === "SEVERE") l.severe(c, src);
+            else throw new Error("bad log level " + level);
+            return { ret: "logged" };
+          }
+          case "publish": handlers.get(a)!.publish(record(b)); return { ret: "published" };
+          case "format": return { ret: new SimpleFormatter().format(record(a)!) };
+          case "props": {
+            const p = JavaProperties.new$();
+            const input = JavaFileInputStream.new$S(a);
+            p.load(input);
+            input.close();
+            return {
+              ret: (b as (string | null)[]).map((k): Result => {
+                try {
+                  return { ret: p.getProperty(k) };
+                } catch (e) {
+                  const j = asJava(e);
+                  if (j === null) throw e;
+                  return { thr: j.toString() };
+                }
+              }),
+            };
+          }
+          case "files": {
+            const entries: (string | number)[][] = [];
+            const under = (path: string): boolean => path.startsWith("${T}\\");
+            for (const d of fs.dirs) if (under(d)) entries.push([d, "dir"]);
+            for (const [path, bytes] of fs.files) {
+              if (!under(path)) continue;
+              if (path.endsWith(".lck")) entries.push([path, bytes.length]);
+              else entries.push([path, bytes.length, new TextDecoder("utf-8").decode(bytes)]);
+            }
+            entries.sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
+            return { ret: entries };
+          }
+          default: throw new Error("bad logging op " + name);
+        }
+      } catch (e) {
+        const j = asJava(e);
+        if (j === null) throw e;
+        return { thr: j.toString() };
+      }
+    });
+    return { ops: out, err };
+  } finally {
+    // The oracle closes every handler; their output after the ops is not recorded, so the port drops them.
+    Logger.resetAll();
+    for (const k of propsSet) setSystemProperty(k, null);
+    setSystemErr(() => {});
+    setHostFileSystem(null);
+  }
 }
 
 /** One op of jdk-oracle case fsOps (oracle/jdk-oracle.js fsOps), on the installed MemoryFileSystem. */
@@ -443,6 +599,7 @@ function run(c: JdkCase): unknown {
       const pf = f.getParentFile();
       return [f.getParent(), pf === null ? null : pf.getPath(), pf === null ? null : pf.getParent()];
     }
+    case "logging": return loggingCase(c.ops);
     case "fsOps": {
       // "${T}" stands for the oracle's fresh temporary folder, a root here.
       setHostFileSystem(new MemoryFileSystem(["${T}"]));

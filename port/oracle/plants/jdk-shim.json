@@ -1859,6 +1859,414 @@
       "file": "src/java/collections.ts",
       "from": "    return this.items.splice(index, 1)[0];",
       "to": "    this.items.splice(index, 1);\n    return this.items[index];"
+    },
+    {
+      "name": "shim SimpleFormatter: a month misnamed",
+      "file": "src/java/logging.ts",
+      "from": "const MONTHS = [\"Jan\", \"Feb\",",
+      "to": "const MONTHS = [\"Jan\", \"FEB\","
+    },
+    {
+      "name": "shim SimpleFormatter: the day unpadded",
+      "file": "src/java/logging.ts",
+      "from": "${MONTHS[local.getUTCMonth()]} ${two(local.getUTCDate())}",
+      "to": "${MONTHS[local.getUTCMonth()]} ${local.getUTCDate()}"
+    },
+    {
+      "name": "shim SimpleFormatter: twelve o'clock as 0",
+      "file": "src/java/logging.ts",
+      "from": "${h % 12 === 0 ? 12 : h % 12}",
+      "to": "${h % 12}"
+    },
+    {
+      "name": "shim SimpleFormatter: noon as AM",
+      "file": "src/java/logging.ts",
+      "from": "${h < 12 ? \"AM\" : \"PM\"}",
+      "to": "${h <= 12 ? \"AM\" : \"PM\"}"
+    },
+    {
+      "name": "shim SimpleFormatter: UTC, not the default zone",
+      "file": "src/java/logging.ts",
+      "from": "const local = new Date(Number(millis) + zone.getOffset(millis));",
+      "to": "const local = new Date(Number(millis));"
+    },
+    {
+      "name": "shim SimpleFormatter: minutes unpadded",
+      "file": "src/java/logging.ts",
+      "from": ":${two(local.getUTCMinutes())}:",
+      "to": ":${local.getUTCMinutes()}:"
+    },
+    {
+      "name": "shim SimpleFormatter: two-digit year",
+      "file": "src/java/logging.ts",
+      "from": ", ${local.getUTCFullYear()} ",
+      "to": ", ${local.getUTCFullYear() % 100} "
+    },
+    {
+      "name": "shim SimpleFormatter: the method dropped",
+      "file": "src/java/logging.ts",
+      "from": "      if (r.getSourceMethodName() !== null) source += \" \" + r.getSourceMethodName();\n",
+      "to": ""
+    },
+    {
+      "name": "shim SimpleFormatter: no class gives the method",
+      "file": "src/java/logging.ts",
+      "from": "      source = r.getLoggerName();",
+      "to": "      source = r.getSourceMethodName();"
+    },
+    {
+      "name": "shim SimpleFormatter: a null message printed empty",
+      "file": "src/java/logging.ts",
+      "from": "\": \" + javaValueOf(this.formatMessage(r)) + nl",
+      "to": "\": \" + (this.formatMessage(r) ?? \"\") + nl"
+    },
+    {
+      "name": "shim SimpleFormatter: the level in lower case",
+      "file": "src/java/logging.ts",
+      "from": "return date + \" \" + javaValueOf(source) + nl + r.getLevel().getLocalizedName()",
+      "to": "return date + \" \" + javaValueOf(source) + nl + r.getLevel().getName().toLowerCase()"
+    },
+    {
+      "name": "shim SimpleFormatter: lines end in LF",
+      "file": "src/java/logging.ts",
+      "from": "const nl = deref(System.getProperty(\"line.separator\"));",
+      "to": "const nl = \"\\n\";"
+    },
+    {
+      "name": "shim LogRecord: the clock read when the record is made",
+      "file": "src/java/logging.ts",
+      "from": "    this.message = message;\n    this.parameters = parameters;\n  }",
+      "to": "    this.message = message;\n    this.parameters = parameters;\n    this.millis = hostCurrentTimeMillis();\n  }"
+    },
+    {
+      "name": "shim Handler: the level not compared",
+      "file": "src/java/logging.ts",
+      "from": "return !(r.getLevel().intValue() < levelValue || levelValue === Level.OFF.intValue());",
+      "to": "return !(levelValue === Level.OFF.intValue());"
+    },
+    {
+      "name": "shim Handler: OFF passes a record at OFF",
+      "file": "src/java/logging.ts",
+      "from": "return !(r.getLevel().intValue() < levelValue || levelValue === Level.OFF.intValue());",
+      "to": "return !(r.getLevel().intValue() < levelValue);"
+    },
+    {
+      "name": "shim StreamHandler: a format failure thrown",
+      "file": "src/java/logging.ts",
+      "from": "      this.reportError(e, FORMAT_FAILURE);\n      return;",
+      "to": "      throw e;"
+    },
+    {
+      "name": "shim ErrorManager: every error reported",
+      "file": "src/java/logging.ts",
+      "from": "    if (this.errorReported) return;\n",
+      "to": ""
+    },
+    {
+      "name": "shim ErrorManager: the format failure's code",
+      "file": "src/java/logging.ts",
+      "from": "const FORMAT_FAILURE = 5;",
+      "to": "const FORMAT_FAILURE = 4;"
+    },
+    {
+      "name": "shim StreamHandler: publish after close",
+      "file": "src/java/logging.ts",
+      "from": "    if (this.writer === null || r === null) return false;",
+      "to": "    if (r === null) return false;"
+    },
+    {
+      "name": "shim StreamHandler: a null record published",
+      "file": "src/java/logging.ts",
+      "from": "    if (this.writer === null || r === null) return false;",
+      "to": "    if (this.writer === null) return false;"
+    },
+    {
+      "name": "shim StreamHandler: no head written",
+      "file": "src/java/logging.ts",
+      "from": "      if (!this.doneHeader) {\n        deref(this.writer).write(deref(this.getFormatter()).getHead(this));\n        this.doneHeader = true;\n      }\n      deref(this.writer).write(msg);",
+      "to": "      deref(this.writer).write(msg);"
+    },
+    {
+      "name": "shim StreamHandler: no tail written",
+      "file": "src/java/logging.ts",
+      "from": "      this.writer.write(deref(this.getFormatter()).getTail(this));\n",
+      "to": ""
+    },
+    {
+      "name": "shim ConsoleHandler: level ALL by default",
+      "file": "src/java/logging.ts",
+      "from": "this.setLevel(levelProperty(cls + \".level\", Level.INFO));",
+      "to": "this.setLevel(levelProperty(cls + \".level\", Level.ALL));"
+    },
+    {
+      "name": "shim ConsoleHandler: close closes",
+      "file": "src/java/logging.ts",
+      "from": "  override close(): void {\n    this.flush();\n  }",
+      "to": "  override close(): void {\n    super.close();\n  }"
+    },
+    {
+      "name": "shim ConsoleHandler: System.out",
+      "file": "src/java/logging.ts",
+      "from": "write: (s) => System.err.print(s)",
+      "to": "write: (s) => System.out.print(s)"
+    },
+    {
+      "name": "shim LogManager: a handler level untrimmed",
+      "file": "src/java/logging.ts",
+      "from": "  return Level.findLevel(v.trim()) ?? dflt;",
+      "to": "  return Level.findLevel(v) ?? dflt;"
+    },
+    {
+      "name": "shim FileHandler: level INFO by default",
+      "file": "src/java/logging.ts",
+      "from": "this.setLevel(levelProperty(cls + \".level\", Level.ALL));",
+      "to": "this.setLevel(levelProperty(cls + \".level\", Level.INFO));"
+    },
+    {
+      "name": "shim FileHandler: %g as g",
+      "file": "src/java/logging.ts",
+      "from": "          word += \"0\";",
+      "to": "          word += \"g\";"
+    },
+    {
+      "name": "shim FileHandler: %u always 0",
+      "file": "src/java/logging.ts",
+      "from": "          word += String(unique);",
+      "to": "          word += \"0\";"
+    },
+    {
+      "name": "shim FileHandler: %% kept",
+      "file": "src/java/logging.ts",
+      "from": "          word += \"%\";",
+      "to": "          word += \"%%\";"
+    },
+    {
+      "name": "shim FileHandler: %U not a token",
+      "file": "src/java/logging.ts",
+      "from": "const ch2 = ix < p.length ? p[ix].toLowerCase() : \"\";",
+      "to": "const ch2 = ix < p.length ? p[ix] : \"\";"
+    },
+    {
+      "name": "shim FileHandler: the number added after %u",
+      "file": "src/java/logging.ts",
+      "from": "if (unique > 0 && !sawu) word += \".\" + unique;",
+      "to": "if (unique > 0) word += \".\" + unique;"
+    },
+    {
+      "name": "shim FileHandler: a held lock taken again",
+      "file": "src/java/logging.ts",
+      "from": "      if (locks.has(lockFileName)) continue;\n",
+      "to": ""
+    },
+    {
+      "name": "shim FileHandler: the lock limit's message",
+      "file": "src/java/logging.ts",
+      "from": "\"Couldn't get lock for \" + this.pattern + \", maxLocks: \" + MAX_LOCKS",
+      "to": "\"Couldn't get lock for \" + this.pattern"
+    },
+    {
+      "name": "shim FileHandler: 99 locks",
+      "file": "src/java/logging.ts",
+      "from": "const MAX_LOCKS = 100;",
+      "to": "const MAX_LOCKS = 99;"
+    },
+    {
+      "name": "shim FileHandler: a folder at the lock as a missing folder",
+      "file": "src/java/logging.ts",
+      "from": "if (made.reason === \"Access is denied\") throwJava(\"AccessDeniedException\", lockFileName);",
+      "to": "if (made.reason === \"Access is denied\") throwJava(\"NoSuchFileException\", lockFileName);"
+    },
+    {
+      "name": "shim FileHandler: a missing folder names the log",
+      "file": "src/java/logging.ts",
+      "from": "        throwJava(\"NoSuchFileException\", lockFileName);",
+      "to": "        throwJava(\"NoSuchFileException\", this.generate(unique).getPath());"
+    },
+    {
+      "name": "shim FileHandler: a stale lock passed over",
+      "file": "src/java/logging.ts",
+      "from": "      if (made !== \"created\" && made !== \"exists\") {",
+      "to": "      if (made === \"exists\") continue;\n      if (made !== \"created\") {"
+    },
+    {
+      "name": "shim FileHandler: the lock not held",
+      "file": "src/java/logging.ts",
+      "from": "      locks.add(lockFileName);\n",
+      "to": ""
+    },
+    {
+      "name": "shim FileHandler: close keeps the lock held",
+      "file": "src/java/logging.ts",
+      "from": "    locks.delete(this.lockFileName);\n",
+      "to": ""
+    },
+    {
+      "name": "shim FileHandler: close keeps the lock file",
+      "file": "src/java/logging.ts",
+      "from": "    fileSystem(\"FileHandler\").deleteFile(this.lockFileName);\n",
+      "to": ""
+    },
+    {
+      "name": "shim FileHandler: a second close releases the lock again",
+      "file": "src/java/logging.ts",
+      "from": "    this.lockFileName = null;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "shim FileOutputStream(String, boolean): append ignored",
+      "file": "src/java/io.ts",
+      "from": "(append ? host.openForAppend(path) : host.openForWrite(path))",
+      "to": "host.openForWrite(path)"
+    },
+    {
+      "name": "shim FileHandler writer: a high surrogate not held",
+      "file": "src/java/logging.ts",
+      "from": "      if (last >= 0xd800 && last <= 0xdbff) {",
+      "to": "      if (false) {"
+    },
+    {
+      "name": "shim FileHandler writer: a held surrogate dropped at close",
+      "file": "src/java/logging.ts",
+      "from": "      this.out.write$BII(Uint8Array.of(0x3f), 0, 1);\n",
+      "to": ""
+    },
+    {
+      "name": "shim FileHandler writer: a lone surrogate as U+FFFD",
+      "file": "src/java/logging.ts",
+      "from": "[\\udc00-\\udfff]/g, \"?\")",
+      "to": "[\\udc00-\\udfff]/g, \"�\")"
+    },
+    {
+      "name": "shim LogManager: config.class java.lang.Object reads the file",
+      "file": "src/java/logging.ts",
+      "from": "      if (cname === \"java.lang.Object\") return;",
+      "to": "      if (cname === \"java.lang.Object\") {} else"
+    },
+    {
+      "name": "shim LogManager: reset before the file opens",
+      "file": "src/java/logging.ts",
+      "from": "    const input = JavaFileInputStream.new$S(fname);",
+      "to": "    Logger.reset();\n    const input = JavaFileInputStream.new$S(fname);"
+    },
+    {
+      "name": "shim LogManager: reset leaves handlers open",
+      "file": "src/java/logging.ts",
+      "from": "      for (const h of hs) h.close();\n",
+      "to": ""
+    },
+    {
+      "name": "shim LogManager: reset leaves the root's level unset",
+      "file": "src/java/logging.ts",
+      "from": "      l.level = l === Logger.root ? Level.INFO : null;",
+      "to": "      l.level = null;"
+    },
+    {
+      "name": "shim LogManager: reset keeps the properties",
+      "file": "src/java/logging.ts",
+      "from": "  static reset(): void {\n    config.clear();\n",
+      "to": "  static reset(): void {\n"
+    },
+    {
+      "name": "shim LogManager: the root's handlers not made after a read",
+      "file": "src/java/logging.ts",
+      "from": "    Logger.rootHandlersMade = false;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "shim LogManager: the root's handlers made at each ask",
+      "file": "src/java/logging.ts",
+      "from": "    if (this === Logger.root && !Logger.rootHandlersMade) {\n      Logger.rootHandlersMade = true;\n",
+      "to": "    if (this === Logger.root && !Logger.rootHandlersMade) {\n"
+    },
+    {
+      "name": "shim LogManager: the root handler's level trimmed",
+      "file": "src/java/logging.ts",
+      "from": "          const l = Level.findLevel(levs);",
+      "to": "          const l = Level.findLevel(levs.trim());"
+    },
+    {
+      "name": "shim LogManager: a bad level unreported",
+      "file": "src/java/logging.ts",
+      "from": "        System.err.println(\"Bad level value for property: \" + key);\n",
+      "to": ""
+    },
+    {
+      "name": "shim LogManager: existing loggers keep their level",
+      "file": "src/java/logging.ts",
+      "from": "      if (l !== undefined) l.level = level;",
+      "to": "      if (l !== undefined) {}"
+    },
+    {
+      "name": "shim Logger: a new logger ignores its configured level",
+      "file": "src/java/logging.ts",
+      "from": "      if (configured !== undefined) l.level = Level.findLevel(configured.trim());",
+      "to": "      if (configured !== undefined) {}"
+    },
+    {
+      "name": "shim Level.findLevel: numbers name no level",
+      "file": "src/java/logging.ts",
+      "from": "      for (const l of Level.known) if (l.value === n) return l;",
+      "to": "      return null;"
+    },
+    {
+      "name": "shim Logger: parent handlers despite setUseParentHandlers(false)",
+      "file": "src/java/logging.ts",
+      "from": "if (this.useParentHandlers && this !== Logger.root)",
+      "to": "if (this !== Logger.root)"
+    },
+    {
+      "name": "shim Logger: the level not compared",
+      "file": "src/java/logging.ts",
+      "from": "if (r.getLevel().intValue() < this.effectiveLevel().intValue() || this.effectiveLevel() === Level.OFF) return;",
+      "to": "if (this.effectiveLevel() === Level.OFF) return;"
+    },
+    {
+      "name": "shim System.setProperty: the new value returned",
+      "file": "src/java/system.ts",
+      "from": "    properties.set(key, value);\n    return previous;",
+      "to": "    properties.set(key, value);\n    return value;"
+    },
+    {
+      "name": "shim System.setProperty: a null key's message",
+      "file": "src/java/system.ts",
+      "from": "throwJava(\"NullPointerException\", \"key can't be null\");",
+      "to": "throwJava(\"NullPointerException\");"
+    },
+    {
+      "name": "shim System.setProperty: an empty key allowed",
+      "file": "src/java/system.ts",
+      "from": "    if (key === \"\") throwJava(\"IllegalArgumentException\", \"key can't be empty\");\n",
+      "to": ""
+    },
+    {
+      "name": "shim System.setProperty: a null value allowed",
+      "file": "src/java/system.ts",
+      "from": "    if (value === null) throwJava(\"NullPointerException\");\n    if (key === \"line.separator\")",
+      "to": "    if (key === \"line.separator\")"
+    },
+    {
+      "name": "shim Properties.getProperty: a null key gives null",
+      "file": "src/java/properties.ts",
+      "from": "  getProperty(key: string | null): string | null {\n    if (key === null) throwJava(\"NullPointerException\");\n",
+      "to": "  getProperty(key: string | null): string | null {\n"
+    },
+    {
+      "name": "memory-fs createNew: a folder as an existing file",
+      "file": "test/lib/memory-fs.ts",
+      "from": "if (a.names.length === 0 || this.entries.get(MemoryFileSystem.key(a))?.kind === \"directory\") return { reason: \"Access is denied\" };",
+      "to": "if (a.names.length === 0 || this.entries.get(MemoryFileSystem.key(a))?.kind === \"directory\") return \"exists\";"
+    },
+    {
+      "name": "memory-fs openForAppend: writes from the start",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    this.handles.get(r.handle)!.pos = kept.length;\n",
+      "to": ""
+    },
+    {
+      "name": "memory-fs openForAppend: the old bytes dropped",
+      "file": "test/lib/memory-fs.ts",
+      "from": "    if (e?.kind === \"file\") e.bytes = kept;\n",
+      "to": ""
     }
   ],
   "equivalent": [
@@ -1917,6 +2325,18 @@
     {
       "name": "hash order: thresholds never doubled",
       "reason": "From a capacity of 16 on, the threshold is always three quarters of the capacity (16 and 12 by default; tableSizeFor's capacity with its threshold computed; every smaller table computes its own), so doubling it gives what the computation gives. Planted, run: every hashOrder case keeps its order."
+    },
+    {
+      "name": "shim FileHandler: no flush after publish",
+      "reason": "The port's FileHandler writer keeps no buffer: each write is encoded and handed to FileOutputStream, which passes the bytes to the host at once, and its flush() does nothing (as in Java, a held high surrogate stays held through a flush). The flush empties Java's BufferedOutputStream, which the port does not have, so the file holds the same bytes after a publish with or without it. Planted and run (jdk-oracle case logging: the files read after publishes in six cases): missed."
+    },
+    {
+      "name": "shim FileHandler: / not a separator",
+      "reason": "java.io.File turns \"/\" into \"\\\" and collapses repeated separators, so the pieces generate() joins with File(File, String) name the same path as the whole pattern read as one File, for every pattern test/lib/memory-fs.ts models. The two differ only for a pattern that starts with \"//\": split, it is resolved against the current drive's root; whole, it stays a UNC name. The oracle cannot record that (it would write to C:\\ or ask the network) and the memory file system refuses root-relative paths. LogConfig, the only ADL caller (searched decompiled/cfr for FileHandler), builds its pattern with File.separator. Planted and run (jdk-oracle case logging: \"/\" patterns in one case): missed."
+    },
+    {
+      "name": "shim Logger: OFF passes a record at OFF",
+      "reason": "No record at Level.OFF reaches Logger.log: the port's Logger makes records only in severe ... finest and entering/exiting, the methods ADL calls, and ADL passes no level of its own (searched decompiled/cfr: no Level.OFF, no log, logp or logrb call). Every record is below OFF's value, so a logger at OFF already refuses it by the level comparison. Planted and run (jdk-oracle case logging: a logger at OFF given SEVERE): missed."
     }
   ]
 }

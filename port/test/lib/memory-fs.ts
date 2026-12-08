@@ -170,6 +170,41 @@ export class MemoryFileSystem implements HostFileSystem {
     return { handle: this.newHandle(key) };
   }
 
+  openForAppend(path: string): { handle: number } | { reason: string } {
+    const a = this.abs(path);
+    const before = this.entries.get(MemoryFileSystem.key(a));
+    const kept = before?.kind === "file" ? before.bytes : null;
+    const r = this.openForWrite(path);
+    if ("reason" in r || kept === null) return r;
+    const e = this.entries.get(MemoryFileSystem.key(a));
+    if (e?.kind === "file") e.bytes = kept;
+    this.handles.get(r.handle)!.pos = kept.length;
+    return r;
+  }
+
+  createNew(path: string): "created" | "exists" | { reason: string } {
+    const refused = this.openRefusal(path);
+    if (refused !== null) return { reason: refused };
+    const a = this.abs(path);
+    // CREATE_NEW over a folder is ERROR_ACCESS_DENIED on Windows, not ERROR_FILE_EXISTS (jdk-oracle case
+    // "logging": a folder at a FileHandler's lock path).
+    if (a.names.length === 0 || this.entries.get(MemoryFileSystem.key(a))?.kind === "directory") return { reason: "Access is denied" };
+    if (this.entries.has(MemoryFileSystem.key(a))) return "exists";
+    const r = this.openForWrite(path);
+    if ("reason" in r) return r;
+    this.close(r.handle);
+    return "created";
+  }
+
+  deleteFile(path: string): boolean {
+    if (this.forbidden(path) !== null) return false;
+    const key = MemoryFileSystem.key(this.abs(path));
+    if (this.entries.get(key)?.kind !== "file") return false;
+    for (const h of this.handles.values()) if (h.key === key) throw new Error(`MemoryFileSystem: deleting an open file is not a recorded shape: ${path}`);
+    this.entries.delete(key);
+    return true;
+  }
+
   openForRead(path: string): { handle: number } | { reason: string } {
     const refused = this.openRefusal(path);
     if (refused !== null) return { reason: refused };

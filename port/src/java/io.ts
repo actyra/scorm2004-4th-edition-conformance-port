@@ -305,6 +305,20 @@ export interface HostFileSystem {
   openForRead(path: string): { handle: number } | { reason: string };
   /** Reads up to max (> 0) bytes from the handle's position: fewer at the end, none (empty) past it. */
   read(handle: number, max: number): Uint8Array;
+  /**
+   * Opens the file at path for writing at its end, creating it when it is missing (FileOutputStream with
+   * append true): a handle, or the reason Windows gives, as openForWrite.
+   */
+  openForAppend(path: string): { handle: number } | { reason: string };
+  /**
+   * Creates an empty file at path only when nothing is there (CreateFile with CREATE_NEW, as
+   * FileChannel.open(CREATE_NEW, WRITE) asks): "created"; "exists" when a file already has the name; or the
+   * reason Windows gives otherwise ("Access is denied" for a folder of that name, "The system cannot find
+   * the path specified" for a missing folder, ...).
+   */
+  createNew(path: string): "created" | "exists" | { reason: string };
+  /** DeleteFile (File.delete on a file): whether a file was there and is gone. */
+  deleteFile(path: string): boolean;
 }
 
 let hostFileSystem: HostFileSystem | null = null;
@@ -315,7 +329,7 @@ export function setHostFileSystem(fs: HostFileSystem | null): void {
 }
 
 /** The host's file system, or a refusal naming what needed it. */
-function fileSystem(what: string): HostFileSystem {
+export function fileSystem(what: string): HostFileSystem {
   if (hostFileSystem === null) throw new Error(`${what} is not supported by the port without a host file system (setHostFileSystem)`);
   return hostFileSystem;
 }
@@ -358,6 +372,11 @@ export class JavaFileInputStream implements JavaFileReadStream {
   private constructor(fs: HostFileSystem, handle: number) {
     this.fs = fs;
     this.handle = handle;
+  }
+
+  /** new FileInputStream(String): new File(name) (null stays null), then FileInputStream(File). */
+  static new$S(name: string | null): JavaFileInputStream {
+    return JavaFileInputStream.new$File(name === null ? null : new JavaFile(name));
   }
 
   /** new FileInputStream(File). */
@@ -415,6 +434,16 @@ export class JavaFileOutputStream implements JavaOutputStream {
   /** new FileOutputStream(File). */
   static new$File(file: JavaFile | null): JavaFileOutputStream {
     const { fs, handle } = openFile(file, "FileOutputStream", (host, path) => host.openForWrite(path));
+    return new JavaFileOutputStream(fs, handle);
+  }
+
+  /**
+   * new FileOutputStream(String, boolean append): as new$S, writing at the file's end when append is true
+   * (FileHandler opens its log so; jdk-oracle case "logging").
+   */
+  static new$SZ(name: string | null, append: boolean): JavaFileOutputStream {
+    const file = name === null ? null : new JavaFile(name);
+    const { fs, handle } = openFile(file, "FileOutputStream", (host, path) => (append ? host.openForAppend(path) : host.openForWrite(path)));
     return new JavaFileOutputStream(fs, handle);
   }
 

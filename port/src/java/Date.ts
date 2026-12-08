@@ -21,6 +21,15 @@ export function setHostClock(clock: (() => bigint) | null): void {
   hostClock = clock;
 }
 
+/**
+ * System.currentTimeMillis() as the host's clock answers it, for the JDK classes that read the clock without a
+ * Date (java.util.logging.LogRecord); refused without a host clock, as new Date() is.
+ */
+export function hostCurrentTimeMillis(): bigint {
+  if (hostClock === null) throw new Error("the time is not supported by the port without a host clock (setHostClock)");
+  return hostClock();
+}
+
 export class JavaDate {
   static readonly $javaName: string = "java.util.Date";
   /** Date.fastTime: milliseconds since 1970-01-01T00:00:00Z. */

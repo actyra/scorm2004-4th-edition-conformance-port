@@ -10,6 +10,7 @@
  */
 import { throwJava } from "./runtime.ts";
 import { JavaHashtable } from "./Hashtable.ts";
+import type { JavaFileReadStream } from "./io.ts";
 import type { Enumeration } from "./Hashtable.ts";
 import { JavaHashMap } from "./HashMap.ts";
 import type { JavaLocale } from "./Locale.ts";
@@ -105,6 +106,46 @@ export function parseProperties(text: string): Map<string, string> {
     map.set(unescape(line.slice(0, k)), unescape(line.slice(v)));
   }
   return map;
+}
+
+/**
+ * What Properties.load reads from a stream: bytes until a read gives 0 or less (Java's LineReader ends the
+ * input at `inLimit <= 0`, not only at -1), one char per byte (ISO 8859-1).
+ */
+export function readPropertiesText(input: JavaFileReadStream): string {
+  const buf = new Uint8Array(8192);
+  let text = "";
+  for (let n = input.read$B(buf); n > 0; n = input.read$B(buf)) for (let i = 0; i < n; i++) text += String.fromCharCode(buf[i]);
+  return text;
+}
+
+/**
+ * java.util.Properties, the part LogConfig uses: new Properties(), load(InputStream) and getProperty(String).
+ * load reads the stream to its end, one byte per character (ISO 8859-1, \u escapes decoded by the parse),
+ * and does not close it; a null stream is NullPointerException (Java's LineReader reads from it first).
+ * getProperty(null) is NullPointerException (Hashtable.get); a key not loaded gives null (no defaults: the
+ * no-argument constructor sets none). jdk-oracle case "logging" (op props) checks both.
+ */
+export class JavaProperties {
+  static readonly $javaName: string = "java.util.Properties";
+  private readonly map = new Map<string, string>();
+
+  /** new Properties(). */
+  static new$(): JavaProperties {
+    return new JavaProperties();
+  }
+
+  /** load(InputStream). */
+  load(input: JavaFileReadStream | null): void {
+    if (input === null) throwJava("NullPointerException");
+    for (const [k, v] of parseProperties(readPropertiesText(input))) this.map.set(k, v);
+  }
+
+  /** getProperty(String). */
+  getProperty(key: string | null): string | null {
+    if (key === null) throwJava("NullPointerException");
+    return this.map.get(key) ?? null;
+  }
 }
 
 /**

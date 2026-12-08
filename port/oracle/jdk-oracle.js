@@ -100,6 +100,138 @@ function fsOps(ops) {
   return out;
 }
 
+/**
+ * Case logging: java.util.logging and the Properties / System property calls LogConfig makes, as ops in order on
+ * a fresh temporary folder T, written "${T}" as in fsOps. Before the ops: LogManager.reset() and System.err
+ * pointed at a buffer (handlers made after that write into it). Ops, each recording { ret } or { thr }:
+ *   write p text (bytes, one per char) / mkdir p;
+ *   setProp k v / clearProp k (System.setProperty / clearProperty; the previous value);
+ *   readConfig (LogManager.readConfiguration()) / getProperty n (LogManager.getProperty);
+ *   level n (Logger.getLogger(n).getLevel()) / handlers n (getHandlers' class names) / noParent n
+ *   (setUseParentHandlers(false));
+ *   fileHandler id pattern append / consoleHandler id / handlerLevel id / setFormatter id kind ("simple",
+ *   "plain", "npe", "headed" or null) / addHandler n id / close id / many count pattern (that many FileHandlers on
+ *   pattern, append false, kept until the end);
+ *   log n level msg (logp(level, "C", "m", msg) on logger n) / publish id rec / format rec, where rec is
+ *   { level, msg, millis, cls, method, logger } and format is new SimpleFormatter().format(record);
+ *   props p keys (new Properties().load(new FileInputStream(p)), then getProperty of each key);
+ *   files (every entry under T, sorted: [path, "dir"], or [path, size, text as UTF-8]; a .lck file only its
+ *   size, as its channel may still hold a lock).
+ * "plain" is a Formatter written here: "<logger> <level> <message>", no line end; "npe" returns the message
+ * and throws NullPointerException for a null one (Objects.requireNonNull); "headed" returns the message, with
+ * the head "<head>" and the tail "<tail>". A null rec publishes null. The result is { ops, err }:
+ * err is what reached System.err, "\tat ..." frames removed (the port prints none). After the ops every
+ * handler made is closed, the logging reset, the properties set cleared, System.err restored and T deleted
+ * as far as it can be (a lock leaked by a failed FileHandler keeps its file open).
+ */
+function loggingOps(ops) {
+  var LogManager = Java.type("java.util.logging.LogManager");
+  var Logger = Java.type("java.util.logging.Logger");
+  var Level = Java.type("java.util.logging.Level");
+  var LogRecord = Java.type("java.util.logging.LogRecord");
+  var SimpleFormatter = Java.type("java.util.logging.SimpleFormatter");
+  var Plain = Java.extend(Java.type("java.util.logging.Formatter"), {
+    format: function (r) { return String(r.getLoggerName()) + " " + r.getLevel().getName() + " " + String(r.getMessage()); }
+  });
+  var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
+  var PrintStream = Java.type("java.io.PrintStream");
+  var tmp = String(Files.createTempDirectory("port-log").toFile().getCanonicalPath());
+  var abs = function (s) { return s === null ? null : str(String(s).split("${T}").join(tmp)); };
+  var rel = function (s) { return s === null ? null : String(s).split(tmp).join("${T}"); };
+  var manager = LogManager.getLogManager();
+  manager.reset();
+  var keptErr = System.err;
+  var errBytes = new ByteArrayOutputStream();
+  System.setErr(new PrintStream(errBytes, true, "UTF-8"));
+  var handlers = {};
+  var propsSet = [];
+  // LogManager holds loggers weakly: each one used here is kept, as ADL's fields keep theirs.
+  var loggers = {};
+  var logger = function (n) { var k = "=" + n; if (!loggers[k]) loggers[k] = Logger.getLogger(str(n)); return loggers[k]; };
+  var NpeFormatter = Java.extend(Java.type("java.util.logging.Formatter"), {
+    format: function (r) { return java.util.Objects.requireNonNull(r.getMessage()); }
+  });
+  var HeadedFormatter = Java.extend(Java.type("java.util.logging.Formatter"), {
+    format: function (r) { return String(r.getMessage()); },
+    getHead: function (h) { return "<head>"; },
+    getTail: function (h) { return "<tail>"; }
+  });
+  var record = function (rec) {
+    if (rec === null) return null;
+    var r = new LogRecord(Level.parse(rec.level), str(rec.msg));
+    r.setMillis(JLong.parseLong(rec.millis));
+    r.setSourceClassName(str(rec.cls));
+    r.setSourceMethodName(str(rec.method));
+    r.setLoggerName(str(rec.logger));
+    return r;
+  };
+  var out;
+  try {
+    out = ops.map(function (op) {
+      // An op on a handler whose constructor threw names it, as the port's replay does.
+      var onHandler = { handlerLevel: 1, setFormatter: 1, close: 1, publish: 1 };
+      if ((onHandler[op[0]] && !handlers[op[1]]) || (op[0] === "addHandler" && op[2] !== null && !handlers[op[2]])) return { ret: "no handler" };
+      try {
+        switch (op[0]) {
+          case "write": { var b = Java.to(op[2].split("").map(function (ch) { return ch.charCodeAt(0); }), "byte[]"); Files.write(Paths.get(abs(op[1])), b); return { ret: "written" }; }
+          case "mkdir": return { ret: new JFile(abs(op[1])).mkdir() };
+          case "setProp": { var pv = System.setProperty(abs(op[1]), abs(op[2])); propsSet.push(op[1]); return { ret: pv === null ? null : rel(pv) }; }
+          case "clearProp": { var cv = System.clearProperty(str(op[1])); return { ret: cv === null ? null : rel(cv) }; }
+          case "readConfig": manager.readConfiguration(); return { ret: "read" };
+          case "getProperty": { var gp = manager.getProperty(str(op[1])); return { ret: gp === null ? null : String(gp) }; }
+          case "level": { var lv = logger(op[1]).getLevel(); return { ret: lv === null ? null : String(lv.getName()) }; }
+          case "handlers": return { ret: Java.from(logger(op[1]).getHandlers()).map(function (h) { return String(h.getClass().getName()); }) };
+          case "noParent": logger(op[1]).setUseParentHandlers(false); return { ret: "set" };
+          case "fileHandler": { var fh = new (Java.type("java.util.logging.FileHandler")["(java.lang.String,boolean)"])(abs(op[2]), op[3]); handlers[op[1]] = fh; return { ret: "made" }; }
+          case "consoleHandler": handlers[op[1]] = new (Java.type("java.util.logging.ConsoleHandler"))(); return { ret: "made" };
+          case "handlerLevel": return { ret: String(handlers[op[1]].getLevel().getName()) };
+          case "setFormatter": handlers[op[1]].setFormatter(op[2] === "simple" ? new SimpleFormatter() : op[2] === "plain" ? new Plain() : op[2] === "npe" ? new NpeFormatter() : op[2] === "headed" ? new HeadedFormatter() : null); return { ret: "set" };
+          case "addHandler": logger(op[1]).addHandler(op[2] === null ? null : handlers[op[2]]); return { ret: "added" };
+          case "close": handlers[op[1]].close(); return { ret: "closed" };
+          case "many": {
+            for (var mi = 0; mi < op[1]; mi++) handlers["many" + mi] = new (Java.type("java.util.logging.FileHandler")["(java.lang.String,boolean)"])(abs(op[2]), false);
+            return { ret: op[1] };
+          }
+          case "log": logger(op[1])["logp(java.util.logging.Level,java.lang.String,java.lang.String,java.lang.String)"](Level.parse(op[2]), "C", "m", str(op[3])); return { ret: "logged" };
+          case "publish": handlers[op[1]].publish(record(op[2])); return { ret: "published" };
+          case "format": return { ret: String(new SimpleFormatter().format(record(op[1]))) };
+          case "props": {
+            var p = new Properties();
+            var input = new (Java.type("java.io.FileInputStream")["(java.lang.String)"])(abs(op[1]));
+            p.load(input);
+            input.close();
+            return { ret: op[2].map(function (k) { try { var v = p.getProperty(str(k)); return { ret: v === null ? null : String(v) }; } catch (e4) { if (!(e4 instanceof Throwable)) throw e4; return { thr: String(e4.toString()) }; } }) };
+          }
+          case "files": {
+            var entries = [];
+            Files.walk(Paths.get(tmp)).forEach(function (q) {
+              var name = rel(q.toString());
+              if (name === "${T}") return;
+              if (Files.isDirectory(q)) entries.push([name, "dir"]);
+              else if (/\.lck$/.test(name)) entries.push([name, Number(Files.size(q))]);
+              else entries.push([name, Number(Files.size(q)), String(new JString(Files.readAllBytes(q), "UTF-8"))]);
+            });
+            entries.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+            return { ret: entries };
+          }
+          default: throw new Error("bad logging op " + op[0]);
+        }
+      } catch (e) {
+        if (!(e instanceof Throwable)) throw e;
+        return { thr: rel(e.toString()) };
+      }
+    });
+  } finally {
+    Object.keys(handlers).forEach(function (id) { handlers[id].close(); });
+    manager.reset();
+    propsSet.forEach(function (k) { System.clearProperty(str(k)); });
+    System.setErr(keptErr);
+  }
+  var err = String(new JString(errBytes.toByteArray(), "UTF-8")).split("\r\n").filter(function (l) { return !/^\tat /.test(l); }).join("\r\n");
+  Files.walk(Paths.get(tmp)).sorted(java.util.Comparator.reverseOrder()).forEach(function (q) { try { Files.delete(q); } catch (e5) { if (!(e5 instanceof Throwable)) throw e5; } });
+  return { ops: out, err: rel(err) };
+}
+
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
 function uriParts(u) {
   return {
@@ -497,6 +629,7 @@ function run(c) {
       return [fp.getParent() === null ? null : String(fp.getParent()), pf === null ? null : String(pf.getPath()), pf === null || pf.getParent() === null ? null : String(pf.getParent())];
     }
     case "fsOps": return fsOps(c.ops);
+    case "logging": return loggingOps(c.ops);
     case "format": {
       // new SimpleDateFormat reads the clock (Calendar.getInstance): pinned, so nothing reads it unpinned.
       var keptZone = TimeZone.getDefault();
