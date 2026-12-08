@@ -881,6 +881,264 @@
       "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
       "from": "  g.launchSCO();\n}",
       "to": "}"
+    },
+    {
+      "name": "ADL_Data_UI add: read from the write field",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "const mapread = g.document.getElementById(\"datamap_read\").value;",
+      "to": "const mapread = g.document.getElementById(\"datamap_write\").value;"
+    },
+    {
+      "name": "ADL_Data_UI add: identifier not required",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  if (identifier == \"\") {\n    errors++;\n    errMsg += \"The DataMap Identifier is required\\n\";\n  }",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI add: read not required",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  if (mapread == \"\") {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "ADL_Data_UI add: write not required",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  if (mapwrite == \"\") {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "ADL_Data_UI add: one message line lost",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "    errMsg += \"The Read Shared Data must be set to true or false \\n\";",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI add: no alert",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "    g.alert(errMsg);",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI add: collected even with errors",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  if (errors != 0) {\n    g.alert(errMsg);\n  } else {",
+      "to": "  if (errors != 0) {\n    g.alert(errMsg);\n  }\n  {"
+    },
+    {
+      "name": "ADL_Data_UI add: read and write swapped",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "\"[6a]\" + mapread + \"<>\" + mapwrite",
+      "to": "\"[6a]\" + mapwrite + \"<>\" + mapread"
+    },
+    {
+      "name": "ADL_Data_UI add: no end mark",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "    g.myDataMap += \"[EODM]\";\n",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI add: form kept",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  if (!errors) {\n    g.clearForm();\n  }",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI add: form cleared on errors",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  if (!errors) {\n    g.clearForm();\n  }",
+      "to": "  g.clearForm();"
+    },
+    {
+      "name": "ADL_Data_UI clearForm: write kept",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  g.document.getElementById(\"datamap_write\").value = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI done: not handed over",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  g.window.opener.datamapData = g.myDataMap;\n",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI done: opener not told",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  g.window.opener.doneAddingDataMap();\n",
+      "to": ""
+    },
+    {
+      "name": "ADL_Data_UI block2: starts with text",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "  g.myDataMap = \"\";",
+      "to": "  g.myDataMap = \" \";"
+    },
+    {
+      "name": "ADL_Data_UI Set: does Done",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "export function input_onclick_192(this: unknown, g: ADLDataUIWindow, _event: unknown): void {\n  g.addToCollectionOfMaps();",
+      "to": "export function input_onclick_192(this: unknown, g: ADLDataUIWindow, _event: unknown): void {\n  g.done();"
+    },
+    {
+      "name": "ADL_Data_UI Done: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/ADL_Data_UI.ts",
+      "from": "export function input_onclick_198(this: unknown, g: ADLDataUIWindow, _event: unknown): void {\n  g.done();",
+      "to": "export function input_onclick_198(this: unknown, g: ADLDataUIWindow, _event: unknown): void {"
+    },
+    {
+      "name": "CommentsFromLMS_UI add: the comment as the time stamp",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "  iTimestamp = g.document.getElementById(\"timestamp\").value;",
+      "to": "  iTimestamp = g.document.getElementById(\"comment\").value;"
+    },
+    {
+      "name": "CommentsFromLMS_UI add: not validated",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "  if (g.window.opener.validateDateTime(iTimestamp)) {",
+      "to": "  if (true) {"
+    },
+    {
+      "name": "CommentsFromLMS_UI add: validation inverted",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "  if (g.window.opener.validateDateTime(iTimestamp)) {",
+      "to": "  if (!g.window.opener.validateDateTime(iTimestamp)) {"
+    },
+    {
+      "name": "CommentsFromLMS_UI add: location mark",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "\"[2l]\"",
+      "to": "\"[2L]\""
+    },
+    {
+      "name": "CommentsFromLMS_UI add: time stamp from the kept value",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "    g.myCommentsFromLMS += \"[3t]\" + g.document.getElementById(\"timestamp\").value;",
+      "to": "    g.myCommentsFromLMS += \"[3t]\" + String(iTimestamp);"
+    },
+    {
+      "name": "CommentsFromLMS_UI add: no alert",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "    g.alert(\"Date Time must be a Valid TimeInterval of the \" + \"form P[yY][mM][dD][T[hH][mM][s[.s]S]\\n\");",
+      "to": ""
+    },
+    {
+      "name": "CommentsFromLMS_UI add: alert without the line end",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "[s[.s]S]\\n\");",
+      "to": "[s[.s]S]\");"
+    },
+    {
+      "name": "CommentsFromLMS_UI add: no error counted",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "    errors++;\n  }\n\n  if (!errors) {",
+      "to": "  }\n\n  if (!errors) {"
+    },
+    {
+      "name": "CommentsFromLMS_UI clearForm: location kept",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "  g.document.getElementById(\"location\").value = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "CommentsFromLMS_UI done: opener not told",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "  g.window.opener.doneAddingComments();\n",
+      "to": ""
+    },
+    {
+      "name": "CommentsFromLMS_UI Add: does Done",
+      "file": "src/pages/TestSuite/scoRTE/CommentsFromLMS_UI.ts",
+      "from": "export function input_onclick_171(this: unknown, g: CommentsFromLMSUIWindow, _event: unknown): void {\n  g.addToCollectionOfLMSComments();",
+      "to": "export function input_onclick_171(this: unknown, g: CommentsFromLMSUIWindow, _event: unknown): void {\n  g.done();"
+    },
+    {
+      "name": "Objectives_UI add: identifier not required",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "  if (identifier == \"\") {",
+      "to": "  if (false) {"
+    },
+    {
+      "name": "Objectives_UI add: score from the identifier",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "const scaled_score = g.document.getElementById(\"obj_scaled_score\").value;",
+      "to": "const scaled_score = g.document.getElementById(\"obj_id\").value;"
+    },
+    {
+      "name": "Objectives_UI add: score as a number",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "const scaled_score = g.document.getElementById(\"obj_scaled_score\").value;",
+      "to": "const scaled_score = Number(g.document.getElementById(\"obj_scaled_score\").value) as unknown as string;"
+    },
+    {
+      "name": "Objectives_UI add: -1 refused",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "(scaled_score as unknown as number) < -1.0",
+      "to": "(scaled_score as unknown as number) <= -1.0"
+    },
+    {
+      "name": "Objectives_UI add: 1 refused",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "(scaled_score as unknown as number) > 1.0",
+      "to": "(scaled_score as unknown as number) >= 1.0"
+    },
+    {
+      "name": "Objectives_UI add: NaN let through",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": " || isNaN(scaled_score as unknown as number) != false",
+      "to": ""
+    },
+    {
+      "name": "Objectives_UI add: empty refused",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "isNaN(scaled_score as unknown as number) != false",
+      "to": "(isNaN(scaled_score as unknown as number) || scaled_score.trim() === \"\") != false"
+    },
+    {
+      "name": "Objectives_UI add: no alert",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "    g.alert(errMsg);",
+      "to": ""
+    },
+    {
+      "name": "Objectives_UI add: score mark",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "\"[5c]\"",
+      "to": "\"[5s]\""
+    },
+    {
+      "name": "Objectives_UI add: status not read",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "    const success_status = g.document.getElementById(\"obj_success_status\").value;",
+      "to": "    const success_status = \"\";"
+    },
+    {
+      "name": "Objectives_UI add: no end mark",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "    g.myObjectives += \"[EOO]\";\n",
+      "to": ""
+    },
+    {
+      "name": "Objectives_UI add: form kept",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "  if (!errors) {\n    g.clearForm();\n  }",
+      "to": ""
+    },
+    {
+      "name": "Objectives_UI clearForm: status kept",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "  g.document.getElementById(\"obj_success_status\").value = \"\";\n",
+      "to": ""
+    },
+    {
+      "name": "Objectives_UI done: not handed over",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "  g.window.opener.objectivesData = g.myObjectives;\n",
+      "to": ""
+    },
+    {
+      "name": "Objectives_UI Done: does nothing",
+      "file": "src/pages/TestSuite/scoRTE/Objectives_UI.ts",
+      "from": "export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {\n  g.done();",
+      "to": "export function input_onclick_200(this: unknown, g: ObjectivesUIWindow, _event: unknown): void {"
     }
   ],
   "equivalent": [
