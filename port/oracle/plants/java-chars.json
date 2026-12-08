@@ -71,6 +71,24 @@
    "file": "src/java/runtime.ts",
    "from": "  if (b === 0) throwJava(\"ArithmeticException\", \"/ by zero\");\n  return (a % b) | 0;",
    "to": "  return (a % b) | 0;"
+  },
+  {
+   "name": "text() steps 8191 per slice (a unit doubled at each boundary)",
+   "file": "src/java/chars.ts",
+   "from": "  for (let i = from; i < to; i += 8192) s += String.fromCharCode(...a.subarray(i, Math.min(to, i + 8192)));",
+   "to": "  for (let i = from; i < to; i += 8191) s += String.fromCharCode(...a.subarray(i, Math.min(to, i + 8192)));"
+  },
+  {
+   "name": "text() takes 8191 per slice (a unit lost at each boundary)",
+   "file": "src/java/chars.ts",
+   "from": "  for (let i = from; i < to; i += 8192) s += String.fromCharCode(...a.subarray(i, Math.min(to, i + 8192)));",
+   "to": "  for (let i = from; i < to; i += 8192) s += String.fromCharCode(...a.subarray(i, Math.min(to, i + 8191)));"
+  },
+  {
+   "name": "text() slices from 0, not from the offset",
+   "file": "src/java/chars.ts",
+   "from": "  for (let i = from; i < to; i += 8192) s += String.fromCharCode(...a.subarray(i, Math.min(to, i + 8192)));",
+   "to": "  for (let i = 0; i < to; i += 8192) s += String.fromCharCode(...a.subarray(i, Math.min(to, i + 8192)));"
   }
  ],
  "equivalent": []
