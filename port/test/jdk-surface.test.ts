@@ -133,6 +133,25 @@ test("every translated Joda exception class has the jar's superclass and package
   assert.deepEqual(checked, ["org.joda.time.IllegalFieldValueException"]);
 });
 
+test("every translated Xerces exception class has the jar's superclass and package in runtime.ts", () => {
+  // The same check for the Xerces slice (#101): a class with any member tag is held to its class file.
+  const tagged = xercesTagged();
+  const checked: string[] = [];
+  for (const [cls, c] of Object.entries(xslice.classes)) {
+    if (!tagged.has(`java:${cls}`)) continue;
+    let top: string | null = c.super;
+    while (top !== null && xslice.classes[top] !== undefined) top = xslice.classes[top].super;
+    if (top === null || !/(Exception|Error|Throwable)$/.test(top)) continue;
+    const simple = cls.slice(cls.lastIndexOf(".") + 1);
+    const superSimple = c.super!.slice(c.super!.lastIndexOf(".") + 1);
+    assert.equal(javaSuperclassName(simple), superSimple, `${cls}: superclass`);
+    assert.equal(new JavaException(simple).toString(), cls, `${cls}: package`);
+    assert.equal(new JavaException(superSimple).toString(), c.super, `${cls}: the superclass's package`);
+    checked.push(cls);
+  }
+  assert.deepEqual(checked.sort(), ["org.apache.xerces.xni.XNIException", "org.apache.xerces.xni.parser.XMLParseException"]);
+});
+
 test("the Joda gate sees every class by its member tags, and no class of the slice is left split", () => {
   // While the cycle was translated in batches, a class could be split across pull requests: member tags
   // only, no unit tag (translation-conventions.md section 2), and the gate above read it by those tags.

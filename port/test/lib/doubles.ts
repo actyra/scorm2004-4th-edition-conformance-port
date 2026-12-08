@@ -21,6 +21,7 @@ import type { W3CNode } from "../../src/java/dom.ts";
 import { JSObject } from "../../src/java/JSObject.ts";
 import { PackageChecker } from "../../src/org/adl/validator/packagechecker/PackageChecker.ts";
 import type { Result } from "../../src/org/adl/validator/util/Result.ts";
+import type { XMLLocator } from "../../src/org/apache/xerces/xni/XMLLocator.ts";
 
 function adapterUnsupported(): never {
   throw new JavaException("UnsupportedOperationException");
@@ -105,6 +106,28 @@ class UnitlessDateTimeFieldDouble extends DateTimeField {
 /** w3cNode: an org.w3c.dom.Node that implements nothing (MetadataData only stores it). */
 class W3CNodeDouble implements W3CNode {
   readonly $w3cNode = true as const;
+}
+
+/** xmlLocator: a Xerces XMLLocator with a distinct value for each getter, as the oracle's (call-oracle.js DOUBLES). */
+class XMLLocatorDouble implements XMLLocator {
+  getPublicId(): string | null {
+    return "-//ADL//PUBLIC";
+  }
+  getLiteralSystemId(): string | null {
+    return "imsmanifest.xml";
+  }
+  getExpandedSystemId(): string | null {
+    return "file:///C:/pkg/imsmanifest.xml";
+  }
+  getBaseSystemId(): string | null {
+    return "file:///C:/pkg/";
+  }
+  getLineNumber(): number {
+    return 7;
+  }
+  getColumnNumber(): number {
+    return 13;
+  }
 }
 
 /** packageChecker: a PackageChecker whose check() returns null (PackageChecker declares no other method). */
@@ -225,6 +248,11 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     const l = new LmsLoggerDouble();
     madeDoubles.set(l, name);
     return l;
+  }
+  if (name === "xmlLocator") {
+    const x = new XMLLocatorDouble();
+    madeDoubles.set(x, name);
+    return x;
   }
   if (name === "w3cNode") {
     const n = new W3CNodeDouble();

@@ -590,6 +590,19 @@ var DOUBLES = {
       getMaximumValue: function () { return 99; },
     },
   },
+  // A Xerces XMLLocator with a distinct value for each getter (no scanner is translated yet), so each field
+  // XMLParseException copies from it is told apart.
+  xmlLocator: {
+    cls: "org.apache.xerces.xni.XMLLocator",
+    methods: {
+      getPublicId: function () { return "-//ADL//PUBLIC"; },
+      getLiteralSystemId: function () { return "imsmanifest.xml"; },
+      getExpandedSystemId: function () { return "file:///C:/pkg/imsmanifest.xml"; },
+      getBaseSystemId: function () { return "file:///C:/pkg/"; },
+      getLineNumber: function () { return 7; },
+      getColumnNumber: function () { return 13; },
+    },
+  },
 };
 
 /** Every jsobject double, with its state: [object, { answers, last, log }] pairs, for the calls step. */

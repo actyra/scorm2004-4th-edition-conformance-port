@@ -73,6 +73,8 @@ const HIERARCHY: Record<string, string> = {
   AccessDeniedException: "FileSystemException",
   // Translated library classes that extend a JDK exception (their modules subclass JavaException).
   IllegalFieldValueException: "IllegalArgumentException",
+  XNIException: "RuntimeException",
+  XMLParseException: "XNIException",
   // org.xml.sax (src/java/sax.ts).
   SAXException: "Exception",
   SAXParseException: "SAXException",
@@ -102,6 +104,8 @@ const PACKAGE: Record<string, string> = {
   NoSuchFileException: "java.nio.file",
   AccessDeniedException: "java.nio.file",
   IllegalFieldValueException: "org.joda.time",
+  XNIException: "org.apache.xerces.xni",
+  XMLParseException: "org.apache.xerces.xni.parser",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",
 };

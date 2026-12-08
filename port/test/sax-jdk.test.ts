@@ -31,8 +31,9 @@ test("the list counts the classes whose code runs", () => {
   // 178 and 102 since #93: SecuritySupport12's actions, now in the slice, call Thread.currentThread and
   // getContextClassLoader; only the second is not shimmed. 99 since #97: String.getChars and the two
   // new String(char[]...) constructors are shimmed (src/java/chars.ts). 97 since #100: MessageFormat.format and
-  // MissingResourceException(String, String, String), XMLMessageFormatter's, are shimmed.
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 97]);
+  // MissingResourceException(String, String, String), XMLMessageFormatter's, are shimmed. 96 since #101:
+  // RuntimeException(String), XNIException's super(message).
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 96]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

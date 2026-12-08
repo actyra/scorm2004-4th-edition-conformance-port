@@ -1,0 +1,237 @@
+[
+ {
+  "name": "XMLParseException: from a locator and from none",
+  "steps": [
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "Premature end of file."
+    ],
+    "as": "e1"
+   },
+   {
+    "get": "e1",
+    "field": "fPublicId"
+   },
+   {
+    "get": "e1",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "e1",
+    "field": "fExpandedSystemId"
+   },
+   {
+    "get": "e1",
+    "field": "fBaseSystemId"
+   },
+   {
+    "get": "e1",
+    "field": "fLineNumber"
+   },
+   {
+    "get": "e1",
+    "field": "fColumnNumber"
+   },
+   {
+    "call": "e1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "no locator"
+    ],
+    "as": "e2"
+   },
+   {
+    "get": "e2",
+    "field": "fPublicId"
+   },
+   {
+    "get": "e2",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "e2",
+    "field": "fExpandedSystemId"
+   },
+   {
+    "get": "e2",
+    "field": "fBaseSystemId"
+   },
+   {
+    "get": "e2",
+    "field": "fLineNumber"
+   },
+   {
+    "get": "e2",
+    "field": "fColumnNumber"
+   },
+   {
+    "call": "e2",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null
+    ],
+    "as": "e3"
+   },
+   {
+    "get": "e3",
+    "field": "fPublicId"
+   },
+   {
+    "get": "e3",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "e3",
+    "field": "fExpandedSystemId"
+   },
+   {
+    "get": "e3",
+    "field": "fBaseSystemId"
+   },
+   {
+    "get": "e3",
+    "field": "fLineNumber"
+   },
+   {
+    "get": "e3",
+    "field": "fColumnNumber"
+   },
+   {
+    "call": "e3",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "XNIException: a message and none",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "something failed"
+    ],
+    "as": "x1"
+   },
+   {
+    "call": "x1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "x2"
+   },
+   {
+    "call": "x2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   }
+  ]
+ }
+]
