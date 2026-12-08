@@ -604,6 +604,23 @@ as its XML error, when:
 - it names no stylesheet on the disk;
 - the stylesheet uses anything else.
 
+The tests' own pages reach a log through a `file:` URL (#86). HTMLMessageFormatter's `ahrefElement`,
+`<a href="file:///p1" target="_blank">`, with p1 the log's drive path and its `\` written as `/`, is how Log.htm's
+log links to the SCO, MD, CP, Manifest and LMS test logs (message types 17, 18, 19, 20 and 24; each link's text names its log so); Log.htm puts it in the
+log with `insertAdjacentHTML`. A page served over http may not open a `file:` URL. The host script's click
+listener in each page (`web/host/page.ts`), for a first-button click on such a link that no page handler has
+cancelled, cancels it and opens the file's disk URL (`diskSitePath`) in the link's target. The click's user
+gesture carries the new window past the popup blocker. Decisions:
+- **The link is left as it is.** The host does not rewrite the href: Log.htm's `saveLog` writes the log from
+  `#logText`'s `innerHTML`, which must stay the original's.
+- **The href is read as written, not parsed as a URL.** A log's name can hold a test's resource ID
+  (LogFileGenerator.getLogName uses it when the file name is changed by URL-encoding), and a `#` or `%` there is
+  part of the name. What IE did with a `#` in a `file:` link was not checked.
+- **Only drive paths.** A `file:` URL with no drive letter (`file://server/share/...`), and every other link, are
+  left to the browser.
+- **The LMS test's `viewLog`** (`window.open(lmsApplet.viewLog())`, "file:///" plus the path) waits for
+  LMSTestApplet (H8): nothing calls it yet, so no route can be driven.
+
 Proof:
 - **Oracles.** Two processors, each given every log as the writers' UTF-16 bytes (`scripts/log-view-golden.ts`,
   `oracle/golden/log-view.json`), over the 180 finished logs the recorded runs of the original wrote plus
@@ -626,7 +643,17 @@ Proof:
   DOM as MSXML 3.0's output parsed by Chrome, and the detailed log's icons load. The summary's link opens the
   detailed log. A log still being written stays XML. With no ADL page open, the kept disk answers both files.
   Seen red with the engine not loaded, with literal attributes dropped, and with the UTF-16 byte order mark not
-  read. It places the files itself: the test's own way to a log, a `file:///` link, is not mapped yet (#86).
+  read.
+- **The route from the test's own page** (`web/verify/sco-launch-e2e.ts`, section 6, #86). After a real SCO run
+  (the picked SCO launched and answered by the port's driver), Complete Test runs ADL's `endTest`, and the port's
+  LogFileGenerator and writers write the logs. The log's "Click here to view detailed SCO test log", clicked
+  with real mouse events, opens a window at the log's disk URL: `text/html`, no XSLT banner, this run's product
+  name, its icons loaded. The log's HTML still holds the `file:///` link afterwards. A `file:///` link to a file
+  not on the disk, with `#`, `%` and a space in its name, opens that name's disk URL, a 404. A click on an
+  ordinary link reaches the window uncancelled. The page from a fresh run is not compared with MSXML (its
+  timestamps are in no golden, and CI has no MSXML); the recorded logs above are. Seen red with the listener
+  not added, every link click cancelled, the href parsed as a URL, the href rewritten in the page, and the window
+  opened in the frame, not the link's target.
 
 Where MSXML and XSLTC differ, checked on 2026-12-08 through COM (msxml3.dll and msxml6.dll, the same output), and
 what the port does:
@@ -710,7 +737,7 @@ what the port does:
 |---|---|---|
 | H1 | The JVM lives as long as the top-level page that made it | A browser realm ends when its page does; the plug-in's JVM did not |
 | H2 | `JFileChooser.showSaveDialog` answers APPROVE with the suggested file, which is downloaded | The JRE's Swing dialog is not ADL's UI and has no browser equivalent |
-| H3 | A `file:` navigation the browser refuses is completed by the host from the disk (D9): today only `SCOWrapper.htm`'s stage frame, sent to the picked file's `<site>/disk/...` URL | Pages served over http may not load `file:` URLs |
+| H3 | A `file:` navigation the browser refuses is completed by the host from the disk (D9, D11): `SCOWrapper.htm`'s stage frame, sent to the picked file's `<site>/disk/...` URL; and a click on a `file:///` link to a drive path (Log.htm's links to the logs, #86), opened at the file's disk URL in the link's target, the link itself unchanged | Pages served over http may not load `file:` URLs |
 | H4 | One `<script>` tag in each delivered page (D3); two in a window's page (the bundle, then the host script) | The only way to give an unchanged page its applets before its scripts run |
 | H5 | A bound applet element gets an inline `display`, `width` and `height`, and its document an adopted style sheet hiding the element's children | The plug-in drew a 0 by 0 applet and no fallback; a browser without it draws the fallback text |
 | H6 | A Swing message box is a box the host draws over the JVM's page, and the applet carries on without waiting for OK (D10) | The JRE's window has no browser equivalent, and the port's thread cannot block in a page |
