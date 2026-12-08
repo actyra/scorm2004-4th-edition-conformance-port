@@ -1,0 +1,166 @@
+{
+  "plants": [
+    {
+      "name": "init: another property",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "JavaGetPropertyAction.new$S(\"line.separator\")",
+      "to": "JavaGetPropertyAction.new$S(\"path.separator\")"
+    },
+    {
+      "name": "init: no separator",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    this.mLineSeparator = javaCheckCast(",
+      "to": "    void javaCheckCast("
+    },
+    {
+      "name": "format: class test inverted",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "if (deref(logRecord).getSourceClassName() !== null) {",
+      "to": "if (deref(logRecord).getSourceClassName() === null) {"
+    },
+    {
+      "name": "format: class always",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "if (deref(logRecord).getSourceClassName() !== null) {",
+      "to": "if (true) {"
+    },
+    {
+      "name": "format: logger name never",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "      stringBuffer += String(deref(logRecord).getLoggerName());",
+      "to": "      stringBuffer += \"\";"
+    },
+    {
+      "name": "format: null logger name empty",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "      stringBuffer += String(deref(logRecord).getLoggerName());",
+      "to": "      stringBuffer += deref(logRecord).getLoggerName() ?? \"\";"
+    },
+    {
+      "name": "format: method test inverted",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "if (deref(logRecord).getSourceMethodName() !== null) {",
+      "to": "if (deref(logRecord).getSourceMethodName() === null) {"
+    },
+    {
+      "name": "format: method always",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "if (deref(logRecord).getSourceMethodName() !== null) {",
+      "to": "if (true) {"
+    },
+    {
+      "name": "format: no space before the method",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "      stringBuffer += \" \";\n      stringBuffer += deref(logRecord).getSourceMethodName();",
+      "to": "      stringBuffer += deref(logRecord).getSourceMethodName();"
+    },
+    {
+      "name": "format: no method",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "      stringBuffer += \" \";\n      stringBuffer += deref(logRecord).getSourceMethodName();",
+      "to": "      stringBuffer += \" \";"
+    },
+    {
+      "name": "format: no space before the level",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    stringBuffer += \" \";\n    const string = this.formatMessage",
+      "to": "    const string = this.formatMessage"
+    },
+    {
+      "name": "format: level name, not localized",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "deref(logRecord).getLevel().getLocalizedName()",
+      "to": "deref(logRecord).getLevel().getName().toLowerCase()"
+    },
+    {
+      "name": "format: no level",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    stringBuffer += deref(logRecord).getLevel().getLocalizedName();\n",
+      "to": ""
+    },
+    {
+      "name": "format: another colon",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    stringBuffer += \": \";",
+      "to": "    stringBuffer += \":\";"
+    },
+    {
+      "name": "format: null message empty",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    stringBuffer += String(string);",
+      "to": "    stringBuffer += string ?? \"\";"
+    },
+    {
+      "name": "format: no separator",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    stringBuffer += String(this.mLineSeparator);\n",
+      "to": ""
+    },
+    {
+      "name": "format: \n separator",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    stringBuffer += String(this.mLineSeparator);",
+      "to": "    stringBuffer += \"\\n\";"
+    },
+    {
+      "name": "format: null record tolerated",
+      "file": "src/org/adl/util/debug/ADLSimpleFormatter.ts",
+      "from": "    if (deref(logRecord).getSourceClassName() !== null) {",
+      "to": "    if (logRecord === null) return \"\";\n    if (deref(logRecord).getSourceClassName() !== null) {"
+    },
+    {
+      "name": "formatMessage: null message empty",
+      "file": "src/java/logging.ts",
+      "from": "    if (p === null || p.length === 0) return format;",
+      "to": "    if (p === null || p.length === 0) return format ?? \"\";"
+    },
+    {
+      "name": "formatMessage: {0} substituted",
+      "file": "src/java/logging.ts",
+      "from": "    if (p === null || p.length === 0) return format;",
+      "to": "    if (p === null || p.length === 0) return format === null ? null : format.replace(\"{0}\", \"\");"
+    },
+    {
+      "name": "getLocalizedName: lower case",
+      "file": "src/java/logging.ts",
+      "from": "  getLocalizedName(): string {\n    return this.name;",
+      "to": "  getLocalizedName(): string {\n    return this.name.toLowerCase();"
+    },
+    {
+      "name": "LogRecord: logger name not set",
+      "file": "src/java/logging.ts",
+      "from": "  setLoggerName(name: string | null): void {\n    this.loggerName = name;",
+      "to": "  setLoggerName(name: string | null): void {\n    void name;"
+    },
+    {
+      "name": "LogRecord: source class not set",
+      "file": "src/java/logging.ts",
+      "from": "  setSourceClassName(name: string | null): void {\n    this.sourceClassName = name;",
+      "to": "  setSourceClassName(name: string | null): void {\n    void name;"
+    },
+    {
+      "name": "LogRecord: source method not set",
+      "file": "src/java/logging.ts",
+      "from": "  setSourceMethodName(name: string | null): void {\n    this.sourceMethodName = name;",
+      "to": "  setSourceMethodName(name: string | null): void {\n    void name;"
+    },
+    {
+      "name": "LogRecord: a direct record named",
+      "file": "src/java/logging.ts",
+      "from": "    return new LogRecord(null, deref(level), null, null, msg, null);",
+      "to": "    return new LogRecord(\"\", deref(level), null, null, msg, null);"
+    },
+    {
+      "name": "GetPropertyAction: null",
+      "file": "src/java/security.ts",
+      "from": "    return System.getProperty(this.theProp);",
+      "to": "    return null;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "format: raw message",
+      "reason": "Formatter.formatMessage returns the record's message unchanged when the record has no resource bundle and no parameters, and every record ADL makes has neither: Logger.getLogger(name) gives no bundle, and no ADL call logs parameters (searched decompiled/cfr for log, logp, logrb and three-argument entering/exiting; the shim refuses a record with parameters). The logRecord step offers neither, for the same reason. Planted, run and missed 2026-12-07."
+    }
+  ]
+}

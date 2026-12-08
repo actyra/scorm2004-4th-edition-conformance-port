@@ -23,8 +23,7 @@ import { MemoryFileSystem } from "./memory-fs.ts";
 
 /** The zone oracle/run-oracle.ts pins for every recording. */
 const PINNED_ZONE = "America/New_York";
-import { Logger } from "../../src/java/logging.ts";
-import type { LogRecord } from "../../src/java/logging.ts";
+import { Level, LogRecord, Logger } from "../../src/java/logging.ts";
 import type { JavaIterator } from "../../src/java/collections.ts";
 import { JavaHashtable, type Enumeration } from "../../src/java/Hashtable.ts";
 import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
@@ -32,6 +31,15 @@ import { classForName, initClass, javaClassOf, reinitializeClasses } from "../..
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
 import { doubleNameOf, jsObjectLog, makeDouble } from "./doubles.ts";
+
+/** A logRecord step's record: a standard level name, the message, and the setters to call. */
+export interface LogRecordSpec {
+  level: string;
+  message: string | null;
+  loggerName?: string | null;
+  sourceClassName?: string | null;
+  sourceMethodName?: string | null;
+}
 
 export interface Step {
   new?: string;
@@ -56,6 +64,8 @@ export interface Step {
   addTo?: string;
   /** iterator() of the java.util.List a ref holds, kept undrained (oracle/call-oracle.js header). */
   iterate?: string;
+  /** A new java.util.logging.LogRecord with the setters for the keys given (oracle/call-oracle.js header). */
+  logRecord?: LogRecordSpec;
   /** The current text of the StringBuffer the ref holds. */
   text?: string;
   /** Whether the two refs hold the same object (Java's ==). */
@@ -359,6 +369,24 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (s.as !== undefined) refs[s.as] = w;
           v = undefined;
           rec.ret = { outputStreamWriter: true };
+        } else if (s.logRecord !== undefined) {
+          // As the oracle does: new LogRecord(Level.parse(level), message), then a setter for each key given;
+          // recorded as {"logRecord": true}.
+          const lr = s.logRecord;
+          if (lr === null || typeof lr !== "object") throw new Error("replay: logRecord step: the record must be an object");
+          for (const [k, x] of Object.entries(lr)) {
+            if (!["level", "message", "loggerName", "sourceClassName", "sourceMethodName"].includes(k)) throw new Error(`replay: logRecord step: unknown key ${k}`);
+            if (k !== "level" && x !== null && typeof x !== "string") throw new Error(`replay: logRecord step: ${k} must be a string or null`);
+          }
+          if (!["OFF", "SEVERE", "WARNING", "INFO", "CONFIG", "FINE", "FINER", "FINEST", "ALL"].includes(lr.level)) throw new Error("replay: logRecord step: the level must be a standard level name");
+          if (!("message" in lr)) throw new Error("replay: logRecord step: the message is required (a string or null)");
+          const r = LogRecord.new$OS(Level.parse(lr.level), lr.message);
+          if ("loggerName" in lr) r.setLoggerName(lr.loggerName ?? null);
+          if ("sourceClassName" in lr) r.setSourceClassName(lr.sourceClassName ?? null);
+          if ("sourceMethodName" in lr) r.setSourceMethodName(lr.sourceMethodName ?? null);
+          if (s.as !== undefined) refs[s.as] = r;
+          v = undefined;
+          rec.ret = { logRecord: true };
         } else if (s.iterate !== undefined) {
           // As the oracle does: iterator() of a list ref (a list shim: one with iterator), kept undrained;
           // recorded as {"iterate": true}.
@@ -456,7 +484,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = retDescriptor(s.desc!);
           v = method(s.static!, `${s.method}${s.desc}`, cls(s.static!))(...args);
         }
-        if (s.outputStreamWriter === undefined && s.iterate === undefined) {
+        if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
           rec.ret = record(v, retDesc);
         }
