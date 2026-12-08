@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>One-file test SCO</title>
+<!--
+  A SCO for the port's browser checks (web/verify/sco-launch-e2e.ts), written for them by Actyra: not ADL's.
+  It finds the SCORM 2004 API as a SCO does (API_1484_11 on its window's parents, then on the opener's), makes
+  the calls a minimal SCO makes, and lists each call and what the API answered in #calls, one per line, so a
+  check reads what the SCO saw. It does not call Terminate on load: the check calls finish() when it is ready.
+-->
+<script>
+  var api = null;
+  function findAPI(win) {
+    for (var i = 0; win && i < 10; i++) {
+      if (win.API_1484_11) return win.API_1484_11;
+      if (win.parent === win) break;
+      win = win.parent;
+    }
+    return null;
+  }
+  function record(line) {
+    document.getElementById("calls").textContent += line + "\n";
+  }
+  function call(name, args) {
+    var r = api[name].apply(api, args);
+    record(name + "(" + args.map(function (a) { return JSON.stringify(a); }).join(", ") + ") = " + JSON.stringify(String(r)) + " error " + api.GetLastError());
+    return r;
+  }
+  function start() {
+    api = findAPI(window) || (window.top.opener ? findAPI(window.top.opener) : null);
+    if (api === null) {
+      record("no API_1484_11 found");
+      return;
+    }
+    call("Initialize", [""]);
+    call("GetValue", ["cmi.learner_id"]);
+    call("GetValue", ["cmi.completion_status"]);
+    call("SetValue", ["cmi.location", "page 1"]);
+    call("Commit", [""]);
+  }
+  function finish() {
+    call("SetValue", ["cmi.completion_status", "completed"]);
+    call("Terminate", [""]);
+  }
+</script>
+</head>
+<body onload="start()">
+<h1>One-file test SCO</h1>
+<pre id="calls"></pre>
+</body>
+</html>

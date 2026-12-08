@@ -23,6 +23,10 @@
     call(applet: object, javaName: string, name: string, args: unknown[]): unknown;
     parsed(win: Window): void;
     leave(win: Window): void;
+    placeFile(path: string, bytes: Uint8Array): void;
+    readFile(path: string): Uint8Array | null;
+    diskSitePath(path: string): string | null;
+    serveDisk(sitePath: string): Uint8Array | null;
   }
   type HostWindow = Window & { __scorm2004Jvm?: PageJvm; __scorm2004PortCreateJvm?: () => PageJvm };
 
@@ -132,4 +136,83 @@
   window.addEventListener("pagehide", () => {
     if (jvm) jvm.leave(window);
   });
+
+  /** The JVM this page uses: its applets' if it has any, else the session's (null when there is none). */
+  function pageJvm(): PageJvm | null {
+    if (jvm === undefined) jvm = sessionJvm();
+    return jvm;
+  }
+
+  // The site's root path: this script is served from <root>port/host.js (web/sw.ts).
+  const script = document.currentScript as HTMLScriptElement | null;
+  const siteRoot = script === null ? null : new URL(script.src).pathname.replace(/port\/host\.js$/, "");
+
+  // D9: a file the tester picks in any <input type="file"> of the page (ADL's pages make a new one with innerHTML
+  // after each pick, so the listener is the document's) goes on the disk where today's browser says it is,
+  // C:\fakepath\<name>. Reading a picked file takes the browser a moment: the page's count of reads not yet
+  // on the disk is window.__scorm2004PortPicks.pending, which the checks wait on.
+  const picks = { pending: 0, placed: [] as string[] };
+  (window as unknown as { __scorm2004PortPicks: typeof picks }).__scorm2004PortPicks = picks;
+  document.addEventListener(
+    "change",
+    (e) => {
+      const input = e.target as HTMLInputElement | null;
+      if (input === null || input.tagName !== "INPUT" || input.type !== "file" || input.files === null) return;
+      const j = pageJvm();
+      if (j === null) return;
+      for (const file of Array.from(input.files)) {
+        const path = "C:\\fakepath\\" + file.name;
+        picks.pending++;
+        file
+          .arrayBuffer()
+          .then((b) => {
+            j.placeFile(path, new Uint8Array(b));
+            picks.placed.push(path);
+          })
+          .catch((err: unknown) => console.warn(`page host: ${path} not put on the disk: ${String(err)}`))
+          .finally(() => picks.pending--);
+      }
+    },
+    true,
+  );
+
+  // D8, D9: the worker asks the session's pages for a file of the disk ("disk/..." under the site); a page with a
+  // JVM answers on the request's port, found or not.
+  const container = navigator.serviceWorker as ServiceWorkerContainer | undefined;
+  if (container !== undefined) {
+    container.addEventListener("message", (e: MessageEvent) => {
+      const d = e.data as { type?: string; sitePath?: string } | null;
+      if (d === null || d.type !== "scorm2004-disk-read" || typeof d.sitePath !== "string" || e.ports.length === 0) return;
+      const j = pageJvm();
+      const bytes = j === null ? null : j.serveDisk(d.sitePath);
+      e.ports[0].postMessage(bytes === null ? { found: false } : { found: true, bytes });
+    });
+    container.startMessages();
+  }
+
+  // D9 (H3): SCOWrapper.htm's launchSCO() sends its stage frame to "file://" + the picked path, which a page
+  // served over http may not load, so the frame stays blank. Once the page's onload has run launchSCO(), a stage
+  // frame still at about:blank, while the opener's scoToTest names a file on the disk, is sent to that file's
+  // disk URL. Nothing is done when scoToTest is empty (ADL alerts), names no file on the disk, or the frame has
+  // left about:blank (a browser that loaded the file: URL itself).
+  if (/\/TestSuite\/scoRTE\/SCOWrapper\.htm$/i.test(location.pathname)) {
+    window.addEventListener("load", () =>
+      setTimeout(() => {
+        let picked: unknown;
+        try {
+          picked = (window.top?.opener as (Window & { scoToTest?: unknown }) | null)?.scoToTest;
+        } catch {
+          return; // an opener of another origin
+        }
+        if (typeof picked !== "string" || picked === "" || siteRoot === null) return;
+        const stage = (window as unknown as { frames: Record<string, Window | undefined> }).frames["stagearea"];
+        if (stage === undefined || stage.location.href !== "about:blank") return;
+        const j = pageJvm();
+        if (j === null || j.readFile(picked) === null) return;
+        const sitePath = j.diskSitePath(picked);
+        if (sitePath === null) return;
+        stage.location.href = siteRoot + sitePath;
+      }, 0),
+    );
+  }
 })();

@@ -11,7 +11,7 @@ import { reinitializeClasses } from "../src/java/classes.ts";
 import { AppletList } from "../src/org/adl/testsuite/util/AppletList.ts";
 import { TestSubjectData } from "../src/org/adl/testsuite/util/TestSubjectData.ts";
 import { MessageBox } from "../src/org/adl/util/MessageBox.ts";
-import { createJvm, DOWNLOADS, SUITE_HOME, type JvmHost } from "../web/host/jvm.ts";
+import { createJvm, diskPathOf, diskSitePath, DOWNLOADS, PICKED, SUITE_HOME, type JvmHost } from "../web/host/jvm.ts";
 
 const DRIVER = "org.adl.testsuite.rte.sco.SCORTEDriver";
 const LOG = "org.adl.logging.LogManagerInterfaceApplet";
@@ -172,4 +172,42 @@ test("a page's call goes through LiveConnect (D6): the class's own public method
   assert.equal(jvm.call(log, LOG, "GETADLTITLE", []), "Advanced Distributed Learning (ADL)");
   assert.deepEqual(jvm.methodNames("org.example.NotAnApplet"), []);
   assert.throws(() => jvm.call(log, "org.example.NotAnApplet", "x", []), /org\.example\.NotAnApplet has no method table/);
+});
+
+test("a disk path and its site path: each name escaped, the drive in capitals, and back", () => {
+  assert.equal(diskSitePath("C:\\fakepath\\test sco #1 100%.htm"), "disk/C/fakepath/test%20sco%20%231%20100%25.htm");
+  assert.equal(diskSitePath("c:\\a\\\\b\\"), "disk/C/a/b");
+  assert.equal(diskSitePath("\\\\server\\share\\x.htm"), null);
+  assert.equal(diskSitePath("fakepath\\x.htm"), null);
+  assert.equal(diskPathOf("disk/C/fakepath/test%20sco%20%231%20100%25.htm"), "C:\\fakepath\\test sco #1 100%.htm");
+  assert.equal(diskPathOf("disk/c/a/b.htm"), "C:\\a\\b.htm");
+  for (const bad of ["disk/C/", "disk/CD/x", "TestSuite/main.htm", "disk/C/a/../b", "disk/C/a/./b", "disk/C/a//b", "disk/C/a%5Cb", "disk/C/%E0%A4%A"]) {
+    assert.equal(diskPathOf(bad), null, bad);
+  }
+});
+
+test("a picked file goes on the disk with its folders, and the worker's site path serves its bytes", () => {
+  reinitializeClasses();
+  const jvm = createJvm(quietHost());
+  const bytes = new TextEncoder().encode("<html>sco</html>");
+  assert.equal(jvm.readFile(`${PICKED}\\sco.htm`), null);
+  assert.equal(jvm.serveDisk("disk/C/fakepath/sco.htm"), null);
+  jvm.placeFile(`${PICKED}\\sco.htm`, bytes);
+  assert.deepEqual(jvm.readFile(`${PICKED}\\sco.htm`), bytes);
+  assert.deepEqual(jvm.readFile("c:\\FAKEPATH\\SCO.HTM"), bytes, "the disk is blind to case, as Windows is");
+  assert.deepEqual(jvm.serveDisk(jvm.diskSitePath(`${PICKED}\\sco.htm`)!), bytes);
+  // A second pick of the same name replaces the first, as a file written again does.
+  jvm.placeFile(`${PICKED}\\sco.htm`, new TextEncoder().encode("x"));
+  assert.equal(new TextDecoder().decode(jvm.readFile(`${PICKED}\\sco.htm`)!), "x");
+  // Deeper folders are made; a big file is read whole, past one read's 64 KiB.
+  const big = new Uint8Array(200000).map((_, i) => i % 251);
+  jvm.placeFile("C:\\courses\\one\\big.bin", big);
+  assert.deepEqual(jvm.serveDisk("disk/C/courses/one/big.bin"), big);
+  // A folder, a missing file, a path the disk will not model, and a site path naming no file serve nothing.
+  assert.equal(jvm.readFile("C:\\courses\\one"), null);
+  assert.equal(jvm.readFile("C:\\courses\\one\\none.htm"), null);
+  assert.equal(jvm.readFile("\\\\server\\share\\x.htm"), null);
+  assert.equal(jvm.serveDisk("disk/C/a/../b"), null);
+  assert.throws(() => jvm.placeFile("sco.htm", bytes), /not a file path in a folder: sco\.htm/);
+  assert.throws(() => jvm.placeFile("C:\\sco.htm", bytes), /not a file path in a folder/);
 });

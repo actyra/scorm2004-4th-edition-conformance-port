@@ -53,6 +53,35 @@ export const HOST_PROPERTIES: Readonly<Record<string, string>> = {
 /** The folder the host's save dialog approves (H2): a file closed in it is downloaded. */
 export const DOWNLOADS = "C:\\Downloads";
 
+/** Where today's browser says a picked file is: an <input type="file">'s value is "C:\\fakepath\\<name>" (D9). */
+export const PICKED = "C:\\fakepath";
+
+/**
+ * The site path (after the site's root) at which the worker serves a file of the disk (D8, D9): "disk/", the
+ * drive letter, then each folder and the name, each percent-encoded, so a relative link in a served page
+ * resolves to its neighbour on the disk. Null for a path that is not a drive path ("C:\\...").
+ */
+export function diskSitePath(path: string): string | null {
+  const m = /^([A-Za-z]):\\(.*)$/.exec(path);
+  if (m === null) return null;
+  const names = m[2].split("\\").filter((n) => n !== "");
+  return ["disk", m[1].toUpperCase(), ...names].map((n, i) => (i < 2 ? n : encodeURIComponent(n))).join("/");
+}
+
+/** The drive path a disk site path names (diskSitePath's inverse), or null when it names none. */
+export function diskPathOf(sitePath: string): string | null {
+  const m = /^disk\/([A-Za-z])\/(.+)$/.exec(sitePath);
+  if (m === null) return null;
+  let names: string[];
+  try {
+    names = m[2].split("/").map((n) => decodeURIComponent(n));
+  } catch {
+    return null; // a malformed escape names no file
+  }
+  if (names.some((n) => n === "" || n === "." || n === ".." || n.includes("\\"))) return null;
+  return `${m[1].toUpperCase()}:\\${names.join("\\")}`;
+}
+
 /** An applet the port can make: a no-argument factory, init(), and the lifecycle methods it overrides. */
 interface AppletInstance extends JavaApplet {
   init(): void;
@@ -182,6 +211,14 @@ class WindowJSObject extends JSObject {
 export interface Jvm {
   /** Makes the applet a page's element names and runs init(); start() follows when it may (D5). */
   createApplet(javaName: string, win: Window): AppletInstance;
+  /** Puts a file on the disk, making its folders (D9: a file the tester picked, at PICKED\\<name>). */
+  placeFile(path: string, bytes: Uint8Array): void;
+  /** A file of the disk: its bytes, or null when the disk has no such file. */
+  readFile(path: string): Uint8Array | null;
+  /** The site path at which the worker serves a disk path (diskSitePath), for a page's host script. */
+  diskSitePath(path: string): string | null;
+  /** What the worker serves at a site path "disk/...": the file's bytes, or null (D8, D9). */
+  serveDisk(sitePath: string): Uint8Array | null;
   /** The Java names of the methods an applet's element answers (D6). */
   methodNames(javaName: string): string[];
   /** A page's call of an applet's method, with the page's values, as the plug-in made it (D6). */
@@ -281,6 +318,45 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
       applet.init();
       startReady();
       return applet;
+    },
+    placeFile(path, bytes) {
+      const m = /^([A-Za-z]:)\\(.+)\\[^\\]+$/.exec(path);
+      if (m === null) throw new Error(`page host: not a file path in a folder: ${path}`);
+      let folder = m[1];
+      for (const name of m[2].split("\\")) {
+        folder += "\\" + name;
+        if (disk.attributes(folder) === null && !disk.createDirectory(folder)) throw new Error(`page host: cannot make the folder ${folder}`);
+      }
+      const opened = disk.openForWrite(path);
+      if (!("handle" in opened)) throw new Error(`page host: cannot write ${path}: ${opened.reason}`);
+      disk.write(opened.handle, bytes);
+      disk.close(opened.handle);
+    },
+    readFile(path) {
+      try {
+        if (disk.attributes(path) !== "file") return null;
+        const opened = disk.openForRead(path);
+        if (!("handle" in opened)) return null;
+        const parts: Uint8Array[] = [];
+        for (let got = disk.read(opened.handle, 65536); got.length > 0; got = disk.read(opened.handle, 65536)) parts.push(got);
+        disk.close(opened.handle);
+        const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+        let at = 0;
+        for (const p of parts) {
+          out.set(p, at);
+          at += p.length;
+        }
+        return out;
+      } catch {
+        return null; // a path the disk refuses to model (a server path, a wildcard) is no file to serve
+      }
+    },
+    diskSitePath(path) {
+      return diskSitePath(path);
+    },
+    serveDisk(sitePath) {
+      const path = diskPathOf(sitePath);
+      return path === null ? null : this.readFile(path);
     },
     methodNames(javaName) {
       return [...new Set((APPLET_METHODS[javaName] ?? []).map((m) => m.name))];

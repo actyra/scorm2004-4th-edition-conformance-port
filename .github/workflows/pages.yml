@@ -38,6 +38,8 @@ jobs:
         run: npm run verify:web
       - name: Page host spike, D3 to D5 of docs/design/page-host.md (headless Chrome)
         run: npm run verify:host-spike
+      - name: D9 of docs/design/page-host.md, a picked SCO served from the page host's disk and run (headless Chrome)
+        run: npm run verify:sco-launch
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
