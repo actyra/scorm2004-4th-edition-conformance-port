@@ -32,9 +32,10 @@ import java.util.List;
  * and lists what it changes.
  *
  * In classes under org/adl/ only, two more static calls are sent elsewhere the same way, to
- * portoracle.Dialogs (oracle/stubs/portoracle/Dialogs.java): System.exit(int) and
- * JOptionPane.showMessageDialog(Component, Object, String, int), which ADL's MessageBox calls. The first would
- * end the recording JVM, the second waits on a person; the stub logs each call for the recording instead.
+ * portoracle.Dialogs (oracle/stubs/portoracle/Dialogs.java): System.exit(int),
+ * JOptionPane.showMessageDialog(Component, Object, String, int), which ADL's MessageBox calls, and
+ * JOptionPane.showConfirmDialog(Component, Object, String, int), which LMSTestCaseInterface calls. The first
+ * would end the recording JVM, the others wait on a person; the stub logs each call for the recording instead.
  * Each target class gets its own Utf8 and Class constants, appended in the order of the rules, the clock's
  * first, so a class that calls only the clock is rewritten byte for byte as before. And in classes under
  * org/adl/ the class javax.swing.JFileChooser is replaced by portoracle.StubChooser (ADL_CLASSES below), whose
@@ -104,6 +105,7 @@ public final class ClockAgent {
         {"java/lang/System", "currentTimeMillis", "()J", "portoracle/Clock"},
         {"java/lang/System", "exit", "(I)V", "portoracle/Dialogs"},
         {"javax/swing/JOptionPane", "showMessageDialog", "(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V", "portoracle/Dialogs"},
+        {"javax/swing/JOptionPane", "showConfirmDialog", "(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)I", "portoracle/Dialogs"},
     };
 
     /**

@@ -72,6 +72,8 @@ export interface Step {
   dialogCalls?: true;
   /** The answer to the next save dialog: [0, "${FILES}\\folder", "name"], [1] or [-1] (oracle/call-oracle.js header). */
   saveAnswer?: [0, string, string] | [1] | [-1];
+  /** The answer to the next confirm dialog: YES_OPTION 0, NO_OPTION 1 or CLOSED_OPTION -1 (oracle/call-oracle.js header). */
+  confirmAnswer?: 0 | 1 | -1;
   field?: string;
   canon?: "commaParts";
   method?: string;

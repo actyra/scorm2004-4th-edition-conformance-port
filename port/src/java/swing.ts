@@ -1,7 +1,8 @@
 /**
  * javax.swing, as far as ADL's classes reach it: the JPanel ADL's MessageBox extends, the JFrame it makes as a
- * dialog's parent, and JOptionPane.showMessageDialog(Component, Object, String, int), which shows a modal
- * message box until the person presses OK. Nothing visual is ported here: what a dialog shows is the host's
+ * dialog's parent, JOptionPane.showMessageDialog(Component, Object, String, int), which shows a modal
+ * message box until the person presses OK, and JOptionPane.showConfirmDialog(Component, Object, String, int),
+ * which asks a question and answers what they chose. Nothing visual is ported here: what a dialog shows is the host's
  * (setHostMessageDialog), as a page is the host's for JSObject. The host decides how to show it; the port
  * gives it the four arguments and waits for nothing, so a host that cannot block (a browser page) shows it
  * and returns, which is what the original does once the person has pressed OK.
@@ -30,6 +31,20 @@ export function setHostMessageDialog(d: HostMessageDialog | null): void {
 }
 
 /**
+ * The host's confirm dialog: the parent component (or null), String.valueOf(message), the title, the option
+ * type; it answers the option the person chose (YES_OPTION 0, NO_OPTION 1, CANCEL_OPTION 2) or CLOSED_OPTION
+ * (-1) for a box they closed. The answer is needed before the call returns, as Swing's modal box gives it.
+ */
+export type HostConfirmDialog = (parent: JavaComponent | null, message: string, title: string | null, optionType: number) => number;
+
+let confirmDialog: HostConfirmDialog | null = null;
+
+/** Installs the host's confirm dialog (null: none, and a confirm dialog is refused). */
+export function setHostConfirmDialog(d: HostConfirmDialog | null): void {
+  confirmDialog = d;
+}
+
+/**
  * javax.swing.JPanel: the base class of ADL's MessageBox, which is the only way the port makes one (no ADL
  * code says new JPanel()). Its constructor keeps nothing here.
  */
@@ -48,8 +63,16 @@ export class JavaJFrame extends JavaComponent {
   }
 }
 
-/** javax.swing.JOptionPane: its one static method ADL calls. */
+/** javax.swing.JOptionPane: the static methods ADL calls. */
 export const JavaJOptionPane = {
+  /**
+   * showConfirmDialog(Component, Object, String, int): the message as String.valueOf gives it, to the host's
+   * confirm dialog, and the host's answer returned. Refused without one, as showMessageDialog is.
+   */
+  showConfirmDialog(parent: JavaComponent | null, message: string | null, title: string | null, optionType: number): number {
+    if (confirmDialog === null) throw new Error("JOptionPane.showConfirmDialog: the host has not installed a confirm dialog (setHostConfirmDialog)");
+    return confirmDialog(parent, message === null ? "null" : message, title, optionType);
+  },
   /**
    * showMessageDialog(Component, Object, String, int): the message as String.valueOf gives it (ADL passes a
    * String; null shows "null"), to the host's dialog. Refused without one: a dialog shown to nobody would be a

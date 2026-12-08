@@ -97,7 +97,12 @@
  *        JOptionPane.showMessageDialog(Component, Object, String, int) and System.exit(int) to
  *        portoracle.Dialogs (oracle/stubs), which logs them; the dialog returns as after OK, and exit throws
  *        an Error a step records as thr "portoracle.Exit". A JFileChooser save dialog is logged as ["save",
- *        parent class or null, the selected file's path or null] (oracle/stubs/portoracle/StubChooser.java)
+ *        parent class or null, the selected file's path or null] (oracle/stubs/portoracle/StubChooser.java),
+ *        and JOptionPane.showConfirmDialog(Component, Object, String, int), sent there too, as ["confirm",
+ *        parent class or null, message, title, optionType]
+ *   { confirmAnswer: 0 | 1 | -1 }   queues the answer to the next confirm dialog: the option the person chose
+ *        (YES_OPTION 0, NO_OPTION 1) or CLOSED_OPTION -1, for closing the box. A confirm dialog with nothing
+ *        queued, or an answer no dialog took by the scenario's end, is a harness error. Recorded as ret null
  *   { saveAnswer: [0, "${FILES}\\folder", "name"] | [1] | [-1] }   queues the answer to the next save dialog:
  *        approve with that folder and typed name (the folder must exist inside the scenario's own, or the
  *        chooser would keep the recording user's Documents folder; the name must be a plain file name, since
@@ -446,6 +451,7 @@ function stepDescriptor(s, refs) {
   if (s.calls !== undefined) return "Ljava/lang/String;";
   if (s.dialogCalls !== undefined) return "Ljava/lang/String;";
   if (s.saveAnswer !== undefined) return "V";
+  if (s.confirmAnswer !== undefined) return "V";
   if (s.same !== undefined) return "Z";
   if (s.double !== undefined) return "Ljava/lang/Object;";
   if (s.get !== undefined) {
@@ -791,6 +797,12 @@ function step(s, refs) {
     Dialogs.queueSaveAnswer(Java.to([java.lang.Integer.valueOf(0), folder, sa[2]], "java.lang.Object[]"));
     return null;
   }
+  if (s.confirmAnswer !== undefined) {
+    // The answer to the next confirm dialog (header): YES_OPTION 0, NO_OPTION 1 or CLOSED_OPTION -1.
+    if ([0, 1, -1].indexOf(s.confirmAnswer) < 0) throw new Error("confirmAnswer step: 0, 1 or -1");
+    Dialogs.queueConfirmAnswer(s.confirmAnswer);
+    return null;
+  }
   if (s.dialogCalls !== undefined) {
     // The message dialogs and exits ADL's code made since the last dialogCalls step (header), as JSON text.
     if (s.dialogCalls !== true) throw new Error("dialogCalls step: dialogCalls must be true");
@@ -973,7 +985,7 @@ for (var i = 0; i < scenarios.length; i++) {
       if (s.as !== undefined) unset[s.as] = true;
     }
     timerPass();
-    if (Dialogs.unanswered()) throw new Error(sc.name + ": step " + j + " showed a dialog the stubs do not model, or a save dialog with no answer queued (saveAnswer)");
+    if (Dialogs.unanswered()) throw new Error(sc.name + ": step " + j + " showed a dialog the stubs do not model, or a save or confirm dialog with no answer queued (saveAnswer, confirmAnswer)");
     var ch = cap();
     if (Object.keys(ch.jul).length > 0) rec.jul = byThreadName(ch.jul);
     if (ch.out !== "") rec.out = ch.out;
@@ -983,7 +995,7 @@ for (var i = 0; i < scenarios.length; i++) {
   }
   endTimers();
   var leftAnswers = Dialogs.dropAnswers();
-  if (leftAnswers !== 0) throw new Error(sc.name + ": " + leftAnswers + " save answer(s) queued that no dialog took");
+  if (leftAnswers !== 0) throw new Error(sc.name + ": " + leftAnswers + " save or confirm answer(s) queued that no dialog took");
   System.clearProperty(Clock.PROPERTY);
   if (Clock.unpinnedReads() !== unpinnedBefore) throw new Error(sc.name + ": reads the clock while nothing pins it (give the scenario a clock)");
   out.scenarios.push({ name: sc.name, results: unFiles(results) });

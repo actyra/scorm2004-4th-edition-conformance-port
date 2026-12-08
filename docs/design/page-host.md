@@ -187,7 +187,9 @@ ADL's Java code also shows Swing message boxes (org.adl.util.MessageBox, through
 JVM's page with the title, the kind (Error, Information, Warning, Question), the message and OK, built as
 DOM elements (no `alert()`). The applet does not wait for OK. A severe box then calls `System.exit`, which
 ends the JVM (H7). No page path reaches a message box today (SupportVerifier.verifyEnvironmentVariable,
-the one ported caller, is not called from an applet); LmsLogger and LMSTestApplet will.
+the one ported caller, is not called from an applet); LmsLogger and LMSTestApplet will. A confirm dialog
+(LMSTestCaseInterface.askAboutSequencingStuff, translated in #69) also needs the answer back, which this
+box cannot give: H8, open.
 
 ## 3. Proof
 
@@ -251,3 +253,4 @@ the one ported caller, is not called from an applet); LmsLogger and LMSTestApple
 | H5 | A bound applet element gets an inline `display`, `width` and `height`, and its document an adopted style sheet hiding the element's children | The plug-in drew a 0 by 0 applet and no fallback; a browser without it draws the fallback text |
 | H6 | A Swing message box is a box the host draws over the JVM's page, and the applet carries on without waiting for OK (D10) | The JRE's window has no browser equivalent, and the port's thread cannot block in a page |
 | H7 | `System.exit` stops and destroys the JVM's applets and refuses any later one; the pages stay open | The plug-in's JVM ended with the browser's Java; a page cannot end its own browser |
+| H8 | OPEN (2026-12-08): a Swing confirm dialog (`JOptionPane.showConfirmDialog`, LMSTestCaseInterface.askAboutSequencingStuff) needs the person's answer before the call returns. H6's box returns at once, which is right only for a method that returns nothing; `window.confirm()` blocks but is ruled out for code Actyra writes. The page host installs no confirm dialog yet, so the call is refused. Candidates, to decide when LMSTestApplet is ported: run the JVM's calls off the page's thread and block it on the answer (a worker waiting with Atomics.wait, which needs cross-origin isolation; the service worker could add the COOP and COEP headers GitHub Pages does not send), or make the calls that can reach a dialog resumable | The JRE's modal box blocks the applet's thread; a page's script cannot block for a person without `alert`-family dialogs |

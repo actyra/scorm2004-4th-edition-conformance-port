@@ -367,7 +367,7 @@ two boxes by reference.
 `docs/design/java-profile-sites.md` together with the decision made for it.
 
 **Host inputs.** What the original read from the machine it ran on is the host's, given to the port at a
-JDK boundary, never guessed by it. Nine so far:
+JDK boundary, never guessed by it. Ten so far:
 
 | Input | Boundary | Host hook | Test replay |
 |---|---|---|---|
@@ -379,6 +379,7 @@ JDK boundary, never guessed by it. Nine so far:
 | The time | `System.currentTimeMillis()` as `new Date()` reads it | `setHostClock` (src/java/Date.ts): milliseconds as a Java long, read once per `new Date()`; with none, `new Date()` refuses | the scenario's `clock`, or a `clock` step; none pinned, `new Date()` refuses |
 | What a person answered a message box, and leaving | `JOptionPane.showMessageDialog(Component, Object, String, int)`, `System.exit(int)` | `setHostMessageDialog` (src/java/swing.ts): the parent, String.valueOf(message), the title and the type, returning once shown; `setHostExit` (src/java/system.ts), which must not return; each refused without a host | the replay logs `["message", parent class, message, title, type]` and `["exit", status]` (the exit ends the step as `portoracle.Exit`), read with a `dialogCalls` step |
 | What a person chose in a save dialog | `JFileChooser.showSaveDialog(Component)` | `setHostSaveDialog` (src/java/swing.ts): the parent and the offered file's path in; approve (0) with the folder and a plain file name, cancel (1) or error (-1) out; applied as Swing's approve applies it | the replay logs `["save", parent class, offered path]` and answers from the scenario's `saveAnswer` steps |
+| What a person answered a yes/no question | `JOptionPane.showConfirmDialog(Component, Object, String, int)` | `setHostConfirmDialog` (src/java/swing.ts): the parent, String.valueOf(message), the title and the option type in; the option chosen (YES 0, NO 1) or -1 for a closed box out, before the call returns; refused without a host | the replay logs `["confirm", parent class, message, title, option type]` and answers from the scenario's `confirmAnswer` steps |
 | The JRE's version, the service pack, the system look | `System.getProperty("java.version")`, `("sun.os.patch.level")`, `("swing.systemlaf")` | `setSystemProperty` (src/java/system.ts); unset reads null | the scenario's `props` (only these three keys) |
 | A log record's time | `System.currentTimeMillis()` in `LogRecord`'s constructor | the same clock, read when the record's time is first asked for (`LogRecord.getMillis`, which only SimpleFormatter calls): Java reads it when the record is made, which on the port's one thread is the same moment for any record a handler formats | none: the oracle leaves logging on the real clock (ClockAgent rewrites no java/util/logging class), so no recorded scenario formats a record's time; jdk-oracle case `logging` sets each record's millis |
 
@@ -670,18 +671,23 @@ both doubles threw UnsupportedOperationException for `eval`, and no recorded ste
 searched, 2026-12-08: the only UnsupportedOperationException texts are Joda's own).
 
 **Dialogs.** A real dialog waits on a person, so the oracle never shows one. Its agent (oracle/agent/
-ClockAgent.java) rewrites ADL's class files as for the clock: Methodrefs to `System.exit(I)V` and
-`JOptionPane.showMessageDialog(Component, Object, String, I)V` point at `portoracle.Dialogs`, which logs
-the call (exit then throws `portoracle.Exit`, recorded as that step's `thr`); and the class name
+ClockAgent.java) rewrites ADL's class files as for the clock: Methodrefs to `System.exit(I)V`,
+`JOptionPane.showMessageDialog(Component, Object, String, I)V` and `JOptionPane.showConfirmDialog(Component,
+Object, String, I)I` point at `portoracle.Dialogs`, which logs the call (exit then throws `portoracle.Exit`,
+recorded as that step's `thr`; a confirm dialog returns the answer a `confirmAnswer` step queued: 0, 1 or -1,
+anything else a harness error); and the class name
 `javax/swing/JFileChooser` becomes `portoracle/StubChooser`, a real JFileChooser whose `showSaveDialog`
 alone is replaced. A `dialogCalls` step (`{ dialogCalls: true }`) records the log since the last one as
-JSON text: `["message", parent class, message, title, type]`, `["exit", status]`, `["save", parent
-class, offered path]`. A `saveAnswer` step queues the next save dialog's answer: `[0, "${FILES}\\folder",
+JSON text: `["message", parent class, message, title, type]`, `["confirm", parent class, message, title,
+option type]`, `["exit", status]`, `["save", parent class, offered path]`. Adding the confirm rule left
+every class that does not call it byte for byte as before: the support-verifier and log-applet goldens,
+re-recorded with it, are identical to the committed ones (2026-12-08). A `saveAnswer` step queues the next save dialog's answer: `[0, "${FILES}\\folder",
 "name"]` (approve; the folder must exist inside the scenario's own, or the chooser's default, the
 recording user's Documents folder, would reach the record; the name must be a plain file name, since with
 a folder in it, or empty, Java's `setSelectedFile` moves the current directory, which a person's approve
-does not), `[1]` (cancel) or `[-1]` (the dialog's error). A save dialog with no answer queued, an answer
-no dialog took, and an open or custom dialog (which no ADL code shows) are harness errors on both sides.
+does not), `[1]` (cancel) or `[-1]` (the dialog's error). A save or confirm dialog with no answer queued,
+an answer no dialog took, and an open or custom dialog (which no ADL code shows) are harness errors on both
+sides.
 The oracle runs headful: a headless Java 8 throws on `new JFrame()`, which MessageBox makes. The replay's
 doubles (test/lib/call-replay.ts) log the same entries and apply the same answers.
 
