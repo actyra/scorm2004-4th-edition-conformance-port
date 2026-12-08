@@ -1,7 +1,7 @@
 // Writes oracle/plants/page-scripts.json, run against test/page-scripts.test.ts: plants for the statements of
 // the translated page scripts (D2): BrowserDetect.js, About.js, EmulationCode.js, API_13.js and the scripts of
 // SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm, the three data-entry pages, Log.htm and
-// SCORTEInstructions.htm (its plants in plants-page-scripts-instructions.mjs), with
+// SCORTEInstructions.htm (its plants in plants-page-scripts-instructions.mjs), main.htm and LogEditor.htm, with
 // src/pages/declare.ts, including the JavaScript
 // semantics a translation could be tempted to "fix" (string < number, the faults kept).
 // Checks that every "from" occurs exactly once in its file.
@@ -25,6 +25,8 @@ const cm = named("CommentsFromLMS_UI", "src/pages/TestSuite/scoRTE/CommentsFromL
 const ob = named("Objectives_UI", "src/pages/TestSuite/scoRTE/Objectives_UI.ts");
 const lg = named("Log", "src/pages/TestSuite/Log.ts");
 const dc = p("src/pages/declare.ts");
+const sm = named("main", "src/pages/TestSuite/main.ts");
+const le = named("LogEditor", "src/pages/TestSuite/LogEditor.ts");
 // The functions with the same shape (Initialize, Terminate, Commit) are planted one by one, each in its own text.
 const shaped = (fn) => [
   api(`${fn}: null accepted`, R`    result = api13.${fn}(iInParameter, false);`, R`    result = api13.${fn}(iInParameter, iInParameter === null);`),
@@ -508,6 +510,24 @@ const plants = [
 }`, R`  return true;
 }`),
   lg("legend link: the page's own name, not the link's", R`  g.window.open(this.href, "LogLegend"`, R`  g.window.open("LogLegend.htm", "LogLegend"`),
+  sm("block2: the certification instead", "  g.displayTestSuiteVersion();", "  g.displayCertification();"),
+  sm("block3: nothing written", "  g.displayCertification();\n}", "}"),
+  sm("About: not opened", "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);", "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {"),
+  sm("About: not cancelled", "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return false;", "export function a_onclick_70(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return true;"),
+  sm("Compliance Matrix: a fixed name", "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);", "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(\"ComplianceMatrix.htm\");"),
+  sm("Compliance Matrix: not cancelled", "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return false;", "export function a_onclick_77(this: { href: unknown }, g: MainWindow, _event: unknown): boolean {\n  g.window.open(this.href);\n  return undefined as unknown as boolean;"),
+  le("the IE test inverted", "indexOf(\"MSIE\") != -1", "indexOf(\"MSIE\") == -1"),
+  le("IE: the text not taken", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();"),
+  le("IE: the text trimmed", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value.trim();\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();"),
+  le("IE: another type", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"5\", data);\n    g.window.close();"),
+  le("IE: not closed", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);"),
+  le("IE: closed before sending", "    data += g.document.forms[0].logInput.value;\n    g.window.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value;\n    g.window.close();\n    g.window.opener.writeLogEntry(\"6\", data);"),
+  le("others: the text not taken", "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();"),
+  le("others: another type", "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(6, data);\n    g.window.close();"),
+  le("others: not closed", "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);"),
+  le("others: closed before sending", "    data += g.document.forms[0].logInput.value;\n    g.opener.writeLogEntry(\"6\", data);\n    g.window.close();", "    data += g.document.forms[0].logInput.value;\n    g.window.close();\n    g.opener.writeLogEntry(\"6\", data);"),
+  le("block1: sendToLog not declared", "  g.sendToLog = () => sendToLog(g);", ""),
+  le("button: nothing sent", "  g.sendToLog();\n}", "}"),
   ...instructionsPlants,
 ];
 
@@ -516,6 +536,11 @@ for (const pl of plants) {
   if (text.split(pl.from).length !== 2) throw new Error(`not exactly once in ${pl.file}: ${pl.name}`);
 }
 const equivalent = [
+  {
+    name: "LogEditor the IE test inverted",
+    reason:
+      "LogEditor.htm's two branches differ only in window.opener against opener, one property of one object (the window is the page's global object), and both then read the same box, send the same entry and close the window. Planted, run and missed before this reason was written.",
+  },
   {
     name: "launchSCO: 1.2 object made first",
     reason:

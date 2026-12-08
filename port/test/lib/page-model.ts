@@ -3,10 +3,10 @@
  * (test/lib/page-double.ts): every tag outside the script blocks that has an id, a name or an inline handler
  * becomes a plain object with the properties a browser gives it from its attributes. A control inside a form is
  * also a property of that form, by name and by id, as a browser's form exposes its controls; the document finds
- * elements by id, and has each form under its name.
+ * elements by id, and has each form under its name and in document.forms.
  *
  * Values are those a page starts with: an input's value attribute (or "", "on" for a checkbox or radio without
- * one), a select's selected option (or its first), a textarea's text; `checked` and `disabled` from the
+ * one), a select's selected option (or its first), a textarea's text (less the one newline after its start tag, which the parser drops); `checked` and `disabled` from the
  * attributes' presence. Each element has a `style` object, holding the declarations of its style attribute by
  * their script names ("VISIBILITY: visible" as `visibility`). Tags inside comments are not elements. Nothing else of the DOM is modelled: a script that
  * reaches for more reads undefined on both sides, and the scenario that needs it adds it.
@@ -95,7 +95,8 @@ export function pageModel(text: string): PageModel {
       el.disabled ??= false;
     } else if (tag === "textarea") {
       const close = text.indexOf("</textarea", m.index);
-      el.value = text.slice(m.index + m[0].length, close);
+      // The HTML parser drops one newline right after the start tag (a CR LF counts as one).
+      el.value = text.slice(m.index + m[0].length, close).replace(/^\r?\n/, "");
       el.disabled ??= false;
     }
     if (tag === "form") {
@@ -113,7 +114,8 @@ export function pageModel(text: string): PageModel {
     let h: RegExpExecArray | null;
     while ((h = a.exec(m[0])) !== null) handlers.set(`handler:${tag}.${(h[1] ?? h[3]).toLowerCase()}@${lineOf(text, m.index + h.index)}`, { element: el, form: tag === "form" ? null : form });
   }
-  const document: Record<string, unknown> = { getElementById: (id: string) => byId.get(id) ?? null };
+  // document.forms: the forms in document order (a browser's collection, read here only by index).
+  const document: Record<string, unknown> = { getElementById: (id: string) => byId.get(id) ?? null, forms };
   for (const f of forms) if (typeof f.name === "string") document[f.name] = f;
   return {
     elements,

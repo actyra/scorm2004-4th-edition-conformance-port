@@ -23,6 +23,8 @@ import * as CommentsFromLMSUI from "../src/pages/TestSuite/scoRTE/CommentsFromLM
 import * as ObjectivesUI from "../src/pages/TestSuite/scoRTE/Objectives_UI.ts";
 import * as Log from "../src/pages/TestSuite/Log.ts";
 import * as SI from "../src/pages/TestSuite/scoRTE/SCORTEInstructions.ts";
+import * as main from "../src/pages/TestSuite/main.ts";
+import * as LogEditor from "../src/pages/TestSuite/LogEditor.ts";
 import * as About from "../src/pages/TestSuite/scripts/About.ts";
 import * as BrowserDetect from "../src/pages/TestSuite/scripts/BrowserDetect.ts";
 import * as EmulationCode from "../src/pages/TestSuite/scripts/EmulationCode.ts";
@@ -443,6 +445,73 @@ test("SCORTETopframe.htm and aboutIntro.htm: the versions written as the page is
   assert.ok(intro.some((l) => l.startsWith('call document.write("Version 1.0 (Self Test)")')));
   assert.ok(intro.some((l) => l.startsWith('call document.write("2004 4<sup>th</sup> Edition")')));
   assert.ok(intro.includes('call open("../ComplianceMatrix.htm")'), "the attribute's own href when the double gives no other");
+});
+
+// main.htm and LogEditor.htm -----------------------------------------------------------------------------------
+
+test("main.htm: the version and the certification note written as the page is parsed, two links opened in a new window", () => {
+  const unit: PageUnit = {
+    path: "TestSuite/main.htm",
+    blocks: { 2: main.block2, 3: main.block3 },
+    srcs: { "scripts/About.js": About.install },
+    handlers: { "handler:a.onclick@70": main.a_onclick_70, "handler:a.onclick@77": main.a_onclick_77 },
+  };
+  const log = samePage(
+    unit,
+    () => ({ open: (_u: unknown) => "a window", document: { write: (_t: string) => undefined } }),
+    (_w, d, run) => {
+      d.step("About, as the page gives it", () => run("handler:a.onclick@70"));
+      d.step("the Compliance Matrix, as the page gives it", () => run("handler:a.onclick@77"));
+      d.step("About, resolved", () => run("handler:a.onclick@70", { href: "http://host/TestSuite/about.htm" }));
+      d.step("the Compliance Matrix, resolved", () => run("handler:a.onclick@77", { href: "http://host/TestSuite/ComplianceMatrix.htm" }));
+    },
+  );
+  assert.ok(log.some((l) => l.startsWith('call document.write("Version 1.0 (Self Test)")')));
+  assert.ok(log.some((l) => l.startsWith("call document.write(\"<center>")), "the certification note");
+  // The fault kept: the file is About.htm.
+  assert.ok(log.includes('call open("about.htm")'));
+  assert.ok(log.includes('call open("ComplianceMatrix.htm")'));
+  assert.equal(log.filter((l) => l === "value boolean:false").length, 4, "each click cancels the link's own navigation");
+});
+
+/** LogEditor.htm in a browser with the given appVersion, its opener the log window; the text box holds `typed` if given. */
+function logEditorUnit(typed?: string): PageUnit {
+  return {
+    path: "TestSuite/LogEditor.htm",
+    model: true,
+    blocks: { 1: LogEditor.block1 },
+    srcs: {},
+    handlers: { "handler:input.onclick@67": LogEditor.input_onclick_67 },
+    elements: (): Record<string, object> => (typed === undefined ? {} : { logInput: { value: typed } }),
+  };
+}
+const logEditorPage =
+  (appVersion: string, opener: boolean = true): (() => PageSpec) =>
+  () => ({
+    navigator: { appVersion },
+    opener: opener ? { writeLogEntry: (_t: unknown, _m: unknown) => undefined } : null,
+    close: () => undefined,
+  });
+
+for (const [what, appVersion] of [
+  ["IE 6", "4.0 (compatible; MSIE 6.0; Windows NT 5.1)"],
+  ["Firefox 3", "5.0 (Windows; en-US)"],
+] as const) {
+  test(`LogEditor.htm: ${what} sends the box's text to the log as a comment and closes`, () => {
+    const typed = samePage(logEditorUnit("Paused to check the SCO's log."), logEditorPage(appVersion), (_w, d, run) => d.step("Send To Log", () => run("handler:input.onclick@67")));
+    assert.ok(typed.includes('call opener.writeLogEntry("6", "Paused to check the SCO\'s log.") on <opener>'));
+    assert.ok(typed.includes("call close()"));
+    // Untouched, the box holds the indent before its end tag (the parser drops the newline after the start tag), and that is sent.
+    const untouched = samePage(logEditorUnit(), logEditorPage(appVersion), (_w, d, run) => d.step("Send To Log", () => run("handler:input.onclick@67")));
+    assert.ok(untouched.includes(`call opener.writeLogEntry("6", "${" ".repeat(14)}") on <opener>`), "fourteen spaces");
+  });
+}
+
+test("LogEditor.htm: with its opener gone (the log window closed), sending fails and the window stays", () => {
+  for (const appVersion of ["4.0 (compatible; MSIE 6.0)", "5.0 (Windows)"]) {
+    const log = samePage(logEditorUnit("x"), logEditorPage(appVersion, false), (_w, d, run) => d.step("Send To Log", () => run("handler:input.onclick@67")), 1);
+    assert.ok(!log.includes("call close()"));
+  }
 });
 
 /** SCOWrapper.htm's page: the opener (SCORTEInstructions.htm) with the SCO to test, the stage frame, the browser. */
