@@ -58,16 +58,21 @@
 // the original. License: third-party/xerces-j-2.1.0/LICENSE; see NOTICE.
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/xni/parser/XMLParseException.java (Vineflower's text is the same).
 //
-// Split (translation-conventions.md section 2): the members the SAX parse runs (oracle/sax-touched.json),
-// XMLParseException(XMLLocator, String), getPublicId(), getExpandedSystemId(), getLineNumber() and
-// getColumnNumber(), with the six fields the constructor writes. Still to come, with a record of the whole CP
-// test: the (XMLLocator, String, Exception) constructor, getLiteralSystemId(), getBaseSystemId() and
-// toString().
+// @port java:org.apache.xerces.xni.parser.XMLParseException
+//
+// Every member the slice reaches: both constructors, four getters, toString() and the six fields. The SAX
+// parse runs the (XMLLocator, String) constructor, getPublicId(), getExpandedSystemId(), getLineNumber() and
+// getColumnNumber() (oracle/sax-touched.json). toString() came early (translation-conventions.md section 2, the
+// members translated early): a thrown XMLParseException is recorded by its toString(), so DefaultErrorHandler's
+// fatalError, which rethrows one, cannot be compared without it. Its branch for a null message reads the
+// exception the (XMLLocator, String, Exception) constructor sets, so that constructor came with it.
+// getLiteralSystemId() and getBaseSystemId() are not in the slice: no reached code calls them.
 //
 // Its superclass is XNIException (runtime.ts: superclass XNIException, package org.apache.xerces.xni.parser).
-// toString() is overridden in the original, so the inherited JavaException.toString() would print another
-// text: until it is translated, toString() refuses with a plain Error instead of answering with that text.
+// Kept as the original has them: toString() appends the public id twice, and the (XMLLocator, String,
+// Exception) constructor reads the locator without the null check the (XMLLocator, String) one has.
 import { registerClass } from "../../../../../java/classes.ts";
+import type { JavaException } from "../../../../../java/runtime.ts";
 import { XNIException } from "../XNIException.ts";
 import type { XMLLocator } from "../XMLLocator.ts";
 
@@ -111,6 +116,23 @@ export class XMLParseException extends XNIException {
     return o;
   }
 
+  // @port java:org.apache.xerces.xni.parser.XMLParseException#<init>(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V
+  protected init$OSO(xMLLocator: XMLLocator | null, string: string | null, exception: JavaException | null): void {
+    this.init$SO(string, exception);
+    // No null check here, unlike the constructor above: a null locator is a NullPointerException.
+    this.fPublicId = xMLLocator!.getPublicId();
+    this.fLiteralSystemId = xMLLocator!.getLiteralSystemId();
+    this.fExpandedSystemId = xMLLocator!.getExpandedSystemId();
+    this.fBaseSystemId = xMLLocator!.getBaseSystemId();
+    this.fLineNumber = xMLLocator!.getLineNumber();
+    this.fColumnNumber = xMLLocator!.getColumnNumber();
+  }
+  static new$OSO(xMLLocator: XMLLocator | null, string: string | null, exception: JavaException | null): XMLParseException {
+    const o = new XMLParseException("XMLParseException", string);
+    o.init$OSO(xMLLocator, string, exception);
+    return o;
+  }
+
   // @port java:org.apache.xerces.xni.parser.XMLParseException#getPublicId()Ljava/lang/String;
   getPublicId(): string | null {
     return this.fPublicId;
@@ -131,9 +153,42 @@ export class XMLParseException extends XNIException {
     return this.fColumnNumber;
   }
 
-  /** Not translated yet (above): refused, so no caller gets Throwable's text in place of the override's. */
+  // @port java:org.apache.xerces.xni.parser.XMLParseException#toString()Ljava/lang/String;
   override toString(): string {
-    throw new Error("XMLParseException.toString() is not translated yet (a split class: docs/design/cp-xml.md)");
+    let exception: JavaException | null;
+    let stringBuffer = "";
+    if (this.fPublicId !== null) {
+      stringBuffer += this.fPublicId;
+    }
+    stringBuffer += ":";
+    if (this.fPublicId !== null) {
+      stringBuffer += this.fPublicId;
+    }
+    stringBuffer += ":";
+    if (this.fLiteralSystemId !== null) {
+      stringBuffer += this.fLiteralSystemId;
+    }
+    stringBuffer += ":";
+    if (this.fExpandedSystemId !== null) {
+      stringBuffer += this.fExpandedSystemId;
+    }
+    stringBuffer += ":";
+    if (this.fBaseSystemId !== null) {
+      stringBuffer += this.fBaseSystemId;
+    }
+    stringBuffer += ":";
+    stringBuffer += String(this.fLineNumber);
+    stringBuffer += ":";
+    stringBuffer += String(this.fColumnNumber);
+    stringBuffer += ":";
+    let string = this.getMessage();
+    if (string === null && (exception = this.getException()) !== null) {
+      string = exception.getMessage();
+    }
+    if (string !== null) {
+      stringBuffer += string;
+    }
+    return stringBuffer;
   }
 }
 registerClass(XMLParseException);

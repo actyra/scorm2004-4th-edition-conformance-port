@@ -52,33 +52,28 @@ test("each prints as its own class and is taken by its superclasses' catches", (
   assert.throws(() => caught(XNIException.new$S("x"), "XMLParseException"));
 });
 
-test("XMLParseException.toString(), overridden in the original and not translated yet, refuses", () => {
-  const pe = XMLParseException.new$OS(null, "m");
-  assert.throws(() => pe.toString(), /XMLParseException\.toString\(\) is not translated yet/);
-  // The refusal is a plain Error, which no translated catch takes.
-  let thrown: unknown;
-  try {
-    pe.toString();
-  } catch (e) {
-    thrown = e;
-  }
-  assert.equal(asJava(thrown), null);
+test("the golden keeps the original's toString: the public id twice, and the exception's message when there is none", () => {
+  const all = golden.scenarios.flatMap((s) => s.results.map((r) => r.ret));
+  const id = "-//ADL//PUBLIC";
+  const tail = ":imsmanifest.xml:file:///C:/pkg/imsmanifest.xml:file:///C:/pkg/:7:13:";
+  for (const end of ["own", "inner message", ""]) assert.ok(all.includes(id + ":" + id + tail + end), end);
+  assert.ok(all.includes(":::::-1:-1:"));
+  // A thrown XMLParseException is recorded by this text, as the oracle records it.
+  assert.equal(asJava(XMLParseException.new$OS(null, "m"))?.toString(), ":::::-1:-1:m");
 });
 
-test("the tagged members are those the SAX parse runs, and the fields they read or write", () => {
-  const executed = (JSON.parse(readFileSync(new URL("../oracle/sax-touched.json", import.meta.url), "utf8")) as { executed: Record<string, string[]> }).executed;
-  const FILES: [string, string, string[]][] = [
-    ["xni/XNIException.ts", "org.apache.xerces.xni.XNIException", ["fException:Ljava/lang/Exception;"]],
-    [
-      "xni/parser/XMLParseException.ts",
-      "org.apache.xerces.xni.parser.XMLParseException",
-      ["fPublicId:Ljava/lang/String;", "fLiteralSystemId:Ljava/lang/String;", "fExpandedSystemId:Ljava/lang/String;", "fBaseSystemId:Ljava/lang/String;", "fLineNumber:I", "fColumnNumber:I"],
-    ],
+test("every member the slice reaches is tagged, and the files carry their unit tags", () => {
+  // Both classes are whole (translation-conventions.md section 2, the members translated early): more than
+  // the SAX parse runs, so the tags are held to the slice's members, not to oracle/sax-touched.json.
+  const slice = JSON.parse(readFileSync(new URL("../ledger/xerces-slice.json", import.meta.url), "utf8")) as { classes: Record<string, { members: string[] }> };
+  const FILES: [string, string][] = [
+    ["xni/XNIException.ts", "org.apache.xerces.xni.XNIException"],
+    ["xni/parser/XMLParseException.ts", "org.apache.xerces.xni.parser.XMLParseException"],
   ];
-  for (const [file, cls, fields] of FILES) {
+  for (const [file, cls] of FILES) {
     const text = readFileSync(new URL(`../src/org/apache/xerces/${file}`, import.meta.url), "utf8");
     const esc = cls.replace(/[.$]/g, (c) => "\\" + c);
     const tagged = [...text.matchAll(new RegExp(`^\\s*// @port java:${esc}(#\\S+)?$`, "gm"))].map((m) => m[1] ?? "(unit)");
-    assert.deepEqual(tagged.sort(), [...executed[cls], ...fields].map((m) => "#" + m).sort(), cls);
+    assert.deepEqual(tagged.sort(), ["(unit)", ...slice.classes[cls].members.map((m) => "#" + m)].sort(), cls);
   }
 });

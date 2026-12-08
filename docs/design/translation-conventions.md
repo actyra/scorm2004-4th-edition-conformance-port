@@ -74,6 +74,12 @@ export class Messages {
   wait for a method record of the whole CP test (schema validation, steps 3 to 8). The file has member tags
   only, its header names the members still to come, and its test checks that the tags are exactly the
   executed members and their fields (`test/xerces-xmlchar.test.ts` is the first).
+- A Xerces member outside that record is translated early when a translated member or the harness cannot
+  be checked without it, and then only members the slice reaches. The first case (#102):
+  XMLParseException.toString(), because the call harness records a thrown exception by its toString() and
+  DefaultErrorHandler.fatalError rethrows one; toString()'s branch for a null message reads the exception
+  that the constructors taking an Exception set, so those came too, and both exception classes are whole.
+  A whole class has its unit-level tag, and its test holds the tags to the slice's members.
 - A reached member is also held back when no object that runs it can be built yet: an inherited member
   whose every translated subclass overrides it. Batch B met three (`BaseDateTimeField.remainder`,
   `PreciseDurationDateTimeField.set` and `getMaximumValueForSet`): only chronology fields inherit them.
