@@ -59,7 +59,9 @@ EmulationCode.js: 11 members, #75) **and the SCO's API functions** (API_13.js: 1
 SCORTETopframe.htm, aboutIntro.htm, SCOWrapper.htm: 12 members, #77), **and the three data-entry pages**
 (ADL_Data_UI.htm, CommentsFromLMS_UI.htm, Objectives_UI.htm: 18 members, #78), **and the log page** (Log.htm:
 12 members, #79), **and the instructions page** (SCORTEInstructions.htm: 47 members, #80). With #80 every
-page script the SCO test runs is translated.
+unit the ledger gives the SCO test (`test:sco`) is translated. The ledger tags pages by folder, so two pages a
+SCO test run also reaches carry no test: main.htm, which opens the test, and LogEditor.htm, which Log.htm's
+`editLog` opens. They are next, with the rest of the suite's own pages.
 
 - **Shape of a translated unit** (`port/src/pages/<legacy path>.ts`):
   - A page's scripts share one global object, the window, so each free name of the original is a
@@ -126,9 +128,13 @@ page script the SCO test runs is translated.
   - The model keeps a `style` attribute as declarations by their script names, and skips tags in comments.
   - **Declarations.** In a browser, a script's `var` names exist on the window before its first statement
     runs. Two things follow:
-    - Each translated block first calls `declare` (src/pages/declare.ts) for every name its script
-      declares. A name the window already has keeps its value, as Log.htm's `browserOK` keeps
-      BrowserDetect.js's.
+    - A translated block calls `declare` (src/pages/declare.ts) first when its script declares a name
+      without a value, or when one of its statements can throw before a declared name has its value
+      (API_13.js, Log.htm, SCORTEInstructions.htm). A name the window already has keeps its value, as
+      Log.htm's `browserOK` keeps BrowserDetect.js's. In the other blocks each declared name is assigned
+      by a statement that cannot throw (About.js's constants; BrowserDetect.js's false, null and 0; the
+      data-entry pages' ""), which makes the name as the declaration would. Checked in #81 for every
+      translated block.
     - In `node:vm`, a `var` with no value, or one whose script threw before reaching it, is on the
       context's global but not on the window object. The oracle now copies such names onto the window
       after each script.
@@ -167,6 +173,25 @@ page script the SCO test runs is translated.
   - Two things are shown alike, as a browser treats them alike:
     - a window function called bare (`alert(m)`, no receiver) and one called on the window (`g.alert(m)`);
     - the `node:vm` context's global proxy, which a script reaches as `window`, and the window object.
+  - **Throws are counted (#81).** When both sides throw at the same point, the logs compare equal and
+    nothing after the throw is compared. So each scenario names how many of its steps throw, and any other
+    throw fails it. An audit of every throw found one unplanned: SCOWrapper's stand-in opener lacked the
+    driver's `doWriteLogEntry`, so in five cases the SCORM 1.2 call stopped before its log message was
+    compared. Removing that member again fails those cases with "the steps that throw are the ones the
+    scenario means". API_13.js's argument sweeps now run twice against offset answers, so the driver's null
+    answer no longer always lands on the "" arguments.
+  - **What the oracle cannot see (#81, test/handler-scope.test.ts).** The original and the translation run
+    in the same double. Suppose a browser resolves a name on something the double lacks: an inline handler's
+    bare `close()` on the document, a control's name on its form, or an element id on IE's window. Then both
+    sides read the same undefined and agree, and the translation is still wrong. The test lists every bare name
+    in the suite pages' 109 handlers that matches a document, form or control member, or an id or name in the
+    page's markup. It requires each to be in a reviewed list, and it pins the `document.` members the pages
+    read against what the page model gives. There are four hits: LMSControls.htm's retry, save and abort
+    buttons and LoadData.htm's newTest. Each is an `<input id="X" onclick="X()">` on a page that declares
+    `function X()`, so it reaches the page's function in a browser too. The pages read `document.getElementById`
+    and, in CPImportStep.htm and LogEditor.htm, `document.forms`. The page model has no `document.forms` yet,
+    so the test lists it as lacking until those pages are translated. The LMS test packages' resources are not
+    scanned yet.
   - The double cannot pass by answering nothing: the scenarios supply real user agents, nodes and offsets,
     and assert things the page must show, such as the alert text or the scroll position 16, 29.
 - **Gate:**
@@ -605,8 +630,9 @@ box cannot give: H8, open.
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle. Done so far: the oracle and the three shared
    scripts (#75), API_13.js (#76), the first four
-   pages (#77), the three data-entry pages (#78), Log.htm (#79), SCORTEInstructions.htm (#80): every page
-   script of the SCO test.
+   pages (#77), the three data-entry pages (#78), Log.htm (#79), SCORTEInstructions.htm (#80): every unit of
+   the ledger's `test:sco`. Left in the SCO test's path: main.htm and LogEditor.htm, which the ledger tags with
+   no test.
 6. Content Package, then LMS, on the same host.
 
 ## 5. Divergences the host introduces (kept in this list)

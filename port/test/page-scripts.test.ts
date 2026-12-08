@@ -43,8 +43,25 @@ const UNITS = {
   API13: { path: "TestSuite/css/API_13.js", install: API13.install },
 } satisfies Record<string, Unit>;
 
-/** Runs a scenario on both sides and compares the logs. */
-function same(unit: Unit, page: () => PageSpec, steps: (w: Record<string, unknown>, d: PageDouble) => void): string[] {
+/** For reading a scenario's log while writing its assertions (port/.tools/show-line.mjs): each line with the text, after its step. */
+function grepLog(log: string[]): void {
+  const grep = process.env.PAGE_LOG_GREP;
+  if (grep === undefined) return;
+  let step = "";
+  for (const l of log) {
+    if (l.startsWith("step ")) step = l;
+    else if (l.includes(grep)) console.log(`PAGE_LOG ${step} | ${l}`);
+  }
+}
+
+/**
+ * How many steps threw. Both sides throwing at the same point compare equal, and nothing after the throw is
+ * compared, so each scenario names the throws it means and any other fails it (a stand-in lacking a member).
+ */
+const throwsIn = (log: string[]): number => log.filter((l) => l.startsWith("threw ")).length;
+
+/** Runs a scenario on both sides and compares the logs; `throws` is how many of its steps are meant to throw. */
+function same(unit: Unit, page: () => PageSpec, steps: (w: Record<string, unknown>, d: PageDouble) => void, throws = 0): string[] {
   const run = (side: "original" | "translation"): string[] => {
     const d = new PageDouble(page());
     d.step("load", () => {
@@ -56,7 +73,9 @@ function same(unit: Unit, page: () => PageSpec, steps: (w: Record<string, unknow
   };
   const want = run("original");
   const got = run("translation");
+  grepLog(want);
   assert.deepEqual(got, want);
+  assert.equal(throwsIn(want), throws, "the steps that throw are the ones the scenario means");
   return want;
 }
 
@@ -251,11 +270,20 @@ const ARGS: [string, () => unknown[]][] = [
   ["text by toString, another by toPrimitive", () => [{ toString: () => "own text", [Symbol.toPrimitive]: () => "primitive" }]],
 ];
 
+// The steps the driver's null answer (and an argument with no text) makes throw, for each function.
+const SHAPED_THROWS: Record<string, number> = { Initialize: 4, Terminate: 4, Commit: 4, GetValue: 2, GetErrorString: 4, GetDiagnostic: 4 };
+
 for (const f of ["Initialize", "Terminate", "Commit", "GetValue", "GetErrorString", "GetDiagnostic"]) {
   test(`API_13.js: ${f} tells the driver whether the argument is acceptable, and returns its result's text`, () => {
-    const log = same(UNITS.API13, apiPage(["true", true, null, 403, "text"]), (w, d) => {
-      for (const [what, args] of ARGS) d.step(`${f}(${what})`, () => call(w, f, ...args()));
-    });
+    // Eleven arguments against five answers: the second pass meets each argument with another answer.
+    const log = same(
+      UNITS.API13,
+      apiPage(["true", true, null, 403, "text"]),
+      (w, d) => {
+        for (const pass of ["", " again"]) for (const [what, args] of ARGS) d.step(`${f}(${what})${pass}`, () => call(w, f, ...args()));
+      },
+      SHAPED_THROWS[f],
+    );
     assert.ok(log.some((l) => l.startsWith(`call opener.API_1484_11.${f}(`)));
   });
 }
@@ -266,7 +294,7 @@ test("API_13.js: SetValue takes the value's text, and needs both arguments", () 
       d.step(`SetValue("cmi.location", ${what})`, () => call(w, "SetValue", "cmi.location", ...args()));
       d.step(`SetValue(${what}, "v")`, () => call(w, "SetValue", ...(args().length === 0 ? [undefined] : args()), "v"));
     }
-  });
+  }, 8);
   assert.ok(log.includes('call opener.API_1484_11.SetValue("cmi.location", "abc", boolean:true) on <opener.API_1484_11>'), "a String object's text");
 });
 
@@ -282,7 +310,7 @@ test("API_13.js: GetLastError, and the two version 1.2 functions log once betwee
       return call(w, "version12APICP");
     });
     d.step("findAPI(anything)", () => call(w, "findAPI", 42));
-  });
+  }, 1);
   assert.equal(log.filter((l) => l.startsWith('call opener.API_1484_11.doWriteLogEntry("0", number:3, "The Test Suite detected a SCO that is using SCORM Version 1.2 API Methods")')).length, 2);
 });
 
@@ -292,7 +320,7 @@ test("API_13.js: the opener's API object is the one called, not one on the SCO's
 });
 
 test("API_13.js: a SCO window with no opener fails at load, as the original does", () => {
-  const log = same(UNITS.API13, apiPage([], "null"), (w, d) => d.step("Initialize()", () => call(w, "Initialize", "")));
+  const log = same(UNITS.API13, apiPage([], "null"), (w, d) => d.step("Initialize()", () => call(w, "Initialize", "")), 2);
   // At load (opener.logWindow) and again in the call (window.opener.API_1484_11).
   assert.equal(log.filter((l) => l === "threw TypeError").length, 2);
 });
@@ -325,7 +353,7 @@ type RunHandler = (key: string, own?: Record<string, unknown>, form?: unknown, e
  * Runs a page scenario on both sides and compares the logs: each script block is a step of its own (an error in one
  * block does not stop the next, as in a browser), a src block running the named file's original or its install.
  */
-function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string, unknown>, d: PageDouble, run: RunHandler) => void): string[] {
+function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string, unknown>, d: PageDouble, run: RunHandler) => void, throws = 0): string[] {
   const text = original(unit.path);
   const dir = unit.path.slice(0, unit.path.lastIndexOf("/") + 1);
   const run = (side: "original" | "translation"): string[] => {
@@ -366,10 +394,9 @@ function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string
   };
   const want = run("original");
   const got = run("translation");
-  // For reading a scenario's log while writing its assertions (port/.tools/show-line.mjs).
-  const grep = process.env.PAGE_LOG_GREP;
-  if (grep !== undefined) for (const l of want) if (l.includes(grep)) console.log(`PAGE_LOG ${l}`);
+  grepLog(want);
   assert.deepEqual(got, want);
+  assert.equal(throwsIn(want), throws, "the steps that throw are the ones the scenario means");
   return want;
 }
 
@@ -423,7 +450,7 @@ function wrapperPage(appVersion: string, opener: "none" | "undefined" | { scoToT
   return () => {
     const stagearea = { location: { href: "about:blank" } };
     const o =
-      opener === "none" ? null : opener === "undefined" ? undefined : { scoToTest: opener.scoToTest, location: { href: opener.href }, logWindow: {}, API_1484_11: { Initialize: () => "true" } };
+      opener === "none" ? null : opener === "undefined" ? undefined : { scoToTest: opener.scoToTest, location: { href: opener.href }, logWindow: {}, API_1484_11: { Initialize: () => "true", doWriteLogEntry: (_l: unknown, _t: unknown, _m: unknown) => undefined } };
     const page: PageSpec = {
       navigator: { appVersion },
       top: { opener: o },
@@ -443,19 +470,20 @@ const wrapperUnit: PageUnit = {
   handlers: { "handler:frameset.onload@172": SCOWrapper.frameset_onload_172 },
 };
 
-const WRAPPERS: [string, string, Parameters<typeof wrapperPage>[1]][] = [
-  ["today's browser (5.x), a SCO picked", "5.0 (Windows NT 10.0; Win64; x64)", { scoToTest: "C:\\fakepath\\a\\sco.htm", href: "http://host/i.htm" }],
-  ["today's browser, no SCO", "5.0 (Windows)", { scoToTest: "", href: "http://host/i.htm" }],
-  ["today's browser, no opener", "5.0 (Windows)", "none"],
-  ["today's browser, top.opener undefined", "5.0 (Windows)", "undefined"],
-  ["IE 6, a SCO picked", "4.0 (compatible; MSIE 6.0; Windows NT 5.1)", { scoToTest: "C:\\a\\sco.htm", href: "http://host/i.htm" }],
-  ["IE 6, no SCO", "4.0 (compatible; MSIE 6.0)", { scoToTest: "", href: "http://host/i.htm" }],
-  ["IE 6, an opener with no page", "4.0 (compatible; MSIE 6.0)", { scoToTest: "x", href: "" }],
-  ["IE 6, top.opener undefined", "4.0 (compatible; MSIE 6.0)", "undefined"],
-  ["IE 6, top.opener null (fails reading its location)", "4.0 (compatible; MSIE 6.0)", "none"],
+// Each case, and how many of its steps throw: API_13.js's load with no opener, and IE reading a null opener.
+const WRAPPERS: [string, string, Parameters<typeof wrapperPage>[1], number][] = [
+  ["today's browser (5.x), a SCO picked", "5.0 (Windows NT 10.0; Win64; x64)", { scoToTest: "C:\\fakepath\\a\\sco.htm", href: "http://host/i.htm" }, 0],
+  ["today's browser, no SCO", "5.0 (Windows)", { scoToTest: "", href: "http://host/i.htm" }, 0],
+  ["today's browser, no opener", "5.0 (Windows)", "none", 1],
+  ["today's browser, top.opener undefined", "5.0 (Windows)", "undefined", 1],
+  ["IE 6, a SCO picked", "4.0 (compatible; MSIE 6.0; Windows NT 5.1)", { scoToTest: "C:\\a\\sco.htm", href: "http://host/i.htm" }, 0],
+  ["IE 6, no SCO", "4.0 (compatible; MSIE 6.0)", { scoToTest: "", href: "http://host/i.htm" }, 0],
+  ["IE 6, an opener with no page", "4.0 (compatible; MSIE 6.0)", { scoToTest: "x", href: "" }, 0],
+  ["IE 6, top.opener undefined", "4.0 (compatible; MSIE 6.0)", "undefined", 1],
+  ["IE 6, top.opener null (fails reading its location)", "4.0 (compatible; MSIE 6.0)", "none", 2],
 ];
 
-for (const [what, appVersion, opener] of WRAPPERS) {
+for (const [what, appVersion, opener, throws] of WRAPPERS) {
   test(`SCOWrapper.htm: onload for ${what}`, () => {
     const log = samePage(wrapperUnit, wrapperPage(appVersion, opener), (w, d, run) => {
       d.step("onload", () => run("handler:frameset.onload@172"));
@@ -463,7 +491,7 @@ for (const [what, appVersion, opener] of WRAPPERS) {
         d.step("the SCO calls Initialize", () => (w.API_1484_11 as { Initialize(p: string): unknown }).Initialize(""));
         d.step("a SCORM 1.2 SCO calls LMSInitialize", () => (w.API as { LMSInitialize(p: string): unknown }).LMSInitialize(""));
       }
-    });
+    }, throws);
     assert.ok(log.some((l) => l.startsWith("  API_1484_11 = {Initialize: function,")), "the API object made");
   });
 }
@@ -691,7 +719,7 @@ test("Log.htm: saves before the applet is found fail; onload, timer, title, line
     d.step("legendLog", () => call(w, "legendLog"));
     // A browser gives a link's href resolved against the page.
     d.step("the legend link", () => run("handler:a.onclick@404", { href: "http://host/TestSuite/LogLegend.htm" }));
-  });
+  }, 2);
   assert.ok(log.includes('call setTimeout("displayInterface();", number:100)'), "the timer is given text");
   assert.ok(log.includes("get #NNlogInterface.getPath = <#NNlogInterface.getPath>"), "outside IE, the outer object");
   assert.ok(log.some((l) => l.startsWith('  navTempText = "') && l.endsWith('<body>\\n undefined"')), "setUp ends with undefined");
@@ -1025,10 +1053,10 @@ test("SCORTEInstructions.htm: before onload no driver is known, and a frame with
     d.step("onunload before onload", () => run("handler:body.onunload@1155"));
     d.step("validateDateTime before onload", () => call(w, "validateDateTime", "2009"));
     d.step("Complete Test with no SCO window", () => run(CLICK.end));
-  });
+  }, 3);
   const log = samePage(instructionsUnit, instructionsPage(FIREFOX3, [], {}), (w, d) => {
     d.step("the functions are there", () => typeof w.startTest);
-  });
+  }, 1);
   assert.ok(log.includes("threw TypeError"));
   assert.ok(log.includes("  scoWin = undefined:undefined"), "declared before the statement that threw");
   assert.ok(log.includes('value "function"'));
