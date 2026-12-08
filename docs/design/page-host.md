@@ -227,6 +227,44 @@ window with D6's conversions in the other direction (a Java `String` becomes a J
   `saveLogContentIE` makes of null) is cancelled, as Swing's approve does nothing without a name. ADL appends
   ".htm" itself, so Log.htm's `TestLog_<m>_<d>_<h><mm>` arrives as `TestLog_<m>_<d>_<h><mm>.htm`.
 
+**Built (#72, 2026-12-08): the disk kept in IndexedDB.** The suite's own files are not seeded yet.
+
+- **Written through** (web/host/jvm.ts `HostDisk`, web/host/disk-store.ts): the JVM's disk stays in memory,
+  and each change is saved to IndexedDB (database `scorm2004-port-disk`, store `entries`, one record per
+  path, keyed by the path in capitals). The changes saved are a folder made, a file closed after writing
+  (`createNew` and `openForAppend` write through `openForWrite` and `close`), and a file deleted. They
+  are saved in order, each in its own transaction, with each path spelled as on disk (the drive letter in
+  capitals). A file in `C:\Downloads` is not kept: it was handed to the browser.
+- **Restored**: a new JVM reads the store and puts its records on its disk quietly, so nothing is saved
+  again and nothing is downloaded. Folders go first, shortest path first, so each keeps its spelling. A
+  path the JVM already changed or opened for writing before the read finished is left as the JVM has it.
+  `jvm.restored` resolves when that is done; a page answers the worker's disk reads, and completes the
+  stage frame's navigation (D9), only after it.
+- **The worker** serves `<site>/disk/...` from the session's pages first. A page with a JVM that does not
+  have the file is final (404): a file just deleted may still be in the store. With no page that has a JVM,
+  or none answering within 5 s, the worker reads IndexedDB itself, so a disk URL opens with no ADL page
+  open. The worker's copy of the schema and of `diskPathOf` is required to match web/host's
+  (test/disk-store.test.ts).
+- **The checks**: test/disk-store.test.ts covers, with a stand-in store:
+  - the changes saved, in order;
+  - recasing;
+  - downloads not kept;
+  - a quiet restore;
+  - what the JVM wrote first winning;
+  - a record the disk will not take;
+  - a store that cannot be read.
+
+  web/verify/disk-store-e2e.ts (`npm run verify:disk-store`, in CI) covers, in headless Chrome:
+  - a picked SCO comes back after the session's window is reloaded, and the worker serves it;
+  - no download begins again;
+  - with no ADL page open, the worker serves the SCO from IndexedDB;
+  - a file never written is a 404.
+
+  It was seen red twice. With restore removed from the built bundle, both reload assertions fail, and the
+  worker answers 404 because the live JVM says the file is absent. With the worker's IndexedDB read
+  removed, the no-page route fails.
+- **One disk for every session** of the browser (H12).
+
 ### D9. The SCO under test is the file the tester picks, served from the disk. FOR REVIEW
 
 `SCORTEInstructions.htm`'s `<input type="file">` reports `C:\fakepath\<name>` today, and the page and its
@@ -261,8 +299,8 @@ resolve. That control is on the port's page, not ADL's.
 - **The stage frame** (web/host/page.ts, H3): as above. Nothing is done when `scoToTest` is empty (ADL's own
   alert "There is no SCO selected to test" stands), names no file on the disk, or the frame has left
   `about:blank`.
-- **The disk is in memory** in the session's first window. D8's IndexedDB copy is not built yet, so a reload
-  of that window loses the picked files (and the logs written).
+- **The disk is kept** in IndexedDB since #72 (D8): a picked file outlives a reload of the session's first
+  window.
 
 **The check** (web/verify/sco-launch-e2e.ts, `npm run verify:sco-launch`, in CI): on the built site in
 headless Chrome, the instructions are filled in, a test SCO written for the check
@@ -361,9 +399,9 @@ box cannot give: H8, open.
    real log applet; the message box, exit and save seams; the machine's properties; a check that the host
    imports every translated applet a page names).
 3. The host: worker, JVM, binding, conversions, JSObject, disk, environment, downloads. Done so far: the
-   conversions (D6, #70) and the picked one-file SCO served from the disk and run (D9, #71). Left: D8's
-   IndexedDB copy of the disk, D9's folder control for SCOs of more than one file, and D6's six
-   browser-side cases (waiting on the IE-mode recording).
+   conversions (D6, #70), the picked one-file SCO served from the disk and run (D9, #71), and the disk kept in
+   IndexedDB (D8, #72). Left: seeding the disk with the suite's own files (D8), D9's folder control for SCOs
+   of more than one file, and D6's six browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle.
 6. Content Package, then LMS, on the same host.
@@ -381,5 +419,6 @@ box cannot give: H8, open.
 | H7 | `System.exit` stops and destroys the JVM's applets and refuses any later one; the pages stay open | The plug-in's JVM ended with the browser's Java; a page cannot end its own browser |
 | H8 | OPEN (2026-12-08): a Swing confirm dialog (`JOptionPane.showConfirmDialog`, LMSTestCaseInterface.askAboutSequencingStuff) needs the person's answer before the call returns. H6's box returns at once, which is right only for a method that returns nothing; `window.confirm()` blocks but is ruled out for code Actyra writes. The page host installs no confirm dialog yet, so the call is refused. Candidates, to decide when LMSTestApplet is ported: run the JVM's calls off the page's thread and block it on the answer (a worker waiting with Atomics.wait, which needs cross-origin isolation; the service worker could add the COOP and COEP headers GitHub Pages does not send), or make the calls that can reach a dialog resumable | The JRE's modal box blocks the applet's thread; a page's script cannot block for a person without `alert`-family dialogs |
 | H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The SCO under test does not reach an element either: its API is `SCOWrapper.htm`'s `API_1484_11 = new APIObject2004()`, a JavaScript object in its own window whose methods are `API_13.js`'s functions, which call the element by exact name (and the same in `CP_SCOWrapper.htm`). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
-| H10 | The disk is one JVM's, in the memory of its session's first window (D8, D9). The worker asks every ADL page it controls for a `<site>/disk/...` file and serves the first found, so with two sessions open in one browser (two JVMs, two disks), a path both disks hold is served from whichever session answers first | The plug-in's JVM had one disk, the machine's; a browser's sessions do not share memory, and the worker cannot tell which session a frame's request belongs to |
+| H10 | The disk is one JVM's, in the memory of its session's first window (D8, D9). The worker asks every ADL page it controls for a `<site>/disk/...` file and serves the first found, so with two sessions open in one browser (two JVMs, two disks), a path both disks hold is served from whichever session answers first. Since #72 both disks are also kept in the one IndexedDB store (H12) | The plug-in's JVM had one disk, the machine's; a browser's sessions do not share memory, and the worker cannot tell which session a frame's request belongs to |
 | H11 | A file served from the disk gets its content type from its extension (web/sw.ts `TYPES`; anything else `application/octet-stream`) | A `file:` URL had no server; the browser typed the file from its extension in the same way |
+| H12 | Every session of a browser keeps its disk in the same IndexedDB store (D8, #72): a new session's JVM restores the files every earlier session kept, and the last write of a path wins. A page with a JVM that does not have a file answers 404 even when the store has it | The plug-in's JVMs all used the one machine's disk, which this is closer to than H10's separate disks; a page's JVM cannot read another window's memory |

@@ -32,6 +32,7 @@ import "../../src/org/adl/logging/LogManagerInterfaceApplet.ts";
 import "../../src/org/adl/testsuite/rte/sco/SCORTEDriver.ts";
 import { MemoryFileSystem } from "../../test/lib/memory-fs.ts";
 import { APPLET_METHODS } from "./applet-methods.ts";
+import { diskKey, indexedDbStore, type DiskChange, type DiskRecord, type DiskStore } from "./disk-store.ts";
 import { fromJs, invokeJava } from "./liveconnect.ts";
 
 /** Where the installer put the suite, under the readme's recommended root (page-host.md D8). */
@@ -106,6 +107,8 @@ export interface JvmHost {
   messageDialog(parentClass: string | null, message: string, title: string | null, messageType: number): void;
   /** A file the JVM closed in DOWNLOADS: its path and bytes. */
   download(path: string, bytes: Uint8Array): void;
+  /** Where the disk is kept between windows (D8): IndexedDB in a browser, none (null) where there is none. */
+  store: DiskStore | null;
 }
 
 /** JOptionPane's message types as the box's heading names them (the Swing box draws an icon instead). */
@@ -150,17 +153,53 @@ function pageDownload(path: string, bytes: Uint8Array): void {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-/** The JVM's disk: in memory, and a file written in DOWNLOADS is handed to the host when it is closed. */
+/** Whether a path, spelled as on disk, is in DOWNLOADS. */
+function inDownloads(path: string): boolean {
+  return path.toUpperCase().startsWith(DOWNLOADS.toUpperCase() + "\\");
+}
+
+/**
+ * The JVM's disk: in memory; a file written in DOWNLOADS is handed to the host when it is closed (D8), and every
+ * other change is written through to the store, if there is one: a folder made, a file closed after writing
+ * (createNew and openForAppend write through openForWrite and close), a file deleted. Files in DOWNLOADS are not
+ * kept: they were handed to the browser.
+ *
+ * restore() puts the store's records on the disk quietly (nothing saved again, nothing downloaded), and leaves
+ * as they are the paths this JVM has already changed or opened for writing (`touched`): the JVM made in a page
+ * restores after it starts, and what it did first wins.
+ */
 class HostDisk extends MemoryFileSystem {
   private readonly writing = new Map<number, string>();
   private readonly onDownload: (path: string, bytes: Uint8Array) => void;
+  private store: DiskStore | null = null;
+  private quiet = false;
+  /** The keys (diskKey) of the paths this JVM changed or opened for writing. */
+  readonly touched = new Set<string>();
   constructor(onDownload: (path: string, bytes: Uint8Array) => void) {
     super(["C:\\", "C:\\ADL", DOWNLOADS], SUITE_HOME);
     this.onDownload = onDownload;
   }
+  keepIn(store: DiskStore | null): void {
+    this.store = store;
+  }
+  private changed(given: DiskChange): void {
+    if (this.quiet) return;
+    // The drive letter in capitals, as Windows spells it (the disk keeps a drive letter as it was given).
+    const change = { ...given, path: given.path.replace(/^[a-z]:/, (d) => d.toUpperCase()) };
+    this.touched.add(diskKey(change.path));
+    if (this.store !== null && !inDownloads(change.path)) this.store.save(change);
+  }
+  override createDirectory(path: string): boolean {
+    const made = super.createDirectory(path);
+    if (made) this.changed({ kind: "dir", path: this.spelled(path)! });
+    return made;
+  }
   override openForWrite(path: string): { handle: number } | { reason: string } {
     const r = super.openForWrite(path);
-    if ("handle" in r && path.toUpperCase().startsWith(DOWNLOADS.toUpperCase() + "\\")) this.writing.set(r.handle, path);
+    if ("handle" in r) {
+      this.writing.set(r.handle, path);
+      if (!this.quiet) this.touched.add(diskKey(this.spelled(path)!));
+    }
     return r;
   }
   override close(handle: number): void {
@@ -168,7 +207,66 @@ class HostDisk extends MemoryFileSystem {
     const path = this.writing.get(handle);
     if (path === undefined) return;
     this.writing.delete(handle);
-    for (const [p, bytes] of this.files) if (p.toUpperCase() === path.toUpperCase()) this.onDownload(p, bytes.slice());
+    if (this.quiet) return;
+    const spelled = this.spelled(path)!;
+    const bytes = this.files.get(spelled)!;
+    this.changed({ kind: "file", path: spelled, bytes: bytes.slice() });
+    if (inDownloads(spelled)) this.onDownload(spelled, bytes.slice());
+  }
+  override deleteFile(path: string): boolean {
+    const spelled = this.spelled(path);
+    const gone = super.deleteFile(path);
+    if (gone) this.changed({ kind: "delete", path: spelled! });
+    return gone;
+  }
+  /** Makes the folders a path's file needs, quietly or not as the disk is at the time. */
+  makeFolders(path: string): void {
+    const m = /^([A-Za-z]:)\\(.+)\\[^\\]+$/.exec(path);
+    if (m === null) throw new Error(`page host: not a file path in a folder: ${path}`);
+    let folder = m[1];
+    for (const name of m[2].split("\\")) {
+      folder += "\\" + name;
+      if (this.attributes(folder) === null && !this.createDirectory(folder)) throw new Error(`page host: cannot make the folder ${folder}`);
+    }
+  }
+  /** Puts a file on the disk with its folders, as the JVM writes one. */
+  putFile(path: string, bytes: Uint8Array): void {
+    this.makeFolders(path);
+    const opened = this.openForWrite(path);
+    if (!("handle" in opened)) throw new Error(`page host: cannot write ${path}: ${opened.reason}`);
+    this.write(opened.handle, bytes);
+    this.close(opened.handle);
+  }
+  /**
+   * Puts the store's records on the disk, quietly: folders first, shortest path first (so each keeps its
+   * spelling), then files. A record this JVM has touched, or in DOWNLOADS, is left out; one the disk will
+   * not take (a path it does not model) is reported on the console and left out. Returns how many were put.
+   */
+  restore(records: DiskRecord[]): number {
+    let put = 0;
+    const order = [...records].sort((a, b) => (a.kind === b.kind ? a.path.length - b.path.length : a.kind === "dir" ? -1 : 1));
+    this.quiet = true;
+    try {
+      for (const rec of order) {
+        if (this.touched.has(diskKey(rec.path)) || inDownloads(rec.path)) continue;
+        try {
+          if (rec.kind === "dir") {
+            if (this.attributes(rec.path) === null) {
+              this.makeFolders(rec.path + "\\x");
+              put++;
+            }
+          } else {
+            this.putFile(rec.path, rec.bytes);
+            put++;
+          }
+        } catch (e) {
+          console.warn(`page host: ${rec.kind} ${rec.path} not restored: ${String(e)}`);
+        }
+      }
+    } finally {
+      this.quiet = false;
+    }
+    return put;
   }
 }
 
@@ -213,6 +311,10 @@ export interface Jvm {
   createApplet(javaName: string, win: Window): AppletInstance;
   /** Puts a file on the disk, making its folders (D9: a file the tester picked, at PICKED\\<name>). */
   placeFile(path: string, bytes: Uint8Array): void;
+  /** Resolves when the store's files are on the disk (D8); at once when there is no store. */
+  readonly restored: Promise<void>;
+  /** Resolves when every change so far is written to the store (D8); at once when there is no store. */
+  saved(): Promise<void>;
   /** A file of the disk: its bytes, or null when the disk has no such file. */
   readFile(path: string): Uint8Array | null;
   /** The site path at which the worker serves a disk path (diskSitePath), for a page's host script. */
@@ -255,6 +357,16 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
     download(path, bytes);
   });
   setHostFileSystem(disk);
+  // D8: the disk is kept in the store, and the store's files come back into this JVM's disk once read.
+  const store = host.store !== undefined ? host.store : typeof indexedDB === "undefined" ? null : indexedDbStore(indexedDB);
+  disk.keepIn(store);
+  const restored =
+    store === null
+      ? Promise.resolve()
+      : store.load().then(
+          (records) => void disk.restore(records),
+          (e: unknown) => console.warn(`page host: the kept disk was not read: ${String(e)}`),
+        );
   setHostExec((command) => {
     const m = /^cmd\.exe \/c echo %([^%]*)%$/.exec(command);
     if (m === null) return null;
@@ -307,6 +419,10 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
     get exitStatus() {
       return exitStatus;
     },
+    restored,
+    saved() {
+      return store === null ? Promise.resolve() : store.idle();
+    },
     createApplet(javaName, win) {
       if (exitStatus !== null) throw new Error(`page host: the JVM ended with System.exit(${exitStatus})`);
       const cls = classForName(javaName) as unknown as AppletFactory | undefined;
@@ -320,17 +436,7 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
       return applet;
     },
     placeFile(path, bytes) {
-      const m = /^([A-Za-z]:)\\(.+)\\[^\\]+$/.exec(path);
-      if (m === null) throw new Error(`page host: not a file path in a folder: ${path}`);
-      let folder = m[1];
-      for (const name of m[2].split("\\")) {
-        folder += "\\" + name;
-        if (disk.attributes(folder) === null && !disk.createDirectory(folder)) throw new Error(`page host: cannot make the folder ${folder}`);
-      }
-      const opened = disk.openForWrite(path);
-      if (!("handle" in opened)) throw new Error(`page host: cannot write ${path}: ${opened.reason}`);
-      disk.write(opened.handle, bytes);
-      disk.close(opened.handle);
+      disk.putFile(path, bytes);
     },
     readFile(path) {
       try {

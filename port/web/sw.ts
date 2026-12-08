@@ -53,41 +53,93 @@
   };
 
   /**
-   * A file of the disk (D8, D9), from the session's pages: each window the worker controls is asked on its own
-   * channel, and the first that has the file answers it. The disk is the JVM's, in the memory of the session's
-   * first window; any page of the session reaches that JVM, and a page with none answers "not found". A page
-   * that does not answer (still loading its host script) ends the wait after DISK_WAIT_MS. With two sessions
-   * open (two JVMs), the first to answer is served (H10).
+   * A file of the disk from the session's pages (D8, D9): each window the worker controls is asked on its own
+   * channel. The disk is a JVM's, in the memory of its session's first window; any page of the session reaches
+   * that JVM. The first page that has the file answers it ("found"); a page with a JVM that has not is final
+   * ("absent": a file just deleted may still be in the kept disk); with no page that has a JVM, or none
+   * answering within DISK_WAIT_MS (a page still loading its host script), the answer is "unknown". With two
+   * sessions open (two JVMs), the first to answer is served (H10).
    */
-  async function fromDisk(sitePath: string): Promise<Uint8Array | null> {
+  async function fromPages(sitePath: string): Promise<Uint8Array | "absent" | "unknown"> {
     // Only ADL's pages carry the host script that answers (the root page and served disk files do not).
     const windows = (await sw.clients.matchAll({ type: "window", includeUncontrolled: false })).filter((w) => w.url.startsWith(sw.registration.scope + "TestSuite/"));
-    if (windows.length === 0) return null;
+    if (windows.length === 0) return "unknown";
     return new Promise((resolve) => {
       let open = windows.length;
-      const done = (bytes: Uint8Array | null): void => {
-        if (bytes !== null) {
-          open = -1;
-          resolve(bytes);
-        } else if (--open === 0) resolve(null);
+      let absent = false;
+      const settle = (v: Uint8Array | "absent" | "unknown"): void => {
+        open = -1;
+        clearTimeout(timer);
+        resolve(v);
       };
       const timer = setTimeout(() => {
-        if (open > 0) {
-          open = -1;
-          resolve(null);
-        }
+        if (open > 0) settle(absent ? "absent" : "unknown");
       }, DISK_WAIT_MS);
       for (const w of windows) {
         const ch = new MessageChannel();
         ch.port1.onmessage = (m: MessageEvent): void => {
           if (open < 0) return;
-          const d = m.data as { found?: boolean; bytes?: Uint8Array };
-          done(d.found === true && d.bytes instanceof Uint8Array ? d.bytes : null);
-          if (open < 0) clearTimeout(timer);
+          const d = m.data as { found?: boolean; jvm?: boolean; bytes?: Uint8Array };
+          if (d.found === true && d.bytes instanceof Uint8Array) return settle(d.bytes);
+          if (d.jvm === true) absent = true;
+          if (--open === 0) settle(absent ? "absent" : "unknown");
         };
         w.postMessage({ type: "scorm2004-disk-read", sitePath }, [ch.port2]);
       }
     });
+  }
+
+  // The kept disk (D8), as web/host/disk-store.ts keeps it: test/disk-store.test.ts requires these to match.
+  const DISK_DB = "scorm2004-port-disk";
+  const DISK_DB_VERSION = 1;
+  const DISK_STORE = "entries";
+
+  /** The drive path a site path "disk/<drive>/<names>" names, as web/host/jvm.ts diskPathOf reads it, or null. */
+  function diskPathOf(sitePath: string): string | null {
+    const m = /^disk\/([A-Za-z])\/(.+)$/.exec(sitePath);
+    if (m === null) return null;
+    let names: string[];
+    try {
+      names = m[2].split("/").map((n) => decodeURIComponent(n));
+    } catch {
+      return null;
+    }
+    if (names.some((n) => n === "" || n === "." || n === ".." || n.includes("\\"))) return null;
+    return `${m[1].toUpperCase()}:\\${names.join("\\")}`;
+  }
+
+  /** A file of the kept disk (D8), or null: what no open page has to say about it. */
+  function fromKeptDisk(sitePath: string): Promise<Uint8Array | null> {
+    const path = diskPathOf(sitePath);
+    if (path === null) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      const req = indexedDB.open(DISK_DB, DISK_DB_VERSION);
+      req.onupgradeneeded = (): void => {
+        if (!req.result.objectStoreNames.contains(DISK_STORE)) req.result.createObjectStore(DISK_STORE, { keyPath: "key" });
+      };
+      req.onerror = (): void => resolve(null);
+      req.onsuccess = (): void => {
+        const db = req.result;
+        const get = db.transaction(DISK_STORE, "readonly").objectStore(DISK_STORE).get(path.toUpperCase());
+        get.onsuccess = (): void => {
+          const rec = get.result as { kind?: string; bytes?: Uint8Array } | undefined;
+          db.close();
+          resolve(rec?.kind === "file" && rec.bytes instanceof Uint8Array ? rec.bytes : null);
+        };
+        get.onerror = (): void => {
+          db.close();
+          resolve(null);
+        };
+      };
+    });
+  }
+
+  /** A file of the disk: the session's pages first, then the kept disk when no page with a JVM has an answer. */
+  async function fromDisk(sitePath: string): Promise<Uint8Array | null> {
+    const live = await fromPages(sitePath);
+    if (live instanceof Uint8Array) return live;
+    if (live === "absent") return null;
+    return fromKeptDisk(sitePath);
   }
 
   sw.addEventListener("fetch", (ev) => {
