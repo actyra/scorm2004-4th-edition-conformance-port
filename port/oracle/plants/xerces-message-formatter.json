@@ -1,0 +1,19 @@
+{
+ "plants": [
+  { "name": "format types formatted", "file": "src/java/MessageFormat.ts", "from": "  if ((segments[SEG_TYPE] ?? \"\") !== \"\") {", "to": "  if (false) {" },
+  { "name": "a Date argument through toString", "file": "src/java/MessageFormat.ts", "from": "    } else if (typeof obj !== \"object\" || obj instanceof JavaDate) {", "to": "    } else if (typeof obj !== \"object\") {" },
+  { "name": "a Number argument through javaStringValueOf", "file": "src/java/MessageFormat.ts", "from": "    } else if (typeof obj !== \"object\" || obj instanceof JavaDate) {", "to": "    } else if (obj instanceof JavaDate) {" },
+  { "name": "the bundle loaded once, whatever the Locale", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "    if (this.fResourceBundle$$XMLMessageFormatter === null || locale !== this.fLocale$$XMLMessageFormatter) {", "to": "    if (this.fResourceBundle$$XMLMessageFormatter === null) {" },
+  { "name": "Locales compared by value", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "    if (this.fResourceBundle$$XMLMessageFormatter === null || locale !== this.fLocale$$XMLMessageFormatter) {", "to": "    if (this.fResourceBundle$$XMLMessageFormatter === null || String(locale) !== String(this.fLocale$$XMLMessageFormatter)) {" },
+  { "name": "fLocale not kept", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "        this.fLocale$$XMLMessageFormatter = locale;\n", "to": "" },
+  { "name": "a Locale's bundle not loaded", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "      if (locale !== null) {", "to": "      if (locale !== null && false) {" },
+  { "name": "no default bundle for a null Locale", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "      if (this.fResourceBundle$$XMLMessageFormatter === null) {\n        this.fResourceBundle$$XMLMessageFormatter = getBundle(", "to": "      if (false) {\n        this.fResourceBundle$$XMLMessageFormatter = getBundle(" },
+  { "name": "a null array formatted", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "      if (objectArray !== null) {", "to": "      if (true) {" },
+  { "name": "a null key taken as missing", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "      caught(e, \"MissingResourceException\");", "to": "      caught(e, \"Exception\");" },
+  { "name": "the missing key's message is the class name", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "      throwJava(\"MissingResourceException\", string);", "to": "      throwJava(\"MissingResourceException\", string3);" },
+  { "name": "BadMessageKey read wrong", "file": "src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", "from": "getString(\"BadMessageKey\");", "to": "getString(\"NoBadMessageKey\");" },
+  { "name": "XMLMessages not registered", "file": "src/resources/bundles.ts", "from": "  \"org.apache.xerces.impl.msg.XMLMessages\": carriedLatin1(xercesXMLMessages),\n", "to": "" },
+  { "name": "the replay does not resolve refs in an array", "file": "test/lib/call-replay.ts", "from": "(Array.isArray(a) ? a.map(put) : arg(", "to": "(false ? a.map(put) : arg(" }
+ ],
+ "equivalent": []
+}

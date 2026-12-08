@@ -571,6 +571,14 @@ function run(c) {
       out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
       return out;
     }
+    case "messageFormat": {
+      // MessageFormat.format(String, Object...) by reflection, so a null array reaches it as (Object[]) null.
+      var fmt = Java.type("java.text.MessageFormat").class.getMethod("format", Java.to([STR, Java.type("java.lang.Object[]").class], "java.lang.Class[]"));
+      var margs = c.args === null ? null : Java.to(c.args.map(function (a) {
+        return a === null ? null : typeof a === "string" ? new JString(a) : new (Java.type("java.lang.StringBuffer"))(new JString(a.sb));
+      }), "java.lang.Object[]");
+      return js(call(fmt, null, c.pattern === null ? null : new JString(c.pattern), margs));
+    }
     case "bundleKeys": {
       var b = new (Java.type("java.util.PropertyResourceBundle"))(new ByteArrayInputStream(new JString(c.text).getBytes("ISO-8859-1")));
       var ks = [];

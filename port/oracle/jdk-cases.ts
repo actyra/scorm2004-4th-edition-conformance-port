@@ -12,6 +12,7 @@
  */
 import { readFileSync } from "node:fs";
 import { carriedLatin1 } from "../src/resources/carried.ts";
+import { parseProperties } from "../src/java/properties.ts";
 import { URI_PAIRS, uriInputs } from "./uri-cases.ts";
 import b1 from "../src/resources/org/adl/util/messages.properties.ts";
 import b2 from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
@@ -87,6 +88,11 @@ export type JdkCase =
   | { fn: "matches"; s: string | null; re: string }
   | { fn: "hashtable"; cap?: number; ops: (["put", string | number, string] | ["remove", string | number])[] }
   | { fn: "properties"; text: string }
+  /**
+   * MessageFormat.format(pattern, args): a null args is (Object[]) null; an element is a String, null, or
+   * {sb} for a StringBuffer holding that text.
+   */
+  | { fn: "messageFormat"; pattern: string | null; args: (string | null | { sb: string })[] | null }
   | { fn: "bundleKeys"; text: string }
   | { fn: "parseInt"; s: string | null }
   | { fn: "parseLong"; s: string | null }
@@ -742,6 +748,42 @@ function* cases(): Generator<JdkCase> {
   yield* charIoCases();
   yield* logAppletCases();
   yield* charsCases();
+  yield* messageFormatCases();
+}
+
+/**
+ * Added for phase2/xerces-xml-message-formatter (#100), after every earlier case: MessageFormat.format as
+ * src/java/MessageFormat.ts gives it to XMLMessageFormatter. First the pattern grammar at its edges (quotes
+ * in and out of elements, braces unmatched and nested, index texts Integer.parseInt takes and refuses,
+ * arguments missing, null, a StringBuffer, and texts that look like patterns), then every value of
+ * XMLMessages.properties with five arguments, with none, and with a null array: the three ways
+ * XMLMessageFormatter can reach it. Patterns with a format type are left out: the port refuses them.
+ */
+function* messageFormatCases(): Generator<JdkCase> {
+  const three = ["A", "B", "C"];
+  const edges = [
+    "", "plain", "{0}", "{1}{0}", "x{0}y{0}z", "{3}", "{0}{1}{2}{3}{4}",
+    "'", "abc'", "'{0}'", "''{0}''", "'''{0}'''", "a''b", "'a''b'", "it''s {0}", "'{'0}", "{0}'", "'{0}", "{0}'{1}",
+    "'{'{0}'}'", "''", "''''", "'''",
+    "{0''}", "{'0'}", "{0'}'}", "{0,'x}",
+    "{0,}", "{0, }", "{0,,}", "{0,,x,y}", "{0,,{x}}",
+    "}", "a}b", "{0}}", "{", "{0", "x{0,y", "{0{", "{0{}", "{0{}}", "a{0{b",
+    "{}", "{ 0}", "{0 }", "{00}", "{+1}", "{-1}", "{-0}", "{2147483647}", "{2147483648}", "{-2147483648}",
+    "{9999}", "{10000}", "{0}{10000}", "{99999999999}", "{0x1}", "{1.0}", "{\u0661}", "{\uff10}", "{\u0662\u0660}",
+  ];
+  for (const pattern of edges) yield { fn: "messageFormat", pattern, args: three };
+  yield { fn: "messageFormat", pattern: null, args: three };
+  for (const args of [null, [], [null], [{ sb: "buffered" }], ["x'{1}}", "y"], [null, { sb: "" }, ""]]) {
+    yield { fn: "messageFormat", pattern: "<{0}|{1}|{0}>", args };
+  }
+  // Every XMLMessages value, in file order: as formatMessage with arguments, with an empty array, and as
+  // MessageFormat sees a null array (formatMessage itself does not format then).
+  const five = ["a0'{1}", "a1", "a2}", "a3''", "a4"];
+  for (const value of parseProperties(carriedLatin1(x2)).values()) {
+    yield { fn: "messageFormat", pattern: value, args: five };
+    yield { fn: "messageFormat", pattern: value, args: [] };
+    yield { fn: "messageFormat", pattern: value, args: null };
+  }
 }
 
 /**

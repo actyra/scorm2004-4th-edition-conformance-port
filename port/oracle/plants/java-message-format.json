@@ -1,0 +1,35 @@
+{
+ "plants": [
+  { "name": "null pattern not a NullPointerException", "file": "src/java/MessageFormat.ts", "from": "  if (pattern === null) throwJava(\"NullPointerException\");", "to": "  if (pattern === null) return { text: \"\", elements: [] };" },
+  { "name": "a quote pair not one quote", "file": "src/java/MessageFormat.ts", "from": "        if (i + 1 < pattern.length && pattern[i + 1] === \"'\") {", "to": "        if (false) {" },
+  { "name": "a quote pair's second quote read again", "file": "src/java/MessageFormat.ts", "from": "          ++i;\n", "to": "" },
+  { "name": "a lone quote does not toggle", "file": "src/java/MessageFormat.ts", "from": "          inQuote = !inQuote;", "to": "          inQuote = false;" },
+  { "name": "a quoted brace starts an element", "file": "src/java/MessageFormat.ts", "from": "      } else if (ch === \"{\" && !inQuote) {", "to": "      } else if (ch === \"{\") {" },
+  { "name": "a quote in an element never closes", "file": "src/java/MessageFormat.ts", "from": "      if (ch === \"'\") inQuote = false;", "to": "" },
+  { "name": "a second comma ends the type", "file": "src/java/MessageFormat.ts", "from": "          if (part < SEG_MODIFIER) {", "to": "          if (part < SEG_TYPE) {" },
+  { "name": "nested braces not counted", "file": "src/java/MessageFormat.ts", "from": "          ++braceStack;\n", "to": "" },
+  { "name": "every closing brace ends the element", "file": "src/java/MessageFormat.ts", "from": "          if (braceStack === 0) {\n            part = SEG_RAW;", "to": "          if (true) {\n            part = SEG_RAW;" },
+  { "name": "a nested closing brace not counted down", "file": "src/java/MessageFormat.ts", "from": "            --braceStack;\n", "to": "" },
+  { "name": "leading spaces of the type kept", "file": "src/java/MessageFormat.ts", "from": "          if (part !== SEG_TYPE || segments[SEG_TYPE] !== \"\") segments[part] += ch;", "to": "          segments[part] += ch;" },
+  { "name": "a quote in an element does not quote", "file": "src/java/MessageFormat.ts", "from": "        case \"'\":\n          inQuote = true;", "to": "        case \"'\":\n          inQuote = false;" },
+  { "name": "an open nested brace at the end also unmatched", "file": "src/java/MessageFormat.ts", "from": "  if (braceStack === 0 && part !== SEG_RAW)", "to": "  if (part !== SEG_RAW)" },
+  { "name": "an unfinished element at the end dropped", "file": "src/java/MessageFormat.ts", "from": "  if (braceStack === 0 && part !== SEG_RAW)", "to": "  if (braceStack === 0 && false)" },
+  { "name": "the index text left out of the parse error", "file": "src/java/MessageFormat.ts", "from": "\"can't parse argument number: \" + index", "to": "\"can't parse argument number: \"" },
+  { "name": "negative indexes accepted", "file": "src/java/MessageFormat.ts", "from": "  if (argumentNumber < 0) throwJava(\"IllegalArgumentException\", \"negative argument number: \" + argumentNumber);\n", "to": "" },
+  { "name": "the index limit one higher", "file": "src/java/MessageFormat.ts", "from": "  if (argumentNumber >= ARGUMENT_INDEX_LIMIT)", "to": "  if (argumentNumber > ARGUMENT_INDEX_LIMIT)" },
+  { "name": "the index segment not reset after an element", "file": "src/java/MessageFormat.ts", "from": "            segments[SEG_INDEX] = null;\n", "to": "" },
+  { "name": "a null array formats", "file": "src/java/MessageFormat.ts", "from": "    if (args === null || el.argumentNumber >= args.length) {", "to": "    if (args !== null && el.argumentNumber >= args.length) {" },
+  { "name": "the last argument taken as missing", "file": "src/java/MessageFormat.ts", "from": "    if (args === null || el.argumentNumber >= args.length) {", "to": "    if (args === null || el.argumentNumber >= args.length - 1) {" },
+  { "name": "a null argument empty", "file": "src/java/MessageFormat.ts", "from": "      result += \"null\";", "to": "      result += \"\";" },
+  { "name": "the text before an element dropped", "file": "src/java/MessageFormat.ts", "from": "    result += text.substring(lastOffset, el.offset);\n", "to": "" },
+  { "name": "the text after the last element dropped", "file": "src/java/MessageFormat.ts", "from": "  return result + text.substring(lastOffset);", "to": "  return result;" },
+  { "name": "the index segment not started at a brace", "file": "src/java/MessageFormat.ts", "from": "        if (segments[SEG_INDEX] === null) segments[SEG_INDEX] = \"\";\n", "to": "" },
+  { "name": "the type segment not started at a comma", "file": "src/java/MessageFormat.ts", "from": "            if (segments[part] === null) segments[part] = \"\";\n", "to": "" },
+  { "name": "a missing argument without its braces", "file": "src/java/MessageFormat.ts", "from": "      result += \"{\" + el.argumentNumber + \"}\";", "to": "      result += el.argumentNumber;" }
+ ],
+ "equivalent": [
+  { "name": "a String argument through javaStringValueOf", "reason": "Removing the typeof string branch sends a String to javaStringValueOf, which returns a String as itself." },
+  { "name": "the modifier segment not reset after an element", "reason": "The modifier is collected and never read: only a format type would use it, and a type is refused." },
+  { "name": "the type segment not reset after an element", "reason": "A later element's type starts at its first comma, where the segment is set to \"\" when it is null and appended to otherwise; a non-empty type is refused, so only empty types reach the next element, and appending to \"\" is the same as starting from it." }
+ ]
+}

@@ -281,31 +281,31 @@ test("the Xerces gate reads a member's JDK references from the jar as the slice 
   assert.equal(compared, 409);
 });
 
-test("the Xerces gate names what a class needs, member by member: XMLMessageFormatter's MessageFormat", () => {
-  // Nothing of Xerces is translated yet, so the gate above passes on no members; this shows it would name a
-  // gap. XMLMessageFormatter.formatMessage formats with MessageFormat, which no shim covers yet; its
-  // constructor uses no JDK member at all.
-  const id = "java:org.apache.xerces.impl.msg.XMLMessageFormatter";
-  const format = "java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;";
-  assert.ok(xercesShimGaps([id]).includes(`${id}: ${format}`));
-  const formatMessage = xslice.classes[id.slice("java:".length)].members.find((k) => k.startsWith("formatMessage("))!;
-  assert.ok(xercesShimGaps([id], new Map([[id, [formatMessage]]])).includes(`${id}: ${format}`));
-  assert.deepEqual(xercesShimGaps([id], new Map([[id, ["<init>()V"]]])), []);
+test("the Xerces gate names what a class needs, member by member: XMLParseException's getMessage", () => {
+  // The gate above passes on the members translated so far; this shows it names a gap in one not yet
+  // translated. XMLParseException.toString() calls Throwable.getMessage(), which no shim covers yet (the
+  // example was XMLMessageFormatter's MessageFormat until #100 shimmed it); getLineNumber() uses no JDK
+  // member at all.
+  const id = "java:org.apache.xerces.xni.parser.XMLParseException";
+  const getMessage = "java/lang/Throwable.getMessage:()Ljava/lang/String;";
+  assert.ok(xercesShimGaps([id]).includes(`${id}: ${getMessage}`));
+  assert.ok(xercesShimGaps([id], new Map([[id, ["toString()Ljava/lang/String;"]]])).includes(`${id}: ${getMessage}`));
+  assert.deepEqual(xercesShimGaps([id], new Map([[id, ["getLineNumber()I"]]])), []);
 });
 
 test("a member tag on a Xerces member brings it under the gate", () => {
   // End to end, as a translated file would: the ledger accepts the tag (the slice's units are in it), and
   // the gate then holds that member, and only it, to its JDK references.
-  const id = "java:org.apache.xerces.impl.msg.XMLMessageFormatter";
-  const formatMessage = xslice.classes[id.slice("java:".length)].members.find((k) => k.startsWith("formatMessage("))!;
+  const id = "java:org.apache.xerces.xni.parser.XMLParseException";
+  const toString = "toString()Ljava/lang/String;";
   const dir = mkdtempSync(join(tmpdir(), "xerces-gate-"));
   try {
     const f = join(dir, "x.ts");
-    writeFileSync(f, `// @port ${id}#${formatMessage}\n`);
+    writeFileSync(f, `// @port ${id}#${toString}\n`);
     const tagged = xercesTagged([f]);
-    assert.deepEqual([...tagged], [[id, [formatMessage]]]);
-    assert.ok(xercesShimGaps([...tagged.keys()], tagged).includes(`${id}: java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;`));
-    writeFileSync(f, `// @port ${id}#<init>()V\n`);
+    assert.deepEqual([...tagged], [[id, [toString]]]);
+    assert.ok(xercesShimGaps([...tagged.keys()], tagged).includes(`${id}: java/lang/Throwable.getMessage:()Ljava/lang/String;`));
+    writeFileSync(f, `// @port ${id}#getLineNumber()I\n`);
     const ctor = xercesTagged([f]);
     assert.deepEqual(xercesShimGaps([...ctor.keys()], ctor), []);
   } finally {
@@ -315,7 +315,8 @@ test("a member tag on a Xerces member brings it under the gate", () => {
 
 test("a shim entry may be one only the Xerces slice references", () => {
   // MessageFormat.format is referenced by Xerces alone (not by ADL's classes or the Joda slice): an entry for it
-  // must be accepted, or the first shim part (b) adds would be refused. A member nothing references is not.
+  // must be accepted, or the first shim part (b) adds would be refused (#100 added it). A member nothing
+  // references is not.
   const format = "java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;";
   assert.ok(!(format in surface.refs) && !(format in slice.jdkRefs));
   assert.equal(usedByPortedCode(format), true);

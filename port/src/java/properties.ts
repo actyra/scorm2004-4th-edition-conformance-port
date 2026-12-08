@@ -8,6 +8,7 @@
  * the value. Escapes: \t \n \r \f, \uXXXX (malformed -> IllegalArgumentException "Malformed \\uxxxx
  * encoding."), any other \c is c. A later duplicate key replaces the earlier value.
  */
+import { registerClass } from "./classes.ts";
 import { throwJava } from "./runtime.ts";
 import { JavaHashtable } from "./Hashtable.ts";
 import type { JavaFileReadStream } from "./io.ts";
@@ -154,6 +155,8 @@ export class JavaProperties {
  * iteration order, and getKeys() walks lookup's key set. getString throws MissingResourceException.
  */
 export class PropertyResourceBundle {
+  /** Registered, so the call harness records a bundle a field holds by its class, as the oracle does. */
+  static readonly $javaName: string = "java.util.PropertyResourceBundle";
   private readonly lookup: JavaHashMap<string, string>;
   private readonly baseName: string;
   constructor(baseName: string, text: string) {
@@ -191,6 +194,8 @@ export class PropertyResourceBundle {
     return this.baseName;
   }
 }
+
+registerClass(PropertyResourceBundle);
 
 const loaded = new Map<string, PropertyResourceBundle>();
 let sources: Readonly<Record<string, string>> = {};
