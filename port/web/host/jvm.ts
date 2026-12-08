@@ -54,6 +54,41 @@ export const HOST_PROPERTIES: Readonly<Record<string, string>> = {
 /** The folder the host's save dialog approves (H2): a file closed in it is downloaded. */
 export const DOWNLOADS = "C:\\Downloads";
 
+/**
+ * The suite's own files the ported applets read from its home on the disk (D8), each as the site serves it
+ * (the installer put them under SUITE_HOME): LogFileGenerator.copyRequiredFiles copies TestSuite\\images and
+ * TestSuite\\xsl into each new log folder's util folder. test/disk-seed.test.ts requires each folder's list to
+ * be the installer's (legacy/extracted).
+ */
+export const SEEDED: readonly string[] = [
+  "TestSuite/images/adl_tm_small.jpg",
+  "TestSuite/images/smallcheck.gif",
+  "TestSuite/images/smallinfo.gif",
+  "TestSuite/images/smallstop.gif",
+  "TestSuite/images/smallwarning.gif",
+  "TestSuite/images/smallxuser.gif",
+  "TestSuite/xsl/LogMessageTranslaterDetailed.xsl",
+  "TestSuite/xsl/LogMessageTranslaterSummary.xsl",
+];
+
+/** The disk path of a seeded site file: under SUITE_HOME, with Windows separators. */
+export function seededPath(sitePath: string): string {
+  return SUITE_HOME + "\\" + sitePath.split("/").join("\\");
+}
+
+/**
+ * The default way to read a file of the site for seeding: fetched from the site's root, which is the JVM
+ * window's path before "/TestSuite/" (the JVM is made in one of ADL's pages). Null, and no seeding, where the
+ * JVM is not in such a page (the unit tests).
+ */
+function siteFetcher(): ((sitePath: string) => Promise<Uint8Array | null>) | null {
+  const path = typeof location === "undefined" ? "" : location.pathname;
+  const at = path.indexOf("/TestSuite/");
+  if (at < 0 || typeof fetch === "undefined") return null;
+  const root = path.slice(0, at + 1);
+  return (sitePath) => fetch(root + sitePath).then(async (res) => (res.ok ? new Uint8Array(await res.arrayBuffer()) : null));
+}
+
 /** Where today's browser says a picked file is: an <input type="file">'s value is "C:\\fakepath\\<name>" (D9). */
 export const PICKED = "C:\\fakepath";
 
@@ -109,6 +144,8 @@ export interface JvmHost {
   download(path: string, bytes: Uint8Array): void;
   /** Where the disk is kept between windows (D8): IndexedDB in a browser, none (null) where there is none. */
   store: DiskStore | null;
+  /** Reads a file of the site, for seeding the disk with the suite's own files (SEEDED); null when it cannot. */
+  siteFile(sitePath: string): Promise<Uint8Array | null>;
 }
 
 /** JOptionPane's message types as the box's heading names them (the Swing box draws an icon instead). */
@@ -311,7 +348,7 @@ export interface Jvm {
   createApplet(javaName: string, win: Window): AppletInstance;
   /** Puts a file on the disk, making its folders (D9: a file the tester picked, at PICKED\\<name>). */
   placeFile(path: string, bytes: Uint8Array): void;
-  /** Resolves when the store's files are on the disk (D8); at once when there is no store. */
+  /** Resolves when the suite's own files (SEEDED) and the store's files are on the disk (D8). */
   readonly restored: Promise<void>;
   /** Resolves when every change so far is written to the store (D8); at once when there is no store. */
   saved(): Promise<void>;
@@ -360,13 +397,36 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
   // D8: the disk is kept in the store, and the store's files come back into this JVM's disk once read.
   const store = host.store !== undefined ? host.store : typeof indexedDB === "undefined" ? null : indexedDbStore(indexedDB);
   disk.keepIn(store);
-  const restored =
+  const kept =
     store === null
       ? Promise.resolve()
       : store.load().then(
           (records) => void disk.restore(records),
           (e: unknown) => console.warn(`page host: the kept disk was not read: ${String(e)}`),
         );
+  // The suite's own files, as the installer left them under its home: put on the disk quietly (not kept in the
+  // store, as they are the site's), and never over a path the JVM wrote first. A file the site will not give is
+  // reported and left out: the applet that reads it then finds it missing, as on a damaged install.
+  const siteFile = host.siteFile ?? siteFetcher();
+  const seedRecord = async (read: (sitePath: string) => Promise<Uint8Array | null>, sitePath: string): Promise<DiskRecord | null> => {
+    let bytes: Uint8Array | null;
+    try {
+      bytes = await read(sitePath);
+    } catch (e) {
+      console.warn(`page host: ${sitePath} not seeded: ${String(e)}`);
+      return null;
+    }
+    if (bytes === null) {
+      console.warn(`page host: ${sitePath} not seeded: the site did not give it`);
+      return null;
+    }
+    return { key: diskKey(seededPath(sitePath)), path: seededPath(sitePath), kind: "file", bytes };
+  };
+  const seeded =
+    siteFile === null
+      ? Promise.resolve()
+      : Promise.all(SEEDED.map((sitePath) => seedRecord(siteFile, sitePath))).then((records) => void disk.restore(records.filter((rec) => rec !== null)));
+  const restored = Promise.all([kept, seeded]).then(() => undefined);
   setHostExec((command) => {
     const m = /^cmd\.exe \/c echo %([^%]*)%$/.exec(command);
     if (m === null) return null;
