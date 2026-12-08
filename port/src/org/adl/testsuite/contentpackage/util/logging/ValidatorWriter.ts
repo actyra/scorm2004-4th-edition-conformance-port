@@ -17,7 +17,7 @@ export class ValidatorWriter {
   static readonly $javaName: string = "org.adl.testsuite.contentpackage.util.logging.ValidatorWriter";
 
   // @port java:org.adl.testsuite.contentpackage.util.logging.ValidatorWriter#<init>()V
-  private init$(): void {
+  protected init$(): void {
     // super(): java.lang.Object
   }
   static new$(): ValidatorWriter {

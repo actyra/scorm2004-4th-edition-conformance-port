@@ -585,7 +585,11 @@ name is a harness error on both sides: the replay test runs one, and a throwaway
 with `double step: unknown double noSuchDouble`. Batch B has two doubles: `impreciseDurationField`, for the
 constructors that refuse an imprecise unit or range, and `unitlessDateTimeField`, a supported field
 without a duration field, for the `DividedDateTimeField` and `RemainderDateTimeField` branches that
-then make no scaled field.
+then make no scaled field. A third, `w3cNode`, implements `org.w3c.dom.Node` with no methods at all, for
+`MetadataData`, which stores its root LOM node and hands it back without calling it (on the
+TypeScript side `src/java/dom.ts` has only a marker type for `Node`). A step that returns a double, as
+`getRootLOMNode` does, records it as `{"double": "<name>"}` too, on both sides, since the adapter's class
+name is Nashorn's and has no counterpart in the translation.
 
 Four gates stand behind every translated class, and a class is not done until all four pass:
 

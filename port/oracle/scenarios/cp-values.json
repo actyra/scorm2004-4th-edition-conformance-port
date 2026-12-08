@@ -1,0 +1,1939 @@
+[
+ {
+  "name": "ValidatorMessageWriter keeps its messages",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.logging.ValidatorMessageWriter",
+    "desc": "()V",
+    "args": [],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "getDetailedLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "plain text"
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     7,
+     "msg~TEST-1"
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     ""
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "a log message"
+    ],
+    "as": "m1"
+   },
+   {
+    "new": "org.adl.util.LogMessage",
+    "desc": "(ILjava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     3,
+     "with id",
+     "ID-9"
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addDetailedLogMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m2"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getDetailedLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addDetailedLogMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getDetailedLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "addDetailedLogMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getDetailedLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "l1"
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "l2"
+   },
+   {
+    "same": [
+     "l1",
+     "l2"
+    ]
+   },
+   {
+    "static": "org.adl.logging.SummaryLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/SummaryLogMessageCollection;",
+    "args": [],
+    "as": "sc"
+   },
+   {
+    "call": "sc",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "static": "org.adl.logging.DetailedLogMessageCollection",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/logging/DetailedLogMessageCollection;",
+    "args": [],
+    "as": "dc"
+   },
+   {
+    "call": "dc",
+    "method": "getSize",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "two ValidatorMessageWriters have their own lists",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.logging.ValidatorMessageWriter",
+    "desc": "()V",
+    "args": [],
+    "as": "w"
+   },
+   {
+    "new": "org.adl.testsuite.contentpackage.util.logging.ValidatorMessageWriter",
+    "desc": "()V",
+    "args": [],
+    "as": "x"
+   },
+   {
+    "call": "w",
+    "method": "addSummaryLogMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "only in w"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "addDetailedLogMessage",
+    "desc": "(Lorg/adl/util/LogMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "getDetailedLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getSummaryLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getDetailedLogMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "MetadataData",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.MetadataData",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "isInlineMetadata",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setApplicationProfileType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "adlreg"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "meta/md.xml"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "MD-1"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "isInlineMetadata",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "double": "w3cNode",
+    "as": "n"
+   },
+   {
+    "call": "d",
+    "method": "setRootLOMNode",
+    "desc": "(Lorg/w3c/dom/Node;)V",
+    "args": [
+     {
+      "ref": "n"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "isInlineMetadata",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": [],
+    "as": "n2"
+   },
+   {
+    "same": [
+     "n",
+     "n2"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setRootLOMNode",
+    "desc": "(Lorg/w3c/dom/Node;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setApplicationProfileType",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "isInlineMetadata",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setLocation",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setIdentifier",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getApplicationProfileType",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getLocation",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getIdentifier",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getRootLOMNode",
+    "desc": "()Lorg/w3c/dom/Node;",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "isInlineMetadata",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "ValidatorResult",
+  "steps": [
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.ValidatorResult",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setManifestOutcome",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setSubmanifestReferenced",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setExternalFileReferenced",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setExecuteScoTesting",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setManifestOutcome",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setSubmanifestReferenced",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setExternalFileReferenced",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setExecuteScoTesting",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setManifestOutcome",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setSubmanifestReferenced",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setExecuteScoTesting",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "vector": [
+     "a",
+     "b",
+     null
+    ],
+    "as": "v"
+   },
+   {
+    "call": "r",
+    "method": "setMetadataOutcomes",
+    "desc": "(Ljava/util/List;)V",
+    "args": [
+     {
+      "ref": "v"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "same": [
+     "v",
+     "m"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setMetadataOutcomes",
+    "desc": "(Ljava/util/List;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getManifestOutcome",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getSubmanifestReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExternalFileReferenced",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getExecuteScoTesting",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "new": "org.adl.testsuite.contentpackage.util.validator.ValidatorResult",
+    "desc": "()V",
+    "args": [],
+    "as": "r2"
+   },
+   {
+    "call": "r2",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": [],
+    "as": "m2"
+   },
+   {
+    "call": "r",
+    "method": "getMetadataOutcomes",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Result flags and messages",
+  "steps": [
+   {
+    "new": "org.adl.validator.util.Result",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setPackageCheckerName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "Manifest Checker"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setPackageCheckerPassed",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setCheckerSkipped",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setTestStopped",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setCheckerSkipped",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setCheckerSkipped",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "first"
+    ],
+    "as": "v0"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "second"
+    ],
+    "as": "v2"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     9,
+     null
+    ],
+    "as": "v9"
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "v0"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "v2"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "v9"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "v2"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "setPackageCheckerName",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setPackageCheckerPassed",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setCheckerSkipped",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setTestStopped",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Result.addPackageCheckerMessage",
+  "steps": [
+   {
+    "new": "org.adl.validator.util.Result",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "head [zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz]"
+    ],
+    "as": "l1"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "head [short]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        "
+    ],
+    "as": "l2"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "[qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq]"
+    ],
+    "as": "l3"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "[qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq]"
+    ],
+    "as": "l4"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    ],
+    "as": "l5"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "[open oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+    ],
+    "as": "l6"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     null
+    ],
+    "as": "l7"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     2,
+     "[tiny]"
+    ],
+    "as": "l8"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "[uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    ],
+    "as": "l9"
+   },
+   {
+    "new": "org.adl.validator.util.ValidatorMessage",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     "[uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    ],
+    "as": "l10"
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l1"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l2"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l3"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l4"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l5"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l6"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l7"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l8"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l9"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l10"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addPackageCheckerMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l1"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l2"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l3"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l4"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l5"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l6"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l7"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l8"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l9"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     {
+      "ref": "l10"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "addOverallStatusMessage",
+    "desc": "(Lorg/adl/validator/util/ValidatorMessage;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Result.processMessage",
+  "steps": [
+   {
+    "new": "org.adl.validator.util.Result",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "no brackets"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[value]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a [b] c"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a[b]c[d]e"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "before [yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy] middle [short] after [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxz]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[[nested]]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[a]]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a]b[c"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[abc"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "["
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "]"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "text ["
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "[a][b"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "processMessage",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ }
+]

@@ -43,11 +43,13 @@
  * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
  * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
  * on the result. Using a ref that no step ever named is still a harness error.
- *   { double: "<name>", as: "d" }   a test double from DOUBLES below: a subclass of a Joda class made with
+ *   { double: "<name>", as: "d" }   a test double from DOUBLES below: a subclass of a Joda class (or an
+ *        implementation of a JDK interface) made with
  *        Nashorn's Java.extend, implementing only the methods listed (each function overrides every overload
  *        of its name); every other abstract method throws UnsupportedOperationException. For inputs the
  *        original accepts but no class translated so far can produce (translation-conventions.md section 6,
- *        "Test doubles"); test/lib/doubles.ts defines the same doubles. Recorded as {"double": "<name>"}.
+ *        "Test doubles"); test/lib/doubles.ts defines the same doubles. Recorded as {"double": "<name>"},
+ *        and so is a double any later step returns.
  * The method/constructor is chosen by its exact JVM descriptor, so the overload is never in doubt.
  * Arguments: JSON strings, numbers (converted to the parameter's primitive or boxed type), booleans,
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
@@ -294,6 +296,8 @@ function ret(v) {
   if (typeof v === "boolean" || typeof v === "number") return v;
   if (typeof v === "string") return v;
   if (v instanceof JString) return String(v);
+  // A test double handed back (MetadataData.getRootLOMNode): by its name, as the double step records it.
+  for (var di = 0; di < MADE_DOUBLES.length; di++) if (MADE_DOUBLES[di][0] === v) return { double: MADE_DOUBLES[di][1] };
   var c = v.getClass();
   var n = String(c.getName());
   if (n === "java.lang.Integer" || n === "java.lang.Short" || n === "java.lang.Byte") return v.intValue();
@@ -327,8 +331,14 @@ function findField(c, name) {
   throw new Error("no field " + name + " on " + c.getName());
 }
 
+/** Every double a double step made, with its name: [object, name] pairs, for ret. */
+var MADE_DOUBLES = [];
+
 /** The test doubles a double step can make (header); test/lib/doubles.ts mirrors each one. */
 var DOUBLES = {
+  // An org.w3c.dom.Node that implements nothing: MetadataData stores its root LOM node and hands it back
+  // without calling it.
+  w3cNode: { cls: "org.w3c.dom.Node", methods: {} },
   // A DurationField that is not precise: PreciseDurationDateTimeField and PreciseDateTimeField refuse one.
   impreciseDurationField: { cls: "org.joda.time.DurationField", methods: { isPrecise: function () { return false; } } },
   // A supported DateTimeField with values 0..99 and no duration field: DividedDateTimeField and
@@ -426,7 +436,9 @@ function step(s, refs) {
     var dbl = DOUBLES[s.double];
     if (dbl === undefined) throw new Error("double step: unknown double " + s.double);
     var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls(dbl.cls)));
-    return new Adapter(dbl.methods);
+    var made = new Adapter(dbl.methods);
+    MADE_DOUBLES.push([made, s.double]);
+    return made;
   }
   if (s.same !== undefined) {
     var sa = refs[s.same[0]];

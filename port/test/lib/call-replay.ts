@@ -30,7 +30,7 @@ import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
-import { makeDouble } from "./doubles.ts";
+import { doubleNameOf, makeDouble } from "./doubles.ts";
 
 export interface Step {
   new?: string;
@@ -175,6 +175,9 @@ function record(v: unknown, retDesc: string): unknown {
     while (e.hasMoreElements()) items.push(record(e.nextElement(), "L"));
     return { enumeration: items };
   }
+  // As the oracle does: a test double handed back is recorded by its name.
+  const dbl = doubleNameOf(v as object);
+  if (dbl !== undefined) return { double: dbl };
   const name = javaClassOf(v as object);
   if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
   // As the oracle does: a Joda object is recorded without running its code.
