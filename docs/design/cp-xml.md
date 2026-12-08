@@ -381,7 +381,12 @@ schema validation, comes last.
      the branches of a translated method the corpus does not take still need recorded Java 8 scenarios.
    - (b) the leaves, each driven by call scenarios recorded on Java 8: XMLChar over every code point,
      XMLMessageFormatter over every key of XMLMessages.properties and a missing one, SymbolTable,
-     XMLString, XMLStringBuffer, QName, XMLErrorReporter, XMLParseException;
+     XMLString, XMLStringBuffer, QName, XMLErrorReporter, XMLParseException. Each takes only its members in
+     `oracle/sax-touched.json` (translation-conventions.md section 2). Names first (#94: Xerces joins
+     `ledger/ts-names.json`). XMLChar (#95): its static initializer, CHARS and seven predicates. Rather than
+     a call per code point, the scenarios read CHARS whole (the call oracle's canon "bytes": all 65,536
+     bytes, every mask) and call each predicate where its branches part, -1 and Integer.MIN_VALUE included
+     (ArrayIndexOutOfBoundsException from the table read; the port reads it through `at()`);
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which

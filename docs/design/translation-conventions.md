@@ -68,6 +68,12 @@ export class Messages {
   coverage and plants by its lines, and the Joda JDK gate (`test/jdk-surface.test.ts`) by the JDK
   references of the members it has translated, read method by method from the jar. A split file says
   in its header which members are still to come and in which batch.
+- A Xerces class is split by what runs, not by batch (#95, docs/design/cp-xml.md section 6): step 2
+  translates only the members `oracle/sax-touched.json` records the SAX parse executing, with the fields
+  they read, so every translated line is one a recorded Java 8 scenario can reach. The slice's other members
+  wait for a method record of the whole CP test (schema validation, steps 3 to 8). The file has member tags
+  only, its header names the members still to come, and its test checks that the tags are exactly the
+  executed members and their fields (`test/xerces-xmlchar.test.ts` is the first).
 - A reached member is also held back when no object that runs it can be built yet: an inherited member
   whose every translated subclass overrides it. Batch B met three (`BaseDateTimeField.remainder`,
   `PreciseDurationDateTimeField.set` and `getMaximumValueForSet`): only chronology fields inherit them.

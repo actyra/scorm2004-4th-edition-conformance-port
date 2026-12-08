@@ -15,6 +15,9 @@
  *   comma-separated parts sorted, on both sides. For output whose order comes from an unseeded
  *   java.util.Random (Children.getValue with randomize on): the parts and their count are compared,
  *   the order is not (translation-conventions.md section 6).
+ * Or canon: "bytes": a byte[] result is recorded as {"bytes": "<hex>"}, two lowercase digits per byte, so a
+ *   table is compared whole (Xerces's XMLChar.CHARS) where an array is otherwise recorded by its length;
+ *   null as {"bytes": null}, anything else a harness error.
  *   { vector: [...], as: "v" }   a new java.util.Vector holding the given values (strings, booleans,
  *        null, refs; a number has no parameter type to box it by, and is refused); recorded as {"vector": size}, since its toString would print
  *        the identity hashes of its elements
@@ -469,6 +472,18 @@ var LONG_DESC = { J: 1, "Ljava/lang/Long;": 1 };
  * Nashorn presents a boxed Double as a JS number, and JSON would write NaN as null (Java null's record)
  * and -0.0 as 0. Longs as decimal text. Everything else by its runtime class (ret).
  */
+/** canon "bytes" (header): a byte[] as hex, two digits per byte. */
+function bytesHex(v) {
+  if (v === null) return { bytes: null };
+  if (!(v instanceof Java.type("byte[]"))) throw new Error("canon bytes: the result is not a byte[]");
+  var sb = new java.lang.StringBuilder();
+  for (var i = 0; i < v.length; i++) {
+    var b = v[i] & 0xff;
+    sb.append(b < 16 ? "0" : "").append(java.lang.Integer.toHexString(b));
+  }
+  return { bytes: String(sb.toString()) };
+}
+
 function retTyped(v, desc) {
   if (v === null || v === undefined) return null;
   if (DOUBLE_DESC[desc]) return { double: String(java.lang.Double.doubleToRawLongBits(v)) };
@@ -978,6 +993,7 @@ for (var i = 0; i < scenarios.length; i++) {
       if (s.new !== undefined && s.as !== undefined && v instanceof java.awt.Component) MADE_COMPONENTS.push([v, s.as]);
       rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : s.window !== undefined ? { window: true } : s.log !== undefined ? { log: true } : s.handlers !== undefined ? { handlers: v } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
+      if (s.canon === "bytes") rec.ret = bytesHex(v);
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
