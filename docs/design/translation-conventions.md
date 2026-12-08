@@ -212,6 +212,8 @@ own oracle-checked tests.
 | exception text (`"..." + e`) | `JavaException.toString()` gives `java.lang.X` or `java.lang.X: message`, as `Throwable.toString` does. |
 | a library exception class (`org.joda.time.IllegalFieldValueException extends IllegalArgumentException`) | A TypeScript class extending `JavaException`. Its private TypeScript `constructor(message)` is the Java `super(message)` call, so each `new$` factory computes the message first, as Java evaluates `super(...)`'s argument before the body runs. Then `init$...` sets the fields. `runtime.ts` gets two entries: `HIERARCHY` (its superclass, so that `caught(e, "IllegalArgumentException")` matches it) and `PACKAGE` (so that `toString` prints `org.joda.time.IllegalFieldValueException: ...`). `test/jdk-surface.test.ts` holds both entries of every translated Joda exception class to the jar's class file (through `ledger/joda-slice.json`), because no replay in the batch catches `IllegalArgumentException` and so none could see a wrong superclass. |
 | `java.lang.Number` parameters and fields, `new Integer(i)` | `number \| null`: the boxed Integer is the int itself (`ledger/jdk-shims.json`, `Integer.<init>(I)`). `String(n)` prints a non-null Number as `Integer.toString` does and null as `"null"`, as `StringBuffer.append(Object)` does. A scenario passes an int for a `Number` parameter, which the oracle boxes as an Integer (section 6). |
+| `java.util.Locale`, `java.text.DateFormatSymbols` | `JavaLocale` and `JavaDateFormatSymbols` (port/src/java/Locale.ts). The default Locale is the one en_US object the oracle pins. DateFormatSymbols carries only en_US and fr_FR, taken whole from Java 8 (jdk-oracle case "dateFormatSymbols"), and refuses every other Locale with an Error: the port reproduces the names the Test Suite's runs can reach, not a locale database. |
+| `TreeMap(Comparator)`, `WeakHashMap`, `WeakReference`, `String.CASE_INSENSITIVE_ORDER` | `JavaTreeMap`, `JavaWeakHashMap`, `JavaWeakReference` (collections.ts) and `javaCaseInsensitiveCompare` (casing.ts). Weak references are held strongly: nothing a scenario can observe is collected while the scenario holds the keys (the plants file joda-locale.json shows a lost referent changes nothing). |
 | `synchronized`, `wait/notify`, threads | See 5. |
 | `Math.round(double)` | `javaRound` (returns `bigint`; profile site S6). `(long) d` is `doubleToJavaLong` (NaN to 0, clamped). |
 | `s.equals(x)` written as an operator | `deref(s) === x`: `deref` keeps the NullPointerException the call would throw on a null receiver. Without it `null === x` is just `false`. |
@@ -345,8 +347,11 @@ on both sides: `double`, `float`, `Double`, `Float` as raw IEEE bits (`{"double"
 NaN as `null` (the record of a Java null) and `-0.0` as `0`.
 
 JDK classes a scenario needs as arguments (`new java.util.Vector()`) are constructed by their shim's
-`new$()`, registered under the JDK name. Only no-argument JDK constructors are supported; the replay
-refuses others rather than guess.
+`new$()`, registered under the JDK name. A JDK constructor with arguments is supported only when its
+shim lists it in `static $jdkFactories` (descriptor to factory name): so far `new Locale(String, String)`
+(`JavaLocale.new$SS`), which the GJLocaleSymbols scenarios use to make two equal Locales that are
+different objects. The replay refuses every other JDK constructor rather than guess. The oracle needs no
+change for these: it constructs any class by reflection.
 
 A scenario may list calls on the result of a step that can throw. When that step throws, its `as` ref is
 left unset, and a later step that names the ref (as target, field holder or argument) is not run on

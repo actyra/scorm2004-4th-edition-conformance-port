@@ -226,11 +226,14 @@ export function replay(scenario: Scenario): StepRecord[] {
         const args = (s.args ?? []).map((a, i) => arg(convertArg(a, pds[i])));
         if (s.new !== undefined) {
           const c = cls(s.new);
-          // An ADL class's factory name comes from the table. A JDK shim class (no ledger unit) is only
-          // constructed without arguments, by new$(); anything else has to be ported on purpose first.
+          // An ADL class's factory name comes from the table. A JDK shim class (no ledger unit) is
+          // constructed without arguments by new$(), or with the constructors its $jdkFactories lists
+          // (descriptor to factory name); anything else has to be ported on purpose first.
           const adl = ledger.units.some((u) => u.id === `java:${s.new}`);
-          if (!adl && s.desc !== "()V") throw new Error(`replay: JDK constructor ${s.new}${s.desc} is not supported`);
-          const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : "new$"];
+          const jdkFactories = (c.$jdkFactories ?? {}) as Record<string, string>;
+          const jdkFactory = s.desc === "()V" ? "new$" : jdkFactories[s.desc!];
+          if (!adl && jdkFactory === undefined) throw new Error(`replay: JDK constructor ${s.new}${s.desc} is not supported`);
+          const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : jdkFactory!];
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
         } else if (s.double !== undefined) {

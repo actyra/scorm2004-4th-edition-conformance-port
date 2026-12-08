@@ -1,0 +1,3642 @@
+[
+ {
+  "name": "GJLocaleSymbols.forLocale: the fast cache and the Locale-keyed cache, null and equal Locales",
+  "steps": [
+   {
+    "get": "org.joda.time.chrono.GJLocaleSymbols",
+    "field": "cFastCache",
+    "as": "fc"
+   },
+   {
+    "element": "fc",
+    "index": 0
+   },
+   {
+    "element": "fc",
+    "index": 1
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en1"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en2"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "EN",
+     "us"
+    ],
+    "as": "en3"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "fr1"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "fr"
+    ],
+    "as": "fr2"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en1"
+     }
+    ],
+    "as": "s1"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en1"
+     }
+    ],
+    "as": "s1b"
+   },
+   {
+    "same": [
+     "s1",
+     "s1b"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en2"
+     }
+    ],
+    "as": "s2"
+   },
+   {
+    "same": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en3"
+     }
+    ],
+    "as": "s3"
+   },
+   {
+    "same": [
+     "s1",
+     "s3"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     null
+    ],
+    "as": "sn"
+   },
+   {
+    "same": [
+     "sn",
+     "s1"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     null
+    ],
+    "as": "sn2"
+   },
+   {
+    "same": [
+     "sn",
+     "sn2"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "fr1"
+     }
+    ],
+    "as": "sf"
+   },
+   {
+    "same": [
+     "sf",
+     "s1"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "fr2"
+     }
+    ],
+    "as": "sf2"
+   },
+   {
+    "same": [
+     "sf",
+     "sf2"
+    ]
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en1"
+     }
+    ],
+    "as": "s1c"
+   },
+   {
+    "same": [
+     "s1",
+     "s1c"
+    ]
+   },
+   {
+    "element": "fc",
+    "index": 0
+   },
+   {
+    "element": "fc",
+    "index": 1
+   },
+   {
+    "element": "fc",
+    "index": 2
+   },
+   {
+    "element": "fc",
+    "index": 63
+   }
+  ]
+ },
+ {
+  "name": "GJLocaleSymbols: the realigned name arrays and maximum lengths, for en_US, the default and fr_FR",
+  "steps": [
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "fr"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "fr"
+     }
+    ],
+    "as": "f"
+   },
+   {
+    "get": "e",
+    "field": "iEras",
+    "as": "e_iEras"
+   },
+   {
+    "element": "e_iEras",
+    "index": 0
+   },
+   {
+    "element": "e_iEras",
+    "index": 1
+   },
+   {
+    "get": "e",
+    "field": "iDaysOfWeek",
+    "as": "e_iDaysOfWeek"
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 0
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 1
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 2
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 3
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 4
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 5
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 6
+   },
+   {
+    "element": "e_iDaysOfWeek",
+    "index": 7
+   },
+   {
+    "get": "e",
+    "field": "iShortDaysOfWeek",
+    "as": "e_iShortDaysOfWeek"
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 0
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 1
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 2
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 3
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 4
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 5
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 6
+   },
+   {
+    "element": "e_iShortDaysOfWeek",
+    "index": 7
+   },
+   {
+    "get": "e",
+    "field": "iMonths",
+    "as": "e_iMonths"
+   },
+   {
+    "element": "e_iMonths",
+    "index": 0
+   },
+   {
+    "element": "e_iMonths",
+    "index": 1
+   },
+   {
+    "element": "e_iMonths",
+    "index": 2
+   },
+   {
+    "element": "e_iMonths",
+    "index": 3
+   },
+   {
+    "element": "e_iMonths",
+    "index": 4
+   },
+   {
+    "element": "e_iMonths",
+    "index": 5
+   },
+   {
+    "element": "e_iMonths",
+    "index": 6
+   },
+   {
+    "element": "e_iMonths",
+    "index": 7
+   },
+   {
+    "element": "e_iMonths",
+    "index": 8
+   },
+   {
+    "element": "e_iMonths",
+    "index": 9
+   },
+   {
+    "element": "e_iMonths",
+    "index": 10
+   },
+   {
+    "element": "e_iMonths",
+    "index": 11
+   },
+   {
+    "element": "e_iMonths",
+    "index": 12
+   },
+   {
+    "get": "e",
+    "field": "iShortMonths",
+    "as": "e_iShortMonths"
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 0
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 1
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 2
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 3
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 4
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 5
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 6
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 7
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 8
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 9
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 10
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 11
+   },
+   {
+    "element": "e_iShortMonths",
+    "index": 12
+   },
+   {
+    "get": "e",
+    "field": "iHalfday",
+    "as": "e_iHalfday"
+   },
+   {
+    "element": "e_iHalfday",
+    "index": 0
+   },
+   {
+    "element": "e_iHalfday",
+    "index": 1
+   },
+   {
+    "get": "e",
+    "field": "iMaxEraLength"
+   },
+   {
+    "get": "e",
+    "field": "iMaxDayOfWeekLength"
+   },
+   {
+    "get": "e",
+    "field": "iMaxShortDayOfWeekLength"
+   },
+   {
+    "get": "e",
+    "field": "iMaxMonthLength"
+   },
+   {
+    "get": "e",
+    "field": "iMaxShortMonthLength"
+   },
+   {
+    "get": "e",
+    "field": "iMaxHalfdayLength"
+   },
+   {
+    "get": "d",
+    "field": "iEras",
+    "as": "d_iEras"
+   },
+   {
+    "element": "d_iEras",
+    "index": 0
+   },
+   {
+    "element": "d_iEras",
+    "index": 1
+   },
+   {
+    "get": "d",
+    "field": "iDaysOfWeek",
+    "as": "d_iDaysOfWeek"
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 0
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 1
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 2
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 3
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 4
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 5
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 6
+   },
+   {
+    "element": "d_iDaysOfWeek",
+    "index": 7
+   },
+   {
+    "get": "d",
+    "field": "iShortDaysOfWeek",
+    "as": "d_iShortDaysOfWeek"
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 0
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 1
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 2
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 3
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 4
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 5
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 6
+   },
+   {
+    "element": "d_iShortDaysOfWeek",
+    "index": 7
+   },
+   {
+    "get": "d",
+    "field": "iMonths",
+    "as": "d_iMonths"
+   },
+   {
+    "element": "d_iMonths",
+    "index": 0
+   },
+   {
+    "element": "d_iMonths",
+    "index": 1
+   },
+   {
+    "element": "d_iMonths",
+    "index": 2
+   },
+   {
+    "element": "d_iMonths",
+    "index": 3
+   },
+   {
+    "element": "d_iMonths",
+    "index": 4
+   },
+   {
+    "element": "d_iMonths",
+    "index": 5
+   },
+   {
+    "element": "d_iMonths",
+    "index": 6
+   },
+   {
+    "element": "d_iMonths",
+    "index": 7
+   },
+   {
+    "element": "d_iMonths",
+    "index": 8
+   },
+   {
+    "element": "d_iMonths",
+    "index": 9
+   },
+   {
+    "element": "d_iMonths",
+    "index": 10
+   },
+   {
+    "element": "d_iMonths",
+    "index": 11
+   },
+   {
+    "element": "d_iMonths",
+    "index": 12
+   },
+   {
+    "get": "d",
+    "field": "iShortMonths",
+    "as": "d_iShortMonths"
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 0
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 1
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 2
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 3
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 4
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 5
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 6
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 7
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 8
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 9
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 10
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 11
+   },
+   {
+    "element": "d_iShortMonths",
+    "index": 12
+   },
+   {
+    "get": "d",
+    "field": "iHalfday",
+    "as": "d_iHalfday"
+   },
+   {
+    "element": "d_iHalfday",
+    "index": 0
+   },
+   {
+    "element": "d_iHalfday",
+    "index": 1
+   },
+   {
+    "get": "d",
+    "field": "iMaxEraLength"
+   },
+   {
+    "get": "d",
+    "field": "iMaxDayOfWeekLength"
+   },
+   {
+    "get": "d",
+    "field": "iMaxShortDayOfWeekLength"
+   },
+   {
+    "get": "d",
+    "field": "iMaxMonthLength"
+   },
+   {
+    "get": "d",
+    "field": "iMaxShortMonthLength"
+   },
+   {
+    "get": "d",
+    "field": "iMaxHalfdayLength"
+   },
+   {
+    "get": "f",
+    "field": "iEras",
+    "as": "f_iEras"
+   },
+   {
+    "element": "f_iEras",
+    "index": 0
+   },
+   {
+    "element": "f_iEras",
+    "index": 1
+   },
+   {
+    "get": "f",
+    "field": "iDaysOfWeek",
+    "as": "f_iDaysOfWeek"
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 0
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 1
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 2
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 3
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 4
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 5
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 6
+   },
+   {
+    "element": "f_iDaysOfWeek",
+    "index": 7
+   },
+   {
+    "get": "f",
+    "field": "iShortDaysOfWeek",
+    "as": "f_iShortDaysOfWeek"
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 0
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 1
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 2
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 3
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 4
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 5
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 6
+   },
+   {
+    "element": "f_iShortDaysOfWeek",
+    "index": 7
+   },
+   {
+    "get": "f",
+    "field": "iMonths",
+    "as": "f_iMonths"
+   },
+   {
+    "element": "f_iMonths",
+    "index": 0
+   },
+   {
+    "element": "f_iMonths",
+    "index": 1
+   },
+   {
+    "element": "f_iMonths",
+    "index": 2
+   },
+   {
+    "element": "f_iMonths",
+    "index": 3
+   },
+   {
+    "element": "f_iMonths",
+    "index": 4
+   },
+   {
+    "element": "f_iMonths",
+    "index": 5
+   },
+   {
+    "element": "f_iMonths",
+    "index": 6
+   },
+   {
+    "element": "f_iMonths",
+    "index": 7
+   },
+   {
+    "element": "f_iMonths",
+    "index": 8
+   },
+   {
+    "element": "f_iMonths",
+    "index": 9
+   },
+   {
+    "element": "f_iMonths",
+    "index": 10
+   },
+   {
+    "element": "f_iMonths",
+    "index": 11
+   },
+   {
+    "element": "f_iMonths",
+    "index": 12
+   },
+   {
+    "get": "f",
+    "field": "iShortMonths",
+    "as": "f_iShortMonths"
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 0
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 1
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 2
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 3
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 4
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 5
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 6
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 7
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 8
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 9
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 10
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 11
+   },
+   {
+    "element": "f_iShortMonths",
+    "index": 12
+   },
+   {
+    "get": "f",
+    "field": "iHalfday",
+    "as": "f_iHalfday"
+   },
+   {
+    "element": "f_iHalfday",
+    "index": 0
+   },
+   {
+    "element": "f_iHalfday",
+    "index": 1
+   },
+   {
+    "get": "f",
+    "field": "iMaxEraLength"
+   },
+   {
+    "get": "f",
+    "field": "iMaxDayOfWeekLength"
+   },
+   {
+    "get": "f",
+    "field": "iMaxShortDayOfWeekLength"
+   },
+   {
+    "get": "f",
+    "field": "iMaxMonthLength"
+   },
+   {
+    "get": "f",
+    "field": "iMaxShortMonthLength"
+   },
+   {
+    "get": "f",
+    "field": "iMaxHalfdayLength"
+   }
+  ]
+ },
+ {
+  "name": "GJLocaleSymbols, en_US: parsing month, weekday, era and AM/PM names, numerals, near misses and null",
+  "steps": [
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "en"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "en"
+     }
+    ],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "January"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JANUARY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "january"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "February"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FEBRUARY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "february"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "March"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MARCH"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "march"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "April"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "APRIL"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "april"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "May"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "may"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "June"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JUNE"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "june"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "July"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JULY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "july"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "August"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AUGUST"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "august"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "September"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SEPTEMBER"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "september"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "October"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "OCTOBER"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "october"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "November"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "NOVEMBER"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "november"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "December"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "DECEMBER"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "december"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Jan"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JAN"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jan"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Feb"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FEB"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "feb"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Mar"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MAR"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mar"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Apr"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "APR"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "apr"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "May"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "may"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Jun"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JUN"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jun"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Jul"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JUL"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jul"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Aug"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AUG"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "aug"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Sep"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SEP"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sep"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Oct"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "OCT"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "oct"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Nov"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "NOV"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "nov"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Dec"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "DEC"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "dec"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "0"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "2"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "3"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "4"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "5"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "6"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "7"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "8"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "9"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "10"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "11"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "12"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "13"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "01"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     " 1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "1 "
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "+1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "-1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Ma"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Mayy"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Sept"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Janu"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Aprıl"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Auguſt"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Aprİl"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ſep"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "µay"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Monday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MONDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "monday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Tuesday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "TUESDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "tuesday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Wednesday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "WEDNESDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "wednesday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Thursday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "THURSDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "thursday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Friday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FRIDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "friday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Saturday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SATURDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "saturday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Sunday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SUNDAY"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sunday"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Mon"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MON"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mon"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Tue"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "TUE"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "tue"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Wed"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "WED"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "wed"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Thu"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "THU"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "thu"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Fri"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FRI"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "fri"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Sat"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SAT"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sat"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Sun"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SUN"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sun"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "0"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "2"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "3"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "4"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "5"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "6"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "7"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "8"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "07"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Thurs"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Tues"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Wednes"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ſun"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Frı"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "BC"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AD"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "bc"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ad"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Bc"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "aD"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "BCE"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "CE"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "bce"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ce"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Ce"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "B.C."
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "A.D."
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "0"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "B"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "İ"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AM"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "PM"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "am"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "pm"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Am"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "pM"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "A"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "P"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AMM"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ＡＭ"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "аm"
+    ]
+   },
+   {
+    "call": "e",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "GJLocaleSymbols, fr_FR: parsing French names, accented letters, and the English-only era names refused",
+  "steps": [
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "fr"
+   },
+   {
+    "static": "org.joda.time.chrono.GJLocaleSymbols",
+    "method": "forLocale",
+    "desc": "(Ljava/util/Locale;)Lorg/joda/time/chrono/GJLocaleSymbols;",
+    "args": [
+     {
+      "ref": "fr"
+     }
+    ],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "janvier"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JANVIER"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "janvier"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "février"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FÉVRIER"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "février"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mars"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MARS"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mars"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "avril"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AVRIL"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "avril"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mai"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MAI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mai"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "juin"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JUIN"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "juin"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "juillet"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JUILLET"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "juillet"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "août"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AOÛT"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "août"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "septembre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SEPTEMBRE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "septembre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "octobre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "OCTOBRE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "octobre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "novembre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "NOVEMBRE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "novembre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "décembre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "DÉCEMBRE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "décembre"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "janv."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JANV."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "janv."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "févr."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FÉVR."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "févr."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "avr."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AVR."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "avr."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "juil."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JUIL."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "juil."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sept."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SEPT."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sept."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "oct."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "OCT."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "oct."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "nov."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "NOV."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "nov."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "déc."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "DÉC."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "déc."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "FEVRIER"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "fevr."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "aout"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "janv"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "May"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "January"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "12"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "13"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "f",
+    "method": "monthOfYearTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "lundi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "LUNDI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "lundi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mardi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MARDI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mardi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mercredi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MERCREDI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mercredi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jeudi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JEUDI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jeudi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "vendredi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "VENDREDI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "vendredi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "samedi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SAMEDI"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "samedi"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "dimanche"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "DIMANCHE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "dimanche"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "lun."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "LUN."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "lun."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mar."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MAR."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mar."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mer."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "MER."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "mer."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jeu."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "JEU."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "jeu."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ven."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "VEN."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ven."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sam."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "SAM."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "sam."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "dim."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "DIM."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "dim."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "dim"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "Sunday"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "1"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "7"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "8"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "dayOfWeekTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "BC"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ap. J.-C."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AP. J.-C."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ap. j.-c."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "ap J.-C."
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AD"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "BCE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "CE"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "eraTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "f",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "AM"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "pm"
+    ]
+   },
+   {
+    "call": "f",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "f",
+    "method": "halfdayTextToValue",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   }
+  ]
+ }
+]

@@ -109,7 +109,15 @@ export type JdkCase =
   | { fn: "hashMap"; cap: number; ops: HashMapOp[] }
   | { fn: "stringBuffer"; init?: string | null; ops: (["s", string | null] | ["c", number])[] }
   /** n fresh objects' Object.hashCode(), then n fresh objects' System.identityHashCode. */
-  | { fn: "identityHash"; n: number };
+  | { fn: "identityHash"; n: number }
+  /** System.identityHashCode(null). */
+  | { fn: "identityHashNull" }
+  /** Every array of new DateFormatSymbols(new Locale(lang, country)) that GJLocaleSymbols reads. */
+  | { fn: "dateFormatSymbols"; lang: string; country: string }
+  /** String.CASE_INSENSITIVE_ORDER.compare(a, b). */
+  | { fn: "caseInsensitive"; a: string | null; b: string | null }
+  /** new Locale(lang, country): language, country, toString, equals new Locale(lang2, country2), equals the default. */
+  | { fn: "locale"; lang: string | null; country: string; lang2: string; country2: string };
 
 /** A HashMap key: a string, null, or {o: n}, the n-th fresh java.lang.Object of the case (identity). */
 export type HashMapKey = string | null | { o: number };
@@ -431,6 +439,26 @@ function* cases(): Generator<JdkCase> {
   // (run-oracle.ts): every one is 1, the value runtime.JAVA_IDENTITY_HASH gives (Joda's
   // PreciseDurationField and ScaledDurationField add their type's identity hash).
   yield { fn: "identityHash", n: 5 };
+  // GJLocaleSymbols (Joda's month, weekday, era and AM/PM names): identityHashCode(null), the slot of its
+  // fast cache a null Locale takes; the DateFormatSymbols of the two locales the port carries (en_US, the
+  // oracle's default, and fr_FR, so the constructor's non-English branch can be replayed); the comparator
+  // of its TreeMaps, on case pairs whose Java and JavaScript foldings differ; and the Locale constructor.
+  yield { fn: "identityHashNull" };
+  for (const [lang, country] of [["en", "US"], ["fr", "FR"]]) yield { fn: "dateFormatSymbols", lang, country };
+  const u = (x: string | null): string | null => (x === null ? null : x.replace(/\\u([0-9a-f]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16))));
+  const PAIRS: [string | null, string | null][] = [
+    ["may", "MAY"], ["May", "may"], ["SEP", "Sep"], ["a", "b"], ["b", "a"], ["abc", "ab"], ["ab", "abc"], ["", ""], ["", "a"],
+    ["Apr\\u0131l", "April"], ["Aug\\u017ft", "August"], ["Apr\\u0130l", "April"], ["\\u00df", "SS"], ["\\u00e9", "\\u00c9"],
+    ["\\u01c5", "\\u01c6"], ["\\u01c4", "\\u01c6"], ["\\ufb00", "FF"], ["\\u00b5", "\\u039c"], ["\\u212a", "k"], ["i", "I"],
+    ["\\u0131", "i"], ["\\u0130", "i"], ["ao\\u00fbt", "AO\\u00dbT"], ["f\\u00e9vr.", "F\\u00c9VR."], ["\\u03c2", "\\u03a3"],
+    ["\\ud801\\udc00", "\\ud801\\udc28"], ["a", null], [null, "a"],
+  ];
+  for (const [a, b] of PAIRS) yield { fn: "caseInsensitive", a: u(a), b: u(b) };
+  const LOCALES: [string | null, string, string, string][] = [
+    ["en", "US", "en", "US"], ["EN", "us", "en", "US"], ["en", "", "en", "US"], ["", "US", "en", "US"], ["fr", "FR", "fr", "fr"],
+    ["he", "IL", "iw", "IL"], ["yi", "", "ji", ""], ["id", "ID", "in", "ID"], ["\\u00c9N", "US", "\\u00e9n", "US"], [null, "US", "en", "US"],
+  ];
+  for (const [lang, country, lang2, country2] of LOCALES) yield { fn: "locale", lang: u(lang), country: u(country)!, lang2: u(lang2)!, country2: u(country2)! };
 }
 
 export function buildCases(): JdkCase[] {

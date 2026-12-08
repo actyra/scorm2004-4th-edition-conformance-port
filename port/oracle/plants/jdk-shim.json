@@ -443,7 +443,78 @@
       "file": "src/java/StringBuffer.ts",
       "from": "    this.text += String.fromCharCode(c);",
       "to": "    this.text += String(c);"
+    },
+    {
+      "name": "CASE_INSENSITIVE_ORDER: the difference negated",
+      "file": "src/java/casing.ts",
+      "from": "        if (c1 !== c2) return c1 - c2;\n",
+      "to": "        if (c1 !== c2) return c2 - c1;\n"
+    },
+    {
+      "name": "CASE_INSENSITIVE_ORDER: no Character.toLowerCase of the upper cases",
+      "file": "src/java/casing.ts",
+      "from": "        c1 = javaCharToLowerCase(c1);\n        c2 = javaCharToLowerCase(c2);\n        if (c1 !== c2) return c1 - c2;",
+      "to": "        if (c1 !== c2) return c1 - c2;"
+    },
+    {
+      "name": "CASE_INSENSITIVE_ORDER: lengths not compared",
+      "file": "src/java/casing.ts",
+      "from": "  return n1 - n2;\n}\n\n/**\n * s.regionMatches",
+      "to": "  return 0;\n}\n\n/**\n * s.regionMatches"
+    },
+    {
+      "name": "identityHashCode: 1 for null too",
+      "file": "src/java/runtime.ts",
+      "from": "return o === null ? 0 : JAVA_IDENTITY_HASH;",
+      "to": "return JAVA_IDENTITY_HASH;"
+    },
+    {
+      "name": "Locale: he not mapped to iw",
+      "file": "src/java/Locale.ts",
+      "from": "lower === \"he\" ? \"iw\"",
+      "to": "lower === \"he\" ? \"he\""
+    },
+    {
+      "name": "Locale: the language's Latin-1 capitals lowercased too",
+      "file": "src/java/Locale.ts",
+      "from": "if (!upper && c >= 0x41 && c <= 0x5a)",
+      "to": "if (!upper && ((c >= 0x41 && c <= 0x5a) || (c >= 0xc0 && c <= 0xde)))"
+    },
+    {
+      "name": "Locale: the country not uppercased",
+      "file": "src/java/Locale.ts",
+      "from": "    this.country = asciiCase(country, true);\n",
+      "to": "    this.country = country;\n"
+    },
+    {
+      "name": "Locale.toString: the underscore without a country",
+      "file": "src/java/Locale.ts",
+      "from": "return this.country.length !== 0 ? this.language + \"_\" + this.country : this.language;",
+      "to": "return this.language + \"_\" + this.country;"
+    },
+    {
+      "name": "Locale.equals: the language only",
+      "file": "src/java/Locale.ts",
+      "from": "o.language === this.language && o.country === this.country",
+      "to": "o.language === this.language"
+    },
+    {
+      "name": "DateFormatSymbols, en_US: the empty thirteenth month dropped",
+      "file": "src/java/Locale.ts",
+      "from": "\"October\", \"November\", \"December\", \"\"],",
+      "to": "\"October\", \"November\", \"December\"],"
+    },
+    {
+      "name": "Locale: the language not lowercased",
+      "file": "src/java/Locale.ts",
+      "from": "    const lower = asciiCase(language, false);\n",
+      "to": "    const lower = language;\n"
     }
   ],
-  "equivalent": []
+  "equivalent": [
+    {
+      "name": "Locale: a null language accepted (the explicit NullPointerException check removed)",
+      "reason": "Without the check, a null language reaches asciiCase, whose first read of s.length on null is a JavaScript TypeError, which runtime.asJava turns into java.lang.NullPointerException with no message: the same exception the check throws, before anything else happens. Planted and run (test/jdk-shim.test.ts, the locale case with a null language): nothing fails."
+    }
+  ]
 }

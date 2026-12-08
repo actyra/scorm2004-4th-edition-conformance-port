@@ -270,6 +270,33 @@ export function javaEqualsIgnoreCase(s: string | null, t: string | null): boolea
 }
 
 /**
+ * String.CASE_INSENSITIVE_ORDER.compare(s1, s2), Java 8's CaseInsensitiveComparator: unit by unit, two
+ * units that differ are compared after Character.toUpperCase and then Character.toLowerCase of those upper
+ * cases, and the first pair still different decides (their difference); otherwise the lengths do. A null
+ * string is a NullPointerException. Evidence: jdk-oracle case "caseInsensitive".
+ */
+export function javaCaseInsensitiveCompare(s1: string | null, s2: string | null): number {
+  if (s1 === null || s2 === null) throwJava("NullPointerException");
+  const n1 = s1.length;
+  const n2 = s2.length;
+  const min = Math.min(n1, n2);
+  for (let i = 0; i < min; i++) {
+    let c1 = s1.charCodeAt(i);
+    let c2 = s2.charCodeAt(i);
+    if (c1 !== c2) {
+      c1 = javaCharToUpperCase(c1);
+      c2 = javaCharToUpperCase(c2);
+      if (c1 !== c2) {
+        c1 = javaCharToLowerCase(c1);
+        c2 = javaCharToLowerCase(c2);
+        if (c1 !== c2) return c1 - c2;
+      }
+    }
+  }
+  return n1 - n2;
+}
+
+/**
  * s.regionMatches(ignoreCase, toffset, other, ooffset, len), as Java 8's String has it: false when either
  * offset is negative or either region runs past its string (the bounds compared as longs, so no int
  * overflow); a negative len compares nothing and is true once the offsets pass; units compared as
