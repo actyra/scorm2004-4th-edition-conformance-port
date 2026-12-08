@@ -42,6 +42,12 @@ export interface Step {
   index?: number;
   /** A test double by name (oracle/call-oracle.js header, DOUBLES; test/lib/doubles.ts). */
   double?: string;
+  /** The jsobject double's answers: [method, args, value], args and value strings or null. */
+  answers?: [string, (string | null)[], string | null][];
+  /** The jsobject double's answer for a call its answers do not list. */
+  otherwise?: string | null;
+  /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
+  calls?: string;
   field?: string;
   canon?: "commaParts";
   method?: string;
