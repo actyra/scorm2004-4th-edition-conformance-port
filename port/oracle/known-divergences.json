@@ -1403,5 +1403,35 @@
     "fn": "toLowerCase",
     "s": "ͅΣ𐐀Σ",
     "reason": "Final sigma next to a supplementary character: JDK 8u's word BreakIterator restarts mid-surrogate-pair in isBoundary(i) = following(i - 1) == i (casing.ts isFinalCased)."
+  },
+  {
+    "fn": "logBits",
+    "s": "9855.0",
+    "reason": "Math.log differs from Java 8 by one ulp: V8's log and HotSpot's intrinsic round this argument differently (math.ts). FormatUtils' digit count is unaffected (digitCountRuns cases)."
+  },
+  {
+    "fn": "logBits",
+    "s": "9986.0",
+    "reason": "Math.log differs from Java 8 by one ulp: V8's log and HotSpot's intrinsic round this argument differently (math.ts). FormatUtils' digit count is unaffected (digitCountRuns cases)."
+  },
+  {
+    "fn": "logBits",
+    "s": "10014.0",
+    "reason": "Math.log differs from Java 8 by one ulp: V8's log and HotSpot's intrinsic round this argument differently (math.ts). FormatUtils' digit count is unaffected (digitCountRuns cases)."
+  },
+  {
+    "fn": "logBits",
+    "s": "10040.0",
+    "reason": "Math.log differs from Java 8 by one ulp: V8's log and HotSpot's intrinsic round this argument differently (math.ts). FormatUtils' digit count is unaffected (digitCountRuns cases)."
+  },
+  {
+    "fn": "logBits",
+    "s": "10084.0",
+    "reason": "Math.log differs from Java 8 by one ulp: V8's log and HotSpot's intrinsic round this argument differently (math.ts). FormatUtils' digit count is unaffected (digitCountRuns cases)."
+  },
+  {
+    "fn": "logBits",
+    "s": "10233.0",
+    "reason": "Math.log differs from Java 8 by one ulp: V8's log and HotSpot's intrinsic round this argument differently (math.ts). FormatUtils' digit count is unaffected (digitCountRuns cases)."
   }
 ]

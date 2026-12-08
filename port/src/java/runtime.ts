@@ -38,11 +38,13 @@ export function getJavaProfile(): JavaProfile {
 const HIERARCHY: Record<string, string> = {
   Exception: "Throwable",
   Error: "Throwable",
-  InternalError: "Error",
+  VirtualMachineError: "Error",
+  InternalError: "VirtualMachineError",
   RuntimeException: "Exception",
   IllegalArgumentException: "RuntimeException",
   NumberFormatException: "IllegalArgumentException",
   IllegalStateException: "RuntimeException",
+  UnsupportedOperationException: "RuntimeException",
   IndexOutOfBoundsException: "RuntimeException",
   ArrayIndexOutOfBoundsException: "IndexOutOfBoundsException",
   StringIndexOutOfBoundsException: "IndexOutOfBoundsException",
@@ -61,6 +63,14 @@ const HIERARCHY: Record<string, string> = {
   UnsupportedEncodingException: "IOException",
 };
 
+/** The simple name of an exception class's superclass, following the table above; null for Throwable. */
+export function javaSuperclassName(cls: string): string | null {
+  if (cls === "Throwable") return null;
+  const parent = HIERARCHY[cls];
+  if (parent === undefined) throw new Error(`javaSuperclassName: ${cls} is not a modeled exception class`);
+  return parent;
+}
+
 /** Package of each class above, for Throwable.toString(). */
 const PACKAGE: Record<string, string> = {
   NoSuchElementException: "java.util",
@@ -75,13 +85,16 @@ const PACKAGE: Record<string, string> = {
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */
 export class JavaException extends Error {
   readonly javaClass: string;
-  /** Throwable.getMessage(): null when the exception was created without a message. */
+  /**
+   * Throwable.getMessage(): null when the exception was created without a message. An empty message stays
+   * empty, as in Java ("java.lang.X: " from toString(); jdk-oracle case "throwable").
+   */
   readonly javaMessage: string | null;
   constructor(javaClass: string, message: string | null = null) {
     super(message === null || message === "" ? javaClass : `${javaClass}: ${message}`);
     this.name = "JavaException";
     this.javaClass = javaClass;
-    this.javaMessage = message === "" ? null : message;
+    this.javaMessage = message;
   }
   /** instanceof by Java class name, following the hierarchy above. */
   isA(cls: string): boolean {
@@ -561,6 +574,12 @@ export class JavaVector<T> {
  */
 export function javaValueOf(s: string | null): string {
   return s === null ? "null" : s;
+}
+
+/** s.concat(t): t appended; a null t is a NullPointerException (Java reads t's length first). */
+export function javaConcat(s: string, t: string | null): string {
+  if (t === null) throwJava("NullPointerException");
+  return s + t;
 }
 
 /** String.substring(begin, end) with Java bounds checking. */
