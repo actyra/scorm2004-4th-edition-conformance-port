@@ -106,3 +106,19 @@ test("planted: a library member the slice does not reach is not in the ledger (R
   const e = planted("// @port java:org.joda.time.DateTime#toDateTimeISO()Lorg/joda/time/DateTime;\n").errors;
   assert.ok(e.some((x) => x.startsWith("R1") && x.includes("has no member")));
 });
+
+test("a page's tests reach the pages it loads in frames and the applets it names", () => {
+  const l = buildLedger(); // built fresh: the rules themselves, not ledger.json
+  const tests = (id: string): string => l.units.find((u) => u.id === id)!.tests.join(",");
+  // SCORTEMain.htm, ContentPackageMain.htm and ManifestUtilityMain.htm load ../Log.htm in their log frame;
+  // the LMS test's frameset loads LMSRTE/GenericLog.htm instead.
+  assert.equal(tests("js:TestSuite/Log.htm"), "cp,sco");
+  // Log.htm names the log window's applet, reached by no package prefix, with its inner classes.
+  assert.equal(tests("java:org.adl.logging.LogManagerInterfaceApplet"), "cp,sco");
+  assert.equal(tests("java:org.adl.logging.LogManagerInterfaceApplet$PrivilegedSaveLog"), "cp,sco");
+  // ContentPackageInstructions.htm names SCORTEDriver as well as ContentPackageDriver: the Content Package
+  // test runs a package's SCOs through the SCO driver.
+  assert.equal(tests("java:org.adl.testsuite.rte.sco.SCORTEDriver"), "cp,sco");
+  // A page loaded by no test's frameset and in no test's folder stays outside every test.
+  assert.equal(tests("js:TestSuite/main.htm"), "");
+});
