@@ -113,13 +113,14 @@ test("the Xerces slice's xercesImpl.jar classes join the ledger as library units
   // W3C's, not Apache's: their license is to be checked before either is translated (step 2 needs neither).
   assert.deepEqual(xerces.filter((u) => !u.id.startsWith("java:org.apache.xerces.")).map((u) => u.id), ["java:org.w3c.dom.ls.DOMBuilderFilter", "java:org.w3c.dom.ls.DocumentLS"]);
   assert.ok(!l.units.some((u) => u.id.startsWith("java:org.jdom.")));
-  assert.equal(xerces.reduce((n, u) => n + u.members.length, 0), 4449);
+  // 4453: #93 added SecuritySupport12's four PrivilegedAction.run methods, which AccessController calls back.
+  assert.equal(xerces.reduce((n, u) => n + u.members.length, 0), 4453);
   assert.equal(xerces.flatMap((u) => u.members.filter((m) => m.kind === "field")).length, 1651);
   // Tests come from the ADL classes that call into Xerces: the content package test.
   assert.ok(xerces.every((u) => JSON.stringify(u.tests) === '["cp"]'));
   assert.equal(xerces.find((u) => u.id === "java:org.apache.xerces.impl.XMLEntityManager")!.members.find((m) => m.key === "<clinit>()V")?.kind, "static-init");
   const rows = new Map(summarize(l, measure(l)).map((r) => [r.scope, r]));
-  assert.equal(rows.get("library:" + XERCES_LIBRARY)?.total, 4449);
+  assert.equal(rows.get("library:" + XERCES_LIBRARY)?.total, 4453);
   assert.equal(rows.get("kind:java-class")?.total, 2687);
 });
 
