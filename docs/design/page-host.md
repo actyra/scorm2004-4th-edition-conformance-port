@@ -227,7 +227,30 @@ window with D6's conversions in the other direction (a Java `String` becomes a J
   `saveLogContentIE` makes of null) is cancelled, as Swing's approve does nothing without a name. ADL appends
   ".htm" itself, so Log.htm's `TestLog_<m>_<d>_<h><mm>` arrives as `TestLog_<m>_<d>_<h><mm>.htm`.
 
-**Built (#72, 2026-12-08): the disk kept in IndexedDB.** The suite's own files are not seeded yet.
+**Built (#72, 2026-12-08): the disk kept in IndexedDB.** Seeded with the suite's own files since #73.
+
+- **Seeded (#73)**: the disk starts with the files the ported applets read from the suite's home, as the
+  installer left them (web/host/jvm.ts `SEEDED`). Today these are the 6 files of `TestSuite\images` and
+  the 2 of `TestSuite\xsl` that `LogFileGenerator.copyRequiredFiles` copies into each new log folder's
+  `util` folder.
+  - Each file is fetched from the built site at the JVM's start and put under
+    `C:\ADL\SCORM_2004_4th_Ed_TS_V1.0_ST` the quiet way restore puts files.
+  - Seeded files are not kept in IndexedDB, since they are the site's, and never replace a path the JVM
+    wrote first.
+  - A file the site will not give is reported on the console and left out. The applet then finds it
+    missing, as on a damaged install: ADL's code makes the log folder without `util`.
+  - `jvm.restored` covers the seeding.
+
+  The checks:
+  - test/disk-seed.test.ts:
+    - the list is the installer's own folder listing;
+    - the seeded bytes are the installer's;
+    - ADL's `LogFileGenerator.getLogName("SCO", "sco", true)` on the seeded disk leaves the 8 files in
+      the new log folder's `util` folder, and on an unseeded disk leaves no `util` folder.
+  - web/verify/disk-store-e2e.ts:
+    - in the browser, the JVM's copy is the file the site serves;
+    - with no page open, a seeded file's disk URL is a 404;
+    - seen red with seeding removed from the built bundle.
 
 - **Written through** (web/host/jvm.ts `HostDisk`, web/host/disk-store.ts): the JVM's disk stays in memory,
   and each change is saved to IndexedDB (database `scorm2004-port-disk`, store `entries`, one record per
@@ -400,8 +423,8 @@ box cannot give: H8, open.
    imports every translated applet a page names).
 3. The host: worker, JVM, binding, conversions, JSObject, disk, environment, downloads. Done so far: the
    conversions (D6, #70), the picked one-file SCO served from the disk and run (D9, #71), and the disk kept in
-   IndexedDB (D8, #72). Left: seeding the disk with the suite's own files (D8), D9's folder control for SCOs
-   of more than one file, and D6's six browser-side cases (waiting on the IE-mode recording).
+   IndexedDB and seeded with the suite's own files (D8, #72 and #73). Left: D9's folder control for SCOs of
+   more than one file, and D6's six browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle.
 6. Content Package, then LMS, on the same host.

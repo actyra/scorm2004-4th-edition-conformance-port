@@ -7,9 +7,11 @@
  *     writes to IndexedDB finish (jvm.saved()).
  *  2. The tab is reloaded: a new JVM, made by the reloaded window, has the picked file back once restored
  *     (jvm.restored), the worker serves it from the page, and no download begins again (the downloads folder
- *     is not kept, and restoring downloads nothing).
+ *     is not kept, and restoring downloads nothing). The suite's own files are seeded: the JVM's
+ *     TestSuite\xsl\LogMessageTranslaterSummary.xsl under the suite's home is the file the site serves.
  *  3. That tab is closed, so no ADL page is open: a new tab opened on the file's disk URL gets the file from the
- *     worker, which reads IndexedDB itself. A disk URL for a file never written is a 404.
+ *     worker, which reads IndexedDB itself. A disk URL for a file never written is a 404, and so is a seeded
+ *     file's (seeded files are the site's, not kept).
  *
  *   node --experimental-strip-types --no-warnings web/verify/disk-store-e2e.ts
  */
@@ -24,6 +26,10 @@ const fixtureDir = mkdtempSync(join(tmpdir(), "scorm2004-disk-"));
 const scoFile = join(fixtureDir, SCO_NAME);
 copyFileSync(fileURLToPath(new URL("fixtures/one-file-sco.htm", import.meta.url)), scoFile);
 const DISK_URL = BASE + "disk/C/fakepath/" + encodeURIComponent(SCO_NAME);
+// A file the disk is seeded with (web/host/jvm.ts SEEDED): its site path, disk path and disk URL.
+const SEEDED_SITE = "TestSuite/xsl/LogMessageTranslaterSummary.xsl";
+const SEEDED_DISK = "C:\\ADL\\SCORM_2004_4th_Ed_TS_V1.0_ST\\TestSuite\\xsl\\LogMessageTranslaterSummary.xsl";
+const SEEDED_DISK_URL = BASE + "disk/C/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/TestSuite/xsl/LogMessageTranslaterSummary.xsl";
 
 const { origin, server } = await serveSite(servedPaths("disk-store-e2e"));
 const chrome = await Chrome.launch("disk-store-e2e");
@@ -103,6 +109,9 @@ const sco = await (async (): Promise<boolean> => {
   if (restored !== true) problems.push(`${label}: after the reload, the JVM's disk has the picked file: ${String(restored)}, not true`);
   const served = (await tab.evaluate(`fetch(${JSON.stringify(DISK_URL)}).then(async (r) => r.status + " " + (await r.text()).includes("One-file test SCO"))`)) as string;
   if (served !== "200 true") problems.push(`${label}: after the reload, the disk URL answered ${served}, not "200 true"`);
+  // The suite's own files are seeded from the site (D8): the JVM's copy is the file the site serves.
+  const seededSame = (await tab.evaluate(`fetch(${JSON.stringify(BASE + SEEDED_SITE)}).then(async (r) => { const site = new Uint8Array(await r.arrayBuffer()); const disk = top.__scorm2004Jvm.readFile(${JSON.stringify(SEEDED_DISK)}); return r.ok && disk !== null && disk.length === site.length && disk.every((b, i) => b === site[i]); })`)) as boolean;
+  if (!seededSame) problems.push(`${label}: the JVM's ${SEEDED_DISK} is not the site's ${SEEDED_SITE}`);
   const handedOver = (await tab.evaluate(`top.__scorm2004Jvm.readFile("C:\\\\Downloads\\\\handed-over.htm") === null`)) as boolean;
   if (!handedOver) problems.push(`${label}: the downloads folder's file came back after the reload`);
   await new Promise((r) => setTimeout(r, 1000));
@@ -125,6 +134,8 @@ if (sco) {
   }
   const missing = (await tab.evaluate(`fetch(${JSON.stringify(BASE + "disk/C/fakepath/never-written.htm")}).then((r) => r.status)`)) as number;
   if (missing !== 404) problems.push(`${label}: a disk URL never written answered ${missing}, not 404`);
+  const seededKept = (await tab.evaluate(`fetch(${JSON.stringify(SEEDED_DISK_URL)}).then((r) => r.status)`)) as number;
+  if (seededKept !== 404) problems.push(`${label}: a seeded file's disk URL answered ${seededKept} with no page open, not 404 (seeded files are not kept)`);
   await tab.close();
 }
 
