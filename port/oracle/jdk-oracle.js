@@ -101,6 +101,100 @@ function fsOps(ops) {
   return out;
 }
 
+/** A string as case charIo records it: as it is up to 64 chars, else { len, head, tail } (16 chars each end). */
+function shownText(s) {
+  if (s === null) return null;
+  var t = String(s);
+  return t.length <= 64 ? t : { len: t.length, head: t.substring(0, 16), tail: t.substring(t.length - 16) };
+}
+
+/** Unsigned bytes as case charIo records them: the list up to 64, else { len, head, tail } (16 each end). */
+function shownBytes(b) {
+  return b.length <= 64 ? b : { len: b.length, head: b.slice(0, 16), tail: b.slice(b.length - 16) };
+}
+
+/**
+ * Case charIo: ops on a fresh temporary folder T, written "${T}" as in fsOps, over objects named by id (see
+ * oracle/jdk-cases.ts CharIoOp). The default charset must be UTF-8, as the port assumes (src/java/chario.ts).
+ * Each op records { ret } or { thr }. T is deleted after; objects left open are closed first.
+ */
+function charIo(ops) {
+  var cs = String(Java.type("java.nio.charset.Charset").defaultCharset().name());
+  if (cs !== "UTF-8") throw new Error("charIo: the default charset is " + cs + ", not UTF-8");
+  var tmp = String(Files.createTempDirectory("port-chario").toFile().getCanonicalPath());
+  var abs = function (s) { return s === null ? null : str(s.split("${T}").join(tmp)); };
+  var rel = function (s) { return s === null ? null : String(s).split(tmp).join("${T}"); };
+  var FileWriter = Java.type("java.io.FileWriter")["(java.io.File)"];
+  var FileReader = Java.type("java.io.FileReader")["(java.io.File)"];
+  var BufferedWriter = Java.type("java.io.BufferedWriter")["(java.io.Writer)"];
+  var BufferedReader = Java.type("java.io.BufferedReader")["(java.io.Reader)"];
+  var FOS = Java.type("java.io.FileOutputStream")["(java.io.File)"];
+  var objs = {};
+  var obj = function (id) { return id === null ? null : objs[id]; };
+  // File(String) named: new File(null) would not choose between File(String) and File(URI).
+  var NewFile = Java.type("java.io.File")["(java.lang.String)"];
+  var file = function (p) { return new NewFile(abs(p)); };
+  var out = ops.map(function (op) {
+    try {
+      switch (op[0]) {
+        case "fw": objs[op[1]] = new FileWriter(file(op[2])); return { ret: "made" };
+        case "bw": objs[op[1]] = new BufferedWriter(obj(op[2])); return { ret: "made" };
+        case "fr": objs[op[1]] = new FileReader(file(op[2])); return { ret: "made" };
+        case "br": objs[op[1]] = new BufferedReader(obj(op[2])); return { ret: "made" };
+        case "write": {
+          var text = null;
+          if (op[2] !== null) { var parts = []; for (var k = 0; k < op[3]; k++) parts.push(op[2]); text = str(parts.join("")); }
+          objs[op[1]]["write(java.lang.String)"](text);
+          return { ret: "written" };
+        }
+        case "newLine": objs[op[1]].newLine(); return { ret: "written" };
+        case "close": objs[op[1]].close(); return { ret: "closed" };
+        case "ready": return { ret: objs[op[1]].ready() };
+        case "readLine": return { ret: shownText(objs[op[1]].readLine()) };
+        case "bytes": {
+          var raw = Files.readAllBytes(Paths.get(abs(op[1])));
+          var b = [];
+          for (var i = 0; i < raw.length; i++) b.push(raw[i] & 0xff);
+          return { ret: shownBytes(b) };
+        }
+        case "put": {
+          var all = [];
+          op[2].forEach(function (seg) { for (var n = 0; n < seg[1]; n++) seg[0].forEach(function (x) { all.push(x > 127 ? x - 256 : x); }); });
+          var w = new FOS(file(op[1]));
+          w["write(byte[])"](Java.to(all, "byte[]"));
+          w.close();
+          return { ret: "put" };
+        }
+        case "str": return { ret: rel(file(op[1]).toString()) };
+        default: throw new Error("bad charIo op " + op[0]);
+      }
+    } catch (e) {
+      if (!(e instanceof Throwable)) throw e;
+      return { thr: rel(e.toString()) };
+    }
+  });
+  Object.keys(objs).forEach(function (id) { try { objs[id].close(); } catch (e) { if (!(e instanceof Throwable)) throw e; } });
+  Files.walk(Paths.get(tmp)).sorted(java.util.Comparator.reverseOrder()).forEach(function (q) { Files.delete(q); });
+  return out;
+}
+
+/**
+ * Case utf8Decode: each byte sequence read to its end by an InputStreamReader in the default charset (UTF-8),
+ * as FileReader reads; the chars as 4-digit hex UTF-16 units joined by spaces.
+ */
+function utf8Decode(seqs) {
+  var cs = String(Java.type("java.nio.charset.Charset").defaultCharset().name());
+  if (cs !== "UTF-8") throw new Error("utf8Decode: the default charset is " + cs + ", not UTF-8");
+  var ISR = Java.type("java.io.InputStreamReader")["(java.io.InputStream)"];
+  return seqs.map(function (seq) {
+    var r = new ISR(new ByteArrayInputStream(Java.to(seq.map(function (x) { return x > 127 ? x - 256 : x; }), "byte[]")));
+    var units = [];
+    for (var c = r.read(); c !== -1; c = r.read()) units.push(("000" + c.toString(16)).slice(-4));
+    r.close();
+    return units.join(" ");
+  });
+}
+
 /**
  * Case logging: java.util.logging and the Properties / System property calls LogConfig makes, as ops in order on
  * a fresh temporary folder T, written "${T}" as in fsOps. Before the ops: LogManager.reset() and System.err
@@ -630,6 +724,8 @@ function run(c) {
       return [fp.getParent() === null ? null : String(fp.getParent()), pf === null ? null : String(pf.getPath()), pf === null || pf.getParent() === null ? null : String(pf.getParent())];
     }
     case "fsOps": return fsOps(c.ops);
+    case "charIo": return charIo(c.ops);
+    case "utf8Decode": return utf8Decode(c.seqs);
     case "logging": return loggingOps(c.ops);
     case "format": {
       // new SimpleDateFormat reads the clock (Calendar.getInstance): pinned, so nothing reads it unpinned.
@@ -971,6 +1067,7 @@ function run(c) {
             case "clear": v.clear(); r = null; break;
             case "copy": v = new Vector(v); r = v.size(); break;
             case "copyNull": v = new (Java.type("java.util.Vector")["(java.util.Collection)"])(null); r = v.size(); break;
+            case "newCap": v = new (Java.type("java.util.Vector")["(int)"])(op[1]); r = v.size(); break;
             case "size": r = v.size(); break;
             default: throw new Error("bad vector op " + op[0]);
           }

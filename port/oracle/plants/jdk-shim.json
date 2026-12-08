@@ -2339,6 +2339,270 @@
       "file": "src/java/calendar.ts",
       "from": "    if (field !== JavaCalendar.SECOND) throw new Error(",
       "to": "    if (field !== JavaCalendar.SECOND && field !== 12) throw new Error("
+    },
+    {
+      "name": "shim FileWriter: the byte buffer one byte short",
+      "file": "src/java/chario.ts",
+      "from": "const BYTE_BUFFER = 8192;",
+      "to": "const BYTE_BUFFER = 8191;"
+    },
+    {
+      "name": "shim FileWriter: the buffer written when exactly full",
+      "file": "src/java/chario.ts",
+      "from": "if (this.bytes.length + group.length > BYTE_BUFFER) this.writeBytes();",
+      "to": "if (this.bytes.length + group.length >= BYTE_BUFFER) this.writeBytes();"
+    },
+    {
+      "name": "shim FileWriter: a character split across chunks",
+      "file": "src/java/chario.ts",
+      "from": "if (this.bytes.length + group.length > BYTE_BUFFER) this.writeBytes();",
+      "to": "if (this.bytes.length >= BYTE_BUFFER) this.writeBytes();"
+    },
+    {
+      "name": "shim FileWriter: bytes reach the file at once",
+      "file": "src/java/chario.ts",
+      "from": "    for (const b of group) this.bytes.push(b);",
+      "to": "    for (const b of group) this.bytes.push(b);\n    this.writeBytes();"
+    },
+    {
+      "name": "shim FileWriter: a high surrogate ending a write not held",
+      "file": "src/java/chario.ts",
+      "from": "        if (i + 1 === text.length) {\n          this.held = c;",
+      "to": "        if (i + 1 === text.length) {\n          this.put([REPLACEMENT_BYTE]);"
+    },
+    {
+      "name": "shim FileWriter: the held surrogate dropped",
+      "file": "src/java/chario.ts",
+      "from": "      text = String.fromCharCode(this.held) + text;",
+      "to": "      text = text + \"\";"
+    },
+    {
+      "name": "shim FileWriter: a pair's code point off by 0x10000",
+      "file": "src/java/chario.ts",
+      "from": "0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00)",
+      "to": "((c - 0xd800) << 10) + (d - 0xdc00)"
+    },
+    {
+      "name": "shim FileWriter: a high surrogate before a non-low takes it too",
+      "file": "src/java/chario.ts",
+      "from": "        this.put([REPLACEMENT_BYTE]);\n        i += 1;\n        continue;",
+      "to": "        this.put([REPLACEMENT_BYTE]);\n        i += 2;\n        continue;"
+    },
+    {
+      "name": "shim FileWriter: a lone low surrogate encoded",
+      "file": "src/java/chario.ts",
+      "from": "this.put(isLow(c) ? [REPLACEMENT_BYTE] : utf8(c));",
+      "to": "this.put(utf8(c));"
+    },
+    {
+      "name": "shim FileWriter: close drops a held surrogate",
+      "file": "src/java/chario.ts",
+      "from": "      this.held = null;\n      this.put([REPLACEMENT_BYTE]);",
+      "to": "      this.held = null;"
+    },
+    {
+      "name": "shim FileWriter: close does not write the buffer",
+      "file": "src/java/chario.ts",
+      "from": "    this.writeBytes();\n    this.out.close();",
+      "to": "    this.out.close();"
+    },
+    {
+      "name": "shim FileWriter: writes after close allowed",
+      "file": "src/java/chario.ts",
+      "from": "    if (!this.isOpen) throwJava(\"IOException\", \"Stream closed\");",
+      "to": ""
+    },
+    {
+      "name": "shim utf8: three bytes from U+1000",
+      "file": "src/java/chario.ts",
+      "from": "  if (cp < 0x10000) return [0xe0",
+      "to": "  if (cp < 0x1000) return [0xe0"
+    },
+    {
+      "name": "shim utf8: U+0800 in two bytes",
+      "file": "src/java/chario.ts",
+      "from": "  if (cp < 0x800) return",
+      "to": "  if (cp <= 0x800) return"
+    },
+    {
+      "name": "shim BufferedWriter: the char buffer one char short",
+      "file": "src/java/chario.ts",
+      "from": "const CHAR_BUFFER = 8192;",
+      "to": "const CHAR_BUFFER = 8191;"
+    },
+    {
+      "name": "shim BufferedWriter: a null writer accepted",
+      "file": "src/java/chario.ts",
+      "from": "    if (out === null) throwJava(\"NullPointerException\");\n    return new JavaBufferedWriter(out);",
+      "to": "    return new JavaBufferedWriter(out as JavaFileWriter);"
+    },
+    {
+      "name": "shim BufferedWriter: the open check before the null check",
+      "file": "src/java/chario.ts",
+      "from": "    const len = deref(s).length;\n    this.ensureOpen();",
+      "to": "    this.ensureOpen();\n    const len = deref(s).length;"
+    },
+    {
+      "name": "shim BufferedWriter: writes after close allowed",
+      "file": "src/java/chario.ts",
+      "from": "    if (this.out === null) throwJava(\"IOException\", \"Stream closed\");\n    return this.out;",
+      "to": "    return this.out!;"
+    },
+    {
+      "name": "shim BufferedWriter: newLine writes \\n",
+      "file": "src/java/chario.ts",
+      "from": "    this.write$S(this.lineSeparator);",
+      "to": "    this.write$S(\"\\n\");"
+    },
+    {
+      "name": "shim BufferedWriter: the chars dropped when passing them on fails",
+      "file": "src/java/chario.ts",
+      "from": "    out.writeChars(this.chars);\n    this.chars = \"\";",
+      "to": "    const pending = this.chars;\n    this.chars = \"\";\n    out.writeChars(pending);"
+    },
+    {
+      "name": "shim BufferedWriter: close does not pass the buffer on",
+      "file": "src/java/chario.ts",
+      "from": "    try {\n      this.flushBuffer();\n    } finally {",
+      "to": "    try {\n      // nothing\n    } finally {"
+    },
+    {
+      "name": "shim BufferedWriter: close leaves the FileWriter open",
+      "file": "src/java/chario.ts",
+      "from": "      this.chars = \"\";\n      w.close();",
+      "to": "      this.chars = \"\";"
+    },
+    {
+      "name": "shim BufferedWriter: close leaves it open",
+      "file": "src/java/chario.ts",
+      "from": "    } finally {\n      this.out = null;",
+      "to": "    } finally {"
+    },
+    {
+      "name": "shim FileReader: the WHATWG decoder",
+      "file": "src/java/chario.ts",
+      "from": "return new JavaFileReader(input, javaUtf8Decode(bytes));",
+      "to": "return new JavaFileReader(input, new TextDecoder().decode(Uint8Array.from(bytes)));"
+    },
+    {
+      "name": "shim utf8 decode: 0x80 read as a character",
+      "file": "src/java/chario.ts",
+      "from": "    if (b1 < 0x80) {",
+      "to": "    if (b1 <= 0x80) {"
+    },
+    {
+      "name": "shim utf8 decode: C0 and C1 read as 2-byte leads",
+      "file": "src/java/chario.ts",
+      "from": "b1 >= 0xc2 && b1 <= 0xdf",
+      "to": "b1 >= 0xc0 && b1 <= 0xdf"
+    },
+    {
+      "name": "shim utf8 decode: a 2-byte lead takes a non-continuation",
+      "file": "src/java/chario.ts",
+      "from": "      } else if (!cont(at(sp + 1))) {\n        out += REPLACEMENT_CHAR;\n        sp += 1;",
+      "to": "      } else if (!cont(at(sp + 1))) {\n        out += REPLACEMENT_CHAR;\n        sp += 2;"
+    },
+    {
+      "name": "shim utf8 decode: E0 overlongs accepted",
+      "file": "src/java/chario.ts",
+      "from": "(b1 === 0xe0 && (b2 & 0xe0) === 0x80) || !cont(b2)",
+      "to": "!cont(b2)"
+    },
+    {
+      "name": "shim utf8 decode: a truncated 3-byte sequence with a bad second byte taken whole",
+      "file": "src/java/chario.ts",
+      "from": "        if (left > 1 && bad2(at(sp + 1))) {",
+      "to": "        if (false) {"
+    },
+    {
+      "name": "shim utf8 decode: a 3-byte bad third byte taken with the sequence",
+      "file": "src/java/chario.ts",
+      "from": "        sp += bad2(b2) ? 1 : 2;",
+      "to": "        sp += bad2(b2) ? 1 : 3;"
+    },
+    {
+      "name": "shim utf8 decode: encoded surrogates accepted",
+      "file": "src/java/chario.ts",
+      "from": "out += c >= 0xd800 && c <= 0xdfff ? REPLACEMENT_CHAR : String.fromCharCode(c);",
+      "to": "out += String.fromCharCode(c);"
+    },
+    {
+      "name": "shim utf8 decode: F0 second byte range from 0x80",
+      "file": "src/java/chario.ts",
+      "from": "(b1 === 0xf0 && (b2 < 0x90 || b2 > 0xbf))",
+      "to": "(b1 === 0xf0 && (b2 < 0x80 || b2 > 0xbf))"
+    },
+    {
+      "name": "shim utf8 decode: F4 past U+10FFFF not refused at the second byte",
+      "file": "src/java/chario.ts",
+      "from": " || (b1 === 0xf4 && (b2 & 0xf0) !== 0x80)",
+      "to": ""
+    },
+    {
+      "name": "shim utf8 decode: a truncated F5 lead not refused alone",
+      "file": "src/java/chario.ts",
+      "from": "        if (b1 > 0xf4 || (left > 1 && bad2(at(sp + 1)))) {",
+      "to": "        if (left > 1 && bad2(at(sp + 1))) {"
+    },
+    {
+      "name": "shim utf8 decode: a truncated 4-byte bad third byte not seen",
+      "file": "src/java/chario.ts",
+      "from": "        } else if (left > 2 && !cont(at(sp + 2))) {",
+      "to": "        } else if (false) {"
+    },
+    {
+      "name": "shim utf8 decode: a 4-byte bad third byte taken with the fourth",
+      "file": "src/java/chario.ts",
+      "from": "!cont(b3) ? 2 : 3;",
+      "to": "!cont(b3) ? 3 : 3;"
+    },
+    {
+      "name": "shim utf8 decode: a bad lead takes the next byte",
+      "file": "src/java/chario.ts",
+      "from": "      out += REPLACEMENT_CHAR;\n      sp += 1;\n    }\n  }\n  return out;",
+      "to": "      out += REPLACEMENT_CHAR;\n      sp += 2;\n    }\n  }\n  return out;"
+    },
+    {
+      "name": "shim BufferedReader: ready after close",
+      "file": "src/java/process.ts",
+      "from": "  ready(): boolean {\n    this.ensureOpen();",
+      "to": "  ready(): boolean {"
+    },
+    {
+      "name": "shim BufferedReader: ready at the end",
+      "file": "src/java/process.ts",
+      "from": "    return this.pos < this.text.length;",
+      "to": "    return this.pos <= this.text.length;"
+    },
+    {
+      "name": "shim BufferedReader: readLine after close",
+      "file": "src/java/process.ts",
+      "from": "    this.ensureOpen();\n    if (this.pos >= this.text.length) return null;",
+      "to": "    if (this.pos >= this.text.length) return null;"
+    },
+    {
+      "name": "shim BufferedReader: close leaves it open",
+      "file": "src/java/process.ts",
+      "from": "    this.reader = null;\n    r.close?.();",
+      "to": "    r.close?.();"
+    },
+    {
+      "name": "shim File.toString: the name, not the path",
+      "file": "src/java/io.ts",
+      "from": "  toString(): string {\n    return this.getPath();",
+      "to": "  toString(): string {\n    return this.getName();"
+    },
+    {
+      "name": "shim Vector(int): -1 accepted",
+      "file": "src/java/runtime.ts",
+      "from": "    if (initialCapacity < 0) throwJava(",
+      "to": "    if (initialCapacity < -1) throwJava("
+    },
+    {
+      "name": "shim Vector(int): the message's case",
+      "file": "src/java/runtime.ts",
+      "from": "\"Illegal Capacity: \" + initialCapacity",
+      "to": "\"Illegal capacity: \" + initialCapacity"
     }
   ],
   "equivalent": [
@@ -2409,6 +2673,10 @@
     {
       "name": "shim Logger: OFF passes a record at OFF",
       "reason": "No record at Level.OFF reaches Logger.log: the port's Logger makes records only in severe ... finest and entering/exiting, the methods ADL calls, and ADL passes no level of its own (searched decompiled/cfr: no Level.OFF, no log, logp or logrb call). Every record is below OFF's value, so a logger at OFF already refuses it by the level comparison. Planted and run (jdk-oracle case logging: a logger at OFF given SEVERE): missed."
+    },
+    {
+      "name": "shim BufferedReader: a null reader accepted",
+      "reason": "Removing the explicit check leaves the constructor reading reader.text from the null at once, a TypeError the port takes as NullPointerException (asJava, src/java/runtime.ts), with no message, as the check throws; nothing happens between the two. Planted and seen to pass (2026-12-07)."
     }
   ]
 }

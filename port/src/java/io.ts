@@ -44,6 +44,11 @@ export class JavaFile {
     return this.path;
   }
 
+  /** toString(): getPath(), as Java's File.toString() is. */
+  toString(): string {
+    return this.getPath();
+  }
+
   /** File(String, int): a path already normalized, with its prefix length; nothing is normalized again. */
   private static ofNormalized(path: string, prefixLength: number): JavaFile {
     const f = Object.create(JavaFile.prototype) as { path: string; prefixLength: number };
