@@ -2603,6 +2603,54 @@
       "file": "src/java/runtime.ts",
       "from": "\"Illegal Capacity: \" + initialCapacity",
       "to": "\"Illegal capacity: \" + initialCapacity"
+    },
+    {
+      "name": "shim File.getAbsolutePath: a UNC path resolved as relative",
+      "file": "src/java/io.ts",
+      "from": "if (pl === 2 && path.charAt(0) === \"\\\\\") return path;",
+      "to": "if (pl === 2 && path.charAt(0) === \"/\") return path;"
+    },
+    {
+      "name": "shim File.getAbsolutePath: a drive-absolute path resolved",
+      "file": "src/java/io.ts",
+      "from": "if (pl === 3) return path;",
+      "to": "if (pl === 4) return path;"
+    },
+    {
+      "name": "shim File.getAbsolutePath: the empty path slashified",
+      "file": "src/java/io.ts",
+      "from": "(p !== \"\" && p.charAt(0) !== \"\\\\\" ? \"\\\\\" + p : p)",
+      "to": "(p.charAt(0) !== \"\\\\\" ? \"\\\\\" + p : p)"
+    },
+    {
+      "name": "shim File.getAbsolutePath: user.dir not normalized",
+      "file": "src/java/io.ts",
+      "from": "const up = JavaFile.normalize(userDir);",
+      "to": "const up = userDir;"
+    },
+    {
+      "name": "shim File.getAbsolutePath: a drive-relative path without the drive",
+      "file": "src/java/io.ts",
+      "from": "if (pl === 1) return ud !== null ? ud + path : up + path;",
+      "to": "if (pl === 1) return up + path;"
+    },
+    {
+      "name": "shim File.getAbsolutePath: the user path's drive taken from a prefix of 2",
+      "file": "src/java/io.ts",
+      "from": "const ud = JavaFile.prefixLengthOf(up) === 3 ? up.substring(0, 2) : null;",
+      "to": "const ud = JavaFile.prefixLengthOf(up) >= 2 ? up.substring(0, 2) : null;"
+    },
+    {
+      "name": "shim File.getAbsolutePath: the directory-relative rest cut one late",
+      "file": "src/java/io.ts",
+      "from": "return up + slashify(path.substring(2));",
+      "to": "return up + slashify(path.substring(3));"
+    },
+    {
+      "name": "shim FileWriter.write(String): null written as empty",
+      "file": "src/java/chario.ts",
+      "from": "const text = deref(s);",
+      "to": "const text = s ?? \"\";"
     }
   ],
   "equivalent": [

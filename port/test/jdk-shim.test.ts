@@ -340,7 +340,7 @@ function charIoCase(ops: CharIoOp[]): Result[] {
           case "br": objs.set(id, new JavaBufferedReader(obj(op[2]) as JavaFileReader | null)); return { ret: "made" };
           case "write": {
             const text = op[2] === null ? null : (op[2] as string).repeat(op[3] as number);
-            (obj(id) as JavaBufferedWriter).write$S(text);
+            (obj(id) as JavaBufferedWriter | JavaFileWriter).write$S(text);
             return { ret: "written" };
           }
           case "newLine": (obj(id) as JavaBufferedWriter).newLine(); return { ret: "written" };
@@ -491,6 +491,15 @@ function run(c: JdkCase): unknown {
     case "round": return javaRound(fromBits(c.x)).toString();
     case "vector": return vectorOps(c.ops);
     case "fileName": return new JavaFile(c.path).getName();
+    case "fileAbsolute": {
+      const before = JavaSystem.getProperty("user.dir");
+      setSystemProperty("user.dir", c.userDir);
+      try {
+        return new JavaFile(c.path).getAbsolutePath();
+      } finally {
+        setSystemProperty("user.dir", before);
+      }
+    }
     case "filePath": return new JavaFile(c.path).getPath();
     case "osw": {
       const sink = new ByteSink();

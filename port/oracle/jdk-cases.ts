@@ -153,6 +153,8 @@ export type JdkCase =
   | { fn: "utf8Decode"; seqs: number[][] }
   | { fn: "execMissing"; command: string }
   | { fn: "fileName"; path: string | null }
+  /** new File(path).getAbsolutePath() with System property user.dir set to userDir for the call. */
+  | { fn: "fileAbsolute"; userDir: string; path: string }
   | { fn: "filePath"; path: string | null }
   | { fn: "lmsLinkName"; p: string; path: string }
   | { fn: "osw"; ops: (string | number | null)[][] }
@@ -721,6 +723,44 @@ function* cases(): Generator<JdkCase> {
   }
   yield* calendarSecondCases();
   yield* charIoCases();
+  yield* logAppletCases();
+}
+
+/**
+ * Added for phase2/log-applet-shims, after every earlier case: the JDK members LogManagerInterfaceApplet's
+ * PrivilegedSaveLog runs on a file (java.io.File.getAbsolutePath, FileWriter.write(String) and close()).
+ * getAbsolutePath under several user.dir values: drive-absolute, UNC, relative, drive-relative and
+ * directory-relative paths on the user path's own drive, with "/" and doubled separators normalized. A
+ * directory-relative path on another drive (and any with a UNC user path) is left out: Java asks Windows for
+ * that drive's working folder, which the port refuses (src/java/io.ts). Then FileWriter written directly,
+ * with no BufferedWriter, as the save does: the byte buffer's edges, surrogates held across writes and at
+ * close, the closed writer, and write(null), which the save reaches when the page never gave the log's
+ * content (the file is made, empty, and left open).
+ */
+function* logAppletCases(): Generator<JdkCase> {
+  const anyDrive = ["", "a", "a\\b", "a/b/", "a\\\\b", ".", "..", "\\a", "/a", "\\", "C:\\a", "C:/a", "c:\\a", "\\\\server\\share\\f", "//server/share/f", "TestLog_12_8_1059"];
+  const onC = ["C:", "C:a", "C:a\\b", "C:..", "C:/a"];
+  for (const userDir of ["C:\\ADL\\SCORM_2004_4th_Ed_TS_V1.0_ST", "C:\\", "C:\\x\\", "C:/a//b/", "C:"]) {
+    for (const path of [...anyDrive, ...(userDir === "C:" ? [] : onC)]) yield { fn: "fileAbsolute", userDir, path };
+  }
+  for (const userDir of ["c:\\low", "\\\\server\\share\\dir", "\\\\server\\share\\"]) {
+    for (const path of [...anyDrive, ...(userDir === "c:\\low" ? ["c:", "c:a"] : [])]) yield { fn: "fileAbsolute", userDir, path };
+  }
+  const T = "${T}";
+  const f = T + "\\log.htm";
+  // Written and closed; nothing reaches the file before close; "" still checks the stream; the closed writer;
+  // write(null) is a NullPointerException even then.
+  yield { fn: "charIo", ops: [["fw", "w", f], ["write", "w", "hello", 1], ["bytes", f], ["write", "w", "", 1], ["close", "w"], ["bytes", f], ["close", "w"], ["write", "w", "z", 1], ["write", "w", "", 1], ["write", "w", null, 1], ["bytes", f]] };
+  // The save with no content: the file is made empty, write(null) throws, nothing closes it.
+  yield { fn: "charIo", ops: [["put", f, [[[97, 98], 1]]], ["fw", "w", f], ["write", "w", null, 1], ["bytes", f], ["write", "w", "after", 1], ["close", "w"], ["bytes", f]] };
+  // The 8192-byte buffer: full but not written, then written when the next character does not fit; a long write.
+  yield { fn: "charIo", ops: [["fw", "w", f], ["write", "w", "a", 8192], ["bytes", f], ["write", "w", "b", 1], ["bytes", f], ["close", "w"], ["bytes", f]] };
+  for (const ch of ["\u00e9", "\u20ac", "\ud83d\ude00"]) {
+    yield { fn: "charIo", ops: [["fw", "w", f], ["write", "w", "a", 8191], ["write", "w", ch, 1], ["bytes", f], ["close", "w"], ["bytes", f]] };
+  }
+  yield { fn: "charIo", ops: [["fw", "w", f], ["write", "w", "0123456789", 2000], ["bytes", f], ["close", "w"], ["bytes", f]] };
+  // Surrogates: a pair split across two writes, a high one held at close, a high one before a non-low, lone low.
+  yield { fn: "charIo", ops: [["fw", "w", f], ["write", "w", "\ud83d", 1], ["write", "w", "\ude00", 1], ["write", "w", "\ud83d", 1], ["write", "w", "b", 1], ["write", "w", "\udc00", 1], ["write", "w", "\ud83d", 1], ["close", "w"], ["bytes", f]] };
 }
 
 /**

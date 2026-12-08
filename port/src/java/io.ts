@@ -14,6 +14,7 @@
  * that end early (EOFException) and malformed modified UTF-8 (UTFDataFormatException) included.
  */
 import { JavaException, caught, throwJava } from "./runtime.ts";
+import { System } from "./system.ts";
 
 const isSlash = (c: string): boolean => c === "\\" || c === "/";
 const isLetter = (c: string): boolean => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z");
@@ -196,6 +197,32 @@ export class JavaFile {
     const index = this.path.lastIndexOf("\\");
     if (index < this.prefixLength) return this.path.substring(this.prefixLength);
     return this.path.substring(index + 1);
+  }
+
+  /**
+   * getAbsolutePath(): Java 8's WinNTFileSystem.resolve(File), read from rt.jar 1.8.0_491. A UNC path or a
+   * drive-absolute path ("C:\\x", prefix 3) is itself. Otherwise the user path is user.dir, normalized, read
+   * at each call (Java 8 does not keep it): a relative path is the user path, "\\", the path; a
+   * drive-relative one ("\\x", prefix 1) is the user path's drive and the path (the user path itself when it
+   * has no drive, a UNC user path); a directory-relative one ("C:x", prefix 2) on the user path's drive, by
+   * a case-sensitive startsWith as in Java, is the user path, "\\", the rest. On any other drive Java asks
+   * Windows for that drive's working folder (the native getDriveDirectory), which only the machine knows,
+   * so the port refuses it. Evidence: jdk-oracle case fileAbsolute.
+   */
+  getAbsolutePath(): string {
+    const path = this.path;
+    const pl = this.prefixLength;
+    if (pl === 2 && path.charAt(0) === "\\") return path;
+    if (pl === 3) return path;
+    const userDir = System.getProperty("user.dir");
+    if (userDir === null) throw new Error("File.getAbsolutePath: user.dir is not set (a host sets it with setSystemProperty, as the JVM does)");
+    const up = JavaFile.normalize(userDir);
+    const slashify = (p: string): string => (p !== "" && p.charAt(0) !== "\\" ? "\\" + p : p);
+    if (pl === 0) return up + slashify(path);
+    const ud = JavaFile.prefixLengthOf(up) === 3 ? up.substring(0, 2) : null;
+    if (pl === 1) return ud !== null ? ud + path : up + path;
+    if (ud !== null && path.startsWith(ud)) return up + slashify(path.substring(2));
+    throw new Error(`File.getAbsolutePath: "${path}" is relative to the working folder of drive ${path.charAt(0)}:, which only the machine knows (getDriveDirectory): not supported by the port`);
   }
 
   /** WinNTFileSystem.normalize(String). */
