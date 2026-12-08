@@ -671,9 +671,227 @@
       "file": "src/pages/TestSuite/css/API_13.ts",
       "from": "  g.mCalledOnce = false;",
       "to": "  g.mCalledOnce = true;"
+    },
+    {
+      "name": "writeLogEntry: arguments swapped",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "  g.instructions.writeLogEntry(type, msg);",
+      "to": "  g.instructions.writeLogEntry(msg, type);"
+    },
+    {
+      "name": "writeLogEntry: result returned",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "export function writeLogEntry(g: SCORTEMainWindow, type: unknown, msg: unknown): void {\n  g.instructions.writeLogEntry(type, msg);",
+      "to": "export function writeLogEntry(g: SCORTEMainWindow, type: unknown, msg: unknown): void {\n  return g.instructions.writeLogEntry(type, msg) as void;"
+    },
+    {
+      "name": "launchSCO: not passed on",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "  g.instructions.launchSCO(scoLoc);",
+      "to": ""
+    },
+    {
+      "name": "terminateTest: passed to launchSCO",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "  g.instructions.terminateTest(errors);",
+      "to": "  g.instructions.launchSCO(errors);"
+    },
+    {
+      "name": "block1: terminateTest left off",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "  g.terminateTest = (errors) => terminateTest(g, errors);\n",
+      "to": ""
+    },
+    {
+      "name": "onload: another page",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "= \"SCORTEInstructions.htm\";",
+      "to": "= \"SCORTEinstructions.htm\";"
+    },
+    {
+      "name": "onload: this frame",
+      "file": "src/pages/TestSuite/scoRTE/SCORTEMain.ts",
+      "from": "  g.parent.instructions.location.href = \"SCORTEInstructions.htm\";",
+      "to": "  g.instructions.location.href = \"SCORTEInstructions.htm\";"
+    },
+    {
+      "name": "onclick: navigation not cancelled",
+      "file": "src/pages/TestSuite/scoRTE/SCORTETopframe.ts",
+      "from": "  g.window.open(this.href);\n  return false;",
+      "to": "  g.window.open(this.href);\n  return true;"
+    },
+    {
+      "name": "onclick: nothing opened",
+      "file": "src/pages/TestSuite/scoRTE/SCORTETopframe.ts",
+      "from": "  g.window.open(this.href);\n  return false;",
+      "to": "  return false;"
+    },
+    {
+      "name": "block2: the SCORM version",
+      "file": "src/pages/TestSuite/scoRTE/aboutIntro.ts",
+      "from": "  g.displayTestSuiteVersion();",
+      "to": "  g.displayScormVersion();"
+    },
+    {
+      "name": "block3: nothing written",
+      "file": "src/pages/TestSuite/scoRTE/aboutIntro.ts",
+      "from": "  g.displayScormVersion();\n}",
+      "to": "}"
+    },
+    {
+      "name": "aboutIntro onclick: navigation not cancelled",
+      "file": "src/pages/TestSuite/scoRTE/aboutIntro.ts",
+      "from": "  return false;",
+      "to": "  return undefined as unknown as boolean;"
+    },
+    {
+      "name": "launchSCO: no 2004 object",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  g.API_1484_11 = new g.APIObject2004();\n",
+      "to": ""
+    },
+    {
+      "name": "launchSCO: the 2004 object as the 1.2 one",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  g.API = new g.APIObject12();",
+      "to": "  g.API = new g.APIObject2004() as unknown as APIObject12Shape;"
+    },
+    {
+      "name": "launchSCO: version from the second character",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "g.navigator.appVersion.charAt(0) == \"5\"",
+      "to": "g.navigator.appVersion.charAt(1) == \"5\""
+    },
+    {
+      "name": "launchSCO: undefined opener taken as none (5.x)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "    if (g.top.opener != null) {",
+      "to": "    if (g.top.opener !== null) {"
+    },
+    {
+      "name": "launchSCO: every backslash replaced",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "g.top.opener.scoToTest.replace(\"\\\\\", \"/\")",
+      "to": "g.top.opener.scoToTest.split(\"\\\\\").join(\"/\")"
+    },
+    {
+      "name": "launchSCO: no file scheme",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "\"file://\" + g.top.opener.scoToTest",
+      "to": "\"file:\" + g.top.opener.scoToTest"
+    },
+    {
+      "name": "launchSCO: stage href, not location (5.x)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "        g.parent.frames.stagearea.location = \"file://\"",
+      "to": "        (g.parent.frames.stagearea.location as { href: string }).href = \"file://\""
+    },
+    {
+      "name": "launchSCO: no-SCO alert text (5.x)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "      } else {\n        g.alert(\"There is no SCO selected to test\");\n      }\n    } else {\n      g.alert(\"This page must be launched from the SCO Runtime Test Instructions Page!\");\n    }\n  } else {",
+      "to": "      } else {\n        g.alert(\"There is no SCO selected\");\n      }\n    } else {\n      g.alert(\"This page must be launched from the SCO Runtime Test Instructions Page!\");\n    }\n  } else {"
+    },
+    {
+      "name": "launchSCO: no-opener alert left out (5.x)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "    } else {\n      g.alert(\"This page must be launched from the SCO Runtime Test Instructions Page!\");\n    }\n  } else {",
+      "to": "    }\n  } else {"
+    },
+    {
+      "name": "launchSCO: undefined opener goes on (IE)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "typeof g.top.opener != \"undefined\" && ",
+      "to": ""
+    },
+    {
+      "name": "launchSCO: an opener with no page goes on (IE)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": " && (g.top.opener as { location: { href: string } }).location.href != \"\"",
+      "to": ""
+    },
+    {
+      "name": "launchSCO: no SCO goes on (IE)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "      if ((g.top.opener as { scoToTest: string }).scoToTest != \"\") {",
+      "to": "      if (true) {"
+    },
+    {
+      "name": "launchSCO: stage through frames (IE)",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "        g.stagearea.location.href = (g.top.opener as { scoToTest: string }).scoToTest;",
+      "to": "        (g.parent.frames.stagearea.location as { href: unknown }).href = (g.top.opener as { scoToTest: string }).scoToTest;"
+    },
+    {
+      "name": "launchSCO: IE also gets a file URL",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "        g.stagearea.location.href = (g.top.opener as { scoToTest: string }).scoToTest;",
+      "to": "        g.stagearea.location.href = \"file://\" + (g.top.opener as { scoToTest: string }).scoToTest;"
+    },
+    {
+      "name": "launchSCO: IE no-SCO alert left out",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "      } else {\n        g.alert(\"There is no SCO selected to test\");\n      }\n    } else {\n      g.alert(\"This page must be launched from the SCO Runtime Test Instructions Page!\");\n    }\n  }\n  return;",
+      "to": "      }\n    } else {\n      g.alert(\"This page must be launched from the SCO Runtime Test Instructions Page!\");\n    }\n  }\n  return;"
+    },
+    {
+      "name": "launchSCO: IE no-opener alert text",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "    } else {\n      g.alert(\"This page must be launched from the SCO Runtime Test Instructions Page!\");\n    }\n  }\n  return;",
+      "to": "    } else {\n      g.alert(\"This page must be launched from the SCO RTE Instructions Page!\");\n    }\n  }\n  return;"
+    },
+    {
+      "name": "2004: Initialize is Terminate",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  this.Initialize = g.Initialize;",
+      "to": "  this.Initialize = g.Terminate;"
+    },
+    {
+      "name": "2004: no GetDiagnostic",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  this.GetDiagnostic = g.GetDiagnostic;\n",
+      "to": ""
+    },
+    {
+      "name": "2004: version 1.1",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  this.version = \"1.0\";",
+      "to": "  this.version = \"1.1\";"
+    },
+    {
+      "name": "12: no LMSFinish",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  this.LMSFinish = g.version12APISCO;\n",
+      "to": ""
+    },
+    {
+      "name": "12: LMSCommit left off",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  this.LMSCommit = g.version12APISCO;\n",
+      "to": ""
+    },
+    {
+      "name": "block2: the 2004 constructor fills nothing",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "    APIObject2004.call(this, g);",
+      "to": ""
+    },
+    {
+      "name": "onload: nothing launched",
+      "file": "src/pages/TestSuite/scoRTE/SCOWrapper.ts",
+      "from": "  g.launchSCO();\n}",
+      "to": "}"
     }
   ],
   "equivalent": [
+    {
+      "name": "launchSCO: 1.2 object made first",
+      "reason": "APIObject2004 and APIObject12 read only script globals (API_13.js's functions) and write only the object new made, so no page object is touched between the two statements and their order cannot show on the page; only enumerating the window's own properties would, which no ADL script does. Planted, run and missed before this reason was written."
+    },
+    {
+      "name": "12: LMSInitialize is the CP's",
+      "reason": "version12APISCO and version12APICP have the same body and share mCalledOnce (API_13.js), so an LMSInitialize that calls either does the same. Planted, run and missed before this reason was written."
+    },
     {
       "name": "findAPI: the opener read at load",
       "reason": "g.opener and g.window.opener are one property of one object: the window is the page's global object, as window.opener and opener are in a browser. Planted, run and missed before this reason was written."

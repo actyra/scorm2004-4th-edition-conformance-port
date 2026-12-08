@@ -11,7 +11,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { PageDouble, runOriginal, type PageSpec } from "./lib/page-double.ts";
+import { PageDouble, runOriginal, runOriginalHandler, type PageSpec } from "./lib/page-double.ts";
+import { handler, scriptBlocks } from "./lib/page-html.ts";
+import * as SCORTEMain from "../src/pages/TestSuite/scoRTE/SCORTEMain.ts";
+import * as SCORTETopframe from "../src/pages/TestSuite/scoRTE/SCORTETopframe.ts";
+import * as aboutIntro from "../src/pages/TestSuite/scoRTE/aboutIntro.ts";
+import * as SCOWrapper from "../src/pages/TestSuite/scoRTE/SCOWrapper.ts";
 import * as About from "../src/pages/TestSuite/scripts/About.ts";
 import * as BrowserDetect from "../src/pages/TestSuite/scripts/BrowserDetect.ts";
 import * as EmulationCode from "../src/pages/TestSuite/scripts/EmulationCode.ts";
@@ -284,4 +289,161 @@ test("API_13.js: a SCO window with no opener fails at load, as the original does
   const log = same(UNITS.API13, apiPage([], "null"), (w, d) => d.step("Initialize()", () => call(w, "Initialize", "")));
   // At load (opener.logWindow) and again in the call (window.opener.API_1484_11).
   assert.equal(log.filter((l) => l === "threw TypeError").length, 2);
+});
+
+// Pages (.htm) ---------------------------------------------------------------------------------------------------
+
+/**
+ * A page's translation: each inline script block's function by block number, each src script's install by the
+ * src as the page writes it, and each handler by its ledger key.
+ */
+interface PageUnit {
+  path: string;
+  blocks: Record<number, (g: never) => void>;
+  srcs: Record<string, (g: never) => void>;
+  handlers: Record<string, (this: never, g: never, event: unknown) => unknown>;
+}
+
+/** Runs a handler of the page on an element double made from its tag's attributes (and `own`), on both sides. */
+type RunHandler = (key: string, own?: Record<string, unknown>, form?: unknown, event?: unknown) => unknown;
+
+/**
+ * Runs a page scenario on both sides and compares the logs: each script block is a step of its own (an error in one
+ * block does not stop the next, as in a browser), a src block running the named file's original or its install.
+ */
+function samePage(unit: PageUnit, page: () => PageSpec, steps: (w: Record<string, unknown>, d: PageDouble, run: RunHandler) => void): string[] {
+  const text = original(unit.path);
+  const dir = unit.path.slice(0, unit.path.lastIndexOf("/") + 1);
+  const run = (side: "original" | "translation"): string[] => {
+    const d = new PageDouble(page());
+    for (const b of scriptBlocks(text)) {
+      d.step(`block ${b.block}${"src" in b ? ` (${b.src})` : ""}`, () => {
+        if ("src" in b) {
+          const file = new URL(b.src, "file:///" + dir).pathname.slice(1);
+          if (side === "original") runOriginal(d, original(file), file);
+          else (unit.srcs[b.src] as (g: unknown) => void)(d.window);
+        } else if (side === "original") runOriginal(d, b.code, `${unit.path} block ${b.block}`);
+        else {
+          const install = unit.blocks[b.block] as ((g: unknown) => void) | undefined;
+          if (install === undefined) throw new Error(`${unit.path}: no translation of block ${b.block}`);
+          install(d.window);
+        }
+      });
+    }
+    const handle: RunHandler = (key, own = {}, form = null, event = undefined) => {
+      const h = handler(text, key);
+      const element = d.wrap(`<${key}>`, { ...h.attributes, ...own });
+      if (side === "original") return runOriginalHandler(d, h.code, element, form, event);
+      const fn = unit.handlers[key] as ((this: unknown, g: unknown, event: unknown) => unknown) | undefined;
+      if (fn === undefined) throw new Error(`${unit.path}: no translation of ${key}`);
+      return fn.call(element, d.window, event);
+    };
+    steps(d.window, d, handle);
+    return d.log;
+  };
+  const want = run("original");
+  const got = run("translation");
+  assert.deepEqual(got, want);
+  return want;
+}
+
+test("SCORTEMain.htm: its functions pass the test's calls to the instructions frame; its onload loads that frame", () => {
+  const unit: PageUnit = {
+    path: "TestSuite/scoRTE/SCORTEMain.htm",
+    blocks: { 1: SCORTEMain.block1 },
+    srcs: {},
+    handlers: { "handler:frameset.onload@85": SCORTEMain.frameset_onload_85 },
+  };
+  const page = (): PageSpec => {
+    const instructions = { writeLogEntry: () => "logged", launchSCO: () => undefined, terminateTest: () => undefined, location: { href: "about:blank" } };
+    return { instructions, parent: { instructions } };
+  };
+  const log = samePage(unit, page, (w, d, run) => {
+    d.step("writeLogEntry(2, m)", () => call(w, "writeLogEntry", 2, "m"));
+    d.step("launchSCO(C:\\s.htm)", () => call(w, "launchSCO", "C:\\s.htm"));
+    d.step("terminateTest(3)", () => call(w, "terminateTest", 3));
+    d.step("onload", () => run("handler:frameset.onload@85"));
+  });
+  // A page object is named where it was first reached: the frame as the window name "instructions".
+  assert.ok(log.includes('get parent.instructions = <instructions>'));
+  assert.ok(log.includes('set instructions.location.href = "SCORTEInstructions.htm"'));
+  assert.ok(log.includes('call instructions.writeLogEntry(number:2, "m") on <instructions>'));
+});
+
+test("SCORTETopframe.htm and aboutIntro.htm: the versions written as the page is parsed, links opened in a new window", () => {
+  const opened = (): PageSpec => ({ open: (_u: unknown) => "a window", document: { write: (_t: string) => undefined } });
+  const top = samePage({ path: "TestSuite/scoRTE/SCORTETopframe.htm", blocks: {}, srcs: {}, handlers: { "handler:a.onclick@91": SCORTETopframe.a_onclick_91 } }, opened, (_w, d, run) => {
+    d.step("click", () => run("handler:a.onclick@91", { href: "http://host/TestSuite/scoRTE/scorteabout.htm" }));
+  });
+  assert.ok(top.includes('call open("http://host/TestSuite/scoRTE/scorteabout.htm")'));
+  assert.ok(top.includes("value boolean:false"));
+  const intro = samePage(
+    {
+      path: "TestSuite/scoRTE/aboutIntro.htm",
+      blocks: { 2: aboutIntro.block2, 3: aboutIntro.block3 },
+      srcs: { "../scripts/About.js": About.install },
+      handlers: { "handler:a.onclick@172": aboutIntro.a_onclick_172 },
+    },
+    opened,
+    (_w, d, run) => d.step("click", () => run("handler:a.onclick@172")),
+  );
+  assert.ok(intro.some((l) => l.startsWith('call document.write("Version 1.0 (Self Test)")')));
+  assert.ok(intro.some((l) => l.startsWith('call document.write("2004 4<sup>th</sup> Edition")')));
+  assert.ok(intro.includes('call open("../ComplianceMatrix.htm")'), "the attribute's own href when the double gives no other");
+});
+
+/** SCOWrapper.htm's page: the opener (SCORTEInstructions.htm) with the SCO to test, the stage frame, the browser. */
+function wrapperPage(appVersion: string, opener: "none" | "undefined" | { scoToTest: string; href: string }): () => PageSpec {
+  return () => {
+    const stagearea = { location: { href: "about:blank" } };
+    const o =
+      opener === "none" ? null : opener === "undefined" ? undefined : { scoToTest: opener.scoToTest, location: { href: opener.href }, logWindow: {}, API_1484_11: { Initialize: () => "true" } };
+    const page: PageSpec = {
+      navigator: { appVersion },
+      top: { opener: o },
+      parent: { frames: { stagearea } },
+      stagearea,
+      alert: (_m: string) => undefined,
+      opener: o === undefined ? null : o,
+    };
+    return page;
+  };
+}
+
+const wrapperUnit: PageUnit = {
+  path: "TestSuite/scoRTE/SCOWrapper.htm",
+  blocks: { 2: SCOWrapper.block2 },
+  srcs: { "../css/API_13.js": API13.install },
+  handlers: { "handler:frameset.onload@172": SCOWrapper.frameset_onload_172 },
+};
+
+const WRAPPERS: [string, string, Parameters<typeof wrapperPage>[1]][] = [
+  ["today's browser (5.x), a SCO picked", "5.0 (Windows NT 10.0; Win64; x64)", { scoToTest: "C:\\fakepath\\a\\sco.htm", href: "http://host/i.htm" }],
+  ["today's browser, no SCO", "5.0 (Windows)", { scoToTest: "", href: "http://host/i.htm" }],
+  ["today's browser, no opener", "5.0 (Windows)", "none"],
+  ["today's browser, top.opener undefined", "5.0 (Windows)", "undefined"],
+  ["IE 6, a SCO picked", "4.0 (compatible; MSIE 6.0; Windows NT 5.1)", { scoToTest: "C:\\a\\sco.htm", href: "http://host/i.htm" }],
+  ["IE 6, no SCO", "4.0 (compatible; MSIE 6.0)", { scoToTest: "", href: "http://host/i.htm" }],
+  ["IE 6, an opener with no page", "4.0 (compatible; MSIE 6.0)", { scoToTest: "x", href: "" }],
+  ["IE 6, top.opener undefined", "4.0 (compatible; MSIE 6.0)", "undefined"],
+  ["IE 6, top.opener null (fails reading its location)", "4.0 (compatible; MSIE 6.0)", "none"],
+];
+
+for (const [what, appVersion, opener] of WRAPPERS) {
+  test(`SCOWrapper.htm: onload for ${what}`, () => {
+    const log = samePage(wrapperUnit, wrapperPage(appVersion, opener), (w, d, run) => {
+      d.step("onload", () => run("handler:frameset.onload@172"));
+      if (opener !== "none" && opener !== "undefined") {
+        d.step("the SCO calls Initialize", () => (w.API_1484_11 as { Initialize(p: string): unknown }).Initialize(""));
+        d.step("a SCORM 1.2 SCO calls LMSInitialize", () => (w.API as { LMSInitialize(p: string): unknown }).LMSInitialize(""));
+      }
+    });
+    assert.ok(log.some((l) => l.startsWith("  API_1484_11 = {Initialize: function,")), "the API object made");
+  });
+}
+
+test("SCOWrapper.htm: the file URL replaces only the first backslash", () => {
+  const log = samePage(wrapperUnit, wrapperPage("5.0", { scoToTest: "C:\\fakepath\\a\\sco.htm", href: "h" }), (_w, d, run) => d.step("onload", () => run("handler:frameset.onload@172")));
+  assert.ok(log.includes("get parent.frames.stagearea = <stagearea>"));
+  assert.ok(log.includes('set stagearea.location = "file://C:/fakepath\\\\a\\\\sco.htm"'));
 });

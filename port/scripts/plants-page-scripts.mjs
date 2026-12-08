@@ -1,5 +1,6 @@
 // Writes oracle/plants/page-scripts.json, run against test/page-scripts.test.ts: plants for the statements of
-// the translated page scripts BrowserDetect.js, About.js, EmulationCode.js and API_13.js (D2), including the JavaScript
+// the translated page scripts (D2): BrowserDetect.js, About.js, EmulationCode.js, API_13.js and the scripts of
+// SCORTEMain.htm, SCORTETopframe.htm, aboutIntro.htm and SCOWrapper.htm, including the JavaScript
 // semantics a translation could be tempted to "fix" (string < number, the faults kept).
 // Checks that every "from" occurs exactly once in its file.
 // Run from port/: node scripts/plants-page-scripts.mjs
@@ -10,6 +11,10 @@ const b = p("src/pages/TestSuite/scripts/BrowserDetect.ts");
 const a = p("src/pages/TestSuite/scripts/About.ts");
 const e = p("src/pages/TestSuite/scripts/EmulationCode.ts");
 const api = p("src/pages/TestSuite/css/API_13.ts");
+const main = p("src/pages/TestSuite/scoRTE/SCORTEMain.ts");
+const topf = p("src/pages/TestSuite/scoRTE/SCORTETopframe.ts");
+const intro = p("src/pages/TestSuite/scoRTE/aboutIntro.ts");
+const wrap = p("src/pages/TestSuite/scoRTE/SCOWrapper.ts");
 // The functions with the same shape (Initialize, Terminate, Commit) are planted one by one, each in its own text.
 const shaped = (fn) => [
   api(`${fn}: null accepted`, R`    result = api13.${fn}(iInParameter, false);`, R`    result = api13.${fn}(iInParameter, iInParameter === null);`),
@@ -259,6 +264,101 @@ const plants = [
   api("install: _FAILED 2", R`  g._FAILED = 3;`, R`  g._FAILED = 2;`),
   api("install: logWindow not read", R`  g.logWindow = g.opener.logWindow;`, R`  g.logWindow = null;`),
   api("install: already called once", R`  g.mCalledOnce = false;`, R`  g.mCalledOnce = true;`),
+
+  main("writeLogEntry: arguments swapped", R`  g.instructions.writeLogEntry(type, msg);`, R`  g.instructions.writeLogEntry(msg, type);`),
+  main("writeLogEntry: result returned", R`export function writeLogEntry(g: SCORTEMainWindow, type: unknown, msg: unknown): void {
+  g.instructions.writeLogEntry(type, msg);`, R`export function writeLogEntry(g: SCORTEMainWindow, type: unknown, msg: unknown): void {
+  return g.instructions.writeLogEntry(type, msg) as void;`),
+  main("launchSCO: not passed on", R`  g.instructions.launchSCO(scoLoc);`, R``),
+  main("terminateTest: passed to launchSCO", R`  g.instructions.terminateTest(errors);`, R`  g.instructions.launchSCO(errors);`),
+  main("block1: terminateTest left off", R`  g.terminateTest = (errors) => terminateTest(g, errors);
+`, ""),
+  main("onload: another page", R`= "SCORTEInstructions.htm";`, R`= "SCORTEinstructions.htm";`),
+  main("onload: this frame", R`  g.parent.instructions.location.href = "SCORTEInstructions.htm";`, R`  g.instructions.location.href = "SCORTEInstructions.htm";`),
+
+  topf("onclick: navigation not cancelled", R`  g.window.open(this.href);
+  return false;`, R`  g.window.open(this.href);
+  return true;`),
+  topf("onclick: nothing opened", R`  g.window.open(this.href);
+  return false;`, R`  return false;`),
+
+  intro("block2: the SCORM version", R`  g.displayTestSuiteVersion();`, R`  g.displayScormVersion();`),
+  intro("block3: nothing written", R`  g.displayScormVersion();
+}`, R`}`),
+  intro("aboutIntro onclick: navigation not cancelled", R`  return false;`, R`  return undefined as unknown as boolean;`),
+
+  wrap("launchSCO: no 2004 object", R`  g.API_1484_11 = new g.APIObject2004();
+`, ""),
+  wrap("launchSCO: the 2004 object as the 1.2 one", R`  g.API = new g.APIObject12();`, R`  g.API = new g.APIObject2004() as unknown as APIObject12Shape;`),
+  wrap("launchSCO: 1.2 object made first", R`  g.API_1484_11 = new g.APIObject2004();
+
+  // JavaScript API object defined
+  g.API = new g.APIObject12();`, R`  g.API = new g.APIObject12();
+
+  // JavaScript API object defined
+  g.API_1484_11 = new g.APIObject2004();`),
+  wrap("launchSCO: version from the second character", R`g.navigator.appVersion.charAt(0) == "5"`, R`g.navigator.appVersion.charAt(1) == "5"`),
+  wrap("launchSCO: undefined opener taken as none (5.x)", R`    if (g.top.opener != null) {`, R`    if (g.top.opener !== null) {`),
+  wrap("launchSCO: every backslash replaced", R`g.top.opener.scoToTest.replace("\\", "/")`, R`g.top.opener.scoToTest.split("\\").join("/")`),
+  wrap("launchSCO: no file scheme", R`"file://" + g.top.opener.scoToTest`, R`"file:" + g.top.opener.scoToTest`),
+  wrap("launchSCO: stage href, not location (5.x)", R`        g.parent.frames.stagearea.location = "file://"`, R`        (g.parent.frames.stagearea.location as { href: string }).href = "file://"`),
+  wrap("launchSCO: no-SCO alert text (5.x)", R`      } else {
+        g.alert("There is no SCO selected to test");
+      }
+    } else {
+      g.alert("This page must be launched from the SCO Runtime Test Instructions Page!");
+    }
+  } else {`, R`      } else {
+        g.alert("There is no SCO selected");
+      }
+    } else {
+      g.alert("This page must be launched from the SCO Runtime Test Instructions Page!");
+    }
+  } else {`),
+  wrap("launchSCO: no-opener alert left out (5.x)", R`    } else {
+      g.alert("This page must be launched from the SCO Runtime Test Instructions Page!");
+    }
+  } else {`, R`    }
+  } else {`),
+  wrap("launchSCO: undefined opener goes on (IE)", R`typeof g.top.opener != "undefined" && `, R``),
+  wrap("launchSCO: an opener with no page goes on (IE)", R` && (g.top.opener as { location: { href: string } }).location.href != ""`, R``),
+  wrap("launchSCO: no SCO goes on (IE)", R`      if ((g.top.opener as { scoToTest: string }).scoToTest != "") {`, R`      if (true) {`),
+  wrap("launchSCO: stage through frames (IE)", R`        g.stagearea.location.href = (g.top.opener as { scoToTest: string }).scoToTest;`, R`        (g.parent.frames.stagearea.location as { href: unknown }).href = (g.top.opener as { scoToTest: string }).scoToTest;`),
+  wrap("launchSCO: IE also gets a file URL", R`        g.stagearea.location.href = (g.top.opener as { scoToTest: string }).scoToTest;`, R`        g.stagearea.location.href = "file://" + (g.top.opener as { scoToTest: string }).scoToTest;`),
+  wrap("launchSCO: IE no-SCO alert left out", R`      } else {
+        g.alert("There is no SCO selected to test");
+      }
+    } else {
+      g.alert("This page must be launched from the SCO Runtime Test Instructions Page!");
+    }
+  }
+  return;`, R`      }
+    } else {
+      g.alert("This page must be launched from the SCO Runtime Test Instructions Page!");
+    }
+  }
+  return;`),
+  wrap("launchSCO: IE no-opener alert text", R`    } else {
+      g.alert("This page must be launched from the SCO Runtime Test Instructions Page!");
+    }
+  }
+  return;`, R`    } else {
+      g.alert("This page must be launched from the SCO RTE Instructions Page!");
+    }
+  }
+  return;`),
+  wrap("2004: Initialize is Terminate", R`  this.Initialize = g.Initialize;`, R`  this.Initialize = g.Terminate;`),
+  wrap("2004: no GetDiagnostic", R`  this.GetDiagnostic = g.GetDiagnostic;
+`, ""),
+  wrap("2004: version 1.1", R`  this.version = "1.0";`, R`  this.version = "1.1";`),
+  wrap("12: LMSInitialize is the CP's", R`  this.LMSInitialize = g.version12APISCO;`, R`  this.LMSInitialize = (g as unknown as { version12APICP: unknown }).version12APICP;`),
+  wrap("12: no LMSFinish", R`  this.LMSFinish = g.version12APISCO;
+`, ""),
+  wrap("12: LMSCommit left off", R`  this.LMSCommit = g.version12APISCO;
+`, ""),
+  wrap("block2: the 2004 constructor fills nothing", R`    APIObject2004.call(this, g);`, R``),
+  wrap("onload: nothing launched", R`  g.launchSCO();
+}`, R`}`),
 ];
 
 for (const pl of plants) {
@@ -266,6 +366,16 @@ for (const pl of plants) {
   if (text.split(pl.from).length !== 2) throw new Error(`not exactly once in ${pl.file}: ${pl.name}`);
 }
 const equivalent = [
+  {
+    name: "launchSCO: 1.2 object made first",
+    reason:
+      "APIObject2004 and APIObject12 read only script globals (API_13.js's functions) and write only the object new made, so no page object is touched between the two statements and their order cannot show on the page; only enumerating the window's own properties would, which no ADL script does. Planted, run and missed before this reason was written.",
+  },
+  {
+    name: "12: LMSInitialize is the CP's",
+    reason:
+      "version12APISCO and version12APICP have the same body and share mCalledOnce (API_13.js), so an LMSInitialize that calls either does the same. Planted, run and missed before this reason was written.",
+  },
   {
     name: "findAPI: the opener read at load",
     reason:

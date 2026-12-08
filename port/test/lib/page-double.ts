@@ -36,7 +36,8 @@ export class PageDouble {
   private readonly windows = new Set<unknown>();
 
   constructor(page: PageSpec) {
-    for (const [k, v] of Object.entries(page)) this.window[k] = this.wrap(k, v);
+    // A browser's window always has a document; a page that gives none gets an empty one.
+    for (const [k, v] of Object.entries({ document: {}, ...page })) this.window[k] = this.wrap(k, v);
     // window.window is the window, as in a browser; it is left out of the snapshot.
     this.window.window = this.window;
     this.windows.add(this.window);
@@ -44,7 +45,13 @@ export class PageDouble {
   }
 
   /** A value as the log shows it. */
-  readonly show: Shower = (v) => {
+  readonly show: Shower = (v) => this.showAt(v, 0);
+
+  /**
+   * A value at a depth: primitives by type and value; page objects by name; script objects (an API object a
+   * script made with `new`, an object literal) by their own properties, two levels deep.
+   */
+  private showAt(v: unknown, depth: number): string {
     if (v === null) return "null";
     if (typeof v === "string") return JSON.stringify(v);
     if (typeof v === "number" || typeof v === "boolean" || typeof v === "undefined") return `${typeof v}:${String(v)}`;
@@ -52,10 +59,15 @@ export class PageDouble {
       if (this.windows.has(v)) return "<window>";
       const name = this.names.get(v);
       if (name !== undefined) return `<${name}>`;
-      return typeof v === "function" ? "function" : Array.isArray(v) ? `array[${v.map((x) => this.show(x)).join(", ")}]` : "object";
+      if (typeof v === "function") return "function";
+      if (Array.isArray(v)) return `array[${v.map((x) => this.showAt(x, depth + 1)).join(", ")}]`;
+      if (depth >= 2) return "object";
+      return `{${Object.keys(v)
+        .map((k) => `${k}: ${this.showAt((v as Record<string, unknown>)[k], depth + 1)}`)
+        .join(", ")}}`;
     }
     return typeof v;
-  };
+  }
 
   /** The recorder of a page object or function, made once per object, named by where it was first reached. */
   wrap<T>(name: string, v: T): T {
@@ -68,8 +80,9 @@ export class PageDouble {
       get: (t, k, r) => {
         const value: unknown = Reflect.get(t, k, r);
         if (typeof k === "symbol") return value;
-        log.push(`get ${name}.${k} = ${show(value)}`);
-        return this.wrap(`${name}.${k}`, value);
+        const wrapped = this.wrap(`${name}.${k}`, value);
+        log.push(`get ${name}.${k} = ${show(wrapped)}`);
+        return wrapped;
       },
       set: (t, k, value, r) => {
         if (typeof k !== "symbol") log.push(`set ${name}.${k} = ${show(value)}`);
@@ -81,8 +94,9 @@ export class PageDouble {
         const on = self === undefined || this.windows.has(self) ? "" : ` on ${show(self)}`;
         log.push(`call ${name}(${args.map((a) => show(a)).join(", ")})${on}`);
         const result: unknown = Reflect.apply(t as (...a: unknown[]) => unknown, self, args);
-        log.push(`return ${name} ${show(result)}`);
-        return this.wrap(`${name}()`, result);
+        const wrapped = this.wrap(`${name}()`, result);
+        log.push(`return ${name} ${show(wrapped)}`);
+        return wrapped;
       },
     });
     this.proxies.set(v as object, proxy);
@@ -120,4 +134,19 @@ export function runOriginal(double: PageDouble, source: string, filename: string
   const context = vm.isContext(double.window) ? double.window : vm.createContext(double.window);
   double.alsoWindow(vm.runInContext("this", context));
   vm.runInContext(source, context, { filename });
+}
+
+/**
+ * Runs an inline handler's code as a browser of the suite's era runs it: a function of `event` whose scope is the
+ * element, then its form, then the document, then the window, called on the element. node:vm code is sloppy, so
+ * `with` gives that chain.
+ */
+export function runOriginalHandler(double: PageDouble, code: string, element: unknown, form: unknown, event: unknown): unknown {
+  const context = vm.isContext(double.window) ? double.window : vm.createContext(double.window);
+  double.alsoWindow(vm.runInContext("this", context));
+  const make = vm.runInContext(
+    `(function (__form) { return function (event) { with (document) { with (__form || {}) { with (this) {\n${code}\n} } } }; })`,
+    context,
+  ) as (form: unknown) => (this: unknown, event: unknown) => unknown;
+  return make(form).call(element, event);
 }
