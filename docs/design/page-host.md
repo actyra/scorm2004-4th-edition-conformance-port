@@ -242,6 +242,62 @@ A SCO made of more than one file needs its folder: the port's root page offers a
 disk, and a picked file found in a folder already there is served from that folder, so its relative links
 resolve. That control is on the port's page, not ADL's.
 
+**Built (#71, 2026-12-08), for one-file SCOs only:**
+
+- **Picking** (web/host/page.ts): a `change` on any `<input type="file">` of a page (listened for on the
+  document, as ADL's `buildList` and `saveTheList` replace the input with `innerHTML`) reads each picked file
+  and puts it on the JVM's disk at `C:\fakepath\<name>` (`PICKED`, `placeFile`), making the folder. Reading
+  takes the browser a moment; the page's count of reads not yet on the disk is
+  `window.__scorm2004PortPicks.pending`. A tester who clicks Add and Begin Test within that moment would
+  launch before the file is there, and the stage frame would stay blank; a person's clicks are slower than
+  the read of a SCO's page, but this race is not closed.
+- **Serving** (web/sw.ts): a request under `<site>/disk/` asks each ADL page of the session the worker
+  controls, each on its own `MessageChannel`, for the file; a page answers from its session's JVM (`serveDisk`),
+  found or not, and the first file found is served with a content type from its extension. Nothing found, or
+  no answer within 5 s, is a 404. The path is `disk/<drive>/<each name, percent-encoded>`
+  (`diskSitePath`, `diskPathOf`), so a name with a space, `#` or `%` round-trips and a relative link resolves
+  to its neighbour; `.`, `..`, an empty name and a backslash in a name name nothing. Names match without
+  regard to case, as the disk does.
+- **The stage frame** (web/host/page.ts, H3): as above. Nothing is done when `scoToTest` is empty (ADL's own
+  alert "There is no SCO selected to test" stands), names no file on the disk, or the frame has left
+  `about:blank`.
+- **The disk is in memory** in the session's first window. D8's IndexedDB copy is not built yet, so a reload
+  of that window loses the picked files (and the logs written).
+
+**The check** (web/verify/sco-launch-e2e.ts, `npm run verify:sco-launch`, in CI): on the built site in
+headless Chrome, the instructions are filled in, a test SCO written for the check
+(web/verify/fixtures/one-file-sco.htm, copied as `test sco #1 100%.htm`) is picked in the page's own input
+as a person picks it, Add, the two Continues, and Begin Test clicked with a user gesture. The port's
+SCORTEDriver opens `SCOWrapper.htm`; its stage frame loads `<site>/disk/C/fakepath/test%20sco%20%231%20100%25.htm`;
+and the SCO's own calls get `Initialize("")` "true" with error 0, `cmi.learner_id` the value step 3 gave,
+`cmi.completion_status` "unknown", and `SetValue`/`Commit` "true". It also requires that a `SCOWrapper.htm`
+whose `scoToTest` names a missing file, or is empty, keeps a blank stage (the empty one with ADL's alert), and
+that a disk URL for a missing file is a 404. With the host's redirect removed from the built `host.js`, the
+check fails on the launch route, with the stage frame at `about:blank` (seen 2026-12-08). This is D9's check
+against what D9 says, not section 4's item 4, which compares with a recording of the original.
+
+**The popup blocker**: `SCOWrapper.htm` is opened by `window.open` in `SCORTEInstructions.htm`'s `launchSCO`,
+which the port's driver reaches from the Begin Test click through LiveConnect, synchronously: the window is
+open when the click returns (the check requires that), so it is inside the click's user activation however
+slow the machine, and Chrome lets it through. The same click made without a gesture, after the activation of
+the earlier clicks has run out, is blocked (the check's second session requires that). So a person's click
+launches the SCO; a script that clicks Begin Test does not.
+
+**Not built, and reachable by a tester:**
+
+- A SCO of more than one file: its other files are not on the disk, so they are 404s. The folder control
+  above is still to build.
+- A `.txt` list of SCOs (`buildList` calls `loadTheList`, which calls `API_1484_11.doFileInput` on it): a
+  picked list is put on the disk at `C:\fakepath\<name>.txt`, where the driver's `File` read should find it
+  (not yet checked in a browser), but the paths it names (`C:\Courses\...`) are not on the disk, so those
+  SCOs would not load.
+- Save list (`saveTheList`, `doFileOutput`) writes the `.txt` to `C:\fakepath\` on the disk; only a file
+  closed in `C:\Downloads` is handed to the browser (D8), so the tester gets no file.
+- A SCO typed in as an `http://` address (from reading the code, not checked in a browser): today's browser
+  takes `SCOWrapper.htm`'s Netscape branch, which sends the stage frame to `"file://" + ` the address, and the
+  browser refuses it. The address names no file on the disk, so the host does not redirect and the stage
+  stays blank. That is ADL's own branch doing what it did in a Netscape browser, kept as it is.
+
 ### D10. Dialogs stay the original's.
 
 ADL's pages call `alert()` and `confirm()` (BrowserDetect.js, SCORTEInstructions.htm, the three `*_UI.htm`
@@ -304,7 +360,10 @@ box cannot give: H8, open.
    with oracle goldens and plants as before. Done: #66 and #67 (the classes), #68 (the page host makes the
    real log applet; the message box, exit and save seams; the machine's properties; a check that the host
    imports every translated applet a page names).
-3. The host: worker, JVM, binding, conversions, JSObject, disk, environment, downloads.
+3. The host: worker, JVM, binding, conversions, JSObject, disk, environment, downloads. Done so far: the
+   conversions (D6, #70) and the picked one-file SCO served from the disk and run (D9, #71). Left: D8's
+   IndexedDB copy of the disk, D9's folder control for SCOs of more than one file, and D6's six
+   browser-side cases (waiting on the IE-mode recording).
 4. The SCO end-to-end check against the original.
 5. ADL's JavaScript translated (D2), with the `node:vm` oracle.
 6. Content Package, then LMS, on the same host.
@@ -315,10 +374,12 @@ box cannot give: H8, open.
 |---|---|---|
 | H1 | The JVM lives as long as the top-level page that made it | A browser realm ends when its page does; the plug-in's JVM did not |
 | H2 | `JFileChooser.showSaveDialog` answers APPROVE with the suggested file, which is downloaded | The JRE's Swing dialog is not ADL's UI and has no browser equivalent |
-| H3 | A `file:` navigation the browser refuses is completed by the host from the disk (D9) | Pages served over http may not load `file:` URLs |
+| H3 | A `file:` navigation the browser refuses is completed by the host from the disk (D9): today only `SCOWrapper.htm`'s stage frame, sent to the picked file's `<site>/disk/...` URL | Pages served over http may not load `file:` URLs |
 | H4 | One `<script>` tag in each delivered page (D3); two in a window's page (the bundle, then the host script) | The only way to give an unchanged page its applets before its scripts run |
 | H5 | A bound applet element gets an inline `display`, `width` and `height`, and its document an adopted style sheet hiding the element's children | The plug-in drew a 0 by 0 applet and no fallback; a browser without it draws the fallback text |
 | H6 | A Swing message box is a box the host draws over the JVM's page, and the applet carries on without waiting for OK (D10) | The JRE's window has no browser equivalent, and the port's thread cannot block in a page |
 | H7 | `System.exit` stops and destroys the JVM's applets and refuses any later one; the pages stay open | The plug-in's JVM ended with the browser's Java; a page cannot end its own browser |
 | H8 | OPEN (2026-12-08): a Swing confirm dialog (`JOptionPane.showConfirmDialog`, LMSTestCaseInterface.askAboutSequencingStuff) needs the person's answer before the call returns. H6's box returns at once, which is right only for a method that returns nothing; `window.confirm()` blocks but is ruled out for code Actyra writes. The page host installs no confirm dialog yet, so the call is refused. Candidates, to decide when LMSTestApplet is ported: run the JVM's calls off the page's thread and block it on the answer (a worker waiting with Atomics.wait, which needs cross-origin isolation; the service worker could add the COOP and COEP headers GitHub Pages does not send), or make the calls that can reach a dialog resumable | The JRE's modal box blocks the applet's thread; a page's script cannot block for a person without `alert`-family dialogs |
 | H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The SCO under test does not reach an element either: its API is `SCOWrapper.htm`'s `API_1484_11 = new APIObject2004()`, a JavaScript object in its own window whose methods are `API_13.js`'s functions, which call the element by exact name (and the same in `CP_SCOWrapper.htm`). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
+| H10 | The disk is one JVM's, in the memory of its session's first window (D8, D9). The worker asks every ADL page it controls for a `<site>/disk/...` file and serves the first found, so with two sessions open in one browser (two JVMs, two disks), a path both disks hold is served from whichever session answers first | The plug-in's JVM had one disk, the machine's; a browser's sessions do not share memory, and the worker cannot tell which session a frame's request belongs to |
+| H11 | A file served from the disk gets its content type from its extension (web/sw.ts `TYPES`; anything else `application/octet-stream`) | A `file:` URL had no server; the browser typed the file from its extension in the same way |

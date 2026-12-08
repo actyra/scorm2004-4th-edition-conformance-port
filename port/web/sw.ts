@@ -13,9 +13,13 @@
     request: Request;
     respondWith(r: Promise<Response>): void;
   }
+  interface ClientLike {
+    readonly url: string;
+    postMessage(message: unknown, transfer: Transferable[]): void;
+  }
   interface WorkerScope {
     registration: { scope: string };
-    clients: { claim(): Promise<void> };
+    clients: { claim(): Promise<void>; matchAll(options: { type: string; includeUncontrolled: boolean }): Promise<ClientLike[]> };
     skipWaiting(): Promise<void>;
     addEventListener(type: string, listener: (e: Event & { waitUntil(p: Promise<unknown>): void }) => void): void;
     location: { origin: string };
@@ -38,10 +42,70 @@
     return -1;
   }
 
+  /** How long the worker waits for the session's pages to answer for a file of the disk. */
+  const DISK_WAIT_MS = 5000;
+
+  /** Content types by extension for files served from the disk (a file: URL's type came from its extension). */
+  const TYPES: Readonly<Record<string, string>> = {
+    htm: "text/html", html: "text/html", js: "text/javascript", css: "text/css", txt: "text/plain", xml: "text/xml", xsd: "text/xml", xsl: "text/xml",
+    json: "application/json", png: "image/png", gif: "image/gif", jpg: "image/jpeg", jpeg: "image/jpeg", svg: "image/svg+xml", swf: "application/x-shockwave-flash",
+    mp3: "audio/mpeg", mp4: "video/mp4", pdf: "application/pdf",
+  };
+
+  /**
+   * A file of the disk (D8, D9), from the session's pages: each window the worker controls is asked on its own
+   * channel, and the first that has the file answers it. The disk is the JVM's, in the memory of the session's
+   * first window; any page of the session reaches that JVM, and a page with none answers "not found". A page
+   * that does not answer (still loading its host script) ends the wait after DISK_WAIT_MS. With two sessions
+   * open (two JVMs), the first to answer is served (H10).
+   */
+  async function fromDisk(sitePath: string): Promise<Uint8Array | null> {
+    // Only ADL's pages carry the host script that answers (the root page and served disk files do not).
+    const windows = (await sw.clients.matchAll({ type: "window", includeUncontrolled: false })).filter((w) => w.url.startsWith(sw.registration.scope + "TestSuite/"));
+    if (windows.length === 0) return null;
+    return new Promise((resolve) => {
+      let open = windows.length;
+      const done = (bytes: Uint8Array | null): void => {
+        if (bytes !== null) {
+          open = -1;
+          resolve(bytes);
+        } else if (--open === 0) resolve(null);
+      };
+      const timer = setTimeout(() => {
+        if (open > 0) {
+          open = -1;
+          resolve(null);
+        }
+      }, DISK_WAIT_MS);
+      for (const w of windows) {
+        const ch = new MessageChannel();
+        ch.port1.onmessage = (m: MessageEvent): void => {
+          if (open < 0) return;
+          const d = m.data as { found?: boolean; bytes?: Uint8Array };
+          done(d.found === true && d.bytes instanceof Uint8Array ? d.bytes : null);
+          if (open < 0) clearTimeout(timer);
+        };
+        w.postMessage({ type: "scorm2004-disk-read", sitePath }, [ch.port2]);
+      }
+    });
+  }
+
   sw.addEventListener("fetch", (ev) => {
     const e = ev as unknown as FetchEventLike;
     const base = sw.registration.scope;
     const req = e.request;
+    if (req.url.startsWith(base + "disk/")) {
+      const sitePath = new URL(req.url).pathname.slice(new URL(base).pathname.length);
+      e.respondWith(
+        (async (): Promise<Response> => {
+          const bytes = await fromDisk(sitePath);
+          if (bytes === null) return new Response("Not on the disk", { status: 404, headers: { "content-type": "text/plain" } });
+          const ext = /\.([A-Za-z0-9]+)$/.exec(sitePath)?.[1].toLowerCase() ?? "";
+          return new Response(bytes as BodyInit, { status: 200, headers: { "content-type": TYPES[ext] ?? "application/octet-stream" } });
+        })(),
+      );
+      return;
+    }
     if (!req.url.startsWith(base + "TestSuite/")) return;
     const dest = req.destination;
     if (dest !== "document" && dest !== "iframe" && dest !== "frame") return;
