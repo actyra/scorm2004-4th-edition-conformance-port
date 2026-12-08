@@ -2,8 +2,10 @@
  "plants": [
   { "name": "JDOM classes added with Xerces's", "file": "ledger/check.ts", "from": "    if (c.jar !== \"xercesImpl.jar\") continue;\n", "to": "" },
   { "name": "no Xerces class added", "file": "ledger/check.ts", "from": "    if (c.jar !== \"xercesImpl.jar\") continue;\n", "to": "    continue;\n" },
-  { "name": "Xerces units marked as Joda's", "file": "ledger/check.ts", "from": "      library: XERCES_LIBRARY,\n", "to": "      library: \"joda-time-1.1\",\n" },
-  { "name": "Xerces units get no tests", "file": "ledger/check.ts", "from": "      tests: xercesTests,\n", "to": "      tests: [],\n" }
+  { "name": "Xerces units marked as Joda's", "file": "ledger/check.ts", "from": "      kind: \"java-class\",\n      library: XERCES_LIBRARY,\n", "to": "      kind: \"java-class\",\n      library: \"joda-time-1.1\",\n" },
+  { "name": "Xerces units get no tests", "file": "ledger/check.ts", "from": "      library: XERCES_LIBRARY,\n      tests: xercesTests,\n      sha256: c.sha256,\n", "to": "      library: XERCES_LIBRARY,\n      tests: [],\n      sha256: c.sha256,\n" },
+  { "name": "no Xerces resource added", "file": "ledger/check.ts", "from": "  for (const [path, sha256] of Object.entries(xerces.resources)) {\n", "to": "  for (const [path, sha256] of Object.entries({} as Record<string, string>)) {\n" },
+  { "name": "Xerces resources marked as Joda's", "file": "ledger/check.ts", "from": "      kind: \"resource\",\n      library: XERCES_LIBRARY,\n", "to": "      kind: \"resource\",\n      library: \"joda-time-1.1\",\n" }
  ],
  "equivalent": []
 }

@@ -215,7 +215,8 @@ function xercesMemberJdkRefs(cls: string, key: string): string[] {
 /** The Xerces units with at least one member tag in the given sources (the port's, by default), each with its tagged members. */
 function xercesTagged(files?: string[]): Map<string, string[]> {
   const ledger = loadLedger();
-  const units = new Set(ledger.units.filter((u) => u.library === XERCES_LIBRARY).map((u) => u.id));
+  // Classes only: the slice's resources (its message bundles) are library units too, with no members to tag.
+  const units = new Set(ledger.units.filter((u) => u.library === XERCES_LIBRARY && u.kind === "java-class").map((u) => u.id));
   const out = new Map<string, string[]>();
   const coverage = files === undefined ? measure(ledger) : measure(ledger, files);
   assert.deepEqual(coverage.errors, []);

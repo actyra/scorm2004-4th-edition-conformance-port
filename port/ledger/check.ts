@@ -106,6 +106,7 @@ export function loadLedger(): Ledger {
   const xerces = JSON.parse(readFileSync(join(PORT_ROOT, "ledger/xerces-slice.json"), "utf8")) as {
     entryUnits: string[];
     classes: Record<string, { jar: string; super: string | null; members: string[]; sha256: string }>;
+    resources: Record<string, string>;
   };
   const xercesTests = [...new Set(xerces.entryUnits.flatMap((id) => byId.get(id)?.tests ?? []))].sort();
   for (const [name, c] of Object.entries(xerces.classes)) {
@@ -119,6 +120,19 @@ export function loadLedger(): Ledger {
       locations: ["xercesImpl.jar"],
       superName: c.super,
       members: c.members.map(libraryMember),
+    });
+  }
+  // The jar resources the Xerces slice can open (its message bundles), carried byte for byte like Joda's.
+  for (const [path, sha256] of Object.entries(xerces.resources)) {
+    ledger.units.push({
+      id: `resource:${path}`,
+      kind: "resource",
+      library: XERCES_LIBRARY,
+      tests: xercesTests,
+      sha256,
+      locations: ["xercesImpl.jar"],
+      references: [],
+      members: [{ key: "content", kind: "content" }],
     });
   }
   return ledger;

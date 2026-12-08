@@ -73,8 +73,10 @@ test("the Joda slice joins the ledger as library units, counted apart from ADL's
   const lib = l.units.filter((u) => u.library === "joda-time-1.1" && u.kind === "java-class");
   assert.equal(lib.length, 91);
   // The zone data the slice can open joins as library resource units (ledger/joda-slice.json "resources").
-  const libRes = l.units.filter((u) => u.library !== undefined && u.kind === "resource");
+  const libRes = l.units.filter((u) => u.library === "joda-time-1.1" && u.kind === "resource");
   assert.equal(libRes.length, 407);
+  // The other library resources are the Xerces slice's five bundles (the next test).
+  assert.equal(l.units.filter((u) => u.library !== undefined && u.kind === "resource").length, 407 + 5);
   assert.ok(libRes.every((u) => u.library === "joda-time-1.1" && u.id.startsWith("resource:org/joda/time/tz/data/") && u.locations[0] === "joda-time-1.1.jar"));
   assert.ok(libRes.some((u) => u.id === "resource:org/joda/time/tz/data/ZoneInfoMap"));
   assert.equal(l.units.filter((u) => u.library === "joda-time-1.1").length, 91 + 407);
@@ -106,9 +108,22 @@ test("the Xerces slice's xercesImpl.jar classes join the ledger as library units
   // slice reaches; the slice's 49 JDOM classes are not added while translating JDOM is unsettled.
   const { summarize } = await import("../ledger/check.ts");
   const l = loadLedger();
-  const xerces = l.units.filter((u) => u.library === XERCES_LIBRARY);
+  const xerces = l.units.filter((u) => u.library === XERCES_LIBRARY && u.kind === "java-class");
   assert.equal(xerces.length, 409);
-  assert.ok(xerces.every((u) => u.kind === "java-class" && u.locations[0] === "xercesImpl.jar"));
+  assert.ok(xerces.every((u) => u.locations[0] === "xercesImpl.jar"));
+  // The jar's resources the slice can open join as resource units (ledger/xerces-slice.json "resources"): the
+  // bundles named by base name in slice classes (XMLMessageFormatter's org.apache.xerces.impl.msg.XMLMessages,
+  // and the DOM, schema, serializer and regex messages), carried like Joda's zone data.
+  const res = l.units.filter((u) => u.library === XERCES_LIBRARY && u.kind === "resource");
+  assert.deepEqual(res.map((u) => u.id).sort(), [
+    "resource:org/apache/xerces/impl/msg/DOMMessages.properties",
+    "resource:org/apache/xerces/impl/msg/XMLMessages.properties",
+    "resource:org/apache/xerces/impl/msg/XMLSchemaMessages.properties",
+    "resource:org/apache/xerces/impl/msg/XMLSerializerMessages.properties",
+    "resource:org/apache/xerces/impl/xpath/regex/message.properties",
+  ]);
+  assert.ok(res.every((u) => u.locations[0] === "xercesImpl.jar" && JSON.stringify(u.tests) === '["cp"]'));
+  assert.equal(l.units.filter((u) => u.library === XERCES_LIBRARY).length, 409 + 5);
   // xercesImpl.jar also carries the DOM Level 3 Load and Save draft interfaces; two are in the slice. They are
   // W3C's, not Apache's: their license is to be checked before either is translated (step 2 needs neither).
   assert.deepEqual(xerces.filter((u) => !u.id.startsWith("java:org.apache.xerces.")).map((u) => u.id), ["java:org.w3c.dom.ls.DOMBuilderFilter", "java:org.w3c.dom.ls.DocumentLS"]);
@@ -120,7 +135,7 @@ test("the Xerces slice's xercesImpl.jar classes join the ledger as library units
   assert.ok(xerces.every((u) => JSON.stringify(u.tests) === '["cp"]'));
   assert.equal(xerces.find((u) => u.id === "java:org.apache.xerces.impl.XMLEntityManager")!.members.find((m) => m.key === "<clinit>()V")?.kind, "static-init");
   const rows = new Map(summarize(l, measure(l)).map((r) => [r.scope, r]));
-  assert.equal(rows.get("library:" + XERCES_LIBRARY)?.total, 4453);
+  assert.equal(rows.get("library:" + XERCES_LIBRARY)?.total, 4453 + 5);
   assert.equal(rows.get("kind:java-class")?.total, 2687);
 });
 
