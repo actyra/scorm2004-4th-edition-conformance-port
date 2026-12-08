@@ -6,7 +6,8 @@
  *   npm run oracle -- liveconnect oracle/scenarios/liveconnect.json oracle/golden/liveconnect.json
  *
  * Every Java argument type the browser side hands over (String, Boolean, Integer, Double, null, a JSObject)
- * into each parameter type ADL's page applets have (String, boolean, File), alone and among others; argument
+ * into each parameter type ADL's page applets have (String, boolean, File) and into Boolean, the box (which
+ * web/host/liveconnect.ts models though no page applet has it), alone and among others; argument
  * counts that fit no method; a static method; the method name in other cases and a name no method has; one
  * pair of overloads, for the choice by cost. "String parameter, numbers not modeled" holds the Doubles whose
  * text needs Java 8's Double.toString (non-integral, or beyond 2^53): the replay test checks the port refuses
@@ -38,6 +39,7 @@ const scenarios: { name: string; calls: Call[] }[] = [
   { name: "String parameter", calls: each("s", [...strings, ...booleans, ...integers, ...modeledDoubles, N, ...objects]) },
   { name: "String parameter, numbers not modeled", calls: each("s", unmodeledDoubles) },
   { name: "boolean parameter", calls: each("z", [...booleans, ...strings, ...integers, D("0"), D("-0"), D("1"), D("0.5"), D("-0.5"), D("NaN"), D("Infinity"), D("-Infinity"), D("1e300"), N, ...objects]) },
+  { name: "Boolean parameter", calls: each("zb", [...booleans, S(""), S("x"), S("false"), I(0), I(2), D("0"), D("-0"), D("NaN"), D("0.5"), N, J("[object Object]")]) },
   { name: "File parameter", calls: each("f", [N, S("C:\\x.txt"), S(""), B(true), I(0), D("1"), J("[object Object]")]) },
   {
     name: "several parameters",

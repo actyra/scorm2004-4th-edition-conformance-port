@@ -2,7 +2,7 @@
  * For oracle/liveconnect-oracle.js: the class the Java 8 plug-in's own LiveConnect code
  * (sun.plugin2.liveconnect.JavaClass, with LiveConnectSupport's DefaultConversionDelegate) calls, one method
  * per parameter shape ADL's page applets have (web/host/applet-methods.ts): String, boolean, File, several of
- * them, and none; returns of String, a null String, boolean and void; one static method; one mixed-case name
+ * them, and none; and Boolean, the box, which the port models too though no page applet has it; returns of String, a null String, boolean and void; one static method; one mixed-case name
  * (the plug-in's lower-case lookup); one pair of overloads (its choice by conversion cost). Each method answers
  * what it was given, so the record shows each conversion's result. web/host/liveconnect.ts's replay test
  * (test/liveconnect.test.ts) has the same methods.
@@ -22,6 +22,10 @@ public class LiveConnectProbe {
 
     public String z(boolean a) {
         return "z(" + a + ")";
+    }
+
+    public String zb(Boolean a) {
+        return "zb(" + a + ")";
     }
 
     public String f(File a) {

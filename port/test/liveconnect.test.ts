@@ -27,6 +27,9 @@ class Probe {
   z(a: boolean): string {
     return `z(${a})`;
   }
+  zb(a: boolean | null): string {
+    return `zb(${a})`;
+  }
   f(a: unknown): string {
     return `f(${a === null ? "null" : "a File"})`;
   }
@@ -70,6 +73,7 @@ const S = "Ljava/lang/String;";
 const PROBE_METHODS: JavaMethod[] = [
   { name: "s", descriptor: `(${S})${S}`, ts: "s" },
   { name: "z", descriptor: `(Z)${S}`, ts: "z" },
+  { name: "zb", descriptor: `(Ljava/lang/Boolean;)${S}`, ts: "zb" },
   { name: "f", descriptor: `(Ljava/io/File;)${S}`, ts: "f" },
   { name: "sz", descriptor: `(${S}Z)${S}`, ts: "sz" },
   { name: "zzz", descriptor: `(ZZZ)${S}`, ts: "zzz" },

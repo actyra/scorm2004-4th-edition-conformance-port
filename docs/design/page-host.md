@@ -131,12 +131,14 @@ CFR 0.152:
 
 The equivalence evidence is the plug-in itself. `oracle/liveconnect-oracle.js` runs the plug-in's `JavaClass`
 and delegate on Java 8 against a probe class, `portoracle.LiveConnectProbe`, with one method per parameter
-shape the page applets have. The golden, `oracle/golden/liveconnect.json`, holds 145 calls in 9 scenarios,
-recorded twice byte for byte. `test/liveconnect.test.ts` replays it on a mirror of the probe, and 36 plants
-are caught.
+shape the page applets have, and one taking `Boolean`, the box, which the port models although no page applet
+has it. The golden, `oracle/golden/liveconnect.json`, holds 158 calls in 10 scenarios, recorded twice byte for
+byte. `test/liveconnect.test.ts` replays it on a mirror of the probe, and the 38 plants in
+`oracle/plants/liveconnect.json` are all caught. The gate's coverage includes `web/host/liveconnect.ts`, at
+100% (since #70).
 
 What the golden shows, for the types ADL's applets have (all of their parameters are `String`, `boolean` or
-`File`):
+`File`), and for the box:
 
 - **To `String`.** A string is kept as it is, and a Boolean becomes `"true"` or `"false"`. A number becomes
   `NumberFormat.getNumberInstance().parse(n.toString()).toString()`, as follows:
@@ -149,6 +151,7 @@ What the golden shows, for the types ADL's applets have (all of their parameters
   when empty, so `"false"` is **true**: `ContentPackageInstructions.htm`'s End Test button passes `'true'`,
   which comes through, and the same path would make `'false'` true. null and page objects fit no `boolean`
   parameter: "No method found".
+- **To `Boolean`, the box.** As to `boolean`, except that null fits and stays null.
 - **To `File`.** Only null fits. The one `File` parameter is `ContentPackageDriver.deleteDir`, which no page
   calls.
 - **Results.** A String comes back as a string or null, a boolean as a boolean, and void as `undefined`.
@@ -318,4 +321,4 @@ box cannot give: H8, open.
 | H6 | A Swing message box is a box the host draws over the JVM's page, and the applet carries on without waiting for OK (D10) | The JRE's window has no browser equivalent, and the port's thread cannot block in a page |
 | H7 | `System.exit` stops and destroys the JVM's applets and refuses any later one; the pages stay open | The plug-in's JVM ended with the browser's Java; a page cannot end its own browser |
 | H8 | OPEN (2026-12-08): a Swing confirm dialog (`JOptionPane.showConfirmDialog`, LMSTestCaseInterface.askAboutSequencingStuff) needs the person's answer before the call returns. H6's box returns at once, which is right only for a method that returns nothing; `window.confirm()` blocks but is ruled out for code Actyra writes. The page host installs no confirm dialog yet, so the call is refused. Candidates, to decide when LMSTestApplet is ported: run the JVM's calls off the page's thread and block it on the answer (a worker waiting with Atomics.wait, which needs cross-origin isolation; the service worker could add the COOP and COEP headers GitHub Pages does not send), or make the calls that can reach a dialog resumable | The JRE's modal box blocks the applet's thread; a page's script cannot block for a person without `alert`-family dialogs |
-| H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
+| H9 | An applet element answers only its class's own public methods (and those of ADL superclasses), each by its exact Java name. The plug-in also found a method named in any other case (`GETPATH` for `getPath`) and offered every public method inherited from `java.applet.Applet` and up (`sun.plugin.javascript.ReflectUtil.getJScriptMethods`). No page of the suite does either: `port/scripts/survey-h9.mjs` (run from port/, after `npm run build:web`) found no call in another case of the table's 98 names, and no call of the 216 inherited names on an applet (`toString` and `removeAll` appear, on an array, a frame and a returned string). The SCO under test does not reach an element either: its API is `SCOWrapper.htm`'s `API_1484_11 = new APIObject2004()`, a JavaScript object in its own window whose methods are `API_13.js`'s functions, which call the element by exact name (and the same in `CP_SCOWrapper.htm`). The JVM's own `call` keeps the lower-case lookup | An element answers only the property names defined on it; a host object cannot be a Proxy that answers any name. The port's JDK classes do not have all of `Applet`'s and `Component`'s methods |
