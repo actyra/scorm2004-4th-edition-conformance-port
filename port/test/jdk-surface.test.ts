@@ -247,6 +247,24 @@ test("every JDK member a translated member of the Xerces slice uses is covered i
   assert.equal(problems.length, 0, `not in ledger/jdk-shims.json:\n${problems.join("\n")}`);
 });
 
+/**
+ * The gate above checks that an entry exists. An entry written for ADL or Joda (String.charAt's javaCharAt,
+ * arraycopy's element loop) would pass it while describing another shim than the one the Xerces translation
+ * calls, so each entry a translated Xerces member relies on must also name that class (its outer class, for a
+ * nested one): the entry was then read and extended for it, in the pull request that translated it.
+ */
+test("every ledger entry a translated Xerces member relies on names that class", () => {
+  const tagged = xercesTagged();
+  const problems: string[] = [];
+  for (const [id, keys] of [...tagged.entries()].sort()) {
+    const cls = id.slice("java:".length);
+    const simple = cls.slice(cls.lastIndexOf(".") + 1).replace(/\$.*/, "");
+    const refs = [...new Set(keys.flatMap((k) => xercesMemberJdkRefs(cls, k)))].sort();
+    for (const r of refs) if (r in shims && !new RegExp(`\\b${simple}\\b`).test(shims[r])) problems.push(`${r}: does not name ${simple} (${id})`);
+  }
+  assert.deepEqual(problems, []);
+});
+
 test("the Xerces gate reads a member's JDK references from the jar as the slice does, for every xercesImpl.jar class", () => {
   // Per member, a whole class gives exactly the slice's per-class list. (Two JDOM classes differ, on a field
   // they inherit from a JDK class; JDOM is not in the ledger, so the gate never reads them.)

@@ -7,7 +7,7 @@ import java.util.GregorianCalendar;
  * The JVM's own long instructions for the jdk oracle (oracle/jdk-oracle.js, cases "long" and
  * "calendarMax"). A script cannot do long arithmetic itself: Nashorn turns a long into a double as soon
  * as script code computes with it. Each method here is compiled by javac to the one instruction it
- * names (ladd, lsub, lmul, ldiv, lrem, lshl, lshr, lushr, lcmp, l2i), and operands and results cross into
+ * names (ladd, lsub, lmul, ldiv, lrem, lshl, lshr, lushr, lcmp, l2i, and irem on two ints), and operands and results cross into
  * the script as decimal text, so nothing passes through a double.
  */
 public final class LongOps {
@@ -29,6 +29,8 @@ public final class LongOps {
         if (op.equals("cmp")) return Integer.toString(x < y ? -1 : x == y ? 0 : 1);
         if (op.equals("l2i")) return Integer.toString((int) x);
         if (op.equals("abs")) return Long.toString(Math.abs(x));
+        // irem on the int operands (SymbolTable's hash % fTableSize): both must be ints.
+        if (op.equals("irem")) return Integer.toString(Math.toIntExact(x) % Math.toIntExact(y));
         throw new IllegalArgumentException("unknown op " + op);
     }
 

@@ -66,10 +66,11 @@ function digitCountRuns(from: number, to: number): string {
   if (run > 0) runs.push(`${last}:${run}`);
   return runs.join(",");
 }
-import { javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
+import { javaIntRem, javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
 import type { CharIoOp, LongOp } from "../oracle/jdk-cases.ts";
 import { JavaBufferedWriter, JavaFileReader, JavaFileWriter, javaUtf8Decode } from "../src/java/chario.ts";
 import { JavaBufferedReader, JavaRuntime, setHostExec } from "../src/java/process.ts";
+import { arraycopyChars, charCode, getChars, newChars, stringFromChars, stringOfChars } from "../src/java/chars.ts";
 
 type Result = { ret: unknown } | { thr: string };
 
@@ -103,6 +104,11 @@ function longOp(op: LongOp, a: bigint, b: bigint): string {
     case "cmp": return String(a < b ? -1 : a === b ? 0 : 1);
     case "l2i": return String(javaLongToInt(a));
     case "abs": return String(javaMathAbsLong(a));
+    // -0 written out: String(-0) is "0", which would hide JavaScript's -7 % 7 from the JVM's 0.
+    case "irem": {
+      const r = javaIntRem(Number(a), n);
+      return Object.is(r, -0) ? "-0" : String(r);
+    }
   }
 }
 
@@ -752,6 +758,27 @@ function run(c: JdkCase): unknown {
     case "concat": return javaConcat(c.a, c.b);
     case "regionMatches": return javaRegionMatches(c.s, c.ignoreCase, c.to, c.other, c.oo, c.len);
     case "stringHash": return javaHashCode(c.s);
+    case "chars": {
+      // As the oracle does: an array given as its text, recorded as the code units it holds afterwards.
+      const fromText = (s: string | null) => (s === null ? null : Uint16Array.from({ length: s.length }, (_, i) => s.charCodeAt(i)));
+      switch (c.op) {
+        case "newArray": return [...newChars(c.n)];
+        case "charAt": return charCode(c.s, c.i);
+        case "getChars": {
+          const dst = fromText(c.dst);
+          getChars(c.s, c.b, c.e, dst, c.db);
+          return [...dst!];
+        }
+        case "arraycopy": {
+          const src = fromText(c.src);
+          const to = c.dst === "same" ? src : fromText(c.dst);
+          arraycopyChars(src, c.sp, to, c.dp, c.n);
+          return [...to!];
+        }
+        case "newString": return units(c.off === undefined ? stringOfChars(fromText(c.a)) : stringFromChars(fromText(c.a), c.off, c.n!));
+      }
+      throw new Error("bad chars op");
+    }
     case "throwable": {
       const simple = c.cls.slice(c.cls.lastIndexOf(".") + 1);
       const t = new JavaException(simple, c.msg);

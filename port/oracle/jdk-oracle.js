@@ -476,6 +476,64 @@ function bytesSummary(b) {
   return b.length + ":" + (from > 0 ? ".." : "") + h;
 }
 
+/**
+ * Case "chars" (oracle/jdk-cases.ts): char and char[] as src/java/chars.ts gives them to Xerces. An array is
+ * given as its text (null for null) and recorded as the code units it holds afterwards; a char as its code.
+ */
+var CharArray = Java.type("char[]");
+function charArray(s) {
+  return s === null ? null : new JString(s).toCharArray();
+}
+// Nashorn gives a Java char to script code as a one-character string (a char[] element as a Character
+// object), so a code is read with String(x).charCodeAt(0); "| 0" on it would give 0.
+function code(ch) {
+  return String(ch).charCodeAt(0);
+}
+function codes(a) {
+  var out = [];
+  for (var i = 0; i < a.length; i++) out.push(code(a[i]));
+  return out;
+}
+function textCodes(s) {
+  var out = [];
+  for (var i = 0; i < s.length(); i++) out.push(code(s.charAt(i)));
+  return out;
+}
+function chars(c) {
+  switch (c.op) {
+    case "newArray": return codes(java.lang.reflect.Array.newInstance(java.lang.Character.TYPE, c.n | 0));
+    // By reflection, as case "charAt" does: Nashorn treats a java.lang.String as a script string, whose
+    // charAt(-1) is "" instead of Java's exception.
+    case "charAt": return code(call(M.charAt, new JString(c.s), java.lang.Integer.valueOf(c.i)));
+    case "getChars": {
+      var dst = charArray(c.dst);
+      call(JString.class.getMethod("getChars", Java.to([INT, INT, CharArray.class, INT], "java.lang.Class[]")), new JString(c.s),
+        java.lang.Integer.valueOf(c.b), java.lang.Integer.valueOf(c.e), dst, java.lang.Integer.valueOf(c.db));
+      return codes(dst);
+    }
+    case "arraycopy": {
+      var src = charArray(c.src);
+      var to = c.dst === "same" ? src : charArray(c.dst);
+      java.lang.System.arraycopy(src, c.sp | 0, to, c.dp | 0, c.n | 0);
+      return codes(to);
+    }
+    case "newString": {
+      var a = charArray(c.a);
+      var s;
+      try {
+        s = c.off === undefined
+          ? JString.class.getConstructor(Java.to([CharArray.class], "java.lang.Class[]")).newInstance(Java.to([a], "java.lang.Object[]"))
+          : JString.class.getConstructor(Java.to([CharArray.class, INT, INT], "java.lang.Class[]")).newInstance(Java.to([a, java.lang.Integer.valueOf(c.off), java.lang.Integer.valueOf(c.n)], "java.lang.Object[]"));
+      } catch (e) {
+        if (e instanceof Java.type("java.lang.reflect.InvocationTargetException")) throw e.getCause();
+        throw e;
+      }
+      return textCodes(s);
+    }
+    default: throw new Error("bad chars op " + c.op);
+  }
+}
+
 function run(c) {
   switch (c.fn) {
     case "split": {
@@ -854,6 +912,7 @@ function run(c) {
       return call(M.regionMatches, recv(c.s), java.lang.Boolean.valueOf(c.ignoreCase), I.valueOf(c.to), str(c.other), I.valueOf(c.oo), I.valueOf(c.len));
     }
     case "stringHash": return call(M.hashCode, recv(c.s)) | 0;
+    case "chars": return chars(c);
     case "throwable": {
       // Built by reflection, so the (String) constructor is the one called, with the message as given.
       var K = java.lang.Class.forName(c.cls);

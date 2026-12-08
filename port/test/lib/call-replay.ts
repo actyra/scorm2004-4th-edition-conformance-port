@@ -200,6 +200,12 @@ function convertArg(a: unknown, d: string | undefined): unknown {
   if (d === "Ljava/lang/Number;" && typeof a === "number" && !(Number.isInteger(a) && a >= -2147483648 && a <= 2147483647)) {
     throw new Error(`replay: Number argument ${a} is not an int`);
   }
+  // A char[] parameter (Xerces's, src/java/chars.ts) takes a Uint16Array; the scenario gives the code units.
+  if (d === "[C" && Array.isArray(a)) {
+    if (!a.every((u) => typeof u === "number" && Number.isInteger(u) && u >= 0 && u <= 65535)) throw new Error("replay: char[] argument must be code units");
+    return Uint16Array.from(a as number[]);
+  }
+  if (d === "C" && typeof a === "number" && !(Number.isInteger(a) && a >= 0 && a <= 65535)) throw new Error(`replay: char argument ${a} is not a code unit`);
   if (isLongParam && typeof a === "number") {
     if (!Number.isSafeInteger(a)) throw new Error(`replay: long argument ${a} is not a safe integer; use {"long": "..."}`);
     return BigInt(a);
@@ -253,8 +259,9 @@ function record(v: unknown, retDesc: string): unknown {
     return { double: dv.getBigInt64(0).toString() };
   }
   if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return v;
-  // As the oracle does: an array by its length; its elements are read with element steps.
-  if (Array.isArray(v)) return { array: v.length };
+  // As the oracle does: an array by its length; its elements are read with element steps. A byte[] or
+  // char[] is a typed array in the port (src/java/chars.ts, XMLChar.CHARS).
+  if (Array.isArray(v) || v instanceof Uint16Array || v instanceof Int8Array) return { array: v.length };
   const o = v as { hasMoreElements?: unknown; nextElement?: unknown; toString(): string };
   if (typeof o.hasMoreElements === "function" && typeof o.nextElement === "function") {
     const e = v as Enumeration<unknown>;
@@ -277,6 +284,7 @@ function record(v: unknown, retDesc: string): unknown {
   if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
   // As the oracle does: a Joda object is recorded without running its code.
   if (name.startsWith("org.joda.")) return { obj: name, str: "<joda>" };
+  if (name.startsWith("org.apache.xerces.")) return { obj: name, str: "<xerces>" };
   // As the oracle does: an AWT component (the port models only java.applet.Applet) is recorded as <component>.
   if (v instanceof JavaComponent) {
     const made = madeComponents.get(v);
@@ -680,9 +688,13 @@ export function replay(scenario: Scenario): StepRecord[] {
           // As the oracle does: java.lang.reflect.Array.get on the ref; null is a NullPointerException.
           const arr = refs[s.element];
           if (arr === null) throwJava("NullPointerException");
-          if (!Array.isArray(arr)) throw new Error(`replay: ref ${s.element} is not an array`);
-          if (s.index! < 0 || s.index! >= arr.length) throw new Error(`replay: element step: index ${s.index} outside an array of ${arr.length}`);
-          v = arr[s.index!];
+          // A char[] (Uint16Array, src/java/chars.ts) element is a Character to the oracle, recorded as its
+          // one-character string; a byte[] (Int8Array) element is a Byte, recorded as its number.
+          const typed = arr instanceof Uint16Array || arr instanceof Int8Array;
+          if (!Array.isArray(arr) && !typed) throw new Error(`replay: ref ${s.element} is not an array`);
+          const list = arr as ArrayLike<unknown>;
+          if (s.index! < 0 || s.index! >= list.length) throw new Error(`replay: element step: index ${s.index} outside an array of ${list.length}`);
+          v = arr instanceof Uint16Array ? String.fromCharCode(arr[s.index!]) : list[s.index!];
         } else if (s.hashtable !== undefined) {
           // A java.util.Hashtable of default capacity, the pairs put in order; recorded by its size, as the
           // oracle does. The oracle refuses number and null values, so a scenario's values are strings or refs.
@@ -705,7 +717,8 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (owner === null) throw new Error(`replay: no field ${s.field} on ${javaClass} or its superclasses`);
           if (s.set !== undefined) {
             // An assignment, as ADL code assigns public fields directly; recorded as ret null.
-            holder[tsName(owner.id, owner.key)] = put(s.value);
+            // Converted by the field's type, as the oracle's put is (a char[] field takes a Uint16Array).
+            holder[tsName(owner.id, owner.key)] = put(convertArg(s.value, owner.key.slice(owner.key.indexOf(":") + 1)));
             retDesc = "V";
             v = null;
           } else {

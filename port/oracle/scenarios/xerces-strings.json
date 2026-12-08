@@ -1,0 +1,2203 @@
+[
+ {
+  "name": "SymbolTable: one bucket, every symbol colliding",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "(I)V",
+    "args": [
+     1
+    ],
+    "as": "t"
+   },
+   {
+    "get": "t",
+    "field": "fTableSize"
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abc"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "ab"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "xbc"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abx"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abc"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      45,
+      45,
+      97,
+      98,
+      99,
+      45,
+      45
+     ],
+     2,
+     3
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      97,
+      98,
+      100
+     ],
+     0,
+     3
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abd"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      97,
+      98
+     ],
+     0,
+     2
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      120,
+      97,
+      98
+     ],
+     1,
+     0
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "get": "t",
+    "field": "fBuckets",
+    "as": "tb"
+   },
+   {
+    "element": "tb",
+    "index": 0,
+    "as": "te0"
+   },
+   {
+    "get": "te0",
+    "field": "symbol"
+   },
+   {
+    "get": "te0",
+    "field": "characters",
+    "as": "te0c"
+   },
+   {
+    "get": "te0",
+    "field": "next",
+    "as": "te1"
+   },
+   {
+    "get": "te1",
+    "field": "symbol"
+   },
+   {
+    "get": "te1",
+    "field": "characters",
+    "as": "te1c"
+   },
+   {
+    "get": "te1",
+    "field": "next",
+    "as": "te2"
+   },
+   {
+    "get": "te2",
+    "field": "symbol"
+   },
+   {
+    "get": "te2",
+    "field": "characters",
+    "as": "te2c"
+   },
+   {
+    "get": "te2",
+    "field": "next",
+    "as": "te3"
+   },
+   {
+    "get": "te3",
+    "field": "symbol"
+   },
+   {
+    "get": "te3",
+    "field": "characters",
+    "as": "te3c"
+   },
+   {
+    "get": "te3",
+    "field": "next",
+    "as": "te4"
+   },
+   {
+    "get": "te4",
+    "field": "symbol"
+   },
+   {
+    "get": "te4",
+    "field": "characters",
+    "as": "te4c"
+   },
+   {
+    "get": "te4",
+    "field": "next",
+    "as": "te5"
+   },
+   {
+    "get": "te5",
+    "field": "symbol"
+   },
+   {
+    "get": "te5",
+    "field": "characters",
+    "as": "te5c"
+   },
+   {
+    "get": "te5",
+    "field": "next",
+    "as": "te6"
+   },
+   {
+    "element": "te1c",
+    "index": 0
+   },
+   {
+    "element": "te1c",
+    "index": 2
+   }
+  ]
+ },
+ {
+  "name": "SymbolTable: the default table and a 7-entry one spread the same symbols",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "fTableSize"
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "(I)V",
+    "args": [
+     7
+    ],
+    "as": "s"
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "xml"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "xml"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "xml"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "version"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "version"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "version"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "encoding"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "encoding"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "encoding"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "CP"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "CP"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "CP"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "LMS"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "LMS"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "LMS"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "été"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "été"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "été"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "￿￿￿￿￿￿￿￿"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "￿￿￿￿￿￿￿￿"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "￿￿￿￿￿￿￿￿"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "zzzzzzzz"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "zzzzzzzz"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "zzzzzzzz"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "item"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "item"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "item"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "title"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "title"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "title"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "adlcp"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "adlcp"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "adlcp"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "imsss"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "imsss"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "imsss"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s0_b"
+   },
+   {
+    "element": "s0_b",
+    "index": 0,
+    "as": "s0_e0"
+   },
+   {
+    "get": "s0_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s0_e0",
+    "field": "characters",
+    "as": "s0_e0c"
+   },
+   {
+    "get": "s0_e0",
+    "field": "next",
+    "as": "s0_e1"
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s1_b"
+   },
+   {
+    "element": "s1_b",
+    "index": 1,
+    "as": "s1_e0"
+   },
+   {
+    "get": "s1_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s1_e0",
+    "field": "characters",
+    "as": "s1_e0c"
+   },
+   {
+    "get": "s1_e0",
+    "field": "next",
+    "as": "s1_e1"
+   },
+   {
+    "get": "s1_e1",
+    "field": "symbol"
+   },
+   {
+    "get": "s1_e1",
+    "field": "characters",
+    "as": "s1_e1c"
+   },
+   {
+    "get": "s1_e1",
+    "field": "next",
+    "as": "s1_e2"
+   },
+   {
+    "get": "s1_e2",
+    "field": "symbol"
+   },
+   {
+    "get": "s1_e2",
+    "field": "characters",
+    "as": "s1_e2c"
+   },
+   {
+    "get": "s1_e2",
+    "field": "next",
+    "as": "s1_e3"
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s2_b"
+   },
+   {
+    "element": "s2_b",
+    "index": 2,
+    "as": "s2_e0"
+   },
+   {
+    "get": "s2_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s2_e0",
+    "field": "characters",
+    "as": "s2_e0c"
+   },
+   {
+    "get": "s2_e0",
+    "field": "next",
+    "as": "s2_e1"
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s3_b"
+   },
+   {
+    "element": "s3_b",
+    "index": 3,
+    "as": "s3_e0"
+   },
+   {
+    "get": "s3_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s3_e0",
+    "field": "characters",
+    "as": "s3_e0c"
+   },
+   {
+    "get": "s3_e0",
+    "field": "next",
+    "as": "s3_e1"
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s4_b"
+   },
+   {
+    "element": "s4_b",
+    "index": 4,
+    "as": "s4_e0"
+   },
+   {
+    "get": "s4_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s4_e0",
+    "field": "characters",
+    "as": "s4_e0c"
+   },
+   {
+    "get": "s4_e0",
+    "field": "next",
+    "as": "s4_e1"
+   },
+   {
+    "get": "s4_e1",
+    "field": "symbol"
+   },
+   {
+    "get": "s4_e1",
+    "field": "characters",
+    "as": "s4_e1c"
+   },
+   {
+    "get": "s4_e1",
+    "field": "next",
+    "as": "s4_e2"
+   },
+   {
+    "get": "s4_e2",
+    "field": "symbol"
+   },
+   {
+    "get": "s4_e2",
+    "field": "characters",
+    "as": "s4_e2c"
+   },
+   {
+    "get": "s4_e2",
+    "field": "next",
+    "as": "s4_e3"
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s5_b"
+   },
+   {
+    "element": "s5_b",
+    "index": 5,
+    "as": "s5_e0"
+   },
+   {
+    "get": "s5_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s5_e0",
+    "field": "characters",
+    "as": "s5_e0c"
+   },
+   {
+    "get": "s5_e0",
+    "field": "next",
+    "as": "s5_e1"
+   },
+   {
+    "get": "s5_e1",
+    "field": "symbol"
+   },
+   {
+    "get": "s5_e1",
+    "field": "characters",
+    "as": "s5_e1c"
+   },
+   {
+    "get": "s5_e1",
+    "field": "next",
+    "as": "s5_e2"
+   },
+   {
+    "get": "s",
+    "field": "fBuckets",
+    "as": "s6_b"
+   },
+   {
+    "element": "s6_b",
+    "index": 6,
+    "as": "s6_e0"
+   },
+   {
+    "get": "s6_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "s6_e0",
+    "field": "characters",
+    "as": "s6_e0c"
+   },
+   {
+    "get": "s6_e0",
+    "field": "next",
+    "as": "s6_e1"
+   },
+   {
+    "get": "s6_e1",
+    "field": "symbol"
+   },
+   {
+    "get": "s6_e1",
+    "field": "characters",
+    "as": "s6_e1c"
+   },
+   {
+    "get": "s6_e1",
+    "field": "next",
+    "as": "s6_e2"
+   },
+   {
+    "get": "s6_e2",
+    "field": "symbol"
+   },
+   {
+    "get": "s6_e2",
+    "field": "characters",
+    "as": "s6_e2c"
+   },
+   {
+    "get": "s6_e2",
+    "field": "next",
+    "as": "s6_e3"
+   },
+   {
+    "get": "d",
+    "field": "fBuckets",
+    "as": "d46_b"
+   },
+   {
+    "element": "d46_b",
+    "index": 46,
+    "as": "d46_e0"
+   },
+   {
+    "get": "d46_e0",
+    "field": "symbol"
+   },
+   {
+    "get": "d46_e0",
+    "field": "characters",
+    "as": "d46_e0c"
+   },
+   {
+    "get": "d46_e0",
+    "field": "next",
+    "as": "d46_e1"
+   },
+   {
+    "get": "d46_e1",
+    "field": "symbol"
+   },
+   {
+    "get": "d46_e1",
+    "field": "characters",
+    "as": "d46_e1c"
+   },
+   {
+    "get": "d46_e1",
+    "field": "next",
+    "as": "d46_e2"
+   }
+  ]
+ },
+ {
+  "name": "SymbolTable.hash: int overflow and the 27-bit mask, by String and char[]",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "t"
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "￿￿￿￿￿￿￿￿"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "zzzzzzzz"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "𐀀￿￿￿￿￿￿￿￿q"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "The quick brown fox jumps over the lazy dog"
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535,
+      65535
+     ],
+     0,
+     8
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      46,
+      122,
+      122,
+      122,
+      122,
+      122,
+      122,
+      122,
+      122,
+      46
+     ],
+     1,
+     8
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     0,
+     0
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     3,
+     0
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     9,
+     -1
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     1,
+     3
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     -2,
+     1
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "([CII)I",
+    "args": [
+     null,
+     0,
+     0
+    ]
+   },
+   {
+    "call": "t",
+    "method": "hash",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "SymbolTable: where Java throws",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "(I)V",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "(I)V",
+    "args": [
+     0
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "t"
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     2,
+     2
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     null,
+     0,
+     0
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     0,
+     -1
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     4,
+     0
+    ]
+   },
+   {
+    "call": "t",
+    "method": "addSymbol",
+    "desc": "([CII)Ljava/lang/String;",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     3,
+     0
+    ]
+   },
+   {
+    "get": "t",
+    "field": "fBuckets",
+    "as": "tb"
+   },
+   {
+    "element": "tb",
+    "index": 0,
+    "as": "te0"
+   },
+   {
+    "get": "te0",
+    "field": "symbol"
+   },
+   {
+    "get": "te0",
+    "field": "characters",
+    "as": "te0c"
+   },
+   {
+    "get": "te0",
+    "field": "next",
+    "as": "te1"
+   }
+  ]
+ },
+ {
+  "name": "XMLString: setValues and toString",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XMLString",
+    "desc": "()V",
+    "args": [],
+    "as": "x"
+   },
+   {
+    "get": "x",
+    "field": "ch"
+   },
+   {
+    "get": "x",
+    "field": "offset"
+   },
+   {
+    "get": "x",
+    "field": "length"
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      60,
+      104,
+      101,
+      108,
+      108,
+      111,
+      47,
+      62
+     ],
+     1,
+     5
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "x",
+    "field": "ch",
+    "as": "xc"
+   },
+   {
+    "element": "xc",
+    "index": 0
+   },
+   {
+    "get": "x",
+    "field": "offset"
+   },
+   {
+    "get": "x",
+    "field": "length"
+   },
+   {
+    "new": "org.apache.xerces.xni.XMLString",
+    "desc": "()V",
+    "args": [],
+    "as": "y"
+   },
+   {
+    "call": "y",
+    "method": "setValues",
+    "desc": "(Lorg/apache/xerces/xni/XMLString;)V",
+    "args": [
+     {
+      "ref": "x"
+     }
+    ]
+   },
+   {
+    "get": "y",
+    "field": "ch",
+    "as": "yc"
+   },
+   {
+    "same": [
+     "xc",
+     "yc"
+    ]
+   },
+   {
+    "call": "y",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     0,
+     0
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     1,
+     -4
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     1,
+     2
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     -1,
+     1
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "(Lorg/apache/xerces/xni/XMLString;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "x",
+    "field": "length"
+   }
+  ]
+ },
+ {
+  "name": "XMLStringBuffer: append without and with growth, from each argument type",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "()V",
+    "args": [],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch"
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "call": "b",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(C)V",
+    "args": [
+     60
+    ]
+   },
+   {
+    "get": "b",
+    "field": "fOneCharBuffer",
+    "as": "one"
+   },
+   {
+    "element": "one",
+    "index": 0
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "svg"
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      120,
+      120,
+      58,
+      112,
+      97,
+      116,
+      104,
+      32,
+      121,
+      121
+     ],
+     2,
+     5
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.XMLString",
+    "desc": "()V",
+    "args": [],
+    "as": "x"
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      60,
+      33,
+      55296,
+      56320,
+      47,
+      62
+     ],
+     2,
+     4
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Lorg/apache/xerces/xni/XMLString;)V",
+    "args": [
+     {
+      "ref": "x"
+     }
+    ]
+   },
+   {
+    "call": "b",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "get": "b",
+    "field": "ch"
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "0123456789abcdefghij"
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch"
+   },
+   {
+    "call": "b",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107
+     ],
+     0,
+     60
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch"
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(C)V",
+    "args": [
+     65535
+    ]
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "bc"
+   },
+   {
+    "element": "bc",
+    "index": 96
+   },
+   {
+    "element": "bc",
+    "index": 0
+   },
+   {
+    "set": "b",
+    "field": "offset",
+    "value": 5
+   },
+   {
+    "call": "b",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "b",
+    "field": "offset"
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "get": "b",
+    "field": "ch"
+   },
+   {
+    "call": "b",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "b",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "XMLStringBuffer: zero and negative sizes, and where append throws",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     0
+    ],
+    "as": "z"
+   },
+   {
+    "get": "z",
+    "field": "ch"
+   },
+   {
+    "call": "z",
+    "method": "append",
+    "desc": "(C)V",
+    "args": [
+     65
+    ]
+   },
+   {
+    "get": "z",
+    "field": "ch"
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     0
+    ],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "abc"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "ch"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     4
+    ],
+    "as": "b"
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     null,
+     0,
+     0
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     2,
+     2
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     -1,
+     1
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     0,
+     -1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Lorg/apache/xerces/xni/XMLString;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.XMLString",
+    "desc": "()V",
+    "args": [],
+    "as": "x"
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Lorg/apache/xerces/xni/XMLString;)V",
+    "args": [
+     {
+      "ref": "x"
+     }
+    ]
+   },
+   {
+    "get": "b",
+    "field": "length"
+   },
+   {
+    "call": "b",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     3
+    ],
+    "as": "e"
+   },
+   {
+    "call": "e",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98,
+      99
+     ],
+     0,
+     3
+    ]
+   },
+   {
+    "get": "e",
+    "field": "ch"
+   },
+   {
+    "call": "e",
+    "method": "append",
+    "desc": "(C)V",
+    "args": [
+     100
+    ]
+   },
+   {
+    "get": "e",
+    "field": "ch"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     2
+    ],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ab"
+    ]
+   },
+   {
+    "get": "f",
+    "field": "ch"
+   },
+   {
+    "call": "f",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "f",
+    "field": "fOneCharBuffer",
+    "value": null
+   },
+   {
+    "call": "f",
+    "method": "append",
+    "desc": "(C)V",
+    "args": [
+     99
+    ]
+   },
+   {
+    "set": "f",
+    "field": "fOneCharBuffer",
+    "value": []
+   },
+   {
+    "call": "f",
+    "method": "append",
+    "desc": "(C)V",
+    "args": [
+     99
+    ]
+   },
+   {
+    "call": "f",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "b",
+    "field": "ch",
+    "value": null
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "b",
+    "method": "append",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97
+     ],
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "QName: the setters, clear and a copy",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "args": [],
+    "as": "q"
+   },
+   {
+    "get": "q",
+    "field": "prefix"
+   },
+   {
+    "get": "q",
+    "field": "localpart"
+   },
+   {
+    "get": "q",
+    "field": "rawname"
+   },
+   {
+    "get": "q",
+    "field": "uri"
+   },
+   {
+    "call": "q",
+    "method": "setValues",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "adlcp",
+     "location",
+     "adlcp:location",
+     "http://www.adlnet.org/xsd/adlcp_v1p3"
+    ]
+   },
+   {
+    "get": "q",
+    "field": "prefix"
+   },
+   {
+    "get": "q",
+    "field": "localpart"
+   },
+   {
+    "get": "q",
+    "field": "rawname"
+   },
+   {
+    "get": "q",
+    "field": "uri"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "setValues",
+    "desc": "(Lorg/apache/xerces/xni/QName;)V",
+    "args": [
+     {
+      "ref": "q"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "prefix"
+   },
+   {
+    "get": "r",
+    "field": "localpart"
+   },
+   {
+    "get": "r",
+    "field": "rawname"
+   },
+   {
+    "get": "r",
+    "field": "uri"
+   },
+   {
+    "call": "q",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "q",
+    "field": "prefix"
+   },
+   {
+    "get": "q",
+    "field": "localpart"
+   },
+   {
+    "get": "q",
+    "field": "rawname"
+   },
+   {
+    "get": "q",
+    "field": "uri"
+   },
+   {
+    "get": "r",
+    "field": "prefix"
+   },
+   {
+    "get": "r",
+    "field": "localpart"
+   },
+   {
+    "get": "r",
+    "field": "rawname"
+   },
+   {
+    "get": "r",
+    "field": "uri"
+   },
+   {
+    "call": "r",
+    "method": "setValues",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "item",
+     "item",
+     null
+    ]
+   },
+   {
+    "get": "r",
+    "field": "prefix"
+   },
+   {
+    "get": "r",
+    "field": "localpart"
+   },
+   {
+    "get": "r",
+    "field": "rawname"
+   },
+   {
+    "get": "r",
+    "field": "uri"
+   },
+   {
+    "call": "r",
+    "method": "setValues",
+    "desc": "(Lorg/apache/xerces/xni/QName;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "r",
+    "field": "prefix"
+   },
+   {
+    "get": "r",
+    "field": "localpart"
+   },
+   {
+    "get": "r",
+    "field": "rawname"
+   },
+   {
+    "get": "r",
+    "field": "uri"
+   }
+  ]
+ }
+]

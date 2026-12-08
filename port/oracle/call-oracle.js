@@ -124,6 +124,8 @@
  * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
  * whose toString (DateTime's ISO printer) is mostly outside the slice the port translates
  * (docs/design/joda-slice.md); a scenario reads a Joda object's state with call or get steps instead.
+ * An org.apache.xerces object is recorded as {"obj": "<class>", "str": "<xerces>"} for the same reason: a
+ * Xerces class is translated member by member (QName's toString is not among the members the SAX parse runs).
  * A scenario with "zone": "<tz id>" runs with that default zone: user.timezone and the JDK's default
  * TimeZone are set before the scenario's class loader is made (so Joda's DateTimeZone initializer reads
  * them) and restored after it. The id must be one Java 8's TimeZone.setDefaultZone can keep as the default
@@ -216,8 +218,8 @@ function paramTypes(desc) {
     if (inner[i] === "L") {
       var end = inner.indexOf(";", i);
       var name = inner.substring(i + 1, end).replace(/\//g, ".");
-      // ADL's and Joda's classes come from the scenario's loader (fresh statics); the JDK's from the JVM.
-      t = name.indexOf("org.adl.") === 0 || name.indexOf("org.joda.") === 0 ? H.cls(name) : JClass.forName(name);
+      // ADL's, Joda's and Xerces's classes come from the scenario's loader (fresh statics); the JDK's from the JVM.
+      t = name.indexOf("org.adl.") === 0 || name.indexOf("org.joda.") === 0 || name.indexOf("org.apache.xerces.") === 0 ? H.cls(name) : JClass.forName(name);
       i = end + 1;
     } else {
       t = PRIM[inner[i]];
@@ -352,6 +354,11 @@ function put(a, i, v, type, refs) {
       case "short": case "java.lang.Short": Box.setShort(a, i, v | 0); return;
       case "byte": case "java.lang.Byte": Box.setByte(a, i, v | 0); return;
       case "int": case "java.lang.Integer": Box.setInt(a, i, v | 0); return;
+      // A char given as its code unit (Xerces's form, src/java/chars.ts); ADL scenarios give a one-character string.
+      case "char":
+        if (!(Math.floor(v) === v && v >= 0 && v <= 65535)) throw new Error("call-oracle: char argument " + v + " is not a code unit");
+        Box.setChar(a, i, String.fromCharCode(v));
+        return;
       case "java.lang.Number":
         if (!(Math.floor(v) === v && v >= -2147483648 && v <= 2147483647)) throw new Error("call-oracle: Number argument " + v + " is not an int");
         Box.setInt(a, i, v);
@@ -519,6 +526,8 @@ function ret(v) {
   if (c.isArray()) return { array: java.lang.reflect.Array.getLength(v) };
   // Joda objects: recording runs none of their code (header).
   if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
+  // Xerces objects likewise (header): a class is translated member by member, and its toString may not be.
+  if (n.indexOf("org.apache.xerces.") === 0) return { obj: n, str: "<xerces>" };
   // An AWT component (an Applet is a Panel): its toString names it with a counter per JVM ("panel0"), so
   // it is recorded as <component>, or <component a1> when a new step made it as "a1" (header).
   if (v instanceof java.awt.Component) {
