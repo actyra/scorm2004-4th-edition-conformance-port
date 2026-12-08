@@ -48,6 +48,7 @@ const HIERARCHY: Record<string, string> = {
   StringIndexOutOfBoundsException: "IndexOutOfBoundsException",
   NoSuchElementException: "RuntimeException",
   NullPointerException: "RuntimeException",
+  ArithmeticException: "RuntimeException",
   ClassCastException: "RuntimeException",
   SecurityException: "RuntimeException",
   MissingResourceException: "RuntimeException",
@@ -241,10 +242,6 @@ export function parseJavaInt(s: string | null): number {
 }
 
 /**
- * Long.parseLong(String) (radix 10), returned as a bigint because a JavaScript number cannot hold every
- * long; callers do their long arithmetic in BigInt. Same sign rules and messages as parseJavaInt.
- */
-/**
  * A Java `long` result: arithmetic on longs wraps at 64 bits (two's complement), BigInt does not. Every
  * long-typed `+`, `-`, `*` in a translation is wrapped: `l = toJavaLong(l + toJavaLong(a * 60n))`.
  */
@@ -252,6 +249,52 @@ export function toJavaLong(v: bigint): bigint {
   return BigInt.asIntN(64, v);
 }
 
+/*
+ * The long instructions BigInt does not match by itself (jdk-oracle case "long", against the JVM's own
+ * ldiv, lrem, lshl, lshr, lushr and l2i through oracle/stubs/portoracle/LongOps.java):
+ *  - ldiv and lrem truncate toward zero, as BigInt's / and % do, but a zero divisor is ArithmeticException
+ *    "/ by zero" (BigInt throws a RangeError), and Long.MIN_VALUE / -1 wraps back to Long.MIN_VALUE;
+ *  - the shift count is masked to its low 6 bits (x << 64 is x, x << -1 is x << 63), and >>> shifts the
+ *    unsigned 64-bit value;
+ *  - (int) of a long keeps its low 32 bits as a signed int.
+ */
+
+/** `a / b` on longs (ldiv). */
+export function javaLongDiv(a: bigint, b: bigint): bigint {
+  if (b === 0n) throwJava("ArithmeticException", "/ by zero");
+  return toJavaLong(a / b);
+}
+
+/** `a % b` on longs (lrem): the sign of the dividend. */
+export function javaLongRem(a: bigint, b: bigint): bigint {
+  if (b === 0n) throwJava("ArithmeticException", "/ by zero");
+  return a % b;
+}
+
+/** `a << n` on a long (lshl); n is the int shift count. */
+export function javaLongShl(a: bigint, n: number): bigint {
+  return toJavaLong(a << BigInt(n & 63));
+}
+
+/** `a >> n` on a long (lshr): sign-extending. */
+export function javaLongShr(a: bigint, n: number): bigint {
+  return a >> BigInt(n & 63);
+}
+
+/** `a >>> n` on a long (lushr): zero-filling. */
+export function javaLongUshr(a: bigint, n: number): bigint {
+  return toJavaLong(BigInt.asUintN(64, a) >> BigInt(n & 63));
+}
+
+/** `(int) a` for a long (l2i). */
+export function javaLongToInt(a: bigint): number {
+  return Number(BigInt.asIntN(32, a));
+}
+
+/**
+ * Long.parseLong(String) (radix 10), returned as a bigint because a JavaScript number cannot hold every
+ * long; callers do their long arithmetic in BigInt. Same sign rules and messages as parseJavaInt.
+ */
 export function parseJavaLong(s: string | null): bigint {
   if (s === null) throwJava("NumberFormatException", "null");
   const len = s.length;

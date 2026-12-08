@@ -28,6 +28,7 @@ var URI = Java.type("java.net.URI");
 var JRandom = Java.type("java.util.Random");
 var JBoolean = Java.type("java.lang.Boolean");
 var URISyntaxException = Java.type("java.net.URISyntaxException");
+var LongOps = Java.type("portoracle.LongOps");
 
 // The raw components a parse leaves in a java.net.URI (each getter returns its field as parsed).
 function uriParts(u) {
@@ -277,6 +278,8 @@ function run(c) {
     }
     case "lastIndexOf": return call(M.lastIndexOf, recv(c.s), str(c.t));
     case "fileSeparator": return String(java.io.File.separator);
+    case "long": return String(LongOps.apply(c.op, c.a, c.b));
+    case "calendarMax": return LongOps.calendarMax(c.y, c.m, c.d, c.field);
     case "random": {
       // The scrambled seed is read back by reflection, as decimal text, so a long lost on its way in shows.
       var r = new JRandom(JLong.valueOf(c.seed));

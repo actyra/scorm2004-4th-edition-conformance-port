@@ -95,7 +95,13 @@ export type JdkCase =
   | { fn: "seedUniquifier"; n: number }
   | { fn: "containsKey"; keys: (string | number)[]; probe: string | number | null }
   | { fn: "booleanValueOf"; s: string | null }
-  | { fn: "randomAbsRem"; seed: string; m: number; n: number };
+  | { fn: "randomAbsRem"; seed: string; m: number; n: number }
+  /** One long instruction on the JVM (portoracle.LongOps); operands and result as decimal text. */
+  | { fn: "long"; op: LongOp; a: string; b: string }
+  /** new GregorianCalendar(y, m, d).getActualMaximum(field). */
+  | { fn: "calendarMax"; y: number; m: number; d: number; field: number };
+
+export type LongOp = "add" | "sub" | "mul" | "div" | "rem" | "shl" | "shr" | "ushr" | "cmp" | "l2i";
 
 /** Every pattern the shim is checked on: ADL's literals and known dynamic values, minus the refused ones. */
 export const REGEXES: readonly string[] = [
@@ -323,6 +329,22 @@ function* cases(): Generator<JdkCase> {
   // remainder; sizes 1 (where the remainder can be -0 in JavaScript), 2, 3, 4, 7 and 10.
   for (const seed of ["0", "42", "-1", "123456789"]) {
     for (const m of [1, 2, 3, 4, 7, 10]) yield { fn: "randomAbsRem", seed, m, n: 30 };
+  }
+  // Added for Joda-Time (phase1/jdk-joda), after every earlier case. Long instructions at the edges: the
+  // long range, the double-exact range (2^53), the int range, small values of both signs, and the
+  // millisecond constants Joda's chronology uses (a day, an average Gregorian year, year 2005's start).
+  const P = (e: number) => 2n ** BigInt(e);
+  const edges = [-(P(63)), -(P(63)) + 1n, -(P(53)) - 1n, -(P(53)), -(P(53)) + 1n, -(P(32)) - 1n, -(P(32)), -(P(31)) - 1n, -(P(31)), -86400000n, -1000n, -7n, -2n, -1n,
+    0n, 1n, 2n, 7n, 1000n, 86400000n, 31556952000n, 1104537600000n, P(31) - 1n, P(31), P(32), P(53) - 1n, P(53), P(53) + 1n, P(63) - 2n, P(63) - 1n].map(String);
+  for (const op of ["add", "sub", "mul", "div", "rem", "cmp"] as const) for (const a of edges) for (const b of edges) yield { fn: "long", op, a, b };
+  for (const op of ["shl", "shr", "ushr"] as const) for (const a of edges) for (const n of [0, 1, 7, 31, 32, 33, 62, 63, 64, 65, 127, -1, -63, -64]) yield { fn: "long", op, a, b: String(n) };
+  for (const a of edges) yield { fn: "long", op: "l2i", a, b: "0" };
+  // GregorianCalendar(year, month, 1).getActualMaximum(DAY_OF_MONTH) for every year and month
+  // DateTimeValidator.validate can pass, then lenient overflow and century years.
+  for (let y = 1970; y <= 2038; y++) for (let m = 0; m < 12; m++) yield { fn: "calendarMax", y, m, d: 1, field: 5 };
+  for (const [y, m, d] of [[2005, 12, 1], [2005, 13, 1], [2005, -1, 1], [2005, -13, 1], [2004, 24, 1], [2004, 0, 40], [2004, 1, 0], [2005, 2, 0], [2004, 1, 29], [2005, 1, 29], [2005, 1, -400], [2003, 13, 1], [2004, -11, 1], [2000, -10, 1], [2003, 11, 63], [2004, 0, -30],
+    [1583, 0, 1], [1600, 1, 1], [1700, 1, 1], [1800, 1, 1], [1900, 1, 1], [2000, 1, 1], [2100, 1, 1], [2400, 1, 1], [9999, 11, 1], [100000, 1, 1]] as [number, number, number][]) {
+    yield { fn: "calendarMax", y, m, d, field: 5 };
   }
 }
 

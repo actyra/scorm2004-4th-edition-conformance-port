@@ -43,7 +43,7 @@ function main(): void {
   }
   const stubs = join(PORT, ".tools", "oracle-stubs");
   mkdirSync(stubs, { recursive: true });
-  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java")]);
+  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java")]);
 
   const work = mkdtempSync(join(tmpdir(), "scorm2004-oracle-"));
   const home = join(work, "home");
@@ -55,8 +55,11 @@ function main(): void {
     if (!existsSync(jjs)) throw new Error("jjs not found at " + jjs + " (set JAVA8_HOME)");
     // Locale pinned: String.toLowerCase()/toUpperCase() and ResourceBundle lookup read the default
     // locale, so a golden must not depend on the recording machine's settings (en_US: the port's
-    // casing follows a non-Turkic locale; see docs/design/java-profile-sites.md).
-    run(jjs, ["-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US",
+    // casing follows a non-Turkic locale; see docs/design/java-profile-sites.md). Time zone pinned too:
+    // Joda-Time's DateTimeZone takes its default from user.timezone (docs/design/joda-slice.md section 4),
+    // and the goldens were recorded in America/New_York before the pin. A scenario that needs another
+    // zone sets it itself.
+    run(jjs, ["-J-Xbootclasspath/p:" + stubs, "-J-Dscorm.home=" + home, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), resolve(scenarios), raw],
       { ...process.env, SCORM4ED_TS10ST_HOME: home });
     const record = JSON.parse(readFileSync(raw, "utf8"));
