@@ -141,6 +141,14 @@ Run on 2026-12-04, these found every other hit to be an `int` comparison and exa
 | R1 | `SCORTEDriver.PrivilegedFileInput.run`: `if (string == "") continue;` | `string` is `BufferedReader.readLine()`, a new String every time, never the interned `""`. | The test is always false: blank lines are *not* skipped. Translated as a commented `false`. |
 | R2 | `ContentPackageDriver.getObjectivesData`: `if (stringArray[i] == "") continue;` | Elements of `mObjectivesList.split(",")`. Every element is a new String, except that an input with no `,` comes back as itself, which is the interned `""` when `mObjectivesList` is that literal. | Decided from `mObjectivesList`'s assignments when the class is translated. |
 
+JDK classes the port carries as source (`src/java/net/URI.ts`, translated from JDK 8u's `java.net.URI`)
+have their own sites; the greps above do not cover them, since they run on ADL's decompiled classes:
+
+| Id | Site | Operands | Translation |
+|---|---|---|---|
+| R3 | `URI.equals`: `if (this.authority == that.authority) return true;` | Two parsed authorities, usually different objects with equal text. | `===` (content). Same result: when the text is equal, the checks after the fast path also return true, because the same authority text always parses to the same userInfo, host and port (or the same registry name). |
+| R4 | `URI.equal` / `equalIgnoringCase`: `if (s == t) return true;` | Two components (path, query, fragment, user info, host, registry authority). | `===` (content). Same result: equal text passes the content comparison that follows (`equals`, or the per-char loop, where every char matches itself, so profile site S8a's `d != '%'` check cannot fire). |
+
 **Java profile.** The reference is the JRE ADL's readme names (Java 5.0 u10+ or Java 6 u1-7), profile
 `"6"`, the default. The oracle runs Java 8 (profile `"8"`). Every site where 6 and 8 differ is listed in
 `docs/design/java-profile-sites.md` together with the decision made for it.

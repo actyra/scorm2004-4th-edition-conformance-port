@@ -12,6 +12,7 @@ import "../src/org/adl/datamodels/datatypes/LangStringValidator.ts";
 import "../src/org/adl/datamodels/datatypes/RealRangeValidator.ts";
 import "../src/org/adl/datamodels/datatypes/ResultValidator.ts";
 import "../src/org/adl/datamodels/datatypes/SPMRangeValidator.ts";
+import "../src/org/adl/datamodels/datatypes/URIValidator.ts";
 import "../src/org/adl/datamodels/datatypes/VocabularyValidator.ts";
 import { diff, loadJson, replay } from "./lib/call-replay.ts";
 import type { Golden, Scenario } from "./lib/call-replay.ts";

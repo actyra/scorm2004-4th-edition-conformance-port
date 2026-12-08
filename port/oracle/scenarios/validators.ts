@@ -9,6 +9,25 @@
  * inputs aimed at the JDK edges its code goes through (number parsing, regex, case, calendars).
  */
 import type { Scenario, Step } from "./messages.ts";
+import { URI_EDGES, URI_NON_ASCII, URI_PAIRS } from "../uri-cases.ts";
+
+/**
+ * URIValidator.validate inputs: the URI edge corpus (oracle/uri-cases.ts), blanks, the non-ASCII edges in
+ * a path, a NUL (profile site S8b), and lengths around the SPMs the data model uses (250 and 4000) and
+ * the scenario's own 10.
+ */
+export const URI_VALIDATE_INPUTS: (string | null)[] = [
+  null, " ", "\t", ...URI_EDGES, ...URI_NON_ASCII.map((x) => `http://h/a${x}b`), "http://h/a\u0000b",
+  "http://a/b", "http://a/bc", "x".repeat(250), "x".repeat(251), "x".repeat(4000),
+];
+
+/** URIValidator.compare pairs: the URI equals corpus, then blanks, nulls and unparsable text on each side. */
+export const URI_COMPARE_PAIRS: [string | null, string | null][] = [
+  ...URI_PAIRS, [null, "a"], ["a", null], [null, null], ["", "a"], ["a", ""], [" ", " "], ["a", " "], ["%", "%"], ["a", "%"], ["%", "a"],
+  ["http://h/a\u0000b", "http://h/a\u0000b"], ["http://a/%41", "http://a/x41"],
+  // NumberFormatException out of new URI (an IPv4 byte too long inside an IPv6 literal): not caught here.
+  ["http://[::99999999999.1.1.1]/", "a"], ["a", "http://[::99999999999.1.1.1]/"],
+];
 
 const S = "Ljava/lang/String;";
 const V = "Ljava/util/Vector;";
@@ -189,6 +208,7 @@ const result = "org.adl.datamodels.datatypes.ResultValidator";
 const spmRange = "org.adl.datamodels.datatypes.SPMRangeValidator";
 const vocabulary = "org.adl.datamodels.datatypes.VocabularyValidator";
 const langString = "org.adl.datamodels.datatypes.LangStringValidator";
+const uriValidator = "org.adl.datamodels.datatypes.URIValidator";
 
 export const scenarios: Scenario[] = [
   {
@@ -314,6 +334,26 @@ export const scenarios: Scenario[] = [
         ...LANG_PAIRS.map(([a, b]): Step => ({ call: `v${k}`, method: "compare", desc: COMPARE, args: [a, b, null] })),
       ]),
       ...["v0", "v1"].flatMap((r) => fields(r, ["mType", "mAllowEmpty", "mISOCountries", "mISOLanguages", "mISOExLanguages", "mIANALangauges"])),
+    ],
+  },
+  {
+    name: uriValidator,
+    steps: [
+      ...[
+        { desc: "()V", args: [] as unknown[] },
+        { desc: "(ILjava/lang/String;)V", args: [250, "short_identifier_type"] },
+        { desc: "(ILjava/lang/String;)V", args: [4000, "long_identifier_type"] },
+        { desc: "(ILjava/lang/String;)V", args: [10, "ten"] },
+        { desc: "(ILjava/lang/String;)V", args: [0, "zero"] },
+        { desc: "(ILjava/lang/String;)V", args: [-1, null] },
+      ].flatMap((c, k): Step[] => [
+        { new: uriValidator, desc: c.desc, args: c.args, as: `v${k}` },
+        { call: `v${k}`, method: "getTypeName", desc: TYPENAME, args: [] },
+        ...URI_VALIDATE_INPUTS.map((s): Step => ({ call: `v${k}`, method: "validate", desc: VALIDATE, args: [s] })),
+        ...[null, "", "http://a/bc", "x".repeat(250), "x".repeat(251), "x".repeat(4001)].map((s): Step => ({ call: `v${k}`, method: "trunc", desc: TRUNC, args: [s] })),
+        ...(k === 0 ? URI_COMPARE_PAIRS.map(([a, b]): Step => ({ call: `v${k}`, method: "compare", desc: COMPARE, args: [a, b, null] })) : []),
+      ]),
+      ...["v0", "v1", "v5"].flatMap((r) => fields(r, ["mSPM", "mType"])),
     ],
   },
   {

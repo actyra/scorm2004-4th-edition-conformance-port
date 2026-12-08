@@ -12,6 +12,8 @@ import { carriedLatin1 } from "../src/resources/carried.ts";
 import loggingRes from "../src/resources/org/adl/logging/loggingMessages.properties.ts";
 import { javaSplit, javaReplaceAll } from "../src/java/regex.ts";
 import { asJava, javaRound, parseJavaInt } from "../src/java/runtime.ts";
+import { URI } from "../src/java/net/URI.ts";
+import { URIValidator } from "../src/org/adl/datamodels/datatypes/URIValidator.ts";
 
 function under<T>(p: JavaProfile, f: () => T): T {
   setJavaProfile(p);
@@ -76,5 +78,58 @@ test("site S6: Math.round is floor(a + 0.5) in Java 6, correctly rounded from Ja
     assert.equal(under(p, () => javaRound(-2.5)), -2n);
     assert.equal(under(p, () => javaRound(Number.NaN)), 0n);
     assert.equal(under(p, () => javaRound(1e300)), 9223372036854775807n);
+  }
+});
+
+test("site S8a: URI.equals with '%' in one URI where the other has another char: equal only in Java 6", () => {
+  const eq = (p: JavaProfile, a: string, b: string): boolean => under(p, () => URI.new$S(a).equals(URI.new$S(b)));
+  assert.equal(eq("6", "http://a/%41", "http://a/x41"), true);
+  assert.equal(eq("8", "http://a/%41", "http://a/x41"), false);
+  // Where the two agree: the escape's digits still have to match, and a '%' only in the argument is plain text.
+  for (const p of ["6", "8"] as const) {
+    assert.equal(eq(p, "http://a/%41", "http://a/x42"), false);
+    assert.equal(eq(p, "http://a/x41", "http://a/%41"), false);
+    assert.equal(eq(p, "http://a/%4a", "http://a/%4A"), true);
+  }
+});
+
+test("site S8b: U+0000 is a legal URI char wherever escapes are allowed only in Java 6", () => {
+  const parses = (p: JavaProfile, s: string): boolean =>
+    under(p, () => {
+      try {
+        URI.new$S(s);
+        return true;
+      } catch (e) {
+        if (asJava(e)?.isA("URISyntaxException")) return false;
+        throw e;
+      }
+    });
+  // The port number does not allow escapes, but a server authority that fails falls back to a registry
+  // name, which does: so a NUL in the port still parses in Java 6 (as a registry-based authority).
+  for (const s of ["http://h/a\u0000b", "http://h/p?\u0000", "http://h/p#\u0000", "s:\u0000", "http://u\u0000@h/", "http://h:8\u00000/"]) {
+    assert.equal(parses("6", s), true, JSON.stringify(s));
+    assert.equal(parses("8", s), false, JSON.stringify(s));
+  }
+  // The scheme does not allow escapes and has no fallback: no difference there.
+  assert.equal(parses("6", "a\u0000b:c"), false);
+  assert.equal(parses("8", "a\u0000b:c"), false);
+});
+
+test("site S8 through URIValidator: validate and compare follow URI's profile difference", () => {
+  const v = (): URIValidator => URIValidator.new$();
+  // S8b: a NUL inside a path
+  assert.equal(under("6", () => v().validate("http://h/a\u0000b")), 0);
+  assert.equal(under("8", () => v().validate("http://h/a\u0000b")), 406);
+  assert.equal(under("6", () => v().compare$SSO("http://h/a\u0000b", "http://h/a\u0000b", null)), true);
+  assert.equal(under("8", () => v().compare$SSO("http://h/a\u0000b", "http://h/a\u0000b", null)), false);
+  // S8a: '%' against another char
+  assert.equal(under("6", () => v().compare$SSO("http://a/%41", "http://a/x41", null)), true);
+  assert.equal(under("8", () => v().compare$SSO("http://a/%41", "http://a/x41", null)), false);
+  // A NUL alone is blank to trim(): 406 and false before any URI is built, in both profiles. (In profile 6
+  // a NUL would parse, so here the trim() test is what decides: see oracle/plants/profile-sites.json.)
+  for (const p of ["6", "8"] as const) {
+    assert.equal(under(p, () => v().validate("\u0000")), 406);
+    assert.equal(under(p, () => v().compare$SSO("\u0000", "\u0000", null)), false);
+    assert.equal(under(p, () => v().compare$SSO("a", "\u0000", null)), false);
   }
 });

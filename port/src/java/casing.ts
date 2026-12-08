@@ -48,6 +48,17 @@ export function javaGetType(cp: number): number {
   return TYPE_VALUES[lo];
 }
 
+/** Character.isSpaceChar(char): SPACE_SEPARATOR, LINE_SEPARATOR or PARAGRAPH_SEPARATOR (Java 8 data, so U+180E is one). */
+export function javaIsSpaceChar(c: number): boolean {
+  const t = javaGetType(c);
+  return t === 12 || t === 13 || t === 14;
+}
+
+/** Character.isISOControl(char): U+0000..U+001F and U+007F..U+009F (the JDK's own expression). */
+export function javaIsISOControl(c: number): boolean {
+  return c <= 0x9f && (c >= 0x7f || c >>> 5 === 0);
+}
+
 function pairs(flat: readonly number[]): Map<number, number> {
   const m = new Map<number, number>();
   for (let i = 0; i < flat.length; i += 2) m.set(flat[i], flat[i + 1]);
