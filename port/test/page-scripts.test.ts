@@ -15,6 +15,7 @@ import { PageDouble, runOriginal, type PageSpec } from "./lib/page-double.ts";
 import * as About from "../src/pages/TestSuite/scripts/About.ts";
 import * as BrowserDetect from "../src/pages/TestSuite/scripts/BrowserDetect.ts";
 import * as EmulationCode from "../src/pages/TestSuite/scripts/EmulationCode.ts";
+import * as API13 from "../src/pages/TestSuite/css/API_13.ts";
 
 const SUITE = new URL("../../legacy/extracted/PrimaryVolumePath/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/", import.meta.url);
 const original = (path: string): string => readFileSync(fileURLToPath(new URL(path, SUITE)), "latin1");
@@ -28,6 +29,7 @@ const UNITS = {
   BrowserDetect: { path: "TestSuite/scripts/BrowserDetect.js", install: BrowserDetect.install },
   About: { path: "TestSuite/scripts/About.js", install: About.install },
   EmulationCode: { path: "TestSuite/scripts/EmulationCode.js", install: EmulationCode.install },
+  API13: { path: "TestSuite/css/API_13.js", install: API13.install },
 } satisfies Record<string, Unit>;
 
 /** Runs a scenario on both sides and compares the logs. */
@@ -202,4 +204,84 @@ test("EmulationCode.js: the four methods it puts on HTMLElement.prototype, as th
   });
   for (const m of ["insertAdjacentElement", "insertAdjacentHTML", "insertAdjacentText", "scrollIntoView"]) assert.ok(log.includes(`set HTMLElement.prototype.${m} = function`), m);
   assert.ok(log.includes("call scrollTo(number:16, number:29)"), "1+10+5, 2+20+7");
+});
+
+// API_13.js -----------------------------------------------------------------------------------------------------
+
+/**
+ * A SCO window whose opener holds the test's API object. Each driver method answers from `answers` in turn
+ * (as LiveConnect hands back a Java String, a boolean or null), so a scenario can give it what it needs.
+ */
+function apiPage(answers: unknown[], opener: "api" | "null" | "own" = "api"): () => PageSpec {
+  return () => {
+    let i = 0;
+    const next = (): unknown => answers[i++ % answers.length];
+    const driver: Record<string, unknown> = {};
+    for (const m of ["Initialize", "Terminate", "GetValue", "SetValue", "Commit", "GetLastError", "GetErrorString", "GetDiagnostic", "doWriteLogEntry"]) driver[m] = () => next();
+    const page: PageSpec = { opener: opener === "null" ? null : { logWindow: { name: "log" }, API_1484_11: driver } };
+    // A window that holds an API object of its own, which findAPI does not use.
+    if (opener === "own") page.API_1484_11 = { Initialize: () => "own", Terminate: () => "own" };
+    return page;
+  };
+}
+
+/** The arguments a SCO may pass: none, null, "", text, a number, false, a String object, an object without toString. */
+const ARGS: [string, () => unknown[]][] = [
+  ["no argument", () => []],
+  ["null", () => [null]],
+  ['""', () => [""]],
+  ['"x"', () => ["x"]],
+  ["0", () => [0]],
+  ["false", () => [false]],
+  ["a String object", () => [new String("abc")]],
+  ["an empty String object", () => [new String("")]],
+  ["an object with no toString", () => [Object.create(null)]],
+  ['a length of "0" (!= 0 is false)', () => [{ length: "0" }]],
+  ["text by toString, another by toPrimitive", () => [{ toString: () => "own text", [Symbol.toPrimitive]: () => "primitive" }]],
+];
+
+for (const f of ["Initialize", "Terminate", "Commit", "GetValue", "GetErrorString", "GetDiagnostic"]) {
+  test(`API_13.js: ${f} tells the driver whether the argument is acceptable, and returns its result's text`, () => {
+    const log = same(UNITS.API13, apiPage(["true", true, null, 403, "text"]), (w, d) => {
+      for (const [what, args] of ARGS) d.step(`${f}(${what})`, () => call(w, f, ...args()));
+    });
+    assert.ok(log.some((l) => l.startsWith(`call opener.API_1484_11.${f}(`)));
+  });
+}
+
+test("API_13.js: SetValue takes the value's text, and needs both arguments", () => {
+  const log = same(UNITS.API13, apiPage(["true", false, null]), (w, d) => {
+    for (const [what, args] of ARGS) {
+      d.step(`SetValue("cmi.location", ${what})`, () => call(w, "SetValue", "cmi.location", ...args()));
+      d.step(`SetValue(${what}, "v")`, () => call(w, "SetValue", ...(args().length === 0 ? [undefined] : args()), "v"));
+    }
+  });
+  assert.ok(log.includes('call opener.API_1484_11.SetValue("cmi.location", "abc", boolean:true) on <opener.API_1484_11>'), "a String object's text");
+});
+
+test("API_13.js: GetLastError, and the two version 1.2 functions log once between them", () => {
+  const log = same(UNITS.API13, apiPage(["0", null]), (w, d) => {
+    d.step("GetLastError()", () => call(w, "GetLastError"));
+    d.step("GetLastError() on null", () => call(w, "GetLastError"));
+    d.step("version12APISCO()", () => call(w, "version12APISCO"));
+    d.step("version12APISCO() again", () => call(w, "version12APISCO"));
+    d.step("version12APICP()", () => call(w, "version12APICP"));
+    d.step("again, as the CP's", () => {
+      w.mCalledOnce = false;
+      return call(w, "version12APICP");
+    });
+    d.step("findAPI(anything)", () => call(w, "findAPI", 42));
+  });
+  assert.equal(log.filter((l) => l.startsWith('call opener.API_1484_11.doWriteLogEntry("0", number:3, "The Test Suite detected a SCO that is using SCORM Version 1.2 API Methods")')).length, 2);
+});
+
+test("API_13.js: the opener's API object is the one called, not one on the SCO's own window", () => {
+  const log = same(UNITS.API13, apiPage(["true"], "own"), (w, d) => d.step("Initialize()", () => call(w, "Initialize", "")));
+  assert.ok(log.includes('value "true"'));
+});
+
+test("API_13.js: a SCO window with no opener fails at load, as the original does", () => {
+  const log = same(UNITS.API13, apiPage([], "null"), (w, d) => d.step("Initialize()", () => call(w, "Initialize", "")));
+  // At load (opener.logWindow) and again in the call (window.opener.API_1484_11).
+  assert.equal(log.filter((l) => l === "threw TypeError").length, 2);
 });

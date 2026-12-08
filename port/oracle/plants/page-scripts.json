@@ -395,9 +395,289 @@
       "file": "src/pages/TestSuite/scripts/EmulationCode.ts",
       "from": "        coords.y += el.offsetTop;",
       "to": "        coords.y = el.offsetTop;"
+    },
+    {
+      "name": "Initialize: null accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Initialize(iInParameter, false);",
+      "to": "    result = api13.Initialize(iInParameter, iInParameter === null);"
+    },
+    {
+      "name": "Initialize: always accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Initialize(iInParameter, false);",
+      "to": "    result = api13.Initialize(iInParameter, true);"
+    },
+    {
+      "name": "Initialize: never accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Initialize(iInParameter, true);",
+      "to": "    result = api13.Initialize(iInParameter, false);"
+    },
+    {
+      "name": "Initialize: result not as text",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return (result as Result).toString();\n}\n\n// @port js:TestSuite/css/API_13.js#function:Terminate",
+      "to": "  return result as string;\n}\n\n// @port js:TestSuite/css/API_13.js#function:Terminate"
+    },
+    {
+      "name": "Terminate: null accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Terminate(iInParameter, false);",
+      "to": "    result = api13.Terminate(iInParameter, iInParameter === null);"
+    },
+    {
+      "name": "Terminate: always accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Terminate(iInParameter, false);",
+      "to": "    result = api13.Terminate(iInParameter, true);"
+    },
+    {
+      "name": "Terminate: never accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Terminate(iInParameter, true);",
+      "to": "    result = api13.Terminate(iInParameter, false);"
+    },
+    {
+      "name": "Terminate: result not as text",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return (result as Result).toString();\n}\n\n// @port js:TestSuite/css/API_13.js#function:GetValue",
+      "to": "  return result as string;\n}\n\n// @port js:TestSuite/css/API_13.js#function:GetValue"
+    },
+    {
+      "name": "Commit: null accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Commit(iInParameter, false);",
+      "to": "    result = api13.Commit(iInParameter, iInParameter === null);"
+    },
+    {
+      "name": "Commit: always accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Commit(iInParameter, false);",
+      "to": "    result = api13.Commit(iInParameter, true);"
+    },
+    {
+      "name": "Commit: never accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.Commit(iInParameter, true);",
+      "to": "    result = api13.Commit(iInParameter, false);"
+    },
+    {
+      "name": "Commit: result not as text",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return (result as Result).toString();\n}\n\n// @port js:TestSuite/css/API_13.js#function:GetLastError",
+      "to": "  return result as string;\n}\n\n// @port js:TestSuite/css/API_13.js#function:GetLastError"
+    },
+    {
+      "name": "Initialize: length tested strictly",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function Initialize(g: API13Window, iInParameter: unknown): string {\n  let result: unknown = \"\";\n  const api13 = g.findAPI(g.window);\n\n  // Fail if: No parameter, OR if the parameter is anything other than\n  // an empty string\n  if (iInParameter == null || (iInParameter != null && lengthOf(iInParameter) != 0)) {",
+      "to": "export function Initialize(g: API13Window, iInParameter: unknown): string {\n  let result: unknown = \"\";\n  const api13 = g.findAPI(g.window);\n\n  // Fail if: No parameter, OR if the parameter is anything other than\n  // an empty string\n  if (iInParameter == null || (iInParameter != null && lengthOf(iInParameter) !== 0)) {"
+    },
+    {
+      "name": "Initialize: only strings tested",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function Initialize(g: API13Window, iInParameter: unknown): string {\n  let result: unknown = \"\";\n  const api13 = g.findAPI(g.window);\n\n  // Fail if: No parameter, OR if the parameter is anything other than\n  // an empty string\n  if (iInParameter == null || (iInParameter != null && lengthOf(iInParameter) != 0)) {",
+      "to": "export function Initialize(g: API13Window, iInParameter: unknown): string {\n  let result: unknown = \"\";\n  const api13 = g.findAPI(g.window);\n\n  // Fail if: No parameter, OR if the parameter is anything other than\n  // an empty string\n  if (iInParameter == null || (iInParameter != null && iInParameter !== \"\")) {"
+    },
+    {
+      "name": "lengthOf: the value, not its length",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "const lengthOf = (p: unknown): unknown => (p as { length?: unknown }).length;",
+      "to": "const lengthOf = (p: unknown): unknown => p;"
+    },
+    {
+      "name": "GetValue: only null refused",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (name == null || (name as string) == \"\") {",
+      "to": "  if (name == null) {"
+    },
+    {
+      "name": "GetValue: \"\" compared strictly",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (name == null || (name as string) == \"\") {",
+      "to": "  if (name == null || name === \"\") {"
+    },
+    {
+      "name": "GetValue: refused accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.GetValue(name, false);",
+      "to": "    result = api13.GetValue(name, true);"
+    },
+    {
+      "name": "GetValue: accepted refused",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.GetValue(name, true);",
+      "to": "    result = api13.GetValue(name, false);"
+    },
+    {
+      "name": "GetValue: null kept",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (result == null) {\n    result = \"\";\n  }",
+      "to": ""
+    },
+    {
+      "name": "GetValue: null as \"null\"",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (result == null) {\n    result = \"\";\n  }",
+      "to": "  if (result == null) {\n    result = \"null\";\n  }"
+    },
+    {
+      "name": "SetValue: the value object passed",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    value = (value as Result).toString();",
+      "to": "    value = value;"
+    },
+    {
+      "name": "SetValue: String() for the value",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    value = (value as Result).toString();",
+      "to": "    value = String(value);"
+    },
+    {
+      "name": "SetValue: name not needed",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (name == null || value == null) {",
+      "to": "  if (value == null) {"
+    },
+    {
+      "name": "SetValue: value not needed",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (name == null || value == null) {",
+      "to": "  if (name == null) {"
+    },
+    {
+      "name": "SetValue: refused accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.SetValue(name, value, false);",
+      "to": "    result = api13.SetValue(name, value, true);"
+    },
+    {
+      "name": "SetValue: name and value swapped",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.SetValue(name, value, true);",
+      "to": "    result = api13.SetValue(value, name, true);"
+    },
+    {
+      "name": "SetValue: result as given",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return (result as Result).toString();\n}\n\n// @port js:TestSuite/css/API_13.js#function:Commit",
+      "to": "  return result as string;\n}\n\n// @port js:TestSuite/css/API_13.js#function:Commit"
+    },
+    {
+      "name": "GetLastError: result as given",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  const result = api13.GetLastError();\n\n  return (result as Result).toString();",
+      "to": "  const result = api13.GetLastError();\n\n  return result as string;"
+    },
+    {
+      "name": "GetErrorString: always accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.GetErrorString(errCode, false);",
+      "to": "    result = api13.GetErrorString(errCode, true);"
+    },
+    {
+      "name": "GetErrorString: refused for \"\"",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (errCode == null) {",
+      "to": "  if (errCode == null || errCode === \"\") {"
+    },
+    {
+      "name": "GetErrorString: result as given",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return (result as Result).toString();\n}\n\n// @port js:TestSuite/css/API_13.js#function:GetDiagnostic",
+      "to": "  return result as string;\n}\n\n// @port js:TestSuite/css/API_13.js#function:GetDiagnostic"
+    },
+    {
+      "name": "GetDiagnostic: never accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "    result = api13.GetDiagnostic(error, true);",
+      "to": "    result = api13.GetDiagnostic(error, false);"
+    },
+    {
+      "name": "GetDiagnostic: undefined accepted",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  if (error == null) {",
+      "to": "  if (error === null) {"
+    },
+    {
+      "name": "GetDiagnostic: result as given",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return (result as Result).toString();\n}\n\n// @port js:TestSuite/css/API_13.js#function:findAPI",
+      "to": "  return result as string;\n}\n\n// @port js:TestSuite/css/API_13.js#function:findAPI"
+    },
+    {
+      "name": "findAPI: on the window",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  return win.API_1484_11;",
+      "to": "  return (g as unknown as { API_1484_11: API13Driver }).API_1484_11 ?? win.API_1484_11;"
+    },
+    {
+      "name": "SCO: logged every time",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function version12APISCO(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {",
+      "to": "export function version12APISCO(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (true) {"
+    },
+    {
+      "name": "SCO: flag not set",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function version12APISCO(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {\n    g.mCalledOnce = true;",
+      "to": "export function version12APISCO(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {"
+    },
+    {
+      "name": "SCO: logged as passed",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function version12APISCO(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {\n    g.mCalledOnce = true;\n    api.doWriteLogEntry(\"0\", g._FAILED,",
+      "to": "export function version12APISCO(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {\n    g.mCalledOnce = true;\n    api.doWriteLogEntry(\"0\", 1,"
+    },
+    {
+      "name": "CP: logged every time",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function version12APICP(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {",
+      "to": "export function version12APICP(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (true) {"
+    },
+    {
+      "name": "CP: flag not set",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function version12APICP(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {\n    g.mCalledOnce = true;",
+      "to": "export function version12APICP(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {"
+    },
+    {
+      "name": "CP: another text",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "export function version12APICP(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {\n    g.mCalledOnce = true;\n    api.doWriteLogEntry(\"0\", g._FAILED, \"The Test Suite detected a SCO that is \" + \"using SCORM Version 1.2 API Methods\");",
+      "to": "export function version12APICP(g: API13Window): string {\n  const api = g.findAPI(g.window);\n  const result = \"\";\n  if (!g.mCalledOnce) {\n    g.mCalledOnce = true;\n    api.doWriteLogEntry(\"0\", g._FAILED, \"The Test Suite detected a SCO that is \" + \"using SCORM 1.2 API Methods\");"
+    },
+    {
+      "name": "install: findAPI not on the window",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  g.findAPI = (win) => findAPI(g, win);\n",
+      "to": ""
+    },
+    {
+      "name": "install: _FAILED 2",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  g._FAILED = 3;",
+      "to": "  g._FAILED = 2;"
+    },
+    {
+      "name": "install: logWindow not read",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  g.logWindow = g.opener.logWindow;",
+      "to": "  g.logWindow = null;"
+    },
+    {
+      "name": "install: already called once",
+      "file": "src/pages/TestSuite/css/API_13.ts",
+      "from": "  g.mCalledOnce = false;",
+      "to": "  g.mCalledOnce = true;"
     }
   ],
   "equivalent": [
+    {
+      "name": "findAPI: the opener read at load",
+      "reason": "g.opener and g.window.opener are one property of one object: the window is the page's global object, as window.opener and opener are in a browser. Planted, run and missed before this reason was written."
+    },
     {
       "name": "Unsupported: IE versions as numbers",
       "reason": "Number(v) < 6 and v < 6 are the same: with a number on one side, < converts the other by ToPrimitive (hint number) and ToNumber, which is what Number() does, for every value browserVersion can hold. Planted, run and missed before this reason was written."
