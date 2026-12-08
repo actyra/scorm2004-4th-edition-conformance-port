@@ -277,10 +277,11 @@ check fails on the launch route, with the stage frame at `about:blank` (seen 202
 against what D9 says, not section 4's item 4, which compares with a recording of the original.
 
 **The popup blocker**: `SCOWrapper.htm` is opened by `window.open` in `SCORTEInstructions.htm`'s `launchSCO`,
-which the port's driver reaches from the Begin Test click through LiveConnect. Chrome lets it through
-because it runs inside the click's user activation; the same click made without a gesture, after the
-activation of the earlier clicks has run out, is blocked (the check's second session requires that). So a
-person's click launches the SCO; a script that clicks Begin Test does not.
+which the port's driver reaches from the Begin Test click through LiveConnect, synchronously: the window is
+open when the click returns (the check requires that), so it is inside the click's user activation however
+slow the machine, and Chrome lets it through. The same click made without a gesture, after the activation of
+the earlier clicks has run out, is blocked (the check's second session requires that). So a person's click
+launches the SCO; a script that clicks Begin Test does not.
 
 **Not built, and reachable by a tester:**
 
@@ -292,6 +293,10 @@ person's click launches the SCO; a script that clicks Begin Test does not.
   SCOs would not load.
 - Save list (`saveTheList`, `doFileOutput`) writes the `.txt` to `C:\fakepath\` on the disk; only a file
   closed in `C:\Downloads` is handed to the browser (D8), so the tester gets no file.
+- A SCO typed in as an `http://` address (from reading the code, not checked in a browser): today's browser
+  takes `SCOWrapper.htm`'s Netscape branch, which sends the stage frame to `"file://" + ` the address, and the
+  browser refuses it. The address names no file on the disk, so the host does not redirect and the stage
+  stays blank. That is ADL's own branch doing what it did in a Netscape browser, kept as it is.
 
 ### D10. Dialogs stay the original's.
 

@@ -9,10 +9,11 @@
  *     the page's own <input type="file">, as a person picks it (DOM.setFileInputFiles); the host puts it on the
  *     disk at C:\fakepath\<name> (window.__scorm2004PortPicks); Add; step 2's and step 3's Continue; Begin Test,
  *     clicked as a person clicks (a user gesture).
- *  2. The port's SCORTEDriver opens SCOWrapper.htm through the page's launchSCO (window.open in the click's
- *     activation: the popup blocker lets it through). SCOWrapper's own launchSCO sends the stage frame to
- *     "file://C:/fakepath\...", which an http page may not load; the host sends it to the file's disk URL
- *     instead (H3), and the worker serves the file from the JVM's disk.
+ *  2. The port's SCORTEDriver opens SCOWrapper.htm through the page's launchSCO, synchronously: the window is
+ *     open when the click returns, inside the click's activation, so the popup blocker lets it through.
+ *     SCOWrapper's own launchSCO sends the stage frame to "file://C:/fakepath\...", which an http page may
+ *     not load; the host sends it to the file's disk URL instead (H3), and the worker serves the file from
+ *     the JVM's disk.
  *  3. The SCO's own calls are answered by ADL's API_13.js and the port's driver: Initialize("") is "true" with
  *     error 0, learner_id is what step 3 gave, completion_status "unknown"; SetValue and Commit are "true".
  *  4. The routes that must not redirect: a SCOWrapper opened with scoToTest naming a file not on the disk, and
@@ -165,7 +166,10 @@ async function readyToBegin(label: string): Promise<Tab | null> {
   const tab = await readyToBegin(label);
   if (tab !== null) {
     step(`${label}: Begin Test`);
-    await tab.evaluate(`${instr}.document.getElementById("begin").click()`, true);
+    // The window must be open when the click returns: opened synchronously in the click, it cannot fall outside
+    // the click's activation however slow the machine.
+    const openedInClick = (await tab.evaluate(`(() => { ${instr}.document.getElementById("begin").click(); return !!${instr}.scoWin; })()`, true)) as boolean;
+    if (!openedInClick) problems.push(`${label}: SCOWrapper.htm was not open when the Begin Test click returned`);
     const sco = `${instr}.scoWin.frames.stagearea`;
     if (await tab.waitFor("SCOWrapper.htm to open and its stage frame to load the SCO", `${instr}.scoWin && ${sco}.location.pathname.startsWith(${JSON.stringify(BASE + "disk/")}) && ${sco}.document.readyState === "complete" && ${sco}.document.getElementById("calls").textContent.includes("Commit")`)) {
       const got = (await tab.evaluate(`({ path: ${sco}.location.pathname, calls: ${sco}.document.getElementById("calls").textContent.trim().split("\\n"), scoToTest: ${instr}.scoToTest })`)) as { path: string; calls: string[]; scoToTest: string };
