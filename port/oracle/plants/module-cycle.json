@@ -1,0 +1,47 @@
+{
+  "plants": [
+    {
+      "name": "registry: inherited $clinit runs for a subclass",
+      "file": "src/java/classes.ts",
+      "from": "return Object.prototype.hasOwnProperty.call(c, \"$clinit\") ? c.$clinit : undefined;",
+      "to": "return c.$clinit;"
+    },
+    {
+      "name": "registry: superclass not initialized first",
+      "file": "src/java/classes.ts",
+      "from": "  if (parent !== undefined) initClass(parent);\n  ownClinit(c)?.();",
+      "to": "  ownClinit(c)?.();"
+    },
+    {
+      "name": "registry: own initializer before the superclass's",
+      "file": "src/java/classes.ts",
+      "from": "  if (parent !== undefined) initClass(parent);\n  ownClinit(c)?.();",
+      "to": "  ownClinit(c)?.();\n  if (parent !== undefined) initClass(parent);"
+    },
+    {
+      "name": "registry: marked initialized only after the initializer (recursive first use)",
+      "file": "src/java/classes.ts",
+      "from": "  initialized.add(c);\n  const parent = superclassOf(c);\n  if (parent !== undefined) initClass(parent);\n  ownClinit(c)?.();",
+      "to": "  const parent = superclassOf(c);\n  if (parent !== undefined) initClass(parent);\n  ownClinit(c)?.();\n  initialized.add(c);"
+    },
+    {
+      "name": "registry: lazy classes not reset by reinitializeClasses",
+      "file": "src/java/classes.ts",
+      "from": "      initialized.delete(c);\n",
+      "to": ""
+    },
+    {
+      "name": "system: set properties not read",
+      "file": "src/java/system.ts",
+      "from": "(properties.get(name) ?? null)",
+      "to": "null"
+    },
+    {
+      "name": "system: clearing a property leaves an empty string",
+      "file": "src/java/system.ts",
+      "from": "  if (value === null) properties.delete(name);",
+      "to": "  if (value === null) properties.set(name, \"\");"
+    }
+  ],
+  "equivalent": []
+}
