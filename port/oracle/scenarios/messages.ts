@@ -75,7 +75,7 @@ export interface Step {
   /** The answer to the next confirm dialog: YES_OPTION 0, NO_OPTION 1 or CLOSED_OPTION -1 (oracle/call-oracle.js header). */
   confirmAnswer?: 0 | 1 | -1;
   field?: string;
-  canon?: "commaParts";
+  canon?: "commaParts" | "bytes";
   method?: string;
   desc?: string;
   args?: unknown[];

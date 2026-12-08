@@ -1,0 +1,15 @@
+{
+ "plants": [
+  { "name": "a letter range bound off by one", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "  65, 90, 97, 122, 192, 214,", "to": "  65, 91, 97, 122, 192, 214," },
+  { "name": "the non-content characters not cleared", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "    for (let i = 0; i < SPECIAL.length; i++) CHARS[SPECIAL[i]] &= 0xffffffdf;\n", "to": "" },
+  { "name": "':' keeps its NCName bits", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "    CHARS[58] &= 0xffffff3f;\n", "to": "" },
+  { "name": "the table read without the bounds check", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "    return at(XMLChar.CHARS as unknown as readonly number[] | null, n);", "to": "    return XMLChar.CHARS![n];" },
+  { "name": "isName reads the name-start mask", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "    return n < 65536 && (XMLChar.chars(n) & 8) !== 0;", "to": "    return n < 65536 && (XMLChar.chars(n) & 4) !== 0;" },
+  { "name": "isValid's supplementary range one past U+10FFFF", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "    return (n < 65536 && (XMLChar.chars(n) & 1) !== 0) || (65536 <= n && n <= 0x10ffff);", "to": "    return (n < 65536 && (XMLChar.chars(n) & 1) !== 0) || (65536 <= n && n <= 0x110000);" },
+  { "name": "isHighSurrogate takes the first low surrogate", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "    return 55296 <= n && n <= 56319;", "to": "    return 55296 <= n && n <= 56320;" },
+  { "name": "a tag on a member the SAX parse does not run", "file": "src/org/apache/xerces/util/XMLChar.ts", "from": "  // @port java:org.apache.xerces.util.XMLChar#isName(I)Z\n", "to": "  // @port java:org.apache.xerces.util.XMLChar#isName(I)Z\n  // @port java:org.apache.xerces.util.XMLChar#isPubid(I)Z\n  static isPubid(n: number): boolean {\n    return n < 65536 && (XMLChar.chars(n) & 0x10) !== 0;\n  }\n\n  // @port java:org.apache.xerces.util.XMLChar#isName(I)Z\n" }
+ ],
+ "equivalent": [
+  { "name": "CHARS as a Uint8Array", "reason": "Every translated read masks the byte (& 1, 2, 4, 8, 0x20), so no member observes its sign; the replay's byte[] check refuses any array but an Int8Array, which would catch it for that reason only." }
+ ]
+}

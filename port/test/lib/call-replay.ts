@@ -107,7 +107,7 @@ export interface Step {
   /** The answer to the next confirm dialog: 0, 1 or -1 (oracle/call-oracle.js header). */
   confirmAnswer?: unknown;
   field?: string;
-  canon?: "commaParts";
+  canon?: "commaParts" | "bytes";
   method?: string;
   desc?: string;
   args?: unknown[];
@@ -155,6 +155,15 @@ export interface Golden {
 }
 
 const ledger = loadLedger();
+
+/** canon "bytes" (oracle/call-oracle.js header): a byte[] (an Int8Array in the port) as hex, two digits per byte. */
+function bytesHex(v: unknown): { bytes: string | null } {
+  if (v === null) return { bytes: null };
+  if (!(v instanceof Int8Array)) throw new Error("replay: canon bytes: the result is not a byte[] (Int8Array)");
+  let hex = "";
+  for (const b of v) hex += (b & 0xff).toString(16).padStart(2, "0");
+  return { bytes: hex };
+}
 
 function retDescriptor(desc: string): string {
   return desc.slice(desc.indexOf(")") + 1);
@@ -717,10 +726,12 @@ export function replay(scenario: Scenario): StepRecord[] {
         }
         if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined && s.window === undefined && s.log === undefined && s.handlers === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
-          rec.ret = record(v, retDesc);
+          rec.ret = s.canon === "bytes" ? null : record(v, retDesc);
         }
         // As the oracle does (call-oracle.js header): order-free comparison of an unseeded shuffle.
         if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
+        // As the oracle does (call-oracle.js header): a byte[] whole, as hex.
+        if (s.canon === "bytes") rec.ret = bytesHex(v);
       } catch (e) {
         const j = asJava(e);
         if (e instanceof ReplayExit) rec.thr = "portoracle.Exit";
