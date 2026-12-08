@@ -1,0 +1,28 @@
+{
+  "name": "scorm2004-4th-edition-conformance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test",
+    "ledger": "node --experimental-strip-types --no-warnings ledger/generate.ts",
+    "ledger:report": "node --experimental-strip-types --no-warnings ledger/report.ts",
+    "decompile": "node --experimental-strip-types --no-warnings scripts/decompile.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "acorn": "^8.14.0",
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/actyra/scorm2004-4th-edition-conformance-port.git"
+  }
+}

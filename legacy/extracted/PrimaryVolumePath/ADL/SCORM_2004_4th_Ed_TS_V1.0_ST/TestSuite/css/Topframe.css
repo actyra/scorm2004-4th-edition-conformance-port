@@ -1,0 +1,130 @@
+/******************************************************************************
+**
+** Filename:  Topframe.css
+**
+** File Description: The Topframe Cascading Style Sheet provides style
+**    properties for all Topframe HTML pages of the Compliance Test.
+**
+** Author:  ADLI Project
+**
+** Company Name: Concurrent Technologies Corporation (CTC)
+**
+** Module/Package Name:
+** Module/Package Description:
+**
+** Design Issues:
+**
+** Implementation Issues:
+** Known Problems:
+** Side Effects: Changes style settings on HTML tags.
+**
+***************************************************************************
+      
+  ADL SCORM 2004 4th Edition Test Suite Version 1.0 Software
+
+  The ADL SCORM 2004 4th Ed. Test Suite Version 1.0 Software is licensed under
+  Creative Commons Attribution-Noncommercial-No Derivative Works 3.0 United States.
+   
+  The Advanced Distributed Learning Initiative allows you to:
+    *  Share - to copy, distribute, display, and perform the work.
+  
+  Under the following conditions:
+    *  Attribution. You must attribute the work in the manner specified by the author
+       or licensor (but not in any way that suggests that they endorse you or your use
+       of the work).
+    *  Noncommercial. You may not use this work for commercial purposes.
+    *  No Derivative Works. You may not alter, transform, or build upon this work.
+    
+  For any reuse or distribution, you must make clear to others the license terms of this
+  work. The best way to do this is with a link to this web page.
+  
+  Any of the above conditions can be waived if you get permission from the copyright
+  holder. Nothing in this license impairs or restricts the author's moral rights.
+  
+***************************************************************************
+**
+** Date Changed   Author of Change  Reason for Changes
+** ------------   ----------------  -------------------------------------------
+**
+** 05/10/2001     ADLI Team         PT #753 - Delete "div" and "p" tags and
+**                                  added "td" tags to use the table structure
+**                                  for netscape compatability.
+**
+******************************************************************************/
+Body
+{
+	background-color : #363C54;
+	font-family : Verdana;
+	color: #E7BC68;
+	font-size: 10pt;
+}
+
+a:link 
+{
+
+	font-family : Verdana;
+	text-decoration: underline;
+	color: #E7BC68;
+	font-size : 10pt;
+	vertical-align : bottom;
+}
+
+a:visited 
+{ 
+
+	text-decoration: underline; 
+	color: #E7BC68;
+
+}
+
+a:hover
+{ 
+	text-decoration: underline; 
+	color: #FFFFFF;
+	
+}
+
+td.left
+{
+   text-align: left;
+}
+
+td.center
+{
+   text-align: center;
+}
+
+td.right
+{
+   text-align: right;
+   vertical-align : bottom;
+   font-weight: bold;
+   font-family : Verdana;
+   color: #E7BC68;
+   font-size : 12pt;
+}
+
+strong.scorm
+{
+   font-size : small;
+   font-family :  Verdana;
+}
+
+strong.tsuite
+{
+   font-size: 10pt;
+   font-family :  Verdana;
+   color: #FFFFFF;
+   background-color: transparent;
+}
+
+sup
+{
+   font-size: .8em;
+}
+
+a.scorm
+{
+   font-size: x-small;
+   font-family: Verdana;
+} 

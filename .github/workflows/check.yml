@@ -1,0 +1,37 @@
+# Typecheck, ledger and equivalence tests on every pull request and push to main.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: port
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: port/package-lock.json
+      - run: npm ci
+      - name: Legacy files are the unmodified originals
+        working-directory: legacy
+        run: sha256sum -c SHA256SUMS --quiet
+      - name: Typecheck and tests (ledger regeneration, ledger rules, equivalence)
+        run: npm run check
+      - name: Ledger coverage
+        run: npm run ledger:report
