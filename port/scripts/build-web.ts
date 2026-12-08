@@ -14,6 +14,9 @@
  *                                    (all listed in site/case-copies.txt)
  *   site/index.html                  the site's root, which only sends the browser to TestSuite/main.htm, the
  *                                    page the installer's shortcut opened; it carries the port's version
+ *   site/sco-folders.html            the port's own SCO folders page (docs/design/page-host.md D9), not one of
+ *                                    ADL's: it puts a SCO's folder on the page host's disk; with its script,
+ *                                    site/port/sco-folders.js
  *   site/version.txt, .nojekyll, files.txt (every served path in exact case)
  *
  * The suite's tests run in Java applets, which today's browsers do not load; the pages show as the original
@@ -224,6 +227,38 @@ writeFileSync(
 </html>
 `,
 );
+// The port's own SCO folders page (docs/design/page-host.md D9): its script is site/port/sco-folders.js.
+writeFileSync(
+  join(site, "sco-folders.html"),
+  `<!DOCTYPE html>
+<html lang="en" data-version="${version}">
+<head>
+<meta charset="utf-8">
+<title>SCO folders - SCORM 2004 4th Edition Test Suite port</title>
+<style>
+body { font: 14px/1.5 Arial, sans-serif; margin: 2em; max-width: 46em; color: #111; }
+code { font-size: 13px; }
+#status[data-state="failed"] { color: #a00; }
+</style>
+</head>
+<body>
+<h1>SCO folders</h1>
+<p>This page is the port's own, not part of ADL's Test Suite. A SCO made of more than one file needs its
+neighbours on the disk the suite's pages see. Choose the SCO's folder here; it is kept in this browser at
+<code>C:\\SCOs\\&lt;folder&gt;</code>.</p>
+<p>Then, in the SCO Run-Time Environment test, choose the SCO's launch file from that folder as usual. The
+test serves it from its folder on the disk, so its scripts, styles and pictures load.</p>
+<p><label for="folder">Folder:</label> <input type="file" id="folder" webkitdirectory multiple></p>
+<p id="status" role="status" data-state="loading"></p>
+<h2>On the disk</h2>
+<ul id="folders"></ul>
+<p><a id="suite" href="./">On to the Test Suite</a> (through the site's root, which starts the page host)</p>
+<p>v${version}</p>
+<script src="port/sco-folders.js"></script>
+</body>
+</html>
+`,
+);
 // The page host (docs/design/page-host.md): the port's classes as one script, each page's host script, the worker.
 const bundle = buildPortBundle(site);
 console.log(`build-web: page host built: ${bundle.modules} modules in port/jvm.js${bundle.restored.length ? `; imports TypeScript dropped, put back: ${bundle.restored.join("; ")}` : ""}`);
@@ -233,7 +268,7 @@ writeFileSync(join(site, "case-copies.txt"), copies.map(([p, f]) => `${p} <- ${f
 writeFileSync(join(site, ".nojekyll"), "");
 // Every served path in exact case (what the Pages artifact holds on Linux), for web/verify/site-e2e.ts: on a
 // case-blind disk two spellings are one directory entry, so the listing cannot be read back from the disk.
-const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js"].sort();
+const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "port/sco-folders.js"].sort();
 writeFileSync(join(site, "files.txt"), served.join("\n") + "\n");
 
 if (problems.length) {

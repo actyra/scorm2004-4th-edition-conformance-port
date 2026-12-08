@@ -32,7 +32,9 @@ import "../../src/org/adl/logging/LogManagerInterfaceApplet.ts";
 import "../../src/org/adl/testsuite/rte/sco/SCORTEDriver.ts";
 import { MemoryFileSystem } from "../../test/lib/memory-fs.ts";
 import { APPLET_METHODS } from "./applet-methods.ts";
-import { diskKey, indexedDbStore, type DiskChange, type DiskRecord, type DiskStore } from "./disk-store.ts";
+import { DISK_CHANNEL, diskKey, indexedDbStore, SCO_FOLDERS, type DiskChange, type DiskRecord, type DiskStore } from "./disk-store.ts";
+
+export { DISK_CHANNEL, SCO_FOLDERS };
 import { fromJs, invokeJava } from "./liveconnect.ts";
 
 /** Where the installer put the suite, under the readme's recommended root (page-host.md D8). */
@@ -146,6 +148,11 @@ export interface JvmHost {
   store: DiskStore | null;
   /** Reads a file of the site, for seeding the disk with the suite's own files (SEEDED); null when it cannot. */
   siteFile(sitePath: string): Promise<Uint8Array | null>;
+  /**
+   * Calls back when the kept disk has new files from another page (D9: the SCO folders page), so the JVM reads
+   * the store again; null for none. In a browser, a BroadcastChannel named DISK_CHANNEL.
+   */
+  diskNews: ((onNews: () => void) => void) | null;
 }
 
 /** JOptionPane's message types as the box's heading names them (the Swing box draws an icon instead). */
@@ -352,6 +359,15 @@ export interface Jvm {
   readonly restored: Promise<void>;
   /** Resolves when every change so far is written to the store (D8); at once when there is no store. */
   saved(): Promise<void>;
+  /**
+   * The disk path a stage frame should load for a picked file (D9): the one file in SCO_FOLDERS with the same
+   * name and the same bytes, so its relative links resolve; the picked path itself when there is none, or
+   * when more than one folder holds such a file (which of them the tester meant cannot be told); null when
+   * the picked path names no file on the disk.
+   */
+  servedPathOf(picked: string): string | null;
+  /** Reads the kept disk again, as on DISK_CHANNEL's news; resolves when its files are on the disk. */
+  refresh(): Promise<void>;
   /** A file of the disk: its bytes, or null when the disk has no such file. */
   readFile(path: string): Uint8Array | null;
   /** The site path at which the worker serves a disk path (diskSitePath), for a page's host script. */
@@ -427,6 +443,27 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
       ? Promise.resolve()
       : Promise.all(SEEDED.map((sitePath) => seedRecord(siteFile, sitePath))).then((records) => void disk.restore(records.filter((rec) => rec !== null)));
   const restored = Promise.all([kept, seeded]).then(() => undefined);
+  // D9: new files kept by the SCO folders page come into this JVM's disk, the way restore brings them.
+  let refreshing: Promise<void> = restored;
+  const refresh = (): Promise<void> => {
+    if (store === null) return refreshing;
+    refreshing = refreshing.then(() =>
+      store.load().then(
+        (records) => void disk.restore(records),
+        (e: unknown) => console.warn(`page host: the kept disk was not read again: ${String(e)}`),
+      ),
+    );
+    return refreshing;
+  };
+  const diskNews =
+    host.diskNews !== undefined
+      ? host.diskNews
+      : typeof BroadcastChannel === "undefined" || typeof window === "undefined"
+        ? null
+        : (onNews: () => void): void => {
+            new BroadcastChannel(DISK_CHANNEL).onmessage = onNews;
+          };
+  if (diskNews !== null) diskNews(() => void refresh());
   setHostExec((command) => {
     const m = /^cmd\.exe \/c echo %([^%]*)%$/.exec(command);
     if (m === null) return null;
@@ -482,6 +519,19 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
     restored,
     saved() {
       return store === null ? Promise.resolve() : store.idle();
+    },
+    refresh,
+    servedPathOf(picked) {
+      const bytes = this.readFile(picked);
+      if (bytes === null) return null;
+      const name = picked.slice(picked.lastIndexOf("\\") + 1).toUpperCase();
+      const under = SCO_FOLDERS.toUpperCase() + "\\";
+      const same: string[] = [];
+      for (const [path, b] of disk.files) {
+        if (!path.toUpperCase().startsWith(under) || path.slice(path.lastIndexOf("\\") + 1).toUpperCase() !== name) continue;
+        if (b.length === bytes.length && b.every((x, i) => x === bytes[i])) same.push(path);
+      }
+      return same.length === 1 ? same[0] : picked;
     },
     createApplet(javaName, win) {
       if (exitStatus !== null) throw new Error(`page host: the JVM ended with System.exit(${exitStatus})`);

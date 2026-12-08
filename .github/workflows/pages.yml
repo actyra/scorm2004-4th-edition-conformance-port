@@ -42,6 +42,8 @@ jobs:
         run: npm run verify:sco-launch
       - name: D8 of docs/design/page-host.md, the disk kept in IndexedDB across a reload and with no page open (headless Chrome)
         run: npm run verify:disk-store
+      - name: D9 of docs/design/page-host.md, a SCO of more than one file served from its folder on the disk (headless Chrome)
+        run: npm run verify:sco-folder
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

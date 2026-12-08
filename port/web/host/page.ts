@@ -28,6 +28,7 @@
     diskSitePath(path: string): string | null;
     serveDisk(sitePath: string): Uint8Array | null;
     readonly restored: Promise<void>;
+    servedPathOf(picked: string): string | null;
   }
   type HostWindow = Window & { __scorm2004Jvm?: PageJvm; __scorm2004PortCreateJvm?: () => PageJvm };
 
@@ -203,8 +204,9 @@
   // D9 (H3): SCOWrapper.htm's launchSCO() sends its stage frame to "file://" + the picked path, which a page
   // served over http may not load, so the frame stays blank. Once the page's onload has run launchSCO(), a stage
   // frame still at about:blank, while the opener's scoToTest names a file on the disk, is sent to that file's
-  // disk URL. Nothing is done when scoToTest is empty (ADL alerts), names no file on the disk, or the frame has
-  // left about:blank (a browser that loaded the file: URL itself).
+  // disk URL, or to the one file of the SCO folders with its name and bytes (jvm.servedPathOf). Nothing is done
+  // when scoToTest is empty (ADL alerts), names no file on the disk, or the frame has left about:blank (a
+  // browser that loaded the file: URL itself).
   if (/\/TestSuite\/scoRTE\/SCOWrapper\.htm$/i.test(location.pathname)) {
     window.addEventListener("load", () =>
       setTimeout(() => {
@@ -222,8 +224,10 @@
         void j.restored.then(() => {
           const stage = (window as unknown as { frames: Record<string, Window | undefined> }).frames["stagearea"];
           if (stage === undefined || stage.location.href !== "about:blank") return;
-          if (j.readFile(picked) === null) return;
-          const sitePath = j.diskSitePath(picked);
+          // A SCO of more than one file is served from its folder on the disk, so its relative links resolve.
+          const served = j.servedPathOf(picked);
+          if (served === null) return;
+          const sitePath = j.diskSitePath(served);
           if (sitePath === null) return;
           stage.location.href = root + sitePath;
         });

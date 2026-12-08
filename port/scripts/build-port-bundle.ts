@@ -6,6 +6,8 @@
  *                 applet (LiveConnect calls blocked until the applet was ready; a browser cannot block). It
  *                 defines window.__scorm2004PortCreateJvm and nothing else global.
  *   port/host.js  web/host/page.ts, the script the worker puts in each of ADL's pages
+ *   port/sco-folders.js  web/sco-folders.ts and what it imports, bundled the same way: the script of the
+ *                 port's own SCO folders page (site/sco-folders.html, D9); it calls start(document)
  *   sw.js         web/sw.ts, the service worker
  *
  * TypeScript emits CommonJS (tsconfig.web.json): an import becomes `const x_1 = require("./x.js")` and each use
@@ -27,6 +29,7 @@ import { fileURLToPath } from "node:url";
 const port = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EMIT = join(port, ".build", "web-emit");
 const ENTRY = "web/host/jvm.js";
+const FOLDERS_ENTRY = "web/sco-folders.js";
 
 const toPosix = (p: string): string => p.split(sep).join("/");
 function walk(dir: string): string[] {
@@ -116,23 +119,25 @@ export function buildPortBundle(site: string): { modules: number; restored: stri
     }
     modules.set(id, js);
   }
-  // Every require names an emitted module; nothing outside the port is required.
-  const reach = new Set<string>();
-  const queue = [ENTRY];
-  while (queue.length) {
-    const id = queue.pop()!;
-    if (reach.has(id)) continue;
-    const js = modules.get(id);
-    if (js === undefined) throw new Error(`build-port-bundle: ${id} is required but was not emitted`);
-    reach.add(id);
-    for (const m of js.matchAll(/require\("([^"]+)"\)/g)) {
-      if (!m[1].startsWith(".")) throw new Error(`build-port-bundle: ${id} requires ${m[1]}, which is not part of the port`);
-      queue.push(posix.normalize(posix.join(posix.dirname(id), m[1])));
+  /** One classic script holding entry and every module it reaches, loaded through a small require; footer runs last. */
+  const bundleOf = (entry: string, title: string, footer: string): { ids: string[]; code: string } => {
+    // Every require names an emitted module; nothing outside the port is required.
+    const reach = new Set<string>();
+    const queue = [entry];
+    while (queue.length) {
+      const id = queue.pop()!;
+      if (reach.has(id)) continue;
+      const js = modules.get(id);
+      if (js === undefined) throw new Error(`build-port-bundle: ${id} is required but was not emitted`);
+      reach.add(id);
+      for (const m of js.matchAll(/require\("([^"]+)"\)/g)) {
+        if (!m[1].startsWith(".")) throw new Error(`build-port-bundle: ${id} requires ${m[1]}, which is not part of the port`);
+        queue.push(posix.normalize(posix.join(posix.dirname(id), m[1])));
+      }
     }
-  }
-  const ids = [...reach].sort();
-  const defs = ids.map((id) => `${JSON.stringify(id)}: function (module, exports, require) {\n${modules.get(id)}\n}`).join(",\n");
-  const bundle = `/* The SCORM 2004 4th Edition port's classes and its page host's JVM (scripts/build-port-bundle.ts). */
+    const ids = [...reach].sort();
+    const defs = ids.map((id) => `${JSON.stringify(id)}: function (module, exports, require) {\n${modules.get(id)}\n}`).join(",\n");
+    return { ids, code: `/* ${title} (scripts/build-port-bundle.ts). */
 (function () {
 "use strict";
 // System.nanoTime() for src/java/Random.ts (web-types/process.d.ts): the browser's monotonic clock in nanoseconds.
@@ -156,11 +161,17 @@ function resolve(dir, spec) {
   }
   return out.join("/");
 }
-window.__scorm2004PortCreateJvm = function () { return load(${JSON.stringify(ENTRY)}).createJvm(); };
+${footer}
 })();
-`;
+` };
+  };
+  const jvm = bundleOf(ENTRY, "The SCORM 2004 4th Edition port's classes and its page host's JVM", `window.__scorm2004PortCreateJvm = function () { return load(${JSON.stringify(ENTRY)}).createJvm(); };`);
+  const ids = jvm.ids;
+  const bundle = jvm.code;
+  const folders = bundleOf(FOLDERS_ENTRY, "The port's SCO folders page", `load(${JSON.stringify(FOLDERS_ENTRY)}).start(document);`);
   mkdirSync(join(site, "port"), { recursive: true });
   writeFileSync(join(site, "port", "jvm.js"), bundle);
+  writeFileSync(join(site, "port", "sco-folders.js"), folders.code);
   const script = (id: string): string => {
     const js = modules.get(id);
     if (js === undefined) throw new Error(`build-port-bundle: ${id} was not emitted`);

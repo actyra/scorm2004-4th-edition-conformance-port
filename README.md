@@ -6,4 +6,9 @@ verified against the original, plus a preserved copy of the original. Sibling of
 
 Work in progress. See `docs/design/` for the design.
 
+The suite's pages, served with the port in place of the Java plug-in:
+https://actyra.github.io/scorm2004-4th-edition-conformance-port/. A SCO of more than one file is first put on
+the browser's disk at https://actyra.github.io/scorm2004-4th-edition-conformance-port/sco-folders.html (a page
+of the port's own; see D9 in `docs/design/page-host.md`).
+
 Contact: hello@actyra.com · +1 (407) 222-5432 · https://actyra.com
