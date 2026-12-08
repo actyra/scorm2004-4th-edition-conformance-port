@@ -151,3 +151,25 @@ test("a message box goes to the host's dialog; a severe box's System.exit ends t
   assert.equal(host.boxes.length, 2);
   assert.throws(() => jvm.createApplet(LOG, fakeWindow()), /the JVM ended with System\.exit\(0\)/);
 });
+
+test("a page's call goes through LiveConnect (D6): the class's own public methods, the page's values converted", () => {
+  reinitializeClasses();
+  const jvm = createJvm(quietHost());
+  const log = jvm.createApplet(LOG, fakeWindow());
+  const names = jvm.methodNames(LOG);
+  assert.equal(names.length, 19);
+  assert.ok(names.includes("getADLTitle") && names.includes("writeEnvInfo") && names.includes("init"));
+  // H9: what the class inherits from java.applet.Applet is not offered.
+  assert.ok(!names.includes("getAppletContext") && !names.includes("isActive"));
+  assert.equal(jvm.call(log, LOG, "getADLTitle", []), "Advanced Distributed Learning (ADL)");
+  // A number to a String parameter, as the plug-in made its text; a string to a boolean parameter.
+  assert.equal(jvm.call(log, LOG, "writeEnvInfo", [5, "Netscape", "false"]), undefined);
+  assert.equal(TestSubjectData.getInstance()!.getCurrentBrowser(), "Web Browser: Netscape 5");
+  // The plug-in's errors: another argument count, a name no method has.
+  assert.throws(() => jvm.call(log, LOG, "getADLTitle", ["x"]), /java\.lang\.IllegalArgumentException: No method found matching name getADLTitle and arguments \[java\.lang\.String\]/);
+  assert.throws(() => jvm.call(log, LOG, "nope", []), /java\.lang\.NoSuchMethodException: nope in class: org\.adl\.logging\.LogManagerInterfaceApplet/);
+  // The plug-in's lookup in lower case holds for a call; it is the element that cannot answer such a name (H9).
+  assert.equal(jvm.call(log, LOG, "GETADLTITLE", []), "Advanced Distributed Learning (ADL)");
+  assert.deepEqual(jvm.methodNames("org.example.NotAnApplet"), []);
+  assert.throws(() => jvm.call(log, "org.example.NotAnApplet", "x", []), /org\.example\.NotAnApplet has no method table/);
+});

@@ -1,0 +1,1521 @@
+{
+ "scenarios": [
+  {
+   "name": "String parameter",
+   "calls": [
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": ""
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "  spaced  "
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "é 中"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "null"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "false"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 0
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Integer",
+       "v": -7
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 85
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 2147483647
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Integer",
+       "v": -2147483648
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-0"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-1"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "85"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "100"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1000000"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "9999999"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "10000000"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "12345678"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "15000000"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "2147483648"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-2147483649"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "123456789012345"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1e15"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "4503599627370496"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "4503599627370497"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "9007199254740991"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "9007199254740992"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-9007199254740992"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "NaN"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "Infinity"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-Infinity"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "[object Object]"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "a,b"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "String parameter, numbers not modeled",
+   "calls": [
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0.5"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "85.5"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0.1"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0.3"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "3.5"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-12.75"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "4.35"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1e-4"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0.001"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "9007199254740994"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1e19"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "9.223372036854775807E18"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-9.223372036854775808E18"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "4611686018427387904"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "2e23"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1e21"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1e300"
+      }
+     ]
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "Double",
+       "v": "4.9e-324"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boolean parameter",
+   "calls": [
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": ""
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": "  spaced  "
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": "é 中"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": "null"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": "false"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "String",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 0
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Integer",
+       "v": -7
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 85
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 2147483647
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Integer",
+       "v": -2147483648
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-0"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0.5"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-0.5"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "NaN"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "Infinity"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-Infinity"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1e300"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "[object Object]"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "a,b"
+      }
+     ]
+    },
+    {
+     "method": "z",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Boolean parameter",
+   "calls": [
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "String",
+       "v": ""
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "String",
+       "v": "false"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 0
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 2
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Double",
+       "v": "-0"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Double",
+       "v": "NaN"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0.5"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "zb",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "[object Object]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "File parameter",
+   "calls": [
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "String",
+       "v": "C:\\x.txt"
+      }
+     ]
+    },
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "String",
+       "v": ""
+      }
+     ]
+    },
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 0
+      }
+     ]
+    },
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "Double",
+       "v": "1"
+      }
+     ]
+    },
+    {
+     "method": "f",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "[object Object]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "several parameters",
+   "calls": [
+    {
+     "method": "sz",
+     "args": [
+      {
+       "t": "String",
+       "v": "a"
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "sz",
+     "args": [
+      {
+       "t": "null"
+      },
+      {
+       "t": "String",
+       "v": "false"
+      }
+     ]
+    },
+    {
+     "method": "sz",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 3
+      },
+      {
+       "t": "Double",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "sz",
+     "args": [
+      {
+       "t": "String",
+       "v": "a"
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "sz",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "o"
+      },
+      {
+       "t": "Boolean",
+       "v": false
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "Boolean",
+       "v": false
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      },
+      {
+       "t": "Boolean",
+       "v": false
+      },
+      {
+       "t": "Boolean",
+       "v": false
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "String",
+       "v": "true"
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "String",
+       "v": "false"
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "ssss",
+     "args": [
+      {
+       "t": "String",
+       "v": "a"
+      },
+      {
+       "t": "Integer",
+       "v": 0
+      },
+      {
+       "t": "null"
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "ssss",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "[object Object]"
+      },
+      {
+       "t": "Double",
+       "v": "-0"
+      },
+      {
+       "t": "String",
+       "v": ""
+      },
+      {
+       "t": "Double",
+       "v": "NaN"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "argument count",
+   "calls": [
+    {
+     "method": "s",
+     "args": []
+    },
+    {
+     "method": "s",
+     "args": [
+      {
+       "t": "String",
+       "v": "a"
+      },
+      {
+       "t": "String",
+       "v": "b"
+      }
+     ]
+    },
+    {
+     "method": "none",
+     "args": []
+    },
+    {
+     "method": "none",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "none",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "sz",
+     "args": [
+      {
+       "t": "String",
+       "v": "a"
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "zzz",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "o"
+      },
+      {
+       "t": "Integer",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "method": "ssss",
+     "args": [
+      {
+       "t": "String",
+       "v": "a"
+      },
+      {
+       "t": "String",
+       "v": "b"
+      },
+      {
+       "t": "String",
+       "v": "c"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "results",
+   "calls": [
+    {
+     "method": "yes",
+     "args": []
+    },
+    {
+     "method": "no",
+     "args": []
+    },
+    {
+     "method": "nothing",
+     "args": []
+    },
+    {
+     "method": "v",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "v",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "st",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "st",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "names",
+   "calls": [
+    {
+     "method": "getPath",
+     "args": []
+    },
+    {
+     "method": "getpath",
+     "args": []
+    },
+    {
+     "method": "GETPATH",
+     "args": []
+    },
+    {
+     "method": "GetPath",
+     "args": []
+    },
+    {
+     "method": "S",
+     "args": [
+      {
+       "t": "String",
+       "v": "upper"
+      }
+     ]
+    },
+    {
+     "method": "Zzz",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      },
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "Z",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "GETPATH",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "missing",
+     "args": []
+    },
+    {
+     "method": "missing",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "overloads",
+   "calls": [
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": true
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Boolean",
+       "v": false
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "String",
+       "v": "x"
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "String",
+       "v": ""
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 0
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Integer",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Double",
+       "v": "0"
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Double",
+       "v": "2"
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "Double",
+       "v": "NaN"
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "null"
+      }
+     ]
+    },
+    {
+     "method": "o",
+     "args": [
+      {
+       "t": "JSObject",
+       "text": "[object Object]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

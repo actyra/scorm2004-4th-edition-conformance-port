@@ -29,7 +29,16 @@ const JAVA8 = process.env.JAVA8_HOME ?? "C:\\Program Files\\Java\\jre1.8.0_491";
 const JAVAC = process.env.JAVAC ?? "javac";
 const JAR = process.env.JAR ?? "jar";
 
-const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js", zones: "jdk-zones.js", zoneRules: "jdk-zone-rules.js" };
+const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js", zones: "jdk-zones.js", zoneRules: "jdk-zone-rules.js", liveconnect: "liveconnect-oracle.js" };
+
+/**
+ * JVM options an oracle needs beyond the common ones. liveconnect-oracle.js calls the plug-in's own LiveConnect
+ * classes: plugin.jar and deploy.jar of the recording JRE go on the class path (jjs's -cp takes one entry). The
+ * stubs stay first on the boot class path, so plugin.jar's netscape.javascript.JSObject is the stub there too.
+ */
+const EXTRA_JVM: Record<string, string[]> = {
+  liveconnect: ["-J-Djava.class.path=" + join(JAVA8, "lib", "plugin.jar") + ";" + join(JAVA8, "lib", "deploy.jar")],
+};
 
 function run(cmd: string, args: string[], env?: NodeJS.ProcessEnv): void {
   const r = spawnSync(cmd, args, { stdio: "inherit", env: env ?? process.env, maxBuffer: 1 << 30 });
@@ -63,7 +72,7 @@ function main(): void {
   }
   const stubs = join(PORT, ".tools", "oracle-stubs");
   mkdirSync(stubs, { recursive: true });
-  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java"), join(PORT, "oracle/stubs/portoracle/MathOps.java"), join(PORT, "oracle/stubs/portoracle/Clock.java"), join(PORT, "oracle/stubs/portoracle/Dialogs.java"), join(PORT, "oracle/stubs/portoracle/StubChooser.java")]);
+  run(JAVAC, ["--release", "8", "-nowarn", "-d", stubs, join(PORT, "oracle/stubs/netscape/javascript/JSObject.java"), join(PORT, "oracle/stubs/portoracle/Box.java"), join(PORT, "oracle/stubs/portoracle/LongOps.java"), join(PORT, "oracle/stubs/portoracle/MathOps.java"), join(PORT, "oracle/stubs/portoracle/Clock.java"), join(PORT, "oracle/stubs/portoracle/Dialogs.java"), join(PORT, "oracle/stubs/portoracle/StubChooser.java"), join(PORT, "oracle/stubs/portoracle/LiveConnectProbe.java"), join(PORT, "oracle/stubs/portoracle/PageObject.java")]);
   const agentJar = buildClockAgent(stubs);
 
   const work = mkdtempSync(join(tmpdir(), "scorm2004-oracle-"));
@@ -95,7 +104,7 @@ function main(): void {
     mkdirSync(filesRoot, { recursive: true });
     // The clock agent: System.currentTimeMillis() in java.util.Date, the Calendar "now" paths and ADL's
     // classes answers the time a scenario pins (oracle/agent/ClockAgent.java, portoracle.Clock).
-    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-XX:-OmitStackTraceInFastThrow", "-J-Xbootclasspath/p:" + stubs, "-J-javaagent:" + agentJar, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York",
+    const jjsArgs = (scenarioFile: string, rawFile: string): string[] => ["-J-XX:hashCode=2", "-J-XX:-OmitStackTraceInFastThrow", "-J-Xbootclasspath/p:" + stubs, "-J-javaagent:" + agentJar, "-J-Dscorm.home=" + home, "-J-Dscorm.files=" + filesRoot, "-J-Dfile.encoding=UTF-8", "-J-Duser.language=en", "-J-Duser.country=US", "-J-Duser.timezone=America/New_York", ...(EXTRA_JVM[which] ?? []),
       join(PORT, "oracle", script), "--", join(SUITE, "lib"), scenarioFile, rawFile];
     // The suite's two environment variables are pinned, so a golden does not depend on the recording
     // machine (CTSEnvironmentVariable and EnvironmentVariable read them through cmd.exe):
