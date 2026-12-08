@@ -13,8 +13,7 @@ import { throwJava } from "../../../../java/runtime.ts";
 import type { DateTimeField } from "../DateTimeField.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { DecoratedDateTimeField } from "./DecoratedDateTimeField.ts";
-import { FieldUtils } from "./FieldUtils.ts";
+import { DecoratedDateTimeField, FieldUtils } from "../cycle.ts";
 
 export class ZeroIsMaxDateTimeField extends DecoratedDateTimeField {
   static override readonly $javaName: string = "org.joda.time.field.ZeroIsMaxDateTimeField";

@@ -17,6 +17,16 @@ export class JavaStringBuffer {
   static new$(): JavaStringBuffer {
     return new JavaStringBuffer();
   }
+  /**
+   * StringBuffer(int capacity): an empty buffer. The capacity is not observable except that a negative one
+   * fails allocating the char array: NegativeArraySizeException, without a message on Java 8's HotSpot, as
+   * oracle/golden/joda-direct.json records (printers-fraction: print with a Fraction of -1 maximum digits,
+   * whose length estimate is negative). Joda's DateTimeFormatter.print passes its printer's length estimate.
+   */
+  static new$I(capacity: number): JavaStringBuffer {
+    if (capacity < 0) throwJava("NegativeArraySizeException");
+    return new JavaStringBuffer();
+  }
   /** StringBuffer(String): a null argument is a NullPointerException (Java reads its length first). */
   static new$S(s: string | null): JavaStringBuffer {
     if (s === null) throwJava("NullPointerException");

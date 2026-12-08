@@ -1,0 +1,1753 @@
+{
+  "plants": [
+    {
+      "name": "ZonedChronology.convertField(DurationField): a converted field never found again",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "    if (converted.containsKey(field)) {\n      return converted.get(field) as DurationField | null;",
+      "to": "    if (false && converted.containsKey(field)) {\n      return converted.get(field) as DurationField | null;"
+    },
+    {
+      "name": "chrono.AssembledChronology#setFields: equality (AssembledChronology.ts line 322)",
+      "file": "src/org/joda/time/chrono/AssembledChronology.ts",
+      "from": "    if (this.iBase !== null) {",
+      "to": "    if (this.iBase === null) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getZone: equality (BaseGJChronology.ts line 141)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  override getZone(): DateTimeZone | null {\n    const base = this.getBase();\n    if (base !== null) {",
+      "to": "  override getZone(): DateTimeZone | null {\n    const base = this.getBase();\n    if (base === null) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDateTimeMillis: equality (BaseGJChronology.ts line 150)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  override getDateTimeMillis$IIIIIII(year: number, monthOfYear: number, dayOfMonth: number, hourOfDay: number, minuteOfHour: number, secondOfMinute: number, millisOfSecond: number): bigint {\n    const base = this.getBase();\n    if (base !== null) {",
+      "to": "  override getDateTimeMillis$IIIIIII(year: number, monthOfYear: number, dayOfMonth: number, hourOfDay: number, minuteOfHour: number, secondOfMinute: number, millisOfSecond: number): bigint {\n    const base = this.getBase();\n    if (base === null) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDateTimeMillis: constant (BaseGJChronology.ts line 153)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldTypeIII(DateTimeFieldType.hourOfDay(), hourOfDay, 0, 23);",
+      "to": "    FieldUtils.verifyValueBounds$DateTimeFieldTypeIII(DateTimeFieldType.hourOfDay(), hourOfDay, 1, 23);"
+    },
+    {
+      "name": "chrono.BaseGJChronology#toString: constant (BaseGJChronology.ts line 179)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "      name = javaSubstring(name, index + 1);",
+      "to": "      name = javaSubstring(name, index + 2);"
+    },
+    {
+      "name": "chrono.BaseGJChronology#assemble: constant (BaseGJChronology.ts line 218)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    let field: DecoratedDateTimeField = OffsetDateTimeField.new$OI(fields.yearOfEra, 99);",
+      "to": "    let field: DecoratedDateTimeField = OffsetDateTimeField.new$OI(fields.yearOfEra, 100);"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDaysInYear: constant (BaseGJChronology.ts line 239)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    return this.isLeapYear(year) ? 366 : 365;",
+      "to": "    return this.isLeapYear(year) ? 367 : 365;"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getWeeksInYear: constant (BaseGJChronology.ts line 245)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    const firstWeekMillis1 = this.getFirstWeekOfYearMillis(year);\n    const firstWeekMillis2 = this.getFirstWeekOfYearMillis((year + 1) | 0);",
+      "to": "    const firstWeekMillis1 = this.getFirstWeekOfYearMillis(year);\n    const firstWeekMillis2 = this.getFirstWeekOfYearMillis((year + 2) | 0);"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getFirstWeekOfYearMillis: relational (BaseGJChronology.ts line 253)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    if (jan1dayOfWeek > ((8 - this.iMinDaysInFirstWeek) | 0)) {",
+      "to": "    if (jan1dayOfWeek >= ((8 - this.iMinDaysInFirstWeek) | 0)) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getFirstWeekOfYearMillis: constant (BaseGJChronology.ts line 254)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "      return toJavaLong(jan1millis + toJavaLong(BigInt((8 - jan1dayOfWeek) | 0) * 86400000n));",
+      "to": "      return toJavaLong(jan1millis + toJavaLong(BigInt((9 - jan1dayOfWeek) | 0) * 86400000n));"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYearMonthMillis: relational (BaseGJChronology.ts line 267)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  getYearMonthMillis(year: number, month: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month > 1) {",
+      "to": "  getYearMonthMillis(year: number, month: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month >= 1) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYearMonthMillis: constant (BaseGJChronology.ts line 268)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  getYearMonthMillis(year: number, month: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month > 1) {\n      millis = toJavaLong(millis + this.getTotalMillisByYearMonth(year, (month - 1) | 0));",
+      "to": "  getYearMonthMillis(year: number, month: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month > 1) {\n      millis = toJavaLong(millis + this.getTotalMillisByYearMonth(year, (month - 2) | 0));"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYearMonthDayMillis: relational (BaseGJChronology.ts line 276)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  getYearMonthDayMillis(year: number, month: number, dayOfMonth: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month > 1) {",
+      "to": "  getYearMonthDayMillis(year: number, month: number, dayOfMonth: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month >= 1) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYearMonthDayMillis: constant (BaseGJChronology.ts line 277)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  getYearMonthDayMillis(year: number, month: number, dayOfMonth: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month > 1) {\n      millis = toJavaLong(millis + this.getTotalMillisByYearMonth(year, (month - 1) | 0));",
+      "to": "  getYearMonthDayMillis(year: number, month: number, dayOfMonth: number): bigint {\n    let millis = this.getYearMillis(year);\n    if (month > 1) {\n      millis = toJavaLong(millis + this.getTotalMillisByYearMonth(year, (month - 2) | 0));"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDayOfMonth: relational (BaseGJChronology.ts line 337)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    let dateMillis = this.getYearMillis(year);\n    if (month > 1) {",
+      "to": "    let dateMillis = this.getYearMillis(year);\n    if (month >= 1) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDayOfMonth: constant (BaseGJChronology.ts line 338)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "      dateMillis = toJavaLong(dateMillis + this.getTotalMillisByYearMonth(year, (month - 1) | 0));",
+      "to": "      dateMillis = toJavaLong(dateMillis + this.getTotalMillisByYearMonth(year, (month - 2) | 0));"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDayOfYear: constant (BaseGJChronology.ts line 351)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    return (javaLongToInt(javaLongDiv(toJavaLong(instant - yearStart), 86400000n)) + 1) | 0;",
+      "to": "    return (javaLongToInt(javaLongDiv(toJavaLong(instant - yearStart), 86400001n)) + 1) | 0;"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getWeekyear: equality (BaseGJChronology.ts line 358)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    if (week === 1) {",
+      "to": "    if (week !== 1) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getWeekOfWeekyear: relational (BaseGJChronology.ts line 375)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    if (instant < firstWeekMillis1) {",
+      "to": "    if (instant <= firstWeekMillis1) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getWeekOfWeekyear: constant (BaseGJChronology.ts line 376)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "      return this.getWeeksInYear((year - 1) | 0);",
+      "to": "      return this.getWeeksInYear((year - 2) | 0);"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDayOfWeek: constant (BaseGJChronology.ts line 389)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "      daysSince19700101 = javaLongDiv(instant, 86400000n);",
+      "to": "      daysSince19700101 = javaLongDiv(instant, 86400001n);"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getMillisOfDay: relational (BaseGJChronology.ts line 401)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "  getMillisOfDay(instant: bigint): number {\n    if (instant >= 0n) {",
+      "to": "  getMillisOfDay(instant: bigint): number {\n    if (instant > 0n) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getMillisOfDay: constant (BaseGJChronology.ts line 402)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "      return javaLongToInt(javaLongRem(instant, 86400000n));",
+      "to": "      return javaLongToInt(javaLongRem(instant, 86400001n));"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDaysInMonthMax: constant (BaseGJChronology.ts line 409)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    return 31;",
+      "to": "    return 32;"
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYearInfo: equality (BaseGJChronology.ts line 437)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    if (info === null || info.iYear !== year) {",
+      "to": "    if (info !== null || info.iYear !== year) {"
+    },
+    {
+      "name": "chrono.BaseGJChronology#<clinit>: constant (BaseGJChronology.ts line 478)",
+      "file": "src/org/joda/time/chrono/BaseGJChronology.ts",
+      "from": "    BaseGJChronology.cSecondsField = PreciseDurationField.new$OJ(DurationFieldType.seconds(), 1000n);",
+      "to": "    BaseGJChronology.cSecondsField = PreciseDurationField.new$OJ(DurationFieldType.seconds(), 1001n);"
+    },
+    {
+      "name": "chrono.BasicDayOfMonthDateTimeField#getMinimumValue: constant (BasicDayOfMonthDateTimeField.ts line 46)",
+      "file": "src/org/joda/time/chrono/BasicDayOfMonthDateTimeField.ts",
+      "from": "    return 1;",
+      "to": "    return 2;"
+    },
+    {
+      "name": "chrono.BasicDayOfYearDateTimeField#getMinimumValue: constant (BasicDayOfYearDateTimeField.ts line 46)",
+      "file": "src/org/joda/time/chrono/BasicDayOfYearDateTimeField.ts",
+      "from": "    return 1;",
+      "to": "    return 2;"
+    },
+    {
+      "name": "chrono.BasicDayOfYearDateTimeField#getMaximumValue: constant (BasicDayOfYearDateTimeField.ts line 51)",
+      "file": "src/org/joda/time/chrono/BasicDayOfYearDateTimeField.ts",
+      "from": "    return 366;",
+      "to": "    return 367;"
+    },
+    {
+      "name": "chrono.BasicWeekOfWeekyearDateTimeField#roundFloor: constant (BasicWeekOfWeekyearDateTimeField.ts line 51)",
+      "file": "src/org/joda/time/chrono/BasicWeekOfWeekyearDateTimeField.ts",
+      "from": "    return toJavaLong(super.roundFloor(toJavaLong(instant + 259200000n)) - 259200000n);",
+      "to": "    return toJavaLong(super.roundFloor(toJavaLong(instant + 259200001n)) - 259200000n);"
+    },
+    {
+      "name": "chrono.BasicWeekOfWeekyearDateTimeField#remainder: constant (BasicWeekOfWeekyearDateTimeField.ts line 56)",
+      "file": "src/org/joda/time/chrono/BasicWeekOfWeekyearDateTimeField.ts",
+      "from": "    return super.remainder(toJavaLong(instant + 259200000n));",
+      "to": "    return super.remainder(toJavaLong(instant + 259200001n));"
+    },
+    {
+      "name": "chrono.BasicWeekOfWeekyearDateTimeField#getMinimumValue: constant (BasicWeekOfWeekyearDateTimeField.ts line 61)",
+      "file": "src/org/joda/time/chrono/BasicWeekOfWeekyearDateTimeField.ts",
+      "from": "    return 1;",
+      "to": "    return 2;"
+    },
+    {
+      "name": "chrono.BasicWeekOfWeekyearDateTimeField#getMaximumValue: constant (BasicWeekOfWeekyearDateTimeField.ts line 66)",
+      "file": "src/org/joda/time/chrono/BasicWeekOfWeekyearDateTimeField.ts",
+      "from": "    return 53;",
+      "to": "    return 54;"
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#add: equality (BasicWeekyearDateTimeField.ts line 48)",
+      "file": "src/org/joda/time/chrono/BasicWeekyearDateTimeField.ts",
+      "from": "    if (years === 0) {",
+      "to": "    if (years !== 0) {"
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#add: constant (BasicWeekyearDateTimeField.ts line 51)",
+      "file": "src/org/joda/time/chrono/BasicWeekyearDateTimeField.ts",
+      "from": "    return this.set$JI(instant, (this.get(instant) + years) | 0);",
+      "to": "    return this.set$JI(instant, (this.get(instant) + years) | 1);"
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#set: equality (BasicWeekyearDateTimeField.ts line 63)",
+      "file": "src/org/joda/time/chrono/BasicWeekyearDateTimeField.ts",
+      "from": "    if (thisWeekyear === year) {",
+      "to": "    if (thisWeekyear !== year) {"
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#isLeap: relational (BasicWeekyearDateTimeField.ts line 94)",
+      "file": "src/org/joda/time/chrono/BasicWeekyearDateTimeField.ts",
+      "from": "    return this.iChronology$$BasicWeekyearDateTimeField!.getWeeksInYear(this.iChronology$$BasicWeekyearDateTimeField!.getWeekyear(instant)) > 52;",
+      "to": "    return this.iChronology$$BasicWeekyearDateTimeField!.getWeeksInYear(this.iChronology$$BasicWeekyearDateTimeField!.getWeekyear(instant)) >= 52;"
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#roundFloor: constant (BasicWeekyearDateTimeField.ts line 117)",
+      "file": "src/org/joda/time/chrono/BasicWeekyearDateTimeField.ts",
+      "from": "      instant = toJavaLong(instant - toJavaLong(604800000n * BigInt((wow - 1) | 0)));",
+      "to": "      instant = toJavaLong(instant - toJavaLong(604800001n * BigInt((wow - 1) | 0)));"
+    },
+    {
+      "name": "chrono.BasicYearDateTimeField#add: equality (BasicYearDateTimeField.ts line 43)",
+      "file": "src/org/joda/time/chrono/BasicYearDateTimeField.ts",
+      "from": "    if (years === 0) {",
+      "to": "    if (years !== 0) {"
+    },
+    {
+      "name": "chrono.CommonGJChronology#getMonthOfYear: constant (CommonGJChronology.ts line 38)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "    const i = javaLongToInt(javaLongShr(toJavaLong(millis - this.getYearMillis(year)), 10));",
+      "to": "    const i = javaLongToInt(javaLongShr(toJavaLong(millis - this.getYearMillis(year)), 11));"
+    },
+    {
+      "name": "chrono.CommonGJChronology#getMonthOfYear: relational (CommonGJChronology.ts line 40)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "      ? i < 15356250",
+      "to": "      ? i <= 15356250"
+    },
+    {
+      "name": "chrono.CommonGJChronology#getDaysInYearMonth: constant (CommonGJChronology.ts line 91)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "      return at(CommonGJChronology.MAX_DAYS_PER_MONTH_ARRAY, (month - 1) | 0);",
+      "to": "      return at(CommonGJChronology.MAX_DAYS_PER_MONTH_ARRAY, (month - 2) | 0);"
+    },
+    {
+      "name": "chrono.CommonGJChronology#getDateMidnightMillis: constant (CommonGJChronology.ts line 104)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldTypeIII(DateTimeFieldType.monthOfYear(), monthOfYear, 1, 12);",
+      "to": "    FieldUtils.verifyValueBounds$DateTimeFieldTypeIII(DateTimeFieldType.monthOfYear(), monthOfYear, 2, 12);"
+    },
+    {
+      "name": "chrono.CommonGJChronology#getTotalMillisByYearMonth: constant (CommonGJChronology.ts line 112)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "      return at(CommonGJChronology.MAX_TOTAL_MILLIS_BY_MONTH_ARRAY, (month - 1) | 0);",
+      "to": "      return at(CommonGJChronology.MAX_TOTAL_MILLIS_BY_MONTH_ARRAY, (month - 2) | 0);"
+    },
+    {
+      "name": "chrono.CommonGJChronology#setYear: relational (CommonGJChronology.ts line 122)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "    if (dayOfYear > 59) {",
+      "to": "    if (dayOfYear >= 59) {"
+    },
+    {
+      "name": "chrono.CommonGJChronology#setYear: constant (CommonGJChronology.ts line 125)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "          dayOfYear = (dayOfYear - 1) | 0;",
+      "to": "          dayOfYear = (dayOfYear - 2) | 0;"
+    },
+    {
+      "name": "chrono.CommonGJChronology#<clinit>: constant (CommonGJChronology.ts line 142)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "    CommonGJChronology.MIN_DAYS_PER_MONTH_ARRAY = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];",
+      "to": "    CommonGJChronology.MIN_DAYS_PER_MONTH_ARRAY = [32, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];"
+    },
+    {
+      "name": "chrono.CommonGJChronology#<clinit>: relational (CommonGJChronology.ts line 149)",
+      "file": "src/org/joda/time/chrono/CommonGJChronology.ts",
+      "from": "    while (i < 12) {",
+      "to": "    while (i <= 12) {"
+    },
+    {
+      "name": "chrono.GJDayOfWeekDateTimeField#getMinimumValue: constant (GJDayOfWeekDateTimeField.ts line 52)",
+      "file": "src/org/joda/time/chrono/GJDayOfWeekDateTimeField.ts",
+      "from": "    return 1;",
+      "to": "    return 2;"
+    },
+    {
+      "name": "chrono.GJDayOfWeekDateTimeField#getMaximumValue: constant (GJDayOfWeekDateTimeField.ts line 57)",
+      "file": "src/org/joda/time/chrono/GJDayOfWeekDateTimeField.ts",
+      "from": "    return 7;",
+      "to": "    return 8;"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#get: relational (GJEraDateTimeField.ts line 40)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "    if (this.iChronology$$GJEraDateTimeField!.getYear(instant) <= 0) {",
+      "to": "    if (this.iChronology$$GJEraDateTimeField!.getYear(instant) < 0) {"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#get: constant (GJEraDateTimeField.ts line 41)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "      return 0;",
+      "to": "      return 1;"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#set: constant (GJEraDateTimeField.ts line 48)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, era, 0, 1);",
+      "to": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, era, 1, 1);"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#set: equality (GJEraDateTimeField.ts line 50)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "    if (oldEra !== era) {",
+      "to": "    if (oldEra === era) {"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#roundFloor: equality (GJEraDateTimeField.ts line 64)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "    if (this.get(instant) === 1) {",
+      "to": "    if (this.get(instant) !== 1) {"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#roundFloor: constant (GJEraDateTimeField.ts line 65)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "      return this.iChronology$$GJEraDateTimeField!.setYear(0n, 1);",
+      "to": "      return this.iChronology$$GJEraDateTimeField!.setYear(1n, 1);"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#getMinimumValue: constant (GJEraDateTimeField.ts line 82)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "  override getMinimumValue$(): number {\n    return 0;",
+      "to": "  override getMinimumValue$(): number {\n    return 1;"
+    },
+    {
+      "name": "chrono.GJEraDateTimeField#getMaximumValue: constant (GJEraDateTimeField.ts line 87)",
+      "file": "src/org/joda/time/chrono/GJEraDateTimeField.ts",
+      "from": "  override getMaximumValue$(): number {\n    return 1;",
+      "to": "  override getMaximumValue$(): number {\n    return 2;"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#add: equality (GJMonthOfYearDateTimeField.ts line 52)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    if (months === 0) {",
+      "to": "    if (months !== 0) {"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#add: constant (GJMonthOfYearDateTimeField.ts line 58)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    let monthToUse = (thisMonth - 1 + months) | 0;",
+      "to": "    let monthToUse = (thisMonth - 2 + months) | 0;"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#add: equality (GJMonthOfYearDateTimeField.ts line 86)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    if (BigInt(i_months) === months) {",
+      "to": "    if (BigInt(i_months) !== months) {"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#add: constant (GJMonthOfYearDateTimeField.ts line 92)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    let monthToUse = toJavaLong(BigInt((thisMonth - 1) | 0) + months);",
+      "to": "    let monthToUse = toJavaLong(BigInt((thisMonth - 2) | 0) + months);"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#set: constant (GJMonthOfYearDateTimeField.ts line 121)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, month, 1, 12);",
+      "to": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, month, 2, 12);"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#isLeap: equality (GJMonthOfYearDateTimeField.ts line 145)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    if (thisMonth !== 2) {",
+      "to": "    if (thisMonth === 2) {"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#isLeap: boolean return (GJMonthOfYearDateTimeField.ts line 146)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "      return false;",
+      "to": "      return true;"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#getMinimumValue: constant (GJMonthOfYearDateTimeField.ts line 158)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    return 1;",
+      "to": "    return 2;"
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#getMaximumValue: constant (GJMonthOfYearDateTimeField.ts line 163)",
+      "file": "src/org/joda/time/chrono/GJMonthOfYearDateTimeField.ts",
+      "from": "    return 12;",
+      "to": "    return 13;"
+    },
+    {
+      "name": "chrono.GJYearOfEraDateTimeField#get: relational (GJYearOfEraDateTimeField.ts line 38)",
+      "file": "src/org/joda/time/chrono/GJYearOfEraDateTimeField.ts",
+      "from": "    if (year <= 0) {",
+      "to": "    if (year < 0) {"
+    },
+    {
+      "name": "chrono.GJYearOfEraDateTimeField#get: constant (GJYearOfEraDateTimeField.ts line 39)",
+      "file": "src/org/joda/time/chrono/GJYearOfEraDateTimeField.ts",
+      "from": "    if (year <= 0) {\n      year = (1 - year) | 0;",
+      "to": "    if (year <= 0) {\n      year = (2 - year) | 0;"
+    },
+    {
+      "name": "chrono.GJYearOfEraDateTimeField#set: constant (GJYearOfEraDateTimeField.ts line 51)",
+      "file": "src/org/joda/time/chrono/GJYearOfEraDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, year, 1, this.getMaximumValue$());",
+      "to": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, year, 2, this.getMaximumValue$());"
+    },
+    {
+      "name": "chrono.GJYearOfEraDateTimeField#set: relational (GJYearOfEraDateTimeField.ts line 52)",
+      "file": "src/org/joda/time/chrono/GJYearOfEraDateTimeField.ts",
+      "from": "    if (this.iChronology$$GJYearOfEraDateTimeField!.getYear(instant) <= 0) {",
+      "to": "    if (this.iChronology$$GJYearOfEraDateTimeField!.getYear(instant) < 0) {"
+    },
+    {
+      "name": "chrono.GJYearOfEraDateTimeField#getMinimumValue: constant (GJYearOfEraDateTimeField.ts line 60)",
+      "file": "src/org/joda/time/chrono/GJYearOfEraDateTimeField.ts",
+      "from": "    return 1;",
+      "to": "    return 2;"
+    },
+    {
+      "name": "chrono.GregorianChronology#getInstance: constant (GregorianChronology.ts line 46)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return GregorianChronology.getInstance$OI(zone, 4);",
+      "to": "    return GregorianChronology.getInstance$OI(zone, 5);"
+    },
+    {
+      "name": "chrono.GregorianChronology#getInstance: equality (GregorianChronology.ts line 53)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    let chrono: GregorianChronology | null;\n    if (zone === null) {",
+      "to": "    let chrono: GregorianChronology | null;\n    if (zone !== null) {"
+    },
+    {
+      "name": "chrono.GregorianChronology#withZone: equality (GregorianChronology.ts line 98)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "  override withZone(zone: DateTimeZone | null): Chronology | null {\n    if (zone === null) {",
+      "to": "  override withZone(zone: DateTimeZone | null): Chronology | null {\n    if (zone !== null) {"
+    },
+    {
+      "name": "chrono.GregorianChronology#assemble: equality (GregorianChronology.ts line 109)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    if (this.getBase() === null) {",
+      "to": "    if (this.getBase() !== null) {"
+    },
+    {
+      "name": "chrono.GregorianChronology#isLeapYear: equality (GregorianChronology.ts line 116)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return (year & 3) === 0 && (year % 100 !== 0 || year % 400 === 0);",
+      "to": "    return (year & 3) !== 0 && (year % 100 !== 0 || year % 400 === 0);"
+    },
+    {
+      "name": "chrono.GregorianChronology#calculateFirstDayOfYearMillis: relational (GregorianChronology.ts line 121)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    if (year > 292277023) {",
+      "to": "    if (year >= 292277023) {"
+    },
+    {
+      "name": "chrono.GregorianChronology#calculateFirstDayOfYearMillis: constant (GregorianChronology.ts line 124)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    if (year < -292275054) {",
+      "to": "    if (year < -292275055) {"
+    },
+    {
+      "name": "chrono.GregorianChronology#getMinYear: constant (GregorianChronology.ts line 141)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return -292275054;",
+      "to": "    return -292275055;"
+    },
+    {
+      "name": "chrono.GregorianChronology#getMaxYear: constant (GregorianChronology.ts line 146)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return 292277023;",
+      "to": "    return 292277024;"
+    },
+    {
+      "name": "chrono.GregorianChronology#getAverageMillisPerYear: constant (GregorianChronology.ts line 151)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return 31556952000n;",
+      "to": "    return 31556952001n;"
+    },
+    {
+      "name": "chrono.GregorianChronology#getAverageMillisPerMonth: constant (GregorianChronology.ts line 156)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return 2629746000n;",
+      "to": "    return 2629746001n;"
+    },
+    {
+      "name": "chrono.GregorianChronology#getApproxMillisAtEpoch: constant (GregorianChronology.ts line 161)",
+      "file": "src/org/joda/time/chrono/GregorianChronology.ts",
+      "from": "    return 62167195440000n;",
+      "to": "    return 62167195440001n;"
+    },
+    {
+      "name": "chrono.ISOChronology#getInstance: equality (ISOChronology.ts line 55)",
+      "file": "src/org/joda/time/chrono/ISOChronology.ts",
+      "from": "    initClass(ISOChronology);\n    if (zone === null) {",
+      "to": "    initClass(ISOChronology);\n    if (zone !== null) {"
+    },
+    {
+      "name": "chrono.ISOChronology#getInstance: logical (ISOChronology.ts line 60)",
+      "file": "src/org/joda/time/chrono/ISOChronology.ts",
+      "from": "    if (chrono !== null && chrono.getZone() === zone) {",
+      "to": "    if (chrono !== null || chrono.getZone() === zone) {"
+    },
+    {
+      "name": "chrono.ISOChronology#withZone: equality (ISOChronology.ts line 92)",
+      "file": "src/org/joda/time/chrono/ISOChronology.ts",
+      "from": "  override withZone(zone: DateTimeZone | null): Chronology | null {\n    if (zone === null) {",
+      "to": "  override withZone(zone: DateTimeZone | null): Chronology | null {\n    if (zone !== null) {"
+    },
+    {
+      "name": "chrono.ISOChronology#toString: equality (ISOChronology.ts line 105)",
+      "file": "src/org/joda/time/chrono/ISOChronology.ts",
+      "from": "    if (zone !== null) {",
+      "to": "    if (zone === null) {"
+    },
+    {
+      "name": "chrono.ISOChronology#assemble: equality (ISOChronology.ts line 113)",
+      "file": "src/org/joda/time/chrono/ISOChronology.ts",
+      "from": "    if (this.getBase()!.getZone() === DateTimeZone.UTC) {",
+      "to": "    if (this.getBase()!.getZone() !== DateTimeZone.UTC) {"
+    },
+    {
+      "name": "chrono.ISOChronology#assemble: constant (ISOChronology.ts line 114)",
+      "file": "src/org/joda/time/chrono/ISOChronology.ts",
+      "from": "      fields.centuryOfEra = DividedDateTimeField.new$OOI(ISOYearOfEraDateTimeField.INSTANCE, DateTimeFieldType.centuryOfEra(), 100);",
+      "to": "      fields.centuryOfEra = DividedDateTimeField.new$OOI(ISOYearOfEraDateTimeField.INSTANCE, DateTimeFieldType.centuryOfEra(), 101);"
+    },
+    {
+      "name": "chrono.ISOYearOfEraDateTimeField#set: constant (ISOYearOfEraDateTimeField.ts line 57)",
+      "file": "src/org/joda/time/chrono/ISOYearOfEraDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, year, 0, this.getMaximumValue$());",
+      "to": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, year, 1, this.getMaximumValue$());"
+    },
+    {
+      "name": "chrono.ISOYearOfEraDateTimeField#set: relational (ISOYearOfEraDateTimeField.ts line 58)",
+      "file": "src/org/joda/time/chrono/ISOYearOfEraDateTimeField.ts",
+      "from": "    if (this.getWrappedField()!.get(instant) < 0) {",
+      "to": "    if (this.getWrappedField()!.get(instant) <= 0) {"
+    },
+    {
+      "name": "chrono.ISOYearOfEraDateTimeField#getMinimumValue: constant (ISOYearOfEraDateTimeField.ts line 66)",
+      "file": "src/org/joda/time/chrono/ISOYearOfEraDateTimeField.ts",
+      "from": "    return 0;",
+      "to": "    return 1;"
+    },
+    {
+      "name": "chrono.ZonedChronology#getInstance: equality (ZonedChronology.ts line 37)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "    if (base === null) {",
+      "to": "    if (base !== null) {"
+    },
+    {
+      "name": "chrono.ZonedChronology#useTimeArithmetic: equality (ZonedChronology.ts line 51)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "    return field !== null && field.getUnitMillis() < 43200000n;",
+      "to": "    return field === null && field.getUnitMillis() < 43200000n;"
+    },
+    {
+      "name": "chrono.ZonedChronology#withZone: equality (ZonedChronology.ts line 76)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "  override withZone(zone: DateTimeZone | null): Chronology | null {\n    if (zone === null) {",
+      "to": "  override withZone(zone: DateTimeZone | null): Chronology | null {\n    if (zone !== null) {"
+    },
+    {
+      "name": "chrono.ZonedChronology#localToUTC: equality (ZonedChronology.ts line 99)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "    if (offset !== zone.getOffset$J(instant)) {",
+      "to": "    if (offset === zone.getOffset$J(instant)) {"
+    },
+    {
+      "name": "chrono.ZonedChronology#convertField: equality (ZonedChronology.ts line 147)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "  private convertField$DurationFieldHashMap$$ZonedChronology(field: DurationField | null, converted: JavaHashMap<object, object>): DurationField | null {\n    if (field === null || !field.isSupported()) {",
+      "to": "  private convertField$DurationFieldHashMap$$ZonedChronology(field: DurationField | null, converted: JavaHashMap<object, object>): DurationField | null {\n    if (field !== null || !field.isSupported()) {"
+    },
+    {
+      "name": "chrono.ZonedChronology#convertField: equality (ZonedChronology.ts line 160)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "  private convertField$DateTimeFieldHashMap$$ZonedChronology(field: DateTimeField | null, converted: JavaHashMap<object, object>): DateTimeField | null {\n    if (field === null || !field.isSupported()) {",
+      "to": "  private convertField$DateTimeFieldHashMap$$ZonedChronology(field: DateTimeField | null, converted: JavaHashMap<object, object>): DateTimeField | null {\n    if (field !== null || !field.isSupported()) {"
+    },
+    {
+      "name": "chrono.ZonedChronology$ZonedDateTimeField#set: equality (ZonedChronology.ts line 239)",
+      "file": "src/org/joda/time/chrono/ZonedChronology.ts",
+      "from": "    if (offset !== offsetFromLocal && this.get(instant) !== value) {",
+      "to": "    if (offset === offsetFromLocal && this.get(instant) !== value) {"
+    },
+    {
+      "name": "field.ImpreciseDateTimeField$LinkedDurationField#isPrecise: boolean return (ImpreciseDateTimeField.ts line 70)",
+      "file": "src/org/joda/time/field/ImpreciseDateTimeField.ts",
+      "from": "    return false;",
+      "to": "    return true;"
+    },
+    {
+      "name": "format.DateTimeFormatter#withChronology: equality (DateTimeFormatter.ts line 93)",
+      "file": "src/org/joda/time/format/DateTimeFormatter.ts",
+      "from": "    if (this.iChrono === chrono) {",
+      "to": "    if (this.iChrono !== chrono) {"
+    },
+    {
+      "name": "format.DateTimeFormatter#parseMillis: constant (DateTimeFormatter.ts line 134)",
+      "file": "src/org/joda/time/format/DateTimeFormatter.ts",
+      "from": "    const chrono = this.selectChronology(this.iChrono);\n    const bucket = DateTimeParserBucket.new$JOOO(0n, chrono, this.iLocale, this.iPivotYear);",
+      "to": "    const chrono = this.selectChronology(this.iChrono);\n    const bucket = DateTimeParserBucket.new$JOOO(1n, chrono, this.iLocale, this.iPivotYear);"
+    },
+    {
+      "name": "format.DateTimeFormatter#selectChronology: equality (DateTimeFormatter.ts line 176)",
+      "file": "src/org/joda/time/format/DateTimeFormatter.ts",
+      "from": "    if (this.iChrono !== null) {",
+      "to": "    if (this.iChrono === null) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#append: constant (DateTimeFormatterBuilder.ts line 134)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    const copyOfParsers = new Array<DateTimeParser | null>(length).fill(null);\n    let i = 0;",
+      "to": "    const copyOfParsers = new Array<DateTimeParser | null>(length).fill(null);\n    let i = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#append: relational (DateTimeFormatterBuilder.ts line 135)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    while (i < length - 1) {",
+      "to": "    while (i <= length - 1) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendDecimal: relational (DateTimeFormatterBuilder.ts line 214)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (minDigits < 0 || maxDigits <= 0) { throwJava(\"IllegalArgumentException\"); }\n    if (minDigits <= 1) {",
+      "to": "    if (minDigits < 0 || maxDigits <= 0) { throwJava(\"IllegalArgumentException\"); }\n    if (minDigits < 1) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendMillisOfSecond: constant (DateTimeFormatterBuilder.ts line 268)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.millisOfSecond(), minDigits, 3);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.millisOfSecond(), minDigits, 4);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendSecondOfMinute: constant (DateTimeFormatterBuilder.ts line 273)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.secondOfMinute(), minDigits, 2);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.secondOfMinute(), minDigits, 3);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendMinuteOfHour: constant (DateTimeFormatterBuilder.ts line 278)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.minuteOfHour(), minDigits, 2);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.minuteOfHour(), minDigits, 3);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendHourOfDay: constant (DateTimeFormatterBuilder.ts line 283)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.hourOfDay(), minDigits, 2);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.hourOfDay(), minDigits, 3);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendDayOfWeek: constant (DateTimeFormatterBuilder.ts line 288)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.dayOfWeek(), minDigits, 1);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.dayOfWeek(), minDigits, 2);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendDayOfMonth: constant (DateTimeFormatterBuilder.ts line 293)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.dayOfMonth(), minDigits, 2);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.dayOfMonth(), minDigits, 3);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendDayOfYear: constant (DateTimeFormatterBuilder.ts line 298)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.dayOfYear(), minDigits, 3);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.dayOfYear(), minDigits, 4);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendWeekOfWeekyear: constant (DateTimeFormatterBuilder.ts line 303)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.weekOfWeekyear(), minDigits, 2);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.weekOfWeekyear(), minDigits, 3);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendMonthOfYear: constant (DateTimeFormatterBuilder.ts line 313)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.appendDecimal(DateTimeFieldType.monthOfYear(), minDigits, 2);",
+      "to": "    return this.appendDecimal(DateTimeFieldType.monthOfYear(), minDigits, 3);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#getFormatter: equality (DateTimeFormatterBuilder.ts line 329)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let f = this.iFormatter;\n    if (f === null) {",
+      "to": "    let f = this.iFormatter;\n    if (f !== null) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#getFormatter: constant (DateTimeFormatterBuilder.ts line 330)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "      if (this.iElementPairs!.size() === 2) {",
+      "to": "      if (this.iElementPairs!.size() === 3) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#isPrinter: equality (DateTimeFormatterBuilder.ts line 352)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (f !== null && !(f instanceof DateTimeFormatterBuilder$MatchingParser)) {",
+      "to": "    if (f === null && !(f instanceof DateTimeFormatterBuilder$MatchingParser)) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#isPrinter: boolean return (DateTimeFormatterBuilder.ts line 356)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "      return true;",
+      "to": "      return false;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#isParser: boolean return (DateTimeFormatterBuilder.ts line 371)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    }\n    return true;",
+      "to": "    }\n    return false;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder#appendUnknownString: relational (DateTimeFormatterBuilder.ts line 377)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let i = len;\n    while (--i >= 0) {",
+      "to": "    let i = len;\n    while (--i > 0) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$MatchingParser#<init>: constant (DateTimeFormatterBuilder.ts line 403)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    const est = 0;",
+      "to": "    const est = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$MatchingParser#parseInto: constant (DateTimeFormatterBuilder.ts line 437)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let bestInvalidPos = position;\n    let i = 0;",
+      "to": "    let bestInvalidPos = position;\n    let i = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$MatchingParser#parseInto: relational (DateTimeFormatterBuilder.ts line 438)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    while (i < length) {",
+      "to": "    while (i <= length) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#<init>: relational (DateTimeFormatterBuilder.ts line 495)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (printerList.size() <= 0) {",
+      "to": "    if (printerList.size() < 0) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#<init>: constant (DateTimeFormatterBuilder.ts line 497)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "      this.iPrintedLengthEstimate = 0;",
+      "to": "      this.iPrintedLengthEstimate = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#printTo: constant (DateTimeFormatterBuilder.ts line 546)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    // Dead in the original: a Composite prints only as a formatter's printer, which toFormatter sets only after isPrinter (see the header).\n    /* node:coverage ignore next */\n    if (elements === null) { throwJava(\"UnsupportedOperationException\"); }\n    const len = elements!.length;\n    let i = 0;",
+      "to": "    // Dead in the original: a Composite prints only as a formatter's printer, which toFormatter sets only after isPrinter (see the header).\n    /* node:coverage ignore next */\n    if (elements === null) { throwJava(\"UnsupportedOperationException\"); }\n    const len = elements!.length;\n    let i = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#printTo: relational (DateTimeFormatterBuilder.ts line 547)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    while (i < len) {",
+      "to": "    while (i <= len) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#parseInto: constant (DateTimeFormatterBuilder.ts line 565)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    // Dead in the original: a Composite parses only as a parser that toFormatter or toParser checked with isParser (see the header).\n    /* node:coverage ignore next */\n    if (elements === null) { throwJava(\"UnsupportedOperationException\"); }\n    const len = elements!.length;\n    let i = 0;",
+      "to": "    // Dead in the original: a Composite parses only as a parser that toFormatter or toParser checked with isParser (see the header).\n    /* node:coverage ignore next */\n    if (elements === null) { throwJava(\"UnsupportedOperationException\"); }\n    const len = elements!.length;\n    let i = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#parseInto: relational (DateTimeFormatterBuilder.ts line 566)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    while (i < len && position >= 0) {",
+      "to": "    while (i <= len && position >= 0) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#isPrinter: equality (DateTimeFormatterBuilder.ts line 575)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.iPrinters !== null;",
+      "to": "    return this.iPrinters === null;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#isParser: equality (DateTimeFormatterBuilder.ts line 580)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    return this.iParsers$$DateTimeFormatterBuilder$Composite !== null;",
+      "to": "    return this.iParsers$$DateTimeFormatterBuilder$Composite === null;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#decompose: constant (DateTimeFormatterBuilder.ts line 586)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    const size = elementPairs!.size();\n    let i = 0;",
+      "to": "    const size = elementPairs!.size();\n    let i = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#decompose: relational (DateTimeFormatterBuilder.ts line 587)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let i = 0;\n    while (i < size) {",
+      "to": "    let i = 0;\n    while (i <= size) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#addArrayToList: equality (DateTimeFormatterBuilder.ts line 612)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (array !== null) {",
+      "to": "    if (array === null) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Composite#addArrayToList: constant (DateTimeFormatterBuilder.ts line 613)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "      let i = 0;",
+      "to": "      let i = 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#estimatePrintedLength: constant (DateTimeFormatterBuilder.ts line 658)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let est = (1 + this.iMinFields) << 1;",
+      "to": "    let est = (2 + this.iMinFields) << 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#printTo: equality (DateTimeFormatterBuilder.ts line 673)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (displayOffset === 0 && this.iZeroOffsetText !== null) {",
+      "to": "    if (displayOffset !== 0 && this.iZeroOffsetText !== null) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#printTo: relational (DateTimeFormatterBuilder.ts line 677)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (displayOffset >= 0) {",
+      "to": "    if (displayOffset > 0) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#parseInto: constant (DateTimeFormatterBuilder.ts line 729)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let limit = (text!.length - position) | 0;",
+      "to": "    let limit = (text!.length - position) | 1;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#parseInto: equality (DateTimeFormatterBuilder.ts line 730)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (this.iZeroOffsetText !== null) {",
+      "to": "    if (this.iZeroOffsetText === null) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#digitCount: constant (DateTimeFormatterBuilder.ts line 841)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let limit = Math.min((text!.length - position) | 0, amount);",
+      "to": "    let limit = Math.min((text!.length - position) | 1, amount);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$TimeZoneOffset#digitCount: relational (DateTimeFormatterBuilder.ts line 843)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    while (limit > 0) {",
+      "to": "    while (limit >= 0) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#printTo: equality (DateTimeFormatterBuilder.ts line 918)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (fraction === 0n) {",
+      "to": "    if (fraction !== 0n) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#printTo: relational (DateTimeFormatterBuilder.ts line 923)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "        while (--minDigits >= 0) {",
+      "to": "        while (--minDigits > 0) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#getFractionData: constant (DateTimeFormatterBuilder.ts line 981)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "        case 1:",
+      "to": "        case 2:"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#parseInto: constant (DateTimeFormatterBuilder.ts line 1053)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    const limit = Math.min(this.iMaxDigits, (text!.length - position) | 0);",
+      "to": "    const limit = Math.min(this.iMaxDigits, (text!.length - position) | 1);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#parseInto: relational (DateTimeFormatterBuilder.ts line 1057)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let n = toJavaLong(field!.getDurationField()!.getUnitMillis() * 10n);\n    let length = 0;\n    while (length < limit) {",
+      "to": "    let n = toJavaLong(field!.getDurationField()!.getUnitMillis() * 10n);\n    let length = 0;\n    while (length <= limit) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$CharacterLiteral#estimatePrintedLength: constant (DateTimeFormatterBuilder.ts line 1101)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "  estimatePrintedLength(): number {\n    return 1;",
+      "to": "  estimatePrintedLength(): number {\n    return 2;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$CharacterLiteral#estimateParsedLength: constant (DateTimeFormatterBuilder.ts line 1111)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "  estimateParsedLength(): number {\n    return 1;",
+      "to": "  estimateParsedLength(): number {\n    return 2;"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$CharacterLiteral#parseInto: relational (DateTimeFormatterBuilder.ts line 1116)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (position >= text!.length) {",
+      "to": "    if (position > text!.length) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$CharacterLiteral#parseInto: constant (DateTimeFormatterBuilder.ts line 1119)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let a = javaCharAt(text!, position).charCodeAt(0);",
+      "to": "    let a = javaCharAt(text!, position).charCodeAt(1);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$NumberFormatter#parseInto: constant (DateTimeFormatterBuilder.ts line 1157)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let limit = Math.min(this.iMaxParsedDigits, (text!.length - position) | 0);",
+      "to": "    let limit = Math.min(this.iMaxParsedDigits, (text!.length - position) | 1);"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$NumberFormatter#parseInto: relational (DateTimeFormatterBuilder.ts line 1160)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    let negative = false;\n    let length = 0;\n    while (length < limit) {",
+      "to": "    let negative = false;\n    let length = 0;\n    while (length <= limit) {"
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$StringLiteral#parseInto: constant (DateTimeFormatterBuilder.ts line 1317)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "    if (javaRegionMatches(text!, true, position, this.iValue$$DateTimeFormatterBuilder$StringLiteral, 0, this.iValue$$DateTimeFormatterBuilder$StringLiteral!.length)) {",
+      "to": "    if (javaRegionMatches(text!, true, position, this.iValue$$DateTimeFormatterBuilder$StringLiteral, 1, this.iValue$$DateTimeFormatterBuilder$StringLiteral!.length)) {"
+    },
+    {
+      "name": "format.DateTimeParserBucket#setZone: equality (DateTimeParserBucket.ts line 102)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    this.iZone = zone === DateTimeZone.UTC ? null : zone;",
+      "to": "    this.iZone = zone !== DateTimeZone.UTC ? null : zone;"
+    },
+    {
+      "name": "format.DateTimeParserBucket#setZone: constant (DateTimeParserBucket.ts line 103)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    this.iOffset = 0;",
+      "to": "    this.iOffset = 1;"
+    },
+    {
+      "name": "format.DateTimeParserBucket#saveState: equality (DateTimeParserBucket.ts line 156)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    if (this.iSavedState === null) {",
+      "to": "    if (this.iSavedState !== null) {"
+    },
+    {
+      "name": "format.DateTimeParserBucket#computeMillis: constant (DateTimeParserBucket.ts line 183)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    let millis = this.iMillis;\n    let i = 0;",
+      "to": "    let millis = this.iMillis;\n    let i = 1;"
+    },
+    {
+      "name": "format.DateTimeParserBucket#computeMillis: relational (DateTimeParserBucket.ts line 184)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    while (i < count) {",
+      "to": "    while (i <= count) {"
+    },
+    {
+      "name": "format.DateTimeParserBucket#sort: relational (DateTimeParserBucket.ts line 207)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "      while (i < high) {",
+      "to": "      while (i <= high) {"
+    },
+    {
+      "name": "format.DateTimeParserBucket$SavedField#compareTo: equality (DateTimeParserBucket.ts line 268)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    if (result !== 0) {",
+      "to": "    if (result === 0) {"
+    },
+    {
+      "name": "format.DateTimeParserBucket$SavedField#compareReverse: equality (DateTimeParserBucket.ts line 276)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "    if (a === null || !a.isSupported()) {",
+      "to": "    if (a !== null || !a.isSupported()) {"
+    },
+    {
+      "name": "format.DateTimeParserBucket$SavedField#compareReverse: logical (DateTimeParserBucket.ts line 277)",
+      "file": "src/org/joda/time/format/DateTimeParserBucket.ts",
+      "from": "      if (b === null || !b.isSupported()) {",
+      "to": "      if (b === null && !b.isSupported()) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dateElementParser: equality (ISODateTimeFormat.ts line 96)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.dpe === null) {",
+      "to": "    if (ISODateTimeFormat.dpe !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#timeElementParser: equality (ISODateTimeFormat.ts line 109)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.tpe === null) {",
+      "to": "    if (ISODateTimeFormat.tpe !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#timeElementParser: constant (ISODateTimeFormat.ts line 111)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "        DateTimeFormatterBuilder.new$().appendLiteral$C(46).toParser(),",
+      "to": "        DateTimeFormatterBuilder.new$().appendLiteral$C(47).toParser(),"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dateTimeParser: equality (ISODateTimeFormat.ts line 130)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.dtp === null) {",
+      "to": "    if (ISODateTimeFormat.dtp !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dateTimeParser: constant (ISODateTimeFormat.ts line 131)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      const time: DateTimeParser = DateTimeFormatterBuilder.new$().appendLiteral$C(84).append$DateTimeFormatter(ISODateTimeFormat.timeElementParser()).appendOptional(ISODateTimeFormat.offsetElement().getParser()).toParser();",
+      "to": "      const time: DateTimeParser = DateTimeFormatterBuilder.new$().appendLiteral$C(85).append$DateTimeFormatter(ISODateTimeFormat.timeElementParser()).appendOptional(ISODateTimeFormat.offsetElement().getParser()).toParser();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#time: equality (ISODateTimeFormat.ts line 153)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.t === null) {",
+      "to": "    if (ISODateTimeFormat.t !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#tTime: equality (ISODateTimeFormat.ts line 162)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.tt === null) {",
+      "to": "    if (ISODateTimeFormat.tt !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dateTime: equality (ISODateTimeFormat.ts line 171)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.dt === null) {",
+      "to": "    if (ISODateTimeFormat.dt !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#yearMonthDay: equality (ISODateTimeFormat.ts line 180)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.ymd === null) {",
+      "to": "    if (ISODateTimeFormat.ymd !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#hourMinuteSecondMillis: equality (ISODateTimeFormat.ts line 189)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.hmsl === null) {",
+      "to": "    if (ISODateTimeFormat.hmsl !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#yearElement: equality (ISODateTimeFormat.ts line 198)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.ye === null) {",
+      "to": "    if (ISODateTimeFormat.ye !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#yearElement: constant (ISODateTimeFormat.ts line 199)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.ye = DateTimeFormatterBuilder.new$().appendYear(4, 9).toFormatter();",
+      "to": "      ISODateTimeFormat.ye = DateTimeFormatterBuilder.new$().appendYear(5, 9).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#monthElement: equality (ISODateTimeFormat.ts line 207)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.mye === null) {",
+      "to": "    if (ISODateTimeFormat.mye !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#monthElement: constant (ISODateTimeFormat.ts line 208)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.mye = DateTimeFormatterBuilder.new$().appendLiteral$C(45).appendMonthOfYear(2).toFormatter();",
+      "to": "      ISODateTimeFormat.mye = DateTimeFormatterBuilder.new$().appendLiteral$C(46).appendMonthOfYear(2).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dayOfMonthElement: equality (ISODateTimeFormat.ts line 216)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.dme === null) {",
+      "to": "    if (ISODateTimeFormat.dme !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dayOfMonthElement: constant (ISODateTimeFormat.ts line 217)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.dme = DateTimeFormatterBuilder.new$().appendLiteral$C(45).appendDayOfMonth(2).toFormatter();",
+      "to": "      ISODateTimeFormat.dme = DateTimeFormatterBuilder.new$().appendLiteral$C(46).appendDayOfMonth(2).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#weekyearElement: equality (ISODateTimeFormat.ts line 225)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.we === null) {",
+      "to": "    if (ISODateTimeFormat.we !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#weekyearElement: constant (ISODateTimeFormat.ts line 226)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.we = DateTimeFormatterBuilder.new$().appendWeekyear(4, 9).toFormatter();",
+      "to": "      ISODateTimeFormat.we = DateTimeFormatterBuilder.new$().appendWeekyear(5, 9).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#weekElement: equality (ISODateTimeFormat.ts line 234)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.wwe === null) {",
+      "to": "    if (ISODateTimeFormat.wwe !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#weekElement: constant (ISODateTimeFormat.ts line 235)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.wwe = DateTimeFormatterBuilder.new$().appendLiteral$S(\"-W\").appendWeekOfWeekyear(2).toFormatter();",
+      "to": "      ISODateTimeFormat.wwe = DateTimeFormatterBuilder.new$().appendLiteral$S(\"-W\").appendWeekOfWeekyear(3).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dayOfWeekElement: equality (ISODateTimeFormat.ts line 243)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.dwe === null) {",
+      "to": "    if (ISODateTimeFormat.dwe !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dayOfWeekElement: constant (ISODateTimeFormat.ts line 244)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.dwe = DateTimeFormatterBuilder.new$().appendLiteral$C(45).appendDayOfWeek(1).toFormatter();",
+      "to": "      ISODateTimeFormat.dwe = DateTimeFormatterBuilder.new$().appendLiteral$C(46).appendDayOfWeek(1).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dayOfYearElement: equality (ISODateTimeFormat.ts line 252)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.dye === null) {",
+      "to": "    if (ISODateTimeFormat.dye !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#dayOfYearElement: constant (ISODateTimeFormat.ts line 253)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.dye = DateTimeFormatterBuilder.new$().appendLiteral$C(45).appendDayOfYear(3).toFormatter();",
+      "to": "      ISODateTimeFormat.dye = DateTimeFormatterBuilder.new$().appendLiteral$C(46).appendDayOfYear(3).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#literalTElement: equality (ISODateTimeFormat.ts line 261)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.lte === null) {",
+      "to": "    if (ISODateTimeFormat.lte !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#literalTElement: constant (ISODateTimeFormat.ts line 262)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.lte = DateTimeFormatterBuilder.new$().appendLiteral$C(84).toFormatter();",
+      "to": "      ISODateTimeFormat.lte = DateTimeFormatterBuilder.new$().appendLiteral$C(85).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#hourElement: equality (ISODateTimeFormat.ts line 270)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.hde === null) {",
+      "to": "    if (ISODateTimeFormat.hde !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#hourElement: constant (ISODateTimeFormat.ts line 271)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.hde = DateTimeFormatterBuilder.new$().appendHourOfDay(2).toFormatter();",
+      "to": "      ISODateTimeFormat.hde = DateTimeFormatterBuilder.new$().appendHourOfDay(3).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#minuteElement: equality (ISODateTimeFormat.ts line 279)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.mhe === null) {",
+      "to": "    if (ISODateTimeFormat.mhe !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#minuteElement: constant (ISODateTimeFormat.ts line 280)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.mhe = DateTimeFormatterBuilder.new$().appendLiteral$C(58).appendMinuteOfHour(2).toFormatter();",
+      "to": "      ISODateTimeFormat.mhe = DateTimeFormatterBuilder.new$().appendLiteral$C(59).appendMinuteOfHour(2).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#secondElement: equality (ISODateTimeFormat.ts line 288)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.sme === null) {",
+      "to": "    if (ISODateTimeFormat.sme !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#secondElement: constant (ISODateTimeFormat.ts line 289)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.sme = DateTimeFormatterBuilder.new$().appendLiteral$C(58).appendSecondOfMinute(2).toFormatter();",
+      "to": "      ISODateTimeFormat.sme = DateTimeFormatterBuilder.new$().appendLiteral$C(59).appendSecondOfMinute(2).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#millisElement: equality (ISODateTimeFormat.ts line 297)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.lse === null) {",
+      "to": "    if (ISODateTimeFormat.lse !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#millisElement: constant (ISODateTimeFormat.ts line 298)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.lse = DateTimeFormatterBuilder.new$().appendLiteral$C(46).appendMillisOfSecond(3).toFormatter();",
+      "to": "      ISODateTimeFormat.lse = DateTimeFormatterBuilder.new$().appendLiteral$C(47).appendMillisOfSecond(3).toFormatter();"
+    },
+    {
+      "name": "format.ISODateTimeFormat#offsetElement: equality (ISODateTimeFormat.ts line 306)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "    if (ISODateTimeFormat.ze === null) {",
+      "to": "    if (ISODateTimeFormat.ze !== null) {"
+    },
+    {
+      "name": "format.ISODateTimeFormat#offsetElement: constant (ISODateTimeFormat.ts line 307)",
+      "file": "src/org/joda/time/format/ISODateTimeFormat.ts",
+      "from": "      ISODateTimeFormat.ze = DateTimeFormatterBuilder.new$().appendTimeZoneOffset(\"Z\", true, 2, 4).toFormatter();",
+      "to": "      ISODateTimeFormat.ze = DateTimeFormatterBuilder.new$().appendTimeZoneOffset(\"Z\", true, 3, 4).toFormatter();"
+    },
+    {
+      "name": "base.AbstractInstant#equals: equality (AbstractInstant.ts line 31)",
+      "file": "src/org/joda/time/base/AbstractInstant.ts",
+      "from": "    if (this === readableInstant) {",
+      "to": "    if (this !== readableInstant) {"
+    },
+    {
+      "name": "base.AbstractInstant#equals: boolean return (AbstractInstant.ts line 32)",
+      "file": "src/org/joda/time/base/AbstractInstant.ts",
+      "from": "    if (this === readableInstant) {\n      return true;",
+      "to": "    if (this === readableInstant) {\n      return false;"
+    },
+    {
+      "name": "base.AbstractInstant#hashCode: constant (AbstractInstant.ts line 51)",
+      "file": "src/org/joda/time/base/AbstractInstant.ts",
+      "from": "    return (javaLongToInt(this.getMillis() ^ javaLongUshr(this.getMillis(), 32)) + javaObjectHashCode(this.getChronology())) | 0;",
+      "to": "    return (javaLongToInt(this.getMillis() ^ javaLongUshr(this.getMillis(), 33)) + javaObjectHashCode(this.getChronology())) | 0;"
+    },
+    {
+      "name": "base.AbstractInstant#compareTo: equality (AbstractInstant.ts line 56)",
+      "file": "src/org/joda/time/base/AbstractInstant.ts",
+      "from": "    if (this === instant) {",
+      "to": "    if (this !== instant) {"
+    },
+    {
+      "name": "base.AbstractInstant#compareTo: constant (AbstractInstant.ts line 57)",
+      "file": "src/org/joda/time/base/AbstractInstant.ts",
+      "from": "    if (this === instant) {\n      return 0;",
+      "to": "    if (this === instant) {\n      return 1;"
+    },
+    {
+      "name": "DateTimeUtils#getInstantChronology: equality (DateTimeUtils.ts line 48)",
+      "file": "src/org/joda/time/DateTimeUtils.ts",
+      "from": "    if (instant === null) {",
+      "to": "    if (instant !== null) {"
+    },
+    {
+      "name": "DateTimeUtils#getChronology: equality (DateTimeUtils.ts line 61)",
+      "file": "src/org/joda/time/DateTimeUtils.ts",
+      "from": "    if (chrono === null) {",
+      "to": "    if (chrono !== null) {"
+    },
+    {
+      "name": "DateTimeZone#forID: equality (DateTimeZone.ts line 80)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    initClass(DateTimeZone);\n    if (id === null) {",
+      "to": "    initClass(DateTimeZone);\n    if (id !== null) {"
+    },
+    {
+      "name": "DateTimeZone#forID: logical (DateTimeZone.ts line 90)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    if (id.startsWith(\"+\") || id.startsWith(\"-\")) {",
+      "to": "    if (id.startsWith(\"+\") && id.startsWith(\"-\")) {"
+    },
+    {
+      "name": "DateTimeZone#forTimeZone: equality (DateTimeZone.ts line 115)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    const id = zone.getID();\n    if (id === \"UTC\") {",
+      "to": "    const id = zone.getID();\n    if (id !== \"UTC\") {"
+    },
+    {
+      "name": "DateTimeZone#forTimeZone: logical (DateTimeZone.ts line 129)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    if (convId === null && ((convId = zone.getDisplayName()).startsWith(\"GMT+\") || convId.startsWith(\"GMT-\"))) {",
+      "to": "    if (convId === null || ((convId = zone.getDisplayName()).startsWith(\"GMT+\") || convId.startsWith(\"GMT-\"))) {"
+    },
+    {
+      "name": "DateTimeZone#fixedOffsetZone: equality (DateTimeZone.ts line 143)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  private static fixedOffsetZone(id: string, offset: number): DateTimeZone {\n    if (offset === 0) {",
+      "to": "  private static fixedOffsetZone(id: string, offset: number): DateTimeZone {\n    if (offset !== 0) {"
+    },
+    {
+      "name": "DateTimeZone#setProvider0: equality (DateTimeZone.ts line 164)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "  private static setProvider0(provider: Provider | null): void {\n    if (provider === null) {",
+      "to": "  private static setProvider0(provider: Provider | null): void {\n    if (provider !== null) {"
+    },
+    {
+      "name": "DateTimeZone#getDefaultProvider: equality (DateTimeZone.ts line 192)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    } catch ($e) { caught($e, \"SecurityException\"); }\n    if (provider === null) {",
+      "to": "    } catch ($e) { caught($e, \"SecurityException\"); }\n    if (provider !== null) {"
+    },
+    {
+      "name": "DateTimeZone#getConvertedId: equality (DateTimeZone.ts line 233)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    if (map === null) {",
+      "to": "    if (map !== null) {"
+    },
+    {
+      "name": "DateTimeZone#parseOffset: equality (DateTimeZone.ts line 274)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    const chrono: Chronology = DateTimeZone.cDefault !== null ? ISOChronology.getInstanceUTC()! : DateTimeZone$1.new$();",
+      "to": "    const chrono: Chronology = DateTimeZone.cDefault === null ? ISOChronology.getInstanceUTC()! : DateTimeZone$1.new$();"
+    },
+    {
+      "name": "DateTimeZone#parseOffset: constant (DateTimeZone.ts line 275)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    return -javaLongToInt(DateTimeZone.offsetFormatter().withChronology(chrono)!.parseMillis(str)) | 0;",
+      "to": "    return -javaLongToInt(DateTimeZone.offsetFormatter().withChronology(chrono)!.parseMillis(str)) | 1;"
+    },
+    {
+      "name": "DateTimeZone#printOffset: constant (DateTimeZone.ts line 282)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "      buf.appendChar(43);",
+      "to": "      buf.appendChar(44);"
+    },
+    {
+      "name": "DateTimeZone#offsetFormatter: equality (DateTimeZone.ts line 311)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    if (DateTimeZone.cOffsetFormatter === null) {",
+      "to": "    if (DateTimeZone.cOffsetFormatter !== null) {"
+    },
+    {
+      "name": "DateTimeZone#<init>: equality (DateTimeZone.ts line 320)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    // super(): java.lang.Object\n    if (id === null) {",
+      "to": "    // super(): java.lang.Object\n    if (id !== null) {"
+    },
+    {
+      "name": "DateTimeZone#hashCode: constant (DateTimeZone.ts line 344)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    return (57 + stringHashCode(this.getID())) | 0;",
+      "to": "    return (58 + stringHashCode(this.getID())) | 0;"
+    },
+    {
+      "name": "DateTimeZone#<clinit>: constant (DateTimeZone.ts line 362)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    DateTimeZone.$UTC = FixedDateTimeZone.new$SSII(\"UTC\", \"UTC\", 0, 0);",
+      "to": "    DateTimeZone.$UTC = FixedDateTimeZone.new$SSII(\"UTC\", \"UTC\", 1, 0);"
+    },
+    {
+      "name": "DateTimeZone#<clinit>: equality (DateTimeZone.ts line 371)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "      if (DateTimeZone.cDefault === null) {",
+      "to": "      if (DateTimeZone.cDefault !== null) {"
+    },
+    {
+      "name": "tz.CachedDateTimeZone#equals: equality (CachedDateTimeZone.ts line 72)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "    if (this === obj) {",
+      "to": "    if (this !== obj) {"
+    },
+    {
+      "name": "tz.CachedDateTimeZone#equals: boolean return (CachedDateTimeZone.ts line 73)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "      return true;",
+      "to": "      return false;"
+    },
+    {
+      "name": "tz.CachedDateTimeZone#getInfo: constant (CachedDateTimeZone.ts line 84)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "    const period = javaLongToInt(millis >> 32n);",
+      "to": "    const period = javaLongToInt(millis >> 33n);"
+    },
+    {
+      "name": "tz.CachedDateTimeZone#getInfo: equality (CachedDateTimeZone.ts line 87)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "    if (info === null || javaLongToInt(info.iPeriodStart >> 32n) !== period) {",
+      "to": "    if (info !== null || javaLongToInt(info.iPeriodStart >> 32n) !== period) {"
+    },
+    {
+      "name": "tz.CachedDateTimeZone#createInfo: equality (CachedDateTimeZone.ts line 102)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "    while ((next = this.iZone!.nextTransition(periodStart)) !== periodStart && next <= end) {",
+      "to": "    while ((next = this.iZone!.nextTransition(periodStart)) === periodStart && next <= end) {"
+    },
+    {
+      "name": "tz.CachedDateTimeZone$Info#<init>: constant (CachedDateTimeZone.ts line 149)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "    this.iOffset = -2147483648;",
+      "to": "    this.iOffset = -2147483649;"
+    },
+    {
+      "name": "tz.CachedDateTimeZone$Info#getOffset: equality (CachedDateTimeZone.ts line 162)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "    if (this.iNextInfo === null || millis < this.iNextInfo.iPeriodStart) {",
+      "to": "    if (this.iNextInfo !== null || millis < this.iNextInfo.iPeriodStart) {"
+    },
+    {
+      "name": "tz.CachedDateTimeZone$Info#getOffset: constant (CachedDateTimeZone.ts line 163)",
+      "file": "src/org/joda/time/tz/CachedDateTimeZone.ts",
+      "from": "      if (this.iOffset === -2147483648) {",
+      "to": "      if (this.iOffset === -2147483649) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder#readFrom: constant (DateTimeZoneBuilder.ts line 35)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "      case 70: {",
+      "to": "      case 71: {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder#readMillis: constant (DateTimeZoneBuilder.ts line 58)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    switch (v >> 6) {",
+      "to": "    switch (v >> 7) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#readFrom: constant (DateTimeZoneBuilder.ts line 104)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    let i = 0;",
+      "to": "    let i = 1;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#readFrom: relational (DateTimeZoneBuilder.ts line 105)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    while (i < poolSize) {",
+      "to": "    while (i <= poolSize) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#getOffset: relational (DateTimeZoneBuilder.ts line 162)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    if (i >= 0) {",
+      "to": "    if (i > 0) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#getOffset: constant (DateTimeZoneBuilder.ts line 165)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    if ((i ^= -1) < transitions.length) {",
+      "to": "    if ((i ^= -2) < transitions.length) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#isFixed: boolean return (DateTimeZoneBuilder.ts line 180)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "  override isFixed(): boolean {\n    return false;",
+      "to": "  override isFixed(): boolean {\n    return true;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#nextTransition: relational (DateTimeZoneBuilder.ts line 188)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    if (i < transitions.length) {",
+      "to": "    if (i <= transitions.length) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#nextTransition: equality (DateTimeZoneBuilder.ts line 191)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "      return at(transitions, i);\n    }\n    if (this.iTailZone === null) {",
+      "to": "      return at(transitions, i);\n    }\n    if (this.iTailZone !== null) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#equals: equality (DateTimeZoneBuilder.ts line 203)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "  override equals(obj: unknown): boolean {\n    if (this === obj) {",
+      "to": "  override equals(obj: unknown): boolean {\n    if (this !== obj) {"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$PrecalculatedZone#equals: boolean return (DateTimeZoneBuilder.ts line 204)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "      return true;",
+      "to": "      return false;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$DSTZone#getOffset: constant (DateTimeZoneBuilder.ts line 253)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    return (this.iStandardOffset$$DateTimeZoneBuilder$DSTZone + this.findMatchingRecurrence(instant).getSaveMillis()) | 0;",
+      "to": "    return (this.iStandardOffset$$DateTimeZoneBuilder$DSTZone + this.findMatchingRecurrence(instant).getSaveMillis()) | 1;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$DSTZone#equals: equality (DateTimeZoneBuilder.ts line 297)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    return this.getID() === other.getID() && this.iStandardOffset$$DateTimeZoneBuilder$DSTZone === other.iStandardOffset$$DateTimeZoneBuilder$DSTZone && this.iStartRecurrence!.equals(other.iStartRecurrence) && this.iEndRecurrence!.equals(other.iEndRecurrence);",
+      "to": "    return this.getID() !== other.getID() && this.iStandardOffset$$DateTimeZoneBuilder$DSTZone === other.iStandardOffset$$DateTimeZoneBuilder$DSTZone && this.iStartRecurrence!.equals(other.iStartRecurrence) && this.iEndRecurrence!.equals(other.iEndRecurrence);"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$DSTZone#findMatchingRecurrence: relational (DateTimeZoneBuilder.ts line 319)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    return start > end ? startRecurrence : endRecurrence;",
+      "to": "    return start >= end ? startRecurrence : endRecurrence;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$Recurrence#equals: equality (DateTimeZoneBuilder.ts line 373)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    return this.iSaveMillis === other.iSaveMillis && this.iNameKey === other.iNameKey && this.iOfYear!.equals(other.iOfYear);",
+      "to": "    return this.iSaveMillis !== other.iSaveMillis && this.iNameKey === other.iNameKey && this.iOfYear!.equals(other.iOfYear);"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#next: equality (DateTimeZoneBuilder.ts line 423)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    const offset = this.iMode === 119 ? (standardOffset + saveMillis) | 0 : this.iMode === 115 ? standardOffset : 0;",
+      "to": "    const offset = this.iMode !== 119 ? (standardOffset + saveMillis) | 0 : this.iMode === 115 ? standardOffset : 0;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#next: constant (DateTimeZoneBuilder.ts line 426)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    next = chrono.millisOfDay()!.set$JI(next, 0);",
+      "to": "    next = chrono.millisOfDay()!.set$JI(next, 1);"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#equals: equality (DateTimeZoneBuilder.ts line 453)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    return this.iMode === other.iMode && this.iMonthOfYear === other.iMonthOfYear && this.iDayOfMonth === other.iDayOfMonth && this.iDayOfWeek === other.iDayOfWeek && this.iAdvance === other.iAdvance && this.iMillisOfDay === other.iMillisOfDay;",
+      "to": "    return this.iMode !== other.iMode && this.iMonthOfYear === other.iMonthOfYear && this.iDayOfMonth === other.iDayOfMonth && this.iDayOfWeek === other.iDayOfWeek && this.iAdvance === other.iAdvance && this.iMillisOfDay === other.iMillisOfDay;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#setDayOfMonth: constant (DateTimeZoneBuilder.ts line 471)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "      instant = chrono.dayOfMonth()!.set$JI(instant, 1);",
+      "to": "      instant = chrono.dayOfMonth()!.set$JI(instant, 2);"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#setDayOfWeek: constant (DateTimeZoneBuilder.ts line 481)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    let daysToAdd = (this.iDayOfWeek - dayOfWeek) | 0;",
+      "to": "    let daysToAdd = (this.iDayOfWeek - dayOfWeek) | 1;"
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#setDayOfWeek: equality (DateTimeZoneBuilder.ts line 482)",
+      "file": "src/org/joda/time/tz/DateTimeZoneBuilder.ts",
+      "from": "    if (daysToAdd !== 0) {",
+      "to": "    if (daysToAdd === 0) {"
+    },
+    {
+      "name": "tz.FixedDateTimeZone#isFixed: boolean return (FixedDateTimeZone.ts line 47)",
+      "file": "src/org/joda/time/tz/FixedDateTimeZone.ts",
+      "from": "  override isFixed(): boolean {\n    return true;",
+      "to": "  override isFixed(): boolean {\n    return false;"
+    },
+    {
+      "name": "tz.FixedDateTimeZone#equals: equality (FixedDateTimeZone.ts line 57)",
+      "file": "src/org/joda/time/tz/FixedDateTimeZone.ts",
+      "from": "    if (this === obj) {",
+      "to": "    if (this !== obj) {"
+    },
+    {
+      "name": "tz.FixedDateTimeZone#equals: boolean return (FixedDateTimeZone.ts line 58)",
+      "file": "src/org/joda/time/tz/FixedDateTimeZone.ts",
+      "from": "      return true;",
+      "to": "      return false;"
+    },
+    {
+      "name": "tz.ZoneInfoProvider#<init>: equality (ZoneInfoProvider.ts line 63)",
+      "file": "src/org/joda/time/tz/ZoneInfoProvider.ts",
+      "from": "    if (loader === null && !favorSystemLoader) {",
+      "to": "    if (loader !== null && !favorSystemLoader) {"
+    },
+    {
+      "name": "tz.ZoneInfoProvider#getZone: equality (ZoneInfoProvider.ts line 76)",
+      "file": "src/org/joda/time/tz/ZoneInfoProvider.ts",
+      "from": "    if (obj === null) {",
+      "to": "    if (obj !== null) {"
+    },
+    {
+      "name": "tz.ZoneInfoProvider#openResource: equality (ZoneInfoProvider.ts line 110)",
+      "file": "src/org/joda/time/tz/ZoneInfoProvider.ts",
+      "from": "    if (this.iLoader !== null) {",
+      "to": "    if (this.iLoader === null) {"
+    },
+    {
+      "name": "tz.ZoneInfoProvider#readZoneInfoMap: constant (ZoneInfoProvider.ts line 166)",
+      "file": "src/org/joda/time/tz/ZoneInfoProvider.ts",
+      "from": "    let i = 0;",
+      "to": "    let i = 1;"
+    },
+    {
+      "name": "tz.ZoneInfoProvider#readZoneInfoMap: relational (ZoneInfoProvider.ts line 167)",
+      "file": "src/org/joda/time/tz/ZoneInfoProvider.ts",
+      "from": "    while (i < size) {",
+      "to": "    while (i <= size) {"
+    },
+    {
+      "name": "DateTimeZone#forTimeZone: the UTC arm returns another UTC zone (written by hand)",
+      "file": "src/org/joda/time/DateTimeZone.ts",
+      "from": "    const id = zone.getID();\n    if (id === \"UTC\") {\n      return DateTimeZone.$UTC;\n    }\n",
+      "to": "    const id = zone.getID();\n    if (id === \"UTC\") {\n      return FixedDateTimeZone.new$SSII(\"UTC\", \"UTC\", 0, 0);\n    }\n"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "chrono.AssembledChronology#setFields: logical (AssembledChronology.ts line 400)",
+      "reason": "The two expressions differ only when some of the four time fields are the base's own objects and others are not. In the slice every slot of an assembled chronology with a base is either copied from it (ISOChronology and GregorianChronology over their bases: every comparison true) or converted by ZonedChronology (every comparison false); joda-chrono's field-identity and duration-identity scenarios record those objects."
+    },
+    {
+      "name": "chrono.BaseChronology#getDateTimeMillis: constant (BaseChronology.ts line 37)",
+      "reason": "Every chronology of the slice overrides getDateTimeMillis(IIIIIII) (BaseGJChronology, ZonedChronology) or hands it to its base (AssembledChronology, when its fields are the base's), except DateTimeZone$1, whose year field is unsupported: the first set throws UnsupportedOperationException whatever the instant."
+    },
+    {
+      "name": "chrono.BaseGJChronology#<init>: constant (BaseGJChronology.ts line 135)",
+      "reason": "Only the year-info cache slot a year maps to changes; getYearInfo checks the slot's year and recomputes on a miss, so every result is the same."
+    },
+    {
+      "name": "chrono.BaseGJChronology#toString: relational (BaseGJChronology.ts line 178)",
+      "reason": "The name is a class name of package org.joda.time.chrono, so lastIndexOf('.') is never 0."
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYear: relational (BaseGJChronology.ts line 288)",
+      "reason": "At i2 = 0 the original divides 0 and the mutant divides 1 - unitMillis by unitMillis; both truncate to 0."
+    },
+    {
+      "name": "chrono.BaseGJChronology#getYear: constant (BaseGJChronology.ts line 289)",
+      "reason": "The two floor estimates differ only when i2 = -(j * unitMillis) - 1, where the mutant estimates -j and the original -j - 1. The original's correction relies on the true year being one of those two; the mutant's correction decrements when year -j starts after the instant and otherwise keeps -j, so both return the true year."
+    },
+    {
+      "name": "chrono.BaseGJChronology#getWeekyear: constant (BaseGJChronology.ts line 359)",
+      "reason": "The two differ only when instant + 1 week is the last millisecond of a year, i.e. the instant falls on December 24. The week-1 arm runs only in week 1 of a weekyear, which starts no earlier than December 26 (with one minimum day in the first week; December 29 with ISO's four) and ends in January, so December 24 never reaches it."
+    },
+    {
+      "name": "chrono.BaseGJChronology#getDayOfWeek: relational (BaseGJChronology.ts line 388)",
+      "reason": "At instant 0 the negative arm computes (0 - 86399999) / 86400000, which truncates to 0, the same day count, and the following test (days < -3) is false."
+    },
+    {
+      "name": "chrono.BasicDayOfYearDateTimeField#getMaximumValueForSet: relational (BasicDayOfYearDateTimeField.ts line 62)",
+      "reason": "For value 365 the original bound is 365 and the mutant's is the year's length, 365 or 366; set's bounds check admits 365 under either."
+    },
+    {
+      "name": "chrono.BasicWeekOfWeekyearDateTimeField#getMaximumValueForSet: relational (BasicWeekOfWeekyearDateTimeField.ts line 77)",
+      "reason": "For value 52 the original bound is 52 and the mutant's is the weekyear's week count, 52 or 53; set's bounds check admits 52 under either."
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#set: relational (BasicWeekyearDateTimeField.ts line 69)",
+      "reason": "When the two week counts are equal both arms give the same value."
+    },
+    {
+      "name": "chrono.BasicWeekyearDateTimeField#roundFloor: relational (BasicWeekyearDateTimeField.ts line 116)",
+      "reason": "With week 1 the mutant subtracts zero weeks."
+    },
+    {
+      "name": "chrono.CommonGJChronology#getDaysInMonthMaxForSet: relational (CommonGJChronology.ts line 98)",
+      "reason": "For value 28 the original bound is 28 and the mutant's is the month's length, 28 to 31; set's bounds check admits 28 under either."
+    },
+    {
+      "name": "chrono.GJMonthOfYearDateTimeField#set: relational (GJMonthOfYearDateTimeField.ts line 125)",
+      "reason": "When the day of month equals the new month's length the mutant assigns it the same value."
+    },
+    {
+      "name": "chrono.GregorianChronology#getInstance: constant (GregorianChronology.ts line 59)",
+      "reason": "With an eighth slot, minDaysInFirstWeek 8 reads a null slot instead of throwing ArrayIndexOutOfBoundsException, and then the constructor (BaseGJChronology, building the UTC instance first for any zone) throws the same IllegalArgumentException, \"Invalid min days in first week: 8\", before anything is stored; every other value indexes 0..6. joda-chrono's factories scenario records that exception for 8 in UTC, America/New_York and the default zone."
+    },
+    {
+      "name": "chrono.ISOChronology#<clinit>: constant (ISOChronology.ts line 128)",
+      "reason": "getInstance indexes the fast cache with a hash masked by 63, so a 65th slot is never read or written."
+    },
+    {
+      "name": "chrono.ISOYearOfEraDateTimeField#get: relational (ISOYearOfEraDateTimeField.ts line 47)",
+      "reason": "For year 0 the mutant returns -0 | 0, which is 0."
+    },
+    {
+      "name": "DateTimeZone#setNameProvider0: equality (DateTimeZone.ts line 207)",
+      "reason": "cNameProvider is read only by getShortName and getName (DateTimeZone.java lines 408 and 426 of the decompiled source), which the slice does not reach; no result can show which provider, or null, was stored."
+    },
+    {
+      "name": "DateTimeZone#getDefaultNameProvider: equality (DateTimeZone.ts line 224)",
+      "reason": "Its result goes only to cNameProvider, which no reached member reads (see setNameProvider0)."
+    },
+    {
+      "name": "DateTimeZone#printOffset: relational (DateTimeZone.ts line 281)",
+      "reason": "Offset zero reaches printOffset only from forOffsetMillis(0) (forID and forTimeZone return UTC for a zero offset first), and fixedOffsetZone returns UTC for offset zero without reading the id, so \"+00:00\" and \"-00:00\" are never seen."
+    },
+    {
+      "name": "DateTimeZone#offsetFormatter: constant (DateTimeZone.ts line 312)",
+      "reason": "TimeZoneOffset reads iMinFields only when printing (estimatePrintedLength and printTo); DateTimeZone's offset formatter is used only by parseOffset, which parses."
+    },
+    {
+      "name": "tz.CachedDateTimeZone#<init>: constant (CachedDateTimeZone.ts line 41)",
+      "reason": "getInfo indexes the cache with cInfoCacheMask, so a slot past the mask is never read or written."
+    },
+    {
+      "name": "tz.CachedDateTimeZone#<clinit>: constant (CachedDateTimeZone.ts line 112)",
+      "reason": "The first assignment restores the JVM default; the last statement of $clinit overwrites it before anything can read it."
+    },
+    {
+      "name": "tz.CachedDateTimeZone#<clinit>: equality (CachedDateTimeZone.ts line 120)",
+      "reason": "Only the cache size changes (the null Integer coerces to 0 in the dead arm, giving one slot): getInfo checks each slot's period and recomputes on a miss, so every offset, name and transition is the same at any size."
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$DSTZone#nextTransition: relational (DateTimeZoneBuilder.ts line 284)",
+      "reason": "When start equals end both arms return the same value."
+    },
+    {
+      "name": "tz.DateTimeZoneBuilder$OfYear#setDayOfMonth: relational (DateTimeZoneBuilder.ts line 468)",
+      "reason": "The two differ only for a day of month of zero, and the jar's zone data has none: test/tzdata.test.ts tallies every rule's day of month and pins 211 negative and 79 positive, with no \"dayOfMonth zero\"."
+    },
+    {
+      "name": "tz.ZoneInfoProvider#loadZoneData: equality (ZoneInfoProvider.ts line 136)",
+      "reason": "input is never null in the finally block (openResource returns or loadZoneData's exempted handler runs), so the mutant only skips closing a stream over the carried bytes, which no later read or result depends on."
+    },
+    {
+      "name": "format.DateTimeFormatter#parseMillis: relational (DateTimeFormatter.ts line 136)",
+      "reason": "The two differ only when a parser succeeds at position 0 without reading a character. Every reached element parser reads at least one character or fails (TimeZoneOffset's zero-length success needs an empty zero-offset text, and the slice's are null and \"Z\"); the only other zero-length success is a MatchingParser's null option, which succeeds whatever the text, so such a formatter would also accept \"\". Every reached formatter rejects \"\" (oracle/golden/joda-direct.json, the iso-* scenarios, 16 parses; joda-format, 5)."
+    },
+    {
+      "name": "format.DateTimeFormatter#parseDateTime: constant (DateTimeFormatter.ts line 150)",
+      "reason": "computeMillis(true) sets each saved field through SavedField.set with resetFields, which floors the instant to that field (DateTimeParserBucket.ts, SavedField.set), so the starting millisecond is gone after the first field; a successful parse saves at least one field, since no parser succeeds without reading a character (see parseMillis) and literals save nothing."
+    },
+    {
+      "name": "format.DateTimeFormatter#parseDateTime: relational (DateTimeFormatter.ts line 152)",
+      "reason": "As for parseMillis: no reached parser succeeds at position 0."
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$MatchingParser#<init>: relational (DateTimeFormatterBuilder.ts line 405)",
+      "reason": "Joda 1.1 assigns the larger estimate to len, not est, so est stays 0 whichever parsers the loop visits, and estimateParsedLength has no side effects."
+    },
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#<init>: relational (DateTimeFormatterBuilder.ts line 874)",
+      "reason": "At maxDigits 18 the mutant assigns 18, the value it already has."
+    },
+    {
+      "name": "format.DateTimeParserBucket#<init>: constant (DateTimeParserBucket.ts line 70)",
+      "reason": "The array's length is read only by saveField's test for a full array, and at most seven fields are saved along one parse (the exemption in saveField), so neither eight nor nine slots ever fill."
+    },
+    {
+      "name": "format.DateTimeParserBucket#saveField: equality (DateTimeParserBucket.ts line 132)",
+      "reason": "The array never fills (at most seven fields are saved), so the mutant copies it on every save instead of only when it is shared; a copy holds the same fields, and the shared case copies under both."
+    },
+    {
+      "name": "format.DateTimeParserBucket#saveField: relational (DateTimeParserBucket.ts line 142)",
+      "reason": "The extra iteration copies the slot at savedFieldsCount, which the next statement overwrites with the new field."
+    },
+    {
+      "name": "format.DateTimeParserBucket#restoreState: boolean return (DateTimeParserBucket.ts line 168)",
+      "reason": "Its only callers, MatchingParser.parseInto's two restoreState calls, discard the result."
+    },
+    {
+      "name": "format.DateTimeParserBucket#sort: constant (DateTimeParserBucket.ts line 206)",
+      "reason": "In the insertion sort the pass for i = 0 compares nothing (j starts at 0)."
+    },
+    {
+      "name": "format.DateTimeParserBucket$SavedState#restoreState: relational (DateTimeParserBucket.ts line 330)",
+      "reason": "With equal counts the mutant marks the restored array shared, so the next saveField copies it before writing; without the mark it writes at index savedFieldsCount, outside the state's fields (indices below its count), so the state is unchanged either way."
+    },
+    {
+      "name": "format.DateTimeParserBucket$SavedState#restoreState: boolean return (DateTimeParserBucket.ts line 334)",
+      "reason": "The values are restored before the return; what changes is that the bucket keeps its previous cached state instead of the restored one, so a saveState with no change in between returns a stale state. That happens only when a MatchingParser option after a valid sibling reaches a nested MatchingParser past literals alone. In the reached formatters (joda-direct's iso-* walks of the jar's objects) there are nine such options, of two shapes, {[\":\" minute ...] | [{\".\" | \",\"} fraction] | null} and dateTimeParser's {[\"T\" time ...] | [{date options} ...]}. In both, the nested parser can only succeed on a first character the earlier valid option cannot start with, so it fails, and the enclosing MatchingParser restores its own state after that option and its best state at the end, so the stale values never reach a result. A differential search over 112,747 edited ISO texts with all eight reached formatters, each text parsed with parseMillis and with parseDateTime (its instant and zone; scripts/diff-parse.mjs), found no differing outcome for this mutant or the eleven others listed here."
+    },
+    {
+      "name": "DateTimeZone#forTimeZone: the UTC arm removed (written by hand)",
+      "reason": "Without the arm, \"UTC\" goes on to getConvertedId, whose table has no \"UTC\" key, and then to the provider. The default ZoneInfoProvider's map holds \"UTC\" as a reference to DateTimeZone.UTC itself (loadZoneInfoMap, ZoneInfoProvider.ts), and setProvider0 accepts no provider that answers \"UTC\" otherwise, so the same object comes back. Planted and run against test/joda-zones.test.ts: missed, while host-UTC records that the default is the UTC constant (its last step), which the plant returning another UTC zone breaks."
+    }
+  ],
+  "hangs": [
+    {
+      "name": "format.DateTimeFormatterBuilder$Fraction#getFractionData: equality (DateTimeFormatterBuilder.ts line 1038)",
+      "file": "src/org/joda/time/format/DateTimeFormatterBuilder.ts",
+      "from": "      if (javaLongDiv(toJavaLong(rangeMillis * scalar), scalar) === rangeMillis) {",
+      "to": "      if (javaLongDiv(toJavaLong(rangeMillis * scalar), scalar) !== rangeMillis) {",
+      "observed": "Caught by never finishing: the inverted overflow test loops for ever in getFractionData, and the replay of joda-direct ran until it was killed (phase1/joda-core). Kept out of plants because scripts/plant-defects.ts has no timeout."
+    }
+  ]
+}

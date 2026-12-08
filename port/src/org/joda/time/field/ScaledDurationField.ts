@@ -15,7 +15,7 @@ import { javaEquals, javaLongToInt, javaLongUshr, javaObjectHashCode, throwJava,
 import type { DurationField } from "../DurationField.ts";
 import type { DurationFieldType } from "../DurationFieldType.ts";
 import { DecoratedDurationField } from "./DecoratedDurationField.ts";
-import { FieldUtils } from "./FieldUtils.ts";
+import { FieldUtils } from "../cycle.ts";
 
 export class ScaledDurationField extends DecoratedDurationField {
   static override readonly $javaName: string = "org.joda.time.field.ScaledDurationField";

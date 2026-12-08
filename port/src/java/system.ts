@@ -34,11 +34,13 @@ export class PrintStream {
 }
 
 /**
- * System properties other than line.separator. Only user.timezone is set, by the host: Joda's DateTimeZone
- * takes its default zone from it (docs/design/joda-slice.md section 4). The replay sets it to the zone the
- * oracle recorded in; a property nobody set reads as null, as an unset Java property does.
+ * System properties other than line.separator. Only user.timezone is held: Joda's DateTimeZone takes its
+ * default zone from it (docs/design/joda-slice.md section 4). It starts as Java 8 starts it, "" (an empty
+ * string, not unset: oracle/probes/TzProbe.java), and TimeZone's first default-zone read writes the zone's id
+ * into it (src/java/TimeZone.ts). A host may set it first, as -Duser.timezone does; the replay sets it to
+ * what the oracle recorded with. A property nobody set reads as null, as an unset Java property does.
  */
-const properties = new Map<string, string>();
+const properties = new Map<string, string>([["user.timezone", ""]]);
 
 /** Sets a system property, or removes it when value is null (System.setProperty / clearProperty). */
 export function setSystemProperty(name: string, value: string | null): void {
@@ -58,5 +60,19 @@ export const System = {
    */
   currentTimeMillis(): never {
     throw new Error("System.currentTimeMillis is not supported by the port: no path the Test Suite runs takes the current time");
+  },
+};
+
+/**
+ * java.lang.Integer.getInteger(String): the system property decoded as an Integer, or null when it is not
+ * set. The only callers are Joda's cache-size reads (CachedDateTimeZone, BaseGJChronology), whose
+ * properties the Test Suite never sets (its applet tags pass no java_arguments; docs/design/joda-slice.md
+ * section 15), so an unset property gives null and a set one is refused rather than decoded.
+ */
+export const JavaInteger = {
+  getInteger(name: string): number | null {
+    const v = System.getProperty(name);
+    if (v === null) return null;
+    throw new Error(`Integer.getInteger(${name}) is not supported by the port for a set property: the original never sets it`);
   },
 };

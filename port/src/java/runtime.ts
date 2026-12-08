@@ -16,7 +16,7 @@
  * Known differences: Java 7+ Integer.parseInt accepts a leading '+'; Java 5+ Double parsing
  * accepts hexadecimal floating-point literals ("0x1.8p1"). Regex differences: see regex.ts.
  */
-import { registerClass } from "./classes.ts";
+import { javaClassOf, registerClass } from "./classes.ts";
 // casing.ts imports throwJava from this module. The cycle is safe: neither module calls into the other
 // while it is being evaluated, only later from functions.
 import { javaGetType } from "./casing.ts";
@@ -52,6 +52,7 @@ const HIERARCHY: Record<string, string> = {
   NullPointerException: "RuntimeException",
   ArithmeticException: "RuntimeException",
   ClassCastException: "RuntimeException",
+  NegativeArraySizeException: "RuntimeException",
   SecurityException: "RuntimeException",
   MissingResourceException: "RuntimeException",
   PatternSyntaxException: "IllegalArgumentException",
@@ -60,6 +61,8 @@ const HIERARCHY: Record<string, string> = {
   URISyntaxException: "Exception",
   IOException: "Exception",
   FileNotFoundException: "IOException",
+  EOFException: "IOException",
+  UTFDataFormatException: "IOException",
   UnsupportedEncodingException: "IOException",
   // Translated library classes that extend a JDK exception (their modules subclass JavaException).
   IllegalFieldValueException: "IllegalArgumentException",
@@ -81,6 +84,8 @@ const PACKAGE: Record<string, string> = {
   URISyntaxException: "java.net",
   IOException: "java.io",
   FileNotFoundException: "java.io",
+  EOFException: "java.io",
+  UTFDataFormatException: "java.io",
   UnsupportedEncodingException: "java.io",
   IllegalFieldValueException: "org.joda.time",
 };
@@ -155,6 +160,21 @@ export function caught(e: unknown, cls: string): JavaException {
 
 export function throwJava(cls: string, message: string | null = null): never {
   throw new JavaException(cls, message);
+}
+
+/**
+ * A checked reference cast `(T) o` that can fail (translation-conventions.md section 4, "Casts"): null and
+ * every T pass unchanged; anything else throws ClassCastException with HotSpot's message, "<class of o>
+ * cannot be cast to <T>". `isT` is the T test the site can make (an `instanceof` of the translated classes
+ * that implement T); `target` is T's Java name. A value whose Java class the port cannot name (a number
+ * stands for several boxed types) is refused rather than given a guessed message.
+ * Evidence: replay joda-format (AbstractInstant.compareTo given a String), recorded on Java 8.
+ */
+export function javaCheckCast<T>(o: unknown, isT: (v: unknown) => v is T, target: string): T | null {
+  if (o === null || isT(o)) return o as T | null;
+  const name = typeof o === "string" ? "java.lang.String" : typeof o === "object" ? javaClassOf(o as object) : undefined;
+  if (name === undefined) throw new Error(`javaCheckCast: the Java class of a ${typeof o} is not known to the port`);
+  throwJava("ClassCastException", `${name} cannot be cast to ${target}`);
 }
 
 /** Java array read with bounds check (ArrayIndexOutOfBoundsException carries the index, as the JVM's did). */

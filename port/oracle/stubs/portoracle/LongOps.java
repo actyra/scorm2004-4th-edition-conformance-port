@@ -28,6 +28,7 @@ public final class LongOps {
         if (op.equals("ushr")) return Long.toString(x >>> n);
         if (op.equals("cmp")) return Integer.toString(x < y ? -1 : x == y ? 0 : 1);
         if (op.equals("l2i")) return Integer.toString((int) x);
+        if (op.equals("abs")) return Long.toString(Math.abs(x));
         throw new IllegalArgumentException("unknown op " + op);
     }
 

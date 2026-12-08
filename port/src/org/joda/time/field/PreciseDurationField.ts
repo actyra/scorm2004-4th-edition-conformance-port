@@ -8,7 +8,7 @@ import { registerClass } from "../../../../java/classes.ts";
 import { javaLongUshr, javaLongToInt, javaObjectHashCode, toJavaLong } from "../../../../java/runtime.ts";
 import type { DurationFieldType } from "../DurationFieldType.ts";
 import { BaseDurationField } from "./BaseDurationField.ts";
-import { FieldUtils } from "./FieldUtils.ts";
+import { FieldUtils } from "../cycle.ts";
 
 export class PreciseDurationField extends BaseDurationField {
   static override readonly $javaName: string = "org.joda.time.field.PreciseDurationField";

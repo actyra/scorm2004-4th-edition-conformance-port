@@ -12,8 +12,7 @@ import { registerClass } from "../../../../java/classes.ts";
 import { javaLongDiv, javaLongToInt, throwJava, toJavaLong } from "../../../../java/runtime.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { FieldUtils } from "./FieldUtils.ts";
-import { PreciseDurationDateTimeField } from "./PreciseDurationDateTimeField.ts";
+import { FieldUtils, PreciseDurationDateTimeField } from "../cycle.ts";
 
 export class PreciseDateTimeField extends PreciseDurationDateTimeField {
   static override readonly $javaName: string = "org.joda.time.field.PreciseDateTimeField";

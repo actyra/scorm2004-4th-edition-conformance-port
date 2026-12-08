@@ -1,23 +1,24 @@
+// @port java:org.joda.time.field.PreciseDurationDateTimeField
 // Translated from port/decompiled/cfr/joda-time-1.1/org/joda/time/field/PreciseDurationDateTimeField.java
 // (Vineflower's text is the same).
 //
 // Only the members the Joda slice reaches are translated (docs/design/joda-slice.md): not isLenient and
 // roundCeiling.
 //
-// Split across pull requests (translation-conventions.md section 2): set(long, int) and
-// getMaximumValueForSet are reached too, but only through BasicDayOfMonthDateTimeField,
-// BasicDayOfYearDateTimeField, BasicWeekOfWeekyearDateTimeField and GJDayOfWeekDateTimeField, which inherit
-// them; PreciseDateTimeField, the one subclass translated so far, overrides set, so no replay could run
-// either yet. They come with those classes, and until then this class has member tags only, no unit tag. getUnitMillis is final in Java. iUnitMillis is package-private (PreciseDateTimeField reads
+// This class was split across pull requests (translation-conventions.md section 2): set(long, int) and
+// getMaximumValueForSet came last, with BasicDayOfMonthDateTimeField, BasicDayOfYearDateTimeField,
+// BasicWeekOfWeekyearDateTimeField and GJDayOfWeekDateTimeField, which inherit set (PreciseDateTimeField
+// overrides it). getUnitMillis is final in Java. iUnitMillis is package-private (PreciseDateTimeField reads
 // it), so it has no modifier here.
 //
 // Long arithmetic wraps (toJavaLong). The divisor iUnitMillis is at least 1 (the constructor checks), so `%` on it
-// never divides by zero, and BigInt's `%` takes the dividend's sign as lrem does.
+// never divides by zero, and BigInt's `%` takes the dividend's sign as lrem does. In set, `value - get(instant)`
+// is int arithmetic (`| 0`) before the widening to long.
 import { registerClass } from "../../../../java/classes.ts";
 import { throwJava, toJavaLong } from "../../../../java/runtime.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { BaseDateTimeField } from "./BaseDateTimeField.ts";
+import { BaseDateTimeField, FieldUtils } from "../cycle.ts";
 
 export abstract class PreciseDurationDateTimeField extends BaseDateTimeField {
   static override readonly $javaName: string = "org.joda.time.field.PreciseDurationDateTimeField";
@@ -38,6 +39,12 @@ export abstract class PreciseDurationDateTimeField extends BaseDateTimeField {
       throwJava("IllegalArgumentException", "The unit milliseconds must be at least 1");
     }
     this.iUnitField = unit;
+  }
+
+  // @port java:org.joda.time.field.PreciseDurationDateTimeField#set(JI)J
+  override set$JI(instant: bigint, value: number): bigint {
+    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, this.getMinimumValue$(), this.getMaximumValueForSet(instant, value));
+    return toJavaLong(instant + toJavaLong(BigInt((value - this.get(instant)) | 0) * this.iUnitMillis$$PreciseDurationDateTimeField));
   }
 
   // @port java:org.joda.time.field.PreciseDurationDateTimeField#roundFloor(J)J
@@ -72,6 +79,11 @@ export abstract class PreciseDurationDateTimeField extends BaseDateTimeField {
   // @port java:org.joda.time.field.PreciseDurationDateTimeField#getUnitMillis()J
   getUnitMillis(): bigint {
     return this.iUnitMillis$$PreciseDurationDateTimeField;
+  }
+
+  // @port java:org.joda.time.field.PreciseDurationDateTimeField#getMaximumValueForSet(JI)I
+  protected getMaximumValueForSet(instant: bigint, _value: number): number {
+    return this.getMaximumValue$J(instant);
   }
 }
 

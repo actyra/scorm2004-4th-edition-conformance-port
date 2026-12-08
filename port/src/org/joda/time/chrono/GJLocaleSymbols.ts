@@ -16,17 +16,16 @@
 // String.intern() is dropped: a JavaScript string has no identity to share, and nothing here compares
 // strings by identity.
 //
-// GJLocaleSymbols is in the slice's 66-class cycle, but no module of the cycle imports this one yet, and
-// its initializer reads nothing another class can change (it makes an empty array and an empty map), so,
-// as DateTimeFieldType, it is initialized when its module loads (translation-conventions.md section 4).
-// The batch that imports it from inside the cycle makes it lazy.
+// GJLocaleSymbols is in the slice's class cycle and its module is listed in the barrel (cycle.ts), but its
+// initializer reads no other class (it makes an empty array and an empty map), so, as DateTimeFieldType, it
+// is initialized when its module loads: running it early cannot meet an unevaluated module, and nothing
+// outside the class can see when it ran (translation-conventions.md section 4, the eager exceptions).
 import { registerClass } from "../../../../java/classes.ts";
 import { JavaTreeMap, JavaWeakHashMap, JavaWeakReference } from "../../../../java/collections.ts";
 import { JavaDateFormatSymbols, JavaLocale } from "../../../../java/Locale.ts";
 import { javaCaseInsensitiveCompare, javaEqualsIgnoreCase } from "../../../../java/casing.ts";
 import { at, aset, javaIdentityHashCode } from "../../../../java/runtime.ts";
-import { DateTimeFieldType } from "../DateTimeFieldType.ts";
-import { IllegalFieldValueException } from "../IllegalFieldValueException.ts";
+import { DateTimeFieldType, IllegalFieldValueException } from "../cycle.ts";
 
 /** String.CASE_INSENSITIVE_ORDER. */
 const CASE_INSENSITIVE_ORDER = { compare: javaCaseInsensitiveCompare };

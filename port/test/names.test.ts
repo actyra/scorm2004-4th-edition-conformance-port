@@ -1,7 +1,9 @@
 /**
  * Every member tag (`@port java:<class>#<key>`) must sit directly above a declaration that uses the name
  * ledger/ts-names.json assigns (scripts/ts-names.ts). Translators never choose names; this test is how
- * that is enforced. A tag may be followed by further tags and comments before its declaration.
+ * that is enforced. A tag may be followed by further tags and comments before its declaration. One form is
+ * allowed besides the table's name: a field declared as `$` + that name when the file also declares the
+ * static getter of that name (a lazy class's static read by other classes).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -29,7 +31,8 @@ test("translated members use the names from ledger/ts-names.json", () => {
   const problems: string[] = [];
   let checked = 0;
   for (const f of files(SRC)) {
-    const lines = readFileSync(f, "utf8").split(/\r?\n/);
+    const text = readFileSync(f, "utf8");
+    const lines = text.split(/\r?\n/);
     lines.forEach((line, i) => {
       const m = TAG.exec(line);
       if (!m) return;
@@ -40,7 +43,11 @@ test("translated members use the names from ledger/ts-names.json", () => {
       const want = key === "<clinit>()V" ? "$clinit" : tsName(unit, key);
       const got = d?.[1] === "constructor" ? "constructor" : d?.[1];
       checked++;
-      if (got !== want) problems.push(`${relative(SRC, f)}:${j + 1} ${unit}#${key}: declared ${JSON.stringify(got)}, table says ${want}`);
+      // A static field of a lazy class that other classes read (translation-conventions.md section 4): the
+      // table's name is a static getter that initializes the class, over a private field named `$` + that
+      // name. Accepted only with the getter present in the same file.
+      const getter = key.includes(":") && got === `$${want}` && new RegExp(`^\\s*static get ${want.replace(/\$/g, "\\$")}\\(\\)`, "m").test(text);
+      if (got !== want && !getter) problems.push(`${relative(SRC, f)}:${j + 1} ${unit}#${key}: declared ${JSON.stringify(got)}, table says ${want}`);
     });
   }
   assert.ok(checked > 0);

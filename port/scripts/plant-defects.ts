@@ -6,7 +6,9 @@
  *
  * The plant file is JSON: { "plants": [{ "name", "file", "from", "to" }], "equivalent": [{ "name", "reason" }] },
  * where `from` must occur exactly once in
- * `file` (relative to port/). The report gives the first mismatch for each plant: read it, because a
+ * `file` (relative to port/). A plant file may also keep a "hangs" list, shaped as plants with an "observed"
+ * note: mutants that make the test loop forever, which this runner would wait on without end (it has no
+ * timeout), so it does not read them. The report gives the first mismatch for each plant: read it, because a
  * plant that only breaks something incidental (an undefined read) also fails the test.
  * Exit status 0 only when every plant was caught.
  */

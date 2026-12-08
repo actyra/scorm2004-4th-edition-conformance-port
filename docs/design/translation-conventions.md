@@ -151,10 +151,21 @@ export class Messages {
   with what breaks without each by `test/module-cycle.test.ts` on fixtures shaped like `DateTimeZone`
   (whose initializer constructs its subclass `FixedDateTimeZone`):
   - every class of the cycle that has a `$clinit` is lazy (`$lazyInit`), so no initializer runs while the
-    modules load; this is also Java's own first-use timing;
-  - the cycle has one barrel module that re-exports its modules in the order `--order` prints (each class
-    after its supertypes), and every module, inside the cycle or outside it, imports the cycle's classes
-    from the barrel, never from a member module;
+    modules load; this is also Java's own first-use timing. The exception is a class whose initializer
+    reads only its own module and classes outside the cycle, so that running it early cannot meet an
+    unevaluated module and changes nothing another class can see: `DateTimeFieldType` (its initializer
+    builds its nested `StandardDateTimeFieldType`s from `DurationFieldType`'s statics), `GJLocaleSymbols` (an
+    empty array and an empty map) and `MillisDurationField` (its own `INSTANCE`; its superclass
+    `DurationField` is outside the cycle). `test/joda-cycle-barrel.test.ts` pins that set, so a new eager
+    class in the cycle fails until it is argued here;
+  - the cycle has one barrel module, `src/org/joda/time/cycle.ts`, that re-exports its modules each after
+    its supertypes' modules. It is generated, not written: `npm run joda-cycle-barrel` derives the member
+    modules (the modules of the slice's one class cycle, and of their nested classes) and their order (a
+    topological sort over superclass edges, ties by path), and `test/joda-cycle-barrel.test.ts` fails when
+    the file differs from what the script gives, when a superclass module comes later, or when any module in
+    `src/`, inside the cycle or outside it, value-imports a member module other than through the barrel
+    (type-only imports are erased, so they may name a member module directly). Tests load the cycle the
+    same way: `import "../src/org/joda/time/cycle.ts";`, never a member module;
   - a public or package static field another class reads is a static getter that calls `initClass` (a read
     is a use that initializes the class, as `getstatic` is), over a private `$`-prefixed field the class's
     own code uses.
@@ -286,11 +297,27 @@ the first one is met.
 | C8 | `SCORM_2004_NAV_DMElement` and `SCORM_2004_DMElement`: `(DMElementDescriptor)` on a descriptor's `mChildren`, `(DMDelimiterDescriptor)` on its `mDelimiters`, `(String)` on its `mDependentOn` | The descriptor Vectors are filled only by the data models' constructors (`SCORM_2004_DM`, `SCORM_2004_NAV_DM`) and by `SCORM_2004_DMElement` for interactions, each with the one type. A scenario may build descriptors itself; it fills them with the same types. |
 | C9 | `SCORM_2004_NAV_DMElement.getValue`: `(ADLTOC)` on a value of `ADLValidRequests.mChoice` | No class in the Test Suite's jars writes `mChoice` or calls `SCORM_2004_NAV_DM.setValidRequests` (grep over `decompiled/cfr`: the only hits are the field, the setter and this cast); `ADLSequencer`, which fills it with `ADLTOC` values in the ADL run-time, is not in the suite. The cast is reached only when the embedding code supplies an `ADLValidRequests`; the scenarios fill `mChoice` with `ADLTOC` objects, the type the cast names. If an embedder can put another type there, this becomes a checking cast. |
 
-Joda's casts (joda-time-1.1, the reached slice only):
+Joda's casts (joda-time-1.1, the reached slice only). Two can fail, because the method is public and takes
+any Object, and a call scenario passes something else; they keep their exception through the checking
+helper `runtime.javaCheckCast(o, isT, target)` (null and every `T` pass; anything else throws
+`ClassCastException` with HotSpot's message, "<class> cannot be cast to <T>"):
+
+| Id | Site | Why it can fail |
+|---|---|---|
+| C10 | `BaseDurationField.compareTo` and `MillisDurationField.compareTo`: `(DurationField) durationField` | `oracle/golden/joda-chrono.json` (the `*-durations` scenarios) records `"java.lang.String cannot be cast to org.joda.time.DurationField"` for a String. Within the slice the one reached caller, `DateTimeParserBucket$SavedField.compareReverse(DurationField a, DurationField b)`, passes `b`, typed `DurationField`, after checking it is non-null and supported (`decompiled/cfr/joda-time-1.1/org/joda/time/format/DateTimeParserBucket.java`, lines 209-219), so there the check never fails. A cast of null succeeds in Java, and the dereference after it throws; the translation keeps that (`otherField!.getUnitMillis()`). |
+| C11 | `AbstractInstant.compareTo(Object)`: `(ReadableInstant) instant` | The method is public and takes any Object; `oracle/golden/joda-format.json` records `"java.lang.String cannot be cast to org.joda.time.ReadableInstant"` for a String. Within the slice every `ReadableInstant` is an `AbstractInstant`, so that is the test. The message is Java 8's (the oracle's), which is the reference: the user took Java 8 as the original (2026-12-06, joda-slice.md section 15), so profile 6's text is not needed. |
+
+The rest cannot fail, and are plain `as` (each file's header names its sites):
 
 | Id | Site | Why it cannot fail |
 |---|---|---|
-| C10 | `BaseDurationField.compareTo` and `MillisDurationField.compareTo`: `(DurationField) durationField` | The one reached caller of `DurationField.compareTo` is `DateTimeParserBucket$SavedField.compareReverse(DurationField a, DurationField b)`, which passes `b`, typed `DurationField`, after checking it is non-null and supported (`decompiled/cfr/joda-time-1.1/org/joda/time/format/DateTimeParserBucket.java`, lines 209-219). The other files in the jar that call a `compareTo` near a `DurationField` (`AbstractPartial`, `Partial`, `DelegatedDurationField`) are outside the slice (ledger/joda-slice.json). A cast of null succeeds in Java, and the dereference after it throws; the translation keeps that (`otherField!.getUnitMillis()`), and the scenarios record the NullPointerException of a direct call. |
+| C12 | `BaseGJChronology.assemble` and `ISOChronology.assemble`: `(DividedDateTimeField) fields.centuryOfEra` | Read two statements after `fields.centuryOfEra` is assigned a new `DividedDateTimeField`, with nothing between that writes it. |
+| C13 | `GregorianChronology.getInstance(DateTimeZone, int)`: `(GregorianChronology[]) cCache.get(zone)` | `cCache` is private and the method is the only writer; it puts only `GregorianChronology[7]` arrays. |
+| C14 | `ISOChronology.getInstance(DateTimeZone)`: `(ISOChronology) cCache.get(zone)` | `cCache` is private; the class puts only `ISOChronology` values. |
+| C15 | `ZonedChronology.getZone`: `(DateTimeZone) getParam()` | `iParam` is set only by `AssembledChronology`'s constructor, and `ZonedChronology`'s constructor passes its `DateTimeZone` argument. |
+| C16 | `ZonedChronology.convertField(DurationField, HashMap)` and `convertField(DateTimeField, HashMap)`: `(DurationField)` / `(DateTimeField) converted.get(field)` | The map lives for one `assemble` call; each overload puts only its own zoned kind under a key of its own kind, and no field class's `equals` accepts the other kind, so a key never finds the other overload's value. |
+| C17 | `DateTimeFormatterBuilder`: `(DateTimePrinter) f` and `(DateTimeParser) f` in `toFormatter`/`toParser`; `(Composite)`; `(DateTimePrinter) printerList.get(i)` and `(DateTimeParser) parserList.get(i)` in `Composite`'s constructor | The first two follow `isPrinter`/`isParser`, `(Composite)` follows `instanceof Composite`, and the lists are filled by `decompose` with printer-slot and parser-slot values only. |
+| C18 | `DateTimeParserBucket`: `(SavedField) savedFields[i]`, `(SavedField) obj` in `SavedField.compareTo`, `(SavedState) savedState` | `iSavedFields` is private and filled only by `saveField` and `SavedState.restoreState` with `SavedField` arrays; `compareTo` is called only by the sort of that array; the `SavedState` cast follows an `instanceof` test. |
 
 Where the Vector is typed (`JavaVector<RequestToken>`), the translation has no `as` at all; the site is
 listed all the same, since the Java cast is what the type stands in for.

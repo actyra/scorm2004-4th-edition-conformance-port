@@ -1,0 +1,10581 @@
+[
+ {
+  "name": "smoke",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "call": "utc",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "org.joda.time.DateTimeZone",
+    "field": "UTC",
+    "as": "utcField"
+   },
+   {
+    "same": [
+     "utc",
+     "utcField"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/New_York"
+    ],
+    "as": "ny"
+   },
+   {
+    "same": [
+     "def",
+     "ny"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "forID",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Mars/Olympus_Mons"
+    ],
+    "as": "unknown"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     ""
+    ],
+    "as": "empty"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "america/new_york"
+    ],
+    "as": "lower"
+   },
+   {
+    "call": "lower",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/New_York"
+    ],
+    "as": "ny"
+   },
+   {
+    "same": [
+     "lower",
+     "ny"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "US/Pacific"
+    ],
+    "as": "alias1"
+   },
+   {
+    "call": "alias1",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/Los_Angeles"
+    ],
+    "as": "la"
+   },
+   {
+    "same": [
+     "alias1",
+     "la"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Europe/Paris"
+    ],
+    "as": "paris"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Europe/Monaco"
+    ],
+    "as": "monaco"
+   },
+   {
+    "call": "monaco",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "US/Eastern"
+    ],
+    "as": "alias2"
+   },
+   {
+    "same": [
+     "alias2",
+     "ny"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "GMT"
+    ],
+    "as": "gmt"
+   },
+   {
+    "call": "gmt",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "same": [
+     "gmt",
+     "utc"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Etc/UTC"
+    ],
+    "as": "etcutc"
+   },
+   {
+    "call": "etcutc",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30"
+    ],
+    "as": "o0"
+   },
+   {
+    "call": "o0",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "-05:30"
+    ],
+    "as": "o1"
+   },
+   {
+    "call": "o1",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30"
+    ],
+    "as": "o2"
+   },
+   {
+    "call": "o2",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+5"
+    ],
+    "as": "o3"
+   },
+   {
+    "call": "o3",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05"
+    ],
+    "as": "o4"
+   },
+   {
+    "call": "o4",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+0530"
+    ],
+    "as": "o5"
+   },
+   {
+    "call": "o5",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30:15"
+    ],
+    "as": "o6"
+   },
+   {
+    "call": "o6",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30:15.5"
+    ],
+    "as": "o7"
+   },
+   {
+    "call": "o7",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30:15.123"
+    ],
+    "as": "o8"
+   },
+   {
+    "call": "o8",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "-00:00"
+    ],
+    "as": "o9"
+   },
+   {
+    "call": "o9",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+00:00"
+    ],
+    "as": "o10"
+   },
+   {
+    "call": "o10",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+00:00:00.001"
+    ],
+    "as": "o11"
+   },
+   {
+    "call": "o11",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+24:00"
+    ],
+    "as": "o12"
+   },
+   {
+    "call": "o12",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+23:59:59.999"
+    ],
+    "as": "o13"
+   },
+   {
+    "call": "o13",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "-23:59:59.999"
+    ],
+    "as": "o14"
+   },
+   {
+    "call": "o14",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:3"
+    ],
+    "as": "o15"
+   },
+   {
+    "call": "o15",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+"
+    ],
+    "as": "o16"
+   },
+   {
+    "call": "o16",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "-"
+    ],
+    "as": "o17"
+   },
+   {
+    "call": "o17",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+ab:cd"
+    ],
+    "as": "o18"
+   },
+   {
+    "call": "o18",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30Z"
+    ],
+    "as": "o19"
+   },
+   {
+    "call": "o19",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "05:30"
+    ],
+    "as": "o20"
+   },
+   {
+    "call": "o20",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "same": [
+     "o0",
+     "o2"
+    ]
+   },
+   {
+    "same": [
+     "o9",
+     "utc"
+    ]
+   },
+   {
+    "same": [
+     "o10",
+     "utc"
+    ]
+   },
+   {
+    "call": "o0",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "o0",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "o0",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "o0",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "o0",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "o0"
+     }
+    ]
+   },
+   {
+    "call": "o0",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "o0",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "o0",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "o0",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "o0",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "forOffsetMillis",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     0
+    ],
+    "as": "m0"
+   },
+   {
+    "call": "m0",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     19800000
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "m1",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     -19800000
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "m2",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     1
+    ],
+    "as": "m3"
+   },
+   {
+    "call": "m3",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     -1
+    ],
+    "as": "m4"
+   },
+   {
+    "call": "m4",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     1000
+    ],
+    "as": "m5"
+   },
+   {
+    "call": "m5",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     86399999
+    ],
+    "as": "m6"
+   },
+   {
+    "call": "m6",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     -86399999
+    ],
+    "as": "m7"
+   },
+   {
+    "call": "m7",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     86400000
+    ],
+    "as": "m8"
+   },
+   {
+    "call": "m8",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     2147483647
+    ],
+    "as": "m9"
+   },
+   {
+    "call": "m9",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     -2147483648
+    ],
+    "as": "m10"
+   },
+   {
+    "call": "m10",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "same": [
+     "m0",
+     "utc"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30"
+    ],
+    "as": "o"
+   },
+   {
+    "same": [
+     "m1",
+     "o"
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forOffsetMillis",
+    "desc": "(I)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     19800000
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "m1",
+     "again"
+    ]
+   },
+   {
+    "call": "m1",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m1",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "m1",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "m1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "m1"
+     }
+    ]
+   },
+   {
+    "call": "m1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "m9",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "m10",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Etc/GMT+1",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Etc/GMT+1"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Etc/GMT+1"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Africa/Abidjan",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Abidjan"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Abidjan"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Africa/Accra",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Accra"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Accra"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Asia/Tehran",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Asia/Tehran"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Asia/Tehran"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-America/New_York",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/New_York"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/New_York"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Europe/London",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Europe/London"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Europe/London"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Africa/Cairo",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Cairo"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Cairo"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-America/Havana",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/Havana"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/Havana"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Australia/Sydney",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Australia/Sydney"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Australia/Sydney"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Asia/Baghdad",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Asia/Baghdad"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Asia/Baghdad"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Asia/Damascus",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Asia/Damascus"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Asia/Damascus"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-America/Asuncion",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/Asuncion"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/Asuncion"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-Africa/Windhoek",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Windhoek"
+    ],
+    "as": "z"
+   },
+   {
+    "call": "z",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "z"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "z",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775808"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "-9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -62135596800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -2208988800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1104537600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885199999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1111885200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511599999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1112511600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648399999
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1130648400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1262304000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     4118083200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     16725225600000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     32503680000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775806"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "nextTransition",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9223372036854775807"
+     }
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112495400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1112497200000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130630400000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     1130634000000
+    ]
+   },
+   {
+    "call": "z",
+    "method": "getOffsetFromLocal",
+    "desc": "(J)I",
+    "args": [
+     4102444800000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Windhoek"
+    ],
+    "as": "again"
+   },
+   {
+    "same": [
+     "z",
+     "again"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "zone-equals",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/New_York"
+    ],
+    "as": "ny"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Europe/London"
+    ],
+    "as": "london"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Abidjan"
+    ],
+    "as": "abidjan"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Addis_Ababa"
+    ],
+    "as": "addis"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Accra"
+    ],
+    "as": "accra"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Etc/GMT+1"
+    ],
+    "as": "gmt1"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "+05:30"
+    ],
+    "as": "o"
+   },
+   {
+    "call": "ny",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "london"
+     }
+    ]
+   },
+   {
+    "call": "ny",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "abidjan"
+     }
+    ]
+   },
+   {
+    "call": "abidjan",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "ny"
+     }
+    ]
+   },
+   {
+    "call": "abidjan",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "addis"
+     }
+    ]
+   },
+   {
+    "call": "accra",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "ny"
+     }
+    ]
+   },
+   {
+    "call": "gmt1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "o"
+     }
+    ]
+   },
+   {
+    "call": "gmt1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "ny"
+     }
+    ]
+   },
+   {
+    "call": "ny",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "gmt1"
+     }
+    ]
+   },
+   {
+    "new": "org.joda.time.tz.ZoneInfoProvider",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "org/joda/time/tz/data"
+    ],
+    "as": "p2"
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "America/New_York"
+    ],
+    "as": "ny2"
+   },
+   {
+    "same": [
+     "ny",
+     "ny2"
+    ]
+   },
+   {
+    "call": "ny",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "ny2"
+     }
+    ]
+   },
+   {
+    "call": "ny2",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "ny"
+     }
+    ]
+   },
+   {
+    "call": "ny2",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Abidjan"
+    ],
+    "as": "abidjan2"
+   },
+   {
+    "same": [
+     "abidjan",
+     "abidjan2"
+    ]
+   },
+   {
+    "call": "abidjan",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "abidjan2"
+     }
+    ]
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Accra"
+    ],
+    "as": "accra2"
+   },
+   {
+    "call": "accra",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "accra2"
+     }
+    ]
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Cairo"
+    ],
+    "as": "cairo2"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Africa/Cairo"
+    ],
+    "as": "cairo"
+   },
+   {
+    "call": "cairo",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "cairo2"
+     }
+    ]
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Etc/GMT+1"
+    ],
+    "as": "gmt12"
+   },
+   {
+    "same": [
+     "gmt1",
+     "gmt12"
+    ]
+   },
+   {
+    "call": "gmt1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "gmt12"
+     }
+    ]
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc2"
+   },
+   {
+    "same": [
+     "utc",
+     "utc2"
+    ]
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "US/Eastern"
+    ],
+    "as": "alias2"
+   },
+   {
+    "same": [
+     "ny2",
+     "alias2"
+    ]
+   },
+   {
+    "call": "p2",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "Mars/Olympus_Mons"
+    ],
+    "as": "unknown"
+   }
+  ]
+ },
+ {
+  "name": "utc-provider",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "new": "org.joda.time.tz.UTCProvider",
+    "desc": "()V",
+    "args": [],
+    "as": "up"
+   },
+   {
+    "call": "up",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "u1"
+   },
+   {
+    "same": [
+     "u1",
+     "utc"
+    ]
+   },
+   {
+    "call": "up",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "utc"
+    ],
+    "as": "u2"
+   },
+   {
+    "same": [
+     "u2",
+     "utc"
+    ]
+   },
+   {
+    "call": "up",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "GMT"
+    ],
+    "as": "u3"
+   },
+   {
+    "call": "up",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     ""
+    ],
+    "as": "u4"
+   },
+   {
+    "call": "up",
+    "method": "getZone",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "u5"
+   },
+   {
+    "call": "up",
+    "method": "getAvailableIDs",
+    "desc": "()Ljava/util/Set;",
+    "args": [],
+    "as": "ids"
+   }
+  ]
+ },
+ {
+  "name": "default-Asia/Famagusta",
+  "zone": "Asia/Famagusta",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-America/Punta_Arenas",
+  "zone": "America/Punta_Arenas",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-Africa/Asmara",
+  "zone": "Africa/Asmara",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-GMT+05:30",
+  "zone": "GMT+05:30",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-GMT-03:30",
+  "zone": "GMT-03:30",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-PST",
+  "zone": "PST",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-IST",
+  "zone": "IST",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-EST",
+  "zone": "EST",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-GMT",
+  "zone": "GMT",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-UTC",
+  "zone": "UTC",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-Etc/GMT+1",
+  "zone": "Etc/GMT+1",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-Europe/London",
+  "zone": "Europe/London",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-Asia/Famagusta",
+  "zone": "Asia/Famagusta",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-America/Punta_Arenas",
+  "zone": "America/Punta_Arenas",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-Africa/Asmara",
+  "zone": "Africa/Asmara",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-GMT+05:30",
+  "zone": "GMT+05:30",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-GMT-03:30",
+  "zone": "GMT-03:30",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-PST",
+  "zone": "PST",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-IST",
+  "zone": "IST",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-EST",
+  "zone": "EST",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-GMT",
+  "zone": "GMT",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-UTC",
+  "zone": "UTC",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-Etc/GMT+1",
+  "zone": "Etc/GMT+1",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-Europe/London",
+  "zone": "Europe/London",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "host-EET",
+  "zone": "EET",
+  "userTimezone": "",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "default-EET",
+  "zone": "EET",
+  "steps": [
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     "UTC"
+    ],
+    "as": "utc"
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "getDefault",
+    "desc": "()Lorg/joda/time/DateTimeZone;",
+    "args": [],
+    "as": "def"
+   },
+   {
+    "call": "def",
+    "method": "getID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "isFixed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "def"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "def",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "utc"
+     }
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "def",
+    "method": "getOffset",
+    "desc": "(J)I",
+    "args": [
+     1277942400000
+    ]
+   },
+   {
+    "static": "org.joda.time.DateTimeZone",
+    "method": "forID",
+    "desc": "(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;",
+    "args": [
+     null
+    ],
+    "as": "nul"
+   },
+   {
+    "same": [
+     "nul",
+     "def"
+    ]
+   },
+   {
+    "same": [
+     "def",
+     "utc"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+{
+  "plants": [
+    {
+      "name": "tzdata reader: readMillis tag 2 one byte short",
+      "file": "test/tzdata.test.ts",
+      "from": "    case 2: return BigInt.asIntN(38, (low6 << 32n) | bytes(4)) * 1000n;",
+      "to": "    case 2: return BigInt.asIntN(38, (low6 << 24n) | bytes(3)) * 1000n;"
+    },
+    {
+      "name": "tzdata reader: the tail zone not read",
+      "file": "test/tzdata.test.ts",
+      "from": "    dstZone(r);\n  } else tally(\"no tail zone\");",
+      "to": "  } else tally(\"no tail zone\");"
+    },
+    {
+      "name": "tzdata: an alias that names no zone is accepted",
+      "file": "test/tzdata.test.ts",
+      "from": "  assert.equal(map.length, 545);\n",
+      "to": "  map.push([\"Bogus/Alias\", \"Bogus/Zone\"]);\n"
+    },
+    {
+      "name": "tzdata reader: a tag 3 long read unsigned",
+      "file": "test/tzdata.test.ts",
+      "from": "    default: return BigInt.asIntN(64, bytes(8));",
+      "to": "    default: return bytes(8);"
+    },
+    {
+      "name": "tzdata reader: a tag 1 count of minutes read unsigned",
+      "file": "test/tzdata.test.ts",
+      "from": "    case 1: return BigInt.asIntN(30, (low6 << 24n) | bytes(3)) * 60000n;",
+      "to": "    case 1: return BigInt.asUintN(30, (low6 << 24n) | bytes(3)) * 60000n;"
+    },
+    {
+      "name": "tzdata reader: a tag 2 count of seconds in minutes",
+      "file": "test/tzdata.test.ts",
+      "from": "    case 2: return BigInt.asIntN(38, (low6 << 32n) | bytes(4)) * 1000n;",
+      "to": "    case 2: return BigInt.asIntN(38, (low6 << 32n) | bytes(4)) * 60000n;"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import { registerClass } from "../../../../java/classes.ts";
 import { javaLongDiv, throwJava, toJavaLong } from "../../../../java/runtime.ts";
 import type { DateTimeField } from "../DateTimeField.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
-import { IllegalFieldValueException } from "../IllegalFieldValueException.ts";
+import { IllegalFieldValueException } from "../cycle.ts";
 
 const INT_MIN = -2147483648n;
 const INT_MAX = 2147483647n;

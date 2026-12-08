@@ -509,6 +509,42 @@
       "file": "src/java/Locale.ts",
       "from": "    const lower = asciiCase(language, false);\n",
       "to": "    const lower = language;\n"
+    },
+    {
+      "name": "Arrays.binarySearch: a missing key gives -(insertion point)",
+      "file": "src/java/collections.ts",
+      "from": "    return -(low + 1);\n  },\n  equals$AJAJ",
+      "to": "    return -low;\n  },\n  equals$AJAJ"
+    },
+    {
+      "name": "Arrays.binarySearch: the upper half searched on a smaller middle",
+      "file": "src/java/collections.ts",
+      "from": "      if (midVal < key) low = mid + 1;",
+      "to": "      if (midVal <= key) low = mid + 1;"
+    },
+    {
+      "name": "Arrays.equals(long[]): lengths not compared",
+      "file": "src/java/collections.ts",
+      "from": "    if (a === null || a2 === null || a.length !== a2.length) return false;\n    for (let i = 0; i < a.length; i++) if (a[i] !== a2[i]) return false;\n    return true;\n  },\n  equals$AIAI",
+      "to": "    if (a === null || a2 === null) return false;\n    for (let i = 0; i < a.length; i++) if (a[i] !== a2[i]) return false;\n    return true;\n  },\n  equals$AIAI"
+    },
+    {
+      "name": "Arrays.equals(int[]): both null unequal",
+      "file": "src/java/collections.ts",
+      "from": "  equals$AIAI(a: readonly number[] | null, a2: readonly number[] | null): boolean {\n    if (a === a2) return true;",
+      "to": "  equals$AIAI(a: readonly number[] | null, a2: readonly number[] | null): boolean {\n    if (a === a2 && a !== null) return true;"
+    },
+    {
+      "name": "Arrays.equals(Object[]): last element skipped",
+      "file": "src/java/collections.ts",
+      "from": "    for (let i = 0; i < a.length; i++) if (!javaEquals(a[i], a2[i])) return false;",
+      "to": "    for (let i = 0; i < a.length - 1; i++) if (!javaEquals(a[i], a2[i])) return false;"
+    },
+    {
+      "name": "Math.abs(long): Long.MIN_VALUE made positive (no 64-bit wrap)",
+      "file": "src/java/math.ts",
+      "from": "  return a < 0n ? BigInt.asIntN(64, -a) : a;",
+      "to": "  return a < 0n ? -a : a;"
     }
   ],
   "equivalent": [

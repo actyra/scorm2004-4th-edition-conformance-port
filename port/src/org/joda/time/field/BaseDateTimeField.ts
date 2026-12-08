@@ -1,25 +1,25 @@
+// @port java:org.joda.time.field.BaseDateTimeField
 // Translated from port/decompiled/cfr/joda-time-1.1/org/joda/time/field/BaseDateTimeField.java
 // (Vineflower's text is the same).
 //
 // Only the members the Joda slice reaches are translated (docs/design/joda-slice.md): the constructor,
 // getType, getName, isSupported, add(long, int), set(long, String, Locale), convertText, isLeap,
-// getLeapDurationField, getMaximumValue(long) and toString. The text, partial, wrap, difference,
-// leap-amount and rounding helpers are not reached.
+// getLeapDurationField, getMaximumValue(long), remainder and toString. The text, partial, wrap,
+// difference, leap-amount and other rounding helpers are not reached.
 //
-// Split across pull requests (translation-conventions.md section 2): remainder(long) is reached too, but
-// only through GJEraDateTimeField and ImpreciseDateTimeField, which inherit it; every subclass translated
-// so far overrides it, so no replay could run it yet. It comes with those classes, and until then this
-// class has member tags only, no unit tag. The abstract methods it leaves open (get, set(long,
-// int), getDurationField, getRangeDurationField, getMinimumValue(), getMaximumValue(), roundFloor) stay
-// abstract, inherited from DateTimeField.
+// This class was split across pull requests (translation-conventions.md section 2): remainder(long) came
+// last, with GJEraDateTimeField, the translated subclass that inherits it (instant - roundFloor(instant),
+// wrapping: GJEraDateTimeField.roundFloor can return Long.MIN_VALUE). The abstract methods it leaves open
+// (get, set(long, int), getDurationField, getRangeDurationField, getMinimumValue(), getMaximumValue(),
+// roundFloor) stay abstract, inherited from DateTimeField.
 //
 // getType, getName and isSupported are final in Java.
 import { registerClass } from "../../../../java/classes.ts";
-import { caught, parseJavaInt, throwJava } from "../../../../java/runtime.ts";
+import { caught, parseJavaInt, throwJava, toJavaLong } from "../../../../java/runtime.ts";
 import { DateTimeField } from "../DateTimeField.ts";
 import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
 import type { DurationField } from "../DurationField.ts";
-import { IllegalFieldValueException } from "../IllegalFieldValueException.ts";
+import { IllegalFieldValueException } from "../cycle.ts";
 
 export abstract class BaseDateTimeField extends DateTimeField {
   static override readonly $javaName: string = "org.joda.time.field.BaseDateTimeField";
@@ -85,6 +85,11 @@ export abstract class BaseDateTimeField extends DateTimeField {
   // @port java:org.joda.time.field.BaseDateTimeField#getMaximumValue(J)I
   override getMaximumValue$J(_instant: bigint): number {
     return this.getMaximumValue$();
+  }
+
+  // @port java:org.joda.time.field.BaseDateTimeField#remainder(J)J
+  override remainder(instant: bigint): bigint {
+    return toJavaLong(instant - this.roundFloor(instant));
   }
 
   // @port java:org.joda.time.field.BaseDateTimeField#toString()Ljava/lang/String;
