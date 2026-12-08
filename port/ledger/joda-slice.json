@@ -13,6 +13,9 @@
   "org/joda/time/format/DateTimeFormatter.parseDateTime:(Ljava/lang/String;)Lorg/joda/time/DateTime;",
   "org/joda/time/format/ISODateTimeFormat.dateTimeParser:()Lorg/joda/time/format/DateTimeFormatter;"
  ],
+ "entryUnits": [
+  "java:org.adl.datamodels.datatypes.DateTimeValidator"
+ ],
  "classes": {
   "org.joda.time.Chronology": {
    "super": "java.lang.Object",
@@ -24,7 +27,12 @@
     "<init>()V"
    ],
    "declared": 68,
-   "instructions": 3
+   "instructions": 3,
+   "sha256": "37e9f43980cc5224f7e24b2bbea50ba434444f03444516c4b068f8d3fae48172",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": []
   },
   "org.joda.time.DateTime": {
    "super": "org.joda.time.base.BaseDateTime",
@@ -40,7 +48,13 @@
     "<init>(JLorg/joda/time/Chronology;)V"
    ],
    "declared": 73,
-   "instructions": 15
+   "instructions": 15,
+   "sha256": "b103dce622c6351acca1dde358e535ce40ef3b04699c9ab10058b2780874d9af",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.ReadableDateTime",
+    "org.joda.time.base.BaseDateTime"
+   ]
   },
   "org.joda.time.DateTimeField": {
    "super": "java.lang.Object",
@@ -52,7 +66,12 @@
     "<init>()V"
    ],
    "declared": 51,
-   "instructions": 3
+   "instructions": 3,
+   "sha256": "b914908ee2bbab7fb17e8cbfd686fbaa89eac6668e8084517df0fc9ab43b6e29",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": []
   },
   "org.joda.time.DateTimeFieldType": {
    "super": "java.lang.Object",
@@ -116,7 +135,15 @@
     "yearOfEra()Lorg/joda/time/DateTimeFieldType;"
    ],
    "declared": 102,
-   "instructions": 243
+   "instructions": 243,
+   "sha256": "a269196a2111067511c086eed33b87aeb80568d9b23b8c0150403d6c9134f28e",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType$StandardDateTimeFieldType",
+    "org.joda.time.DurationFieldType"
+   ]
   },
   "org.joda.time.DateTimeFieldType$StandardDateTimeFieldType": {
    "super": "org.joda.time.DateTimeFieldType",
@@ -134,7 +161,16 @@
     "iUnitType:Lorg/joda/time/DurationFieldType;"
    ],
    "declared": 9,
-   "instructions": 98
+   "instructions": 98,
+   "sha256": "7e7832991311d6fca432d699409e2f73463e4ae62645f0d3213be122ccca617d",
+   "jdkRefs": [
+    "java/lang/InternalError.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DateTimeUtils"
+   ]
   },
   "org.joda.time.DateTimeUtils": {
    "super": "java.lang.Object",
@@ -152,7 +188,15 @@
     "getInstantMillis(Lorg/joda/time/ReadableInstant;)J"
    ],
    "declared": 19,
-   "instructions": 36
+   "instructions": 36,
+   "sha256": "8c7a50c0dc9e9f681acc59e996249c42dbeee3c847511059ceef4db78f2b5237",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeUtils$MillisProvider",
+    "org.joda.time.DateTimeUtils$SystemMillisProvider",
+    "org.joda.time.ReadableInstant",
+    "org.joda.time.chrono.ISOChronology"
+   ]
   },
   "org.joda.time.DateTimeUtils$MillisProvider": {
    "super": "java.lang.Object",
@@ -164,7 +208,12 @@
     "<init>()V"
    ],
    "declared": 2,
-   "instructions": 3
+   "instructions": 3,
+   "sha256": "2acd11a57e55031b89d94446c0e516d912eb740a90225086d41c5e63553decd2",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": []
   },
   "org.joda.time.DateTimeUtils$SystemMillisProvider": {
    "super": "org.joda.time.DateTimeUtils$MillisProvider",
@@ -177,7 +226,14 @@
     "getMillis()J"
    ],
    "declared": 2,
-   "instructions": 5
+   "instructions": 5,
+   "sha256": "ba20c5ee314e1c9d493f5402729ed2e3b0ce433504af0c0ea3b57e7522a20ea8",
+   "jdkRefs": [
+    "java/lang/System.currentTimeMillis:()J"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeUtils$MillisProvider"
+   ]
   },
   "org.joda.time.DateTimeZone": {
    "super": "java.lang.Object",
@@ -218,7 +274,49 @@
     "toString()Ljava/lang/String;"
    ],
    "declared": 52,
-   "instructions": 673
+   "instructions": 673,
+   "sha256": "2f30a61b803a1cc99b4736db2bc86348f3b99b11dac44403f3fd941f33e9e385",
+   "jdkRefs": [
+    "java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;",
+    "java/lang/Class.newInstance:()Ljava/lang/Object;",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.equals:(Ljava/lang/Object;)Z",
+    "java/lang/String.hashCode:()I",
+    "java/lang/String.startsWith:(Ljava/lang/String;)Z",
+    "java/lang/String.substring:(I)Ljava/lang/String;",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/lang/System.getProperty:(Ljava/lang/String;)Ljava/lang/String;",
+    "java/lang/Thread.currentThread:()Ljava/lang/Thread;",
+    "java/lang/Thread.getThreadGroup:()Ljava/lang/ThreadGroup;",
+    "java/lang/ThreadGroup.uncaughtException:(Ljava/lang/Thread;Ljava/lang/Throwable;)V",
+    "java/lang/ref/Reference.get:()Ljava/lang/Object;",
+    "java/lang/ref/SoftReference.<init>:(Ljava/lang/Object;)V",
+    "java/util/HashMap.<init>:()V",
+    "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/Set.contains:(Ljava/lang/Object;)Z",
+    "java/util/Set.size:()I",
+    "java/util/TimeZone.getDefault:()Ljava/util/TimeZone;",
+    "java/util/TimeZone.getDisplayName:()Ljava/lang/String;",
+    "java/util/TimeZone.getID:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone$1",
+    "org.joda.time.chrono.ISOChronology",
+    "org.joda.time.format.DateTimeFormatter",
+    "org.joda.time.format.DateTimeFormatterBuilder",
+    "org.joda.time.format.FormatUtils",
+    "org.joda.time.tz.DefaultNameProvider",
+    "org.joda.time.tz.FixedDateTimeZone",
+    "org.joda.time.tz.NameProvider",
+    "org.joda.time.tz.Provider",
+    "org.joda.time.tz.UTCProvider",
+    "org.joda.time.tz.ZoneInfoProvider"
+   ]
   },
   "org.joda.time.DateTimeZone$1": {
    "super": "org.joda.time.chrono.BaseChronology",
@@ -234,7 +332,15 @@
     "withZone(Lorg/joda/time/DateTimeZone;)Lorg/joda/time/Chronology;"
    ],
    "declared": 5,
-   "instructions": 13
+   "instructions": 13,
+   "sha256": "b68190003a8edf8c57e09d446950bdf34d868dadafea070682fb5951fc4492ee",
+   "jdkRefs": [
+    "java/lang/Class.getName:()Ljava/lang/String;",
+    "java/lang/Object.getClass:()Ljava/lang/Class;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.chrono.BaseChronology"
+   ]
   },
   "org.joda.time.DurationField": {
    "super": "java.lang.Object",
@@ -248,7 +354,12 @@
     "<init>()V"
    ],
    "declared": 22,
-   "instructions": 3
+   "instructions": 3,
+   "sha256": "abc69ab16664ab7f4e0cc9f5c0ae287587f708faa56b37c2364aade0d87d4f29",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": []
   },
   "org.joda.time.DurationFieldType": {
    "super": "java.lang.Object",
@@ -290,7 +401,14 @@
     "years()Lorg/joda/time/DurationFieldType;"
    ],
    "declared": 44,
-   "instructions": 109
+   "instructions": 109,
+   "sha256": "bfd91869345bb48698d963a24121d868a845b1e292cb94f15958bfd3ba04d92d",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationFieldType$StandardDurationFieldType"
+   ]
   },
   "org.joda.time.DurationFieldType$StandardDurationFieldType": {
    "super": "org.joda.time.DurationFieldType",
@@ -303,7 +421,12 @@
     "iOrdinal:B"
    ],
    "declared": 5,
-   "instructions": 7
+   "instructions": 7,
+   "sha256": "511067910c111774d054ffa655b1018a768aad14182981c790ddfb5acc03e742",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DurationFieldType"
+   ]
   },
   "org.joda.time.IllegalFieldValueException": {
    "super": "java.lang.IllegalArgumentException",
@@ -325,7 +448,19 @@
     "iUpperBound:Ljava/lang/Number;"
    ],
    "declared": 24,
-   "instructions": 152
+   "instructions": 152,
+   "sha256": "aea69c01d9ecaef7aaffc56b138a9a84219ee14bbd5050830dc89da1fa0a6203",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType"
+   ]
   },
   "org.joda.time.ReadableDateTime": {
    "super": "java.lang.Object",
@@ -337,7 +472,12 @@
    "initialized": false,
    "members": [],
    "declared": 22,
-   "instructions": 0
+   "instructions": 0,
+   "sha256": "f8edf206a45b66aa4a4b214696c6227c74eaed04fa6c3bbc62ae00f047e5d59d",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.ReadableInstant"
+   ]
   },
   "org.joda.time.ReadableInstant": {
    "super": "java.lang.Object",
@@ -349,7 +489,10 @@
    "initialized": false,
    "members": [],
    "declared": 13,
-   "instructions": 0
+   "instructions": 0,
+   "sha256": "73bea2726111b1997048c68615e582cdeebc13a802843d8141319812fe479308",
+   "jdkRefs": [],
+   "jodaDeps": []
   },
   "org.joda.time.base.AbstractDateTime": {
    "super": "org.joda.time.base.AbstractInstant",
@@ -369,7 +512,15 @@
     "getYear()I"
    ],
    "declared": 24,
-   "instructions": 45
+   "instructions": 45,
+   "sha256": "ba5d19416512910fba2f33458b19590a7ec3db9b50ee710e6fa81b959f6231f2",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.ReadableDateTime",
+    "org.joda.time.base.AbstractInstant"
+   ]
   },
   "org.joda.time.base.AbstractInstant": {
    "super": "java.lang.Object",
@@ -387,7 +538,18 @@
     "toString()Ljava/lang/String;"
    ],
    "declared": 31,
-   "instructions": 85
+   "instructions": 85,
+   "sha256": "d5e78ccafd15e487c864cbfb2b2f00a748e05959ea1568697f86ebc16b7713f5",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V",
+    "java/lang/Object.equals:(Ljava/lang/Object;)Z",
+    "java/lang/Object.hashCode:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.ReadableInstant",
+    "org.joda.time.format.DateTimeFormatter",
+    "org.joda.time.format.ISODateTimeFormat"
+   ]
   },
   "org.joda.time.base.BaseDateTime": {
    "super": "org.joda.time.base.AbstractDateTime",
@@ -410,7 +572,16 @@
     "iMillis:J"
    ],
    "declared": 20,
-   "instructions": 63
+   "instructions": 63,
+   "sha256": "2bf2c8f3f1b689d3874342a4d43689e03d3643389204ac5f053d580ee2b8b063",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeUtils",
+    "org.joda.time.ReadableDateTime",
+    "org.joda.time.base.AbstractDateTime",
+    "org.joda.time.chrono.ISOChronology"
+   ]
   },
   "org.joda.time.chrono.AssembledChronology": {
    "super": "org.joda.time.chrono.BaseChronology",
@@ -500,7 +671,14 @@
     "years()Lorg/joda/time/DurationField;"
    ],
    "declared": 84,
-   "instructions": 632
+   "instructions": 632,
+   "sha256": "0d80791cce38d8a40cf559a37515ef556e037f038ca893508458130d180fb8e5",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.chrono.AssembledChronology$Fields",
+    "org.joda.time.chrono.BaseChronology"
+   ]
   },
   "org.joda.time.chrono.AssembledChronology$Fields": {
    "super": "java.lang.Object",
@@ -550,7 +728,16 @@
     "years:Lorg/joda/time/DurationField;"
    ],
    "declared": 39,
-   "instructions": 333
+   "instructions": 333,
+   "sha256": "a5bcc03612106c57397ac8023d31351ed7d1277b23cbe24900199638a9d50bb2",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DurationField"
+   ]
   },
   "org.joda.time.chrono.BaseChronology": {
    "super": "org.joda.time.Chronology",
@@ -600,7 +787,17 @@
     "years()Lorg/joda/time/DurationField;"
    ],
    "declared": 51,
-   "instructions": 196
+   "instructions": 196,
+   "sha256": "4ecc4ad653d08d8bdd5d18917ca6bcd0889de7956aaedb46b938960246933157",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DurationFieldType",
+    "org.joda.time.field.UnsupportedDateTimeField",
+    "org.joda.time.field.UnsupportedDurationField"
+   ]
   },
   "org.joda.time.chrono.BaseGJChronology": {
    "super": "org.joda.time.chrono.AssembledChronology",
@@ -662,7 +859,54 @@
     "toString()Ljava/lang/String;"
    ],
    "declared": 68,
-   "instructions": 948
+   "instructions": 948,
+   "sha256": "6b8e773be83511f1502bea560300856369fc2317221094a2c31616bc154953ba",
+   "jdkRefs": [
+    "java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Class.getName:()Ljava/lang/String;",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Integer.getInteger:(Ljava/lang/String;)Ljava/lang/Integer;",
+    "java/lang/Integer.intValue:()I",
+    "java/lang/Object.getClass:()Ljava/lang/Class;",
+    "java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;",
+    "java/lang/String.lastIndexOf:(I)I",
+    "java/lang/String.substring:(I)Ljava/lang/String;",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.<init>:(I)V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(J)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.DurationFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.AssembledChronology$Fields",
+    "org.joda.time.chrono.BaseGJChronology$HalfdayField",
+    "org.joda.time.chrono.BaseGJChronology$YearInfo",
+    "org.joda.time.chrono.BasicDayOfMonthDateTimeField",
+    "org.joda.time.chrono.BasicDayOfYearDateTimeField",
+    "org.joda.time.chrono.BasicWeekOfWeekyearDateTimeField",
+    "org.joda.time.chrono.BasicWeekyearDateTimeField",
+    "org.joda.time.chrono.BasicYearDateTimeField",
+    "org.joda.time.chrono.GJDayOfWeekDateTimeField",
+    "org.joda.time.chrono.GJEraDateTimeField",
+    "org.joda.time.chrono.GJMonthOfYearDateTimeField",
+    "org.joda.time.chrono.GJYearOfEraDateTimeField",
+    "org.joda.time.field.DividedDateTimeField",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.MillisDurationField",
+    "org.joda.time.field.OffsetDateTimeField",
+    "org.joda.time.field.PreciseDateTimeField",
+    "org.joda.time.field.PreciseDurationField",
+    "org.joda.time.field.RemainderDateTimeField",
+    "org.joda.time.field.ZeroIsMaxDateTimeField"
+   ]
   },
   "org.joda.time.chrono.BaseGJChronology$HalfdayField": {
    "super": "org.joda.time.field.PreciseDateTimeField",
@@ -675,7 +919,15 @@
     "set(JLjava/lang/String;Ljava/util/Locale;)J"
    ],
    "declared": 5,
-   "instructions": 14
+   "instructions": 14,
+   "sha256": "89b2ff3f1bcbe450823df8a895b82f93ed9077fb4bb6150fb2e0e675a5f2b429",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.chrono.GJLocaleSymbols",
+    "org.joda.time.field.PreciseDateTimeField"
+   ]
   },
   "org.joda.time.chrono.BaseGJChronology$YearInfo": {
    "super": "java.lang.Object",
@@ -689,7 +941,12 @@
     "iYear:I"
    ],
    "declared": 3,
-   "instructions": 9
+   "instructions": 9,
+   "sha256": "0a852a4c228fa2850cec693f27f10dee84b8467127c4b39e5038f7f181ee50a1",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": []
   },
   "org.joda.time.chrono.BasicDayOfMonthDateTimeField": {
    "super": "org.joda.time.field.PreciseDurationDateTimeField",
@@ -708,7 +965,15 @@
     "iChronology:Lorg/joda/time/chrono/BaseGJChronology;"
    ],
    "declared": 12,
-   "instructions": 34
+   "instructions": 34,
+   "sha256": "1b6ab2691e3cc68e9be762e77cd06a43a58ef25bfb3499828ec0e55eac286031",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.PreciseDurationDateTimeField"
+   ]
   },
   "org.joda.time.chrono.BasicDayOfYearDateTimeField": {
    "super": "org.joda.time.field.PreciseDurationDateTimeField",
@@ -727,7 +992,15 @@
     "iChronology:Lorg/joda/time/chrono/BaseGJChronology;"
    ],
    "declared": 12,
-   "instructions": 40
+   "instructions": 40,
+   "sha256": "934f2d7fa4943f3ef3994f98831fd30e0b6de0e422781667c676229f50763a15",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.PreciseDurationDateTimeField"
+   ]
   },
   "org.joda.time.chrono.BasicWeekOfWeekyearDateTimeField": {
    "super": "org.joda.time.field.PreciseDurationDateTimeField",
@@ -748,7 +1021,15 @@
     "roundFloor(J)J"
    ],
    "declared": 15,
-   "instructions": 54
+   "instructions": 54,
+   "sha256": "80a9bbab95833e03391da5dfbc04baf4449cb7a860736da1326ab63ab3824cac",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.PreciseDurationDateTimeField"
+   ]
   },
   "org.joda.time.chrono.BasicWeekyearDateTimeField": {
    "super": "org.joda.time.field.ImpreciseDateTimeField",
@@ -772,7 +1053,19 @@
     "set(JI)J"
    ],
    "declared": 20,
-   "instructions": 192
+   "instructions": 192,
+   "sha256": "c8baabb38c694219f7021b83e16d13029d5248be0dba25b92b1264d8f6faab84",
+   "jdkRefs": [
+    "java/lang/Math.abs:(I)I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.ImpreciseDateTimeField"
+   ]
   },
   "org.joda.time.chrono.BasicYearDateTimeField": {
    "super": "org.joda.time.field.ImpreciseDateTimeField",
@@ -796,7 +1089,16 @@
     "set(JI)J"
    ],
    "declared": 20,
-   "instructions": 86
+   "instructions": 86,
+   "sha256": "8bdd13683df69cd83e562eecd3822cd58df10f39e69ffcd2f34b35d19504a2b8",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.ImpreciseDateTimeField"
+   ]
   },
   "org.joda.time.chrono.CommonGJChronology": {
    "super": "org.joda.time.chrono.BaseGJChronology",
@@ -819,7 +1121,14 @@
     "setYear(JI)J"
    ],
    "declared": 16,
-   "instructions": 394
+   "instructions": 394,
+   "sha256": "8b626663d9b589f3cfd158111c93bbfa8f1d63340a233f194025c52db2434d18",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.chrono.GJDayOfWeekDateTimeField": {
    "super": "org.joda.time.field.PreciseDurationDateTimeField",
@@ -837,7 +1146,16 @@
     "iChronology:Lorg/joda/time/chrono/BaseGJChronology;"
    ],
    "declared": 13,
-   "instructions": 26
+   "instructions": 26,
+   "sha256": "0d43883fa13452f5a4ed9d758778e21557a894a3b17f01634d14331c789b1acb",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.chrono.GJLocaleSymbols",
+    "org.joda.time.field.PreciseDurationDateTimeField"
+   ]
   },
   "org.joda.time.chrono.GJEraDateTimeField": {
    "super": "org.joda.time.field.BaseDateTimeField",
@@ -858,7 +1176,18 @@
     "set(JLjava/lang/String;Ljava/util/Locale;)J"
    ],
    "declared": 19,
-   "instructions": 72
+   "instructions": 72,
+   "sha256": "f0f3bf34ac9cb1a74f064d69b133fbfc40a68a52c6a1c5d52dde682877d1e0d0",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DurationFieldType",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.chrono.GJLocaleSymbols",
+    "org.joda.time.field.BaseDateTimeField",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.UnsupportedDurationField"
+   ]
   },
   "org.joda.time.chrono.GJLocaleSymbols": {
    "super": "java.lang.Object",
@@ -899,7 +1228,41 @@
     "realignMonths([Ljava/lang/String;)[Ljava/lang/String;"
    ],
    "declared": 43,
-   "instructions": 418
+   "instructions": 418,
+   "sha256": "10b1b8a8ed1e3caf105c56018abc3a296adc2bfb3f352530423f62a7f1e5d02a",
+   "jdkRefs": [
+    "java/lang/Integer.<init>:(I)V",
+    "java/lang/Integer.intValue:()I",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.CASE_INSENSITIVE_ORDER:Ljava/util/Comparator;",
+    "java/lang/String.equals:(Ljava/lang/Object;)Z",
+    "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+    "java/lang/String.intern:()Ljava/lang/String;",
+    "java/lang/String.length:()I",
+    "java/lang/String.valueOf:(I)Ljava/lang/String;",
+    "java/lang/System.identityHashCode:(Ljava/lang/Object;)I",
+    "java/lang/ref/Reference.get:()Ljava/lang/Object;",
+    "java/lang/ref/WeakReference.<init>:(Ljava/lang/Object;)V",
+    "java/text/DateFormatSymbols.<init>:(Ljava/util/Locale;)V",
+    "java/text/DateFormatSymbols.getAmPmStrings:()[Ljava/lang/String;",
+    "java/text/DateFormatSymbols.getEras:()[Ljava/lang/String;",
+    "java/text/DateFormatSymbols.getMonths:()[Ljava/lang/String;",
+    "java/text/DateFormatSymbols.getShortMonths:()[Ljava/lang/String;",
+    "java/text/DateFormatSymbols.getShortWeekdays:()[Ljava/lang/String;",
+    "java/text/DateFormatSymbols.getWeekdays:()[Ljava/lang/String;",
+    "java/util/Locale.getDefault:()Ljava/util/Locale;",
+    "java/util/Locale.getLanguage:()Ljava/lang/String;",
+    "java/util/TreeMap.<init>:(Ljava/util/Comparator;)V",
+    "java/util/TreeMap.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/TreeMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/WeakHashMap.<init>:()V",
+    "java/util/WeakHashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/WeakHashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.IllegalFieldValueException"
+   ]
   },
   "org.joda.time.chrono.GJMonthOfYearDateTimeField": {
    "super": "org.joda.time.field.ImpreciseDateTimeField",
@@ -924,7 +1287,25 @@
     "set(JI)J"
    ],
    "declared": 26,
-   "instructions": 373
+   "instructions": 373,
+   "sha256": "fe6a1bd9f02d620d8f81541467da6b0aedf899ed6718afa6a988722bbdc88fe7",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Math.abs:(I)I",
+    "java/lang/Math.abs:(J)J",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(J)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.chrono.GJLocaleSymbols",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.ImpreciseDateTimeField"
+   ]
   },
   "org.joda.time.chrono.GJYearOfEraDateTimeField": {
    "super": "org.joda.time.field.DecoratedDateTimeField",
@@ -944,7 +1325,16 @@
     "set(JI)J"
    ],
    "declared": 17,
-   "instructions": 63
+   "instructions": 63,
+   "sha256": "24c3aafb4f58f7fccb28ae2b4ae4541ecf9fff198dccc68d4597ad1e7d865153",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.field.DecoratedDateTimeField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.chrono.GregorianChronology": {
    "super": "org.joda.time.chrono.CommonGJChronology",
@@ -972,7 +1362,26 @@
     "withZone(Lorg/joda/time/DateTimeZone;)Lorg/joda/time/Chronology;"
    ],
    "declared": 25,
-   "instructions": 241
+   "instructions": 241,
+   "sha256": "0cac79054d938168b9412b0fa3981e83f5e3cc4a699ca385458681df152cb418",
+   "jdkRefs": [
+    "java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/util/HashMap.<init>:()V",
+    "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.BaseGJChronology",
+    "org.joda.time.chrono.CommonGJChronology",
+    "org.joda.time.chrono.ZonedChronology"
+   ]
   },
   "org.joda.time.chrono.ISOChronology": {
    "super": "org.joda.time.chrono.AssembledChronology",
@@ -995,7 +1404,31 @@
     "withZone(Lorg/joda/time/DateTimeZone;)Lorg/joda/time/Chronology;"
    ],
    "declared": 15,
-   "instructions": 161
+   "instructions": 161,
+   "sha256": "ae864fcdc2f971f38a1abd9c747872555bdd158967b53999ff4313c721576e64",
+   "jdkRefs": [
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/lang/System.identityHashCode:(Ljava/lang/Object;)I",
+    "java/util/HashMap.<init>:()V",
+    "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.AssembledChronology$Fields",
+    "org.joda.time.chrono.GregorianChronology",
+    "org.joda.time.chrono.ISOYearOfEraDateTimeField",
+    "org.joda.time.chrono.ZonedChronology",
+    "org.joda.time.field.DividedDateTimeField",
+    "org.joda.time.field.RemainderDateTimeField"
+   ]
   },
   "org.joda.time.chrono.ISOYearOfEraDateTimeField": {
    "super": "org.joda.time.field.DecoratedDateTimeField",
@@ -1016,7 +1449,17 @@
     "set(JI)J"
    ],
    "declared": 18,
-   "instructions": 64
+   "instructions": 64,
+   "sha256": "4af4ff71dc2ca1bd10892dab96e6d0132d5ed97876828c36500d276e8bde1079",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.GregorianChronology",
+    "org.joda.time.field.DecoratedDateTimeField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.chrono.ZonedChronology": {
    "super": "org.joda.time.chrono.AssembledChronology",
@@ -1039,7 +1482,30 @@
     "withZone(Lorg/joda/time/DateTimeZone;)Lorg/joda/time/Chronology;"
    ],
    "declared": 15,
-   "instructions": 456
+   "instructions": 456,
+   "sha256": "3dffb5c1bfde5c017820fecd1132eed76d3442ca5a85f2f5363fa6b8bd99ca0f",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/util/HashMap.<init>:()V",
+    "java/util/HashMap.containsKey:(Ljava/lang/Object;)Z",
+    "java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.DurationField",
+    "org.joda.time.chrono.AssembledChronology",
+    "org.joda.time.chrono.AssembledChronology$Fields",
+    "org.joda.time.chrono.ZonedChronology$ZonedDateTimeField",
+    "org.joda.time.chrono.ZonedChronology$ZonedDurationField"
+   ]
   },
   "org.joda.time.chrono.ZonedChronology$ZonedDateTimeField": {
    "super": "org.joda.time.field.BaseDateTimeField",
@@ -1070,7 +1536,19 @@
     "set(JLjava/lang/String;Ljava/util/Locale;)J"
    ],
    "declared": 33,
-   "instructions": 216
+   "instructions": 216,
+   "sha256": "fb2738f63daa7f213cfc6096edd534f3a78d62fc17e73ee914084d0e1d9e726f",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:()V",
+    "java/lang/Integer.<init>:(I)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.IllegalFieldValueException",
+    "org.joda.time.chrono.ZonedChronology",
+    "org.joda.time.field.BaseDateTimeField"
+   ]
   },
   "org.joda.time.chrono.ZonedChronology$ZonedDurationField": {
    "super": "org.joda.time.field.BaseDurationField",
@@ -1089,7 +1567,17 @@
     "isPrecise()Z"
    ],
    "declared": 15,
-   "instructions": 93
+   "instructions": 93,
+   "sha256": "865710a7d55b5c3e59e176c922be6059ffcc9617f9869279461a5da6da6891b5",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.DurationField",
+    "org.joda.time.chrono.ZonedChronology",
+    "org.joda.time.field.BaseDurationField"
+   ]
   },
   "org.joda.time.field.BaseDateTimeField": {
    "super": "org.joda.time.DateTimeField",
@@ -1113,7 +1601,22 @@
     "toString()Ljava/lang/String;"
    ],
    "declared": 52,
-   "instructions": 74
+   "instructions": 74,
+   "sha256": "c1e6ade32f5835327a0ca87087d513406ca456b308f85e90bb304c71d49334ce",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DurationField",
+    "org.joda.time.IllegalFieldValueException"
+   ]
   },
   "org.joda.time.field.BaseDurationField": {
    "super": "org.joda.time.DurationField",
@@ -1133,7 +1636,19 @@
     "toString()Ljava/lang/String;"
    ],
    "declared": 14,
-   "instructions": 57
+   "instructions": 57,
+   "sha256": "3588fa5bbab615cc0da3bfd020c0908cea22ff1f91ebcf583a4c487eab674e77",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.DurationFieldType"
+   ]
   },
   "org.joda.time.field.DecoratedDateTimeField": {
    "super": "org.joda.time.field.BaseDateTimeField",
@@ -1151,7 +1666,15 @@
     "set(JI)J"
    ],
    "declared": 12,
-   "instructions": 44
+   "instructions": 44,
+   "sha256": "179467ce14cddad605ce33e8a451e166951bc4e264b1525990273d8985ebe414",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.field.BaseDateTimeField"
+   ]
   },
   "org.joda.time.field.DecoratedDurationField": {
    "super": "org.joda.time.field.BaseDurationField",
@@ -1166,7 +1689,15 @@
     "isPrecise()Z"
    ],
    "declared": 12,
-   "instructions": 29
+   "instructions": 29,
+   "sha256": "065c71a8d71e48860eb5bc6421e6e81ceff3a4a941581ad38439c84b8afe9c28",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.field.BaseDurationField"
+   ]
   },
   "org.joda.time.field.DividedDateTimeField": {
    "super": "org.joda.time.field.DecoratedDateTimeField",
@@ -1191,7 +1722,18 @@
     "set(JI)J"
    ],
    "declared": 21,
-   "instructions": 182
+   "instructions": 182,
+   "sha256": "fa5b4b5a8b7ab22c09983b9f8b9df0f5ac101ab24e5386a38cd9e7923cd16753",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.field.DecoratedDateTimeField",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.ScaledDurationField"
+   ]
   },
   "org.joda.time.field.FieldUtils": {
    "super": "java.lang.Object",
@@ -1208,7 +1750,21 @@
     "verifyValueBounds(Lorg/joda/time/DateTimeFieldType;III)V"
    ],
    "declared": 13,
-   "instructions": 205
+   "instructions": 205,
+   "sha256": "ebdd5f238dddc5360964b0653774b1b7f39d9fd16cb0bb2c1a6e12635d4f2224",
+   "jdkRefs": [
+    "java/lang/ArithmeticException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Integer.<init>:(I)V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(I)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(J)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.IllegalFieldValueException"
+   ]
   },
   "org.joda.time.field.ImpreciseDateTimeField": {
    "super": "org.joda.time.field.BaseDateTimeField",
@@ -1223,7 +1779,14 @@
     "iUnitMillis:J"
    ],
    "declared": 14,
-   "instructions": 18
+   "instructions": 18,
+   "sha256": "8002ffcd4bb3083b9f3bec77cb3941982febe9b300941dc814f5a458728cbc2f",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.field.BaseDateTimeField",
+    "org.joda.time.field.ImpreciseDateTimeField$LinkedDurationField"
+   ]
   },
   "org.joda.time.field.ImpreciseDateTimeField$LinkedDurationField": {
    "super": "org.joda.time.field.BaseDurationField",
@@ -1240,7 +1803,13 @@
     "this$0:Lorg/joda/time/field/ImpreciseDateTimeField;"
    ],
    "declared": 13,
-   "instructions": 25
+   "instructions": 25,
+   "sha256": "585163188e89fe1dc031866d5133d43f3617374d02fdb975e026cc6c2ed1d9d7",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.field.BaseDurationField",
+    "org.joda.time.field.ImpreciseDateTimeField"
+   ]
   },
   "org.joda.time.field.MillisDurationField": {
    "super": "org.joda.time.DurationField",
@@ -1264,7 +1833,14 @@
     "toString()Ljava/lang/String;"
    ],
    "declared": 24,
-   "instructions": 50
+   "instructions": 50,
+   "sha256": "1da189b4706172fc9a13ed5bd59b2dc5d2c058e5300b7fdb673920d06fab4a0c",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.DurationFieldType",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.field.OffsetDateTimeField": {
    "super": "org.joda.time.field.DecoratedDateTimeField",
@@ -1290,7 +1866,17 @@
     "set(JI)J"
    ],
    "declared": 24,
-   "instructions": 131
+   "instructions": 131,
+   "sha256": "5789146e12d1c1b9eb0e8f1b8d5822f7760983a511c67489dc5c5d0a2f269989",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.field.BaseDateTimeField",
+    "org.joda.time.field.DecoratedDateTimeField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.field.PreciseDateTimeField": {
    "super": "org.joda.time.field.PreciseDurationDateTimeField",
@@ -1308,7 +1894,16 @@
     "set(JI)J"
    ],
    "declared": 10,
-   "instructions": 93
+   "instructions": 93,
+   "sha256": "cd2a46f84b6ea413df68c2e899a2832649f774783ac7c6df0922ab1b152751b0",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.PreciseDurationDateTimeField"
+   ]
   },
   "org.joda.time.field.PreciseDurationDateTimeField": {
    "super": "org.joda.time.field.BaseDateTimeField",
@@ -1329,7 +1924,16 @@
     "set(JI)J"
    ],
    "declared": 13,
-   "instructions": 108
+   "instructions": 108,
+   "sha256": "7f5959012ae26df6058f19d047936e60d6c07d0e1c2d6aecc888312c8b0d7b04",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.field.BaseDateTimeField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.field.PreciseDurationField": {
    "super": "org.joda.time.field.BaseDurationField",
@@ -1348,7 +1952,15 @@
     "isPrecise()Z"
    ],
    "declared": 13,
-   "instructions": 77
+   "instructions": 77,
+   "sha256": "bacae55c18232768822a095453afc274b37f698ff35df3004ecffd368cc70025",
+   "jdkRefs": [
+    "java/lang/Object.hashCode:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.field.BaseDurationField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.field.RemainderDateTimeField": {
    "super": "org.joda.time.field.DecoratedDateTimeField",
@@ -1372,7 +1984,20 @@
     "set(JI)J"
    ],
    "declared": 20,
-   "instructions": 140
+   "instructions": 140,
+   "sha256": "acf319463cf63028f3cb9e5e9c0c3d6c967e9ef54722e0a97f64bcd5f75ced47",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.field.BaseDateTimeField",
+    "org.joda.time.field.DecoratedDateTimeField",
+    "org.joda.time.field.DividedDateTimeField",
+    "org.joda.time.field.FieldUtils",
+    "org.joda.time.field.ScaledDurationField"
+   ]
   },
   "org.joda.time.field.ScaledDurationField": {
    "super": "org.joda.time.field.DecoratedDurationField",
@@ -1390,7 +2015,19 @@
     "iScalar:I"
    ],
    "declared": 19,
-   "instructions": 109
+   "instructions": 109,
+   "sha256": "77f4fa94358f4f4ef18e815cc61f7a297764f18761112b9a146a939bd289ae07",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.equals:(Ljava/lang/Object;)Z",
+    "java/lang/Object.hashCode:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.field.BaseDurationField",
+    "org.joda.time.field.DecoratedDurationField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.field.UnsupportedDateTimeField": {
    "super": "org.joda.time.DateTimeField",
@@ -1425,7 +2062,23 @@
     "unsupported()Ljava/lang/UnsupportedOperationException;"
    ],
    "declared": 58,
-   "instructions": 115
+   "instructions": 115,
+   "sha256": "4dc9e871728ad6f16402f4db71c590c6bfb0631f55f561c0761fd44c56c1fe2f",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:()V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/lang/UnsupportedOperationException.<init>:(Ljava/lang/String;)V",
+    "java/util/HashMap.<init>:(I)V",
+    "java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DurationField"
+   ]
   },
   "org.joda.time.field.UnsupportedDurationField": {
    "super": "org.joda.time.DurationField",
@@ -1454,7 +2107,25 @@
     "unsupported()Ljava/lang/UnsupportedOperationException;"
    ],
    "declared": 28,
-   "instructions": 114
+   "instructions": 114,
+   "sha256": "253c430e13fcf33aab538c3716da60b1fbc68fb4edfa76d13d7534613537694d",
+   "jdkRefs": [
+    "java/lang/String.equals:(Ljava/lang/Object;)Z",
+    "java/lang/String.hashCode:()I",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/Object;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/lang/UnsupportedOperationException.<init>:(Ljava/lang/String;)V",
+    "java/util/HashMap.<init>:(I)V",
+    "java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DurationField",
+    "org.joda.time.DurationFieldType"
+   ]
   },
   "org.joda.time.field.ZeroIsMaxDateTimeField": {
    "super": "org.joda.time.field.DecoratedDateTimeField",
@@ -1476,7 +2147,16 @@
     "set(JI)J"
    ],
    "declared": 27,
-   "instructions": 84
+   "instructions": 84,
+   "sha256": "4049f9677e91b21b667b3d3ce69b720c592a232d86817254bfa75944e159cdc1",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.field.DecoratedDateTimeField",
+    "org.joda.time.field.FieldUtils"
+   ]
   },
   "org.joda.time.format.DateTimeFormatter": {
    "super": "java.lang.Object",
@@ -1507,7 +2187,26 @@
     "withChronology(Lorg/joda/time/Chronology;)Lorg/joda/time/format/DateTimeFormatter;"
    ],
    "declared": 42,
-   "instructions": 281
+   "instructions": 281,
+   "sha256": "f0be1d725fbdf43e8855c51b12df62a47f146bd5faa11373bfcc46fc85d4c7ec",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.length:()I",
+    "java/lang/StringBuffer.<init>:(I)V",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/lang/UnsupportedOperationException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTime",
+    "org.joda.time.DateTimeUtils",
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimeParserBucket",
+    "org.joda.time.format.DateTimePrinter",
+    "org.joda.time.format.FormatUtils"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder": {
    "super": "java.lang.Object",
@@ -1556,7 +2255,36 @@
     "toParser()Lorg/joda/time/format/DateTimeParser;"
    ],
    "declared": 72,
-   "instructions": 558
+   "instructions": 558,
+   "sha256": "37b045a311566278fc1306d9264ee555a718ed30709849bfe244e243085c11f4",
+   "jdkRefs": [
+    "java/io/Writer.write:(I)V",
+    "java/lang/IllegalArgumentException.<init>:()V",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.charAt:(I)C",
+    "java/lang/String.length:()I",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/UnsupportedOperationException.<init>:(Ljava/lang/String;)V",
+    "java/util/ArrayList.<init>:()V",
+    "java/util/ArrayList.add:(Ljava/lang/Object;)Z",
+    "java/util/ArrayList.get:(I)Ljava/lang/Object;",
+    "java/util/ArrayList.size:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.format.DateTimeFormatter",
+    "org.joda.time.format.DateTimeFormatterBuilder$CharacterLiteral",
+    "org.joda.time.format.DateTimeFormatterBuilder$Composite",
+    "org.joda.time.format.DateTimeFormatterBuilder$Fraction",
+    "org.joda.time.format.DateTimeFormatterBuilder$MatchingParser",
+    "org.joda.time.format.DateTimeFormatterBuilder$PaddedNumber",
+    "org.joda.time.format.DateTimeFormatterBuilder$StringLiteral",
+    "org.joda.time.format.DateTimeFormatterBuilder$TimeZoneOffset",
+    "org.joda.time.format.DateTimeFormatterBuilder$UnpaddedNumber",
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimePrinter"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$CharacterLiteral": {
    "super": "java.lang.Object",
@@ -1576,7 +2304,20 @@
     "printTo(Ljava/lang/StringBuffer;JLorg/joda/time/Chronology;ILorg/joda/time/DateTimeZone;Ljava/util/Locale;)V"
    ],
    "declared": 9,
-   "instructions": 60
+   "instructions": 60,
+   "sha256": "f5ae600b40b03eb6a1bac39b19f1acdc34367406eb4dfa0d538c5ce58ec31498",
+   "jdkRefs": [
+    "java/lang/Character.toLowerCase:(C)C",
+    "java/lang/Character.toUpperCase:(C)C",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.charAt:(I)C",
+    "java/lang/String.length:()I",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimePrinter"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$Composite": {
    "super": "java.lang.Object",
@@ -1603,7 +2344,20 @@
     "printTo(Ljava/lang/StringBuffer;JLorg/joda/time/Chronology;ILorg/joda/time/DateTimeZone;Ljava/util/Locale;)V"
    ],
    "declared": 16,
-   "instructions": 257
+   "instructions": 257,
+   "sha256": "edda8e3ce46caa2c679d9ba13e7c392f305abd790c426fbf62db94459a9a9166",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V",
+    "java/lang/UnsupportedOperationException.<init>:()V",
+    "java/util/ArrayList.<init>:()V",
+    "java/util/List.add:(Ljava/lang/Object;)Z",
+    "java/util/List.get:(I)Ljava/lang/Object;",
+    "java/util/List.size:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimePrinter"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$Fraction": {
    "super": "java.lang.Object",
@@ -1627,7 +2381,31 @@
     "printTo(Ljava/lang/StringBuffer;Ljava/io/Writer;JLorg/joda/time/Chronology;)V"
    ],
    "declared": 13,
-   "instructions": 376
+   "instructions": 376,
+   "sha256": "0e3e8d7096d54d10d607c6e1e974a599aceb4bda47b5ca840e24eaeaf13c52f6",
+   "jdkRefs": [
+    "java/io/Writer.write:(I)V",
+    "java/io/Writer.write:(Ljava/lang/String;)V",
+    "java/lang/Integer.toString:(I)Ljava/lang/String;",
+    "java/lang/Long.toString:(J)Ljava/lang/String;",
+    "java/lang/Math.min:(II)I",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.charAt:(I)C",
+    "java/lang/String.length:()I",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DurationField",
+    "org.joda.time.field.MillisDurationField",
+    "org.joda.time.field.PreciseDateTimeField",
+    "org.joda.time.format.DateTimeFormatterBuilder",
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimeParserBucket",
+    "org.joda.time.format.DateTimePrinter"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$MatchingParser": {
    "super": "java.lang.Object",
@@ -1645,7 +2423,16 @@
     "parseInto(Lorg/joda/time/format/DateTimeParserBucket;Ljava/lang/String;I)I"
    ],
    "declared": 5,
-   "instructions": 143
+   "instructions": 143,
+   "sha256": "a33a7b957f5b1f38cdcf187328ed2696ab6ffa205211d420e36256f938c72a98",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.length:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimeParserBucket"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$NumberFormatter": {
    "super": "java.lang.Object",
@@ -1665,7 +2452,21 @@
     "parseInto(Lorg/joda/time/format/DateTimeParserBucket;Ljava/lang/String;I)I"
    ],
    "declared": 11,
-   "instructions": 171
+   "instructions": 171,
+   "sha256": "17b30e7cc02bde67b979b433d394b3fb9a36231b130f34bbb797f860cf22ed5a",
+   "jdkRefs": [
+    "java/lang/Integer.parseInt:(Ljava/lang/String;)I",
+    "java/lang/Math.min:(II)I",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.charAt:(I)C",
+    "java/lang/String.length:()I",
+    "java/lang/String.substring:(II)Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimeParserBucket",
+    "org.joda.time.format.DateTimePrinter"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$PaddedNumber": {
    "super": "org.joda.time.format.DateTimeFormatterBuilder$NumberFormatter",
@@ -1680,7 +2481,16 @@
     "printTo(Ljava/lang/StringBuffer;JLorg/joda/time/Chronology;ILorg/joda/time/DateTimeZone;Ljava/util/Locale;)V"
    ],
    "declared": 7,
-   "instructions": 31
+   "instructions": 31,
+   "sha256": "8fcc1529cabf647928ccdfe6a11b342e7fbc565cdb5a5509ab42352f5b71d662",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.format.DateTimeFormatterBuilder",
+    "org.joda.time.format.DateTimeFormatterBuilder$NumberFormatter",
+    "org.joda.time.format.FormatUtils"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$StringLiteral": {
    "super": "java.lang.Object",
@@ -1700,7 +2510,18 @@
     "printTo(Ljava/lang/StringBuffer;JLorg/joda/time/Chronology;ILorg/joda/time/DateTimeZone;Ljava/util/Locale;)V"
    ],
    "declared": 9,
-   "instructions": 41
+   "instructions": 41,
+   "sha256": "7b9d30874906f2e125e92abce35a2316482e13f2f365ae8f692db980a48cc4d2",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.length:()I",
+    "java/lang/String.regionMatches:(ZILjava/lang/String;II)Z",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimePrinter"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$TimeZoneOffset": {
    "super": "java.lang.Object",
@@ -1724,7 +2545,24 @@
     "printTo(Ljava/lang/StringBuffer;JLorg/joda/time/Chronology;ILorg/joda/time/DateTimeZone;Ljava/util/Locale;)V"
    ],
    "declared": 13,
-   "instructions": 526
+   "instructions": 526,
+   "sha256": "499ee2ddcc1a57b4bf6e954781e3850af4bf6fe61a7733184e3c2d41cecb32d3",
+   "jdkRefs": [
+    "java/lang/IllegalArgumentException.<init>:()V",
+    "java/lang/Math.min:(II)I",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.charAt:(I)C",
+    "java/lang/String.length:()I",
+    "java/lang/String.regionMatches:(ZILjava/lang/String;II)Z",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParser",
+    "org.joda.time.format.DateTimeParserBucket",
+    "org.joda.time.format.DateTimePrinter",
+    "org.joda.time.format.FormatUtils"
+   ]
   },
   "org.joda.time.format.DateTimeFormatterBuilder$UnpaddedNumber": {
    "super": "org.joda.time.format.DateTimeFormatterBuilder$NumberFormatter",
@@ -1738,7 +2576,17 @@
     "printTo(Ljava/lang/StringBuffer;JLorg/joda/time/Chronology;ILorg/joda/time/DateTimeZone;Ljava/util/Locale;)V"
    ],
    "declared": 6,
-   "instructions": 26
+   "instructions": 26,
+   "sha256": "5bbab14a9781e20e9d1404eb5556f22919073a5b180f266dabc7e6cbb7b6531f",
+   "jdkRefs": [
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.format.DateTimeFormatterBuilder$NumberFormatter",
+    "org.joda.time.format.FormatUtils"
+   ]
   },
   "org.joda.time.format.DateTimeParser": {
    "super": "java.lang.Object",
@@ -1748,7 +2596,10 @@
    "initialized": false,
    "members": [],
    "declared": 2,
-   "instructions": 0
+   "instructions": 0,
+   "sha256": "6cc04ae6b0c8c4ebd4c279e59f2ac19f5ba95bf8ab1de3799854fb4deec15eb6",
+   "jdkRefs": [],
+   "jodaDeps": []
   },
   "org.joda.time.format.DateTimeParserBucket": {
    "super": "java.lang.Object",
@@ -1791,7 +2642,25 @@
     "sort([Ljava/lang/Comparable;I)V"
    ],
    "declared": 38,
-   "instructions": 323
+   "instructions": 323,
+   "sha256": "d956f14c89db3363e6b555312e8674ee2fb13443347335041a051e4ef7d24b42",
+   "jdkRefs": [
+    "java/lang/Comparable.compareTo:(Ljava/lang/Object;)I",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.<init>:()V",
+    "java/lang/Object.clone:()Ljava/lang/Object;",
+    "java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V",
+    "java/util/Arrays.sort:([Ljava/lang/Object;II)V",
+    "java/util/Locale.getDefault:()Ljava/util/Locale;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeFieldType",
+    "org.joda.time.DateTimeUtils",
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.format.DateTimeParserBucket$SavedField",
+    "org.joda.time.format.DateTimeParserBucket$SavedState"
+   ]
   },
   "org.joda.time.format.DateTimeParserBucket$SavedField": {
    "super": "java.lang.Object",
@@ -1812,7 +2681,15 @@
     "set(JZ)J"
    ],
    "declared": 9,
-   "instructions": 94
+   "instructions": 94,
+   "sha256": "815ee2a3ac9848b233e304edf5058a0fbed211f1260d623656a56ce51be81805",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeField",
+    "org.joda.time.DurationField"
+   ]
   },
   "org.joda.time.format.DateTimeParserBucket$SavedState": {
    "super": "java.lang.Object",
@@ -1830,7 +2707,14 @@
     "this$0:Lorg/joda/time/format/DateTimeParserBucket;"
    ],
    "declared": 7,
-   "instructions": 59
+   "instructions": 59,
+   "sha256": "46dc91834f84b5fc01449d9aedea2f50bfca1e30699823975d29c9d8d1582236",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeParserBucket"
+   ]
   },
   "org.joda.time.format.DateTimePrinter": {
    "super": "java.lang.Object",
@@ -1840,7 +2724,10 @@
    "initialized": false,
    "members": [],
    "declared": 5,
-   "instructions": 0
+   "instructions": 0,
+   "sha256": "5dc6a579c2e68e2f40cce35c92f613efee7ed4507ce2bee136e452280947d198",
+   "jdkRefs": [],
+   "jodaDeps": []
   },
   "org.joda.time.format.FormatUtils": {
    "super": "java.lang.Object",
@@ -1857,7 +2744,22 @@
     "parseTwoDigits(Ljava/lang/String;I)I"
    ],
    "declared": 14,
-   "instructions": 285
+   "instructions": 285,
+   "sha256": "e804aa8acb3dfa23ba08a864795f666741373e1583935ddb6384aab39f9f09a1",
+   "jdkRefs": [
+    "java/lang/Integer.toString:(I)Ljava/lang/String;",
+    "java/lang/Math.log:(D)D",
+    "java/lang/String.charAt:(I)C",
+    "java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;",
+    "java/lang/String.length:()I",
+    "java/lang/String.substring:(I)Ljava/lang/String;",
+    "java/lang/String.substring:(II)Ljava/lang/String;",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": []
   },
   "org.joda.time.format.ISODateTimeFormat": {
    "super": "java.lang.Object",
@@ -1911,7 +2813,14 @@
     "ze:Lorg/joda/time/format/DateTimeFormatter;"
    ],
    "declared": 125,
-   "instructions": 461
+   "instructions": 461,
+   "sha256": "2c243f8be467362c7de591452941121a5ac5e6a927a28fd98fa8f4fef059eeb1",
+   "jdkRefs": [],
+   "jodaDeps": [
+    "org.joda.time.format.DateTimeFormatter",
+    "org.joda.time.format.DateTimeFormatterBuilder",
+    "org.joda.time.format.DateTimeParser"
+   ]
   },
   "org.joda.time.tz.CachedDateTimeZone": {
    "super": "org.joda.time.DateTimeZone",
@@ -1935,7 +2844,16 @@
     "nextTransition(J)J"
    ],
    "declared": 19,
-   "instructions": 178
+   "instructions": 178,
+   "sha256": "10bea93712615b32c2ada77372269592d981c80471138ce7773893769c0c5787",
+   "jdkRefs": [
+    "java/lang/Integer.getInteger:(Ljava/lang/String;)Ljava/lang/Integer;",
+    "java/lang/Integer.intValue:()I"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.tz.CachedDateTimeZone$Info"
+   ]
   },
   "org.joda.time.tz.CachedDateTimeZone$Info": {
    "super": "java.lang.Object",
@@ -1953,7 +2871,14 @@
     "iZoneRef:Lorg/joda/time/DateTimeZone;"
    ],
    "declared": 10,
-   "instructions": 43
+   "instructions": 43,
+   "sha256": "9042d918fabc69afce3594c3350dae4ca06887ffb6390b6a878957f201852e74",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone"
+   ]
   },
   "org.joda.time.tz.DateTimeZoneBuilder": {
    "super": "java.lang.Object",
@@ -1967,7 +2892,21 @@
     "readMillis(Ljava/io/DataInput;)J"
    ],
    "declared": 16,
-   "instructions": 145
+   "instructions": 145,
+   "sha256": "7cdb6d181a930aa44c0a81dc64b736daabf7a2f7b4334cd306409ab39c6b841b",
+   "jdkRefs": [
+    "java/io/DataInput.readLong:()J",
+    "java/io/DataInput.readUTF:()Ljava/lang/String;",
+    "java/io/DataInput.readUnsignedByte:()I",
+    "java/io/DataInputStream.<init>:(Ljava/io/InputStream;)V",
+    "java/io/IOException.<init>:(Ljava/lang/String;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.tz.CachedDateTimeZone",
+    "org.joda.time.tz.DateTimeZoneBuilder$PrecalculatedZone",
+    "org.joda.time.tz.FixedDateTimeZone"
+   ]
   },
   "org.joda.time.tz.DateTimeZoneBuilder$DSTZone": {
    "super": "org.joda.time.DateTimeZone",
@@ -1988,7 +2927,16 @@
     "readFrom(Ljava/io/DataInput;Ljava/lang/String;)Lorg/joda/time/tz/DateTimeZoneBuilder$DSTZone;"
    ],
    "declared": 15,
-   "instructions": 173
+   "instructions": 173,
+   "sha256": "ab978d16ae11bf8116bf0f949997d26af389f82a5659bfb0eaa12d711c443af9",
+   "jdkRefs": [
+    "java/lang/String.equals:(Ljava/lang/Object;)Z"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.tz.DateTimeZoneBuilder",
+    "org.joda.time.tz.DateTimeZoneBuilder$Recurrence"
+   ]
   },
   "org.joda.time.tz.DateTimeZoneBuilder$OfYear": {
    "super": "java.lang.Object",
@@ -2012,7 +2960,25 @@
     "setDayOfWeek(Lorg/joda/time/Chronology;J)J"
    ],
    "declared": 17,
-   "instructions": 312
+   "instructions": 312,
+   "sha256": "94a525f08c8990b14c14b4626ebb573315be7f75c9c1cdae823357f716f2b05b",
+   "jdkRefs": [
+    "java/io/DataInput.readBoolean:()Z",
+    "java/io/DataInput.readByte:()B",
+    "java/io/DataInput.readUnsignedByte:()I",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.<init>:()V",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.Chronology",
+    "org.joda.time.DateTimeField",
+    "org.joda.time.chrono.ISOChronology",
+    "org.joda.time.tz.DateTimeZoneBuilder"
+   ]
   },
   "org.joda.time.tz.DateTimeZoneBuilder$PrecalculatedZone": {
    "super": "org.joda.time.DateTimeZone",
@@ -2034,7 +3000,26 @@
     "readFrom(Ljava/io/DataInput;Ljava/lang/String;)Lorg/joda/time/tz/DateTimeZoneBuilder$PrecalculatedZone;"
    ],
    "declared": 18,
-   "instructions": 280
+   "instructions": 280,
+   "sha256": "29b2f37bfbb69e6b1b99d2252e0e859f31ef96076af3b844a850725482dc102b",
+   "jdkRefs": [
+    "java/io/DataInput.readBoolean:()Z",
+    "java/io/DataInput.readInt:()I",
+    "java/io/DataInput.readUTF:()Ljava/lang/String;",
+    "java/io/DataInput.readUnsignedByte:()I",
+    "java/io/DataInput.readUnsignedShort:()I",
+    "java/io/IOException.<init>:(Ljava/lang/String;)V",
+    "java/lang/String.equals:(Ljava/lang/Object;)Z",
+    "java/util/Arrays.binarySearch:([JJ)I",
+    "java/util/Arrays.equals:([I[I)Z",
+    "java/util/Arrays.equals:([J[J)Z",
+    "java/util/Arrays.equals:([Ljava/lang/Object;[Ljava/lang/Object;)Z"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.tz.DateTimeZoneBuilder",
+    "org.joda.time.tz.DateTimeZoneBuilder$DSTZone"
+   ]
   },
   "org.joda.time.tz.DateTimeZoneBuilder$Recurrence": {
    "super": "java.lang.Object",
@@ -2053,7 +3038,17 @@
     "readFrom(Ljava/io/DataInput;)Lorg/joda/time/tz/DateTimeZoneBuilder$Recurrence;"
    ],
    "declared": 12,
-   "instructions": 67
+   "instructions": 67,
+   "sha256": "a767b9e67a722f12ae3d5081bcbc47b1d3601d9ef3ad018fc6c079b66ce0e1f7",
+   "jdkRefs": [
+    "java/io/DataInput.readUTF:()Ljava/lang/String;",
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.equals:(Ljava/lang/Object;)Z"
+   ],
+   "jodaDeps": [
+    "org.joda.time.tz.DateTimeZoneBuilder",
+    "org.joda.time.tz.DateTimeZoneBuilder$OfYear"
+   ]
   },
   "org.joda.time.tz.DefaultNameProvider": {
    "super": "java.lang.Object",
@@ -2069,7 +3064,15 @@
     "iByLocaleCache:Ljava/util/HashMap;"
    ],
    "declared": 6,
-   "instructions": 12
+   "instructions": 12,
+   "sha256": "65dba4dda43bcd1b3bb614c9436c79914f56093fda9d6a451dc8b347f9491efe",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V",
+    "java/util/HashMap.<init>:(I)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.tz.NameProvider"
+   ]
   },
   "org.joda.time.tz.FixedDateTimeZone": {
    "super": "org.joda.time.DateTimeZone",
@@ -2089,7 +3092,14 @@
     "nextTransition(J)J"
    ],
    "declared": 13,
-   "instructions": 56
+   "instructions": 56,
+   "sha256": "e97393d4ca8a5053b2b651a6d4e292f88455a700a93a793fbecd22d2c2b7004d",
+   "jdkRefs": [
+    "java/lang/String.equals:(Ljava/lang/Object;)Z"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone"
+   ]
   },
   "org.joda.time.tz.NameProvider": {
    "super": "java.lang.Object",
@@ -2099,7 +3109,10 @@
    "initialized": false,
    "members": [],
    "declared": 2,
-   "instructions": 0
+   "instructions": 0,
+   "sha256": "a98c6b09bc6168de9f018f008ded4fa6292b309bd9809f064f6d535ad5811edb",
+   "jdkRefs": [],
+   "jodaDeps": []
   },
   "org.joda.time.tz.Provider": {
    "super": "java.lang.Object",
@@ -2109,7 +3122,10 @@
    "initialized": false,
    "members": [],
    "declared": 2,
-   "instructions": 0
+   "instructions": 0,
+   "sha256": "03ef92b339e45e3046b2b7a7390ea39c74e7787a60008d5d656a8b497a2e829c",
+   "jdkRefs": [],
+   "jodaDeps": []
   },
   "org.joda.time.tz.UTCProvider": {
    "super": "java.lang.Object",
@@ -2125,7 +3141,17 @@
     "getZone(Ljava/lang/String;)Lorg/joda/time/DateTimeZone;"
    ],
    "declared": 3,
-   "instructions": 14
+   "instructions": 14,
+   "sha256": "daf706e1cf24d19d870ba1ca0d4e2b83eaace55bc9a221ab26986ebac6301527",
+   "jdkRefs": [
+    "java/lang/Object.<init>:()V",
+    "java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z",
+    "java/util/Collections.singleton:(Ljava/lang/Object;)Ljava/util/Set;"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.tz.Provider"
+   ]
   },
   "org.joda.time.tz.ZoneInfoProvider": {
    "super": "java.lang.Object",
@@ -2151,7 +3177,51 @@
     "uncaughtException(Ljava/lang/Exception;)V"
    ],
    "declared": 15,
-   "instructions": 301
+   "instructions": 301,
+   "sha256": "04699487b64ca0807bd8257d948d4937ff43b81f586ea8daa62dfaa663d491b1",
+   "jdkRefs": [
+    "java/io/DataInputStream.<init>:(Ljava/io/InputStream;)V",
+    "java/io/DataInputStream.readUTF:()Ljava/lang/String;",
+    "java/io/DataInputStream.readUnsignedShort:()I",
+    "java/io/File.<init>:(Ljava/io/File;Ljava/lang/String;)V",
+    "java/io/FileInputStream.<init>:(Ljava/io/File;)V",
+    "java/io/FilterInputStream.close:()V",
+    "java/io/IOException.<init>:(Ljava/lang/String;)V",
+    "java/io/InputStream.close:()V",
+    "java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;",
+    "java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+    "java/lang/ClassLoader.getSystemResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;",
+    "java/lang/IllegalArgumentException.<init>:(Ljava/lang/String;)V",
+    "java/lang/Object.<init>:()V",
+    "java/lang/Object.getClass:()Ljava/lang/Class;",
+    "java/lang/Object.toString:()Ljava/lang/String;",
+    "java/lang/String.CASE_INSENSITIVE_ORDER:Ljava/util/Comparator;",
+    "java/lang/String.concat:(Ljava/lang/String;)Ljava/lang/String;",
+    "java/lang/String.endsWith:(Ljava/lang/String;)Z",
+    "java/lang/String.equals:(Ljava/lang/Object;)Z",
+    "java/lang/String.intern:()Ljava/lang/String;",
+    "java/lang/StringBuffer.<init>:()V",
+    "java/lang/StringBuffer.<init>:(I)V",
+    "java/lang/StringBuffer.append:(C)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.append:(Ljava/lang/String;)Ljava/lang/StringBuffer;",
+    "java/lang/StringBuffer.toString:()Ljava/lang/String;",
+    "java/lang/Thread.currentThread:()Ljava/lang/Thread;",
+    "java/lang/Thread.getThreadGroup:()Ljava/lang/ThreadGroup;",
+    "java/lang/ThreadGroup.uncaughtException:(Ljava/lang/Thread;Ljava/lang/Throwable;)V",
+    "java/lang/ref/SoftReference.<init>:(Ljava/lang/Object;)V",
+    "java/lang/ref/SoftReference.get:()Ljava/lang/Object;",
+    "java/util/Collections.unmodifiableSet:(Ljava/util/Set;)Ljava/util/Set;",
+    "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/Map.keySet:()Ljava/util/Set;",
+    "java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;",
+    "java/util/TreeMap.<init>:(Ljava/util/Comparator;)V"
+   ],
+   "jodaDeps": [
+    "org.joda.time.DateTimeZone",
+    "org.joda.time.tz.DateTimeZoneBuilder",
+    "org.joda.time.tz.Provider"
+   ]
   }
  },
  "jdkRefs": {

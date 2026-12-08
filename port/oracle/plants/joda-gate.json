@@ -1,0 +1,17 @@
+{
+  "plants": [
+    {
+      "name": "Joda gate: library units treated as ADL by jdk-surface",
+      "file": "scripts/jdk-surface.ts",
+      "from": "    if (u.kind !== \"java-class\" || u.library !== undefined) continue;",
+      "to": "    if (u.kind !== \"java-class\") continue;"
+    },
+    {
+      "name": "Joda gate: shim check skipped",
+      "file": "test/jdk-surface.test.ts",
+      "from": "if (!(k in shims)) problems.push(`${id}: ${k}`);\n  }\n  return problems;",
+      "to": "if (!(k in shims) && false) problems.push(`${id}: ${k}`);\n  }\n  return problems;"
+    }
+  ],
+  "equivalent": []
+}

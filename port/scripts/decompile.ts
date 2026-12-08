@@ -1,5 +1,6 @@
 /**
- * Regenerates the reading source for the translation: decompiles ADL's eight jars from legacy/ with two
+ * Regenerates the reading source for the translation: decompiles ADL's eight jars and joda-time-1.1.jar (the
+ * Joda-Time slice is translated too; docs/design/joda-slice.md) from legacy/ with two
  * independent decompilers into port/decompiled/ (git-ignored; never hand-edited).
  *
  *   node --experimental-strip-types scripts/decompile.ts
@@ -57,11 +58,13 @@ async function tool(name: keyof typeof DECOMPILERS): Promise<string> {
 }
 
 const java = javaExe();
-const classpath = ADL_JARS.map((j) => join(SUITE, "lib", `${j}.jar`)).join(process.platform === "win32" ? ";" : ":");
+/** ADL's jars and the third-party jar the port translates a slice of. */
+const JARS = [...ADL_JARS, "joda-time-1.1"];
+const classpath = JARS.map((j) => join(SUITE, "lib", `${j}.jar`)).join(process.platform === "win32" ? ";" : ":");
 const cfr = await tool("cfr");
 const vf = await tool("vineflower");
 rmSync(OUT, { recursive: true, force: true });
-for (const jar of ADL_JARS) {
+for (const jar of JARS) {
   const input = join(SUITE, "lib", `${jar}.jar`);
   const cfrOut = join(OUT, "cfr", jar);
   const vfOut = join(OUT, "vineflower", jar);

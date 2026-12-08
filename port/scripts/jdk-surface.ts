@@ -47,7 +47,8 @@ export function buildSurface(): Surface {
   const counts = new Map<string, number>();
   const byJar = new Map<string, string[]>();
   for (const u of ledger.units) {
-    if (u.kind !== "java-class") continue;
+    // ADL's units only: a library slice's JDK references come from its reached methods (joda-slice.json).
+    if (u.kind !== "java-class" || u.library !== undefined) continue;
     const jar = u.locations[0];
     if (!byJar.has(jar)) byJar.set(jar, []);
     byJar.get(jar)!.push(u.id);
@@ -89,6 +90,7 @@ function report(s: Surface): void {
   const blocked: string[] = [];
   for (const [id, keys] of Object.entries(s.units)) {
     if (started.has(id)) continue;
+    if (!unitById.has(id)) continue;
     const u = unitById.get(id)!;
     const missing = keys.filter((k) => !(k in shims));
     const deps = (u.references ?? []).filter((r) => r.startsWith("org.adl.") && !started.has(`java:${r}`) && unitById.has(`java:${r}`));

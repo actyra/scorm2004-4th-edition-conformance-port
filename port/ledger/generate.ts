@@ -54,6 +54,12 @@ export interface LedgerUnit {
   references?: string[];
   parseErrors?: string[];
   members: LedgerMember[];
+  /**
+   * Set on units that are not ADL code but a slice of a third-party library the port translates (only
+   * "joda-time-1.1"; docs/design/joda-slice.md). They are not in ledger.json: loadLedger() adds them
+   * from ledger/joda-slice.json, with only the slice's members.
+   */
+  library?: string;
 }
 
 export interface Ledger {

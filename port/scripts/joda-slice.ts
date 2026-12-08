@@ -5,6 +5,7 @@
  *   npm run joda-slice              writes ledger/joda-slice.json (deterministic)
  *   npm run joda-slice -- --check   exit 1 if ledger/joda-slice.json is not what the jars give
  *   npm run joda-slice -- --report  totals and the largest classes
+ *   npm run joda-slice -- --order   translation order (dependency cycles grouped)
  *
  * Entry points: every org/joda member an ADL ledger unit refers to (ledger/jdk-surface.json). From there:
  *  - a static call, static field access or `new` initializes the declaring class and its superclasses
@@ -25,6 +26,7 @@
  * original DateTimeValidator works through a corpus must be in the slice (oracle/joda-loaded.json).
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readZipSync } from "./lib/zip.ts";
@@ -55,6 +57,15 @@ export interface SliceClass {
   declared: number;
   /** Bytecode instructions in the reached methods. */
   instructions: number;
+  /** SHA-256 of the class file. */
+  sha256: string;
+  /** The non-Joda members its reached methods refer to (jdk-surface key format), sorted. */
+  jdkRefs: string[];
+  /**
+   * The other slice classes it needs: its superclass and interfaces, and every Joda class its reached
+   * methods name (member owners, `new`, casts and instanceof, array types). Sorted.
+   */
+  jodaDeps: string[];
 }
 
 export interface Slice {
@@ -62,6 +73,8 @@ export interface Slice {
   source: string;
   /** The org/joda members ADL's code refers to, as jdk-surface keys. */
   entries: string[];
+  /** The ADL ledger units those references come from. */
+  entryUnits: string[];
   classes: Record<string, SliceClass>;
   /** Every non-Joda member the reached Joda code refers to (jdk-surface key format) -> reached methods using it. */
   jdkRefs: Record<string, number>;
@@ -87,12 +100,16 @@ const CALLBACKS: [RegExp, [string, string][]][] = [
 
 const dots = (s: string) => s.replace(/\//g, ".");
 
+/** SHA-256 of each class file in the jar, by class name. */
+export const jodaClassHashes = new Map<string, string>();
+
 export function loadJodaClasses(): Map<string, ClassInfo> {
   const entries = readZipSync(readFileSync(join(SUITE, "lib", JODA_JAR)), (n) => n.endsWith(".class"));
   const out = new Map<string, ClassInfo>();
   for (const e of entries) {
     const c = parseClass(e.data);
     out.set(c.name, c);
+    jodaClassHashes.set(c.name, createHash("sha256").update(e.data).digest("hex"));
   }
   return out;
 }
@@ -142,6 +159,13 @@ export function buildSlice(): Slice {
   const virtualCalls: { cls: string; sig: string }[] = [];
   const virtualSeen = new Set<string>();
   const jdkRefs = new Map<string, number>();
+  const classJdkRefs = new Map<string, Set<string>>();
+  const classJodaDeps = new Map<string, Set<string>>();
+  const dep = (from: string, to: string) => {
+    if (from === to) return;
+    if (!classJodaDeps.has(from)) classJodaDeps.set(from, new Set());
+    classJodaDeps.get(from)!.add(to);
+  };
   const work: [string, string][] = [];
 
   const reach = (c: string, s: string) => {
@@ -179,6 +203,7 @@ export function buildSlice(): Slice {
   };
 
   const entries = [...new Set(Object.values(surface.units).flat().filter((k) => k.startsWith("org/joda/")))].sort();
+  const entryUnits = Object.keys(surface.units).filter((id) => surface.units[id].some((k) => k.startsWith("org/joda/"))).sort();
   for (const key of entries) {
     const dot = key.indexOf(".");
     const colon = key.indexOf(":", dot);
@@ -220,9 +245,12 @@ export function buildSlice(): Slice {
         if (str !== undefined && info.has(str)) instantiate(str);
         continue;
       }
-      if (op === OP.new) {
-        const n = cls.pool.className(insn.cp)!;
-        if (n.startsWith("org/joda/")) instantiate(dots(n));
+      if (op === OP.new || op === OP.checkcast || op === OP.instanceof || op === OP.anewarray) {
+        const n = cls.pool.className(insn.cp)!.replace(/^\[+L?|;$/g, "");
+        if (n.startsWith("org/joda/")) {
+          dep(c, dots(n));
+          if (op === OP.new) instantiate(dots(n));
+        }
         continue;
       }
       const isField = op === OP.getstatic || op === OP.putstatic || op === OP.getfield || op === OP.putfield;
@@ -232,11 +260,14 @@ export function buildSlice(): Slice {
       if (!ref.owner.startsWith("org/joda/")) {
         const k = memberRefKey(ref);
         jdkRefs.set(k, (jdkRefs.get(k) ?? 0) + 1);
+        if (!classJdkRefs.has(c)) classJdkRefs.set(c, new Set());
+        classJdkRefs.get(c)!.add(k);
         if (op === OP.invokevirtual || op === OP.invokeinterface) virtual(dots(ref.owner.replace(/^\[.*/, "java/lang/Object")), ref.name + ref.descriptor);
         for (const [re, cbs] of CALLBACKS) if (re.test(ref.owner)) for (const [d, cs] of cbs) virtual(d, cs);
         continue;
       }
       const owner = dots(ref.owner);
+      dep(c, owner);
       if (isField) {
         const fs = `${ref.name}:${ref.descriptor}`;
         const o = fieldOwner(owner, fs);
@@ -289,6 +320,9 @@ export function buildSlice(): Slice {
       members: ms,
       declared: i.methods.length + i.fields.length,
       instructions: insns,
+      sha256: jodaClassHashes.get(c)!,
+      jdkRefs: [...(classJdkRefs.get(c) ?? [])].sort(),
+      jodaDeps: [...new Set([...(classJodaDeps.get(c) ?? []), ...(i.superName && info.has(i.superName) ? [i.superName] : []), ...i.interfaces.filter((x) => info.has(x))])].filter((x) => x !== c && inSlice.has(x)).sort(),
     };
     nMembers += ms.length;
     nMethods += ms.filter((k) => k.includes("(")).length;
@@ -301,6 +335,7 @@ export function buildSlice(): Slice {
     format: 1,
     source: `RTA over lib/${JODA_JAR} from the org/joda references in ledger/jdk-surface.json (scripts/joda-slice.ts)`,
     entries,
+    entryUnits,
     classes,
     jdkRefs: sortedRefs,
     totals: {
@@ -332,6 +367,52 @@ export function serializeSlice(s: Slice): string {
   return JSON.stringify(s, null, 1) + "\n";
 }
 
+/**
+ * Translation order: the strongly connected components of the jodaDeps graph (Tarjan), each listed after
+ * every component it depends on. A component of several classes is a cycle; its classes are translated
+ * together.
+ */
+export function translationOrder(slice: Slice): string[][] {
+  const index = new Map<string, number>();
+  const low = new Map<string, number>();
+  const stack: string[] = [];
+  const onStack = new Set<string>();
+  const out: string[][] = [];
+  let next = 0;
+  const visit = (v: string) => {
+    index.set(v, next);
+    low.set(v, next);
+    next++;
+    stack.push(v);
+    onStack.add(v);
+    for (const w of slice.classes[v].jodaDeps) {
+      if (!index.has(w)) {
+        visit(w);
+        low.set(v, Math.min(low.get(v)!, low.get(w)!));
+      } else if (onStack.has(w)) low.set(v, Math.min(low.get(v)!, index.get(w)!));
+    }
+    if (low.get(v) === index.get(v)) {
+      const comp: string[] = [];
+      let w: string;
+      do {
+        w = stack.pop()!;
+        onStack.delete(w);
+        comp.push(w);
+      } while (w !== v);
+      // Inside a cycle only extends/implements must be ready when a module loads (other references
+      // resolve at call time), so order by inheritance depth within the slice, then by name.
+      const depth = (n: string): number => {
+        const k = slice.classes[n];
+        const ups = [k.super, ...k.interfaces].filter((x): x is string => x !== null && x in slice.classes);
+        return ups.length === 0 ? 0 : 1 + Math.max(...ups.map(depth));
+      };
+      out.push(comp.sort((a, b) => depth(a) - depth(b) || (a < b ? -1 : a > b ? 1 : 0)));
+    }
+  };
+  for (const v of Object.keys(slice.classes).sort()) if (!index.has(v)) visit(v);
+  return out; // Tarjan emits a component only after all components it reaches: dependencies first
+}
+
 if (process.argv[1]?.endsWith("joda-slice.ts")) {
   const s = buildSlice();
   const text = serializeSlice(s);
@@ -341,6 +422,12 @@ if (process.argv[1]?.endsWith("joda-slice.ts")) {
       process.exit(1);
     }
     console.log(`ledger/joda-slice.json is current (${s.totals.classes} classes, ${s.totals.members} members)`);
+  } else if (process.argv.includes("--order")) {
+    const order = translationOrder(s);
+    order.forEach((comp, k) => {
+      const insns = comp.reduce((a, c) => a + s.classes[c].instructions, 0);
+      console.log(`${String(k + 1).padStart(3)}. [${comp.length} class${comp.length === 1 ? "" : "es"}, ${insns} insns] ${comp.map((c) => c.replace("org.joda.time.", "")).join(", ")}`);
+    });
   } else if (process.argv.includes("--report")) {
     console.log(s.totals);
     console.log("native members:", nativeMembers(s));
