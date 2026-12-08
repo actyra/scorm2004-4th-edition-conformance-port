@@ -99,11 +99,25 @@ export function pathSpellings(dir: string): string[] {
   return [...out].sort((a, b) => b.length - a.length);
 }
 
-async function run(corpus: string, proxyPort: number, mode = "all"): Promise<string> {
+/** The JVM's description, for a golden's header. */
+export function jvmVersion(): string {
+  return spawnSync(join(JAVA8, "bin", "java.exe"), ["-version"], { encoding: "utf8" }).stderr.split(/\r?\n/).slice(0, 2).join(" / ");
+}
+
+/** Writes the corpus into the folder corpus: the 188 packages, extracted, and the mutations. */
+export function writeCorpus(corpus: string): void {
+  execFileSync(process.execPath, ["--experimental-strip-types", "--no-warnings", join(port, "scripts", "extract-lms-packages.ts"), corpus], { stdio: "inherit" });
+  writeMutations(corpus, corpus);
+}
+
+const run = (corpus: string, proxyPort: number, mode = "all") => runOracle("cp-parse.js", [join(SUITE, "lib"), corpus, PROFILE, mode], proxyPort);
+
+/** Runs oracle/<script> on Java 8 with FLAGS, its HTTP through the proxy at proxyPort; resolves to its stdout. */
+export async function runOracle(script: string, args: string[], proxyPort: number): Promise<string> {
   const flags = FLAGS;
   const proxyFlags = ["-J-Dhttp.proxyHost=127.0.0.1", `-J-Dhttp.proxyPort=${proxyPort}`, "-J-Dhttp.nonProxyHosts="];
   return new Promise<string>((resolve, reject) => {
-    const p = spawn(join(JAVA8, "bin", "jjs.exe"), [...flags, ...proxyFlags, join(port, "oracle", "cp-parse.js"), "--", join(SUITE, "lib"), corpus, PROFILE, mode]);
+    const p = spawn(join(JAVA8, "bin", "jjs.exe"), [...flags, ...proxyFlags, join(port, "oracle", script), "--", ...args]);
     let out = "";
     p.stdout.setEncoding("utf8");
     p.stdout.on("data", (d: string) => (out += d));
@@ -119,8 +133,13 @@ async function run(corpus: string, proxyPort: number, mode = "all"): Promise<str
 
 /** The oracle's JSON lines with the corpus path written "{corpus}"; throws on a path left over. */
 export function normalize(stdout: string, corpus: string): CpParseInput[] {
+  return normalizeLines<CpParseInput>(stdout, corpus);
+}
+
+/** Any oracle's JSON lines, normalized as normalize does. */
+export function normalizeLines<T>(stdout: string, corpus: string): T[] {
   const spellings = pathSpellings(corpus);
-  const inputs: CpParseInput[] = [];
+  const inputs: T[] = [];
   for (const line of stdout.split(/\r?\n/)) {
     if (!line.startsWith("{")) continue;
     let t = line;
@@ -128,7 +147,7 @@ export function normalize(stdout: string, corpus: string): CpParseInput[] {
     // A drive path not preceded by a letter ("http://" is), or the temporary folder's own name.
     const leftover = /(^|[^A-Za-z])[A-Za-z]:(\\\\|\/)(?!\/)|cp-parse-[A-Za-z0-9]{6}[\\/]/.exec(t);
     if (leftover !== null) throw new Error(`a machine path is left in the output near ${JSON.stringify(t.slice(Math.max(0, leftover.index - 60), leftover.index + 60))}`);
-    inputs.push(JSON.parse(t) as CpParseInput);
+    inputs.push(JSON.parse(t) as T);
   }
   return inputs;
 }
@@ -138,8 +157,7 @@ export async function buildGolden(): Promise<CpParseGolden> {
   const proxy = await startXmlXsdProxy();
   try {
     const corpus = join(work, "corpus");
-    execFileSync(process.execPath, ["--experimental-strip-types", "--no-warnings", join(port, "scripts", "extract-lms-packages.ts"), corpus], { stdio: "inherit" });
-    writeMutations(corpus, corpus);
+    writeCorpus(corpus);
     const first = normalize(await run(corpus, proxy.port), corpus);
     const servedInOneRun = proxy.served();
     const second = normalize(await run(corpus, proxy.port), corpus);
@@ -158,7 +176,7 @@ export async function buildGolden(): Promise<CpParseGolden> {
         if (alone[i].id !== first[i].id || JSON.stringify(part(alone[i])) !== JSON.stringify(part(first[i]))) throw new Error(`${first[i].id}: the ${mode} run reports otherwise`);
       }
     }
-    const jvm = spawnSync(join(JAVA8, "bin", "java.exe"), ["-version"], { encoding: "utf8" }).stderr.split(/\r?\n/).slice(0, 2).join(" / ");
+    const jvm = jvmVersion();
     return {
       format: 1,
       generator: "scripts/cp-parse-golden.ts (oracle/cp-parse.js, run twice, then its Validator alone and its parses alone)",
