@@ -141,6 +141,14 @@ export interface XercesSlice {
   reflection: Record<string, string>;
   classes: Record<string, XercesSliceClass>;
   jdkRefs: Record<string, number>;
+  /**
+   * The xercesImpl.jar resources the slice can open, path -> SHA-256: each non-class entry whose path is a
+   * String constant of a slice class from that jar, either as written or as a ResourceBundle base name
+   * (dots to slashes, plus ".properties"; Xerces ships base bundles only). Joda's rule names directories
+   * (scripts/joda-slice.ts); Xerces opens its message bundles by base name (XMLMessageFormatter's
+   * "org.apache.xerces.impl.msg.XMLMessages").
+   */
+  resources: Record<string, string>;
   totals: Record<string, { classes: number; interfaces: number; members: number; methods: number; instructions: number; jarClasses: number; jarInstructions: number }>;
 }
 
@@ -174,12 +182,15 @@ export function buildXercesSlice(opts: { extraEntries?: string[]; noServices?: b
   const hashes = new Map<string, string>();
   const services: Record<string, string> = {};
   const shadowedHere: string[] = [];
+  /** xercesImpl.jar's non-class files, path -> SHA-256 (the candidates for resources, below). */
+  const xercesFiles = new Map<string, string>();
   for (const jar of [XERCES_JAR, JDOM_JAR]) {
     for (const e of readZipSync(readFileSync(join(SUITE, "lib", jar)), () => true)) {
       if (jar === XERCES_JAR && e.name.startsWith("META-INF/services/")) {
         const first = new TextDecoder().decode(e.data).split(/\r?\n/).map((l) => l.trim()).find((l) => l !== "" && !l.startsWith("#"));
         if (first !== undefined) services[e.name.slice("META-INF/services/".length)] = first;
       }
+      if (jar === XERCES_JAR && !e.name.endsWith(".class") && !e.name.endsWith("/")) xercesFiles.set(e.name, createHash("sha256").update(e.data).digest("hex"));
       if (!e.name.endsWith(".class")) continue;
       const c = parseClass(e.data);
       if (shadowed.has(c.name)) {
@@ -285,6 +296,17 @@ export function buildXercesSlice(opts: { extraEntries?: string[]; noServices?: b
   }
   const jdkRefs: Record<string, number> = {};
   for (const k of [...r.jdkRefs.keys()].sort()) jdkRefs[k] = r.jdkRefs.get(k)!;
+  // The resources the slice can open (XercesSlice.resources): a slice class's String constant naming a
+  // file of its jar, as a path or as a bundle base name.
+  const found = new Set<string>();
+  for (const c of inSlice) {
+    if (jarOf.get(c) !== XERCES_JAR) continue;
+    for (const s of info.get(c)!.strings) {
+      for (const path of [s, s.replace(/\./g, "/") + ".properties"]) if (xercesFiles.has(path)) found.add(path);
+    }
+  }
+  const resources: Record<string, string> = {};
+  for (const path of [...found].sort()) resources[path] = xercesFiles.get(path)!;
   return {
     format: 1,
     source: `RTA over lib/${XERCES_JAR} and lib/${JDOM_JAR} from ADL's references in ledger/jdk-surface.json (scripts/xerces-slice.ts)`,
@@ -297,6 +319,7 @@ export function buildXercesSlice(opts: { extraEntries?: string[]; noServices?: b
     reflection,
     classes,
     jdkRefs,
+    resources,
     totals,
   };
 }

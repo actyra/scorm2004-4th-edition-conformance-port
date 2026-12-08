@@ -1,0 +1,6 @@
+{
+ "plants": [
+  { "name": "the slice's resources only as paths, not bundle base names", "file": "scripts/xerces-slice.ts", "from": "      for (const path of [s, s.replace(/\\./g, \"/\") + \".properties\"]) if (xercesFiles.has(path)) found.add(path);", "to": "      for (const path of [s]) if (xercesFiles.has(path)) found.add(path);" }
+ ],
+ "equivalent": []
+}

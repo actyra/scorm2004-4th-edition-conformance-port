@@ -22,7 +22,15 @@ import b6 from "../src/resources/org/adl/validator/properties/knownNamespaces.pr
 import b7 from "../src/resources/org/adl/validator/properties/knownSchemas.properties.ts";
 import b8 from "../src/resources/org/adl/validator/properties/packageCheckers.properties.ts";
 
+import x1 from "../src/resources/org/apache/xerces/impl/msg/DOMMessages.properties.ts";
+import x2 from "../src/resources/org/apache/xerces/impl/msg/XMLMessages.properties.ts";
+import x3 from "../src/resources/org/apache/xerces/impl/msg/XMLSchemaMessages.properties.ts";
+import x4 from "../src/resources/org/apache/xerces/impl/msg/XMLSerializerMessages.properties.ts";
+import x5 from "../src/resources/org/apache/xerces/impl/xpath/regex/message.properties.ts";
+
 const BUNDLES = [b1, b2, b3, b4, b5, b6, b7, b8];
+/** The Xerces slice's bundles (ledger/xerces-slice.json resources), carried from xercesImpl.jar. */
+const XERCES_BUNDLES = [x1, x2, x3, x4, x5];
 
 interface RegexLiterals {
   literals: { pattern: string; tests: string[] }[];
@@ -777,6 +785,9 @@ function* charsCases(): Generator<JdkCase> {
   const long = Array.from({ length: 16389 }, (_, k) => String.fromCharCode(k % 7 === 0 ? 0x4e00 + (k % 512) : 0x21 + ((k * 31) % 94))).join("");
   yield { fn: "chars", op: "newString", a: long };
   yield { fn: "chars", op: "newString", a: long, off: 5, n: 16384 };
+  // Added for phase2/xerces-resources (#99): each bundle the Xerces slice can open, whole, parsed by Java 8's
+  // Properties.load and by properties.ts, key for key and value for value.
+  for (const r of XERCES_BUNDLES) yield { fn: "properties", text: carriedLatin1(r) };
 }
 
 /**

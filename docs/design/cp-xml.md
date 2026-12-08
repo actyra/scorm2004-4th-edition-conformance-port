@@ -392,7 +392,12 @@ schema validation, comes last.
      `src/java/chars.ts` checked by jdk-oracle case "chars"). Their scenarios collide every symbol in a
      one-bucket table, wrap the hash past 2^31, read each bucket's chain back, grow buffers by each append,
      and throw where Java throws; a zero-size table's `/ by zero` brought `javaIntRem`. Every ledger entry a
-     translated Xerces member relies on now names that class (`test/jdk-surface.test.ts`);
+     translated Xerces member relies on now names that class (`test/jdk-surface.test.ts`). Before
+     XMLMessageFormatter, its bundle (#99): `ledger/xerces-slice.json` lists the jar's resources the slice
+     can open, a file whose path is a slice class's String constant as written or as a bundle base name
+     (five message bundles; XMLMessages.properties by XMLMessageFormatter's base name). They join the
+     ledger as resource units and are carried byte for byte (`scripts/carry-resources.ts`), and jdk-oracle
+     case "properties" parses each whole on Java 8 and in the port, key for key;
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which
