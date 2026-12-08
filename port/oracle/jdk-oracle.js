@@ -506,7 +506,9 @@ function run(c) {
             case "firstElement": r = v.firstElement(); break;
             case "lastElement": r = v.lastElement(); break;
             case "indexOf": r = v.indexOf(new JString(op[1])); break;
-            case "contains": r = v.contains(new JString(op[1])); break;
+            case "contains": r = v.contains(str(op[1])); break;
+            case "addElement": v.addElement(str(op[1])); r = null; break;
+            case "removeAllElements": v.removeAllElements(); r = null; break;
             case "isEmpty": r = v.isEmpty(); break;
             case "clear": v.clear(); r = null; break;
             case "copy": v = new Vector(v); r = v.size(); break;

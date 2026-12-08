@@ -85,7 +85,7 @@ export type JdkCase =
   | { fn: "uri"; s: string | null }
   | { fn: "uriEquals"; a: string; b: string }
   | { fn: "uriMasks" }
-  | { fn: "vector"; ops: [string, ...(string | number)[]][] }
+  | { fn: "vector"; ops: [string, ...(string | number | null)[]][] }
   | { fn: "linkedList"; ops: [string, ...string[]][] }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
   | { fn: "lastIndexOf"; s: string | null; t: string | null }
@@ -324,6 +324,10 @@ function* cases(): Generator<JdkCase> {
   // clear, isEmpty and Vector(Collection) (MessageCollection): "copy" replaces the vector with new Vector(itself),
   // "copyNull" calls new Vector((Collection) null).
   yield { fn: "vector", ops: [["isEmpty"], ["add", "a"], ["add", "b"], ["isEmpty"], ["copy"], ["get", 0], ["get", 1], ["size"], ["clear"], ["isEmpty"], ["size"], ["get", 0], ["copy"], ["size"], ["copyNull"], ["size"]] };
+  // addElement, contains and removeAllElements (SCOSession): contains before and after adds, of a missing element,
+  // of null before and after addElement(null) (SCOSession.setDataTransferCall(null) reaches both), and
+  // removeAllElements on a full and on an empty vector.
+  yield { fn: "vector", ops: [["contains", "a"], ["addElement", "a"], ["addElement", "b"], ["contains", "a"], ["contains", "b"], ["contains", "c"], ["contains", null], ["addElement", null], ["contains", null], ["size"], ["elementAt", 2], ["removeAllElements"], ["size"], ["isEmpty"], ["contains", "a"], ["contains", null], ["removeAllElements"], ["size"], ["addElement", "c"], ["elementAt", 0], ["size"]] };
   // LinkedList (ADLMessageCollection) and HashSet<String> (InteractionValidator)
   yield { fn: "linkedList", ops: [["size"], ["removeFirst"], ["add", "a"], ["add", "b"], ["size"], ["removeFirst"], ["removeFirst"], ["removeFirst"], ["size"]] };
   for (const [a, b] of HASH_SETS) yield { fn: "hashSet", a, b };
