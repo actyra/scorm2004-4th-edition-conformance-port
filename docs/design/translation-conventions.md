@@ -285,6 +285,15 @@ have their own sites; the greps above do not cover them, since they run on ADL's
 | R3 | `URI.equals`: `if (this.authority == that.authority) return true;` | Two parsed authorities, usually different objects with equal text. | `===` (content). Same result: when the text is equal, the checks after the fast path also return true, because the same authority text always parses to the same userInfo, host and port (or the same registry name). |
 | R4 | `URI.equal` / `equalIgnoringCase`: `if (s == t) return true;` | Two components (path, query, fragment, user info, host, registry authority). | `===` (content). Same result: equal text passes the content comparison that follows (`equals`, or the per-char loop, where every char matches itself, so profile site S8a's `d != '%'` check cannot fire). |
 
+**Xerces compares names by reference on purpose** (#96). Its constants are `"...".intern()` and its
+SymbolTable interns every symbol, so the scanner can test `name == fAmpSymbol`. The sites are read from
+the bytecode, not grepped: `scripts/xerces-identity.ts` lists every `if_acmpeq`/`if_acmpne` in the methods
+the SAX parse runs (44 in 11 methods), and `ledger/xerces-identity.json` classifies each method. 43
+compare Strings that are all interned constants, symbols or null, where `==` and the port's `===`
+agree; one compares `Locale` objects (XMLMessageFormatter, settled with its translation).
+`test/xerces-identity.test.ts` holds the file to the jar, so a newly executed method's sites fail the
+test until they are classified.
+
 **Identity hash codes.** `Object.hashCode()` (and `System.identityHashCode`) of an object whose class
 does not override it is unspecified in Java: the JVM picks it. The port gives every such object 1
 (`runtime.JAVA_IDENTITY_HASH`), which is what HotSpot itself gives every object when run with
