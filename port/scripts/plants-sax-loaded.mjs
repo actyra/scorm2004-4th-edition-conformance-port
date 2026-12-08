@@ -1,7 +1,8 @@
 /**
- * Shows that test/sax-loaded.test.ts discriminates: plants one fault at a time in scripts/sax-loaded.ts,
- * records oracle/sax-loaded.json again with it (Java 8), requires the recording or the test to fail, and
- * restores both files.
+ * Shows that test/sax-loaded.test.ts and test/sax-jdk.test.ts discriminate: plants one fault at a time in
+ * the probe (oracle/sax-loaded.js), its harness (scripts/sax-loaded.ts) or the part (a) list
+ * (scripts/sax-jdk.ts). A probe or harness plant records oracle/sax-loaded.json again with it (Java 8); then
+ * the recording or the tests must fail. Restores every file afterwards.
  *
  *   node scripts/plants-sax-loaded.mjs        (from port/; needs JAVA8_HOME, as npm run sax-loaded)
  *
@@ -12,11 +13,19 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const GOLDEN = "oracle/sax-loaded.json";
 const S = "scripts/sax-loaded.ts";
+const J = "oracle/sax-loaded.js";
+const T = "scripts/sax-jdk.ts";
 const plants = [
-  ["classes from every jar counted, not only Xerces's", "if (m && current && JARS.test(m[2].replace(/\\]$/, \"\")))", "if (m && current)"],
-  ["each class counted for the wrong parse", "{ id: ids[Number(marker[1]) - 1], classes: [] }", "{ id: ids[Number(marker[1]) % ids.length], classes: [] }"],
-  ["the classes kept in load order, not sorted", "  for (const o of out) o.classes.sort();", ""],
-  ["the JVM run without -verbose:class", "const flags = [\"-J-verbose:class\", ...FLAGS];", "const flags = [...FLAGS];"],
+  [S, "classes from every jar counted, not only Xerces's", "if (m && JARS.test(m[2]))", "if (m)"],
+  [S, "the verifier off in the wrong run", "...(verifier === \"off\" ? [\"-J-Xverify:none\"] : [])", "...(verifier === \"on\" ? [\"-J-Xverify:none\"] : [])"],
+  [S, "the classes kept in load order, not sorted", "classes: current.classes.sort() }", "classes: current.classes }"],
+  [S, "the JVM run without -verbose:class", "const flags = [\"-J-verbose:class\", ", "const flags = ["],
+  // Two faults are equivalent here and not planted: giving the parse the unescaped path changes only
+  // WF-27#%41's parse, which loads no class an earlier input did not; and running PackageProcessor between
+  // the markers adds nothing, since it loads no Xerces class (both runs' "outside" lists are empty).
+  [J, "the parse not run", "    WSP.newInstance().performParse(manifest);\n", ""],
+  [T, "the list read from the verifier-on run", "loaded.runs.find((r) => r.verifier === \"off\")", "loaded.runs.find((r) => r.verifier === \"on\")"],
+  [T, "shimmed members kept on the list", "if (!(r in shims)) missing[r]", "missing[r]"],
 ];
 
 const node = (args) => {
@@ -27,19 +36,19 @@ const node = (args) => {
     return (String(e.stdout) + String(e.stderr)).split("\n").map((l) => l.trim()).filter((l) => /^not ok|^Error:/.test(l));
   }
 };
-const goldenOrig = readFileSync(GOLDEN, "utf8");
-const orig = readFileSync(S, "utf8");
+const files = [GOLDEN, S, J, T];
+const orig = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
 const restore = () => {
-  writeFileSync(S, orig);
-  writeFileSync(GOLDEN, goldenOrig);
+  for (const [f, t] of orig) writeFileSync(f, t);
 };
 let missed = 0;
 try {
-  for (const [name, from, to] of plants) {
-    if (orig.split(from).length !== 2) throw new Error(`${S}: the plant "${name}" does not occur exactly once`);
-    writeFileSync(S, orig.replace(from, () => to));
-    const gen = node([S]);
-    const failed = gen.length > 0 ? gen : node(["--test", "test/sax-loaded.test.ts"]);
+  for (const [file, name, from, to] of plants) {
+    const text = orig.get(file);
+    if (text.split(from).length !== 2) throw new Error(`${file}: the plant "${name}" does not occur exactly once`);
+    writeFileSync(file, text.replace(from, () => to));
+    const gen = file === T ? [] : node([S]);
+    const failed = gen.length > 0 ? gen : node(["--test", "test/sax-loaded.test.ts", "test/sax-jdk.test.ts"]);
     if (failed.length === 0) missed++;
     console.log(`${failed.length > 0 ? "caught" : "MISSED"}  ${name}${failed.length > 0 ? `\n        ${failed.slice(0, 3).map((l) => l.slice(0, 200)).join("\n        ")}` : ""}`);
     restore();

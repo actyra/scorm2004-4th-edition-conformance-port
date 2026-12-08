@@ -1,0 +1,34 @@
+/**
+ * Step 2 part (a)'s list (ledger/sax-jdk-todo.json, scripts/sax-jdk.ts) is current and means what it says:
+ *  - it is what its three inputs give now, so a shim added without regenerating it fails here;
+ *  - no member on it is shimmed, and each is referenced by a class whose code the SAX parse runs;
+ *  - its classes are the 115 of the verifier-off run, not the 134 the verifier also names.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { buildSaxJdkTodo, SAX_JDK_TODO_PATH, serializeSaxJdkTodo, type SaxJdkTodo } from "../scripts/sax-jdk.ts";
+import { loadShims } from "../scripts/jdk-surface.ts";
+import { SAX_LOADED_PATH, union, type SaxLoaded } from "../scripts/sax-loaded.ts";
+
+const text = readFileSync(SAX_JDK_TODO_PATH, "utf8");
+const todo = JSON.parse(text) as SaxJdkTodo;
+const off = union((JSON.parse(readFileSync(SAX_LOADED_PATH, "utf8")) as SaxLoaded).runs.find((r) => r.verifier === "off")!);
+
+test("the list is what its inputs give", () => {
+  assert.equal(text, serializeSaxJdkTodo(buildSaxJdkTodo()));
+});
+
+test("no member on the list is shimmed; each is referenced by a class whose code the parse runs", () => {
+  const shims = loadShims();
+  for (const [m, by] of Object.entries(todo.missing)) {
+    assert.ok(!(m in shims), m);
+    assert.ok(by.length > 0 && by.every((c) => off.includes(c)), m);
+  }
+});
+
+test("the list counts the classes whose code runs", () => {
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 176, 101]);
+  // XMLMessageFormatter formats every message with MessageFormat; the error reporter's text depends on it.
+  assert.deepEqual(todo.missing["java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"], ["org.apache.xerces.impl.msg.XMLMessageFormatter"]);
+});

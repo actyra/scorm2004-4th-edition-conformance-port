@@ -317,14 +317,25 @@ text.
     and exceptions are the parse golden's; the Xerces DOM is the SAX tree; ADL's DOM exists exactly for the
     inputs the parse golden finds well-formed and is the Xerces DOM pruned. `scripts/plants-cp-content.mjs`
     plants 11 faults in the oracle.
-- **The SAX parse's classes (#90).** `scripts/sax-loaded.ts` runs `oracle/sax-loaded.js` with
-  `-verbose:class` over CM-01, WF-01 and WF-22 and writes `oracle/sax-loaded.json`, the Xerces classes each
-  parse loads first (sorted: the set is stable, the load order is not). CM-01 loads 122, WF-01 none more,
-  WF-22's internal DTD subset 12 more (DTDGrammar and the content models). All are in the slice. JAXP's
-  SAXParser runs on StandardParserConfiguration, a DTDConfiguration that adds the schema validator only when
-  the schema feature is on, which ADL's SAX parse does not set: so the DTD validator, the DTD processor and
-  the DTD datatype validators are built for a manifest that has no DTD. `test/sax-loaded.test.ts` pins this;
-  `scripts/plants-sax-loaded.mjs` plants 4 faults.
+- **The SAX parse's classes (#90, widened in #91).** `scripts/sax-loaded.ts` runs `oracle/sax-loaded.js`
+  with `-verbose:class` over all 215 inputs of the parse corpus and writes `oracle/sax-loaded.json`: the Xerces
+  classes each input's parse loads first, sorted (the set is stable, the load order is not). Only the parse
+  sits between the probe's markers; no Xerces class loads outside them. Two runs:
+  - **Verifier off: 115 classes**, the ones whose code runs. The first package parsed loads 104; WF-01, the
+    first malformed input, 2 exceptions; WF-22's internal DTD subset 9, DTDGrammar and the internal entity
+    among them. This is step 2's class set.
+  - **Verifier on: 134**, the same 115 plus 19 the verifier loads only to check assignments: the byte
+    readers (ASCIIReader, UTF8Reader, UCSReader, RewindableInputStream), the DTD content models, some
+    exceptions. #90 measured three inputs with the verifier on and called the 134 the set to translate; it
+    is not.
+  - **No Xerces byte reader runs.** ADL's FileHandler always gives Xerces a Reader (a FileReader, an
+    InputStreamReader over a charset it chose, or a StringReader), never a byte stream, so the encoding
+    inputs (WF-14 to WF-16) load nothing the others do not.
+  - JAXP's SAXParser runs on StandardParserConfiguration, a DTDConfiguration that adds the schema validator
+    only when the schema feature is on, which ADL's SAX parse does not set: so the DTD validator, the DTD
+    processor and the DTD datatype validators run for a manifest that has no DTD. No schema class loads.
+  - `test/sax-loaded.test.ts` pins this; `scripts/sax-jdk.ts` derives part (a)'s list from it (section 6);
+    `scripts/plants-sax-loaded.mjs` plants 7 faults across the probe, its harness and the list.
 - **The Schematron engine (S1)** is also checked on three things a corpus of valid and mutated manifests
   would not reach:
   - Saxon 8.8's dynamic errors. ADL turns any TransformerException into one generic message, so one XPath
@@ -344,20 +355,23 @@ schema validation, comes last.
    with the xml.xsd fetch pinned (#88; section 5). No translation. Then the licensing (#89), and the
    content oracle and the SAX parse's class set (#90; section 5).
 2. The scanner, entity manager, error reporter and XMLMessages: well-formedness and its messages. The
-   134 classes of `oracle/sax-loaded.json`, translated in four parts, each closed by its own checks:
-   - (a) the JDK members they use that the port does not have yet (ResourceBundle, MessageFormat, Locale
-     and the like), from `ledger/jdk-surface.json`;
+   115 classes whose code runs in `oracle/sax-loaded.json` (verifier off), translated in four parts, each
+   closed by its own checks:
+   - (a) the JDK and SAX API members they reference that `ledger/jdk-shims.json` does not cover yet:
+     `ledger/sax-jdk-todo.json` (`npm run sax-jdk`), 101 of the 176 they reference. They come from the
+     slice's per-class references, so the list is an upper bound. (`ledger/jdk-surface.json` lists ADL's
+     own references, not Xerces's; #90 named it here by mistake.)
    - (b) the leaves, each driven by call scenarios recorded on Java 8: XMLChar over every code point,
      XMLMessageFormatter over every key of XMLMessages.properties and a missing one, SymbolTable,
      XMLString, XMLStringBuffer, QName, XMLErrorReporter, XMLParseException;
-   - (c) the readers, EncodingMap and the entity manager;
+   - (c) the entity manager (no reader or EncodingMap code runs; section 5);
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.
 
    The translated files carry the Xerces license (`scripts/third-party-notices.ts` stamps them), and the
    100% coverage gate applies to them: every branch is reached by a scenario recorded on Java 8, as in the
-   Joda translation, which has no coverage exclusions in `src/`. A class of the 134 left for a later part is
+   Joda translation, which has no coverage exclusions in `src/`. A class of the 115 left for a later part is
    listed with its reason, as `scripts/joda-deferral-reasons.ts` lists Joda's.
 3. The DOM built by DOMParser (AbstractDOMParser, the deferred DOM) and the W3C DOM members ADL reads; then
    ADLDOMParser and DOMTreeUtility, which are ADL units.
