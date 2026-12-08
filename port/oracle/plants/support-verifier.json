@@ -1,0 +1,221 @@
+{
+  "plants": [
+    {
+      "name": "MessageBox: the error box shown as an information box",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "  errorBox(string: string | null, string2: string | null): void {\n    JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 0);",
+      "to": "  errorBox(string: string | null, string2: string | null): void {\n    JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 1);"
+    },
+    {
+      "name": "MessageBox: the warning box's type",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 2);",
+      "to": "JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 3);"
+    },
+    {
+      "name": "MessageBox: the severe box does not exit",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "    System.exit(0);",
+      "to": "    // exit removed"
+    },
+    {
+      "name": "MessageBox: the severe box exits before its dialog",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "    JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 0);\n    System.exit(0);",
+      "to": "    System.exit(0);\n    JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 0);"
+    },
+    {
+      "name": "MessageBox: kinds 3 and 2 swapped",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "      case 3: {\n        this.infoBox(string, string2);",
+      "to": "      case 3: {\n        this.warningBox(string, string2);"
+    },
+    {
+      "name": "MessageBox: the unknown kind prints nothing",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "        System.out.println(\"message type was not specified\");",
+      "to": "        // nothing printed"
+    },
+    {
+      "name": "MessageBox: a dialog parented to nothing",
+      "file": "src/org/adl/util/MessageBox.ts",
+      "from": "  infoBox(string: string | null, string2: string | null): void {\n    JavaJOptionPane.showMessageDialog(JavaJFrame.new$(), string, string2, 1);",
+      "to": "  infoBox(string: string | null, string2: string | null): void {\n    JavaJOptionPane.showMessageDialog(null, string, string2, 1);"
+    },
+    {
+      "name": "shim JOptionPane: a null message shown as empty",
+      "file": "src/java/swing.ts",
+      "from": "message === null ? \"null\" : message",
+      "to": "message === null ? \"\" : message"
+    },
+    {
+      "name": "SupportVerifier: one piece supported from 1",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "return parseJavaInt(at(var4, 0)) > 1;",
+      "to": "return parseJavaInt(at(var4, 0)) >= 1;"
+    },
+    {
+      "name": "SupportVerifier: a first piece below 1 supported",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "      if (parseJavaInt(at(var4, 0)) < 1) {\n        var3 = false;",
+      "to": "      if (parseJavaInt(at(var4, 0)) < 1) {\n        var3 = true;"
+    },
+    {
+      "name": "SupportVerifier: 1.3 supported",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "          case 3:\n            var3 = false;",
+      "to": "          case 3:\n            var3 = true;\n            break;\n          case 99:\n            var3 = false;"
+    },
+    {
+      "name": "SupportVerifier: the 1.4 cut-off at _12",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "var3 = this.verifyMinorVersion(var4, 2, 13);",
+      "to": "var3 = this.verifyMinorVersion(var4, 2, 12);"
+    },
+    {
+      "name": "SupportVerifier: the 1.5 cut-off at _11",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "var3 = this.verifyMinorVersion(var4, 0, 10);",
+      "to": "var3 = this.verifyMinorVersion(var4, 0, 11);"
+    },
+    {
+      "name": "SupportVerifier: a later major unsupported",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "          default:\n            var3 = true;",
+      "to": "          default:\n            var3 = false;"
+    },
+    {
+      "name": "SupportVerifier: the update compared with >",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "var4 = parseJavaInt(at(javaSplit(at(var1, 2), \"_\"), 1)) >= var3;",
+      "to": "var4 = parseJavaInt(at(javaSplit(at(var1, 2), \"_\"), 1)) > var3;"
+    },
+    {
+      "name": "SupportVerifier: a later minor with an update unsupported",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "        } else if (var5 > var2) {\n          var4 = true;",
+      "to": "        } else if (var5 > var2) {\n          var4 = false;"
+    },
+    {
+      "name": "SupportVerifier: a minor with no update compared with >=",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "var4 = parseJavaInt(at(var1, 2)) > var2;",
+      "to": "var4 = parseJavaInt(at(var1, 2)) >= var2;"
+    },
+    {
+      "name": "SupportVerifier: two pieces read as a third",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "if (deref(var1).length > 2) {",
+      "to": "if (deref(var1).length >= 2) {"
+    },
+    {
+      "name": "SupportVerifier: split keeps the trailing piece",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "var4 = parseJavaInt(at(javaSplit(at(var1, 2), \"_\"), 1)) >= var3;",
+      "to": "var4 = parseJavaInt(at(deref(at(var1, 2)).split(\"_\"), 1)) >= var3;"
+    },
+    {
+      "name": "SupportVerifier: parseToArray leaves no null piece",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "new Array<string | null>(var3).fill(null);",
+      "to": "new Array<string | null>(var3).fill(\"0\");"
+    },
+    {
+      "name": "SupportVerifier: parseToArray counts one piece fewer",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "    let var3 = 1;",
+      "to": "    let var3 = 0;"
+    },
+    {
+      "name": "SupportVerifier: os.name compared with case",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "if (javaEqualsIgnoreCase(deref(var1), at(SupportVerifier.mNonSupportedOS, var4))) {",
+      "to": "if (deref(var1) === at(SupportVerifier.mNonSupportedOS, var4)) {"
+    },
+    {
+      "name": "SupportVerifier: Windows NT supported",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "[\"Windows 95\", \"Windows 98\", \"Windows NT\"]",
+      "to": "[\"Windows 95\", \"Windows 98\", \"Windows ME\"]"
+    },
+    {
+      "name": "SupportVerifier: Service Pack kept",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "javaReplaceAll(var3, \"Service Pack\", \"SP\")",
+      "to": "javaReplaceAll(var3, \"Service Pack \", \"SP\")"
+    },
+    {
+      "name": "SupportVerifier: the OS separator",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "return javaValueOf(var1) + \" - \" + var4;",
+      "to": "return javaValueOf(var1) + \" \" + var4;"
+    },
+    {
+      "name": "SupportVerifier: an unset patch level shown as null",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "const var3 = String(deref(javaDoPrivileged(var2)));",
+      "to": "const var3 = String(javaDoPrivileged(var2));"
+    },
+    {
+      "name": "SupportVerifier: the box shown for a set variable",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "if (deref(var2) === \"\") {",
+      "to": "if (deref(var2) !== \"\") {"
+    },
+    {
+      "name": "SupportVerifier: the box as a warning",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "MessageBox.new$ISS(1, var4, var3);",
+      "to": "MessageBox.new$ISS(2, var4, var3);"
+    },
+    {
+      "name": "SupportVerifier: the message's quotes",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "const var4 = \"The \\\"\" + javaValueOf(var1)",
+      "to": "const var4 = \"The '\" + javaValueOf(var1)"
+    },
+    {
+      "name": "SupportVerifier: the version getter reads os.name",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "  getCurrentJRE(): string | null {\n    return System.getProperty(\"java.version\");",
+      "to": "  getCurrentJRE(): string | null {\n    return System.getProperty(\"os.name\");"
+    },
+    {
+      "name": "SupportVerifier: \"\" taken as the version",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "if (var1 !== null && var1 !== \"\") {",
+      "to": "if (var1 !== null) {"
+    },
+    {
+      "name": "SupportVerifier: PrivilegedGetSP keeps no value",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "      this.mSPValue = System.getProperty(this.mSPKey);",
+      "to": "      System.getProperty(this.mSPKey);"
+    },
+    {
+      "name": "SupportVerifier: PrivilegedGetSP keeps no key",
+      "file": "src/org/adl/util/support/SupportVerifier.ts",
+      "from": "    this.mSPKey = var2;",
+      "to": "    this.mSPKey = \"sun.os.patch.level\";"
+    },
+    {
+      "name": "shim System.getProperty: a null key not checked",
+      "file": "src/java/system.ts",
+      "from": "if (name === null) throwJava(\"NullPointerException\", \"key can't be null\");",
+      "to": "if (name === null) return null;"
+    },
+    {
+      "name": "shim System.getProperty: an empty key not checked",
+      "file": "src/java/system.ts",
+      "from": "if (name === \"\") throwJava(\"IllegalArgumentException\", \"key can't be empty\");",
+      "to": ""
+    },
+    {
+      "name": "replay: the exit recorded as a Java exception",
+      "file": "test/lib/call-replay.ts",
+      "from": "if (e instanceof ReplayExit) rec.thr = \"portoracle.Exit\";",
+      "to": "if (e instanceof ReplayExit) rec.thr = \"java.lang.Error\";"
+    }
+  ],
+  "equivalent": []
+}

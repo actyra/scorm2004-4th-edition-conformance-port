@@ -31,6 +31,13 @@ import java.util.List;
  * type. oracle/probes/clock-probe.js runs this rewrite over the runtime's and the ADL jars' class files
  * and lists what it changes.
  *
+ * In classes under org/adl/ only, two more static calls are sent elsewhere the same way, to
+ * portoracle.Dialogs (oracle/stubs/portoracle/Dialogs.java): System.exit(int) and
+ * JOptionPane.showMessageDialog(Component, Object, String, int), which ADL's MessageBox calls. The first would
+ * end the recording JVM, the second waits on a person; the stub logs each call for the recording instead.
+ * Each target class gets its own Utf8 and Class constants, appended in the order of the rules, the clock's
+ * first, so a class that calls only the clock is rewritten byte for byte as before.
+ *
  * A class already loaded when the agent starts (java.util.Date is) is retransformed; retransformation
  * may change a constant pool. Any failure halts the JVM: a recording must never go on with a real clock
  * where a pinned one was meant.
@@ -54,7 +61,7 @@ public final class ClockAgent {
                     return null;
                 }
                 try {
-                    byte[] out = redirect(bytes);
+                    byte[] out = redirect(name, bytes);
                     if (out != null) {
                         portoracle.Clock.noteRewritten(name);
                     }
@@ -83,11 +90,38 @@ public final class ClockAgent {
         }
     }
 
+    /** A static call the agent sends elsewhere: owner, name and descriptor, and the class that answers it. */
+    private static final String[][] CLOCK = {{"java/lang/System", "currentTimeMillis", "()J", "portoracle/Clock"}};
+
+    /**
+     * The calls sent elsewhere in classes under org/adl/ only: the clock, and what the original shows the person
+     * at the machine or does to the JVM (oracle/stubs/portoracle/Dialogs.java). Each is a static method, so the
+     * stand-in has the same name and descriptor and the instruction stays as it is.
+     */
+    private static final String[][] ADL = {
+        {"java/lang/System", "currentTimeMillis", "()J", "portoracle/Clock"},
+        {"java/lang/System", "exit", "(I)V", "portoracle/Dialogs"},
+        {"javax/swing/JOptionPane", "showMessageDialog", "(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V", "portoracle/Dialogs"},
+    };
+
+    /** The class file of the class with this internal name, rewritten as the agent does, or null when unchanged. */
+    public static byte[] redirect(String name, byte[] b) throws IOException {
+        return redirect(b, name.startsWith("org/adl/") ? ADL : CLOCK);
+    }
+
     /**
      * The class file with each Methodref to System.currentTimeMillis()J sent to portoracle/Clock, or null
-     * when it has none.
+     * when it has none (the clock rule alone, as for java.util.Date; oracle/probes/clock-probe.js).
      */
     public static byte[] redirect(byte[] b) throws IOException {
+        return redirect(b, CLOCK);
+    }
+
+    /**
+     * The class file with each Methodref matching a rule pointed at the rule's class, or null when none
+     * matches. Per class the rules name: a Utf8 and a Class constant appended, in the order of the rules.
+     */
+    private static byte[] redirect(byte[] b, String[][] rules) throws IOException {
         ByteArrayInputStream bin = new ByteArrayInputStream(b);
         DataInputStream in = new DataInputStream(bin);
         if (in.readInt() != 0xCAFEBABE) {
@@ -146,41 +180,60 @@ public final class ClockAgent {
         }
         int poolEnd = b.length - bin.available();
         List<Integer> targets = new ArrayList<Integer>();
+        List<String> owners = new ArrayList<String>();
+        List<String> targetOwner = new ArrayList<String>();
         for (int i = 1; i < count; i++) {
             if (tag[i] != 10) {
                 continue;
             }
             int cls = a[i];
             int nat = bb[i];
-            boolean system = tag[cls] == 7 && "java/lang/System".equals(utf[a[cls]]);
-            boolean method = tag[nat] == 12 && "currentTimeMillis".equals(utf[a[nat]]) && "()J".equals(utf[bb[nat]]);
-            if (system && method) {
-                targets.add(i);
+            if (tag[cls] != 7 || tag[nat] != 12) {
+                continue;
+            }
+            for (String[] r : rules) {
+                if (r[0].equals(utf[a[cls]]) && r[1].equals(utf[a[nat]]) && r[2].equals(utf[bb[nat]])) {
+                    targets.add(i);
+                    targetOwner.add(r[3]);
+                    if (!owners.contains(r[3])) {
+                        owners.add(r[3]);
+                    }
+                    break;
+                }
             }
         }
         if (targets.isEmpty()) {
             return null;
         }
-        if (count + 2 > 0xFFFF) {
+        // The owners in rule order, so a class's appended constants do not depend on which call comes first.
+        List<String> ordered = new ArrayList<String>();
+        for (String[] r : rules) {
+            if (owners.contains(r[3]) && !ordered.contains(r[3])) {
+                ordered.add(r[3]);
+            }
+        }
+        if (count + 2 * ordered.size() > 0xFFFF) {
             throw new IOException("constant pool full");
         }
         byte[] pool = new byte[poolEnd - poolStart];
         System.arraycopy(b, poolStart, pool, 0, pool.length);
-        int newClass = count + 1;
-        for (int i : targets) {
-            int off = at[i] - poolStart;
+        for (int k = 0; k < targets.size(); k++) {
+            int newClass = count + 2 * ordered.indexOf(targetOwner.get(k)) + 1;
+            int off = at[targets.get(k)] - poolStart;
             pool[off] = (byte) (newClass >> 8);
             pool[off + 1] = (byte) newClass;
         }
         ByteArrayOutputStream bout = new ByteArrayOutputStream(b.length + 32);
         DataOutputStream out = new DataOutputStream(bout);
         out.write(b, 0, 8);
-        out.writeShort(count + 2);
+        out.writeShort(count + 2 * ordered.size());
         out.write(pool);
-        out.writeByte(1);
-        out.writeUTF("portoracle/Clock");
-        out.writeByte(7);
-        out.writeShort(count);
+        for (int k = 0; k < ordered.size(); k++) {
+            out.writeByte(1);
+            out.writeUTF(ordered.get(k));
+            out.writeByte(7);
+            out.writeShort(count + 2 * k);
+        }
         out.write(b, poolEnd, b.length - poolEnd);
         out.flush();
         return bout.toByteArray();

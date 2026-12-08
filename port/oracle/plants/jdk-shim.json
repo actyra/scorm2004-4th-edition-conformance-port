@@ -2223,8 +2223,8 @@
     {
       "name": "shim System.setProperty: a null key's message",
       "file": "src/java/system.ts",
-      "from": "throwJava(\"NullPointerException\", \"key can't be null\");",
-      "to": "throwJava(\"NullPointerException\");"
+      "from": "if (key === null) throwJava(\"NullPointerException\", \"key can't be null\");",
+      "to": "if (key === null) throwJava(\"NullPointerException\");"
     },
     {
       "name": "shim System.setProperty: an empty key allowed",

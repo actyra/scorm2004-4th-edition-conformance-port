@@ -71,10 +71,41 @@ export function setSystemProperty(name: string, value: string | null): void {
   else properties.set(name, value);
 }
 
+/**
+ * The host's System.exit: what ending the JVM means where the port runs. It must not return (a real exit
+ * never does, so no code after the call may run): the replay's double logs the call and throws; a page host
+ * decides what the person sees. ADL's one caller is MessageBox's severe box, after its dialog.
+ */
+export type HostExit = (status: number) => never;
+
+let hostExit: HostExit | null = null;
+
+/** Installs the host's exit (null: none, and System.exit is refused). */
+export function setHostExit(e: HostExit | null): void {
+  hostExit = e;
+}
+
 export const System = {
   out: new PrintStream(),
   err: new PrintStream(true),
-  getProperty(name: string): string | null {
+  /**
+   * System.exit(int): the host's exit. Refused without one, and refused if the host's returns, since every
+   * line after the call would then run where the original's never does.
+   */
+  exit(status: number): never {
+    if (hostExit === null) throw new Error("System.exit: the host has not installed an exit (setHostExit)");
+    hostExit(status);
+    throw new Error("System.exit: the host's exit returned");
+  },
+  /**
+   * System.getProperty(String): Java 8 checks the key first with the same checkKey setProperty runs (a null
+   * key NullPointerException "key can't be null", an empty one IllegalArgumentException "key can't be
+   * empty"; jdk-oracle case "logging", op setProp, for those texts), then the value or null. ADL's one caller
+   * with a key it did not write is SupportVerifier.PrivilegedGetSP (replay support-verifier).
+   */
+  getProperty(name: string | null): string | null {
+    if (name === null) throwJava("NullPointerException", "key can't be null");
+    if (name === "") throwJava("IllegalArgumentException", "key can't be empty");
     return name === "line.separator" ? lineSeparator : (properties.get(name) ?? null);
   },
   /**
