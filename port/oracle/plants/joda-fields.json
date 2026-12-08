@@ -1,0 +1,768 @@
+{
+  "plants": [
+    {
+      "name": "DateTimeFieldType.<clinit>: monthOfYear's ordinal off by one",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "\"monthOfYear\", 7,",
+      "to": "\"monthOfYear\", 8,"
+    },
+    {
+      "name": "DateTimeFieldType.<clinit>: yearOfEra's unit and range swapped",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "\"yearOfEra\", 2, DurationFieldType.years(), DurationFieldType.eras()",
+      "to": "\"yearOfEra\", 2, DurationFieldType.eras(), DurationFieldType.years()"
+    },
+    {
+      "name": "DateTimeFieldType.<clinit>: era has a range type",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "\"era\", 1, DurationFieldType.eras(), null",
+      "to": "\"era\", 1, DurationFieldType.eras(), DurationFieldType.eras()"
+    },
+    {
+      "name": "DateTimeFieldType.<clinit>: weekyearOfCentury misnamed",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "\"weekyearOfCentury\", 9,",
+      "to": "\"weekYearOfCentury\", 9,"
+    },
+    {
+      "name": "DateTimeFieldType.dayOfMonth: answers dayOfYear",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "  static dayOfMonth(): DateTimeFieldType | null {\n    return DateTimeFieldType.DAY_OF_MONTH_TYPE;",
+      "to": "  static dayOfMonth(): DateTimeFieldType | null {\n    return DateTimeFieldType.DAY_OF_YEAR_TYPE;"
+    },
+    {
+      "name": "DateTimeFieldType.<init>: the name not kept",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "    this.iName = name;\n",
+      "to": ""
+    },
+    {
+      "name": "DateTimeFieldType.toString: decorated",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "return this.getName() as string;",
+      "to": "return \"DateTimeFieldType[\" + this.getName() + \"]\";"
+    },
+    {
+      "name": "StandardDateTimeFieldType.<init>: the ordinal not kept",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "    this.iOrdinal = ordinal;\n",
+      "to": ""
+    },
+    {
+      "name": "StandardDateTimeFieldType.getDurationType: the range type",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "  override getDurationType(): DurationFieldType | null {\n    return this.iUnitType;",
+      "to": "  override getDurationType(): DurationFieldType | null {\n    return this.iRangeType;"
+    },
+    {
+      "name": "StandardDateTimeFieldType.getRangeDurationType: the unit type",
+      "file": "src/org/joda/time/DateTimeFieldType.ts",
+      "from": "  override getRangeDurationType(): DurationFieldType | null {\n    return this.iRangeType;",
+      "to": "  override getRangeDurationType(): DurationFieldType | null {\n    return this.iUnitType;"
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(4): unsupported reworded",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "buf += \"is not supported\";",
+      "to": "buf += \"is unsupported\";"
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(4): the bounds tested upper first",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "    if (lowerBound === null) {\n      if (upperBound === null) {",
+      "to": "    if (upperBound === null) {\n      if (lowerBound === null) {"
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(4): larger than the lower bound",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "\"must not be larger than \" + String(upperBound)",
+      "to": "\"must not be larger than \" + String(lowerBound)"
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(4): smaller reworded",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "\"must not be smaller than \"",
+      "to": "\"must not be less than \""
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(4): a space after the comma",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "\",\" + String(upperBound) + \"]\"",
+      "to": "\", \" + String(upperBound) + \"]\""
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(2): null quoted",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "buf += \"null\";",
+      "to": "buf += '\"null\"';"
+    },
+    {
+      "name": "IllegalFieldValueException.createMessage(2): the value not quoted",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "      buf += '\"';\n      buf += value;\n      buf += '\"';",
+      "to": "      buf += value;"
+    },
+    {
+      "name": "IllegalFieldValueException.<init>(4): the number not kept",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "    this.iNumberValue = value;\n",
+      "to": ""
+    },
+    {
+      "name": "IllegalFieldValueException.<init>(4): the upper bound as the lower",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "this.iLowerBound = lowerBound;",
+      "to": "this.iLowerBound = upperBound;"
+    },
+    {
+      "name": "IllegalFieldValueException.<init>(4): no field name",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "    this.iDurationFieldType = null;\n    this.iFieldName = fieldType!.getName();\n    this.iNumberValue = value;",
+      "to": "    this.iDurationFieldType = null;\n    this.iFieldName = null;\n    this.iNumberValue = value;"
+    },
+    {
+      "name": "IllegalFieldValueException.<init>(2): the text not kept",
+      "file": "src/org/joda/time/IllegalFieldValueException.ts",
+      "from": "    this.iStringValue = value;\n",
+      "to": ""
+    },
+    {
+      "name": "IllegalFieldValueException: in package org.joda.time.field",
+      "file": "src/java/runtime.ts",
+      "from": "IllegalFieldValueException: \"org.joda.time\",",
+      "to": "IllegalFieldValueException: \"org.joda.time.field\","
+    },
+    {
+      "name": "FieldUtils.verifyValueBounds(DateTimeField): the lower bound excluded",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (value < lowerBound || value > upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(field!.getType()",
+      "to": "if (value <= lowerBound || value > upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(field!.getType()"
+    },
+    {
+      "name": "FieldUtils.verifyValueBounds(DateTimeField): the upper bound excluded",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (value < lowerBound || value > upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(field!.getType()",
+      "to": "if (value < lowerBound || value >= upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(field!.getType()"
+    },
+    {
+      "name": "FieldUtils.verifyValueBounds(DateTimeField): the bounds reported swapped",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "field!.getType(), value, lowerBound, upperBound)",
+      "to": "field!.getType(), value, upperBound, lowerBound)"
+    },
+    {
+      "name": "FieldUtils.verifyValueBounds(DateTimeField): the field read when the value is in range",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "  static verifyValueBounds$DateTimeFieldIII(field: DateTimeField | null, value: number, lowerBound: number, upperBound: number): void {\n",
+      "to": "  static verifyValueBounds$DateTimeFieldIII(field: DateTimeField | null, value: number, lowerBound: number, upperBound: number): void {\n    field!.getType();\n"
+    },
+    {
+      "name": "FieldUtils.verifyValueBounds(DateTimeFieldType): the lower bound excluded",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (value < lowerBound || value > upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(fieldType,",
+      "to": "if (value <= lowerBound || value > upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(fieldType,"
+    },
+    {
+      "name": "FieldUtils.verifyValueBounds(DateTimeFieldType): the upper bound excluded",
+      "file": "src/org/joda/time/field/FieldUtils.ts",
+      "from": "if (value < lowerBound || value > upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(fieldType,",
+      "to": "if (value < lowerBound || value >= upperBound) {\n      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(fieldType,"
+    },
+    {
+      "name": "BaseDateTimeField.<init>: a null type accepted",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "    if (type === null) {\n      throwJava(\"IllegalArgumentException\", \"The type must not be null\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "BaseDateTimeField.<init>: the type not kept",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "    this.iType$$BaseDateTimeField = type;\n",
+      "to": ""
+    },
+    {
+      "name": "BaseDateTimeField.getName: a fixed name",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "return this.iType$$BaseDateTimeField!.getName();",
+      "to": "return \"field\";"
+    },
+    {
+      "name": "BaseDateTimeField.isSupported: false",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "  override isSupported(): boolean {\n    return true;",
+      "to": "  override isSupported(): boolean {\n    return false;"
+    },
+    {
+      "name": "BaseDateTimeField.add: the value negated",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "return this.getDurationField()!.add$JI(instant, value);",
+      "to": "return this.getDurationField()!.add$JI(instant, -value);"
+    },
+    {
+      "name": "BaseDateTimeField.set(text): Number() instead of convertText",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "const value = this.convertText(text, locale);",
+      "to": "const value = Number(text);"
+    },
+    {
+      "name": "BaseDateTimeField.convertText: JavaScript's lenient parseInt",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "return parseJavaInt(text);",
+      "to": "return parseInt(text as string, 10);"
+    },
+    {
+      "name": "BaseDateTimeField.convertText: an IllegalArgumentException",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "throw IllegalFieldValueException.new$DateTimeFieldTypeS(this.getType(), text);",
+      "to": "throwJava(\"IllegalArgumentException\", text);"
+    },
+    {
+      "name": "BaseDateTimeField.isLeap: true",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "  override isLeap(_instant: bigint): boolean {\n    return false;",
+      "to": "  override isLeap(_instant: bigint): boolean {\n    return true;"
+    },
+    {
+      "name": "BaseDateTimeField.getLeapDurationField: the duration field",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "  override getLeapDurationField(): DurationField | null {\n    return null;",
+      "to": "  override getLeapDurationField(): DurationField | null {\n    return this.getDurationField();"
+    },
+    {
+      "name": "BaseDateTimeField.getMaximumValue(J): the minimum",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "  override getMaximumValue$J(_instant: bigint): number {\n    return this.getMaximumValue$();",
+      "to": "  override getMaximumValue$J(_instant: bigint): number {\n    return this.getMinimumValue$();"
+    },
+    {
+      "name": "BaseDateTimeField.toString: other brackets",
+      "file": "src/org/joda/time/field/BaseDateTimeField.ts",
+      "from": "return \"DateTimeField[\" + String(this.getName()) + \"]\";",
+      "to": "return \"DateTimeField(\" + String(this.getName()) + \")\";"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.<init>: an imprecise unit accepted",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "    if (!unit!.isPrecise()) {\n      throwJava(\"IllegalArgumentException\", \"Unit duration field must be precise\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "PreciseDurationDateTimeField.<init>: a 0 ms unit accepted",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "if (this.iUnitMillis$$PreciseDurationDateTimeField < 1n) {",
+      "to": "if (this.iUnitMillis$$PreciseDurationDateTimeField < 0n) {"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.<init>: the unit field not kept",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "    this.iUnitField = unit;\n",
+      "to": ""
+    },
+    {
+      "name": "PreciseDurationDateTimeField.roundFloor: 0 as negative",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "    if (instant >= 0n) {\n      return toJavaLong(instant - (instant % unit));",
+      "to": "    if (instant > 0n) {\n      return toJavaLong(instant - (instant % unit));"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.roundFloor: no + 1 for a negative instant",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "    instant = toJavaLong(instant + 1n);\n    return toJavaLong(toJavaLong(instant - (instant % unit)) - unit);",
+      "to": "    return toJavaLong(toJavaLong(instant - (instant % unit)) - unit);"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.roundFloor: the negative result does not wrap",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "return toJavaLong(toJavaLong(instant - (instant % unit)) - unit);",
+      "to": "return instant - (instant % unit) - unit;"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.remainder: 0 as negative",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "    if (instant >= 0n) {\n      return instant % unit;",
+      "to": "    if (instant > 0n) {\n      return instant % unit;"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.remainder: a negative instant's remainder + unit",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "return toJavaLong(toJavaLong((toJavaLong(instant + 1n) % unit) + unit) - 1n);",
+      "to": "return (instant % unit) + unit;"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.getMinimumValue: 1",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "  override getMinimumValue$(): number {\n    return 0;",
+      "to": "  override getMinimumValue$(): number {\n    return 1;"
+    },
+    {
+      "name": "PreciseDurationDateTimeField.getUnitMillis: a fixed second",
+      "file": "src/org/joda/time/field/PreciseDurationDateTimeField.ts",
+      "from": "  getUnitMillis(): bigint {\n    return this.iUnitMillis$$PreciseDurationDateTimeField;",
+      "to": "  getUnitMillis(): bigint {\n    return 1000n;"
+    },
+    {
+      "name": "PreciseDateTimeField.<init>: an imprecise range accepted",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "    if (!range!.isPrecise()) {\n      throwJava(\"IllegalArgumentException\", \"Range duration field must be precise\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "PreciseDateTimeField.<init>: a range of 1 accepted",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "if (this.iRange < 2) {",
+      "to": "if (this.iRange < 1) {"
+    },
+    {
+      "name": "PreciseDateTimeField.<init>: the range not cast to int",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "this.iRange = javaLongToInt(javaLongDiv(rangeMillis, this.getUnitMillis()));",
+      "to": "this.iRange = Number(javaLongDiv(rangeMillis, this.getUnitMillis()));"
+    },
+    {
+      "name": "PreciseDateTimeField.<init>: the range field not kept",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "    this.iRangeField$$PreciseDateTimeField = range;\n",
+      "to": ""
+    },
+    {
+      "name": "PreciseDateTimeField.get: no modulo for a positive instant",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "return javaLongToInt(javaLongDiv(instant, this.getUnitMillis()) % range);",
+      "to": "return javaLongToInt(javaLongDiv(instant, this.getUnitMillis()));"
+    },
+    {
+      "name": "PreciseDateTimeField.get: no - 1 for a negative instant",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "return (this.iRange - 1 + javaLongToInt(",
+      "to": "return (this.iRange + javaLongToInt("
+    },
+    {
+      "name": "PreciseDateTimeField.get: no + 1 for a negative instant",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "javaLongDiv(toJavaLong(instant + 1n), this.getUnitMillis())",
+      "to": "javaLongDiv(instant, this.getUnitMillis())"
+    },
+    {
+      "name": "PreciseDateTimeField.set: the maximum + 1 allowed",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "this.getMinimumValue$(), this.getMaximumValue$());",
+      "to": "this.getMinimumValue$(), this.getMaximumValue$() + 1);"
+    },
+    {
+      "name": "PreciseDateTimeField.set: the sum does not wrap",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "return toJavaLong(instant + toJavaLong(BigInt((value - this.get(instant)) | 0) * this.iUnitMillis$$PreciseDurationDateTimeField));",
+      "to": "return instant + toJavaLong(BigInt((value - this.get(instant)) | 0) * this.iUnitMillis$$PreciseDurationDateTimeField);"
+    },
+    {
+      "name": "PreciseDateTimeField.getMaximumValue: the range itself",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "return (this.iRange - 1) | 0;",
+      "to": "return this.iRange;"
+    },
+    {
+      "name": "PreciseDateTimeField.getRangeDurationField: the unit field",
+      "file": "src/org/joda/time/field/PreciseDateTimeField.ts",
+      "from": "return this.iRangeField$$PreciseDateTimeField;",
+      "to": "return this.getDurationField();"
+    },
+    {
+      "name": "DecoratedDateTimeField.<init>: the field checked before the type",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "    super.init$O(type);\n    if (field === null) {\n      throwJava(\"IllegalArgumentException\", \"The field must not be null\");\n    }\n",
+      "to": "    if (field === null) {\n      throwJava(\"IllegalArgumentException\", \"The field must not be null\");\n    }\n    super.init$O(type);\n"
+    },
+    {
+      "name": "DecoratedDateTimeField.<init>: a null field not refused",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "    if (field === null) {\n      throwJava(\"IllegalArgumentException\", \"The field must not be null\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "DecoratedDateTimeField.<init>: an unsupported field accepted",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "    if (!field.isSupported()) {\n      throwJava(\"IllegalArgumentException\", \"The field must be supported\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "DecoratedDateTimeField.get: one more",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "return this.iField$$DecoratedDateTimeField!.get(instant);",
+      "to": "return (this.iField$$DecoratedDateTimeField!.get(instant) + 1) | 0;"
+    },
+    {
+      "name": "DecoratedDateTimeField.set: the instant unchanged",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "return this.iField$$DecoratedDateTimeField!.set$JI(instant, value);",
+      "to": "return instant;"
+    },
+    {
+      "name": "DecoratedDateTimeField.getDurationField: the range field",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "return this.iField$$DecoratedDateTimeField!.getDurationField();",
+      "to": "return this.iField$$DecoratedDateTimeField!.getRangeDurationField();"
+    },
+    {
+      "name": "DecoratedDateTimeField.getRangeDurationField: null",
+      "file": "src/org/joda/time/field/DecoratedDateTimeField.ts",
+      "from": "return this.iField$$DecoratedDateTimeField!.getRangeDurationField();",
+      "to": "return null;"
+    },
+    {
+      "name": "OffsetDateTimeField.<init>(field, offset): no type taken from the field",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "this.init$OOIII(field, field === null ? null : field.getType(), offset, INT_MIN, INT_MAX);",
+      "to": "this.init$OOIII(field, null, offset, INT_MIN, INT_MAX);"
+    },
+    {
+      "name": "OffsetDateTimeField.<init>: a zero offset accepted",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "    if (offset === 0) {\n      throwJava(\"IllegalArgumentException\", \"The offset cannot be zero\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "OffsetDateTimeField.<init>: the minimum not clamped",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "minValue < ((field!.getMinimumValue$() + offset) | 0) ? (field!.getMinimumValue$() + offset) | 0 : minValue;",
+      "to": "minValue;"
+    },
+    {
+      "name": "OffsetDateTimeField.<init>: the maximum not clamped",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "maxValue > ((field!.getMaximumValue$() + offset) | 0) ? (field!.getMaximumValue$() + offset) | 0 : maxValue;",
+      "to": "maxValue;"
+    },
+    {
+      "name": "OffsetDateTimeField.<init>: the shifted maximum does not wrap",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "maxValue > ((field!.getMaximumValue$() + offset) | 0) ? (field!.getMaximumValue$() + offset) | 0 : maxValue;",
+      "to": "maxValue > field!.getMaximumValue$() + offset ? field!.getMaximumValue$() + offset : maxValue;"
+    },
+    {
+      "name": "OffsetDateTimeField.get: no offset",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "return (super.get(instant) + this.iOffset) | 0;",
+      "to": "return super.get(instant) | 0;"
+    },
+    {
+      "name": "OffsetDateTimeField.add: no check after adding",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, this.get(instant), this.iMin$$OffsetDateTimeField, this.iMax$$OffsetDateTimeField);\n",
+      "to": ""
+    },
+    {
+      "name": "OffsetDateTimeField.set: no check",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, this.iMin$$OffsetDateTimeField, this.iMax$$OffsetDateTimeField);\n",
+      "to": ""
+    },
+    {
+      "name": "OffsetDateTimeField.set: the offset added",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "(value - this.iOffset) | 0",
+      "to": "(value + this.iOffset) | 0"
+    },
+    {
+      "name": "OffsetDateTimeField.isLeap: true",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "return this.getWrappedField()!.isLeap(instant);",
+      "to": "return true;"
+    },
+    {
+      "name": "OffsetDateTimeField.getMinimumValue: the maximum",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "  override getMinimumValue$(): number {\n    return this.iMin$$OffsetDateTimeField;",
+      "to": "  override getMinimumValue$(): number {\n    return this.iMax$$OffsetDateTimeField;"
+    },
+    {
+      "name": "OffsetDateTimeField.remainder: the floor",
+      "file": "src/org/joda/time/field/OffsetDateTimeField.ts",
+      "from": "return this.getWrappedField()!.remainder(instant);",
+      "to": "return this.getWrappedField()!.roundFloor(instant);"
+    },
+    {
+      "name": "DividedDateTimeField.<init>: a divisor of 1 accepted",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "if (divisor < 2) {",
+      "to": "if (divisor < 1) {"
+    },
+    {
+      "name": "DividedDateTimeField.<init>: the duration field typed by the range type",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "type!.getDurationType(), divisor)",
+      "to": "type!.getRangeDurationType(), divisor)"
+    },
+    {
+      "name": "DividedDateTimeField.<init>: a field without a duration field refused",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "unitField === null ? null : ScaledDurationField.new$OOI(unitField, type!.getDurationType(), divisor)",
+      "to": "ScaledDurationField.new$OOI(unitField, type!.getDurationType(), divisor)"
+    },
+    {
+      "name": "DividedDateTimeField.<init>: the minimum truncated",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "const min = i >= 0 ? (i / divisor) | 0 : (((i + 1) / divisor) | 0) - 1;",
+      "to": "const min = (i / divisor) | 0;"
+    },
+    {
+      "name": "DividedDateTimeField.<init>: the maximum truncated",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "const max = j >= 0 ? (j / divisor) | 0 : (((j + 1) / divisor) | 0) - 1;",
+      "to": "const max = (j / divisor) | 0;"
+    },
+    {
+      "name": "DividedDateTimeField.get: a negative value truncated",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "    return (((value + 1) / this.iDivisor$$DividedDateTimeField) | 0) - 1;",
+      "to": "    return (value / this.iDivisor$$DividedDateTimeField) | 0;"
+    },
+    {
+      "name": "DividedDateTimeField.add: amount * divisor does not wrap",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "Math.imul(amount, this.iDivisor$$DividedDateTimeField)",
+      "to": "amount * this.iDivisor$$DividedDateTimeField"
+    },
+    {
+      "name": "DividedDateTimeField.set: no check",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "    FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, this.iMin$$DividedDateTimeField, this.iMax$$DividedDateTimeField);\n",
+      "to": ""
+    },
+    {
+      "name": "DividedDateTimeField.set: the remainder lost",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "(Math.imul(value, this.iDivisor$$DividedDateTimeField) + remainder) | 0",
+      "to": "Math.imul(value, this.iDivisor$$DividedDateTimeField)"
+    },
+    {
+      "name": "DividedDateTimeField.getRemainder: a negative value's JavaScript remainder",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "return (this.iDivisor$$DividedDateTimeField - 1 + ((value + 1) % this.iDivisor$$DividedDateTimeField)) | 0;",
+      "to": "return value % this.iDivisor$$DividedDateTimeField;"
+    },
+    {
+      "name": "DividedDateTimeField.roundFloor: the wrapped field's floor",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "return field.roundFloor(field.set$JI(instant, Math.imul(this.get(instant), this.iDivisor$$DividedDateTimeField)));",
+      "to": "return field.roundFloor(instant);"
+    },
+    {
+      "name": "DividedDateTimeField.remainder: BaseDateTimeField's instant - roundFloor",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "return this.set$JI(instant, this.get(this.getWrappedField()!.remainder(instant)));",
+      "to": "return instant - this.roundFloor(instant);"
+    },
+    {
+      "name": "DividedDateTimeField.getDurationField: an equal ScaledDurationField made on each call",
+      "file": "src/org/joda/time/field/DividedDateTimeField.ts",
+      "from": "  override getDurationField(): DurationField | null {\n    return this.iDurationField$$DividedDateTimeField;",
+      "to": "  override getDurationField(): DurationField | null {\n    const unit = this.getWrappedField()!.getDurationField();\n    return unit === null ? null : ScaledDurationField.new$OOI(unit, this.getType()!.getDurationType(), this.iDivisor$$DividedDateTimeField);"
+    },
+    {
+      "name": "RemainderDateTimeField.<init>(3): a divisor of 1 accepted",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "if (divisor < 2) {",
+      "to": "if (divisor < 1) {"
+    },
+    {
+      "name": "RemainderDateTimeField.<init>(3): the range field typed by the unit type",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "type!.getRangeDurationType(), divisor)",
+      "to": "type!.getDurationType(), divisor)"
+    },
+    {
+      "name": "RemainderDateTimeField.<init>(3): a field without a duration field refused",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "rangeField === null ? null : ScaledDurationField.new$OOI(rangeField, type!.getRangeDurationType(), divisor)",
+      "to": "ScaledDurationField.new$OOI(rangeField, type!.getRangeDurationType(), divisor)"
+    },
+    {
+      "name": "RemainderDateTimeField.<init>(divided): no type",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "this.init$OO(divided, divided!.getType());",
+      "to": "this.init$OO(divided, null);"
+    },
+    {
+      "name": "RemainderDateTimeField.<init>(divided, type): a divisor of 2",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "this.iDivisor$$RemainderDateTimeField = divided!.iDivisor$$DividedDateTimeField;",
+      "to": "this.iDivisor$$RemainderDateTimeField = 2;"
+    },
+    {
+      "name": "RemainderDateTimeField.<init>(divided, type): the wrapped field's duration field as the range",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "this.iRangeField$$RemainderDateTimeField = divided!.iDurationField$$DividedDateTimeField;",
+      "to": "this.iRangeField$$RemainderDateTimeField = divided!.getWrappedField()!.getDurationField();"
+    },
+    {
+      "name": "RemainderDateTimeField.get: a negative value's JavaScript remainder",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "return (this.iDivisor$$RemainderDateTimeField - 1 + ((value + 1) % this.iDivisor$$RemainderDateTimeField)) | 0;",
+      "to": "return value % this.iDivisor$$RemainderDateTimeField;"
+    },
+    {
+      "name": "RemainderDateTimeField.set: the divisor itself allowed",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, 0, (this.iDivisor$$RemainderDateTimeField - 1) | 0);",
+      "to": "FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, 0, this.iDivisor$$RemainderDateTimeField);"
+    },
+    {
+      "name": "RemainderDateTimeField.set: the quotient lost",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "(Math.imul(divided, this.iDivisor$$RemainderDateTimeField) + value) | 0",
+      "to": "value"
+    },
+    {
+      "name": "RemainderDateTimeField.getDivided: a negative value truncated",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "return (((value + 1) / this.iDivisor$$RemainderDateTimeField) | 0) - 1;",
+      "to": "return (value / this.iDivisor$$RemainderDateTimeField) | 0;"
+    },
+    {
+      "name": "RemainderDateTimeField.getMinimumValue: 1",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "  override getMinimumValue$(): number {\n    return 0;",
+      "to": "  override getMinimumValue$(): number {\n    return 1;"
+    },
+    {
+      "name": "RemainderDateTimeField.getMaximumValue: the divisor",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "return (this.iDivisor$$RemainderDateTimeField - 1) | 0;\n",
+      "to": "return this.iDivisor$$RemainderDateTimeField;\n"
+    },
+    {
+      "name": "RemainderDateTimeField.roundFloor: the wrapped field's remainder",
+      "file": "src/org/joda/time/field/RemainderDateTimeField.ts",
+      "from": "    return this.getWrappedField()!.roundFloor(instant);",
+      "to": "    return this.getWrappedField()!.remainder(instant);"
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.<init>: a nonzero minimum accepted",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "    if (field!.getMinimumValue$() !== 0) {\n      throwJava(\"IllegalArgumentException\", \"Wrapped field's minumum value must be zero\");\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.<init>: the misspelling corrected",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "minumum value must be zero\"",
+      "to": "minimum value must be zero\""
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.get: 0 not mapped to the maximum",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "    if (value === 0) {\n      value = this.getMaximumValue$();\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.set: the maximum not mapped to 0",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "    if (value === max) {\n      value = 0;\n    }\n",
+      "to": ""
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.set: 0 allowed",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, 1, max);",
+      "to": "FieldUtils.verifyValueBounds$DateTimeFieldIII(this, value, 0, max);"
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.add: the value negated",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "return this.getWrappedField()!.add$JI(instant, value);",
+      "to": "return this.getWrappedField()!.add$JI(instant, -value);"
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.getMinimumValue: 0",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "  override getMinimumValue$(): number {\n    return 1;",
+      "to": "  override getMinimumValue$(): number {\n    return 0;"
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.getMaximumValue: no + 1",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "return (this.getWrappedField()!.getMaximumValue$() + 1) | 0;",
+      "to": "return this.getWrappedField()!.getMaximumValue$();"
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.getMaximumValue(J): no + 1",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "return (this.getWrappedField()!.getMaximumValue$J(instant) + 1) | 0;",
+      "to": "return this.getWrappedField()!.getMaximumValue$J(instant);"
+    },
+    {
+      "name": "ZeroIsMaxDateTimeField.remainder: the floor",
+      "file": "src/org/joda/time/field/ZeroIsMaxDateTimeField.ts",
+      "from": "return this.getWrappedField()!.remainder(instant);",
+      "to": "return this.getWrappedField()!.roundFloor(instant);"
+    },
+    {
+      "name": "UnsupportedDateTimeField.$clinit: the cache not reset",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "    UnsupportedDateTimeField.cCache = null;\n  }",
+      "to": "  }"
+    },
+    {
+      "name": "UnsupportedDateTimeField.getInstance: a cached field kept for another duration field",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "      if (field !== null && field.getDurationField() !== durationField) {\n        field = null;\n      }\n",
+      "to": ""
+    },
+    {
+      "name": "UnsupportedDateTimeField.getInstance: nothing cached",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "      UnsupportedDateTimeField.cCache.put(type, field);\n",
+      "to": ""
+    },
+    {
+      "name": "UnsupportedDateTimeField.<init>: a null duration field accepted",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "if (type === null || durationField === null) {",
+      "to": "if (type === null) {"
+    },
+    {
+      "name": "UnsupportedDateTimeField.isSupported: true",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "  override isSupported(): boolean {\n    return false;",
+      "to": "  override isSupported(): boolean {\n    return true;"
+    },
+    {
+      "name": "UnsupportedDateTimeField.add: unsupported too",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "return this.getDurationField()!.add$JI(instant, value);",
+      "to": "throw this.unsupported();"
+    },
+    {
+      "name": "UnsupportedDateTimeField.getRangeDurationField: the duration field",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "  override getRangeDurationField(): DurationField | null {\n    return null;",
+      "to": "  override getRangeDurationField(): DurationField | null {\n    return this.iDurationField$$UnsupportedDateTimeField;"
+    },
+    {
+      "name": "UnsupportedDateTimeField.toString: the type's name",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "return \"UnsupportedDateTimeField\";",
+      "to": "return String(this.iType$$UnsupportedDateTimeField);"
+    },
+    {
+      "name": "UnsupportedDateTimeField.unsupported: reworded",
+      "file": "src/org/joda/time/field/UnsupportedDateTimeField.ts",
+      "from": "\" field is unsupported\"",
+      "to": "\" field is not supported\""
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "PreciseDateTimeField.set: the int difference value - get(instant) not wrapped",
+      "reason": "set checks value against [0, iRange - 1] first, and get always answers in [0, iRange - 1] (iRange is at least 2), so the difference lies in [-(iRange - 1), iRange - 1], an int without wrapping."
+    },
+    {
+      "name": "PreciseDateTimeField.set: difference * iUnitMillis not wrapped",
+      "reason": "|difference| <= iRange - 1 and iRange = (int) (rangeMillis / iUnitMillis) <= rangeMillis / iUnitMillis when the cast keeps the value, so |difference * iUnitMillis| < rangeMillis <= Long.MAX_VALUE. When the cast truncates (rangeMillis / iUnitMillis past an int), the kept iRange is still at most 2^31 - 1 and iUnitMillis at most rangeMillis / 2^31, so the product stays below 2^31 * rangeMillis / 2^31 = rangeMillis."
+    },
+    {
+      "name": "IllegalFieldValueException.new$(4): a null type's name read as null instead of a NullPointerException",
+      "reason": "init$ reads fieldType.getName() again for iFieldName, so a null type throws the same NullPointerException there, before any field the replay could read is set; the record is the same thrown NullPointerException."
+    }
+  ]
+}

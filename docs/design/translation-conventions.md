@@ -65,6 +65,12 @@ export class Messages {
   coverage and plants by its lines, and the Joda JDK gate (`test/jdk-surface.test.ts`) by the JDK
   references of the members it has translated, read method by method from the jar. A split file says
   in its header which members are still to come and in which batch.
+- A reached member is also held back when no object that runs it can be built yet: an inherited member
+  whose every translated subclass overrides it. Batch B met three (`BaseDateTimeField.remainder`,
+  `PreciseDurationDateTimeField.set` and `getMaximumValueForSet`): only chronology fields inherit them.
+  Translating them early would leave lines no replay reaches. A coverage exemption is not the answer,
+  because exemptions are for code dead *in the original* (section 6), and these members run there. So
+  they come with the first subclass that inherits them, and until then their class is split.
 
 ## 3. Names, overloads, constructors
 
@@ -110,6 +116,14 @@ export class Messages {
   The TypeScript `constructor` is never written. A `this(...)` call becomes `this.init$<other>(...)`, and
   then the field initializers are not repeated (javac puts them only in constructors that call `super`).
   Java's `new Sub(5)` becomes `Sub.new$I(5)`.
+  Letters can give two classes in one hierarchy the same `init$` name for different signatures:
+  `RemainderDateTimeField(DividedDateTimeField)` is `init$O`, as `BaseDateTimeField(DateTimeFieldType)`
+  is, and `RemainderDateTimeField(DividedDateTimeField, DateTimeFieldType)` is `init$OO`, as
+  `DecoratedDateTimeField(DateTimeField, DateTimeFieldType)` is. TypeScript then sees an override. That
+  does no harm, because a constructor body runs only through its own `new$` or an explicit
+  `super.init$...` call, never through dispatch. The subclass declares the parameter as the union of both
+  types and narrows it with `as` where it is used, and its header says so. A `super.init$OO(...)` call in
+  the subclass still reaches the superclass's body.
 - **Static initializers** (`<clinit>`) become one `static $clinit(): void` that assigns the static fields
   in source order (static fields are declared with Java defaults). The module ends with
   `registerClass(C)` (src/java/classes.ts), which runs `$clinit` once and records the class under its
@@ -196,6 +210,8 @@ own oracle-checked tests.
 | `System.out.println` | `System.out.println` from port/src/java/system.ts (recorded by the replay; a host sink in production). |
 | `ResourceBundle` / `.properties` | `ResourceBundle.getBundle(name)` over the carried `.properties` text, parsed by Java's `Properties.load` rules (ISO-8859-1, `\uXXXX`, continuations). |
 | exception text (`"..." + e`) | `JavaException.toString()` gives `java.lang.X` or `java.lang.X: message`, as `Throwable.toString` does. |
+| a library exception class (`org.joda.time.IllegalFieldValueException extends IllegalArgumentException`) | A TypeScript class extending `JavaException`. Its private TypeScript `constructor(message)` is the Java `super(message)` call, so each `new$` factory computes the message first, as Java evaluates `super(...)`'s argument before the body runs. Then `init$...` sets the fields. `runtime.ts` gets two entries: `HIERARCHY` (its superclass, so that `caught(e, "IllegalArgumentException")` matches it) and `PACKAGE` (so that `toString` prints `org.joda.time.IllegalFieldValueException: ...`). `test/jdk-surface.test.ts` holds both entries of every translated Joda exception class to the jar's class file (through `ledger/joda-slice.json`), because no replay in the batch catches `IllegalArgumentException` and so none could see a wrong superclass. |
+| `java.lang.Number` parameters and fields, `new Integer(i)` | `number \| null`: the boxed Integer is the int itself (`ledger/jdk-shims.json`, `Integer.<init>(I)`). `String(n)` prints a non-null Number as `Integer.toString` does and null as `"null"`, as `StringBuffer.append(Object)` does. A scenario passes an int for a `Number` parameter, which the oracle boxes as an Integer (section 6). |
 | `synchronized`, `wait/notify`, threads | See 5. |
 | `Math.round(double)` | `javaRound` (returns `bigint`; profile site S6). `(long) d` is `doubleToJavaLong` (NaN to 0, clamped). |
 | `s.equals(x)` written as an operator | `deref(s) === x`: `deref` keeps the NullPointerException the call would throw on a null receiver. Without it `null === x` is just `false`. |
@@ -395,6 +411,32 @@ scenario on two runs in a row; with it, two runs reproduce the committed golden 
 the comparison checks the set of children and not their order. The generator itself is checked against
 the JVM with fixed seeds (`random` and `randomAbsRem` in `oracle/jdk-cases.ts`); only the unseeded draw
 is order-free.
+
+**Number arguments.** A `java.lang.Number` parameter (`IllegalFieldValueException`'s value and bounds)
+takes a JSON int, which the oracle boxes as an `Integer`: the one Number the reached code makes
+(`FieldUtils.verifyValueBounds`). A number that is not an int is a harness error on both sides.
+`test/joda-fields.test.ts` runs 1.5, 2^31, -2^31 - 1 and NaN through the replay, with both ends of the
+int range as values. The oracle was run with throwaway scenarios: 1.5 and 2^31 stop it with
+`call-oracle: Number argument ... is not an int`, and the int ends record the same message the replay
+test expects. NaN has no JSON form, so it exists only on the replay side.
+
+**Test doubles.** Some inputs the original accepts cannot be made from translated code yet. For example,
+an imprecise `DurationField` comes only from chronologies. A `double` step (`{ double: "<name>", as: "d" }`)
+makes one by name, recorded as `{"double": "<name>"}`. The oracle builds it with Nashorn's `Java.extend`
+over the Joda class, implementing only the methods listed in `DOUBLES` (`oracle/call-oracle.js`).
+`test/lib/doubles.ts` defines the same doubles. Two rules of `Java.extend` set what the TypeScript side
+must do. A script function overrides every overload of its name, so a listed name answers the same from
+each overload. Every abstract method the script leaves out throws a bare `UnsupportedOperationException`,
+so each unlisted method of the translated class does the same. The doubles are checked through the
+golden, not against a reading of `Java.extend`'s documentation: the joda-fields scenarios call fields built on the
+`unitlessDateTimeField` double, whose `get`, `set`, `roundFloor` and `remainder` reach the double's
+unlisted methods, and the JVM records `java.lang.UnsupportedOperationException` for each. A double stands
+in only for an argument. The code under test is always the translation's own class. An unknown double
+name is a harness error on both sides: the replay test runs one, and a throwaway oracle scenario stopped
+with `double step: unknown double noSuchDouble`. Batch B has two doubles: `impreciseDurationField`, for the
+constructors that refuse an imprecise unit or range, and `unitlessDateTimeField`, a supported field
+without a duration field, for the `DividedDateTimeField` and `RemainderDateTimeField` branches that
+then make no scaled field.
 
 Four gates stand behind every translated class, and a class is not done until all four pass:
 

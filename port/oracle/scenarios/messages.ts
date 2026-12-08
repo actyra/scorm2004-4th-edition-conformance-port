@@ -30,6 +30,8 @@ export interface Step {
   same?: [string, string];
   element?: string;
   index?: number;
+  /** A test double by name (oracle/call-oracle.js header, DOUBLES; test/lib/doubles.ts). */
+  double?: string;
   field?: string;
   canon?: "commaParts";
   method?: string;

@@ -1,18 +1,22 @@
+// @port java:org.joda.time.field.FieldUtils
 // Translated from port/decompiled/cfr/joda-time-1.1/org/joda/time/field/FieldUtils.java (Vineflower's text
 // is the same).
 //
-// Partly translated: this file has the four reached overflow checks. The slice's two other reached members,
-// verifyValueBounds(DateTimeField, ...) and verifyValueBounds(DateTimeFieldType, ...), throw
-// IllegalFieldValueException and come with it in a later batch (docs/design/joda-slice.md section 11). A
-// class split across pull requests carries member tags only; the class's own @port tag is added with its
-// last member, and from then on ledger rule R4 holds the file to all of them (translation-conventions.md
-// section 2). The private constructor and the unreached helpers (safeNegate, safeSubtract,
-// safeMultiplyToInt, verifyValueBounds(String, ...), getWrappedValue) are not translated.
+// Split across two pull requests (translation-conventions.md section 2): the four overflow checks came with
+// the duration fields (PR #18), and the two reached verifyValueBounds overloads with IllegalFieldValueException
+// (docs/design/joda-slice.md section 11). With them every reached member is here, so the class has its unit
+// tag, and ledger rule R4 holds the file to all six. The private constructor and the unreached helpers
+// (safeNegate, safeSubtract, safeMultiplyToInt, verifyValueBounds(String, ...), getWrappedValue) are not
+// translated.
 //
 // The messages are string concatenations (javac's StringBuffer.append(int|long)): a bigint prints as
-// Long.toString does, without a suffix.
+// Long.toString does, without a suffix. verifyValueBounds boxes its three ints as new Integer(...), which the
+// port passes as the ints themselves (ledger/jdk-shims.json, Integer.<init>(I)).
 import { registerClass } from "../../../../java/classes.ts";
 import { javaLongDiv, throwJava, toJavaLong } from "../../../../java/runtime.ts";
+import type { DateTimeField } from "../DateTimeField.ts";
+import type { DateTimeFieldType } from "../DateTimeFieldType.ts";
+import { IllegalFieldValueException } from "../IllegalFieldValueException.ts";
 
 const INT_MIN = -2147483648n;
 const INT_MAX = 2147483647n;
@@ -59,6 +63,20 @@ export class FieldUtils {
       return Number(value);
     }
     throwJava("ArithmeticException", "Value cannot fit in an int: " + value);
+  }
+
+  // @port java:org.joda.time.field.FieldUtils#verifyValueBounds(Lorg/joda/time/DateTimeField;III)V
+  static verifyValueBounds$DateTimeFieldIII(field: DateTimeField | null, value: number, lowerBound: number, upperBound: number): void {
+    if (value < lowerBound || value > upperBound) {
+      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(field!.getType(), value, lowerBound, upperBound);
+    }
+  }
+
+  // @port java:org.joda.time.field.FieldUtils#verifyValueBounds(Lorg/joda/time/DateTimeFieldType;III)V
+  static verifyValueBounds$DateTimeFieldTypeIII(fieldType: DateTimeFieldType | null, value: number, lowerBound: number, upperBound: number): void {
+    if (value < lowerBound || value > upperBound) {
+      throw IllegalFieldValueException.new$DateTimeFieldTypeNumberNumberNumber(fieldType, value, lowerBound, upperBound);
+    }
   }
 }
 

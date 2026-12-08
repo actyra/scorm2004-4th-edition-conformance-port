@@ -61,6 +61,8 @@ const HIERARCHY: Record<string, string> = {
   IOException: "Exception",
   FileNotFoundException: "IOException",
   UnsupportedEncodingException: "IOException",
+  // Translated library classes that extend a JDK exception (their modules subclass JavaException).
+  IllegalFieldValueException: "IllegalArgumentException",
 };
 
 /** The simple name of an exception class's superclass, following the table above; null for Throwable. */
@@ -80,6 +82,7 @@ const PACKAGE: Record<string, string> = {
   IOException: "java.io",
   FileNotFoundException: "java.io",
   UnsupportedEncodingException: "java.io",
+  IllegalFieldValueException: "org.joda.time",
 };
 
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */

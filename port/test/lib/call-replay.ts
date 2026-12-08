@@ -23,6 +23,7 @@ import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
+import { makeDouble } from "./doubles.ts";
 
 export interface Step {
   new?: string;
@@ -42,6 +43,8 @@ export interface Step {
   /** Element `index` of the array the ref holds (oracle/call-oracle.js header). */
   element?: string;
   index?: number;
+  /** A test double by name (oracle/call-oracle.js header; test/lib/doubles.ts). */
+  double?: string;
   field?: string;
   canon?: "commaParts";
   method?: string;
@@ -99,6 +102,10 @@ function convertArg(a: unknown, d: string | undefined): unknown {
     if (!isLongParam) throw new Error(`replay: {long} argument for parameter type ${d}`);
     if (typeof t !== "string" || !/^-?[0-9]+$/.test(t)) throw new Error("replay: {long} argument must be decimal text");
     return toJavaLongExact(t);
+  }
+  // As the oracle does: a number for a java.lang.Number parameter is an Integer, so it must be an int.
+  if (d === "Ljava/lang/Number;" && typeof a === "number" && !(Number.isInteger(a) && a >= -2147483648 && a <= 2147483647)) {
+    throw new Error(`replay: Number argument ${a} is not an int`);
   }
   if (isLongParam && typeof a === "number") {
     if (!Number.isSafeInteger(a)) throw new Error(`replay: long argument ${a} is not a safe integer; use {"long": "..."}`);
@@ -226,6 +233,11 @@ export function replay(scenario: Scenario): StepRecord[] {
           const factory = c[adl ? tsFactory(`java:${s.new}`, `<init>${s.desc}`) : "new$"];
           if (typeof factory !== "function") throw new Error(`replay: ${s.new} has no factory for <init>${s.desc}`);
           v = (factory as (...a: unknown[]) => unknown).apply(c, args);
+        } else if (s.double !== undefined) {
+          // As the oracle does: the double, recorded by its name, not as an object.
+          const d = makeDouble(s.double);
+          if (s.as !== undefined) refs[s.as] = d;
+          return { ret: { double: s.double } };
         } else if (s.vector !== undefined) {
           // A java.util.Vector holding the given values; recorded by its size, as the oracle does.
           const vec = JavaVector.new$();
