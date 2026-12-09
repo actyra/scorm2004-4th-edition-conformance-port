@@ -68,8 +68,9 @@ function digitCountRuns(from: number, to: number): string {
   return runs.join(",");
 }
 import { javaIntRem, javaLongDiv, javaLongRem, javaLongShl, javaLongShr, javaLongToInt, javaLongUshr, toJavaLong } from "../src/java/runtime.ts";
-import type { CharIoOp, LongOp } from "../oracle/jdk-cases.ts";
+import type { CharIoOp, LongOp, PrintWriterOp } from "../oracle/jdk-cases.ts";
 import { JavaBufferedWriter, JavaFileReader, JavaFileWriter, javaUtf8Decode } from "../src/java/chario.ts";
+import { JavaPrintWriter } from "../src/java/PrintWriter.ts";
 import { JavaBufferedReader, JavaRuntime, setHostExec } from "../src/java/process.ts";
 import { arraycopyChars, charCode, getChars, newChars, stringFromChars, stringOfChars } from "../src/java/chars.ts";
 
@@ -331,6 +332,32 @@ function shownBytes(b: number[]): unknown {
 type CharIoObject = JavaFileWriter | JavaBufferedWriter | JavaFileReader | JavaBufferedReader;
 
 /** Jdk-oracle case charIo (oracle/jdk-oracle.js charIo), on a MemoryFileSystem whose root is "${T}". */
+/** Case printWriter (oracle/jdk-oracle.js printWriterOps): the port's PrintWriter over a collector of the text it is handed, read as UTF-8 bytes. */
+function printWriterCase(ops: PrintWriterOp[]): Result[] {
+  let text = "";
+  const stream = { print: (x: unknown): void => { text += String(x); } };
+  let pw: JavaPrintWriter | null = null;
+  return ops.map((op): Result => {
+    try {
+      switch (op[0]) {
+        case "new": pw = JavaPrintWriter.new$OutputStream(stream); return { ret: "made" };
+        case "newNull": pw = JavaPrintWriter.new$OutputStream(null); return { ret: "made" };
+        case "print": deref(pw).print$S(op[1] === null ? null : (op[1] as string).repeat(op[2] as number)); return { ret: "printed" };
+        case "char": deref(pw).print$C(op[1] as number); return { ret: "printed" };
+        case "int": deref(pw).print$I(op[1] as number); return { ret: "printed" };
+        case "println": deref(pw).println(); return { ret: "printed" };
+        case "flush": deref(pw).flush(); return { ret: "flushed" };
+        case "bytes": return { ret: shownBytes([...Buffer.from(text, "utf8")]) };
+        default: throw new Error("bad printWriter op " + String(op[0]));
+      }
+    } catch (e) {
+      const j = asJava(e);
+      if (j === null) throw e;
+      return { thr: j.toString() };
+    }
+  });
+}
+
 function charIoCase(ops: CharIoOp[]): Result[] {
   setHostFileSystem(new MemoryFileSystem(["${T}"]));
   const objs = new Map<string, CharIoObject>();
@@ -703,6 +730,7 @@ function run(c: JdkCase): unknown {
     }
     case "logging": return loggingCase(c.ops);
     case "charIo": return charIoCase(c.ops);
+    case "printWriter": return printWriterCase(c.ops);
     case "utf8Decode":
       return c.seqs.map((seq) => [...javaUtf8Decode(seq)].flatMap((ch) => ch.split("")).map((u) => u.charCodeAt(0).toString(16).padStart(4, "0")).join(" "));
     case "fsOps": {

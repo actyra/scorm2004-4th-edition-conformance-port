@@ -130,6 +130,28 @@ class XMLLocatorDouble implements XMLLocator {
   }
 }
 
+/** xmlLocatorBare: an XMLLocator whose expanded id has no "/", its public and base ids null (call-oracle.js DOUBLES). */
+class XMLLocatorBareDouble implements XMLLocator {
+  getPublicId(): string | null {
+    return null;
+  }
+  getLiteralSystemId(): string | null {
+    return "bare.xml";
+  }
+  getExpandedSystemId(): string | null {
+    return "bare.xml";
+  }
+  getBaseSystemId(): string | null {
+    return null;
+  }
+  getLineNumber(): number {
+    return 1;
+  }
+  getColumnNumber(): number {
+    return 0;
+  }
+}
+
 /** packageChecker: a PackageChecker whose check() returns null (PackageChecker declares no other method). */
 class PackageCheckerDouble extends PackageChecker {
   override check(): Result | null {
@@ -251,6 +273,11 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
   }
   if (name === "xmlLocator") {
     const x = new XMLLocatorDouble();
+    madeDoubles.set(x, name);
+    return x;
+  }
+  if (name === "xmlLocatorBare") {
+    const x = new XMLLocatorBareDouble();
     madeDoubles.set(x, name);
     return x;
   }

@@ -163,6 +163,11 @@
  * such a scenario has no log steps and records no jul entries. After it the property is set again and
  * LogManager.reset() runs (Java 8: an empty configuration, every handler closed and removed, every level
  * cleared, the root's INFO), which leaves the next scenario where the others start.
+ * A scenario with "err": true runs with System.err set to a UTF-8 buffer of its own (restored after it), and
+ * each step records what reached it as "err" (after "out"), when anything did. Opt-in, not for every
+ * scenario: Throwable.printStackTrace writes there, with "\tat ..." frames that name the JVM's call stack and
+ * that the port cannot reproduce (translation-conventions.md section 4, printStackTrace), so a scenario that
+ * reaches one must not set it. The first user is Xerces's DefaultErrorHandler, which prints to System.err.
  * A scenario with "clock": "<millis>" (decimal text) runs with the oracle's clock pinned there: System property
  * portoracle.clock, which portoracle.Clock answers to java.util.Date(), the Calendar paths that take "now" and
  * every ADL class (oracle/agent/ClockAgent.java); cleared after the scenario. A scenario that reads that clock
@@ -603,6 +608,19 @@ var DOUBLES = {
       getColumnNumber: function () { return 13; },
     },
   },
+  // A Xerces XMLLocator whose expanded system id has no "/" (DefaultErrorHandler prints it whole), its public
+  // and base ids null.
+  xmlLocatorBare: {
+    cls: "org.apache.xerces.xni.XMLLocator",
+    methods: {
+      getPublicId: function () { return null; },
+      getLiteralSystemId: function () { return "bare.xml"; },
+      getExpandedSystemId: function () { return "bare.xml"; },
+      getBaseSystemId: function () { return null; },
+      getLineNumber: function () { return 1; },
+      getColumnNumber: function () { return 0; },
+    },
+  },
 };
 
 /** Every jsobject double, with its state: [object, { answers, last, log }] pairs, for the calls step. */
@@ -921,6 +939,9 @@ function pinClock(ms, what) {
 }
 
 var TimeZone = Java.type("java.util.TimeZone");
+// The JVM's System.err, put back after an "err" scenario and used for the oracle's own failure report.
+var REAL_ERR = System.err;
+var errBuf = null;
 var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
 var pinnedOsName = System.getProperty("os.name");
@@ -985,6 +1006,11 @@ for (var i = 0; i < scenarios.length; i++) {
     if (sc.steps.some(function (st) { return st.log !== undefined; })) throw new Error(sc.name + ": a readsLogConfig scenario has no log steps (header)");
     System.clearProperty("java.util.logging.config.class");
   }
+  if (sc.err !== undefined) {
+    if (sc.err !== true) throw new Error(sc.name + ": err must be true when given");
+    errBuf = new (Java.type("java.io.ByteArrayOutputStream"))();
+    System.setErr(new (Java.type("java.io.PrintStream"))(errBuf, true, "UTF-8"));
+  }
   var unpinnedBefore = Clock.unpinnedReads();
   H.freshLoader(sc.archive);
   // The stub lives on the boot class path, so its windows outlive the loader: none at a scenario's start.
@@ -1027,6 +1053,11 @@ for (var i = 0; i < scenarios.length; i++) {
     var ch = cap();
     if (Object.keys(ch.jul).length > 0) rec.jul = byThreadName(ch.jul);
     if (ch.out !== "") rec.out = ch.out;
+    if (errBuf !== null) {
+      var errText = String(new JString(errBuf.toByteArray(), "UTF-8"));
+      errBuf.reset();
+      if (errText !== "") rec.err = errText;
+    }
     if (Object.keys(ch.files).length > 0) rec.files = ch.files;
     if (ch.dirs.length > 0) rec.dirs = ch.dirs;
     results.push(rec);
@@ -1037,6 +1068,10 @@ for (var i = 0; i < scenarios.length; i++) {
   System.clearProperty(Clock.PROPERTY);
   if (Clock.unpinnedReads() !== unpinnedBefore) throw new Error(sc.name + ": reads the clock while nothing pins it (give the scenario a clock)");
   out.scenarios.push({ name: sc.name, results: unFiles(results) });
+  if (errBuf !== null) {
+    System.setErr(REAL_ERR);
+    errBuf = null;
+  }
   if (filesDir !== null) {
     H.setHome(null);
     filesDir = null;
@@ -1058,6 +1093,7 @@ for (var i = 0; i < scenarios.length; i++) {
   }
 }
 } catch (e) {
+  System.setErr(REAL_ERR);
   System.err.println("call-oracle: " + (i < scenarios.length ? scenarios[i].name + ": " : "") + e + (e && e.stack ? "\n" + e.stack : ""));
   if (e instanceof Java.type("java.lang.Throwable")) e.printStackTrace();
   System.exit(1);

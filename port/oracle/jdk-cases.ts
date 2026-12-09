@@ -79,6 +79,13 @@ const KNOWN_DYNAMIC: readonly string[] = [
  */
 export type CharIoOp = (string | number | null | [number[], number][])[];
 
+/**
+ * One op of case printWriter, on one PrintWriter over a PrintStream on a byte buffer: new (PrintWriter(OutputStream)),
+ * newNull (PrintWriter((OutputStream) null)), print s n (print(String) of s repeated n times; s null: print(null)),
+ * char c (print(char) of code unit c), int i (print(int)), println, flush, bytes (the buffer's bytes so far).
+ */
+export type PrintWriterOp = (string | number | null)[];
+
 export type JdkCase =
   | { fn: "split"; s: string | null; re: string; limit?: number }
   | { fn: "replaceAll"; s: string | null; re: string; rep: string | null }
@@ -94,6 +101,8 @@ export type JdkCase =
    */
   | { fn: "messageFormat"; pattern: string | null; args: (string | null | { sb: string })[] | null }
   | { fn: "bundleKeys"; text: string }
+  /** java.io.PrintWriter(OutputStream) as ops, the stream read between them (oracle/jdk-oracle.js printWriter). */
+  | { fn: "printWriter"; ops: PrintWriterOp[] }
   | { fn: "parseInt"; s: string | null }
   | { fn: "parseLong"; s: string | null }
   | { fn: "parseDouble"; s: string | null }
@@ -749,6 +758,7 @@ function* cases(): Generator<JdkCase> {
   yield* logAppletCases();
   yield* charsCases();
   yield* messageFormatCases();
+  yield* printWriterCases();
 }
 
 /**
@@ -1356,6 +1366,39 @@ function* formatCases(): Generator<JdkCase> {
   }
   yield { fn: "format", zone: "America/New_York", pattern: null, ms: "0" };
   yield { fn: "format", zone: "America/New_York", pattern: ADL, ms: null };
+}
+
+/**
+ * Added for the DefaultErrorHandler pull request (#103), after every earlier case: PrintWriter(OutputStream)
+ * as src/java/PrintWriter.ts gives it to DefaultErrorHandler. Its two buffers (8192 chars, then 8192 UTF-8
+ * bytes): nothing reaches the stream before a flush until a buffer fills; print(char) on a full char buffer;
+ * a 2- and a 3-byte character that do not fit the byte buffer; surrogates split across writes, held over a
+ * flush, and alone. Then DefaultErrorHandler's own sequence, a null string, int edges, a null stream.
+ */
+function* printWriterCases(): Generator<JdkCase> {
+  const W = (...ops: PrintWriterOp[]): JdkCase => ({ fn: "printWriter", ops: [["new"], ...ops] });
+  // DefaultErrorHandler.printError's sequence, then text after the flush, which stays buffered.
+  yield W(["print", "[", 1], ["print", "Warning", 1], ["print", "] ", 1], ["print", "imsmanifest.xml", 1], ["char", 58], ["int", 7], ["char", 58], ["int", -13], ["print", ": ", 1], ["print", "msg", 1], ["bytes"], ["println"], ["bytes"], ["flush"], ["bytes"], ["print", "x", 1], ["bytes"], ["flush"], ["flush"], ["bytes"]);
+  yield W(["print", null, 1], ["int", 0], ["int", -2147483648], ["int", 2147483647], ["char", 0], ["char", 233], ["flush"], ["bytes"]);
+  // The char buffer: full after 8192 by print(String), passed on at once; by print(char), on the next char.
+  yield W(["print", "a", 8191], ["bytes"], ["print", "b", 1], ["bytes"], ["print", "c", 1], ["bytes"], ["flush"], ["bytes"]);
+  yield W(["print", "a", 8191], ["char", 98], ["bytes"], ["char", 99], ["bytes"], ["flush"], ["bytes"]);
+  // With the encoder already full: print(char) that fills the char buffer writes nothing; the next char does.
+  yield W(["print", "a", 8192], ["print", "a", 8191], ["char", 98], ["bytes"], ["char", 99], ["bytes"], ["flush"], ["bytes"]);
+  // The byte buffer: past 8192 bytes, what came before the character that does not fit is written.
+  yield W(["print", "a", 8193], ["bytes"], ["print", "a", 8191], ["bytes"], ["flush"], ["bytes"]);
+  yield W(["print", "a", 8191], ["print", "\u00e9", 1], ["bytes"], ["flush"], ["bytes"]);
+  yield W(["print", "a", 8190], ["print", "\u20ac", 1], ["print", "b", 1], ["bytes"], ["flush"], ["bytes"]);
+  yield W(["print", "\u00e9", 4097], ["bytes"], ["print", "\u00e9", 4095], ["bytes"], ["flush"], ["bytes"]);
+  // Surrogates: a pair split across writes, a high one held over a flush, lone ones.
+  yield W(["print", "\ud83d", 1], ["flush"], ["bytes"], ["print", "\ude00", 1], ["flush"], ["bytes"]);
+  yield W(["char", 55357], ["char", 56832], ["flush"], ["bytes"], ["char", 55357], ["flush"], ["bytes"], ["char", 98], ["flush"], ["bytes"]);
+  yield W(["print", "\udc00", 1], ["print", "\ud83dx", 1], ["flush"], ["bytes"]);
+  yield W(["print", "a", 8191], ["print", "\ud83d\ude00", 1], ["bytes"], ["flush"], ["bytes"]);
+  yield { fn: "printWriter", ops: [["newNull"]] };
+  // Added after the plants: a pair's 4 bytes past the byte buffer where 3 would fit (8189 + 4 > 8192), the
+  // char buffer filled exactly so the pair reaches the encoder without a flush.
+  yield W(["print", "a", 8189], ["print", "\ud83d\ude00", 1], ["print", "a", 1], ["bytes"], ["flush"], ["bytes"]);
 }
 
 export function buildCases(): JdkCase[] {

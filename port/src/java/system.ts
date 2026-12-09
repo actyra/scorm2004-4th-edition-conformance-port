@@ -17,8 +17,10 @@ export function setSystemOut(s: OutSink): void {
 }
 
 /**
- * System.err's sink. Only Throwable.printStackTrace writes there (src/java/runtime.ts). The oracle records
- * System.out and java.util.logging, never System.err, so nothing compares what reaches it.
+ * System.err's sink. Throwable.printStackTrace writes there (src/java/runtime.ts), and Xerces's
+ * DefaultErrorHandler through a PrintWriter (src/java/PrintWriter.ts). The call oracle records it only for a
+ * scenario with "err": true (oracle/call-oracle.js header), which the replay mirrors; printStackTrace's frames
+ * cannot be reproduced, so a scenario that reaches one does not set that flag, and nothing compares it.
  */
 export function setSystemErr(s: OutSink): void {
   errSink = s;

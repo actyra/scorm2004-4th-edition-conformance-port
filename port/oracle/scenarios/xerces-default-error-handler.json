@@ -1,0 +1,236 @@
+[
+ {
+  "name": "DefaultErrorHandler: each severity, to System.err",
+  "err": true,
+  "steps": [
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "Element type \"x\" must be declared."
+    ],
+    "as": "pe"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "The markup in the document following the root element must be well-formed."
+    ],
+    "as": "peBare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "peNone"
+   },
+   {
+    "new": "org.apache.xerces.util.DefaultErrorHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "MSG_ELEMENT_NOT_DECLARED",
+     {
+      "ref": "pe"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "MSG_ELEMENT_NOT_DECLARED",
+     {
+      "ref": "pe"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "MSG_ELEMENT_NOT_DECLARED",
+     {
+      "ref": "pe"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "MarkupNotRecognizedInMisc",
+     {
+      "ref": "peBare"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "MarkupNotRecognizedInMisc",
+     {
+      "ref": "peBare"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "MarkupNotRecognizedInMisc",
+     {
+      "ref": "peBare"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     {
+      "ref": "peNone"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     {
+      "ref": "peNone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DefaultErrorHandler: a null exception leaves its start in the buffer",
+  "err": true,
+  "steps": [
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "msg"
+    ],
+    "as": "pe"
+   },
+   {
+    "new": "org.apache.xerces.util.DefaultErrorHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "new": "org.apache.xerces.util.DefaultErrorHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h2"
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     null
+    ]
+   },
+   {
+    "call": "h2",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     {
+      "ref": "pe"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "k",
+     {
+      "ref": "pe"
+     }
+    ]
+   }
+  ]
+ }
+]
