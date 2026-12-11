@@ -100,11 +100,13 @@
  *   { double: "xmlComponentManager", feature: true, property: {ref} | null, as: "m" }   a Xerces
  *        XMLComponentManager giving those two answers for any name (componentManagerDouble below); one left out
  *        throws an XNIException
- *   { double: "inputStream", bytes: "<hex>", reads: [n, ...], as: "in" }   a java.io.InputStream over those bytes
- *        (inputStreamDouble below): read() gives the next byte or -1; read(byte[], int, int) gives -1 once the
- *        bytes are all read, otherwise at most the next number in reads (0 included), or len once reads is used
- *        up; read(byte[]) is a harness error. Each call prints to System.err ("read", "read <off> <len>",
- *        "close"), so a scenario that makes one needs "err": true.
+ *   { double: "inputStream", bytes: "<hex>", reads: [n, ...], avails: [n | "ioe" | "rte", ...], as: "in" }
+ *        java.io.InputStream over those bytes (inputStreamDouble below): read() gives the next byte or -1;
+ *        read(byte[], int, int) gives -1 once the bytes are all read, otherwise at most the next number in reads
+ *        (0 included; -1 gives -1 that time, the bytes left for the reads after it), or len once reads is used up; read(byte[]) is a harness error; available() gives the
+ *        next of avails, any int, or throws IOException "available" for "ioe" and RuntimeException "available"
+ *        for "rte", and 0 once avails is used up, as java.io.InputStream's own does. Each call prints to System.err ("read", "read <off> <len>",
+ *        "available", "close"), so a scenario that makes one needs "err": true.
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
  *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
  *   { dialogCalls: true }   the message dialogs and exits ADL's classes made since the last dialogCalls step
@@ -710,7 +712,10 @@ function componentManagerDouble(s, refs) {
 function inputStreamDouble(s) {
   if (typeof s.bytes !== "string" || !/^([0-9a-f]{2})*$/.test(s.bytes)) throw new Error("inputStream double: bytes must be lowercase hex, two digits a byte");
   var reads = s.reads === undefined ? [] : s.reads;
-  if (!Array.isArray(reads) || !reads.every(function (n) { return typeof n === "number" && Math.floor(n) === n && n >= 0; })) throw new Error("inputStream double: reads must be a list of counts");
+  if (!Array.isArray(reads) || !reads.every(function (n) { return typeof n === "number" && Math.floor(n) === n && n >= -1; })) throw new Error("inputStream double: reads must be a list of counts, or -1");
+  var avails = s.avails === undefined ? [] : s.avails;
+  if (!Array.isArray(avails) || !avails.every(function (n) { return n === "ioe" || n === "rte" || (typeof n === "number" && Math.floor(n) === n); })) throw new Error("inputStream double: avails must be a list of ints, \"ioe\" or \"rte\"");
+  var a = 0;
   var data = [];
   for (var i = 0; i < s.bytes.length; i += 2) data.push(parseInt(s.bytes.substr(i, 2), 16));
   var pos = 0;
@@ -726,6 +731,7 @@ function inputStreamDouble(s) {
       System.err.println("read " + off + " " + len);
       if (pos >= data.length) return -1;
       var most = k < reads.length ? reads[k++] : len;
+      if (most < 0) return -1;
       var n = Math.min(most, len, data.length - pos);
       for (var j = 0; j < n; j++) {
         var v = data[pos + j];
@@ -733,6 +739,13 @@ function inputStreamDouble(s) {
       }
       pos += n;
       return n;
+    },
+    available: function () {
+      System.err.println("available");
+      var v = a < avails.length ? avails[a++] : 0;
+      if (v === "ioe") Box.raise(new (Java.type("java.io.IOException"))("available"));
+      if (v === "rte") Box.raise(new (Java.type("java.lang.RuntimeException"))("available"));
+      return v;
     },
     close: function () {
       System.err.println("close");
@@ -959,7 +972,7 @@ function step(s, refs) {
     MADE_DOUBLES.push([stream, s.double]);
     return stream;
   }
-  if (s.bytes !== undefined || s.reads !== undefined) throw new Error("double step: bytes and reads belong to the inputStream double only");
+  if (s.bytes !== undefined || s.reads !== undefined || s.avails !== undefined) throw new Error("double step: bytes, reads and avails belong to the inputStream double only");
   if (s.feature !== undefined || s.property !== undefined) throw new Error("double step: feature and property belong to the xmlComponentManager double only");
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
   if (s.saveAnswer !== undefined) {

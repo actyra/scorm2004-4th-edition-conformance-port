@@ -444,6 +444,13 @@ schema validation, comes last.
        surrogate held over at n + 1. The readers' `read` overloads take the shims' names (`read$CII`,
        `read$BII`; translation-conventions.md section 3). RewindableInputStream comes with the entity manager: it is
        an inner class whose bulk read asks the manager's current entity;
+     - #110: java.io.InputStreamReader(InputStream, String), which createReader makes for an encoding it has no reader
+       of its own for. It is Java 8's StreamDecoder, and its stream's available() decides whether a read reads on, so
+       its scenarios run through the inputStream double, which now answers available() from a script too. Only the
+       81 Java names EncodingMap gives reach it, since nothing sets allow-java-encodings; oracle/jdk-charsets.json
+       records what Java 8 does with each. The port decodes 65 single-byte charsets and the three UTF-16 names, throws
+       UnsupportedEncodingException for CP924 as Java 8 does, and refuses the other 12 with a plain Error. The suite's
+       own schemas are UTF-8, so a user's package whose schemas are in a multi-byte charset is where the refusal shows;
      - the entity manager with its scanner's constructors, then the scanner;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse

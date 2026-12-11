@@ -29,7 +29,7 @@ const JAVA8 = process.env.JAVA8_HOME ?? "C:\\Program Files\\Java\\jre1.8.0_491";
 const JAVAC = process.env.JAVAC ?? "javac";
 const JAR = process.env.JAR ?? "jar";
 
-const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js", zones: "jdk-zones.js", zoneRules: "jdk-zone-rules.js", liveconnect: "liveconnect-oracle.js" };
+const ORACLES: Record<string, string> = { sco: "sco-oracle.js", jdk: "jdk-oracle.js", call: "call-oracle.js", zones: "jdk-zones.js", zoneRules: "jdk-zone-rules.js", charsets: "jdk-charsets.js", liveconnect: "liveconnect-oracle.js" };
 
 /**
  * JVM options an oracle needs beyond the common ones. liveconnect-oracle.js calls the plug-in's own LiveConnect

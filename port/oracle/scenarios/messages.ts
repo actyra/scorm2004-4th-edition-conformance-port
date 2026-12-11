@@ -72,6 +72,7 @@ export interface Step {
   /** The inputStream double's bytes, as hex, and the most each bulk read gives (oracle/call-oracle.js header). */
   bytes?: string;
   reads?: number[];
+  avails?: (number | "ioe" | "rte")[];
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits ADL's code made since the last dialogCalls step, as JSON text. */

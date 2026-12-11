@@ -9,9 +9,9 @@
  * listed value from each of its overloads, and anything else throws UnsupportedOperationException, so
  * whatever the translated code calls on a double behaves as the adapter would.
  */
-import { deref, JavaException } from "../../src/java/runtime.ts";
+import { deref, JavaException, throwJava } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
-import type { JavaInputStream } from "../../src/java/io.ts";
+import type { JavaAvailableInputStream } from "../../src/java/InputStreamReader.ts";
 import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
 import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
 import type { XMLErrorHandler } from "../../src/org/apache/xerces/xni/parser/XMLErrorHandler.ts";
@@ -294,14 +294,24 @@ export function jsObjectLog(d: unknown, ref: string): string {
  * read() gives the next byte or -1; read(byte[], int, int) gives -1 once the bytes are all read, otherwise at
  * most the next number in reads, or len once reads is used up. Every call prints to System.err.
  */
-class InputStreamDouble implements JavaInputStream {
+class InputStreamDouble implements JavaAvailableInputStream {
   private pos = 0;
   private k = 0;
+  private a = 0;
   private readonly data: Uint8Array;
   private readonly reads: readonly number[];
-  constructor(data: Uint8Array, reads: readonly number[]) {
+  private readonly avails: readonly (number | "ioe" | "rte")[];
+  constructor(data: Uint8Array, reads: readonly number[], avails: readonly (number | "ioe" | "rte")[]) {
     this.data = data;
     this.reads = reads;
+    this.avails = avails;
+  }
+  available(): number {
+    System.err.println("available");
+    const v = this.a < this.avails.length ? this.avails[this.a++] : 0;
+    if (v === "ioe") throwJava("IOException", "available");
+    if (v === "rte") throwJava("RuntimeException", "available");
+    return v;
   }
   read(): number {
     System.err.println("read");
@@ -311,6 +321,7 @@ class InputStreamDouble implements JavaInputStream {
     System.err.println("read " + off + " " + len);
     if (this.pos >= this.data.length) return -1;
     const most = this.k < this.reads.length ? this.reads[this.k++] : len;
+    if (most < 0) return -1;
     const n = Math.min(most, len, this.data.length - this.pos);
     for (let j = 0; j < n; j++) b[off + j] = this.data[this.pos + j];
     this.pos += n;
@@ -330,16 +341,17 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; bytes?: unknown; reads?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   if (name === "inputStream") {
-    const { bytes, reads = [] } = step;
+    const { bytes, reads = [], avails = [] } = step;
     if (typeof bytes !== "string" || !/^([0-9a-f]{2})*$/.test(bytes)) throw new Error("replay: inputStream double: bytes must be lowercase hex, two digits a byte");
-    if (!Array.isArray(reads) || !reads.every((n) => Number.isInteger(n) && n >= 0)) throw new Error("replay: inputStream double: reads must be a list of counts");
-    const d = new InputStreamDouble(Uint8Array.from(bytes.match(/../g) ?? [], (h) => parseInt(h, 16)), reads as number[]);
+    if (!Array.isArray(reads) || !reads.every((n) => Number.isInteger(n) && n >= -1)) throw new Error("replay: inputStream double: reads must be a list of counts, or -1");
+    if (!Array.isArray(avails) || !avails.every((n) => n === "ioe" || n === "rte" || Number.isInteger(n))) throw new Error('replay: inputStream double: avails must be a list of ints, "ioe" or "rte"');
+    const d = new InputStreamDouble(Uint8Array.from(bytes.match(/../g) ?? [], (h) => parseInt(h, 16)), reads as number[], avails as (number | "ioe" | "rte")[]);
     madeDoubles.set(d, name);
     return d;
   }
-  if (step.bytes !== undefined || step.reads !== undefined) throw new Error("replay: double step: bytes and reads belong to the inputStream double only");
+  if (step.bytes !== undefined || step.reads !== undefined || step.avails !== undefined) throw new Error("replay: double step: bytes, reads and avails belong to the inputStream double only");
   if (name === "jsobject") {
     const j = makeJSObject(step);
     madeDoubles.set(j, name);
