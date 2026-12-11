@@ -38,7 +38,7 @@ export class JavaFile {
   /** The replay's constructor table (a scenario checks a file ADL's code left: replay log-applet). */
   static readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/lang/String;)V": "new$S" };
   /** The replay's method table, the same way: the methods a step may call on a File. */
-  static readonly $jdkMethods: Readonly<Record<string, string>> = { "exists()Z": "exists", "isDirectory()Z": "isDirectory" };
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "exists()Z": "exists", "isDirectory()Z": "isDirectory", "getAbsolutePath()Ljava/lang/String;": "getAbsolutePath" };
   static new$S(pathname: string | null): JavaFile {
     return new JavaFile(pathname);
   }

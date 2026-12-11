@@ -468,8 +468,15 @@ schema validation, comes last.
        Error: other protocols (http: is a network fetch), a file: URL with a host or a UNC path, a path relative to
        the working folder, and a folder (Java lists it). The stream is recorded through the call oracle, whose seeds now take
        bytes as hex, so every byte value is read;
-     - the entity manager with its scanner's constructors, then the scanner. user.dir is set per scenario on both
-       sides there: nothing in URL reads it, but the manager's expandSystemId does;
+     - #113: what the entity manager needs first, and the harness it will be recorded with, so that a replay that
+       differs in the manager's PR is the manager's. XMLConfigurationException (the members the slice lists), the
+       XMLEntityHandler and XMLEntityResolver interfaces, ValidationManager but for the two members that take a
+       ValidationState (part (d)), and XMLErrorReporter.getLocale, which createReader calls. The component manager
+       double answers by name, and "xce" throws XMLConfigurationException, which the manager's reset catches around
+       seven of its nine reads; an entity handler and an entity resolver double print what they are given; the
+       stream double's close can throw, for closeReaders' catch; a scenario sets user.dir with "userDir" on both
+       sides, and the oracle refuses to record a scenario whose records mention its own working folder;
+     - the entity manager with RewindableInputStream and its scanner's constructors, then the scanner;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.

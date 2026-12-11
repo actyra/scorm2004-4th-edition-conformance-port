@@ -101,6 +101,13 @@ export interface Step {
   /** The xmlComponentManager double's answers (oracle/call-oracle.js header); one left out throws. */
   feature?: unknown;
   property?: unknown;
+  /** The xmlComponentManager double's answers by name, "xce" throwing XMLConfigurationException. */
+  features?: unknown;
+  properties?: unknown;
+  /** The xmlEntityResolver double's answer: a ref or null. */
+  resolves?: unknown;
+  /** The inputStream double's close: "ioe" throws IOException "close". */
+  closes?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits since the last dialogCalls step, as JSON text (oracle/call-oracle.js header). */
@@ -147,6 +154,8 @@ export interface Scenario {
   props?: Record<string, string | null>;
   /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */
   err?: true;
+  /** user.dir for this scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header); otherwise "${CWD}" in a files scenario and unset in any other. */
+  userDir?: string;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -347,7 +356,8 @@ function method(javaClass: string, key: string, receiver: Record<string, unknown
   const unit = declaringUnit(ledger, javaClass, key);
   if (unit === null) {
     // A JDK shim class (no ledger unit) answers only the methods its $jdkMethods lists (descriptor key to
-    // TypeScript name), as its $jdkFactories lists its constructors.
+    // TypeScript name), as its $jdkFactories lists its constructors. So does a test double a call step calls
+    // (test/lib/doubles.ts: the entity handler and resolver), under the name of the interface it implements.
     const jdk = ((receiver.constructor as unknown as Record<string, unknown>).$jdkMethods ?? {}) as Record<string, string>;
     const f = Object.prototype.hasOwnProperty.call(jdk, key) ? receiver[jdk[key]] : undefined;
     if (typeof f === "function") return (f as (...a: unknown[]) => unknown).bind(receiver);
@@ -402,8 +412,11 @@ export function replay(scenario: Scenario): StepRecord[] {
   const fs = scenario.files === true ? new MemoryFileSystem([FILES_AT]) : null;
   setHostFileSystem(fs);
   filesAt = fs === null ? null : FILES_AT;
-  // The working folder, for File.getAbsolutePath of a relative path (no recorded step has one).
-  setSystemProperty("user.dir", fs === null ? null : CWD);
+  // The working folder, for File.getAbsolutePath of a relative path and Xerces's expandSystemId: the scenario's
+  // userDir when it gives one, as the oracle sets it (call-oracle.js header).
+  // "${FILES}" in it needs files: true, as anywhere else (withFiles refuses it).
+  if (scenario.userDir !== undefined && (typeof scenario.userDir !== "string" || scenario.userDir === "")) throw new Error(`replay: ${scenario.name}: userDir must be a path`);
+  setSystemProperty("user.dir", scenario.userDir !== undefined ? withFiles(scenario.userDir) : fs === null ? null : CWD);
   const seen = new Map<string, string>();
   const seenDirs = new Set<string>();
   if (scenario.seed !== undefined) {

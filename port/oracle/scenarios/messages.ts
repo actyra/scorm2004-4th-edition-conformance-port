@@ -69,10 +69,17 @@ export interface Step {
   /** The xmlComponentManager double's answers: a boolean, and a ref or null; one left out throws (oracle/call-oracle.js header). */
   feature?: boolean;
   property?: { ref: string } | null;
+  /** The xmlComponentManager double's answers by name; "xce" throws XMLConfigurationException (oracle/call-oracle.js header). */
+  features?: Record<string, boolean | "xce">;
+  properties?: Record<string, { ref: string } | null | "xce">;
+  /** The xmlEntityResolver double's answer: a ref, read at the call, or null (oracle/call-oracle.js header). */
+  resolves?: { ref: string } | null;
   /** The inputStream double's bytes, as hex, and the most each bulk read gives (oracle/call-oracle.js header). */
   bytes?: string;
   reads?: number[];
   avails?: (number | "ioe" | "rte")[];
+  /** The inputStream double's close: "ioe" throws IOException "close" (oracle/call-oracle.js header). */
+  closes?: "ioe";
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits ADL's code made since the last dialogCalls step, as JSON text. */
@@ -115,6 +122,8 @@ export interface Scenario {
   readsLogConfig?: true;
   /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */
   err?: true;
+  /** user.dir for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */
+  userDir?: string;
 }
 
 const S = "Ljava/lang/String;";

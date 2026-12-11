@@ -1,0 +1,194 @@
+{
+ "plants": [
+  {
+   "name": "fType not set",
+   "file": "src/org/apache/xerces/xni/parser/XMLConfigurationException.ts",
+   "from": "    this.fType = s;\n",
+   "to": ""
+  },
+  {
+   "name": "fIdentifier not set",
+   "file": "src/org/apache/xerces/xni/parser/XMLConfigurationException.ts",
+   "from": "    this.fIdentifier = string;\n",
+   "to": ""
+  },
+  {
+   "name": "the message not given to the superclass",
+   "file": "src/org/apache/xerces/xni/parser/XMLConfigurationException.ts",
+   "from": "new XMLConfigurationException(\"XMLConfigurationException\", string)",
+   "to": "new XMLConfigurationException(\"XMLConfigurationException\", null)"
+  },
+  {
+   "name": "built under XNIException's name",
+   "file": "src/org/apache/xerces/xni/parser/XMLConfigurationException.ts",
+   "from": "new XMLConfigurationException(\"XMLConfigurationException\", string)",
+   "to": "new XMLConfigurationException(\"XNIException\", string)"
+  },
+  {
+   "name": "getType gives 0",
+   "file": "src/org/apache/xerces/xni/parser/XMLConfigurationException.ts",
+   "from": "    return this.fType;",
+   "to": "    return 0;"
+  },
+  {
+   "name": "XMLConfigurationException not an XNIException",
+   "file": "src/java/runtime.ts",
+   "from": "  XMLConfigurationException: \"XNIException\",",
+   "to": "  XMLConfigurationException: \"RuntimeException\","
+  },
+  {
+   "name": "XMLConfigurationException in XNIException's package",
+   "file": "src/java/runtime.ts",
+   "from": "  XMLConfigurationException: \"org.apache.xerces.xni.parser\",",
+   "to": "  XMLConfigurationException: \"org.apache.xerces.xni\","
+  },
+  {
+   "name": "setGrammarFound always sets it",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fGrammarFound = bl;",
+   "to": "    this.fGrammarFound = true;"
+  },
+  {
+   "name": "setCachedDTD sets the other flag",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fCachedDTD = bl;",
+   "to": "    this.fGrammarFound = bl;"
+  },
+  {
+   "name": "isGrammarFound reads the other flag",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    return this.fGrammarFound;",
+   "to": "    return this.fCachedDTD;"
+  },
+  {
+   "name": "isCachedDTD reads the other flag",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    return this.fCachedDTD;",
+   "to": "    return this.fGrammarFound;"
+  },
+  {
+   "name": "reset leaves fCachedDTD",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fVSs!.removeAllElements();\n    this.fGrammarFound = false;\n    this.fCachedDTD = false;",
+   "to": "    this.fVSs!.removeAllElements();\n    this.fGrammarFound = false;"
+  },
+  {
+   "name": "reset leaves fGrammarFound",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fVSs!.removeAllElements();\n    this.fGrammarFound = false;",
+   "to": "    this.fVSs!.removeAllElements();"
+  },
+  {
+   "name": "reset leaves the states",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fVSs!.removeAllElements();\n",
+   "to": ""
+  },
+  {
+   "name": "getLocale gives null",
+   "file": "src/org/apache/xerces/impl/XMLErrorReporter.ts",
+   "from": "  getLocale(): JavaLocale | null {\n    return this.fLocale$$XMLErrorReporter;",
+   "to": "  getLocale(): JavaLocale | null {\n    return null;"
+  },
+  {
+   "name": "the manager double's xce feature is an XNIException",
+   "file": "test/lib/doubles.ts",
+   "from": "    const own = name === null ? undefined : this.features.get(name);\n    if (own === \"xce\") throw XMLConfigurationException.new$HS(0, name);",
+   "to": "    const own = name === null ? undefined : this.features.get(name);\n    if (own === \"xce\") throw XNIException.new$S(name);"
+  },
+  {
+   "name": "the manager double's xce property is an XNIException",
+   "file": "test/lib/doubles.ts",
+   "from": "    const own = name === null ? undefined : this.properties.get(name);\n    if (own === \"xce\") throw XMLConfigurationException.new$HS(0, name);",
+   "to": "    const own = name === null ? undefined : this.properties.get(name);\n    if (own === \"xce\") throw XNIException.new$S(name);"
+  },
+  {
+   "name": "the manager double ignores a feature's own answer",
+   "file": "test/lib/doubles.ts",
+   "from": "    if (own !== undefined) return own;\n",
+   "to": ""
+  },
+  {
+   "name": "the manager double ignores a property's own answer",
+   "file": "test/lib/doubles.ts",
+   "from": "    if (own !== undefined) return own();\n",
+   "to": ""
+  },
+  {
+   "name": "the manager double's xce property answers null",
+   "file": "test/lib/doubles.ts",
+   "from": "      if (v === \"xce\") return [k, \"xce\"];\n",
+   "to": ""
+  },
+  {
+   "name": "the resolver double reads its ref when made",
+   "file": "test/lib/doubles.ts",
+   "from": "    const er = new XMLEntityResolverDouble(() => (r === undefined ? null : refs[r]));",
+   "to": "    const fixed = r === undefined ? null : refs[r];\n    const er = new XMLEntityResolverDouble(() => fixed);"
+  },
+  {
+   "name": "the handler double prints the encoding before the ids",
+   "file": "test/lib/doubles.ts",
+   "from": "System.err.println(`startEntity ${name} ${resourceIds(id)} ${encoding}`);",
+   "to": "System.err.println(`startEntity ${name} ${encoding} ${resourceIds(id)}`);"
+  },
+  {
+   "name": "the entity doubles print the base and expanded ids swapped",
+   "file": "test/lib/doubles.ts",
+   "from": "${id.getBaseSystemId()} ${id.getExpandedSystemId()}`;",
+   "to": "${id.getExpandedSystemId()} ${id.getBaseSystemId()}`;"
+  },
+  {
+   "name": "the stream double's close never throws",
+   "file": "test/lib/doubles.ts",
+   "from": "    if (this.closesIoe) throwJava(\"IOException\", \"close\");\n",
+   "to": ""
+  },
+  {
+   "name": "the stream double's close throws before printing",
+   "file": "test/lib/doubles.ts",
+   "from": "    System.err.println(\"close\");\n    if (this.closesIoe) throwJava(\"IOException\", \"close\");",
+   "to": "    if (this.closesIoe) throwJava(\"IOException\", \"close\");\n    System.err.println(\"close\");"
+  },
+  {
+   "name": "the stream double takes any closes",
+   "file": "test/lib/doubles.ts",
+   "from": "    if (closes !== undefined && closes !== \"ioe\") throw new Error(",
+   "to": "    if (false) throw new Error("
+  },
+  {
+   "name": "the manager double takes any feature answer",
+   "file": "test/lib/doubles.ts",
+   "from": "!Object.values(features).every((v) => typeof v === \"boolean\" || v === \"xce\")",
+   "to": "!Object.values(features).every(() => true)"
+  },
+  {
+   "name": "the replay ignores userDir",
+   "file": "test/lib/call-replay.ts",
+   "from": "setSystemProperty(\"user.dir\", scenario.userDir !== undefined ? withFiles(scenario.userDir) : fs === null ? null : CWD);",
+   "to": "setSystemProperty(\"user.dir\", fs === null ? null : CWD);"
+  },
+  {
+   "name": "the replay takes an empty userDir",
+   "file": "test/lib/call-replay.ts",
+   "from": "(typeof scenario.userDir !== \"string\" || scenario.userDir === \"\")",
+   "to": "(typeof scenario.userDir !== \"string\")"
+  },
+  {
+   "name": "the replay leaves ${FILES} in userDir",
+   "file": "test/lib/call-replay.ts",
+   "from": "withFiles(scenario.userDir) : fs",
+   "to": "scenario.userDir : fs"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "reset leaves the states",
+   "reason": "Nothing can add to fVSs yet: addValidationState comes with ValidationState in part (d), so the Vector is empty at every reset and removing nothing changes nothing a step can see. The scenarios of part (d) add states before a reset."
+  },
+  {
+   "name": "the manager double's xce feature is an XNIException",
+   "reason": "The one translated reader of a feature that can be told to throw, XMLErrorReporter.reset, catches XNIException, so it takes XMLConfigurationException and a plain XNIException alike. XMLEntityManager.reset (#114) catches only XMLConfigurationException around getFeature, and its scenarios tell the two apart."
+  }
+ ]
+}
