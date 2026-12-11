@@ -841,6 +841,29 @@ scenario that reads it fails to record instead of writing the recording machine'
 throwaway scenario resolving a relative `java.io.File` stopped with `a record mentions this JVM's working folder`
 and wrote no golden (#113).
 
+Four argument and record forms came with the entity manager (#114), each the same on both sides:
+
+- `{"intern": "<text>"}` passes the interned String to a `Ljava/lang/String;` parameter. call-oracle.js
+  wraps every plain string argument in a new String, so two plain arguments are different objects to
+  Java's `==`; the manager's recursion check compares entity names with `==` (they are symbol-table names,
+  interned), so a scenario that means to reach it names the entities with `{intern}`. The replay, where
+  strings have no identity, takes the text. Any other parameter type, or a non-text value, is refused.
+- A number given for an `Ljava/lang/Object;` parameter is an Integer (setProperty's input buffer size),
+  refused unless it is an int, as for `Ljava/lang/Number;`.
+- A `[B` parameter takes an array of numbers, each -128 to 127 (refused otherwise): a Java byte[], an
+  Int8Array in the translation.
+- A returned `java.util.Hashtable` is recorded as `{"hashtable": <size>}`; a scenario reads its entries with
+  `get`, which JavaHashtable lists in `$jdkMethods`.
+
+The port's JDK streams model only what the suite reads. `io.javaInputStreamSkip` is Java 8's
+`InputStream.skip` (a buffer of at most 2048 bytes, read until n bytes or the end) for a stream without a
+skip of its own, which is what the oracle's `inputStream` double gets, since it does not override skip;
+`JavaByteInputStream` and `JavaBufferedInputStream` refuse skip with a plain Error, because their Java classes
+override it and the port has not modeled those. `io.javaInputStreamAvailable` refuses the same way for a
+stream with no `available`. A nested class that reads its outer object's protected fields
+(RewindableInputStream reads `fBufferSize` and `fCurrentEntity`) needs those fields public in TypeScript,
+which has no package access; each such field says so where it is declared.
+
 A scenario with `"archive": "lms"` loads the jars the LMS test applet loads (`TestSuite/LMSRTE/LMSControls.htm`:
 debug, util, testsuiteutil, cmidatamodel, LMSTest and joda-time, in that order) instead of the SCO test
 pages' list, so an LMS-side class is recorded with the classes it can reach in the LMS test, and a class

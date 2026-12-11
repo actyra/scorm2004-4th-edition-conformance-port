@@ -80,7 +80,8 @@
  * An array a step yields is recorded as {"array": length}: its toString is an identity hash, so its
  * elements are read with element steps. An Enumeration or an Iterator a step yields is drained and recorded
  * as {"enumeration": [items]} or {"iterator": [items]}, each item recorded like any value; a later step
- * that uses it sees it drained, on both sides.
+ * that uses it sees it drained, on both sides. A java.util.Hashtable is recorded as {"hashtable": size}, as the
+ * hashtable step records one; its values are read with call steps (get).
  * A step whose "as" ref was not set because the step threw leaves that ref unset; any later step that uses
  * an unset ref (as its target or in its args) is not run and records {"noRef": true}, and leaves its own
  * "as" unset too. So a scenario can construct from inputs that may throw and still list the calls to make
@@ -142,7 +143,12 @@
  * null, {"ref": "x"} for an object saved by an earlier step, and {"long": "<decimal>"} for a long
  * parameter. A number for a java.lang.Number parameter is boxed as an Integer, the one Number the reached
  * code makes (FieldUtils.verifyValueBounds); a number that is not an int is a harness error. A long given as a number must be a safe integer (|v| < 2^53); past that JSON has already
- * rounded it, so it is a harness error and the long must be given as text.
+ * rounded it, so it is a harness error and the long must be given as text. A number for a java.lang.Object
+ * parameter is an Integer too (XMLEntityManager.setProperty casts input-buffer-size to one), and must be an
+ * int. A string argument is a new String each time, so two are never one object to Java's ==;
+ * {"intern": "<text>"} gives the interned String instead, for the names the SAX parse passes as interned
+ * symbols (XMLEntityManager.startEntity compares entity names by reference). A byte[] argument's elements are
+ * Java's bytes, -128 to 127.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
  * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
  * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
@@ -365,9 +371,21 @@ function put(a, i, v, type, refs) {
     Box.setLong(a, i, v.long);
     return;
   }
+  // {"intern": "<text>"}: the interned String, so that two such arguments are one object to Java's == (an
+  // ordinary string argument is a new String each time). For names the SAX parse passes as symbols.
+  if (typeof v === "object" && v.intern !== undefined) {
+    if (String(type.getName()) !== "java.lang.String") throw new Error("call-oracle: {intern} argument for parameter type " + type.getName());
+    if (typeof v.intern !== "string") throw new Error("call-oracle: {intern} argument must be text");
+    Box.set(a, i, new JString(withFiles(v.intern)).intern());
+    return;
+  }
   if (Array.isArray(v)) {
     if (!type.isArray()) throw new Error("call-oracle: array argument for non-array parameter " + type.getName());
     var comp = type.getComponentType();
+    // A byte[]'s elements are Java's bytes, -128 to 127 (the replay holds them in an Int8Array).
+    if (String(comp.getName()) === "byte" && !v.every(function (b) { return typeof b === "number" && Math.floor(b) === b && b >= -128 && b <= 127; })) {
+      throw new Error("call-oracle: byte[] argument must be bytes, -128 to 127");
+    }
     var arr = java.lang.reflect.Array.newInstance(comp, v.length);
     var tmp = Box.newArgs(1);
     for (var k = 0; k < v.length; k++) {
@@ -395,8 +413,10 @@ function put(a, i, v, type, refs) {
         if (!(Math.floor(v) === v && v >= 0 && v <= 65535)) throw new Error("call-oracle: char argument " + v + " is not a code unit");
         Box.setChar(a, i, String.fromCharCode(v));
         return;
+      // A number for a Number or Object parameter is an Integer (XMLEntityManager.setProperty's input-buffer-size).
       case "java.lang.Number":
-        if (!(Math.floor(v) === v && v >= -2147483648 && v <= 2147483647)) throw new Error("call-oracle: Number argument " + v + " is not an int");
+      case "java.lang.Object":
+        if (!(Math.floor(v) === v && v >= -2147483648 && v <= 2147483647)) throw new Error("call-oracle: " + (n === "java.lang.Number" ? "Number" : "Object") + " argument " + v + " is not an int");
         Box.setInt(a, i, v);
         return;
       default: throw new Error("call-oracle: number argument for parameter type " + n);
@@ -602,6 +622,9 @@ function ret(v) {
     return { iterator: its };
   }
   if (c.isArray()) return { array: java.lang.reflect.Array.getLength(v) };
+  // A Hashtable by its size, as the hashtable step records one: its toString prints its entries, whose own
+  // toString is often an identity hash (XMLEntityManager's entities); a scenario reads them with get.
+  if (v instanceof java.util.Hashtable) return { hashtable: v.size() };
   // Joda objects: recording runs none of their code (header).
   if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
   // Xerces objects likewise (header): a class is translated member by member, and its toString may not be.

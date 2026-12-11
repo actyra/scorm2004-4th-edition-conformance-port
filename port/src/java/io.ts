@@ -699,6 +699,57 @@ export interface JavaInputStream {
    */
   read$BII(b: Uint8Array | Int8Array, off: number, len: number): number;
   close(): void;
+  /** skip(long), where the Java class overrides InputStream's; absent, javaInputStreamSkip runs InputStream's own. */
+  skip?(n: bigint): bigint;
+}
+
+/**
+ * System.arraycopy between byte[]s, as arraycopyChars (chars.ts) between char[]s: NullPointerException for a
+ * null array, ArrayIndexOutOfBoundsException (Java 8 gives no message) for a range outside either array or a
+ * negative length. A copy between a Uint8Array and an Int8Array keeps the bytes.
+ */
+export function arraycopyBytes(src: Uint8Array | Int8Array | null, srcPos: number, dst: Uint8Array | Int8Array | null, dstPos: number, length: number): void {
+  if (src === null || dst === null) throwJava("NullPointerException");
+  if (srcPos < 0 || dstPos < 0 || length < 0 || srcPos + length > src.length || dstPos + length > dst.length) {
+    throwJava("ArrayIndexOutOfBoundsException");
+  }
+  // TypedArray.set converts each value as the target stores it, so -1 lands as 255 in a Uint8Array and back.
+  dst.set(src.subarray(srcPos, srcPos + length), dstPos);
+}
+
+/** Java 8's InputStream.MAX_SKIP_BUFFER_SIZE. */
+const MAX_SKIP_BUFFER_SIZE = 2048n;
+
+/**
+ * in.skip(n) as a virtual call: the stream's own skip when its Java class overrides InputStream's (the port's
+ * streams that do refuse it), otherwise java.io.InputStream.skip(long) as Java 8 has it: nothing for n <= 0,
+ * else reads into a buffer of min(2048, n) bytes, read(buf, 0, min(size, remaining)) until n are read or a read
+ * gives -1, and the count read. Evidence: replay xerces-entity-manager.test.ts (RewindableInputStream.skip over
+ * the inputStream double, which overrides no skip on either side, so the oracle runs Java's own).
+ */
+export function javaInputStreamSkip(s: JavaInputStream, n: bigint): bigint {
+  if (s.skip !== undefined) return s.skip(n);
+  if (n <= 0n) return 0n;
+  const size = n < MAX_SKIP_BUFFER_SIZE ? n : MAX_SKIP_BUFFER_SIZE;
+  const skipBuffer = new Int8Array(Number(size));
+  let remaining = n;
+  while (remaining > 0n) {
+    const nr = s.read$BII(skipBuffer, 0, Number(size < remaining ? size : remaining));
+    if (nr < 0) break;
+    remaining -= BigInt(nr);
+  }
+  return n - remaining;
+}
+
+/**
+ * in.available() as a virtual call, for a stream typed InputStream: every stream the port gives such a caller
+ * models it (InputStreamReader.ts JavaAvailableInputStream); one that does not is refused, since its Java class
+ * may override InputStream's 0.
+ */
+export function javaInputStreamAvailable(s: JavaInputStream): number {
+  const available = (s as { available?: () => number }).available;
+  if (available === undefined) throw new Error("InputStream.available: not modeled for this stream");
+  return available.call(s);
 }
 
 /**
@@ -735,6 +786,15 @@ export class JavaByteInputStream implements JavaInputStream {
 
   /** Closing a jar entry's stream releases it; the bytes stay unread. Nothing reads after a close. */
   close(): void {}
+
+  /**
+   * skip(long): A jar entry's stream overrides InputStream's, and the port does not model it. No translated path reaches it:
+   * XMLEntityManager's RewindableInputStream passes skip on to its stream only when it holds no read-ahead byte,
+   * and its one caller, startEntity, skips 3 bytes just after reading ahead 4 (javaInputStreamSkip).
+   */
+  skip(_n: bigint): bigint {
+    throw new Error("A jar entry's stream.skip is not modeled: no translated path reaches it");
+  }
 }
 
 /** java.io.DataInputStream (Java 8): big-endian reads over a stream, and modified UTF-8 strings. */

@@ -632,6 +632,17 @@ export function javaObjectArrayStringValueOf(a: readonly unknown[] | null, eleme
   return "[L" + elementClass + ";@" + (JAVA_IDENTITY_HASH >>> 0).toString(16);
 }
 
+/**
+ * String.valueOf(Object) for an array of a primitive type: "null" for null, otherwise Object.toString(), the
+ * array class's name (its descriptor, "[C" for a char[]), "@" and the identity hash in hex.
+ * XMLEntityManager$ScannedEntity.toString puts its char[] through string conversion this way. Evidence: replay
+ * xerces-entity-manager.test.ts (ScannedEntity.toString, its ch an array and null).
+ */
+export function javaPrimitiveArrayStringValueOf(a: object | null, descriptor: string): string {
+  if (a === null) return "null";
+  return descriptor + "@" + (JAVA_IDENTITY_HASH >>> 0).toString(16);
+}
+
 /** Java equals(): String/number by value, objects through their own equals() when they define one. */
 export function javaEquals(a: unknown, b: unknown): boolean {
   if (a === null || a === undefined) return b === null || b === undefined;

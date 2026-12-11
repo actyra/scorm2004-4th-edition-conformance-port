@@ -43,6 +43,11 @@ export interface Enumeration<T> {
 }
 
 export class JavaHashtable<K, V> {
+  static readonly $javaName: string = "java.util.Hashtable";
+  // The methods a replay call step may name (test/lib/call-replay.ts): a scenario reads XMLEntityManager's
+  // entities with get.
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "get(Ljava/lang/Object;)Ljava/lang/Object;": "get", "size()I": "size" };
+
   private table: (Entry<K, V> | null)[];
   private count = 0;
   private threshold: number;

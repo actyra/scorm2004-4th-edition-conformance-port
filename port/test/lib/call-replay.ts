@@ -237,9 +237,23 @@ function convertArg(a: unknown, d: string | undefined): unknown {
     if (typeof t !== "string" || !/^-?[0-9]+$/.test(t)) throw new Error("replay: {long} argument must be decimal text");
     return toJavaLongExact(t);
   }
-  // As the oracle does: a number for a java.lang.Number parameter is an Integer, so it must be an int.
-  if (d === "Ljava/lang/Number;" && typeof a === "number" && !(Number.isInteger(a) && a >= -2147483648 && a <= 2147483647)) {
-    throw new Error(`replay: Number argument ${a} is not an int`);
+  // {"intern": "<text>"}: the oracle passes the interned String, so that two such arguments are one object to
+  // Java's ==; a string has no identity here, so it is the text (call-oracle.js put).
+  if (a !== null && typeof a === "object" && "intern" in (a as object)) {
+    const t = (a as { intern: unknown }).intern;
+    if (d !== "Ljava/lang/String;") throw new Error(`replay: {intern} argument for parameter type ${d}`);
+    if (typeof t !== "string") throw new Error("replay: {intern} argument must be text");
+    return t;
+  }
+  // As the oracle does: a number for a java.lang.Number or java.lang.Object parameter is an Integer, so it must
+  // be an int.
+  if ((d === "Ljava/lang/Number;" || d === "Ljava/lang/Object;") && typeof a === "number" && !(Number.isInteger(a) && a >= -2147483648 && a <= 2147483647)) {
+    throw new Error(`replay: ${d === "Ljava/lang/Number;" ? "Number" : "Object"} argument ${a} is not an int`);
+  }
+  // A byte[] parameter (Xerces's) takes an Int8Array; the scenario gives the bytes, -128 to 127, as Java's.
+  if (d === "[B" && Array.isArray(a)) {
+    if (!a.every((b) => typeof b === "number" && Number.isInteger(b) && b >= -128 && b <= 127)) throw new Error("replay: byte[] argument must be bytes, -128 to 127");
+    return Int8Array.from(a as number[]);
   }
   // A char[] parameter (Xerces's, src/java/chars.ts) takes a Uint16Array; the scenario gives the code units.
   if (d === "[C" && Array.isArray(a)) {
@@ -318,6 +332,9 @@ function record(v: unknown, retDesc: string): unknown {
     while (i.hasNext()) items.push(record(i.next(), "L"));
     return { iterator: items };
   }
+  // As the oracle does: a Hashtable by its size (its toString prints its entries' identity hashes); its values
+  // are read with call steps (get).
+  if (v instanceof JavaHashtable) return { hashtable: v.size() };
   // As the oracle does: a test double handed back is recorded by its name.
   const dbl = doubleNameOf(v as object);
   if (dbl !== undefined) return { double: dbl };

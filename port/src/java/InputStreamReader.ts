@@ -23,7 +23,7 @@
  */
 import { registerClass } from "./classes.ts";
 import { CHARSETS } from "./Charsets.ts";
-import { JavaReader, type JavaInputStream } from "./io.ts";
+import { JavaReader, javaInputStreamAvailable, type JavaInputStream } from "./io.ts";
 import { isJava, throwJava } from "./runtime.ts";
 
 /** An InputStream that a caller asks available() of: StreamDecoder does, before it reads again. */
@@ -209,21 +209,21 @@ export class JavaInputStreamReader extends JavaReader {
   static readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/io/InputStream;Ljava/lang/String;)V": "new$OS" };
   static readonly $jdkMethods: Readonly<Record<string, string>> = { "read([CII)I": "read$CII", "close()V": "close" };
 
-  private readonly in: JavaAvailableInputStream;
+  private readonly in: JavaInputStream;
   private readonly decoder: Decoder;
   private readonly bb = new ByteBuf();
   private isOpen = true;
   private haveLeftoverChar = false;
   private leftoverChar = 0;
 
-  private constructor(input: JavaAvailableInputStream, decoder: Decoder) {
+  private constructor(input: JavaInputStream, decoder: Decoder) {
     super();
     this.in = input;
     this.decoder = decoder;
   }
 
   /** new InputStreamReader(InputStream, String). */
-  static new$OS(input: JavaAvailableInputStream | null, charsetName: string | null): JavaInputStreamReader {
+  static new$OS(input: JavaInputStream | null, charsetName: string | null): JavaInputStreamReader {
     if (input === null) throwJava("NullPointerException"); // Reader(Object lock)
     if (charsetName === null) throwJava("NullPointerException", "charsetName");
     const spec = CHARSETS.get(charsetName);
@@ -311,7 +311,7 @@ export class JavaInputStreamReader extends JavaReader {
   /** StreamDecoder.inReady: the stream says more is there; an IOException from it means no. */
   private inReady(): boolean {
     try {
-      return this.in.available() > 0;
+      return javaInputStreamAvailable(this.in) > 0;
     } catch (e) {
       if (isJava(e, "IOException")) return false;
       throw e;

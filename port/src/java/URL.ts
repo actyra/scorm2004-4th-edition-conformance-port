@@ -309,6 +309,15 @@ export class JavaBufferedInputStream implements JavaAvailableInputStream {
     this.in = input;
   }
 
+  /**
+   * skip(long): BufferedInputStream overrides InputStream's, and the port does not model it. No translated path reaches it:
+   * XMLEntityManager's RewindableInputStream passes skip on to its stream only when it holds no read-ahead byte,
+   * and its one caller, startEntity, skips 3 bytes just after reading ahead 4 (javaInputStreamSkip).
+   */
+  skip(_n: bigint): bigint {
+    throw new Error("BufferedInputStream.skip is not modeled: no translated path reaches it");
+  }
+
   private getInIfOpen(): JavaFileInputStream {
     if (this.in === null) throwJava("IOException", "Stream closed");
     return this.in;
