@@ -225,6 +225,28 @@
     window.open(siteRoot + sitePath, a.getAttribute("target") || "_self");
   });
 
+  // D11 (H13): the same log's icons. HTMLMessageFormatter writes each message's as <img src="file:///p1" />, with
+  // p1 the suite's folder and /TestSuite/images/<icon>.gif; an http page may not load it, and the browser shows
+  // a broken image. When one fails, the page is given a style rule that shows the site's copy of that image in
+  // its place. The markup is left as it is, as a link's is above: Log.htm saves its log from the log's innerHTML,
+  // and a rule in the page's head is no part of that.
+  const shownIcons = new Set<string>();
+  document.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target as Element | null;
+      if (img === null || img.tagName !== "IMG" || siteRoot === null) return;
+      const src = img.getAttribute("src") ?? "";
+      const m = /^file:\/\/\/[A-Za-z]:\/.*\/(TestSuite\/images\/[^/]+)$/i.exec(src);
+      if (m === null || shownIcons.has(src)) return;
+      shownIcons.add(src);
+      const style = document.createElement("style");
+      style.textContent = `img[src=${JSON.stringify(src)}] { content: url(${JSON.stringify(siteRoot + m[1])}); }`;
+      document.head.appendChild(style);
+    },
+    true,
+  );
+
   // D9 (H3): SCOWrapper.htm's launchSCO() sends its stage frame to "file://" + the picked path, which a page
   // served over http may not load, so the frame stays blank. Once the page's onload has run launchSCO(), a stage
   // frame still at about:blank, while the opener's scoToTest names a file on the disk, is sent to that file's

@@ -25,6 +25,9 @@
  *     the detailed log, a file:/// URL, clicked with real mouse events, opens the log's disk URL as the log
  *     view's HTML; the log's HTML keeps the link; a file:/// link to a missing file opens a 404, and an
  *     ordinary link is left to the browser (endOfTest).
+ *  7. (D11, H13, after 6) The log's icons, file:/// images of the suite's folder: each looks on the screen as the
+ *     site's copy of it does, and the log's HTML keeps the file:/// address; a file:/// image from anywhere else
+ *     is left broken (logIcons).
  *
  * The pages' time zone is Nepal's (ZONE), and the log's name must hold the time there.
  *
@@ -311,6 +314,47 @@ async function endOfTest(tab: Tab, label: string): Promise<void> {
   }
 }
 
+/**
+ * 7 (D11, H13): the log's icons. HTMLMessageFormatter writes them as file:/// images, which an http page may not
+ * load; the host's style rule shows the site's copy. Each icon the log holds is drawn over the log's corner as the
+ * log writes it, and then as a plain image of the site's copy: the two must be the same picture. An image from
+ * outside TestSuite/images must not be: it stays the browser's broken image. And the log's HTML, which saveLog
+ * writes, still has the file:/// addresses.
+ */
+async function logIcons(tab: Tab, label: string): Promise<void> {
+  step(`${label}: the log's icons`);
+  // Chrome draws no picture of a tab behind another: the windows the links opened are in front of this one.
+  await tab.send("Page.bringToFront");
+  const srcs = (await tab.evaluate(`[...new Set([...${LOG_WIN}.document.querySelectorAll("#logText img")].map((i) => i.getAttribute("src")))]`)) as string[];
+  const home = "file:///C:/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/TestSuite/images/";
+  if (srcs.length === 0 || srcs.some((s) => !s.startsWith(home))) {
+    problems.push(`${label}: the log's icons are ${JSON.stringify(srcs)}, not all under ${home}`);
+    return;
+  }
+  /** The picture of an image alone, 40 by 40, at the top left of Log.htm's frame. */
+  const picture = async (src: string): Promise<string> => {
+    const at = (await tab.evaluate(
+      `(async () => { const lw = ${LOG_WIN}; const d = lw.document; const b = d.createElement("div"); b.id = "__checkIcon"; b.style.cssText = "position:fixed;left:0;top:0;width:40px;height:40px;background:white;z-index:9999"; const i = d.createElement("img"); const loaded = new Promise((r) => { i.onload = i.onerror = r; }); i.setAttribute("src", ${JSON.stringify(src)}); b.appendChild(i); d.body.appendChild(b); await loaded; await new Promise((r) => setTimeout(r, 500)); let x = 0, y = 0; for (let w = lw; w !== w.top; w = w.parent) { const f = w.frameElement.getBoundingClientRect(); x += f.left + w.frameElement.clientLeft; y += f.top + w.frameElement.clientTop; } return { x, y }; })()`,
+    )) as { x: number; y: number };
+    const shot = (await tab.send("Page.captureScreenshot", { format: "png", clip: { x: at.x, y: at.y, width: 40, height: 40, scale: 1 } })) as { data: string };
+    await tab.evaluate(`${LOG_WIN}.document.getElementById("__checkIcon").remove()`);
+    return shot.data;
+  };
+  const elsewhere = await picture("file:///C:/ADL/elsewhere.gif");
+  for (const src of srcs) {
+    const shown = await picture(src);
+    const real = await picture(BASE + src.slice(src.indexOf("TestSuite/images/")));
+    if (shown !== real) problems.push(`${label}: the log's icon ${src} does not look like the site's copy of it`);
+    if (real === elsewhere) problems.push(`${label}: the site's copy of ${src} looks like a broken image`);
+  }
+  // An image outside the suite's folder of images keeps the browser's broken image: the same picture as one at
+  // an address the site does not have.
+  if (elsewhere !== (await picture(BASE + "TestSuite/images/no such icon.gif"))) problems.push(`${label}: a file:/// image from elsewhere is not left broken`);
+  const kept = (await tab.evaluate(`${LOG_WIN}.document.getElementById("logText").innerHTML`)) as string;
+  for (const src of srcs) if (!kept.includes(`src="${src}"`)) problems.push(`${label}: the log's HTML (what saveLog writes) no longer holds ${src}`);
+  notes.push(`${label}: the log's icons: ${srcs.map((s) => s.slice(home.length)).join(", ")}`);
+}
+
 // 1 to 4: a person's run.
 {
   const label = "launch";
@@ -359,6 +403,7 @@ async function endOfTest(tab: Tab, label: string): Promise<void> {
     if (missing !== 404) problems.push(`${label}: a disk URL for a file not on the disk answered ${missing}, not 404`);
 
     await endOfTest(tab, label);
+    await logIcons(tab, label);
     await tab.close();
   }
 }
