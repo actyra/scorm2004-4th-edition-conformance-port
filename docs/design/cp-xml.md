@@ -415,7 +415,11 @@ schema validation, comes last.
      PrintWriter, so #103 brings the PrintWriter shim (jdk-oracle case "printWriter", both buffers) and an
      opt-in System.err capture in both harnesses (the scenario flag "err"); its scenarios record what each
      report prints, and the text a null exception leaves in the PrintWriter's buffer until the next flush.
-     Then XMLErrorReporter itself;
+     XMLErrorReporter (#107): the members the parse runs, with the MessageFormatter, XMLComponent and
+     XMLComponentManager interfaces; its scenarios report through a handler double and reset from a manager
+     double, which print to System.err. The messages it formats were to be compared here with the ones the
+     parse golden records, but the keys and arguments come from the scanners, so that comparison is part (d)'s,
+     whose errors must be the parse golden's. This is the last of the leaves;
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which

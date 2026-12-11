@@ -364,6 +364,12 @@ the first one is met.
 | C24 | `Command.evaluate`: `objectArray[0].indexOf("-1")` and `(String) objectArray[n]` on its `Object[] objectArray = new String[2]` | The array is made as a `String[]` in `evaluate` and never leaves it except as the argument of `JSObject.call`; `evaluate` writes only `""`, the result of `parseForIndex` (a `String`) and substrings of a param into it. A page that stored something else into the array it was handed would make the cast fail; the port's only page, the jsobject test double, copies the array and writes nothing back, as the oracle's does. |
 | C25 | `TestCaseEvaluator`: `(FailedResult) mCurrRetResult` and `(SpecialResult) mCurrRetResult` in `evaluateCurrentResult`; `(DataModel) mDataModels.get(...)` in `addDM` and `getDataModel` | The two Result casts follow an `instanceof` test of the same field in the same condition chain. `mDataModels` is private and its only writer, `addDM`, puts the `DataModel` `DMFactory.createDM` returned. The cast of the expected Result to `SpecialResult` in the same branch can fail and goes through `javaCheckCast` (recorded: a plain expected Result throws `ClassCastException`). |
 | C26 | `LMSSession.setSessionStateFromMemento`: `(LMSSession.LMSSessionMemento) var1` | It follows an `instanceof LMSSessionMemento` test of the same local, which nothing assigns in between (javap: `instanceof`, `ifeq`, `checkcast`); TypeScript narrows the type by the same test, so no `as` is written. |
+| C28 | `XMLErrorReporter.getMessageFormatter`: `(MessageFormatter) this.fMessageFormatters.get(...)` | `fMessageFormatters` is protected, no class of the jar extends `XMLErrorReporter`, and its only writer is `putMessageFormatter(String, MessageFormatter)`. |
+
+Xerces's one cast that can fail (C27): `XMLErrorReporter.reset` and `setProperty` cast what a component manager or a
+caller gives to `XMLErrorHandler`, an interface, so `javaCheckCast` asks for the marker the port's
+`XMLErrorHandler` carries, not its methods, which a SAX ErrorHandler also has. `oracle/golden/xerces-error-reporter.json`
+records the ClassCastException for a String, a StringBuffer and ADL's SchematronResultContentHandler.
 
 Joda's casts (joda-time-1.1, the reached slice only). Two can fail, because the method is public and takes
 any Object, and a call scenario passes something else; they keep their exception through the checking

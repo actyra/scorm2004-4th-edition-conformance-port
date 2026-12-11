@@ -60,8 +60,7 @@
 // (Vineflower's text is the same).
 //
 // Every member the slice reaches: the constructor and formatMessage, with the two fields. The class
-// implements org.apache.xerces.util.MessageFormatter, an interface with no member the slice tags; it is
-// written with XMLErrorReporter, the class that holds formatters by that type.
+// implements org.apache.xerces.util.MessageFormatter, the type XMLErrorReporter holds formatters by.
 //
 // fLocale is compared by reference (`locale != this.fLocale`), as Java's Locale is an object: an equal but
 // distinct Locale reloads the bundle (oracle/scenarios/xerces-message-formatter.ts, ledger/xerces-identity.json).
@@ -71,8 +70,9 @@ import type { JavaLocale } from "../../../../../java/Locale.ts";
 import { messageFormat } from "../../../../../java/MessageFormat.ts";
 import { getBundle, getBundleForLocale, type PropertyResourceBundle } from "../../../../../java/properties.ts";
 import { caught, deref, javaStringValueOf, throwJava } from "../../../../../java/runtime.ts";
+import type { MessageFormatter } from "../../util/MessageFormatter.ts";
 
-export class XMLMessageFormatter {
+export class XMLMessageFormatter implements MessageFormatter {
   static readonly $javaName: string = "org.apache.xerces.impl.msg.XMLMessageFormatter";
 
   // Compile-time constants: other classes inline them, so they are not members the slice reaches.

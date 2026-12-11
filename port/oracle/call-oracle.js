@@ -92,6 +92,9 @@
  *        scripts (jsObjectDouble below; test/lib/doubles.ts the same): call(method, args) takes as the
  *        page's answer the value listed for that method and those args, or otherwise, and getMember gives the
  *        last answer back. Args and values are strings or null.
+ *   { double: "xmlComponentManager", feature: true, property: {ref} | null, as: "m" }   a Xerces
+ *        XMLComponentManager giving those two answers for any name (componentManagerDouble below); one left out
+ *        throws an XNIException
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
  *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
  *   { dialogCalls: true }   the message dialogs and exits ADL's classes made since the last dialogCalls step
@@ -621,7 +624,46 @@ var DOUBLES = {
       getColumnNumber: function () { return 0; },
     },
   },
+  // A Xerces XMLErrorHandler that prints each report (which method, the domain, the key and the exception) to
+  // System.err, where a scenario with "err": true records it, and returns: so a fatal error is XMLErrorReporter's
+  // own to throw.
+  xmlErrorHandler: {
+    cls: "org.apache.xerces.xni.parser.XMLErrorHandler",
+    methods: {
+      warning: function (domain, key, e) { System.err.println("warning " + domain + " " + key + " " + e.toString()); },
+      error: function (domain, key, e) { System.err.println("error " + domain + " " + key + " " + e.toString()); },
+      fatalError: function (domain, key, e) { System.err.println("fatalError " + domain + " " + key + " " + e.toString()); },
+    },
+  },
 };
+
+/**
+ * The xmlComponentManager double (header): a Xerces XMLComponentManager that prints each name it is asked for to
+ * System.err, then gives the step's answer: feature (a boolean) and property ({ref} or null). One the step leaves
+ * out throws an XNIException naming it, as Xerces's own managers do for a name they do not know.
+ */
+function componentManagerDouble(s, refs) {
+  if (s.feature !== undefined && typeof s.feature !== "boolean") throw new Error("xmlComponentManager double: feature must be a boolean");
+  var p = s.property;
+  if (p !== undefined && p !== null && (typeof p !== "object" || !Object.prototype.hasOwnProperty.call(refs, p.ref))) throw new Error("xmlComponentManager double: property must be a ref or null");
+  var refuse = function (name) {
+    var made = H.cls("org.apache.xerces.xni.XNIException").getConstructor(Java.to([JString.class], "java.lang.Class[]")).newInstance(Java.to(["unknown " + name], "java.lang.Object[]"));
+    Box.raise(made);
+  };
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.parser.XMLComponentManager")));
+  return new Adapter({
+    getFeature: function (name) {
+      System.err.println("getFeature " + name);
+      if (s.feature === undefined) refuse(name);
+      return s.feature;
+    },
+    getProperty: function (name) {
+      System.err.println("getProperty " + name);
+      if (p === undefined) refuse(name);
+      return p === null ? null : refs[p.ref];
+    },
+  });
+}
 
 /** Every jsobject double, with its state: [object, { answers, last, log }] pairs, for the calls step. */
 var JS_PAGES = [];
@@ -832,6 +874,12 @@ function step(s, refs) {
     JS_PAGES.push([page.made, page.state]);
     return page.made;
   }
+  if (s.double === "xmlComponentManager") {
+    var manager = componentManagerDouble(s, refs);
+    MADE_DOUBLES.push([manager, s.double]);
+    return manager;
+  }
+  if (s.feature !== undefined || s.property !== undefined) throw new Error("double step: feature and property belong to the xmlComponentManager double only");
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
   if (s.saveAnswer !== undefined) {
     // The answer to the next save dialog (header). An approve must name a folder inside the scenario's own that

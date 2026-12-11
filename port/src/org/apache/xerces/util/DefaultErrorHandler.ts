@@ -79,6 +79,7 @@ import type { XMLParseException } from "../xni/parser/XMLParseException.ts";
 
 export class DefaultErrorHandler implements XMLErrorHandler {
   static readonly $javaName: string = "org.apache.xerces.util.DefaultErrorHandler";
+  readonly $xmlErrorHandler = true as const;
 
   // @port java:org.apache.xerces.util.DefaultErrorHandler#fOut:Ljava/io/PrintWriter;
   protected fOut$$DefaultErrorHandler: JavaPrintWriter | null = null;

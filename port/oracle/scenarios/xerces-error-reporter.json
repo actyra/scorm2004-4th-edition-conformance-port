@@ -1,0 +1,1807 @@
+[
+ {
+  "name": "XMLErrorReporter: each severity, continuing after a fatal error and not",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setDocumentLocator",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;)V",
+    "args": [
+     {
+      "ref": "loc"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     2
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     3
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     -1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     2
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     3
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     false
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "title"
+     ],
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: the locator",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fLocator"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     null,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setDocumentLocator",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;)V",
+    "args": [
+     {
+      "ref": "loc"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fLocator"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     null,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "d",
+     "k",
+     null,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     null,
+     "d",
+     "k",
+     null,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     null,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setDocumentLocator",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     null,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: a domain with no formatter",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "stringBuffer": "buffer",
+    "as": "sb"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     null,
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      null,
+      "b",
+      null
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      {
+       "ref": "sb"
+      },
+      "&?#"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     null,
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "",
+     "",
+     [
+      "",
+      ""
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     null,
+     "k",
+     [
+      "a"
+     ],
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: the formatters, by domain",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f2"
+   },
+   {
+    "call": "r",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     null,
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210"
+    ],
+    "as": "g1"
+   },
+   {
+    "same": [
+     "g1",
+     "f"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1999/REC-xml-names-19990114"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1999/REC-xml-names-19990114",
+     "ETagRequired",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     {
+      "ref": "f2"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210"
+    ],
+    "as": "g2"
+   },
+   {
+    "same": [
+     "g2",
+     "f2"
+    ]
+   },
+   {
+    "same": [
+     "g2",
+     "f"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     "http://www.w3.org/TR/1999/REC-xml-names-19990114",
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1999/REC-xml-names-19990114"
+    ],
+    "as": "g3"
+   },
+   {
+    "same": [
+     "g3",
+     "f"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     null,
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "NoSuchMessageKey",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     null,
+     [
+      "a"
+     ],
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: the formatter is given the reporter's Locale",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "r",
+    "method": "putMessageFormatter",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fLocale"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "l"
+   },
+   {
+    "call": "r",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "l"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fLocale",
+    "as": "rl"
+   },
+   {
+    "same": [
+     "rl",
+     "l"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210",
+     "ETagRequired",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "get": "f",
+    "field": "fLocale",
+    "as": "fl"
+   },
+   {
+    "same": [
+     "fl",
+     "l"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fLocale"
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: no handler",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "r",
+    "method": "setDocumentLocator",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;)V",
+    "args": [
+     {
+      "ref": "loc"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fDefaultErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     3
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fDefaultErrorHandler",
+    "as": "d1"
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     1
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fDefaultErrorHandler",
+    "as": "d2"
+   },
+   {
+    "same": [
+     "d1",
+     "d2"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     2
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     2
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     2
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reportError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+    "args": [
+     "d",
+     "k",
+     [
+      "a"
+     ],
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: reset",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h2"
+   },
+   {
+    "stringBuffer": "not a handler",
+    "as": "sb"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": {
+     "ref": "h"
+    },
+    "as": "on"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": false,
+    "property": {
+     "ref": "h2"
+    },
+    "as": "off"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "as": "noHandler"
+   },
+   {
+    "double": "xmlComponentManager",
+    "property": {
+     "ref": "h"
+    },
+    "as": "noFeature"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "as": "noProperty"
+   },
+   {
+    "double": "xmlComponentManager",
+    "as": "nothing"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": false,
+    "property": {
+     "ref": "sb"
+    },
+    "as": "notHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "on"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "off"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "noHandler"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "noFeature"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "noProperty"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "off"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "noProperty"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "nothing"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "on"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "notHandler"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "on"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "now"
+   },
+   {
+    "same": [
+     "now",
+     "h"
+    ]
+   },
+   {
+    "same": [
+     "now",
+     "h2"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: features and properties by name",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-errors",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/Continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/",
+     "text"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     "text"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "internal/error-handler",
+     "text"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/features/internal/error-handler",
+     "text"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/features/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     "text"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "",
+     "text"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     "text"
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "now"
+   },
+   {
+    "same": [
+     "now",
+     "h"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     "text"
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "new": "org.adl.validator.packagechecker.parsers.SchematronResultContentHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "sax"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "sax"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.DefaultErrorHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "deh"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "deh"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   },
+   {
+    "call": "r",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     null
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler"
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter: the recognized names, a copy each time",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "getRecognizedFeatures",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "aFeatures"
+   },
+   {
+    "element": "aFeatures",
+    "index": 0
+   },
+   {
+    "call": "r",
+    "method": "getRecognizedFeatures",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "bFeatures"
+   },
+   {
+    "get": "org.apache.xerces.impl.XMLErrorReporter",
+    "field": "RECOGNIZED_FEATURES",
+    "as": "ownFeatures"
+   },
+   {
+    "same": [
+     "aFeatures",
+     "bFeatures"
+    ]
+   },
+   {
+    "same": [
+     "aFeatures",
+     "ownFeatures"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getRecognizedProperties",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "aProperties"
+   },
+   {
+    "element": "aProperties",
+    "index": 0
+   },
+   {
+    "call": "r",
+    "method": "getRecognizedProperties",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "bProperties"
+   },
+   {
+    "get": "org.apache.xerces.impl.XMLErrorReporter",
+    "field": "RECOGNIZED_PROPERTIES",
+    "as": "ownProperties"
+   },
+   {
+    "same": [
+     "aProperties",
+     "bProperties"
+    ]
+   },
+   {
+    "same": [
+     "aProperties",
+     "ownProperties"
+    ]
+   }
+  ]
+ }
+]

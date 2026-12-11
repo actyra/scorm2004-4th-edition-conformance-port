@@ -68,4 +68,9 @@ public final class Box {
     public static void fieldSet(java.lang.reflect.Field f, Object holder, Object[] src, int si) throws IllegalAccessException {
         f.set(holder, src[si]);
     }
+
+    /** Throws e as it is: a script's throw of a Java exception wraps it in Nashorn's own. */
+    public static void raise(Throwable e) throws Throwable {
+        throw e;
+    }
 }

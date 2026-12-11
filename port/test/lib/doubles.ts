@@ -11,6 +11,10 @@
  */
 import { deref, JavaException } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
+import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
+import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
+import type { XMLErrorHandler } from "../../src/org/apache/xerces/xni/parser/XMLErrorHandler.ts";
+import type { XMLParseException } from "../../src/org/apache/xerces/xni/parser/XMLParseException.ts";
 import type { LmsLoggerInterface } from "../../src/org/adl/logging/LmsLoggerInterface.ts";
 import type { LogMessage } from "../../src/org/adl/util/LogMessage.ts";
 import { DateTimeField } from "../../src/org/joda/time/DateTimeField.ts";
@@ -152,6 +156,40 @@ class XMLLocatorBareDouble implements XMLLocator {
   }
 }
 
+/** xmlErrorHandler: an XMLErrorHandler that prints each report to System.err and returns, as the oracle's (call-oracle.js DOUBLES). */
+class XMLErrorHandlerDouble implements XMLErrorHandler {
+  readonly $xmlErrorHandler = true as const;
+  warning(domain: string | null, key: string | null, e: XMLParseException | null): void {
+    System.err.println(`warning ${domain} ${key} ${deref(e).toString()}`);
+  }
+  error(domain: string | null, key: string | null, e: XMLParseException | null): void {
+    System.err.println(`error ${domain} ${key} ${deref(e).toString()}`);
+  }
+  fatalError(domain: string | null, key: string | null, e: XMLParseException | null): void {
+    System.err.println(`fatalError ${domain} ${key} ${deref(e).toString()}`);
+  }
+}
+
+/** xmlComponentManager: an XMLComponentManager with the step's answers, as the oracle's (call-oracle.js componentManagerDouble). */
+class XMLComponentManagerDouble implements XMLComponentManager {
+  private readonly feature: boolean | undefined;
+  private readonly property: (() => unknown) | undefined;
+  constructor(feature: boolean | undefined, property: (() => unknown) | undefined) {
+    this.feature = feature;
+    this.property = property;
+  }
+  getFeature(name: string | null): boolean {
+    System.err.println("getFeature " + name);
+    if (this.feature === undefined) throw XNIException.new$S("unknown " + name);
+    return this.feature;
+  }
+  getProperty(name: string | null): unknown {
+    System.err.println("getProperty " + name);
+    if (this.property === undefined) throw XNIException.new$S("unknown " + name);
+    return this.property();
+  }
+}
+
 /** packageChecker: a PackageChecker whose check() returns null (PackageChecker declares no other method). */
 class PackageCheckerDouble extends PackageChecker {
   override check(): Result | null {
@@ -259,12 +297,22 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown } = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   if (name === "jsobject") {
     const j = makeJSObject(step);
     madeDoubles.set(j, name);
     return j;
   }
+  if (name === "xmlComponentManager") {
+    const { feature, property } = step;
+    if (feature !== undefined && typeof feature !== "boolean") throw new Error("replay: xmlComponentManager double: feature must be a boolean");
+    const ref = property === undefined || property === null ? undefined : (property as { ref?: unknown }).ref;
+    if (property !== undefined && property !== null && !(typeof ref === "string" && Object.hasOwn(refs, ref))) throw new Error("replay: xmlComponentManager double: property must be a ref or null");
+    const m = new XMLComponentManagerDouble(feature, property === undefined ? undefined : () => (typeof ref === "string" ? refs[ref] : null));
+    madeDoubles.set(m, name);
+    return m;
+  }
+  if (step.feature !== undefined || step.property !== undefined) throw new Error("replay: double step: feature and property belong to the xmlComponentManager double only");
   if (step.answers !== undefined || step.otherwise !== undefined) throw new Error("replay: double step: answers and otherwise belong to the jsobject double only");
   if (name === "lmsLogger") {
     const l = new LmsLoggerDouble();
@@ -280,6 +328,11 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     const x = new XMLLocatorBareDouble();
     madeDoubles.set(x, name);
     return x;
+  }
+  if (name === "xmlErrorHandler") {
+    const h = new XMLErrorHandlerDouble();
+    madeDoubles.set(h, name);
+    return h;
   }
   if (name === "w3cNode") {
     const n = new W3CNodeDouble();
