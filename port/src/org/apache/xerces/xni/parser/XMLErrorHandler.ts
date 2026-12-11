@@ -62,10 +62,13 @@
 //
 // A Java interface (javap: three public abstract methods), so a TypeScript interface with no run-time form.
 // The slice lists no member of its own (ledger/xerces-slice.json): the unit tag accounts for the unit, and
-// the signatures type its implementers, DefaultErrorHandler first.
+// the signatures type its implementers, DefaultErrorHandler first. $xmlErrorHandler marks an implementer, for the
+// casts to this type that can fail (XMLErrorReporter): its three methods do not tell one, since a SAX
+// ErrorHandler has methods of the same names (SchematronResultContentHandler).
 import type { XMLParseException } from "./XMLParseException.ts";
 
 export interface XMLErrorHandler {
+  readonly $xmlErrorHandler: true;
   warning(string: string | null, string2: string | null, xMLParseException: XMLParseException | null): void;
   error(string: string | null, string2: string | null, xMLParseException: XMLParseException | null): void;
   fatalError(string: string | null, string2: string | null, xMLParseException: XMLParseException | null): void;

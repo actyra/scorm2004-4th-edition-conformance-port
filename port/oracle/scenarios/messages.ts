@@ -66,6 +66,9 @@ export interface Step {
   answers?: [string, (string | null)[], string | null][];
   /** The jsobject double's answer for a call its answers do not list. */
   otherwise?: string | null;
+  /** The xmlComponentManager double's answers: a boolean, and a ref or null; one left out throws (oracle/call-oracle.js header). */
+  feature?: boolean;
+  property?: { ref: string } | null;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits ADL's code made since the last dialogCalls step, as JSON text. */

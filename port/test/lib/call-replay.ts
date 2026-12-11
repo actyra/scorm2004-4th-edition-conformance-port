@@ -98,6 +98,9 @@ export interface Step {
   answers?: unknown;
   /** The jsobject double's answer for a call its answers do not list. */
   otherwise?: unknown;
+  /** The xmlComponentManager double's answers (oracle/call-oracle.js header); one left out throws. */
+  feature?: unknown;
+  property?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits since the last dialogCalls step, as JSON text (oracle/call-oracle.js header). */
@@ -547,7 +550,7 @@ export function replay(scenario: Scenario): StepRecord[] {
           retDesc = "Ljava/lang/String;";
         } else if (s.double !== undefined) {
           // As the oracle does: the double, recorded by its name, not as an object.
-          const d = makeDouble(s.double, s);
+          const d = makeDouble(s.double, s, refs);
           if (s.as !== undefined) refs[s.as] = d;
           return { ret: { double: s.double } };
         } else if (s.vector !== undefined) {
