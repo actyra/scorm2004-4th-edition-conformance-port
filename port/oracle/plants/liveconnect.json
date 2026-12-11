@@ -37,6 +37,9 @@
     { "name": "fromJs: undefined as a String", "file": "web/host/liveconnect.ts", "from": "  if (value === null || value === undefined) return { t: \"null\" };", "to": "  if (value === null) return { t: \"null\" };\n  if (value === undefined) return { t: \"String\", v: \"undefined\" };" },
     { "name": "fromJs: -0 as an Integer", "file": "web/host/liveconnect.ts", "from": " && !Object.is(value, -0) ? { t: \"Integer\"", "to": " ? { t: \"Integer\"" },
     { "name": "fromJs: every number a Double", "file": "web/host/liveconnect.ts", "from": "value <= 2147483647 && !Object.is", "to": "value <= -2147483649 && !Object.is" },
-    { "name": "fromJs: a page object's text taken at once", "file": "web/host/liveconnect.ts", "from": "      return { t: \"JSObject\", className: PAGE_OBJECT_CLASS, text: () => String(value) };", "to": "      { const t = String(value); return { t: \"JSObject\", className: PAGE_OBJECT_CLASS, text: () => t }; }" }
+    { "name": "fromJs: a page object's text taken at once", "file": "web/host/liveconnect.ts", "from": "      return { t: \"JSObject\", className: PAGE_OBJECT_CLASS, text: () => String(value) };", "to": "      { const t = String(value); return { t: \"JSObject\", className: PAGE_OBJECT_CLASS, text: () => t }; }" },
+    { "name": "a method's exception passes as the port's own", "file": "web/host/liveconnect.ts", "from": "    throw j === null ? e : new Error(j.toString());", "to": "    throw e;" },
+    { "name": "a method's exception without Java's package", "file": "web/host/liveconnect.ts", "from": "    throw j === null ? e : new Error(j.toString());", "to": "    throw j === null ? e : new Error(j.message);" },
+    { "name": "an error of the port's passed off as Java's", "file": "web/host/liveconnect.ts", "from": "    throw j === null ? e : new Error(j.toString());", "to": "    throw new Error(j === null ? String(e) : j.toString());" }
   ]
 }

@@ -344,8 +344,7 @@ an object or function becomes a page object. These cases remain to be recorded:
    class names.
 5. A JavaScript object or array into a `String` parameter; the assumption is `String(value)`.
 6. What the page sees of a Java exception: the plug-in's own (no method, wrong count) and one the method
-   throws. The assumption is an `Error` with `Throwable.toString()`'s text; the port's own exception passes
-   as it is.
+   throws. The assumption is an `Error` with `Throwable.toString()`'s text.
 
 The reference for these is the original in Edge IE mode with the Java 8 plug-in (design section 5.4,
 item 3). The plug-in is installed on the recording machine (JRE 8u491's `jp2iexp.dll` is registered for IE),
