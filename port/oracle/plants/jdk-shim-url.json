@@ -1,0 +1,196 @@
+{
+ "plants": [
+  {
+   "name": "the trailing trim stops at a space",
+   "file": "src/java/URL.ts",
+   "from": "while (limit > 0 && spec.charCodeAt(limit - 1) <= 0x20) limit--;",
+   "to": "while (limit > 0 && spec.charCodeAt(limit - 1) < 0x20) limit--;"
+  },
+  {
+   "name": "the leading trim stops at a space",
+   "file": "src/java/URL.ts",
+   "from": "while (start < limit && spec.charCodeAt(start) <= 0x20) start++;",
+   "to": "while (start < limit && spec.charCodeAt(start) < 0x20) start++;"
+  },
+  {
+   "name": "url: matched with its case",
+   "file": "src/java/URL.ts",
+   "from": "javaRegionMatches(spec, true, start, \"url:\", 0, 4)",
+   "to": "javaRegionMatches(spec, false, start, \"url:\", 0, 4)"
+  },
+  {
+   "name": "the protocol kept in its case",
+   "file": "src/java/URL.ts",
+   "from": "const s = javaToLowerCase(spec.substring(start, i));",
+   "to": "const s = spec.substring(start, i);"
+  },
+  {
+   "name": "a protocol may start with a digit",
+   "file": "src/java/URL.ts",
+   "from": "  if (!isLetter(protocol.charCodeAt(0))) return false;\n",
+   "to": ""
+  },
+  {
+   "name": "a protocol may not hold a digit",
+   "file": "src/java/URL.ts",
+   "from": "if (isLetter(c) || javaGetType(c) === 9 || c === 0x2e",
+   "to": "if (isLetter(c) || c === 0x2e"
+  },
+  {
+   "name": "a protocol may not hold a plus",
+   "file": "src/java/URL.ts",
+   "from": "c === 0x2e || c === 0x2b || c === 0x2d",
+   "to": "c === 0x2e || c === 0x2d"
+  },
+  {
+   "name": "no handler for netdoc",
+   "file": "src/java/URL.ts",
+   "from": "\"mailto\", \"netdoc\"]",
+   "to": "\"mailto\"]"
+  },
+  {
+   "name": "the ref keeps its #",
+   "file": "src/java/URL.ts",
+   "from": "this.ref = spec.substring(i + 1, limit);",
+   "to": "this.ref = spec.substring(i, limit);"
+  },
+  {
+   "name": "the ref at the last #",
+   "file": "src/java/URL.ts",
+   "from": "const i = spec.indexOf(\"#\", start);",
+   "to": "const i = spec.lastIndexOf(\"#\");"
+  },
+  {
+   "name": "a backslash kept in a file: URL",
+   "file": "src/java/URL.ts",
+   "from": "newProtocol === \"file\" ? spec.replaceAll(\"\\\\\", \"/\") : spec",
+   "to": "spec"
+  },
+  {
+   "name": "the query at the last ?",
+   "file": "src/java/URL.ts",
+   "from": "const queryStart = spec.indexOf(\"?\");",
+   "to": "const queryStart = spec.lastIndexOf(\"?\");"
+  },
+  {
+   "name": "three slashes taken for a UNC name",
+   "file": "src/java/URL.ts",
+   "from": "spec.startsWith(\"////\", start)",
+   "to": "spec.startsWith(\"///\", start)"
+  },
+  {
+   "name": "two @ keep the first as userInfo",
+   "file": "src/java/URL.ts",
+   "from": "        if (ind !== authority.lastIndexOf(\"@\")) {",
+   "to": "        if (false) {"
+  },
+  {
+   "name": "the port read as a JS number",
+   "file": "src/java/URL.ts",
+   "from": "port = parseJavaInt(host.substring(ind + 1));",
+   "to": "port = Number(host.substring(ind + 1));"
+  },
+  {
+   "name": "an empty port parsed",
+   "file": "src/java/URL.ts",
+   "from": "if (host.length > ind + 1) port",
+   "to": "if (host.length >= ind + 1) port"
+  },
+  {
+   "name": "a negative port accepted",
+   "file": "src/java/URL.ts",
+   "from": "if (port < -1) throwJava(",
+   "to": "if (port < -10) throwJava("
+  },
+  {
+   "name": "the port message",
+   "file": "src/java/URL.ts",
+   "from": "\"Invalid port number :\" + port",
+   "to": "\"Invalid port number: \" + port"
+  },
+  {
+   "name": "a path with no authority gets a slash",
+   "file": "src/java/URL.ts",
+   "from": "(authority !== null ? \"/\" : \"\")",
+   "to": "\"/\""
+  },
+  {
+   "name": "the file part without its query",
+   "file": "src/java/URL.ts",
+   "from": "this.file = query === null ? path : path + \"?\" + query;",
+   "to": "this.file = path;"
+  },
+  {
+   "name": "toString writes an empty authority",
+   "file": "src/java/URL.ts",
+   "from": "if (authority !== null && authority.length !== 0) s += \"//\" + authority;",
+   "to": "if (authority !== null) s += \"//\" + authority;"
+  },
+  {
+   "name": "toString drops the ref",
+   "file": "src/java/URL.ts",
+   "from": "    if (this.ref !== null) s += \"#\" + this.ref;\n",
+   "to": ""
+  },
+  {
+   "name": "a parse exception not made a MalformedURLException",
+   "file": "src/java/URL.ts",
+   "from": "      throwJava(\"MalformedURLException\", e.getMessage());",
+   "to": "      throw e;"
+  },
+  {
+   "name": "a null spec is NullPointerException",
+   "file": "src/java/URL.ts",
+   "from": "if (spec === null) throwJava(\"MalformedURLException\");",
+   "to": "if (spec === null) throwJava(\"NullPointerException\");"
+  },
+  {
+   "name": "a bad escape keeps NumberFormatException's message",
+   "file": "src/java/URL.ts",
+   "from": "if (isJava(e, \"NumberFormatException\")) throwJava(\"IllegalArgumentException\");",
+   "to": "if (isJava(e, \"NumberFormatException\")) throwJava(\"IllegalArgumentException\", e.getMessage());"
+  },
+  {
+   "name": "a malformed run decoded with replacements",
+   "file": "src/java/URL.ts",
+   "from": "new TextDecoder(\"utf-8\", { fatal: true, ignoreBOM: true })",
+   "to": "new TextDecoder(\"utf-8\", { fatal: false, ignoreBOM: true })"
+  },
+  {
+   "name": "a byte order mark dropped",
+   "file": "src/java/URL.ts",
+   "from": "new TextDecoder(\"utf-8\", { fatal: true, ignoreBOM: true })",
+   "to": "new TextDecoder(\"utf-8\", { fatal: true, ignoreBOM: false })"
+  },
+  {
+   "name": "each escape decoded alone",
+   "file": "src/java/URL.ts",
+   "from": "} while ((i += 3) < n && (c = s.charAt(i)) === \"%\");",
+   "to": "} while ((i += 3) < n && (c = s.charAt(i)) === \"%\" && false);"
+  },
+  {
+   "name": "a leading escape left as it is",
+   "file": "src/java/URL.ts",
+   "from": "if (n === 0 || s.indexOf(\"%\") < 0) return s;",
+   "to": "if (n === 0 || s.indexOf(\"%\") < 1) return s;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "the protocol search goes on past a slash",
+   "reason": "The text before a ':' that follows a '/' holds that '/', which isValidProtocol refuses, so the search ends with no protocol either way."
+  },
+  {
+   "name": "an empty authority leaves the path null",
+   "reason": "A path left null is set to \"\" before URL.set, the value the authority branch gives; the branch matters to Java only when a context URL's path is merged, and no context is passed."
+  },
+  {
+   "name": "an escape's byte kept as parseInt gave it",
+   "reason": "The bytes go into a Uint8Array, which keeps the low 8 bits as Java's (byte) cast does, so b & 0xff and b store the same byte."
+  },
+  {
+   "name": "a spec that starts with # still has a protocol",
+   "reason": "With no context URL the text the search takes then starts with the #, and isValidProtocol needs a letter first, so it ends with no protocol either way; Java reads aRef only to keep a context URL's protocol."
+  }
+ ]
+}

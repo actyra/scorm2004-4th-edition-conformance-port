@@ -136,7 +136,7 @@ export interface Scenario {
   /** "lms": the LMS test applet's jars (oracle/call-oracle.js header); the replay ignores it. */
   archive?: "lms";
   /** Folders ("a/b/": null) and ASCII files ("a/b.txt": text) made in that folder before anything is recorded. */
-  seed?: Record<string, string | null>;
+  seed?: Record<string, string | { hex: string } | null>;
   /** Started threads run to the end after each step (the oracle's quiescence); otherwise none may start. */
   threads?: true;
   /** The host clock, decimal milliseconds (the oracle pins its JVM's clock there); otherwise new Date() refuses. */
@@ -408,7 +408,7 @@ export function replay(scenario: Scenario): StepRecord[] {
   const seenDirs = new Set<string>();
   if (scenario.seed !== undefined) {
     if (fs === null) throw new Error(`replay: ${scenario.name}: a seed needs files: true`);
-    seedFiles(fs, scenario.seed, scenario.name);
+    seedFiles(fs, scenario.seed, scenario.name, seen);
   }
   // As the oracle's first capture, before any step: the seed is the starting state, not a step's output.
   if (fs !== null) {
@@ -857,11 +857,13 @@ function dirDeltas(fs: MemoryFileSystem, seen: Set<string>): string[] {
 }
 
 /** The oracle's seedFiles() (call-oracle.js header), through the memory file system, with the same checks. */
-function seedFiles(fs: MemoryFileSystem, seed: Record<string, string | null>, name: string): void {
+export function seedFiles(fs: MemoryFileSystem, seed: Record<string, string | { hex: string } | null>, name: string, seen: Map<string, string>): void {
   for (const [rel, v] of Object.entries(seed)) {
     const folder = rel.endsWith("/");
-    if (folder !== (v === null)) throw new Error(`replay: ${name}: seed ${rel}: a folder ends in / with null, a file is text`);
-    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw new Error(`replay: ${name}: seed ${rel}: a file's text must be printable ASCII or line breaks`);
+    if (folder !== (v === null)) throw new Error(`replay: ${name}: seed ${rel}: a folder ends in / with null, a file is text or hex`);
+    const hex = v !== null && typeof v === "object";
+    if (hex && (Object.keys(v).join() !== "hex" || typeof v.hex !== "string" || !/^([0-9a-f]{2})*$/.test(v.hex))) throw new Error(`replay: ${name}: seed ${rel}: hex is lowercase, two digits a byte`);
+    if (!folder && !hex && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw new Error(`replay: ${name}: seed ${rel}: a file's text must be printable ASCII or line breaks`);
     if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(`replay: ${name}: seed ${rel}: a relative path with / between plain names`);
     const names = rel.replace(/\/$/, "").split("/");
     const dirs = folder ? names : names.slice(0, -1);
@@ -869,7 +871,9 @@ function seedFiles(fs: MemoryFileSystem, seed: Record<string, string | null>, na
     if (!folder) {
       const opened = fs.openForWrite([FILES_AT, ...names].join("\\"));
       if (!("handle" in opened)) throw new Error(`replay: ${name}: seed ${rel}: ${opened.reason}`);
-      fs.write(opened.handle, Uint8Array.from(v as string, (c) => c.charCodeAt(0)));
+      fs.write(opened.handle, hex ? Uint8Array.from(v.hex.match(/../g) ?? [], (h) => parseInt(h, 16)) : Uint8Array.from(v as string, (c) => c.charCodeAt(0)));
+      // A file of bytes is not decoded (fileDeltas): it is kept as its hex, for as long as no step changes it.
+      if (hex) seen.set(rel, HEX_SEED + v.hex);
       fs.close(opened.handle);
     }
   }
@@ -891,7 +895,7 @@ const FILES = "${FILES}";
  * is itself). Substituted for "${FILES}" where the oracle substitutes (withFiles) and written back where the
  * oracle writes its folder back (unFiles), in both spellings.
  */
-const FILES_AT = "C:\\ReplayFiles";
+export const FILES_AT = "C:\\ReplayFiles";
 
 /** The memory file system's working folder (test/lib/memory-fs.ts), the replay's user.dir in a files scenario. */
 const CWD = "${CWD}";
@@ -920,7 +924,10 @@ function unFiles(v: unknown): unknown {
  * the old one); images, stylesheets and scripts as "<copied N bytes>" once; lock files (".lck") never. Paths are relative, with "/",
  * in the order Files.walk lists them on NTFS (each folder's entries by name, case ignored, depth first).
  */
-function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<string, string> {
+/** The mark seedFiles() leaves in fileDeltas()'s seen map for a file seeded as bytes, before their hex. */
+const HEX_SEED = "\u0000hex:";
+
+export function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<string, string> {
   const prefix = FILES_AT + "\\";
   const rels = walkOrder([...fs.files.keys()].filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length)));
   const out: Record<string, string> = {};
@@ -936,8 +943,14 @@ function fileDeltas(fs: MemoryFileSystem, seen: Map<string, string>): Record<str
       }
       continue;
     }
-    const text = decodeFile(bytes);
     const prev = seen.get(rel) ?? "";
+    // A file seeded as bytes may hold what decodeFile refuses. The harness decodes it the same at every capture,
+    // so while its bytes are the seed's it gains nothing; a step that changed them is not modeled.
+    if (prev.startsWith(HEX_SEED)) {
+      if (Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("") === prev.substring(HEX_SEED.length)) continue;
+      throw new Error(`replay: ${rel}, seeded as bytes, was changed by a step; comparing its text is not modeled`);
+    }
+    const text = decodeFile(bytes);
     if (text !== prev) {
       out[rel] = text.startsWith(prev) ? text.substring(prev.length) : "<rewritten>" + text;
       seen.set(rel, text);

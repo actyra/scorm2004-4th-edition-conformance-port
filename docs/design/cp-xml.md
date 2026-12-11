@@ -456,9 +456,20 @@ schema validation, comes last.
        String.toUpperCase(Locale), with which the manager cases an encoding name; EOFException(); and ledger entries
        for Reader.read(char[], int, int) and close, which dispatch to the readers above. StringReader is recorded
        through the call oracle, the rest as jdk-oracle cases;
-     - URL(String) and openStream for file:, the stream every schema and manifest is read through, with user.dir set
-       per scenario on both sides;
-     - the entity manager with its scanner's constructors, then the scanner;
+     - #112: URL(String) and openStream for file: URLs. On the SAX path ADL hands Xerces the document as a Reader
+       with no system ID (ValidatorSaxParser, FileHandler), so a URL is opened only for an external DTD subset or an
+       external entity, resolved against the working folder. ADL sets neither load-external-dtd nor an entity
+       resolver (none in the decompiled adlvalidator), and Xerces's XMLDocumentScannerImpl defaults
+       fLoadExternalDTD to true, so an external subset is read; the schema-validating DOM parse of step 3 opens every
+       XSD it reads through one, since ADLDOMParser names them by file:/// URLs. Java 8's URL parse is carried
+       whole (jdk-oracle case "url"), its percent-decoding too ("parseDecode"), and openStream gives Java's
+       BufferedInputStream over FileInputStream through the host's files, so a missing DTD is Java's
+       FileNotFoundException, an IOException, which ValidatorSaxParser.performParse catches. Refused with a plain
+       Error: other protocols (http: is a network fetch), a file: URL with a host or a UNC path, a path relative to
+       the working folder, and a folder (Java lists it). The stream is recorded through the call oracle, whose seeds now take
+       bytes as hex, so every byte value is read;
+     - the entity manager with its scanner's constructors, then the scanner. user.dir is set per scenario on both
+       sides there: nothing in URL reads it, but the manager's expandSystemId does;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.

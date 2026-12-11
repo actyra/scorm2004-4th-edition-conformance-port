@@ -169,9 +169,9 @@
  * { "<relative path>": "<text added>" }, decoded as UTF-16 when the file starts with a byte order mark),
  * and the folders it gained ("dirs": [relative paths in Files.walk's order], only when there are any), and the
  * folder's path is written back as "${FILES}" in the records. Its "seed": { "<relative path>": "<ASCII
- * text>" | null } is made in that folder before anything is captured, so no step records it: a path ending in
- * "/" with null is a folder, any other path a file holding the text (printable ASCII, "\n" and "\r");
- * parents are made as needed.
+ * text>" | { "hex": "<bytes>" } | null } is made in that folder before anything is captured, so no step records
+ * it: a path ending in "/" with null is a folder, any other path a file holding the text (printable ASCII, "\n"
+ * and "\r") or the bytes (lowercase hex, two digits a byte); parents are made as needed.
  * A scenario with "readsLogConfig": true runs with java.util.logging.config.class cleared, so
  * LogManager.readConfiguration() reads the file java.util.logging.config.file names, as in the Test Suite
  * (harness.js otherwise makes it read nothing). Its reset removes the harness's capture from the loggers, so
@@ -393,20 +393,34 @@ function put(a, i, v, type, refs) {
 
 /** The scenario's own folder ("files": true), or null. */
 var filesDir = null;
-/** Makes a scenario's seed in its folder (header): "a/b/" null a folder, "a/b.txt" "text" a file of ASCII text. */
+/**
+ * Makes a scenario's seed in its folder (header): "a/b/" null a folder, "a/b.txt" "text" a file of ASCII text,
+ * "a/b.bin" {"hex": "00ff"} a file of those bytes.
+ */
 function seedFiles(dir, seed, name) {
   Object.keys(seed).forEach(function (rel) {
     var v = seed[rel];
     var folder = /\/$/.test(rel);
-    if (folder !== (v === null)) throw new Error(name + ": seed " + rel + ": a folder ends in / with null, a file is text");
-    if (!folder && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw new Error(name + ": seed " + rel + ": a file's text must be printable ASCII or line breaks");
+    if (folder !== (v === null)) throw new Error(name + ": seed " + rel + ": a folder ends in / with null, a file is text or hex");
+    var hex = v !== null && typeof v === "object";
+    if (hex && (Object.keys(v).join() !== "hex" || typeof v.hex !== "string" || !/^([0-9a-f]{2})*$/.test(v.hex))) throw new Error(name + ": seed " + rel + ": hex is lowercase, two digits a byte");
+    if (!folder && !hex && (typeof v !== "string" || /[^\x20-\x7e\r\n]/.test(v))) throw new Error(name + ": seed " + rel + ": a file's text must be printable ASCII or line breaks");
     if (/(^|\/)\.\.?(\/|$)|\\|^\//.test(rel)) throw new Error(name + ": seed " + rel + ": a relative path with / between plain names");
     var p = Paths.get(dir + "\\" + rel.replace(/\/$/, "").replace(/\//g, "\\"));
     if (folder) {
       Files.createDirectories(p);
     } else {
       Files.createDirectories(p.getParent());
-      Files.write(p, new java.lang.String(v).getBytes("US-ASCII"));
+      if (hex) {
+        var hb = [];
+        for (var hi = 0; hi < v.hex.length; hi += 2) {
+          var bv = parseInt(v.hex.substr(hi, 2), 16);
+          hb.push(bv > 127 ? bv - 256 : bv);
+        }
+        Files.write(p, Java.to(hb, "byte[]"));
+      } else {
+        Files.write(p, new java.lang.String(v).getBytes("US-ASCII"));
+      }
     }
   });
 }

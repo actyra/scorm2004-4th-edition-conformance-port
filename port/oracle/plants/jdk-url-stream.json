@@ -1,0 +1,160 @@
+{
+ "plants": [
+  {
+   "name": "jar: parsed as any other",
+   "file": "src/java/URL.ts",
+   "from": "if (newProtocol === \"jar\" || newProtocol === \"mailto\") throw",
+   "to": "if (newProtocol === \"mailto\") throw"
+  },
+  {
+   "name": "an IPv6 host parsed",
+   "file": "src/java/URL.ts",
+   "from": "if (host.length > 0 && host.charAt(0) === \"[\") throw",
+   "to": "if (false) throw"
+  },
+  {
+   "name": "openStream does not decode",
+   "file": "src/java/URL.ts",
+   "from": "let path = javaParseUtilDecode(this.file as string);",
+   "to": "let path = this.file as string;"
+  },
+  {
+   "name": "a | left in the path",
+   "file": "src/java/URL.ts",
+   "from": ".replaceAll(\"/\", \"\\\\\").replaceAll(\"|\", \":\")",
+   "to": ".replaceAll(\"/\", \"\\\\\")"
+  },
+  {
+   "name": "localhost is a host",
+   "file": "src/java/URL.ts",
+   "from": "host === \"\" || javaEqualsIgnoreCase(host, \"localhost\") || host === \"~\"",
+   "to": "host === \"\" || host === \"~\""
+  },
+  {
+   "name": "localhost matched with its case",
+   "file": "src/java/URL.ts",
+   "from": "javaEqualsIgnoreCase(host, \"localhost\")",
+   "to": "host === \"localhost\""
+  },
+  {
+   "name": "~ is a host",
+   "file": "src/java/URL.ts",
+   "from": " || host === \"~\")) {",
+   "to": ")) {"
+  },
+  {
+   "name": "a UNC path opened",
+   "file": "src/java/URL.ts",
+   "from": "    if (file.getPath().startsWith(\"\\\\\\\\\")) throw new Error(",
+   "to": "    if (false) throw new Error("
+  },
+  {
+   "name": "a folder opened",
+   "file": "src/java/URL.ts",
+   "from": "    if (file.isDirectory()) throw new Error(",
+   "to": "    if (false) throw new Error("
+  },
+  {
+   "name": "a relative path opened",
+   "file": "src/java/URL.ts",
+   "from": "    if (!file.isAbsolute()) throw new Error(",
+   "to": "    if (false) throw new Error("
+  },
+  {
+   "name": "read() gives a signed byte",
+   "file": "src/java/URL.ts",
+   "from": "return this.getBufIfOpen()[this.pos++] & 0xff;",
+   "to": "return this.getBufIfOpen()[this.pos++];"
+  },
+  {
+   "name": "a read stops when the file is not empty",
+   "file": "src/java/URL.ts",
+   "from": "if ((this.in as JavaFileInputStream).available() <= 0) return n;",
+   "to": "return n;"
+  },
+  {
+   "name": "a read goes on past the file's end",
+   "file": "src/java/URL.ts",
+   "from": "      if ((this.in as JavaFileInputStream).available() <= 0) return n;\n",
+   "to": ""
+  },
+  {
+   "name": "the bounds not checked",
+   "file": "src/java/URL.ts",
+   "from": "    if ((off | len | (off + len) | (b.length - (off + len))) < 0) throwJava(\"IndexOutOfBoundsException\");\n",
+   "to": ""
+  },
+  {
+   "name": "a count of 0 reads",
+   "file": "src/java/URL.ts",
+   "from": "    if (len === 0) return 0;\n    let n = 0;",
+   "to": "    let n = 0;"
+  },
+  {
+   "name": "a null array checked after open",
+   "file": "src/java/URL.ts",
+   "from": "    this.getBufIfOpen();\n    if (b === null) throwJava(\"NullPointerException\");",
+   "to": "    if (b === null) throwJava(\"NullPointerException\");\n    this.getBufIfOpen();"
+  },
+  {
+   "name": "available counts only the buffer",
+   "file": "src/java/URL.ts",
+   "from": "return n + this.getInIfOpen().available();",
+   "to": "return n;"
+  },
+  {
+   "name": "close twice closes twice",
+   "file": "src/java/URL.ts",
+   "from": "    if (this.buf === null) return;\n    this.buf = null;",
+   "to": "    this.buf = null;"
+  },
+  {
+   "name": "the closed message",
+   "file": "src/java/URL.ts",
+   "from": "if (this.buf === null) throwJava(\"IOException\", \"Stream closed\");",
+   "to": "if (this.buf === null) throwJava(\"IOException\", \"Stream Closed\");"
+  },
+  {
+   "name": "a short fill reads past what it got",
+   "file": "src/java/URL.ts",
+   "from": "    if (n > 0) this.count = n;\n",
+   "to": "    this.count = buffer.length;\n"
+  },
+  {
+   "name": "the file's end read as 0",
+   "file": "src/java/io.ts",
+   "from": "    if (got.length === 0) return -1;\n    b.set(got, off);",
+   "to": "    if (got.length === 0) return 0;\n    b.set(got, off);"
+  },
+  {
+   "name": "the file's bytes put at 0",
+   "file": "src/java/io.ts",
+   "from": "    b.set(got, off);\n    return got.length;\n  }\n\n  /** available(): the bytes left",
+   "to": "    b.set(got, 0);\n    return got.length;\n  }\n\n  /** available(): the bytes left"
+  },
+  {
+   "name": "available is the file's size",
+   "file": "test/lib/memory-fs.ts",
+   "from": "    return e.bytes.length - h.pos;",
+   "to": "    return e.bytes.length;"
+  },
+  {
+   "name": "a seed's hex read as decimal",
+   "file": "test/lib/call-replay.ts",
+   "from": "(h) => parseInt(h, 16))",
+   "to": "(h) => parseInt(h, 10) & 0xff)"
+  },
+  {
+   "name": "a file seeded as bytes decoded",
+   "file": "test/lib/call-replay.ts",
+   "from": "    if (prev.startsWith(HEX_SEED)) {",
+   "to": "    if (false) {"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "a request as large as the buffer goes through it",
+   "reason": "Bypassing the buffer changes only where unread bytes wait, in the buffer or in the file; read() and read(byte[], int, int) give the same bytes and available() the same sum, and nothing marks or resets the stream."
+  }
+ ]
+}

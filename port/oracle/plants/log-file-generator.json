@@ -369,7 +369,7 @@
     {
       "name": "harness: seed files left empty",
       "file": "test/lib/call-replay.ts",
-      "from": "      fs.write(opened.handle, Uint8Array.from(v as string, (c) => c.charCodeAt(0)));\n",
+      "from": "      fs.write(opened.handle, hex ? Uint8Array.from(v.hex.match(/../g) ?? [], (h) => parseInt(h, 16)) : Uint8Array.from(v as string, (c) => c.charCodeAt(0)));\n",
       "to": ""
     },
     {
@@ -429,7 +429,7 @@
     {
       "name": "harness: seed text not checked",
       "file": "test/lib/call-replay.ts",
-      "from": "    if (!folder && (typeof v !== \"string\" || /[^\\x20-\\x7e\\r\\n]/.test(v))) throw",
+      "from": "    if (!folder && !hex && (typeof v !== \"string\" || /[^\\x20-\\x7e\\r\\n]/.test(v))) throw",
       "to": "    if (false) throw"
     },
     {

@@ -1317,8 +1317,8 @@
     {
       "name": "shim FileInputStream: the end is 0",
       "file": "src/java/io.ts",
-      "from": "if (got.length === 0) return -1;",
-      "to": "if (got.length === 0) return 0;"
+      "from": "    const got = this.fs.read(this.handle, b.length);\n    if (got.length === 0) return -1;",
+      "to": "    const got = this.fs.read(this.handle, b.length);\n    if (got.length === 0) return 0;"
     },
     {
       "name": "shim FileInputStream: bytes placed at the end",

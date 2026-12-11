@@ -235,6 +235,14 @@ export class MemoryFileSystem implements HostFileSystem {
     return got;
   }
 
+  remaining(handle: number): number {
+    const h = this.handles.get(handle);
+    if (h === undefined) throw new Error(`MemoryFileSystem: remaining on a closed handle ${handle}`);
+    const e = this.entries.get(h.key);
+    if (e?.kind !== "file") throw new Error(`MemoryFileSystem: handle ${handle} names no file`);
+    return e.bytes.length - h.pos;
+  }
+
   write(handle: number, bytes: Uint8Array): void {
     const h = this.handles.get(handle);
     if (h === undefined) throw new Error(`MemoryFileSystem: write on a closed handle ${handle}`);

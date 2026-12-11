@@ -42,6 +42,7 @@ import { javaValueOf } from "../src/java/runtime.ts";
 import { JavaException, javaConcat, javaIdentityHashCode, javaObjectHashCode, javaSuperclassName } from "../src/java/runtime.ts";
 import { javaCaseInsensitiveCompare, javaRegionMatches } from "../src/java/casing.ts";
 import { JavaDateFormatSymbols, JavaLocale } from "../src/java/Locale.ts";
+import { JavaURL, javaParseUtilDecode } from "../src/java/URL.ts";
 import { javaHashCode } from "../src/java/Hashtable.ts";
 import { System as JavaSystem, setSystemProperty } from "../src/java/system.ts";
 
@@ -949,6 +950,15 @@ function run(c: JdkCase): unknown {
     case "caseTable": return caseTable(c.which);
     case "toLowerCase": return units(javaToLowerCase(c.s));
     case "toUpperCase": return units(javaToUpperCase(c.s));
+    case "url": {
+      const url = JavaURL.new$S(c.spec);
+      return {
+        protocol: url.getProtocol(), authority: url.getAuthority(), userInfo: url.getUserInfo(), host: url.getHost(),
+        port: url.getPort(), path: url.getPath(), query: url.getQuery(), ref: url.getRef(), file: url.getFile(),
+        str: url.toString(),
+      };
+    }
+    case "parseDecode": return units(javaParseUtilDecode(c.s));
     case "localeConst": {
       const le = JavaLocale.ENGLISH;
       return { language: le.getLanguage(), country: le.getCountry(), str: le.toString(), same: le === JavaLocale.ENGLISH, isDefault: le.equals(JavaLocale.getDefault()) };
