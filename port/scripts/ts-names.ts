@@ -183,6 +183,15 @@ const isStatic = (m: MemberInfo): boolean => (m.access & ACC_STATIC) !== 0;
 const names: Record<string, string> = {};
 const conflicts: string[] = [];
 
+/**
+ * The conflicts decided: for a name, the suffix of each parameter list JDK classes declare, "" the bare name.
+ * As the shims name them (src/java/io.ts: JavaInputStream, JavaReader).
+ */
+const JDK_OVERLOADS: Record<string, Record<string, string>> = {
+  // java.io.InputStream's and java.io.Reader's (#109).
+  read: { "()": "", "([B)": "B", "([BII)": "BII", "([C)": "C", "([CII)": "CII", "(Ljava/nio/CharBuffer;)": "CharBuffer" },
+};
+
 for (const fam of families.values()) {
   // name -> distinct parameter lists, per namespace; and which names a JDK supertype declares
   const sigs = new Map<string, Set<string>>();
@@ -230,6 +239,14 @@ for (const fam of families.values()) {
     // names, e.g. javaEquals calling equals(o)) dispatches to the ADL override. Only one may.
     if (jdkNames.has(k)) {
       const jdkLists = [...set].filter((p) => jdkSigs.has(k + " " + p));
+      const decided = JDK_OVERLOADS[k];
+      if (jdkLists.length > 1 && decided !== undefined && jdkLists.every((p) => decided[p] !== undefined)) {
+        for (const p of jdkLists) {
+          if (decided[p] === "") letters.delete(k + " " + p);
+          else letters.set(k + " " + p, decided[p]);
+        }
+        continue;
+      }
       for (const p of jdkLists) letters.delete(k + " " + p);
       if (jdkLists.length > 1) conflicts.push(`${k}: ${jdkLists.length} JDK-declared parameter lists in the family of ${fam[0].name} would all need the bare name`);
     }

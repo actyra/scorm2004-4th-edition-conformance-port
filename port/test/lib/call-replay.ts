@@ -110,7 +110,10 @@ export interface Step {
   /** The answer to the next confirm dialog: 0, 1 or -1 (oracle/call-oracle.js header). */
   confirmAnswer?: unknown;
   field?: string;
-  canon?: "commaParts" | "bytes";
+  canon?: "commaParts" | "bytes" | "chars" | "entries";
+  /** The inputStream double's bytes, as hex, and the most each bulk read gives (oracle/call-oracle.js header). */
+  bytes?: string;
+  reads?: number[];
   method?: string;
   desc?: string;
   args?: unknown[];
@@ -169,6 +172,28 @@ function bytesHex(v: unknown): { bytes: string | null } {
   let hex = "";
   for (const b of v) hex += (b & 0xff).toString(16).padStart(2, "0");
   return { bytes: hex };
+}
+
+/** canon "entries" (oracle/call-oracle.js header): a Hashtable's pairs of strings, in keys() order. */
+function hashtableEntries(v: unknown): { entries: [string, string][] } {
+  if (!(v instanceof JavaHashtable)) throw new Error("replay: canon entries: the result is not a Hashtable");
+  const out: [string, string][] = [];
+  for (const e = (v as JavaHashtable<unknown, unknown>).keys(); e.hasMoreElements(); ) {
+    const key = e.nextElement();
+    const value = (v as JavaHashtable<unknown, unknown>).get(key);
+    if (typeof key !== "string" || typeof value !== "string") throw new Error("replay: canon entries: a key or value is not a String");
+    out.push([key, value]);
+  }
+  return { entries: out };
+}
+
+/** canon "chars" (oracle/call-oracle.js header): a char[] (a Uint16Array in the port) as hex, four digits per char. */
+function charsHex(v: unknown): { chars: string | null } {
+  if (v === null) return { chars: null };
+  if (!(v instanceof Uint16Array)) throw new Error("replay: canon chars: the result is not a char[] (Uint16Array)");
+  let hex = "";
+  for (const c of v) hex += c.toString(16).padStart(4, "0");
+  return { chars: hex };
 }
 
 function retDescriptor(desc: string): string {
@@ -754,12 +779,14 @@ export function replay(scenario: Scenario): StepRecord[] {
         }
         if (s.outputStreamWriter === undefined && s.iterate === undefined && s.logRecord === undefined && s.attributes === undefined && s.window === undefined && s.log === undefined && s.handlers === undefined) {
           if (s.as !== undefined) refs[s.as] = v;
-          rec.ret = s.canon === "bytes" ? null : record(v, retDesc);
+          rec.ret = s.canon === "bytes" || s.canon === "chars" || s.canon === "entries" ? null : record(v, retDesc);
         }
         // As the oracle does (call-oracle.js header): order-free comparison of an unseeded shuffle.
         if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
         // As the oracle does (call-oracle.js header): a byte[] whole, as hex.
         if (s.canon === "bytes") rec.ret = bytesHex(v);
+        if (s.canon === "chars") rec.ret = charsHex(v);
+        if (s.canon === "entries") rec.ret = hashtableEntries(v);
       } catch (e) {
         const j = asJava(e);
         if (e instanceof ReplayExit) rec.thr = "portoracle.Exit";

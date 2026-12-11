@@ -10,6 +10,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { openCalls } from "../scripts/xerces-open-calls.ts";
 import "../src/org/apache/xerces/util/XMLChar.ts";
 import { diff, loadJson, replay } from "./lib/call-replay.ts";
 import type { Golden, Scenario } from "./lib/call-replay.ts";
@@ -39,9 +40,12 @@ test("the table holds every byte, and a negative code point throws as the JVM's 
   assert.deepEqual([...new Set(thrown)].sort(), ["java.lang.ArrayIndexOutOfBoundsException: -1", "java.lang.ArrayIndexOutOfBoundsException: -2147483648"]);
 });
 
-test("the tagged members are those the SAX parse runs, and the table", () => {
+test("the tagged members are those the SAX parse runs, the table, and the two the entity manager has branches to", () => {
   const text = readFileSync(new URL("../src/org/apache/xerces/util/XMLChar.ts", import.meta.url), "utf8");
   const tagged = [...text.matchAll(/^\s*\/\/ @port java:org\.apache\.xerces\.util\.XMLChar(#\S+)?$/gm)].map((m) => m[1] ?? "(unit)");
   const ran = (JSON.parse(readFileSync(new URL("../oracle/sax-touched.json", import.meta.url), "utf8")) as { executed: Record<string, string[]> }).executed["org.apache.xerces.util.XMLChar"];
-  assert.deepEqual(tagged.sort(), [...ran.map((m) => "#" + m), "#CHARS:[B"].sort());
+  // The encoding-name tests (#109): methods the parse runs call them on branches it does not take.
+  const called = openCalls(["org.apache.xerces.impl.XMLEntityManager"]).map((c) => c.member).filter((m) => m.startsWith("org.apache.xerces.util.XMLChar#"));
+  assert.deepEqual(called, ["org.apache.xerces.util.XMLChar#isValidIANAEncoding(Ljava/lang/String;)Z", "org.apache.xerces.util.XMLChar#isValidJavaEncoding(Ljava/lang/String;)Z"]);
+  assert.deepEqual(tagged.sort(), [...ran.map((m) => "#" + m), "#CHARS:[B", ...called.map((m) => m.slice(m.indexOf("#")))].sort());
 });

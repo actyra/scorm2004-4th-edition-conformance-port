@@ -435,7 +435,15 @@ schema validation, comes last.
        scenarios make it from texts, components and a base, judge every ASCII character in each place one is
        judged, and keep what is particular to this version: a port too large for an int is no port, and an
        address is judged on its untrimmed text. This is not java.net.URI (`src/java/net/URI.ts`);
-     - the readers, with XMLInputSource;
+     - #109: UTF8Reader, ASCIIReader and UCSReader, XMLInputSource, EncodingMap and XMLChar's two encoding-name
+       tests. A reader reads from a stream double on both sides that gives each bulk read a scripted count, so a
+       character is split between a bulk read and the single-byte reads that finish it, or between two calls. Kept
+       as the original has them: ASCIIReader refuses no byte (it tests a signed byte for being over 128) and gives
+       a byte from 0x80 up as the character 0xFF80 up; UCSReader stores the byte that completes an odd count one
+       place too far, so that character takes a stale byte and a full buffer is overrun; UTF8Reader writes a
+       surrogate held over at n + 1. The readers' `read` overloads take the shims' names (`read$CII`,
+       `read$BII`; translation-conventions.md section 3). RewindableInputStream comes with the entity manager: it is
+       an inner class whose bulk read asks the manager's current entity;
      - the entity manager with its scanner's constructors, then the scanner;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse

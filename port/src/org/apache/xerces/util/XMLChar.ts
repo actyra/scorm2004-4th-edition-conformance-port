@@ -61,9 +61,9 @@
 //
 // Split (translation-conventions.md section 2): only the members the SAX parse runs are here, as
 // oracle/sax-touched.json records them (#93): the static initializer, the CHARS table it builds, and seven
-// predicates. The slice's other 14 (isSupplemental, supplemental, highSurrogate, lowSurrogate, isLowSurrogate,
-// isMarkup, isNCNameStart, isNCName, isPubid, isValidName, isValidNCName, isValidNmtoken, isValidIANAEncoding,
-// isValidJavaEncoding) wait for a method record of the whole CP test (schema validation, steps 3 to 8 of
+// predicates; and the two encoding-name tests, which methods it runs have branches to (#109,
+// scripts/xerces-open-calls.ts). The slice's other 12 (isSupplemental, supplemental, highSurrogate, lowSurrogate,
+// isLowSurrogate, isMarkup, isNCNameStart, isNCName, isPubid, isValidName, isValidNCName, isValidNmtoken) wait for a method record of the whole CP test (schema validation, steps 3 to 8 of
 // docs/design/cp-xml.md); until then the file has member tags only.
 //
 // CHARS is a Java byte[]: an Int8Array keeps the bytes signed, as (byte) casts them (MASK_NCNAME is the sign
@@ -71,6 +71,7 @@
 // JVM's array read did. The MASK_ constants are folded by javac into every use, so the predicates use their
 // values, as the bytecode does.
 import { registerClass } from "../../../../java/classes.ts";
+import { charCode } from "../../../../java/chars.ts";
 import { at } from "../../../../java/runtime.ts";
 
 /** Valid characters: ranges, flagged MASK_VALID | MASK_CONTENT (nArray in CFR's text). */
@@ -245,6 +246,42 @@ export class XMLChar {
   // @port java:org.apache.xerces.util.XMLChar#isName(I)Z
   static isName(n: number): boolean {
     return n < 65536 && (XMLChar.chars(n) & 8) !== 0;
+  }
+
+  // @port java:org.apache.xerces.util.XMLChar#isValidIANAEncoding(Ljava/lang/String;)Z
+  static isValidIANAEncoding(string: string | null): boolean {
+    let c: number;
+    let n: number;
+    if (string !== null && (n = string.length) > 0 && (((c = charCode(string, 0)) >= 65 /* A */ && c <= 90 /* Z */) || (c >= 97 /* a */ && c <= 122 /* z */))) {
+      let n2 = 1;
+      while (n2 < n) {
+        c = charCode(string, n2);
+        if (!((c >= 65 /* A */ && c <= 90 /* Z */) || (c >= 97 /* a */ && c <= 122 /* z */) || (c >= 48 /* 0 */ && c <= 57 /* 9 */) || c === 46 /* . */ || c === 95 /* _ */ || c === 45 /* - */)) {
+          return false;
+        }
+        ++n2;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  // Bug for bug: the first character is not looked at.
+  // @port java:org.apache.xerces.util.XMLChar#isValidJavaEncoding(Ljava/lang/String;)Z
+  static isValidJavaEncoding(string: string | null): boolean {
+    let n: number;
+    if (string !== null && (n = string.length) > 0) {
+      let n2 = 1;
+      while (n2 < n) {
+        const c = charCode(string, n2);
+        if (!((c >= 65 /* A */ && c <= 90 /* Z */) || (c >= 97 /* a */ && c <= 122 /* z */) || (c >= 48 /* 0 */ && c <= 57 /* 9 */) || c === 46 /* . */ || c === 95 /* _ */ || c === 45 /* - */)) {
+          return false;
+        }
+        ++n2;
+      }
+      return true;
+    }
+    return false;
   }
 }
 

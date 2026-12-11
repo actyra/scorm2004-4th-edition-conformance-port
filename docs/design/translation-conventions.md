@@ -107,11 +107,13 @@ export class Messages {
   `DMElement.equals$RequestToken`. A parameter list that a JDK supertype declares keeps the bare name, so
   the shim reaches the override (`equals(Object)` stays `equals`).
 - **Two JDK-declared lists of one name in a family** cannot both keep the bare name. ADL and Joda have
-  none; Xerces has 16 (`ts-names.json` `conflicts`): SAX `Attributes.getValue`/`getType`/`getIndex`, a
-  `Reader`'s `read` overloads, `DocumentBuilder.parse`, the serializers' `startElement`/`endElement`, and
+  none; Xerces had 16 (`ts-names.json` `conflicts`): SAX `Attributes.getValue`/`getType`/`getIndex`, a
+  `Reader`'s and an `InputStream`'s `read` overloads, `DocumentBuilder.parse`, the serializers' `startElement`/`endElement`, and
   HTML DOM setters. The JDK shims already suffix such overloads (`src/java/io.ts` `read$B`, `read$BII`), so
   each is decided with the shim its family implements, in the pull request that translates it.
-  `test/names.test.ts` pins the 16 and refuses a tag on a Xerces member with one of those names until then.
+  `test/names.test.ts` pins those left and refuses a tag on a Xerces member with one of those names until then.
+  Decided: `read` (#109), as the shims name it: `read()` the bare name, `read$B`, `read$BII`, `read$C`, `read$CII`
+  and `read$CharBuffer` (`scripts/ts-names.ts` `JDK_OVERLOADS`); 12 remain.
 - **Private instance methods** whose name would collide with another class's instance method in the
   family are `name$$<SimpleClass>`: Java does not dispatch private methods, a prototype chain would.
 - **Instance fields** declared by more than one class of a family, or named like a method, are
@@ -242,6 +244,7 @@ own oracle-checked tests.
 | `Vector` | `JavaVector` (bounds checks, `elementAt`, `insertElementAt`, ...). |
 | `Hashtable` | `JavaHashtable`: reproduces Java's bucket layout so that `elements()`/`keys()` enumerate in Java's order. |
 | `StringTokenizer` | `StringTokenizer`. |
+| `byte[]` in Xerces | An `Int8Array`, so a byte reads signed as Java's does: XMLChar.CHARS (MASK_NCNAME is the sign bit) and the readers' buffers (ASCIIReader's test of a byte for being over 128 is never true, as in Java). `a[i]` and `a[i] = b` are `at` and `aset` (runtime.ts), whose bounds checks take any array-like; a store wraps to a byte as Java's `(byte)` cast does. A stream's `read(byte[], int, int)` (`read$BII`, src/java/io.ts `JavaInputStream`) takes an `Int8Array` or the `Uint8Array` the port's own shims use. The call harness records a `byte[]` whole with canon "bytes", a `char[]` with canon "chars", and a Hashtable of strings with canon "entries", in keys() order (#109). |
 | `StringBuffer` | Two kinds. A buffer that lives in one method (javac's string concatenation, ADL's local buffers) is a string built with `+=`. A buffer one method passes to another (Joda's `FormatUtils` and printers append to a buffer their caller owns) is a `JavaStringBuffer` (port/src/java/StringBuffer.ts): `append(String)` is `append` (null appends `"null"`), `append(char)` is `appendChar` (one UTF-16 unit), `append(Object)` is `append(String(o))`. Evidence: jdk-oracle case "stringBuffer" and the joda-singles replay, whose `stringBuffer` and `text` steps make a buffer and read it back. |
 | `HashMap` | `JavaHashMap` (port/src/java/collections.ts): `new$I` (IllegalArgumentException for a negative capacity), `get` (null when absent), `put` (the previous value or null). Keys are strings, null, or objects that do not override `equals`, compared by identity; any other key is refused, since its `equals` would need modeling. `toString()` of a non-empty map is refused (its order is the hash order). Evidence: jdk-oracle case "hashMap". |
 | `o.hashCode()`, `a.equals(b)` on a class that may keep Object's | `javaObjectHashCode(o)` and `javaEquals(a, b)` (runtime.ts): the translated class's own `hashCode` / `equals` when it has one, otherwise Object's, the identity hash and `===`. Joda's `ScaledDurationField` needs the dispatch: its wrapped field is a `PreciseDurationField` (own methods) or `MillisDurationField` (Object's). See "Identity hash codes" below. |
