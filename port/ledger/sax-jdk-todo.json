@@ -4,22 +4,10 @@
  "classes": 115,
  "referenced": 178,
  "missing": {
-  "java/io/EOFException.<init>:()V": [
-   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
-  ],
   "java/io/InputStream.reset:()V": [
    "org.apache.xerces.impl.XMLEntityManager"
   ],
   "java/io/InputStream.skip:(J)J": [
-   "org.apache.xerces.impl.XMLEntityManager"
-  ],
-  "java/io/Reader.close:()V": [
-   "org.apache.xerces.impl.XMLEntityManager"
-  ],
-  "java/io/Reader.read:([CII)I": [
-   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
-  ],
-  "java/io/StringReader.<init>:(Ljava/lang/String;)V": [
    "org.apache.xerces.impl.XMLEntityManager"
   ],
   "java/lang/Boolean.FALSE:Ljava/lang/Boolean;": [
@@ -33,10 +21,6 @@
   ],
   "java/lang/NoClassDefFoundError.<init>:(Ljava/lang/String;)V": [
    "org.apache.xerces.util.ObjectFactory"
-  ],
-  "java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;": [
-   "org.apache.xerces.impl.XMLEntityManager",
-   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
   ],
   "java/lang/StringBuffer.charAt:(I)C": [
    "org.apache.xerces.impl.dtd.XMLDTDValidator"
@@ -61,31 +45,6 @@
   ],
   "java/security/PrivilegedActionException.getException:()Ljava/lang/Exception;": [
    "org.apache.xerces.util.SecuritySupport12"
-  ],
-  "java/util/Hashtable.clear:()V": [
-   "org.apache.xerces.impl.XMLEntityManager",
-   "org.apache.xerces.impl.dtd.DTDGrammarBucket",
-   "org.apache.xerces.impl.dtd.XMLDTDProcessor",
-   "org.apache.xerces.impl.validation.ValidationState"
-  ],
-  "java/util/Hashtable.keys:()Ljava/util/Enumeration;": [
-   "org.apache.xerces.impl.XMLEntityManager",
-   "org.apache.xerces.impl.dtd.XMLDTDProcessor",
-   "org.apache.xerces.impl.validation.ValidationState",
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "java/util/Locale.ENGLISH:Ljava/util/Locale;": [
-   "org.apache.xerces.impl.XMLEntityManager",
-   "org.apache.xerces.impl.XMLEntityManager$EntityScanner"
-  ],
-  "java/util/Stack.<init>:()V": [
-   "org.apache.xerces.impl.XMLEntityManager"
-  ],
-  "java/util/Stack.pop:()Ljava/lang/Object;": [
-   "org.apache.xerces.impl.XMLEntityManager"
-  ],
-  "java/util/Stack.push:(Ljava/lang/Object;)Ljava/lang/Object;": [
-   "org.apache.xerces.impl.XMLEntityManager"
   ],
   "java/util/StringTokenizer.<init>:(Ljava/lang/String;)V": [
    "org.apache.xerces.impl.dtd.XMLDTDProcessor",

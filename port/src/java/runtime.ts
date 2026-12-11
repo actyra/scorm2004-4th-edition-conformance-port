@@ -50,6 +50,7 @@ const HIERARCHY: Record<string, string> = {
   ArrayIndexOutOfBoundsException: "IndexOutOfBoundsException",
   StringIndexOutOfBoundsException: "IndexOutOfBoundsException",
   NoSuchElementException: "RuntimeException",
+  EmptyStackException: "RuntimeException",
   ConcurrentModificationException: "RuntimeException",
   NullPointerException: "RuntimeException",
   ArithmeticException: "RuntimeException",
@@ -92,6 +93,7 @@ export function javaSuperclassName(cls: string): string | null {
 /** Package of each class above, for Throwable.toString(). */
 const PACKAGE: Record<string, string> = {
   NoSuchElementException: "java.util",
+  EmptyStackException: "java.util",
   ConcurrentModificationException: "java.util",
   MissingResourceException: "java.util",
   PatternSyntaxException: "java.util.regex",
@@ -778,6 +780,34 @@ export class JavaVector<T> {
   }
   toArray(): T[] {
     return [...this.items];
+  }
+}
+
+/**
+ * java.util.Stack, as XMLEntityManager's entity stack uses it: push, pop, and Vector's size, elementAt and
+ * removeAllElements. Java 8: push is addElement and returns its argument; pop takes the top through peek,
+ * which throws EmptyStackException (no message) on an empty stack, then removes it. Evidence: jdk-oracle
+ * case "vector" (the newStack ops).
+ */
+export class JavaStack<T> extends JavaVector<T> {
+  static override readonly $javaName: string = "java.util.Stack";
+  static override new$(): JavaStack<unknown> {
+    return new JavaStack<unknown>();
+  }
+  push(e: T): T {
+    this.addElement(e);
+    return e;
+  }
+  pop(): T {
+    const n = this.size();
+    const e = this.peek();
+    this.removeElementAt(n - 1);
+    return e;
+  }
+  peek(): T {
+    const n = this.size();
+    if (n === 0) throwJava("EmptyStackException");
+    return this.elementAt(n - 1);
   }
 }
 

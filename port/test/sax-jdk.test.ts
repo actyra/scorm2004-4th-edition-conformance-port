@@ -36,8 +36,10 @@ test("the list counts the classes whose code runs", () => {
   // toString and XNIException(Exception). 94 since #103: System.err, DefaultErrorHandler's (DTDGrammar and XMLDTDValidator also
   // reference it, in members not translated yet). 92 since #109: InputStream.read() and Integer.toHexString,
   // UTF8Reader's (XMLEntityManager and the scanners reference them too). 91 since #110: InputStreamReader(InputStream,
-  // String), XMLEntityManager.createReader's.
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 91]);
+  // String), XMLEntityManager.createReader's. 80 since #111: StringReader(String), Stack (new, push, pop),
+  // Hashtable.keys and clear, Locale.ENGLISH, String.toUpperCase(Locale), EOFException() and Reader's read and
+  // close: what XMLEntityManager and EntityScanner call, but URL(String), openStream, and InputStream reset and skip.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 80]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

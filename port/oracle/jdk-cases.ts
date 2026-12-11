@@ -93,7 +93,7 @@ export type JdkCase =
   /** String.replace(char, char), each char given as a one-unit string; a null receiver is NullPointerException. */
   | { fn: "replaceChar"; s: string | null; from: string; to: string }
   | { fn: "matches"; s: string | null; re: string }
-  | { fn: "hashtable"; cap?: number; ops: (["put", string | number, string] | ["remove", string | number])[] }
+  | { fn: "hashtable"; cap?: number; ops: (["put", string | number, string] | ["remove", string | number] | ["clear"])[] }
   | { fn: "properties"; text: string }
   /**
    * MessageFormat.format(pattern, args): a null args is (Object[]) null; an element is a String, null, or
@@ -225,6 +225,10 @@ export type JdkCase =
   | { fn: "caseInsensitive"; a: string | null; b: string | null }
   /** new Locale(lang, country): language, country, toString, equals new Locale(lang2, country2), equals the default. */
   | { fn: "locale"; lang: string | null; country: string; lang2: string; country2: string }
+  /** Locale.ENGLISH: language, country, toString, whether two reads are one object, equals the default. */
+  | { fn: "localeConst" }
+  /** s.toUpperCase(locale): Locale.ENGLISH, null, or new Locale(language, country). */
+  | { fn: "upperLocale"; s: string; locale: "ENGLISH" | null | [string, string] }
   /**
    * A DataInputStream over bytes (0..255), read op by op (z boolean, b byte, ub unsigned byte, us unsigned
    * short, i int, l long, utf readUTF): the values, then what the first failing read threw.
@@ -334,6 +338,13 @@ function* cases(): Generator<JdkCase> {
   yield { fn: "hashtable", cap: 59, ops: [...codes, 1000, 2000, 9000].map((c) => ["put", c, "e" + c] as ["put", number, string]) };
   yield { fn: "hashtable", cap: 59, ops: [...codes, 202, 203].map((c) => ["put", String(c), "e" + c] as ["put", string, string]) };
   yield { fn: "hashtable", cap: 1, ops: many };
+  // clear (XMLEntityManager.reset's fEntities.clear): Java 8 keeps the table it has grown to, so keys put after
+  // it enumerate in that table's order, not a new one of 11; and clear on an empty table.
+  yield { fn: "hashtable", ops: [...many, ["clear"], ...words.map((w) => ["put", w, "1"] as ["put", string, string])] };
+  yield { fn: "hashtable", ops: [["clear"], ["put", "a", "1"], ["clear"], ["clear"], ["put", "b", "2"]] };
+  // clear sets the count to 0: 20 keys put after it stay under the grown table's threshold (71 for 95 buckets),
+  // where a count left at 60 would rehash at the 12th.
+  yield { fn: "hashtable", ops: [...many, ["clear"], ...many.slice(0, 20)] };
 
   // Properties parsing edges.
   for (const text of [
@@ -418,6 +429,14 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "toLowerCase", s };
     yield { fn: "toUpperCase", s };
   }
+  // String.toUpperCase(Locale.ENGLISH), as XMLEntityManager.createReader and EntityScanner.setEncoding case a
+  // document's encoding name: the case strings, and names a document can declare; a null locale before and
+  // after a char that changes; and a Locale of another language that is not tr, az or lt.
+  yield { fn: "localeConst" };
+  const ENCODING_NAMES = ["utf-8", "UTF-8", "Utf-16", "iso-10646-ucs-4", "ISO-8859-1", "us-ascii", "ebcdic-cp-us", "x-unknown", "windows-1252"];
+  for (const s of [...CASE_STRINGS.filter((x): x is string => x !== null), ...ENCODING_NAMES]) yield { fn: "upperLocale", s, locale: "ENGLISH" };
+  for (const s of ["", "ABC", "AbC", "abc"]) yield { fn: "upperLocale", s, locale: null };
+  for (const s of ["utf-8", "Stra\u00dfe", "i"]) yield { fn: "upperLocale", s, locale: ["fr", "FR"] };
   const IGNORE_CASE = [
     "", "a", "A", "ß", "SS", "ss", "ẞ", "İ", "i", "I", "ı", "Σ", "σ", "ς", "Ǆ", "ǅ", "ǆ",
     "K", "k", "K", "Å", "å", "Ω", "ω", "ͅ", "ι", "Ι", "ι", "ﬀ", "FF", "𐐀",
@@ -455,6 +474,9 @@ function* cases(): Generator<JdkCase> {
   // of null before and after addElement(null) (SCOSession.setDataTransferCall(null) reaches both), and
   // removeAllElements on a full and on an empty vector.
   yield { fn: "vector", ops: [["contains", "a"], ["addElement", "a"], ["addElement", "b"], ["contains", "a"], ["contains", "b"], ["contains", "c"], ["contains", null], ["addElement", null], ["contains", null], ["size"], ["elementAt", 2], ["removeAllElements"], ["size"], ["isEmpty"], ["contains", "a"], ["contains", null], ["removeAllElements"], ["size"], ["addElement", "c"], ["elementAt", 0], ["size"]] };
+  // Stack (XMLEntityManager's entity stack): "newStack" makes v a new Stack; push returns its argument, pop takes
+  // the top, an empty one throws EmptyStackException; Vector's size, elementAt and removeAllElements on it.
+  yield { fn: "vector", ops: [["newStack"], ["pop"], ["size"], ["push", "a"], ["push", "b"], ["push", null], ["size"], ["elementAt", 0], ["elementAt", 2], ["pop"], ["pop"], ["size"], ["push", "c"], ["elementAt", 1], ["pop"], ["pop"], ["pop"], ["size"], ["push", "d"], ["removeAllElements"], ["size"], ["pop"]] };
   // LinkedList (ADLMessageCollection) and HashSet<String> (InteractionValidator)
   yield { fn: "linkedList", ops: [["size"], ["removeFirst"], ["add", "a"], ["add", "b"], ["size"], ["removeFirst"], ["removeFirst"], ["removeFirst"], ["size"]] };
   for (const [a, b] of HASH_SETS) yield { fn: "hashSet", a, b };
@@ -560,8 +582,11 @@ function* cases(): Generator<JdkCase> {
     "java.lang.NumberFormatException", "java.lang.IllegalStateException", "java.lang.IndexOutOfBoundsException", "java.lang.ArrayIndexOutOfBoundsException",
     "java.lang.StringIndexOutOfBoundsException", "java.util.NoSuchElementException", "java.lang.NullPointerException", "java.lang.ArithmeticException",
     "java.lang.ClassCastException", "java.lang.SecurityException", "java.lang.CloneNotSupportedException", "java.lang.InterruptedException",
-    "java.io.IOException", "java.io.FileNotFoundException", "java.io.UnsupportedEncodingException", "java.lang.UnsupportedOperationException"];
+    "java.io.IOException", "java.io.FileNotFoundException", "java.io.UnsupportedEncodingException", "java.lang.UnsupportedOperationException",
+    "java.io.EOFException"];
   for (const cls of THROWABLES) for (const msg of [null, "", "years field is unsupported"]) yield { fn: "throwable", cls, msg };
+  // EmptyStackException has no (String) constructor.
+  yield { fn: "throwable", cls: "java.util.EmptyStackException", msg: null };
   // java.util.HashMap (Joda's UnsupportedDurationField / DefaultNameProvider caches): the (int)
   // constructor at and below zero; put returning the previous value, get of an absent key, a null key,
   // equal strings that are different objects in Java, and distinct objects (identity keys).

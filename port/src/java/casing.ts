@@ -263,6 +263,23 @@ export function javaToUpperCase(s: string | null): string {
 }
 
 /**
+ * String.toUpperCase(Locale), as Java 8's: a null locale is a NullPointerException, checked first; a string
+ * that has nothing to change comes back before the locale's language is read; otherwise the language picks
+ * the casing, and every language but tr, az and lt cases the way toUpperCase() does under the default en_US.
+ * Those three take Java's ConditionalSpecialCasing, which the port does not carry, so they are refused with
+ * a plain Error. Its callers (XMLEntityManager.createReader and EntityScanner.setEncoding) pass
+ * Locale.ENGLISH. Evidence: jdk-oracle case "upperLocale".
+ */
+export function javaToUpperCaseLocale(s: string, locale: { getLanguage(): string } | null): string {
+  if (locale === null) throwJava("NullPointerException");
+  const up = javaToUpperCase(s);
+  if (up === s) return s;
+  const lang = locale.getLanguage();
+  if (lang === "tr" || lang === "az" || lang === "lt") throw new Error(`String.toUpperCase(Locale) for the language ${lang} is not supported by the port`);
+  return up;
+}
+
+/**
  * s.equalsIgnoreCase(t): same length, and unit by unit equal, or equal after Character.toUpperCase, or
  * equal after Character.toLowerCase of those upper cases (String.regionMatches(true, ...)).
  */

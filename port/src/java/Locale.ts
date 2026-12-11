@@ -9,6 +9,9 @@
  * toString is the language, then "_" and the country when there is one, and two are equal when their
  * language and country are. Evidence: jdk-oracle case "locale".
  *
+ * Locale.ENGLISH is the constant Java 8 makes with createConstant("en", ""): language "en", no country, so
+ * its toString is "en"; it is one object, as Java's static field is. Evidence: jdk-oracle case "localeConst".
+ *
  * The default Locale is en_US: the oracle pins user.language and user.country (oracle/run-oracle.ts), and
  * the JVM gives the same Locale object on every getDefault() call, so this one is made once.
  *
@@ -37,6 +40,8 @@ function asciiCase(s: string, upper: boolean): string {
 export class JavaLocale {
   static readonly $javaName: string = "java.util.Locale";
   private static readonly DEFAULT = new JavaLocale("en", "US");
+  /** Locale.ENGLISH. */
+  static readonly ENGLISH: JavaLocale = new JavaLocale("en", "");
 
   private readonly language: string;
   private readonly country: string;

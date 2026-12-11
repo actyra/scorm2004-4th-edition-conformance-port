@@ -1,0 +1,20 @@
+{
+ "plants": [
+  { "name": "a null string accepted", "file": "src/java/StringReader.ts", "from": "    if (s === null) throwJava(\"NullPointerException\");\n    return new JavaStringReader(s);", "to": "    return new JavaStringReader(s ?? \"\");" },
+  { "name": "a closed reader reads", "file": "src/java/StringReader.ts", "from": "    if (str === null) throwJava(\"IOException\", \"Stream closed\");\n", "to": "    if (str === null) return -1;\n" },
+  { "name": "the closed message", "file": "src/java/StringReader.ts", "from": "throwJava(\"IOException\", \"Stream closed\");", "to": "throwJava(\"IOException\", \"Reader closed\");" },
+  { "name": "a null array read as empty", "file": "src/java/StringReader.ts", "from": "    if (cbuf === null) throwJava(\"NullPointerException\");\n", "to": "    if (cbuf === null) return 0;\n" },
+  { "name": "the bounds checked before open", "file": "src/java/StringReader.ts", "from": "    if (str === null) throwJava(\"IOException\", \"Stream closed\");\n    if (cbuf === null) throwJava(\"NullPointerException\");\n    // Java's last", "to": "    if (cbuf === null) throwJava(\"NullPointerException\");\n    if (off < 0 || off > cbuf.length || len < 0 || off + len > cbuf.length) throwJava(\"IndexOutOfBoundsException\");\n    if (str === null) throwJava(\"IOException\", \"Stream closed\");\n    // Java's last" },
+  { "name": "a negative offset accepted", "file": "src/java/StringReader.ts", "from": "if (off < 0 || off > cbuf.length", "to": "if (off > cbuf.length" },
+  { "name": "an offset at the array's end refused", "file": "src/java/StringReader.ts", "from": " || off > cbuf.length || len < 0", "to": " || off >= cbuf.length || len < 0" },
+  { "name": "a negative count accepted", "file": "src/java/StringReader.ts", "from": " || len < 0 || off + len > cbuf.length", "to": " || off + len > cbuf.length" },
+  { "name": "a count past the array's end accepted", "file": "src/java/StringReader.ts", "from": " || off + len > cbuf.length) throwJava", "to": ") throwJava" },
+  { "name": "a count of 0 at the end gives -1", "file": "src/java/StringReader.ts", "from": "    if (len === 0) return 0;\n    if (this.next >= this.length) return -1;", "to": "    if (this.next >= this.length) return -1;\n    if (len === 0) return 0;" },
+  { "name": "the end as 0", "file": "src/java/StringReader.ts", "from": "    if (this.next >= this.length) return -1;", "to": "    if (this.next >= this.length) return 0;" },
+  { "name": "a read past what is left", "file": "src/java/StringReader.ts", "from": "    const n = Math.min(this.length - this.next, len);", "to": "    const n = len;" },
+  { "name": "the chars written at 0", "file": "src/java/StringReader.ts", "from": "cbuf[off + i] = str.charCodeAt(this.next + i);", "to": "cbuf[i] = str.charCodeAt(this.next + i);" },
+  { "name": "the same chars read again", "file": "src/java/StringReader.ts", "from": "    this.next += n;\n", "to": "" },
+  { "name": "close leaves the text", "file": "src/java/StringReader.ts", "from": "    this.str = null;\n  }", "to": "  }" }
+ ],
+ "equivalent": []
+}

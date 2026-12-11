@@ -451,6 +451,13 @@ schema validation, comes last.
        records what Java 8 does with each. The port decodes 65 single-byte charsets and the three UTF-16 names, throws
        UnsupportedEncodingException for CP924 as Java 8 does, and refuses the other 12 with a plain Error. The suite's
        own schemas are UTF-8, so a user's package whose schemas are in a multi-byte charset is where the refusal shows;
+     - #111: the other JDK members the manager and its scanner call: StringReader(String), for an internal entity's
+       text; Stack (new, push, pop), the entity stack; Hashtable.keys and clear; Locale.ENGLISH and
+       String.toUpperCase(Locale), with which the manager cases an encoding name; EOFException(); and ledger entries
+       for Reader.read(char[], int, int) and close, which dispatch to the readers above. StringReader is recorded
+       through the call oracle, the rest as jdk-oracle cases;
+     - URL(String) and openStream for file:, the stream every schema and manifest is read through, with user.dir set
+       per scenario on both sides;
      - the entity manager with its scanner's constructors, then the scanner;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
