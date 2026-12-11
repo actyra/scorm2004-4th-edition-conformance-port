@@ -1,0 +1,9719 @@
+[
+ {
+  "name": "constructors, the entity scanner and the recognized names",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "fBufferSize"
+   },
+   {
+    "get": "m",
+    "field": "fEntityScanner",
+    "as": "sc"
+   },
+   {
+    "call": "m",
+    "method": "getEntityScanner",
+    "desc": "()Lorg/apache/xerces/impl/XMLEntityScanner;",
+    "args": [],
+    "as": "sc2"
+   },
+   {
+    "same": [
+     "sc",
+     "sc2"
+    ]
+   },
+   {
+    "get": "sc",
+    "field": "this$0",
+    "as": "outer"
+   },
+   {
+    "same": [
+     "outer",
+     "m"
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "m",
+    "method": "getDeclaredEntities",
+    "desc": "()Ljava/util/Hashtable;",
+    "args": [],
+    "as": "decl"
+   },
+   {
+    "same": [
+     "ents",
+     "decl"
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fDeclaredEntities"
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity"
+   },
+   {
+    "get": "m",
+    "field": "fStandalone"
+   },
+   {
+    "call": "m",
+    "method": "setStandalone",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fStandalone"
+   },
+   {
+    "double": "xmlEntityHandler",
+    "as": "eh"
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntityHandler"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ],
+    "as": "m2"
+   },
+   {
+    "get": "m2",
+    "field": "fDeclaredEntities",
+    "as": "d2"
+   },
+   {
+    "same": [
+     "d2",
+     "ents"
+    ]
+   },
+   {
+    "get": "m2",
+    "field": "fEntities",
+    "as": "e2"
+   },
+   {
+    "same": [
+     "e2",
+     "ents"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+    "args": [
+     null
+    ],
+    "as": "m3"
+   },
+   {
+    "get": "m3",
+    "field": "fDeclaredEntities"
+   },
+   {
+    "call": "m",
+    "method": "getRecognizedFeatures",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "f1"
+   },
+   {
+    "call": "m",
+    "method": "getRecognizedFeatures",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "f2"
+   },
+   {
+    "same": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "element": "f1",
+    "index": 0
+   },
+   {
+    "element": "f1",
+    "index": 1
+   },
+   {
+    "element": "f1",
+    "index": 2
+   },
+   {
+    "element": "f1",
+    "index": 3
+   },
+   {
+    "element": "f1",
+    "index": 4
+   },
+   {
+    "call": "m",
+    "method": "getRecognizedProperties",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "p1"
+   },
+   {
+    "call": "m",
+    "method": "getRecognizedProperties",
+    "desc": "()[Ljava/lang/String;",
+    "args": [],
+    "as": "p2"
+   },
+   {
+    "same": [
+     "p1",
+     "p2"
+    ]
+   },
+   {
+    "element": "p1",
+    "index": 0
+   },
+   {
+    "element": "p1",
+    "index": 1
+   },
+   {
+    "element": "p1",
+    "index": 2
+   },
+   {
+    "element": "p1",
+    "index": 3
+   },
+   {
+    "element": "p1",
+    "index": 4
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$EntityScanner",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+    "args": [
+     null
+    ],
+    "as": "sc3"
+   },
+   {
+    "get": "sc3",
+    "field": "this$0"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$EntityScanner",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+    "args": [
+     {
+      "ref": "m3"
+     }
+    ],
+    "as": "sc4"
+   },
+   {
+    "get": "sc4",
+    "field": "this$0",
+    "as": "outer4"
+   },
+   {
+    "same": [
+     "outer4",
+     "m3"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "setFeature and setProperty",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "st"
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "args": [],
+    "as": "vm"
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": null,
+    "as": "res"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fAllowJavaEncodings"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation",
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fAllowJavaEncodings"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fValidation"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fAllowJavaEncodings"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table",
+     {
+      "ref": "st"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fSymbolTable",
+    "as": "gotSt"
+   },
+   {
+    "same": [
+     "gotSt",
+     "st"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table",
+     "text"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fSymbolTable"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fErrorReporter",
+    "as": "gotEr"
+   },
+   {
+    "same": [
+     "gotEr",
+     "er"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "st"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fErrorReporter",
+    "as": "gotEr2"
+   },
+   {
+    "same": [
+     "gotEr2",
+     "er"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "res"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntityResolver"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "vm"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntityResolver"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/validation-manager",
+     {
+      "ref": "vm"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fValidationManager"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/input-buffer-size",
+     4096
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fBufferSize"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/input-buffer-size",
+     0
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/input-buffer-size",
+     -1
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/input-buffer-size",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fBufferSize"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/input-buffer-size",
+     "4096"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/input-buffer-size",
+     1
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fBufferSize"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/other",
+     "x"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/lexical-handler",
+     "x"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "reset: features and properties, their catches, and the declared entities",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "st"
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "args": [],
+    "as": "vm"
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": null,
+    "as": "res"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setStandalone",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "http://xml.org/sax/features/validation": true,
+     "http://xml.org/sax/features/external-general-entities": false,
+     "http://xml.org/sax/features/external-parameter-entities": false,
+     "http://apache.org/xml/features/allow-java-encodings": true,
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef": true
+    },
+    "properties": {
+     "http://apache.org/xml/properties/internal/symbol-table": {
+      "ref": "st"
+     },
+     "http://apache.org/xml/properties/internal/error-reporter": {
+      "ref": "er"
+     },
+     "http://apache.org/xml/properties/internal/entity-resolver": {
+      "ref": "res"
+     },
+     "http://apache.org/xml/properties/internal/validation-manager": {
+      "ref": "vm"
+     }
+    },
+    "as": "all"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "all"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fValidation"
+   },
+   {
+    "get": "m",
+    "field": "fExternalGeneralEntities"
+   },
+   {
+    "get": "m",
+    "field": "fExternalParameterEntities"
+   },
+   {
+    "get": "m",
+    "field": "fAllowJavaEncodings"
+   },
+   {
+    "get": "m",
+    "field": "fWarnDuplicateEntityDef"
+   },
+   {
+    "get": "m",
+    "field": "fSymbolTable"
+   },
+   {
+    "get": "m",
+    "field": "fErrorReporter"
+   },
+   {
+    "get": "m",
+    "field": "fEntityResolver"
+   },
+   {
+    "get": "m",
+    "field": "fValidationManager"
+   },
+   {
+    "get": "m",
+    "field": "fStandalone"
+   },
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "http://xml.org/sax/features/validation": "xce",
+     "http://xml.org/sax/features/external-general-entities": "xce",
+     "http://xml.org/sax/features/external-parameter-entities": "xce",
+     "http://apache.org/xml/features/allow-java-encodings": "xce",
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef": "xce"
+    },
+    "properties": {
+     "http://apache.org/xml/properties/internal/symbol-table": null,
+     "http://apache.org/xml/properties/internal/error-reporter": {
+      "ref": "er"
+     },
+     "http://apache.org/xml/properties/internal/entity-resolver": "xce",
+     "http://apache.org/xml/properties/internal/validation-manager": "xce"
+    },
+    "as": "none"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fValidation"
+   },
+   {
+    "get": "m",
+    "field": "fExternalGeneralEntities"
+   },
+   {
+    "get": "m",
+    "field": "fExternalParameterEntities"
+   },
+   {
+    "get": "m",
+    "field": "fAllowJavaEncodings"
+   },
+   {
+    "get": "m",
+    "field": "fWarnDuplicateEntityDef"
+   },
+   {
+    "get": "m",
+    "field": "fSymbolTable"
+   },
+   {
+    "get": "m",
+    "field": "fErrorReporter"
+   },
+   {
+    "get": "m",
+    "field": "fEntityResolver"
+   },
+   {
+    "get": "m",
+    "field": "fValidationManager"
+   },
+   {
+    "get": "m",
+    "field": "fStandalone"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-reporter": "xce"
+    },
+    "as": "noReporter"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "noReporter"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fValidation"
+   },
+   {
+    "get": "m",
+    "field": "fExternalGeneralEntities"
+   },
+   {
+    "get": "m",
+    "field": "fExternalParameterEntities"
+   },
+   {
+    "get": "m",
+    "field": "fAllowJavaEncodings"
+   },
+   {
+    "get": "m",
+    "field": "fWarnDuplicateEntityDef"
+   },
+   {
+    "get": "m",
+    "field": "fSymbolTable"
+   },
+   {
+    "get": "m",
+    "field": "fErrorReporter"
+   },
+   {
+    "get": "m",
+    "field": "fEntityResolver"
+   },
+   {
+    "get": "m",
+    "field": "fValidationManager"
+   },
+   {
+    "get": "m",
+    "field": "fStandalone"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "properties": {
+     "http://apache.org/xml/properties/internal/symbol-table": {
+      "ref": "er"
+     }
+    },
+    "as": "wrongTable"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "wrongTable"
+     }
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-reporter": {
+      "ref": "st"
+     }
+    },
+    "as": "wrongReporter"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "wrongReporter"
+     }
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-reporter": {
+      "ref": "er"
+     },
+     "http://apache.org/xml/properties/internal/entity-resolver": {
+      "ref": "st"
+     }
+    },
+    "as": "wrongResolver"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "wrongResolver"
+     }
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-reporter": {
+      "ref": "er"
+     },
+     "http://apache.org/xml/properties/internal/validation-manager": {
+      "ref": "st"
+     }
+    },
+    "as": "wrongVm"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "wrongVm"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a",
+     "A"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+    "args": [
+     {
+      "ref": "m"
+     }
+    ],
+    "as": "m2"
+   },
+   {
+    "call": "m2",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "b",
+     "B"
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "isExternalEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "m2",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "entities added, looked up and declared twice",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a",
+     "text a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isExternalEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isUnparsedEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "zz"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isExternalEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "zz"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isUnparsedEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "zz"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a",
+     "again"
+    ]
+   },
+   {
+    "set": "m",
+    "field": "fWarnDuplicateEntityDef",
+    "value": true
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a",
+     "again"
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "a"
+    ],
+    "as": "ea"
+   },
+   {
+    "get": "ea",
+    "field": "text"
+   },
+   {
+    "get": "ea",
+    "field": "name"
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "e",
+     "-//E",
+     "e.xml",
+     "http://h/dir/doc.xml"
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "e"
+    ],
+    "as": "ee"
+   },
+   {
+    "get": "ee",
+    "field": "entityLocation",
+    "as": "eeLoc"
+   },
+   {
+    "call": "eeLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "eeLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "eeLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "eeLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "isExternalEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "e"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isUnparsedEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "e"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "e",
+     null,
+     "other.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addUnparsedEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "u",
+     "-//U",
+     "u.gif",
+     "http://h/",
+     "gif"
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "u"
+    ],
+    "as": "eu"
+   },
+   {
+    "get": "eu",
+    "field": "entityLocation",
+    "as": "euLoc"
+   },
+   {
+    "call": "euLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "euLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "euLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "euLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "eu",
+    "field": "notation"
+   },
+   {
+    "call": "m",
+    "method": "isUnparsedEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "u"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isExternalEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "u"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addUnparsedEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "u",
+     null,
+     "v.gif",
+     null,
+     "png"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addUnparsedEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "u2",
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isUnparsedEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "u2"
+    ]
+   },
+   {
+    "set": "m",
+    "field": "fWarnDuplicateEntityDef",
+    "value": false
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "e",
+     null,
+     "other.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addUnparsedEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "u",
+     null,
+     "v.gif",
+     null,
+     "png"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "n",
+     null,
+     "n.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "n"
+    ],
+    "as": "en"
+   },
+   {
+    "get": "en",
+    "field": "entityLocation",
+    "as": "enLoc"
+   },
+   {
+    "call": "enLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "enLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "enLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "enLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "x"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     "x.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addUnparsedEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     null,
+     "n"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isDeclaredEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isExternalEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "isUnparsedEntity",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "bare"
+   },
+   {
+    "set": "bare",
+    "field": "fWarnDuplicateEntityDef",
+    "value": true
+   },
+   {
+    "call": "bare",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a",
+     "A"
+    ]
+   },
+   {
+    "call": "bare",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "a",
+     "A"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "the base id an external entity takes from the open entities",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": null,
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-reporter": {
+      "ref": "er"
+     }
+    },
+    "as": "cm"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<doc/>"
+    ],
+    "as": "docText"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "docText"
+     },
+     null
+    ],
+    "as": "doc"
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "doc"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x1",
+     null,
+     "x1.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x1"
+    ],
+    "as": "e1"
+   },
+   {
+    "get": "e1",
+    "field": "entityLocation",
+    "as": "e1Loc"
+   },
+   {
+    "call": "e1Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/top.xml",
+     null,
+     {
+      "ref": "docText"
+     },
+     null
+    ],
+    "as": "top"
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "cm"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "top"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x2",
+     null,
+     "x2.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x2"
+    ],
+    "as": "e2"
+   },
+   {
+    "get": "e2",
+    "field": "entityLocation",
+    "as": "e2Loc"
+   },
+   {
+    "call": "e2Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     "A"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x3",
+     null,
+     "x3.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x3"
+    ],
+    "as": "e3"
+   },
+   {
+    "get": "e3",
+    "field": "entityLocation",
+    "as": "e3Loc"
+   },
+   {
+    "call": "e3Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x4",
+     null,
+     "x4.xml",
+     "http://h/b/"
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x4"
+    ],
+    "as": "e4"
+   },
+   {
+    "get": "e4",
+    "field": "entityLocation",
+    "as": "e4Loc"
+   },
+   {
+    "call": "e4Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e4Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e4Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e4Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "cm"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "top"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "c1"
+   },
+   {
+    "set": "c1",
+    "field": "entityLocation",
+    "value": null
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x5",
+     null,
+     "x5.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x5"
+    ],
+    "as": "e5"
+   },
+   {
+    "get": "e5",
+    "field": "entityLocation",
+    "as": "e5Loc"
+   },
+   {
+    "call": "e5Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e5Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e5Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e5Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "b"
+     },
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "b"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "c"
+     },
+     "C"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "c"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x6",
+     null,
+     "x6.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x6"
+    ],
+    "as": "e6"
+   },
+   {
+    "get": "e6",
+    "field": "entityLocation",
+    "as": "e6Loc"
+   },
+   {
+    "call": "e6Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e6Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e6Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e6Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "cm"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "doc"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<s/>"
+    ],
+    "as": "subText"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/sub.xml",
+     null,
+     {
+      "ref": "subText"
+     },
+     null
+    ],
+    "as": "sub"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "sub"
+     },
+     {
+      "ref": "sub"
+     },
+     false,
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "x7",
+     null,
+     "x7.xml",
+     null
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fEntities",
+    "as": "ents"
+   },
+   {
+    "call": "ents",
+    "method": "get",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     "x7"
+    ],
+    "as": "e7"
+   },
+   {
+    "get": "e7",
+    "field": "entityLocation",
+    "as": "e7Loc"
+   },
+   {
+    "call": "e7Loc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e7Loc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e7Loc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e7Loc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "expandSystemId and fixURI",
+  "userDir": "C:\\work\\dir",
+  "steps": [
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "http://h/a.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "C:\\docs\\a.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null,
+     "http://h/"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "",
+     "http://h/"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "http://h/a.xml",
+     "http://other/"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     ""
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "a.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "http://h/dir/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "../a.xml",
+     "http://h/dir/sub/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "file:///C:/base/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "C:\\base\\doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "c:/base/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "base\\doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "base/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "//server/share/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "sub\\a.xml",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a b.xml",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a b.xml",
+     "http://h/dir/"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "a b/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "x:y z"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "#frag",
+     "http://h/dir/doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a%20b.xml",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "http://h:99999/"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "C:\\x\\y"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "c:\\x"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "1:\\x"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "::"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "//host/share"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "/x"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "x"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "ab"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "\\\\host\\share"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "fixURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "expandSystemId with user.dir ending in a slash",
+  "userDir": "C:\\",
+  "steps": [
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "base\\doc.xml"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.impl.XMLEntityManager",
+    "method": "expandSystemId",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a.xml",
+     "C:\\base\\doc.xml"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "getEncodingName: every arm, and each test's partial matches",
+  "userDir": "C:\\work\\dir",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [],
+     0
+    ],
+    "as": "enc0"
+   },
+   {
+    "element": "enc0",
+    "index": 0
+   },
+   {
+    "element": "enc0",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -2,
+      -1
+     ],
+     1
+    ],
+    "as": "enc1"
+   },
+   {
+    "element": "enc1",
+    "index": 0
+   },
+   {
+    "element": "enc1",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -2,
+      -1
+     ],
+     2
+    ],
+    "as": "enc2"
+   },
+   {
+    "element": "enc2",
+    "index": 0
+   },
+   {
+    "element": "enc2",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -1,
+      -2
+     ],
+     2
+    ],
+    "as": "enc3"
+   },
+   {
+    "element": "enc3",
+    "index": 0
+   },
+   {
+    "element": "enc3",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -2,
+      0
+     ],
+     2
+    ],
+    "as": "enc4"
+   },
+   {
+    "element": "enc4",
+    "index": 0
+   },
+   {
+    "element": "enc4",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -1,
+      0
+     ],
+     2
+    ],
+    "as": "enc5"
+   },
+   {
+    "element": "enc5",
+    "index": 0
+   },
+   {
+    "element": "enc5",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      63
+     ],
+     2
+    ],
+    "as": "enc6"
+   },
+   {
+    "element": "enc6",
+    "index": 0
+   },
+   {
+    "element": "enc6",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -17,
+      -69,
+      -65
+     ],
+     3
+    ],
+    "as": "enc7"
+   },
+   {
+    "element": "enc7",
+    "index": 0
+   },
+   {
+    "element": "enc7",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -17,
+      -69,
+      0
+     ],
+     3
+    ],
+    "as": "enc8"
+   },
+   {
+    "element": "enc8",
+    "index": 0
+   },
+   {
+    "element": "enc8",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -17,
+      0,
+      -65
+     ],
+     3
+    ],
+    "as": "enc9"
+   },
+   {
+    "element": "enc9",
+    "index": 0
+   },
+   {
+    "element": "enc9",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      63,
+      120
+     ],
+     3
+    ],
+    "as": "enc10"
+   },
+   {
+    "element": "enc10",
+    "index": 0
+   },
+   {
+    "element": "enc10",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      -17,
+      -69,
+      -65,
+      60
+     ],
+     4
+    ],
+    "as": "enc11"
+   },
+   {
+    "element": "enc11",
+    "index": 0
+   },
+   {
+    "element": "enc11",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      60
+     ],
+     4
+    ],
+    "as": "enc12"
+   },
+   {
+    "element": "enc12",
+    "index": 0
+   },
+   {
+    "element": "enc12",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     4
+    ],
+    "as": "enc13"
+   },
+   {
+    "element": "enc13",
+    "index": 0
+   },
+   {
+    "element": "enc13",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      0,
+      1,
+      60
+     ],
+     4
+    ],
+    "as": "enc14"
+   },
+   {
+    "element": "enc14",
+    "index": 0
+   },
+   {
+    "element": "enc14",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      0,
+      0,
+      0
+     ],
+     4
+    ],
+    "as": "enc15"
+   },
+   {
+    "element": "enc15",
+    "index": 0
+   },
+   {
+    "element": "enc15",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      0,
+      0,
+      1
+     ],
+     4
+    ],
+    "as": "enc16"
+   },
+   {
+    "element": "enc16",
+    "index": 0
+   },
+   {
+    "element": "enc16",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      0,
+      1,
+      0
+     ],
+     4
+    ],
+    "as": "enc17"
+   },
+   {
+    "element": "enc17",
+    "index": 0
+   },
+   {
+    "element": "enc17",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      1,
+      0,
+      0
+     ],
+     4
+    ],
+    "as": "enc18"
+   },
+   {
+    "element": "enc18",
+    "index": 0
+   },
+   {
+    "element": "enc18",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      0,
+      60,
+      0
+     ],
+     4
+    ],
+    "as": "enc19"
+   },
+   {
+    "element": "enc19",
+    "index": 0
+   },
+   {
+    "element": "enc19",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      0,
+      60,
+      1
+     ],
+     4
+    ],
+    "as": "enc20"
+   },
+   {
+    "element": "enc20",
+    "index": 0
+   },
+   {
+    "element": "enc20",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      60,
+      0,
+      0
+     ],
+     4
+    ],
+    "as": "enc21"
+   },
+   {
+    "element": "enc21",
+    "index": 0
+   },
+   {
+    "element": "enc21",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      60,
+      0,
+      63
+     ],
+     4
+    ],
+    "as": "enc22"
+   },
+   {
+    "element": "enc22",
+    "index": 0
+   },
+   {
+    "element": "enc22",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      60,
+      0,
+      1
+     ],
+     4
+    ],
+    "as": "enc23"
+   },
+   {
+    "element": "enc23",
+    "index": 0
+   },
+   {
+    "element": "enc23",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      60,
+      1,
+      0
+     ],
+     4
+    ],
+    "as": "enc24"
+   },
+   {
+    "element": "enc24",
+    "index": 0
+   },
+   {
+    "element": "enc24",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     4
+    ],
+    "as": "enc25"
+   },
+   {
+    "element": "enc25",
+    "index": 0
+   },
+   {
+    "element": "enc25",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      0,
+      63,
+      0
+     ],
+     4
+    ],
+    "as": "enc26"
+   },
+   {
+    "element": "enc26",
+    "index": 0
+   },
+   {
+    "element": "enc26",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      0,
+      63,
+      1
+     ],
+     4
+    ],
+    "as": "enc27"
+   },
+   {
+    "element": "enc27",
+    "index": 0
+   },
+   {
+    "element": "enc27",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      76,
+      111,
+      -89,
+      -108
+     ],
+     4
+    ],
+    "as": "enc28"
+   },
+   {
+    "element": "enc28",
+    "index": 0
+   },
+   {
+    "element": "enc28",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      76,
+      111,
+      -89,
+      0
+     ],
+     4
+    ],
+    "as": "enc29"
+   },
+   {
+    "element": "enc29",
+    "index": 0
+   },
+   {
+    "element": "enc29",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      76,
+      111,
+      0,
+      -108
+     ],
+     4
+    ],
+    "as": "enc30"
+   },
+   {
+    "element": "enc30",
+    "index": 0
+   },
+   {
+    "element": "enc30",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      76,
+      0,
+      -89,
+      -108
+     ],
+     4
+    ],
+    "as": "enc31"
+   },
+   {
+    "element": "enc31",
+    "index": 0
+   },
+   {
+    "element": "enc31",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      63,
+      120,
+      109
+     ],
+     4
+    ],
+    "as": "enc32"
+   },
+   {
+    "element": "enc32",
+    "index": 0
+   },
+   {
+    "element": "enc32",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      60,
+      63,
+      120,
+      109,
+      108
+     ],
+     5
+    ],
+    "as": "enc33"
+   },
+   {
+    "element": "enc33",
+    "index": 0
+   },
+   {
+    "element": "enc33",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     null,
+     1
+    ],
+    "as": "enc34"
+   },
+   {
+    "element": "enc34",
+    "index": 0
+   },
+   {
+    "element": "enc34",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     null,
+     2
+    ],
+    "as": "enc35"
+   },
+   {
+    "element": "enc35",
+    "index": 0
+   },
+   {
+    "element": "enc35",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      65
+     ],
+     2
+    ],
+    "as": "enc36"
+   },
+   {
+    "element": "enc36",
+    "index": 0
+   },
+   {
+    "element": "enc36",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      65,
+      66
+     ],
+     3
+    ],
+    "as": "enc37"
+   },
+   {
+    "element": "enc37",
+    "index": 0
+   },
+   {
+    "element": "enc37",
+    "index": 1
+   },
+   {
+    "call": "m",
+    "method": "getEncodingName",
+    "desc": "([BI)[Ljava/lang/Object;",
+    "args": [
+     [
+      65,
+      66,
+      67
+     ],
+     4
+    ],
+    "as": "enc38"
+   },
+   {
+    "element": "enc38",
+    "index": 0
+   },
+   {
+    "element": "enc38",
+    "index": 1
+   }
+  ]
+ },
+ {
+  "name": "createReader: each encoding family, byte orders, invalid and unmapped names",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in0"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in0"
+     },
+     null,
+     null
+    ],
+    "as": "rd0"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in1"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in1"
+     },
+     "UTF-8",
+     null
+    ],
+    "as": "rd1"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in2"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in2"
+     },
+     "utf-8",
+     true
+    ],
+    "as": "rd2"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in3"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in3"
+     },
+     "US-ASCII",
+     null
+    ],
+    "as": "rd3"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in4"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in4"
+     },
+     "us-ascii",
+     null
+    ],
+    "as": "rd4"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in5"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in5"
+     },
+     "ISO-10646-UCS-4",
+     true
+    ],
+    "as": "rd5"
+   },
+   {
+    "get": "rd5",
+    "field": "fEncoding"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in6"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in6"
+     },
+     "ISO-10646-UCS-4",
+     false
+    ],
+    "as": "rd6"
+   },
+   {
+    "get": "rd6",
+    "field": "fEncoding"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in7"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in7"
+     },
+     "ISO-10646-UCS-4",
+     null
+    ],
+    "as": "rd7"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in8"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in8"
+     },
+     "ISO-10646-UCS-2",
+     true
+    ],
+    "as": "rd8"
+   },
+   {
+    "get": "rd8",
+    "field": "fEncoding"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in9"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in9"
+     },
+     "iso-10646-ucs-2",
+     false
+    ],
+    "as": "rd9"
+   },
+   {
+    "get": "rd9",
+    "field": "fEncoding"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in10"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in10"
+     },
+     "ISO-10646-UCS-2",
+     null
+    ],
+    "as": "rd10"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in11"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in11"
+     },
+     "UTF-16BE",
+     true
+    ],
+    "as": "rd11"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in12"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in12"
+     },
+     "UTF-16LE",
+     false
+    ],
+    "as": "rd12"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in13"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in13"
+     },
+     "ISO-8859-1",
+     null
+    ],
+    "as": "rd13"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in14"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in14"
+     },
+     "windows-1252",
+     null
+    ],
+    "as": "rd14"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in15"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in15"
+     },
+     "EBCDIC-CP-US",
+     null
+    ],
+    "as": "rd15"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in16"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in16"
+     },
+     "bogus!",
+     null
+    ],
+    "as": "rd16"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in17"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in17"
+     },
+     "x-unknown",
+     null
+    ],
+    "as": "rd17"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in18"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in18"
+     },
+     "Cp1252",
+     null
+    ],
+    "as": "rd18"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in19"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in19"
+     },
+     "",
+     null
+    ],
+    "as": "rd19"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     true
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in20"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in20"
+     },
+     "Cp1252",
+     null
+    ],
+    "as": "rd20"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in21"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in21"
+     },
+     "ISO-8859-1",
+     null
+    ],
+    "as": "rd21"
+   },
+   {
+    "call": "m",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     null,
+     "UTF-8",
+     null
+    ],
+    "as": "rd22"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     null,
+     "ISO-8859-1",
+     null
+    ],
+    "as": "rd23"
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     false
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in24"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in24"
+     },
+     "bogus!",
+     null
+    ],
+    "as": "rd24"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in25"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in25"
+     },
+     "ISO-10646-UCS-4",
+     null
+    ],
+    "as": "rd25"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in26"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in26"
+     },
+     "UTF-8",
+     null
+    ],
+    "as": "rd26"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in27"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in27"
+     },
+     "US-ASCII",
+     null
+    ],
+    "as": "rd27"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in28"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in28"
+     },
+     "ISO-10646-UCS-4",
+     true
+    ],
+    "as": "rd28"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "4142",
+    "as": "in29"
+   },
+   {
+    "call": "m",
+    "method": "createReader",
+    "desc": "(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;",
+    "args": [
+     {
+      "ref": "in29"
+     },
+     "ISO-8859-1",
+     null
+    ],
+    "as": "rd29"
+   }
+  ]
+ },
+ {
+  "name": "startEntity(String, boolean): internal entities, the recursion check and the handler",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "double": "xmlEntityHandler",
+    "as": "eh"
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "none"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "none"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     "A"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "b"
+     },
+     "B"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addInternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "c"
+     },
+     "C"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     false
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<doc>&a;</doc>"
+    ],
+    "as": "docText"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "docText"
+     },
+     null
+    ],
+    "as": "doc"
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "doc"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "aReader"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     4
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "aReader",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "b"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "c"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "c"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "b"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "b"
+     },
+     false
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "a"
+     },
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "endEntity",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "endEntity",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "endEntity",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "endEntity",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity"
+   },
+   {
+    "call": "m",
+    "method": "endEntity",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "endEntity",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity"
+   },
+   {
+    "call": "m",
+    "method": "closeReaders",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "aReader",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "m",
+    "method": "closeReaders",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "startEntity(String, boolean): external entities skipped, opened and recursive",
+  "files": true,
+  "userDir": "${FILES}",
+  "err": true,
+  "seed": {
+   "doc.xml": "<doc/>",
+   "ext.xml": "<e/>",
+   "sub/": null
+  },
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "double": "xmlEntityHandler",
+    "as": "eh"
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "e"
+     },
+     "-//E",
+     "ext.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "%p"
+     },
+     null,
+     "ext.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addUnparsedEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "u"
+     },
+     "-//U",
+     "u.gif",
+     null,
+     "gif"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "e"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "%p"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "u"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "e"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "args": [],
+    "as": "vm"
+   },
+   {
+    "set": "m",
+    "field": "fValidationManager",
+    "value": {
+     "ref": "vm"
+    }
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "e"
+     },
+     false
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "doc.xml",
+     null
+    ],
+    "as": "doc"
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "doc"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "vm",
+    "method": "setCachedDTD",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "e"
+     },
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "vm",
+    "method": "setCachedDTD",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "set": "m",
+    "field": "fExternalGeneralEntities",
+    "value": true
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "%p"
+     },
+     true
+    ]
+   },
+   {
+    "set": "m",
+    "field": "fExternalParameterEntities",
+    "value": true
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "%p"
+     },
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "u"
+     },
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "e"
+     },
+     false
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "3c722f3e",
+    "as": "bytes"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;Ljava/lang/String;)V",
+    "args": [
+     "-//R",
+     "r.xml",
+     null,
+     {
+      "ref": "bytes"
+     },
+     "UTF-8"
+    ],
+    "as": "resolved"
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": {
+     "ref": "resolved"
+    },
+    "as": "res"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "res"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "r"
+     },
+     "-//R",
+     "r.xml",
+     "http://h/dir/"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "r"
+     },
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": null,
+    "as": "nores"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "nores"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "e2"
+     },
+     null,
+     "sub/../ext.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "e2"
+     },
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "addExternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "gone"
+     },
+     null,
+     "gone.xml",
+     null
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "gone"
+     },
+     false
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ExternalEntity",
+    "desc": "()V",
+    "args": [],
+    "as": "loose"
+   },
+   {
+    "set": "loose",
+    "field": "name",
+    "value": {
+     "intern": "n"
+    }
+   },
+   {
+    "set": "loose",
+    "field": "notation",
+    "value": "gif"
+   },
+   {
+    "hashtable": [
+     [
+      "n",
+      {
+       "ref": "loose"
+      }
+     ]
+    ],
+    "as": "table"
+   },
+   {
+    "set": "m",
+    "field": "fEntities",
+    "value": {
+     "ref": "table"
+    }
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "n"
+     },
+     false
+    ]
+   },
+   {
+    "set": "loose",
+    "field": "notation",
+    "value": null
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "n"
+    ],
+    "as": "nSourceText"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "nSourceText"
+     },
+     null
+    ],
+    "as": "nSource"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "n"
+     },
+     {
+      "ref": "nSource"
+     },
+     false,
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     {
+      "intern": "n"
+     },
+     false
+    ]
+   }
+  ]
+ },
+ {
+  "name": "startEntity(String, XMLInputSource, ...) from files: the encoding probe and the readers",
+  "files": true,
+  "userDir": "${FILES}",
+  "err": true,
+  "seed": {
+   "doc.xml": "<?xml version='1.0'?><doc/>",
+   "bom.xml": {
+    "hex": "efbbbf3c612f3e"
+   },
+   "u16be.xml": {
+    "hex": "feff003c0061002f003e"
+   },
+   "u16le.xml": {
+    "hex": "fffe3c0061002f003e00"
+   },
+   "ucs4.xml": {
+    "hex": "0000003c00000061"
+   },
+   "ucs4le.xml": {
+    "hex": "3c00000061000000"
+   },
+   "ucs4odd.xml": {
+    "hex": "00003c0000006100"
+   },
+   "ebcdic.xml": {
+    "hex": "4c6fa794"
+   },
+   "one.xml": {
+    "hex": "3c"
+   },
+   "empty.xml": ""
+  },
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "double": "xmlEntityHandler",
+    "as": "eh"
+   },
+   {
+    "call": "m",
+    "method": "setEntityHandler",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+    "args": [
+     {
+      "ref": "eh"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "doc.xml",
+     null
+    ],
+    "as": "doc"
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "doc"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "stream",
+    "as": "st"
+   },
+   {
+    "call": "st",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "st",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "set": "cur",
+    "field": "mayReadChunks",
+    "value": true
+   },
+   {
+    "call": "st",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "st",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "bom.xml",
+     "doc.xml"
+    ],
+    "as": "bom"
+   },
+   {
+    "call": "m",
+    "method": "startDTDEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "bom"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "u16be.xml",
+     null
+    ],
+    "as": "u16be"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "u16be"
+     },
+     {
+      "ref": "u16be"
+     },
+     true,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "u16le.xml",
+     null
+    ],
+    "as": "u16le"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "u16le"
+     },
+     {
+      "ref": "u16le"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "cur",
+    "field": "mayReadChunks",
+    "value": true
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "ucs4.xml",
+     null
+    ],
+    "as": "ucs4"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "ucs4"
+     },
+     {
+      "ref": "ucs4"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "ucs4le.xml",
+     null
+    ],
+    "as": "ucs4le"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "ucs4le"
+     },
+     {
+      "ref": "ucs4le"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "ucs4odd.xml",
+     null
+    ],
+    "as": "ucs4odd"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "ucs4odd"
+     },
+     {
+      "ref": "ucs4odd"
+     },
+     false,
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "ebcdic.xml",
+     null
+    ],
+    "as": "ebcdic"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "ebcdic"
+     },
+     {
+      "ref": "ebcdic"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "one.xml",
+     null
+    ],
+    "as": "one"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "one"
+     },
+     {
+      "ref": "one"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "stream",
+    "as": "oneSt"
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "oneSt",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "empty.xml",
+     null
+    ],
+    "as": "empty"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "empty"
+     },
+     {
+      "ref": "empty"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "3c613e",
+    "as": "given"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;Ljava/lang/String;)V",
+    "args": [
+     "-//A",
+     "a.xml",
+     "http://h/",
+     {
+      "ref": "given"
+     },
+     "US-ASCII"
+    ],
+    "as": "asc"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "asc"
+     },
+     {
+      "ref": "asc"
+     },
+     false,
+     false
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "call": "cur",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "name"
+   },
+   {
+    "get": "cur",
+    "field": "encoding"
+   },
+   {
+    "get": "cur",
+    "field": "literal"
+   },
+   {
+    "get": "cur",
+    "field": "isExternal"
+   },
+   {
+    "get": "cur",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "cur",
+    "field": "lineNumber"
+   },
+   {
+    "get": "cur",
+    "field": "columnNumber"
+   },
+   {
+    "get": "cur",
+    "field": "entityLocation",
+    "as": "curLoc"
+   },
+   {
+    "call": "curLoc",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getLiteralSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "curLoc",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "cur",
+    "field": "reader",
+    "as": "rdr"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "rdr",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "gone.xml",
+     null
+    ],
+    "as": "gone"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "gone"
+     },
+     {
+      "ref": "gone"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null
+    ],
+    "as": "nothing"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "nothing"
+     },
+     {
+      "ref": "nothing"
+     },
+     false,
+     true
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "null"
+     },
+     null,
+     false,
+     true
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "last"
+   },
+   {
+    "call": "last",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "closeReaders",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "resolveEntity directly, and closeReaders past a failing close",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     "lit.xml",
+     "http://h/b/",
+     "http://h/b/lit.xml"
+    ],
+    "as": "full"
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "full"
+     }
+    ],
+    "as": "src1"
+   },
+   {
+    "call": "src1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src1",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src1",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src1",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     null,
+     null
+    ],
+    "as": "bare"
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "bare"
+     }
+    ],
+    "as": "src2"
+   },
+   {
+    "call": "src2",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src2",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src2",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src2",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "bare",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": null,
+    "as": "res"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "res"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "full"
+     }
+    ],
+    "as": "src3"
+   },
+   {
+    "call": "src3",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src3",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src3",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src3",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "bare"
+     }
+    ],
+    "as": "src4"
+   },
+   {
+    "call": "bare",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "loc"
+     }
+    ],
+    "as": "src5"
+   },
+   {
+    "call": "src5",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src5",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src5",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src5",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "locBare"
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "locBare"
+     }
+    ],
+    "as": "src6"
+   },
+   {
+    "call": "src6",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src6",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src6",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src6",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<t/>"
+    ],
+    "as": "topText"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "topText"
+     },
+     null
+    ],
+    "as": "top"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/top.xml",
+     null,
+     {
+      "ref": "topText"
+     },
+     null
+    ],
+    "as": "top2"
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "top2"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "locBare"
+     }
+    ],
+    "as": "src7"
+   },
+   {
+    "call": "src7",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src7",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src7",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "src7",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     null,
+     "kept.xml"
+    ],
+    "as": "keep"
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "keep"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "top"
+     }
+    ]
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "locBare"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "set": "cur",
+    "field": "entityLocation",
+    "value": null
+   },
+   {
+    "call": "m",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "locBare"
+     }
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "61",
+    "closes": "ioe",
+    "as": "failing"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "failing"
+     },
+     "UTF-8"
+    ],
+    "as": "bad"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "bad"
+     },
+     {
+      "ref": "bad"
+     },
+     false,
+     false
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "62",
+    "as": "fine"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "fine"
+     },
+     "US-ASCII"
+    ],
+    "as": "good"
+   },
+   {
+    "call": "m",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+    "args": [
+     {
+      "intern": "good"
+     },
+     {
+      "ref": "good"
+     },
+     false,
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "closeReaders",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "closeReaders",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "RewindableInputStream: read, skip, available, reset and close",
+  "userDir": "C:\\work\\dir",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "er",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "er",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "call": "m",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter",
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "d"
+    ],
+    "as": "docText"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "ref": "docText"
+     },
+     null
+    ],
+    "as": "doc"
+   },
+   {
+    "call": "m",
+    "method": "startDocumentEntity",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "doc"
+     }
+    ]
+   },
+   {
+    "get": "m",
+    "field": "fCurrentEntity",
+    "as": "cur"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "",
+    "as": "unused"
+   },
+   {
+    "new": "org.apache.xerces.impl.io.UTF8Reader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "unused"
+     },
+     8,
+     null,
+     null
+    ],
+    "as": "u8"
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "as": "buf"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f7071",
+    "avails": [
+     7,
+     "ioe"
+    ],
+    "as": "in"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$RewindableInputStream",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "get": "r",
+    "field": "fData",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "get": "r",
+    "field": "fData",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     2,
+     0
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     2,
+     -1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     4,
+     3
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     null,
+     0,
+     4
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     6,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     9,
+     1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     -1,
+     1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     -5
+    ]
+   },
+   {
+    "call": "r",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     3
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     100
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "set": "cur",
+    "field": "mayReadChunks",
+    "value": true
+   },
+   {
+    "call": "r",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "set": "cur",
+    "field": "mayReadChunks",
+    "value": false
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     {
+      "long": "9999999999"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fOffset"
+   },
+   {
+    "get": "r",
+    "field": "fLength"
+   },
+   {
+    "get": "r",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r",
+    "field": "fMark"
+   },
+   {
+    "get": "r",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "r",
+    "field": "fInputStream"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "30313233343536373839",
+    "as": "in2"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$RewindableInputStream",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     {
+      "ref": "in2"
+     }
+    ],
+    "as": "r2"
+   },
+   {
+    "call": "r2",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     5
+    ]
+   },
+   {
+    "get": "r2",
+    "field": "fOffset"
+   },
+   {
+    "get": "r2",
+    "field": "fLength"
+   },
+   {
+    "get": "r2",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r2",
+    "field": "fMark"
+   },
+   {
+    "get": "r2",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r2",
+    "method": "skip",
+    "desc": "(J)J",
+    "args": [
+     5000
+    ]
+   },
+   {
+    "call": "r2",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "double": "inputStream",
+    "bytes": "616263",
+    "as": "in3"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$RewindableInputStream",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     {
+      "ref": "in3"
+     }
+    ],
+    "as": "r3"
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     7,
+     5
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     8,
+     1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "get": "r3",
+    "field": "fOffset"
+   },
+   {
+    "get": "r3",
+    "field": "fLength"
+   },
+   {
+    "get": "r3",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r3",
+    "field": "fMark"
+   },
+   {
+    "get": "r3",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r3",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     8
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "get": "r3",
+    "field": "fOffset"
+   },
+   {
+    "get": "r3",
+    "field": "fLength"
+   },
+   {
+    "get": "r3",
+    "field": "fEndOffset"
+   },
+   {
+    "get": "r3",
+    "field": "fMark"
+   },
+   {
+    "get": "r3",
+    "field": "fStartOffset"
+   },
+   {
+    "call": "r3",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r3",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "double": "inputStream",
+    "bytes": "61",
+    "closes": "ioe",
+    "as": "in4"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$RewindableInputStream",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     {
+      "ref": "in4"
+     }
+    ],
+    "as": "r4"
+   },
+   {
+    "call": "r4",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "r4",
+    "field": "fInputStream"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m0"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "61",
+    "as": "in5"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$RewindableInputStream",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "m0"
+     },
+     {
+      "ref": "in5"
+     }
+    ],
+    "as": "r5"
+   },
+   {
+    "call": "r5",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r5",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "double": "inputStream",
+    "bytes": "61",
+    "as": "in6"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$RewindableInputStream",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "args": [
+     null,
+     {
+      "ref": "in6"
+     }
+    ],
+    "as": "r6"
+   },
+   {
+    "call": "r6",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "buf"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "get": "u8",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r6",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r6",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the entities' own constructors, clear, isExternal, isUnparsed and toString",
+  "userDir": "C:\\work\\dir",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "p",
+     "l",
+     "b",
+     "e"
+    ],
+    "as": "id"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ScannedEntity",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/io/InputStream;Ljava/io/Reader;Ljava/lang/String;ZZZ)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     "s",
+     {
+      "ref": "id"
+     },
+     null,
+     null,
+     "UTF-8",
+     true,
+     true,
+     true
+    ],
+    "as": "s1"
+   },
+   {
+    "get": "s1",
+    "field": "ch"
+   },
+   {
+    "get": "s1",
+    "field": "this$0",
+    "as": "o1"
+   },
+   {
+    "same": [
+     "o1",
+     "m"
+    ]
+   },
+   {
+    "call": "s1",
+    "method": "isExternal",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s1",
+    "method": "isUnparsed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "s1",
+    "field": "literal"
+   },
+   {
+    "get": "s1",
+    "field": "mayReadChunks"
+   },
+   {
+    "get": "s1",
+    "field": "encoding"
+   },
+   {
+    "get": "s1",
+    "field": "position"
+   },
+   {
+    "get": "s1",
+    "field": "count"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ScannedEntity",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/io/InputStream;Ljava/io/Reader;Ljava/lang/String;ZZZ)V",
+    "args": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     false,
+     false,
+     false
+    ],
+    "as": "s2"
+   },
+   {
+    "get": "s2",
+    "field": "ch"
+   },
+   {
+    "call": "s2",
+    "method": "isExternal",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "s2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "s2",
+    "field": "position",
+    "value": 3
+   },
+   {
+    "set": "s2",
+    "field": "count",
+    "value": 9
+   },
+   {
+    "set": "s2",
+    "field": "ch",
+    "value": null
+   },
+   {
+    "call": "s2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ScannedEntity",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/io/InputStream;Ljava/io/Reader;Ljava/lang/String;ZZZ)V",
+    "args": [
+     null,
+     "s",
+     null,
+     null,
+     null,
+     null,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "set": "m",
+    "field": "fBufferSize",
+    "value": -1
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ScannedEntity",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/io/InputStream;Ljava/io/Reader;Ljava/lang/String;ZZZ)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     "s",
+     null,
+     null,
+     null,
+     null,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ScannedEntity",
+    "desc": "(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/io/InputStream;Ljava/io/Reader;Ljava/lang/String;ZZZ)V",
+    "args": [
+     {
+      "ref": "m"
+     },
+     "s",
+     null,
+     null,
+     null,
+     null,
+     false,
+     false,
+     false
+    ],
+    "as": "s3"
+   },
+   {
+    "get": "s3",
+    "field": "ch"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ExternalEntity",
+    "desc": "()V",
+    "args": [],
+    "as": "x1"
+   },
+   {
+    "get": "x1",
+    "field": "name"
+   },
+   {
+    "get": "x1",
+    "field": "entityLocation"
+   },
+   {
+    "get": "x1",
+    "field": "notation"
+   },
+   {
+    "call": "x1",
+    "method": "isExternal",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "isUnparsed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "set": "x1",
+    "field": "notation",
+    "value": "gif"
+   },
+   {
+    "call": "x1",
+    "method": "isUnparsed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$ExternalEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V",
+    "args": [
+     "x",
+     {
+      "ref": "id"
+     },
+     "png"
+    ],
+    "as": "x2"
+   },
+   {
+    "get": "x2",
+    "field": "name"
+   },
+   {
+    "get": "x2",
+    "field": "notation"
+   },
+   {
+    "get": "x2",
+    "field": "entityLocation",
+    "as": "loc2"
+   },
+   {
+    "same": [
+     "loc2",
+     "id"
+    ]
+   },
+   {
+    "call": "x2",
+    "method": "isUnparsed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "x2",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "x2",
+    "field": "name"
+   },
+   {
+    "get": "x2",
+    "field": "entityLocation"
+   },
+   {
+    "get": "x2",
+    "field": "notation"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$InternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "i",
+     "text"
+    ],
+    "as": "i1"
+   },
+   {
+    "get": "i1",
+    "field": "name"
+   },
+   {
+    "get": "i1",
+    "field": "text"
+   },
+   {
+    "call": "i1",
+    "method": "isExternal",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "isUnparsed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "i1",
+    "field": "name"
+   },
+   {
+    "get": "i1",
+    "field": "text"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLEntityManager$InternalEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "i2"
+   },
+   {
+    "get": "i2",
+    "field": "text"
+   }
+  ]
+ }
+]

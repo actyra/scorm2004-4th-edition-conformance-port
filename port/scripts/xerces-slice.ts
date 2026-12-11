@@ -60,6 +60,10 @@ const CALLBACKS: [RegExp, [string, string][]][] = [
   // AccessController.doPrivileged runs the action it is given. Missed until #93: the JDI record of the SAX parse
   // (oracle/sax-touched.json) showed SecuritySupport12's four actions run, and the slice did not hold them.
   [/^java\/security\/AccessController$/, [["java.security.PrivilegedAction", "run()Ljava/lang/Object;"], ["java.security.PrivilegedExceptionAction", "run()Ljava/lang/Object;"]]],
+  // An InputStreamReader reads its InputStream through Java 8's StreamDecoder, which calls read(byte[], int,
+  // int), available() and close() on it. Missed until #114: XMLEntityManager.createReader hands it a
+  // RewindableInputStream, whose available() the slice did not hold (the port's InputStreamReader, #110, calls it).
+  [/^java\/io\/InputStreamReader$/, [["java.io.InputStream", "read([BII)I"], ["java.io.InputStream", "available()I"], ["java.io.InputStream", "close()V"]]],
 ];
 
 /** JDK methods that make the class a META-INF/services entry names, and that entry. */

@@ -3165,6 +3165,7 @@
    "initialized": true,
    "members": [
     "<init>(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/io/InputStream;)V",
+    "available()I",
     "close()V",
     "fData:[B",
     "fEndOffset:I",
@@ -3180,10 +3181,11 @@
     "this$0:Lorg/apache/xerces/impl/XMLEntityManager;"
    ],
    "declared": 19,
-   "instructions": 269,
+   "instructions": 297,
    "sha256": "7c8cae4a28b7828e0901593d1b3357a1a434f1a61daef8141037e9da2edecbe6",
    "jdkRefs": [
     "java/io/InputStream.<init>:()V",
+    "java/io/InputStream.available:()I",
     "java/io/InputStream.close:()V",
     "java/io/InputStream.read:()I",
     "java/io/InputStream.read:([BII)I",
@@ -16757,6 +16759,7 @@
   "java/io/FileInputStream.<init>:(Ljava/io/File;)V": 3,
   "java/io/IOException.<init>:(Ljava/lang/String;)V": 2,
   "java/io/InputStream.<init>:()V": 1,
+  "java/io/InputStream.available:()I": 1,
   "java/io/InputStream.close:()V": 4,
   "java/io/InputStream.read:()I": 10,
   "java/io/InputStream.read:([BII)I": 4,
@@ -17201,9 +17204,9 @@
   "xercesImpl.jar": {
    "classes": 409,
    "interfaces": 72,
-   "members": 4453,
-   "methods": 2802,
-   "instructions": 120706,
+   "members": 4454,
+   "methods": 2803,
+   "instructions": 120734,
    "jarClasses": 646,
    "jarInstructions": 171040
   },

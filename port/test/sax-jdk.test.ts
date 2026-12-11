@@ -40,7 +40,8 @@ test("the list counts the classes whose code runs", () => {
   // Hashtable.keys and clear, Locale.ENGLISH, String.toUpperCase(Locale), EOFException() and Reader's read and
   // close: what XMLEntityManager and EntityScanner call, but URL(String), openStream, and InputStream reset and skip.
   // 78 since #112: URL(String) and openStream, for file: URLs.
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 78]);
+  // 76 since #114: InputStream.reset and skip, for XMLEntityManager.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 76]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

@@ -1,0 +1,376 @@
+{
+ "plants": [
+  {
+   "name": "the buffer size starts at 1024",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.fBufferSize = 2048;\n",
+   "to": "    this.fBufferSize = 1024;\n"
+  },
+  {
+   "name": "the declared entities of the other manager not kept",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.fDeclaredEntities = xMLEntityManager !== null ? xMLEntityManager.getDeclaredEntities() : null;",
+   "to": "    this.fDeclaredEntities = null;"
+  },
+  {
+   "name": "a duplicate internal entity replaces the first",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "  addInternalEntity(string: string | null, string2: string | null): void {\n    if (!this.fEntities!.containsKey(string)) {",
+   "to": "  addInternalEntity(string: string | null, string2: string | null): void {\n    if (true) {"
+  },
+  {
+   "name": "a duplicate internal entity not reported",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      this.fEntities!.put(string, internalEntity);\n    } else if (this.fWarnDuplicateEntityDef) {",
+   "to": "      this.fEntities!.put(string, internalEntity);\n    } else if (false) {"
+  },
+  {
+   "name": "the current entity's id taken with entities on the stack",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (n === 0 && this.fCurrentEntity !== null",
+   "to": "        if (this.fCurrentEntity !== null"
+  },
+  {
+   "name": "the stack searched to the bottom, past the first id",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            string4 = scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getExpandedSystemId();\n            break;",
+   "to": "            string4 = scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getExpandedSystemId();"
+  },
+  {
+   "name": "an external entity's expanded id from its public id",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, XMLEntityManager.expandSystemId$SS(string3, string4))",
+   "to": "XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, XMLEntityManager.expandSystemId$SS(string2, string4))"
+  },
+  {
+   "name": "isExternalEntity answers isUnparsed",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      return false;\n    }\n    return entity.isExternal();",
+   "to": "      return false;\n    }\n    return entity.isUnparsed();"
+  },
+  {
+   "name": "an unparsed entity's notation dropped",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, null), string5);",
+   "to": "XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, null), null);"
+  },
+  {
+   "name": "resolveEntity works out the expanded id only when one is given",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    bl = string4 === null;",
+   "to": "    bl = string4 !== null;"
+  },
+  {
+   "name": "resolveEntity fills its own identifier for the Impl class too",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        xMLResourceIdentifierImpl = xMLResourceIdentifier;\n",
+   "to": "        xMLResourceIdentifierImpl = this.fResourceIdentifier$$XMLEntityManager;\n"
+  },
+  {
+   "name": "the resolver's answer ignored",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      xMLInputSource = this.fEntityResolver$$XMLEntityManager.resolveEntity(xMLResourceIdentifierImpl);",
+   "to": "      this.fEntityResolver$$XMLEntityManager.resolveEntity(xMLResourceIdentifierImpl);"
+  },
+  {
+   "name": "an undeclared entity not ended for the handler",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string2);\n        this.fEntityHandler.endEntity(string);",
+   "to": "        this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string2);"
+  },
+  {
+   "name": "external general entities skipped when switched on",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "(bl3 && !this.fExternalGeneralEntities)",
+   "to": "(bl3 && this.fExternalGeneralEntities)"
+  },
+  {
+   "name": "a cached DTD not looked at",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "(this.fValidationManager$$XMLEntityManager === null || !this.fValidationManager$$XMLEntityManager.isCachedDTD())",
+   "to": "(this.fValidationManager$$XMLEntityManager === null || true)"
+  },
+  {
+   "name": "a parameter entity known by '&'",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      n = deref(string).startsWith(\"%\") ? 1 : 0;",
+   "to": "      n = deref(string).startsWith(\"&\") ? 1 : 0;"
+  },
+  {
+   "name": "the recursion chain skips the entity above the match",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        let n3 = n + 1;",
+   "to": "        let n3 = n + 2;"
+  },
+  {
+   "name": "a recursive reference reported as an error, not fatal",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "\"RecursiveReference\", [string, string7], 2);",
+   "to": "\"RecursiveReference\", [string, string7], 1);"
+  },
+  {
+   "name": "a recursive reference not passed to the handler",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string8);\n          this.fEntityHandler.endEntity(string);",
+   "to": "          this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string8);"
+  },
+  {
+   "name": "the probe's bytes not given back",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          rewindable.reset();\n",
+   "to": ""
+  },
+  {
+   "name": "a UTF-8 byte order mark kept",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "              rewindable.skip(3n);\n",
+   "to": ""
+  },
+  {
+   "name": "the document entity named [dtd]",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.startEntity$SOZZ(XMLEntityManager.XMLEntity, xMLInputSource, false, true);",
+   "to": "    this.startEntity$SOZZ(XMLEntityManager.DTDEntity, xMLInputSource, false, true);"
+  },
+  {
+   "name": "an entity's stream not kept on it",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, string6), inputStream, reader, string5, bl, false, bl2);",
+   "to": "XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, string6), null, reader, string5, bl, false, bl2);"
+  },
+  {
+   "name": "UTF-16LE's byte order big-endian",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (n2 === 255 && n3 === 254) {\n      return [\"UTF-16LE\", false];",
+   "to": "    if (n2 === 255 && n3 === 254) {\n      return [\"UTF-16LE\", true];"
+  },
+  {
+   "name": "EBCDIC not recognised",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      return [\"CP037\", null];",
+   "to": "      return [\"UTF-8\", null];"
+  },
+  {
+   "name": "two bytes read as three",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (n < 3) {\n      return [\"UTF-8\", null];",
+   "to": "    if (n < 2) {\n      return [\"UTF-8\", null];"
+  },
+  {
+   "name": "UCS-4 big-endian read as little-endian",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          return UCSReader.new$OH(inputStream, 8);",
+   "to": "          return UCSReader.new$OH(inputStream, 4);"
+  },
+  {
+   "name": "the encoding name not upper-cased",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    const string3 = javaToUpperCaseLocale(string, JavaLocale.ENGLISH);",
+   "to": "    const string3 = string;"
+  },
+  {
+   "name": "allow-java-encodings ignored for an unmapped name",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (this.fAllowJavaEncodings) {\n        string2 = string;",
+   "to": "      if (false) {\n        string2 = string;"
+  },
+  {
+   "name": "an invalid IANA name not reported",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (!bl4 || (this.fAllowJavaEncodings && !bl5)) {",
+   "to": "    if (this.fAllowJavaEncodings && !bl5) {"
+  },
+  {
+   "name": "closeReaders stops at a failing close",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        caught($e, \"IOException\");",
+   "to": "        throw $e;"
+  },
+  {
+   "name": "closeReaders keeps its readers",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.fOwnReaders!.removeAllElements();\n  }",
+   "to": "  }"
+  },
+  {
+   "name": "external general entities off when the feature is not recognised",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      caught($e, \"XMLConfigurationException\");\n      this.fExternalGeneralEntities = true;",
+   "to": "      caught($e, \"XMLConfigurationException\");\n      this.fExternalGeneralEntities = false;"
+  },
+  {
+   "name": "reset keeps the current entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.fEntityStack$$XMLEntityManager!.removeAllElements();\n    this.fCurrentEntity = null;",
+   "to": "    this.fEntityStack$$XMLEntityManager!.removeAllElements();"
+  },
+  {
+   "name": "reset does not copy the declared entities",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        this.fEntities!.put(k, v);",
+   "to": "        void v;"
+  },
+  {
+   "name": "allow-java-encodings never set",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      this.fAllowJavaEncodings = bl;\n    }\n  }",
+   "to": "    }\n  }"
+  },
+  {
+   "name": "an input buffer size of 0 taken",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "!== null && n > 0) {",
+   "to": "!== null && n >= 0) {"
+  },
+  {
+   "name": "expandSystemId as CFR prints it: the 'x:' base's URI replaced",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            uRI = URI.new$SSSSS(\"file\", \"\", XMLEntityManager.fixURI(string2), null, null);\n          } else {",
+   "to": "            uRI = URI.new$SSSSS(\"file\", \"\", XMLEntityManager.fixURI(string2), null, null);\n          }\n          {"
+  },
+  {
+   "name": "user.dir given a second slash",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (!string3.endsWith(\"/\")) {\n          string3 = string3 + \"/\";",
+   "to": "        if (true) {\n          string3 = string3 + \"/\";"
+  },
+  {
+   "name": "a drive letter not given a leading slash",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          string = \"/\" + string;",
+   "to": "          string = string;"
+  },
+  {
+   "name": "a UNC path not made a file URI",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        string = \"file:\" + string;",
+   "to": "        string = string;"
+  },
+  {
+   "name": "endEntity does not go back to the entity below",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.fCurrentEntity = this.fEntityStack$$XMLEntityManager!.size() > 0 ?",
+   "to": "    this.fCurrentEntity = false ?"
+  },
+  {
+   "name": "the stream's buffer grown without its bytes",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      arraycopyBytes(this.fData, 0, byArray, 0, this.fOffset);",
+   "to": "      arraycopyBytes(this.fData, 0, byArray, 0, 0);"
+  },
+  {
+   "name": "chunks never read straight from the stream",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (deref(deref(this.this$0).fCurrentEntity).mayReadChunks) {",
+   "to": "      if (deref(deref(this.this$0).fCurrentEntity).mayReadChunks && false) {"
+  },
+  {
+   "name": "a read of nothing gives -1",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (n2 <= 0) {\n        return 0;",
+   "to": "      if (n2 <= 0) {\n        return -1;"
+  },
+  {
+   "name": "a skip past the held bytes forgets them in its count",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "javaInputStreamSkip(deref(this.fInputStream), (l -= BigInt(n))) + BigInt(n));",
+   "to": "javaInputStreamSkip(deref(this.fInputStream), (l -= BigInt(n))));"
+  },
+  {
+   "name": "available gives 0 at the end",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (this.fOffset === this.fEndOffset) {\n        return -1;\n      }\n      return deref(deref(this.this$0)",
+   "to": "      if (this.fOffset === this.fEndOffset) {\n        return 0;\n      }\n      return deref(deref(this.this$0)"
+  },
+  {
+   "name": "available asks the stream without chunks",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": ".mayReadChunks ? javaInputStreamAvailable(deref(this.fInputStream)) : 0;",
+   "to": ".mayReadChunks || true ? javaInputStreamAvailable(deref(this.fInputStream)) : 0;"
+  },
+  {
+   "name": "close keeps the stream",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      this.fInputStream.close();\n      this.fInputStream = null;",
+   "to": "      this.fInputStream.close();"
+  },
+  {
+   "name": "an entity's chars always 1024",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.ch = newChars(bl3 ? deref(this$0).fBufferSize : 1024);",
+   "to": "    this.ch = newChars(1024);"
+  },
+  {
+   "name": "literal taken from mayReadChunks",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    this.literal = bl;",
+   "to": "    this.literal = bl2;"
+  },
+  {
+   "name": "an external entity never unparsed",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    return this.notation !== null;",
+   "to": "    return false;"
+  },
+  {
+   "name": "an internal entity's text kept by clear",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    super.clear();\n    this.text = null;",
+   "to": "    super.clear();"
+  },
+  {
+   "name": "a char[] printed with another hash",
+   "file": "src/java/runtime.ts",
+   "from": "  return descriptor + \"@\" + (JAVA_IDENTITY_HASH >>> 0).toString(16);",
+   "to": "  return descriptor + \"@0\";"
+  },
+  {
+   "name": "InputStream.skip reads all it is asked in one buffer",
+   "file": "src/java/io.ts",
+   "from": "  const size = n < MAX_SKIP_BUFFER_SIZE ? n : MAX_SKIP_BUFFER_SIZE;",
+   "to": "  const size = n;"
+  },
+  {
+   "name": "arraycopyBytes lets a source range past its end through",
+   "file": "src/java/io.ts",
+   "from": "srcPos + length > src.length || dstPos + length > dst.length) {\n    throwJava(\"ArrayIndexOutOfBoundsException\");\n  }\n  // TypedArray.set",
+   "to": "dstPos + length > dst.length) {\n    throwJava(\"ArrayIndexOutOfBoundsException\");\n  }\n  // TypedArray.set"
+  },
+  {
+   "name": "the replay takes {intern} for any parameter",
+   "file": "test/lib/call-replay.ts",
+   "from": "    if (d !== \"Ljava/lang/String;\") throw new Error(`replay: {intern} argument for parameter type ${d}`);\n",
+   "to": ""
+  },
+  {
+   "name": "the replay takes any number for an Object",
+   "file": "test/lib/call-replay.ts",
+   "from": "  if ((d === \"Ljava/lang/Number;\" || d === \"Ljava/lang/Object;\") && typeof a === \"number\"",
+   "to": "  if (d === \"Ljava/lang/Number;\" && typeof a === \"number\""
+  },
+  {
+   "name": "the replay takes bytes outside a byte's range",
+   "file": "test/lib/call-replay.ts",
+   "from": "b >= -128 && b <= 127)) throw new Error(\"replay: byte[] argument must be bytes, -128 to 127\");",
+   "to": "true)) throw new Error(\"replay: byte[] argument must be bytes, -128 to 127\");"
+  },
+  {
+   "name": "the replay records a Hashtable by its entries' text",
+   "file": "test/lib/call-replay.ts",
+   "from": "  if (v instanceof JavaHashtable) return { hashtable: v.size() };\n",
+   "to": ""
+  },
+  {
+   "name": "a scenario cannot read a Hashtable's values",
+   "file": "src/java/Hashtable.ts",
+   "from": "\"get(Ljava/lang/Object;)Ljava/lang/Object;\": \"get\", ",
+   "to": ""
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "a skip of exactly the held bytes goes to the stream (RewindableInputStream.skip, l <= n made l < n)",
+   "reason": "With l equal to the held count n, the other arm sets fOffset to the same fLength and returns n plus the stream's skip(0); skip(0) is 0 with no read in every Java InputStream (the base class loop does not run for n <= 0, and BufferedInputStream, FileInputStream and ByteArrayInputStream return 0 at once), so the result, the offsets and the stream are the same."
+  }
+ ]
+}

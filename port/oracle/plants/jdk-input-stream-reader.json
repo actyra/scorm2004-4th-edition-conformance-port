@@ -47,7 +47,7 @@
   { "name": "the decoder not reset after the end", "file": "src/java/InputStreamReader.ts", "from": "    if (eof) this.decoder.reset();\n", "to": "" },
   { "name": "the end as 0", "file": "src/java/InputStreamReader.ts", "from": "    return cb.position === 0 ? -1 : cb.position;", "to": "    return cb.position;" },
   { "name": "the end not looked for after a fill fails", "file": "src/java/InputStreamReader.ts", "from": "      if (cb.position === 0 && !this.bb.hasRemaining()) break;", "to": "      if (cb.position === 0) break;" },
-  { "name": "available() of 0 says more", "file": "src/java/InputStreamReader.ts", "from": "      return this.in.available() > 0;", "to": "      return this.in.available() >= 0;" },
+  { "name": "available() of 0 says more", "file": "src/java/InputStreamReader.ts", "from": "      return javaInputStreamAvailable(this.in) > 0;", "to": "      return javaInputStreamAvailable(this.in) >= 0;" },
   { "name": "an IOException from available() says more", "file": "src/java/InputStreamReader.ts", "from": "      if (isJava(e, \"IOException\")) return false;", "to": "      if (isJava(e, \"IOException\")) return true;" },
   { "name": "any exception from available() says no", "file": "src/java/InputStreamReader.ts", "from": "      if (isJava(e, \"IOException\")) return false;\n      throw e;", "to": "      return false;" },
   { "name": "bytes still in the buffer not counted as ready", "file": "src/java/InputStreamReader.ts", "from": "    return this.bb.hasRemaining() || this.inReady();", "to": "    return this.inReady();" },

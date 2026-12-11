@@ -476,7 +476,18 @@ schema validation, comes last.
        seven of its nine reads; an entity handler and an entity resolver double print what they are given; the
        stream double's close can throw, for closeReaders' catch; a scenario sets user.dir with "userDir" on both
        sides, and the oracle refuses to record a scenario whose records mention its own working folder;
-     - the entity manager with RewindableInputStream and its scanner's constructors, then the scanner;
+     - #114: XMLEntityManager whole, with its nested Entity, ExternalEntity, InternalEntity, ScannedEntity and
+       RewindableInputStream, the constructors of XMLEntityScanner and EntityScanner (the manager calls no other
+       scanner member), and Java 8's InputStream.skip for a stream that does not override it. 15 scenarios
+       (1375 steps) recorded on Java 8 reach every branch but four dead in the original: startEntity's
+       `n == 4` else (the probe loop always reaches 4), expandSystemId's null test of a constructed URI, and
+       its two SecurityException catches. The replay caught one decompiler error: CFR prints expandSystemId
+       without the else after the test of a base id holding ':', so that both URIs are built; Vineflower, the
+       bytecode and the recorded results have the else, and the translation follows them. The manager's
+       known bugs are kept (the null entity's name read once it is found, endEntity with nothing current,
+       new URL(null) for a source with no stream and no id). The slice gains RewindableInputStream.available,
+       which InputStreamReader.ready calls back (4454 Xerces members);
+     - the entity scanner's other members;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.
