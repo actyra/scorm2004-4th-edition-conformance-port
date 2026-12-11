@@ -95,9 +95,15 @@ for (const p of plants) {
     const want = out.match(/want (.*)/)?.[1] ?? "";
     const got = out.match(/got {2}(.*)/)?.[1] ?? "";
     if (want === "" && got === "") {
-      // Not a replay diff (e.g. test/handlers.test.ts): the first line naming a unit, or the first error line.
-      const why = out.match(/^\s*(java:\S.*)$/m)?.[1] ?? out.match(/^\s*error: (.*)$/m)?.[1] ?? "";
-      console.log(`        ${why.slice(0, 200)}`);
+      // Not a replay diff (e.g. test/handlers.test.ts): the first line naming a unit, or the first error: its
+      // line, or for a YAML block ("error: |-") the first failed test's name and the block's first lines that say
+      // something.
+      const block = out.match(/^( *)error: \|-?\n((?:\1 +.*\n| *\n)*)/m)?.[2].split("\n").map((l) => l.trim());
+      const said = block?.filter((l) => l !== "" && !/^(\+ actual|Expected values|\.\.\.)/.test(l));
+      const differ = said?.filter((l) => /^[+-] /.test(l)) ?? [];
+      const failedTest = out.match(/^ *not ok \d+ - (.*)$/m)?.[1] ?? "";
+      const why = out.match(/^\s*(java:\S.*)$/m)?.[1] ?? (said === undefined ? out.match(/^\s*error: (.*)$/m)?.[1] ?? "" : `${failedTest.slice(0, 80)}: ${(differ.length > 0 ? differ : said).slice(0, 3).join(" | ")}`);
+      console.log(`        ${why.slice(0, 260)}`);
     } else {
       console.log(`        ${at.slice(0, 140)}\n        want ${want.slice(0, 120)}\n        got  ${got.slice(0, 120)}`);
     }
