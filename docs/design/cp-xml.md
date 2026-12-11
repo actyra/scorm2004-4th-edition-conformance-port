@@ -420,10 +420,23 @@ schema validation, comes last.
      double, which print to System.err. The messages it formats were to be compared here with the ones the
      parse golden records, but the keys and arguments come from the scanners, so that comparison is part (d)'s,
      whose errors must be the parse golden's. This is the last of the leaves;
-   - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
-     but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
-     RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which
-     also finishes XMLEntityManager;
+   - (c) the entity manager's members the SAX parse runs. Until #108 this said the byte readers come with step 7,
+     since none of them runs here (section 5). But a translated method is translated whole, and 100% of its
+     branches are covered: a branch no corpus input takes, which calls a method the parse does not run, needs
+     that method too. `scripts/xerces-open-calls.ts` lists them from the bytecode: for the entity manager 63
+     methods (2,464 instructions), 35 of them Xerces's URI, the others the byte stream and external entity
+     branches: createReader, with UTF8Reader, ASCIIReader, UCSReader, RewindableInputStream, EncodingMap and
+     the two encoding-name tests of XMLChar. (A reader's own read() methods are called through java.io.Reader,
+     so the script does not list them, and they are needed too.) Schema loading runs most of these in step 7
+     (#87's record of the whole CP test), so this is work brought forward, not added; the alternative was a
+     stub the coverage gate skips. For the whole parse, part (d)'s members included, the list is 338 methods,
+     9,747 instructions. In order:
+     - #108: URI with its MalformedURIException, XMLResourceIdentifierImpl and XMLEntityDecl, each whole. URI's
+       scenarios make it from texts, components and a base, judge every ASCII character in each place one is
+       judged, and keep what is particular to this version: a port too large for an int is no port, and an
+       address is judged on its untrimmed text. This is not java.net.URI (`src/java/net/URI.ts`);
+     - the readers, with XMLInputSource;
+     - the entity manager with its scanner's constructors, then the scanner;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.

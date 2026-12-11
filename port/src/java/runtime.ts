@@ -75,6 +75,7 @@ const HIERARCHY: Record<string, string> = {
   IllegalFieldValueException: "IllegalArgumentException",
   XNIException: "RuntimeException",
   XMLParseException: "XNIException",
+  URI$MalformedURIException: "IOException",
   // org.xml.sax (src/java/sax.ts).
   SAXException: "Exception",
   SAXParseException: "SAXException",
@@ -106,6 +107,7 @@ const PACKAGE: Record<string, string> = {
   IllegalFieldValueException: "org.joda.time",
   XNIException: "org.apache.xerces.xni",
   XMLParseException: "org.apache.xerces.xni.parser",
+  URI$MalformedURIException: "org.apache.xerces.util",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",
 };
