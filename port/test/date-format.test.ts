@@ -34,7 +34,9 @@ test("src/java/ZoneOffsets.ts is what scripts/gen-zone-offsets.ts renders from t
 });
 
 test("each zone's segments start at the range's start, increase, and each changes the offset", () => {
-  assert.ok(ZONE_OFFSETS.size >= 5);
+  // Every zone Java 8 knows: the ids another oracle recorded (oracle/jdk-zones.json).
+  const ids = (JSON.parse(readFileSync(new URL("../oracle/jdk-zones.json", import.meta.url), "utf8")) as { zones: [string, string][] }).zones.map((z) => z[0]);
+  assert.deepEqual([...ZONE_OFFSETS.keys()].sort(), ids.sort());
   for (const [id, segs] of ZONE_OFFSETS) {
     assert.equal(segs[0][0], ZONE_RANGE_START, id);
     for (let i = 1; i < segs.length; i++) {
@@ -52,8 +54,8 @@ test("SimpleDateFormat refuses pattern letters, quotes and month names it does n
   }
 });
 
-test("TimeZone.getOffset refuses zones without carried offsets and instants outside 1970 to 2100", () => {
-  assert.throws(() => inZone("Europe/Paris", () => JavaSimpleDateFormat.new$S(ADL).format(JavaDate.new$J(0n))), /not supported by the port for Europe\/Paris/);
+test("TimeZone.getOffset refuses zones Java 8 does not know and instants outside 1970 to 2100", () => {
+  assert.throws(() => inZone("Not/AZone", () => JavaSimpleDateFormat.new$S(ADL).format(JavaDate.new$J(0n))), /not supported by the port for Not\/AZone/);
   assert.throws(() => inZone("America/New_York", () => JavaSimpleDateFormat.new$S(ADL).format(JavaDate.new$J(-1n))), /from 1970 to 2100 only/);
   assert.throws(() => inZone("America/New_York", () => JavaSimpleDateFormat.new$S(ADL).format(JavaDate.new$J(BigInt(ZONE_RANGE_END)))), /from 1970 to 2100 only/);
   assert.equal(inZone("America/New_York", () => JavaSimpleDateFormat.new$S(ADL).format(JavaDate.new$J(BigInt(ZONE_RANGE_END - 1)))), "2099-12-31_18.59.59999"); // Java 8: jdk-golden case 42851

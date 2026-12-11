@@ -11,7 +11,7 @@ import { reinitializeClasses } from "../src/java/classes.ts";
 import { AppletList } from "../src/org/adl/testsuite/util/AppletList.ts";
 import { TestSubjectData } from "../src/org/adl/testsuite/util/TestSubjectData.ts";
 import { MessageBox } from "../src/org/adl/util/MessageBox.ts";
-import { createJvm, diskPathOf, diskSitePath, DOWNLOADS, PICKED, SUITE_HOME, type JvmHost } from "../web/host/jvm.ts";
+import { createJvm, diskPathOf, diskSitePath, DOWNLOADS, javaZone, PICKED, SUITE_HOME, type JvmHost } from "../web/host/jvm.ts";
 
 const DRIVER = "org.adl.testsuite.rte.sco.SCORTEDriver";
 const LOG = "org.adl.logging.LogManagerInterfaceApplet";
@@ -210,4 +210,14 @@ test("a picked file goes on the disk with its folders, and the worker's site pat
   assert.equal(jvm.serveDisk("disk/C/a/../b"), null);
   assert.throws(() => jvm.placeFile("sco.htm", bytes), /not a file path in a folder: sco\.htm/);
   assert.throws(() => jvm.placeFile("C:\\sco.htm", bytes), /not a file path in a folder/);
+});
+
+test("the host's zone is Java's own when Java knows it, and otherwise a custom zone at the clock's offset", () => {
+  for (const id of ["Asia/Singapore", "America/New_York", "UTC", ...Intl.supportedValuesOf("timeZone")]) assert.equal(javaZone(id, 300), id);
+  assert.equal(javaZone("Etc/Unknown", 0), "GMT");
+  assert.equal(javaZone(undefined, 0), "GMT");
+  assert.equal(javaZone("Not/AZone", 300), "GMT-05:00");
+  assert.equal(javaZone("Not/AZone", -345), "GMT+05:45");
+  assert.equal(javaZone("Not/AZone", -765), "GMT+12:45");
+  assert.equal(javaZone("Not/AZone", 30), "GMT-00:30");
 });

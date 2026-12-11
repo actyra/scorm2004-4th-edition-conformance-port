@@ -27,6 +27,7 @@ import { setHostMessageDialog, setHostSaveDialog, type SaveDialogAnswer } from "
 import { setHostExit, setSystemProperty } from "../../src/java/system.ts";
 import { setHostSchedule, setHostSleep } from "../../src/java/threads.ts";
 import { setHostZone } from "../../src/java/TimeZone.ts";
+import { ZONE_OFFSETS } from "../../src/java/ZoneOffsets.ts";
 import { AppletList } from "../../src/org/adl/testsuite/util/AppletList.ts";
 import "../../src/org/adl/logging/LogManagerInterfaceApplet.ts";
 import "../../src/org/adl/testsuite/rte/sco/SCORTEDriver.ts";
@@ -36,6 +37,18 @@ import { DISK_CHANNEL, diskKey, indexedDbStore, SCO_FOLDERS, type DiskChange, ty
 
 export { DISK_CHANNEL, SCO_FOLDERS };
 import { fromJs, invokeJava } from "./liveconnect.ts";
+
+/**
+ * The zone Java takes from a host in this one, whose clock is so many minutes behind UTC now: the zone itself
+ * when Java knows it, and otherwise, as TimeZone.setDefaultZone does with getSystemGMTOffsetID, a custom zone
+ * at that offset.
+ */
+export function javaZone(id: string | undefined, behind: number): string {
+  if (id !== undefined && ZONE_OFFSETS.has(id)) return id;
+  if (behind === 0) return "GMT";
+  const m = Math.abs(behind);
+  return `GMT${behind > 0 ? "-" : "+"}${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
 
 /** Where the installer put the suite, under the readme's recommended root (page-host.md D8). */
 export const SUITE_HOME = "C:\\ADL\\SCORM_2004_4th_Ed_TS_V1.0_ST";
@@ -493,7 +506,7 @@ export function createJvm(host: Partial<JvmHost> = {}): Jvm {
     throw new Error(`System.exit(${status}): the JVM has ended`);
   });
   setHostClock(() => BigInt(Date.now()));
-  setHostZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  setHostZone(javaZone(Intl.DateTimeFormat().resolvedOptions().timeZone, new Date().getTimezoneOffset()));
   setHostSchedule((task) => void setTimeout(task, 0));
   setHostSleep((millis, wake) => void setTimeout(wake, Number(millis)));
 

@@ -1,0 +1,35 @@
+{
+  "plants": [
+    {
+      "name": "a zone Java knows is given as its offset",
+      "file": "web/host/jvm.ts",
+      "from": "  if (id !== undefined && ZONE_OFFSETS.has(id)) return id;\n",
+      "to": ""
+    },
+    {
+      "name": "a zone Java does not know is given as it is",
+      "file": "web/host/jvm.ts",
+      "from": "  if (id !== undefined && ZONE_OFFSETS.has(id)) return id;",
+      "to": "  if (id !== undefined) return id;"
+    },
+    {
+      "name": "no offset is a custom zone too",
+      "file": "web/host/jvm.ts",
+      "from": "  if (behind === 0) return \"GMT\";\n",
+      "to": ""
+    },
+    {
+      "name": "the sign is the other way",
+      "file": "web/host/jvm.ts",
+      "from": "behind > 0 ? \"-\" : \"+\"",
+      "to": "behind > 0 ? \"+\" : \"-\""
+    },
+    {
+      "name": "one-digit hours",
+      "file": "web/host/jvm.ts",
+      "from": "String(Math.floor(m / 60)).padStart(2, \"0\")",
+      "to": "String(Math.floor(m / 60))"
+    }
+  ],
+  "equivalent": []
+}

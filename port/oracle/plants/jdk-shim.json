@@ -2289,26 +2289,26 @@
     {
       "name": "shim Calendar: the zone's offsets never checked",
       "file": "src/java/calendar.ts",
-      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM) this.zone.getOffset(this.time);",
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM && this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);",
       "to": ""
     },
     {
       "name": "shim Calendar: the zone's offsets checked at every instant",
       "file": "src/java/calendar.ts",
-      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM) this.zone.getOffset(this.time);",
-      "to": "    this.zone.getOffset(this.time);"
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM && this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);",
+      "to": "    if (this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);"
     },
     {
-      "name": "shim Calendar: the cutoff a minute late",
+      "name": "shim Calendar: the cutoff one millisecond early",
       "file": "src/java/calendar.ts",
-      "from": "const WHOLE_MINUTE_OFFSETS_FROM = 63593070000n;",
-      "to": "const WHOLE_MINUTE_OFFSETS_FROM = 63593130000n;"
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM && this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);",
+      "to": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM - 1n && this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);"
     },
     {
-      "name": "shim Calendar: the cutoff one millisecond late",
+      "name": "shim Calendar: a part-minute offset taken as whole",
       "file": "src/java/calendar.ts",
-      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM)",
-      "to": "    if (this.time <= WHOLE_MINUTE_OFFSETS_FROM)"
+      "from": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM && this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);",
+      "to": "    if (this.time < WHOLE_MINUTE_OFFSETS_FROM && this.zone.getOffset(this.time) % 1000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);"
     },
     {
       "name": "shim Calendar: the second of the millisecond count",

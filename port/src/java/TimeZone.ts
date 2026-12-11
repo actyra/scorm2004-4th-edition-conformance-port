@@ -95,8 +95,8 @@ export class JavaTimeZone {
   /**
    * getOffset(long): the zone's offset from UTC at that instant, in milliseconds, daylight saving included.
    * A custom zone's is fixed by its id. Any other zone's comes from src/java/ZoneOffsets.ts, generated from
-   * Java 8's own TimeZone for the zones the port formats dates in, from 1970 to 2100; another zone, or an
-   * instant outside that range, is refused.
+   * Java 8's own TimeZone for every zone it knows, from 1970 to 2100; an id it does not know, or an instant
+   * outside that range, is refused.
    */
   getOffset(date: bigint): number {
     if (CUSTOM_ID.test(this.id)) {
@@ -104,7 +104,7 @@ export class JavaTimeZone {
       return sign * (Number(this.id.substring(4, 6)) * 60 + Number(this.id.substring(7, 9))) * 60000;
     }
     const segs = ZONE_OFFSETS.get(this.id);
-    if (segs === undefined) throw new Error(`TimeZone.getOffset is not supported by the port for ${this.id}: its offsets are not carried (src/java/ZoneOffsets.ts)`);
+    if (segs === undefined) throw new Error(`TimeZone.getOffset is not supported by the port for ${this.id}: it is not a zone Java 8 knows (src/java/ZoneOffsets.ts)`);
     if (date < BigInt(ZONE_RANGE_START) || date >= BigInt(ZONE_RANGE_END)) {
       throw new Error(`TimeZone.getOffset is not supported by the port for ${date}: offsets are carried from 1970 to 2100 only`);
     }
