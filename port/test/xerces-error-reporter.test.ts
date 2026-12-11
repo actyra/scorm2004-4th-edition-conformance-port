@@ -50,14 +50,15 @@ test("the golden holds the cases the scenarios were written for", () => {
   assert.deepEqual([reset.results[at].thr, reset.results[at + 1].ret, reset.results[at - 2].ret], [undefined, false, true]);
 });
 
-test("org.apache.xerces.impl.XMLErrorReporter: the tagged members are those the SAX parse runs, and the fields they read", () => {
+test("org.apache.xerces.impl.XMLErrorReporter: the tagged members are those the SAX parse runs, the fields they read, and getLocale", () => {
   const cls = "org.apache.xerces.impl.XMLErrorReporter";
   const executed = (JSON.parse(readFileSync(new URL("../oracle/sax-touched.json", import.meta.url), "utf8")) as { executed: Record<string, string[]> }).executed;
   const slice = (JSON.parse(readFileSync(new URL("../ledger/xerces-slice.json", import.meta.url), "utf8")) as { classes: Record<string, { members: string[] }> }).classes;
   const text = readFileSync(new URL("../src/org/apache/xerces/impl/XMLErrorReporter.ts", import.meta.url), "utf8");
   const tagged = [...text.matchAll(/^\s*\/\/ @port java:org\.apache\.xerces\.impl\.XMLErrorReporter(#\S+)?$/gm)].map((m) => m[1] ?? "(unit)");
   const fields = slice[cls].members.filter((m) => !m.includes("("));
-  assert.deepEqual(tagged.sort(), [...executed[cls], ...fields].map((m) => "#" + m).sort());
+  // getLocale(): the parse does not run it, but XMLEntityManager.createReader calls it (#113).
+  assert.deepEqual(tagged.sort(), [...executed[cls], ...fields, "getLocale()Ljava/util/Locale;"].map((m) => "#" + m).sort());
 });
 
 for (const [cls, file] of [

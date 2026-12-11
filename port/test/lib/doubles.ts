@@ -14,6 +14,11 @@ import { System } from "../../src/java/system.ts";
 import type { JavaAvailableInputStream } from "../../src/java/InputStreamReader.ts";
 import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
 import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
+import { XMLConfigurationException } from "../../src/org/apache/xerces/xni/parser/XMLConfigurationException.ts";
+import type { XMLEntityResolver } from "../../src/org/apache/xerces/xni/parser/XMLEntityResolver.ts";
+import type { XMLInputSource } from "../../src/org/apache/xerces/xni/parser/XMLInputSource.ts";
+import type { XMLResourceIdentifier } from "../../src/org/apache/xerces/xni/XMLResourceIdentifier.ts";
+import type { XMLEntityHandler } from "../../src/org/apache/xerces/impl/XMLEntityHandler.ts";
 import type { XMLErrorHandler } from "../../src/org/apache/xerces/xni/parser/XMLErrorHandler.ts";
 import type { XMLParseException } from "../../src/org/apache/xerces/xni/parser/XMLParseException.ts";
 import type { LmsLoggerInterface } from "../../src/org/adl/logging/LmsLoggerInterface.ts";
@@ -171,21 +176,36 @@ class XMLErrorHandlerDouble implements XMLErrorHandler {
   }
 }
 
-/** xmlComponentManager: an XMLComponentManager with the step's answers, as the oracle's (call-oracle.js componentManagerDouble). */
+/**
+ * xmlComponentManager: an XMLComponentManager with the step's answers, as the oracle's (call-oracle.js
+ * componentManagerDouble): a name features or properties lists gets its own answer, "xce" throwing
+ * XMLConfigurationException(NOT_RECOGNIZED, name); any other name gets feature or property, and one left out
+ * throws an XNIException.
+ */
 class XMLComponentManagerDouble implements XMLComponentManager {
   private readonly feature: boolean | undefined;
   private readonly property: (() => unknown) | undefined;
-  constructor(feature: boolean | undefined, property: (() => unknown) | undefined) {
+  private readonly features: ReadonlyMap<string, boolean | "xce">;
+  private readonly properties: ReadonlyMap<string, (() => unknown) | "xce">;
+  constructor(feature: boolean | undefined, property: (() => unknown) | undefined, features: ReadonlyMap<string, boolean | "xce">, properties: ReadonlyMap<string, (() => unknown) | "xce">) {
     this.feature = feature;
     this.property = property;
+    this.features = features;
+    this.properties = properties;
   }
   getFeature(name: string | null): boolean {
     System.err.println("getFeature " + name);
+    const own = name === null ? undefined : this.features.get(name);
+    if (own === "xce") throw XMLConfigurationException.new$HS(0, name);
+    if (own !== undefined) return own;
     if (this.feature === undefined) throw XNIException.new$S("unknown " + name);
     return this.feature;
   }
   getProperty(name: string | null): unknown {
     System.err.println("getProperty " + name);
+    const own = name === null ? undefined : this.properties.get(name);
+    if (own === "xce") throw XMLConfigurationException.new$HS(0, name);
+    if (own !== undefined) return own();
     if (this.property === undefined) throw XNIException.new$S("unknown " + name);
     return this.property();
   }
@@ -292,7 +312,8 @@ export function jsObjectLog(d: unknown, ref: string): string {
 /**
  * inputStream: a java.io.InputStream over the step's bytes, as the oracle's (call-oracle.js inputStreamDouble):
  * read() gives the next byte or -1; read(byte[], int, int) gives -1 once the bytes are all read, otherwise at
- * most the next number in reads, or len once reads is used up. Every call prints to System.err.
+ * most the next number in reads, or len once reads is used up. close() throws IOException "close" when the step
+ * gives closes "ioe". Every call prints to System.err.
  */
 class InputStreamDouble implements JavaAvailableInputStream {
   private pos = 0;
@@ -301,10 +322,12 @@ class InputStreamDouble implements JavaAvailableInputStream {
   private readonly data: Uint8Array;
   private readonly reads: readonly number[];
   private readonly avails: readonly (number | "ioe" | "rte")[];
-  constructor(data: Uint8Array, reads: readonly number[], avails: readonly (number | "ioe" | "rte")[]) {
+  private readonly closesIoe: boolean;
+  constructor(data: Uint8Array, reads: readonly number[], avails: readonly (number | "ioe" | "rte")[], closesIoe = false) {
     this.data = data;
     this.reads = reads;
     this.avails = avails;
+    this.closesIoe = closesIoe;
   }
   available(): number {
     System.err.println("available");
@@ -329,6 +352,47 @@ class InputStreamDouble implements JavaAvailableInputStream {
   }
   close(): void {
     System.err.println("close");
+    if (this.closesIoe) throwJava("IOException", "close");
+  }
+}
+
+/** A Xerces XMLResourceIdentifier's four ids, as the entity doubles print them (call-oracle.js resourceIds); null is refused. */
+function resourceIds(id: XMLResourceIdentifier | null): string {
+  if (id === null) throw new Error("replay: entity double: a null resource identifier");
+  return `${id.getPublicId()} ${id.getLiteralSystemId()} ${id.getBaseSystemId()} ${id.getExpandedSystemId()}`;
+}
+
+/** xmlEntityHandler: an XMLEntityHandler printing each call to System.err, as the oracle's (call-oracle.js DOUBLES). */
+class XMLEntityHandlerDouble implements XMLEntityHandler {
+  // A call step may call it as the oracle calls the adapter: the interface's name, and its methods by descriptor.
+  static readonly $javaName: string = "org.apache.xerces.impl.XMLEntityHandler";
+  static readonly $jdkMethods: Readonly<Record<string, string>> = {
+    "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V": "startEntity",
+    "endEntity(Ljava/lang/String;)V": "endEntity",
+  };
+  startEntity(name: string | null, id: XMLResourceIdentifier | null, encoding: string | null): void {
+    System.err.println(`startEntity ${name} ${resourceIds(id)} ${encoding}`);
+  }
+  endEntity(name: string | null): void {
+    System.err.println(`endEntity ${name}`);
+  }
+}
+
+/** xmlEntityResolver: prints its four ids, then answers the step's ref, read at the call, or null (call-oracle.js entityResolverDouble). */
+class XMLEntityResolverDouble implements XMLEntityResolver {
+  // A call step may call it as the oracle calls the adapter: the interface's name, and its method by descriptor.
+  static readonly $javaName: string = "org.apache.xerces.xni.parser.XMLEntityResolver";
+  static readonly $jdkMethods: Readonly<Record<string, string>> = {
+    "resolveEntity(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;": "resolveEntity",
+  };
+  readonly $xmlEntityResolver = true as const;
+  private readonly answer: () => unknown;
+  constructor(answer: () => unknown) {
+    this.answer = answer;
+  }
+  resolveEntity(id: XMLResourceIdentifier | null): XMLInputSource | null {
+    System.err.println(`resolveEntity ${resourceIds(id)}`);
+    return this.answer() as XMLInputSource | null;
   }
 }
 
@@ -341,32 +405,57 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+  // A {ref} naming a ref the scenario has made, as the oracle's isRef.
+  const refOf = (v: unknown): string | undefined => {
+    if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
+    const r = (v as { ref: unknown }).ref;
+    return typeof r === "string" && Object.hasOwn(refs, r) ? r : undefined;
+  };
+  const isMap = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
   if (name === "inputStream") {
-    const { bytes, reads = [], avails = [] } = step;
+    const { bytes, reads = [], avails = [], closes } = step;
     if (typeof bytes !== "string" || !/^([0-9a-f]{2})*$/.test(bytes)) throw new Error("replay: inputStream double: bytes must be lowercase hex, two digits a byte");
     if (!Array.isArray(reads) || !reads.every((n) => Number.isInteger(n) && n >= -1)) throw new Error("replay: inputStream double: reads must be a list of counts, or -1");
+    if (closes !== undefined && closes !== "ioe") throw new Error('replay: inputStream double: closes must be "ioe" when given');
     if (!Array.isArray(avails) || !avails.every((n) => n === "ioe" || n === "rte" || Number.isInteger(n))) throw new Error('replay: inputStream double: avails must be a list of ints, "ioe" or "rte"');
-    const d = new InputStreamDouble(Uint8Array.from(bytes.match(/../g) ?? [], (h) => parseInt(h, 16)), reads as number[], avails as (number | "ioe" | "rte")[]);
+    const d = new InputStreamDouble(Uint8Array.from(bytes.match(/../g) ?? [], (h) => parseInt(h, 16)), reads as number[], avails as (number | "ioe" | "rte")[], closes === "ioe");
     madeDoubles.set(d, name);
     return d;
   }
-  if (step.bytes !== undefined || step.reads !== undefined || step.avails !== undefined) throw new Error("replay: double step: bytes, reads and avails belong to the inputStream double only");
+  if (name === "xmlEntityResolver") {
+    const { resolves } = step;
+    const r = refOf(resolves);
+    if (resolves !== null && r === undefined) throw new Error("replay: xmlEntityResolver double: resolves must be a ref or null");
+    const er = new XMLEntityResolverDouble(() => (r === undefined ? null : refs[r]));
+    madeDoubles.set(er, name);
+    return er;
+  }
+  if (step.resolves !== undefined) throw new Error("replay: double step: resolves belongs to the xmlEntityResolver double only");
+  if (step.bytes !== undefined || step.reads !== undefined || step.avails !== undefined || step.closes !== undefined) throw new Error("replay: double step: bytes, reads, avails and closes belong to the inputStream double only");
   if (name === "jsobject") {
     const j = makeJSObject(step);
     madeDoubles.set(j, name);
     return j;
   }
   if (name === "xmlComponentManager") {
-    const { feature, property } = step;
+    const { feature, property, features = {}, properties = {} } = step;
     if (feature !== undefined && typeof feature !== "boolean") throw new Error("replay: xmlComponentManager double: feature must be a boolean");
-    const ref = property === undefined || property === null ? undefined : (property as { ref?: unknown }).ref;
-    if (property !== undefined && property !== null && !(typeof ref === "string" && Object.hasOwn(refs, ref))) throw new Error("replay: xmlComponentManager double: property must be a ref or null");
-    const m = new XMLComponentManagerDouble(feature, property === undefined ? undefined : () => (typeof ref === "string" ? refs[ref] : null));
+    const ref = refOf(property);
+    if (property !== undefined && property !== null && ref === undefined) throw new Error("replay: xmlComponentManager double: property must be a ref or null");
+    if (!isMap(features) || !Object.values(features).every((v) => typeof v === "boolean" || v === "xce")) throw new Error('replay: xmlComponentManager double: features must map names to a boolean or "xce"');
+    if (!isMap(properties) || !Object.values(properties).every((v) => v === null || v === "xce" || refOf(v) !== undefined)) throw new Error('replay: xmlComponentManager double: properties must map names to a ref, null or "xce"');
+    const fm = new Map(Object.entries(features as Record<string, boolean | "xce">));
+    const pm = new Map<string, (() => unknown) | "xce">(Object.entries(properties).map(([k, v]) => {
+      if (v === "xce") return [k, "xce"];
+      const pr = refOf(v);
+      return [k, () => (pr === undefined ? null : refs[pr])];
+    }));
+    const m = new XMLComponentManagerDouble(feature, property === undefined ? undefined : () => (ref === undefined ? null : refs[ref]), fm, pm);
     madeDoubles.set(m, name);
     return m;
   }
-  if (step.feature !== undefined || step.property !== undefined) throw new Error("replay: double step: feature and property belong to the xmlComponentManager double only");
+  if (step.feature !== undefined || step.property !== undefined || step.features !== undefined || step.properties !== undefined) throw new Error("replay: double step: feature, property, features and properties belong to the xmlComponentManager double only");
   if (step.answers !== undefined || step.otherwise !== undefined) throw new Error("replay: double step: answers and otherwise belong to the jsobject double only");
   if (name === "lmsLogger") {
     const l = new LmsLoggerDouble();
@@ -387,6 +476,11 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     const h = new XMLErrorHandlerDouble();
     madeDoubles.set(h, name);
     return h;
+  }
+  if (name === "xmlEntityHandler") {
+    const eh = new XMLEntityHandlerDouble();
+    madeDoubles.set(eh, name);
+    return eh;
   }
   if (name === "w3cNode") {
     const n = new W3CNodeDouble();

@@ -829,6 +829,18 @@ name is Nashorn's and has no counterpart in the translation. A fourth, `packageC
 abstract `PackageChecker` with a `check()` that returns null, so its constructor and `mResult` field run
 before any checker is translated.
 
+The Xerces doubles (`xmlLocator`, `xmlErrorHandler`, `xmlComponentManager`, `inputStream`, `xmlEntityHandler`,
+`xmlEntityResolver`) are interfaces or JDK streams, so the oracle's `Java.extend` adapter has every method its
+script gives, and the options each takes are listed in the `oracle/call-oracle.js` header. Two of them, the entity
+handler and the entity resolver, are also called directly by `call` steps: on the replay side their class carries
+the interface's name as `$javaName` and maps its methods by descriptor in `$jdkMethods`, the way a JDK shim class
+lists what a scenario may call. A scenario that gives `"userDir"` runs with `user.dir` set to it on both sides
+(`${FILES}` in it is the scenario's folder). Without one the oracle's `user.dir` is its JVM's real working
+folder, so call-oracle.js refuses to record a scenario whose records mention that folder, in either slash: a
+scenario that reads it fails to record instead of writing the recording machine's path into a golden. A
+throwaway scenario resolving a relative `java.io.File` stopped with `a record mentions this JVM's working folder`
+and wrote no golden (#113).
+
 A scenario with `"archive": "lms"` loads the jars the LMS test applet loads (`TestSuite/LMSRTE/LMSControls.htm`:
 debug, util, testsuiteutil, cmidatamodel, LMSTest and joda-time, in that order) instead of the SCO test
 pages' list, so an LMS-side class is recorded with the classes it can reach in the LMS test, and a class

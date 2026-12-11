@@ -1,0 +1,973 @@
+[
+ {
+  "name": "XMLConfigurationException: the type and the identifier",
+  "steps": [
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLConfigurationException",
+    "desc": "(SLjava/lang/String;)V",
+    "args": [
+     0,
+     "http://apache.org/xml/features/validation"
+    ],
+    "as": "e0"
+   },
+   {
+    "call": "e0",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "get": "e0",
+    "field": "fType"
+   },
+   {
+    "get": "e0",
+    "field": "fIdentifier"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "e0"
+     }
+    ],
+    "as": "we0"
+   },
+   {
+    "call": "we0",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLConfigurationException",
+    "desc": "(SLjava/lang/String;)V",
+    "args": [
+     1,
+     null
+    ],
+    "as": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "fType"
+   },
+   {
+    "get": "e1",
+    "field": "fIdentifier"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "e1"
+     }
+    ],
+    "as": "we1"
+   },
+   {
+    "call": "we1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLConfigurationException",
+    "desc": "(SLjava/lang/String;)V",
+    "args": [
+     -1,
+     ""
+    ],
+    "as": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "get": "e2",
+    "field": "fType"
+   },
+   {
+    "get": "e2",
+    "field": "fIdentifier"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "e2"
+     }
+    ],
+    "as": "we2"
+   },
+   {
+    "call": "we2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLConfigurationException",
+    "desc": "(SLjava/lang/String;)V",
+    "args": [
+     32767,
+     "x"
+    ],
+    "as": "e3"
+   },
+   {
+    "call": "e3",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "get": "e3",
+    "field": "fType"
+   },
+   {
+    "get": "e3",
+    "field": "fIdentifier"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "e3"
+     }
+    ],
+    "as": "we3"
+   },
+   {
+    "call": "we3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLConfigurationException",
+    "desc": "(SLjava/lang/String;)V",
+    "args": [
+     -32768,
+     "y"
+    ],
+    "as": "e4"
+   },
+   {
+    "call": "e4",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "get": "e4",
+    "field": "fType"
+   },
+   {
+    "get": "e4",
+    "field": "fIdentifier"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "e4"
+     }
+    ],
+    "as": "we4"
+   },
+   {
+    "call": "we4",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "XMLComponentManager double: answers by name, through XMLErrorReporter.reset",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h2"
+   },
+   {
+    "call": "r",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "http://apache.org/xml/features/continue-after-fatal-error": "xce"
+    },
+    "property": {
+     "ref": "h"
+    },
+    "as": "xceFeature"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "xceFeature"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "gotxceFeature"
+   },
+   {
+    "same": [
+     "gotxceFeature",
+     "h"
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": false,
+    "property": {
+     "ref": "h"
+    },
+    "features": {
+     "http://apache.org/xml/features/continue-after-fatal-error": true
+    },
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-handler": {
+      "ref": "h2"
+     }
+    },
+    "as": "own"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "own"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "gotown"
+   },
+   {
+    "same": [
+     "gotown",
+     "h2"
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "property": {
+     "ref": "h"
+    },
+    "features": {
+     "http://example.org/other": false
+    },
+    "properties": {
+     "http://example.org/other": null
+    },
+    "as": "dflt"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "dflt"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "gotdflt"
+   },
+   {
+    "same": [
+     "gotdflt",
+     "h"
+    ]
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": false,
+    "property": {
+     "ref": "h"
+    },
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-handler": null
+    },
+    "as": "nullOwn"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "nullOwn"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "gotnullOwn"
+   },
+   {
+    "double": "xmlComponentManager",
+    "feature": true,
+    "properties": {
+     "http://apache.org/xml/properties/internal/error-handler": "xce"
+    },
+    "as": "xceProperty"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "xceProperty"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "gotxceProperty"
+   },
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "http://apache.org/xml/features/continue-after-fatal-error": false
+    },
+    "as": "none"
+   },
+   {
+    "call": "r",
+    "method": "reset",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "get": "r",
+    "field": "fErrorHandler",
+    "as": "gotnone"
+   }
+  ]
+ },
+ {
+  "name": "ValidationManager: the two flags and reset",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "call": "v",
+    "method": "isGrammarFound",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isCachedDTD",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "v",
+    "field": "fGrammarFound"
+   },
+   {
+    "get": "v",
+    "field": "fCachedDTD"
+   },
+   {
+    "get": "v",
+    "field": "fVSs"
+   },
+   {
+    "call": "v",
+    "method": "setGrammarFound",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "v",
+    "method": "isGrammarFound",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isCachedDTD",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "v",
+    "field": "fGrammarFound"
+   },
+   {
+    "get": "v",
+    "field": "fCachedDTD"
+   },
+   {
+    "call": "v",
+    "method": "setCachedDTD",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "v",
+    "method": "isGrammarFound",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isCachedDTD",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "v",
+    "field": "fGrammarFound"
+   },
+   {
+    "get": "v",
+    "field": "fCachedDTD"
+   },
+   {
+    "call": "v",
+    "method": "setGrammarFound",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "v",
+    "method": "isGrammarFound",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isCachedDTD",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "v",
+    "field": "fGrammarFound"
+   },
+   {
+    "get": "v",
+    "field": "fCachedDTD"
+   },
+   {
+    "call": "v",
+    "method": "setGrammarFound",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "v",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isGrammarFound",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isCachedDTD",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "v",
+    "field": "fGrammarFound"
+   },
+   {
+    "get": "v",
+    "field": "fCachedDTD"
+   },
+   {
+    "get": "v",
+    "field": "fVSs"
+   },
+   {
+    "call": "v",
+    "method": "setCachedDTD",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "v",
+    "method": "setCachedDTD",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "v",
+    "method": "isGrammarFound",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "v",
+    "method": "isCachedDTD",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "get": "v",
+    "field": "fGrammarFound"
+   },
+   {
+    "get": "v",
+    "field": "fCachedDTD"
+   }
+  ]
+ },
+ {
+  "name": "XMLErrorReporter.getLocale: none, one set, none again",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "getLocale",
+    "desc": "()Ljava/util/Locale;",
+    "args": []
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "l"
+   },
+   {
+    "call": "r",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "l"
+     }
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getLocale",
+    "desc": "()Ljava/util/Locale;",
+    "args": [],
+    "as": "got"
+   },
+   {
+    "same": [
+     "got",
+     "l"
+    ]
+   },
+   {
+    "call": "r",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "r",
+    "method": "getLocale",
+    "desc": "()Ljava/util/Locale;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "Entity doubles: the handler prints, the resolver prints and answers",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P//EN",
+     "a.dtd",
+     "file:///C:/base/doc.xml",
+     "file:///C:/base/a.dtd"
+    ],
+    "as": "id"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "as": "nulls"
+   },
+   {
+    "double": "xmlEntityHandler",
+    "as": "h"
+   },
+   {
+    "call": "h",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V",
+    "args": [
+     "[xml]",
+     {
+      "ref": "id"
+     },
+     "UTF-8"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "startEntity",
+    "desc": "(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V",
+    "args": [
+     null,
+     {
+      "ref": "nulls"
+     },
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "endEntity",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "[xml]"
+    ]
+   },
+   {
+    "call": "h",
+    "method": "endEntity",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P//EN",
+     "a.dtd",
+     "file:///C:/base/doc.xml"
+    ],
+    "as": "src"
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": {
+     "ref": "src"
+    },
+    "as": "res"
+   },
+   {
+    "call": "res",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "id"
+     }
+    ],
+    "as": "got1"
+   },
+   {
+    "same": [
+     "got1",
+     "src"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "b.dtd",
+     null
+    ],
+    "as": "src"
+   },
+   {
+    "call": "res",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "nulls"
+     }
+    ],
+    "as": "got2"
+   },
+   {
+    "same": [
+     "got2",
+     "src"
+    ]
+   },
+   {
+    "same": [
+     "got2",
+     "got1"
+    ]
+   },
+   {
+    "double": "xmlEntityResolver",
+    "resolves": null,
+    "as": "none"
+   },
+   {
+    "call": "none",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "id"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "inputStream double: close throws when asked, through UCSReader.close",
+  "err": true,
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "0041",
+    "closes": "ioe",
+    "as": "in"
+   },
+   {
+    "new": "org.apache.xerces.impl.io.UCSReader",
+    "desc": "(Ljava/io/InputStream;S)V",
+    "args": [
+     {
+      "ref": "in"
+     },
+     2
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "double": "inputStream",
+    "bytes": "0041",
+    "as": "quiet"
+   },
+   {
+    "new": "org.apache.xerces.impl.io.UCSReader",
+    "desc": "(Ljava/io/InputStream;S)V",
+    "args": [
+     {
+      "ref": "quiet"
+     },
+     2
+    ],
+    "as": "q"
+   },
+   {
+    "call": "q",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "userDir: a fixed folder",
+  "userDir": "C:\\work\\dir",
+  "steps": [
+   {
+    "new": "java.io.File",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "a\\b.xml"
+    ],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "getAbsolutePath",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "java.io.File",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "\\top.xml"
+    ],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "getAbsolutePath",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "userDir: the scenario's own folder",
+  "files": true,
+  "userDir": "${FILES}\\sub",
+  "steps": [
+   {
+    "new": "java.io.File",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "c.xml"
+    ],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "getAbsolutePath",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ }
+]

@@ -97,15 +97,24 @@
  *        scripts (jsObjectDouble below; test/lib/doubles.ts the same): call(method, args) takes as the
  *        page's answer the value listed for that method and those args, or otherwise, and getMember gives the
  *        last answer back. Args and values are strings or null.
- *   { double: "xmlComponentManager", feature: true, property: {ref} | null, as: "m" }   a Xerces
- *        XMLComponentManager giving those two answers for any name (componentManagerDouble below); one left out
- *        throws an XNIException
+ *   { double: "xmlComponentManager", feature: true, property: {ref} | null, features: { name: true | "xce" },
+ *        properties: { name: {ref} | null | "xce" }, as: "m" }   a Xerces XMLComponentManager
+ *        (componentManagerDouble below): a name that features or properties lists gets its own answer, "xce"
+ *        throwing XMLConfigurationException(NOT_RECOGNIZED, name), as Xerces's ParserConfigurationSettings
+ *        does for a name it does not know; any other name gets feature or property, and one left out throws
+ *        an XNIException
+ *   { double: "xmlEntityResolver", resolves: {ref} | null, as: "r" }   a Xerces XMLEntityResolver whose
+ *        resolveEntity prints its four ids to System.err and returns that ref (read at the call) or null
+ *   { double: "xmlEntityHandler", as: "h" }   a Xerces XMLEntityHandler (org.apache.xerces.impl) printing each
+ *        call to System.err: "startEntity <name> <public> <literal> <base> <expanded> <encoding>" and
+ *        "endEntity <name>". A null resource identifier is a harness error on both sides
  *   { double: "inputStream", bytes: "<hex>", reads: [n, ...], avails: [n | "ioe" | "rte", ...], as: "in" }
  *        java.io.InputStream over those bytes (inputStreamDouble below): read() gives the next byte or -1;
  *        read(byte[], int, int) gives -1 once the bytes are all read, otherwise at most the next number in reads
  *        (0 included; -1 gives -1 that time, the bytes left for the reads after it), or len once reads is used up; read(byte[]) is a harness error; available() gives the
  *        next of avails, any int, or throws IOException "available" for "ioe" and RuntimeException "available"
- *        for "rte", and 0 once avails is used up, as java.io.InputStream's own does. Each call prints to System.err ("read", "read <off> <len>",
+ *        for "rte", and 0 once avails is used up, as java.io.InputStream's own does. With "closes": "ioe", close()
+ *        throws IOException "close" after printing. Each call prints to System.err ("read", "read <off> <len>",
  *        "available", "close"), so a scenario that makes one needs "err": true.
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
  *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
@@ -172,6 +181,13 @@
  * text>" | { "hex": "<bytes>" } | null } is made in that folder before anything is captured, so no step records
  * it: a path ending in "/" with null is a folder, any other path a file holding the text (printable ASCII, "\n"
  * and "\r") or the bytes (lowercase hex, two digits a byte); parents are made as needed.
+ * A scenario with "userDir": "<path>" runs with System property user.dir set to that path ("${FILES}" in it
+ * stands for the scenario's folder, so it needs "files": true, as anywhere else) and put back after: the working folder
+ * Xerces's XMLEntityManager.expandSystemId and File.getAbsolutePath resolve a relative name against. The
+ * replay sets the same value. Whatever a scenario gives, no record may mention this JVM's own working folder
+ * (in either slash, case ignored): a scenario that reads it without "userDir" fails to record instead of
+ * writing the recording machine's folder into a golden that the replay, whose working folder differs,
+ * could not match anyway.
  * A scenario with "readsLogConfig": true runs with java.util.logging.config.class cleared, so
  * LogManager.readConfiguration() reads the file java.util.logging.config.file names, as in the Test Suite
  * (harness.js otherwise makes it read nothing). Its reset removes the harness's capture from the loggers, so
@@ -689,7 +705,22 @@ var DOUBLES = {
       fatalError: function (domain, key, e) { System.err.println("fatalError " + domain + " " + key + " " + e.toString()); },
     },
   },
+  // A Xerces XMLEntityHandler that prints each call to System.err (header), where a scenario with "err": true
+  // records it.
+  xmlEntityHandler: {
+    cls: "org.apache.xerces.impl.XMLEntityHandler",
+    methods: {
+      startEntity: function (name, id, encoding) { System.err.println("startEntity " + name + " " + resourceIds(id) + " " + encoding); },
+      endEntity: function (name) { System.err.println("endEntity " + name); },
+    },
+  },
 };
+
+/** A Xerces XMLResourceIdentifier's four ids, as the entity doubles print them (header); null is refused. */
+function resourceIds(id) {
+  if (id === null) throw new Error("entity double: a null resource identifier");
+  return id.getPublicId() + " " + id.getLiteralSystemId() + " " + id.getBaseSystemId() + " " + id.getExpandedSystemId();
+}
 
 /**
  * The xmlComponentManager double (header): a Xerces XMLComponentManager that prints each name it is asked for to
@@ -697,24 +728,62 @@ var DOUBLES = {
  * out throws an XNIException naming it, as Xerces's own managers do for a name they do not know.
  */
 function componentManagerDouble(s, refs) {
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var isRef = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && own(refs, v.ref); };
+  var isMap = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v); };
   if (s.feature !== undefined && typeof s.feature !== "boolean") throw new Error("xmlComponentManager double: feature must be a boolean");
   var p = s.property;
-  if (p !== undefined && p !== null && (typeof p !== "object" || !Object.prototype.hasOwnProperty.call(refs, p.ref))) throw new Error("xmlComponentManager double: property must be a ref or null");
+  if (p !== undefined && p !== null && !isRef(p)) throw new Error("xmlComponentManager double: property must be a ref or null");
+  var fs = s.features === undefined ? {} : s.features;
+  if (!isMap(fs) || !Object.keys(fs).every(function (k) { return typeof fs[k] === "boolean" || fs[k] === "xce"; })) throw new Error("xmlComponentManager double: features must map names to a boolean or \"xce\"");
+  var ps = s.properties === undefined ? {} : s.properties;
+  if (!isMap(ps) || !Object.keys(ps).every(function (k) { return ps[k] === null || ps[k] === "xce" || isRef(ps[k]); })) throw new Error("xmlComponentManager double: properties must map names to a ref, null or \"xce\"");
   var refuse = function (name) {
     var made = H.cls("org.apache.xerces.xni.XNIException").getConstructor(Java.to([JString.class], "java.lang.Class[]")).newInstance(Java.to(["unknown " + name], "java.lang.Object[]"));
+    Box.raise(made);
+  };
+  // XMLConfigurationException(NOT_RECOGNIZED, name): the short is put in the argument array as a Short.
+  var xce = function (name) {
+    var xa = Box.newArgs(2);
+    Box.setShort(xa, 0, 0);
+    Box.set(xa, 1, new JString(name));
+    var made = H.cls("org.apache.xerces.xni.parser.XMLConfigurationException").getConstructor(Java.to([java.lang.Short.TYPE, JString.class], "java.lang.Class[]")).newInstance(xa);
     Box.raise(made);
   };
   var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.parser.XMLComponentManager")));
   return new Adapter({
     getFeature: function (name) {
       System.err.println("getFeature " + name);
+      var key = String(name);
+      if (own(fs, key)) {
+        if (fs[key] === "xce") xce(key);
+        return fs[key];
+      }
       if (s.feature === undefined) refuse(name);
       return s.feature;
     },
     getProperty: function (name) {
       System.err.println("getProperty " + name);
+      var key = String(name);
+      if (own(ps, key)) {
+        if (ps[key] === "xce") xce(key);
+        return ps[key] === null ? null : refs[ps[key].ref];
+      }
       if (p === undefined) refuse(name);
       return p === null ? null : refs[p.ref];
+    },
+  });
+}
+
+/** The xmlEntityResolver double (header): prints its four ids, then answers the step's ref, read at the call, or null. */
+function entityResolverDouble(s, refs) {
+  var r = s.resolves;
+  if (r !== null && (r === undefined || typeof r !== "object" || Array.isArray(r) || Object.keys(r).join() !== "ref" || !Object.prototype.hasOwnProperty.call(refs, r.ref))) throw new Error("xmlEntityResolver double: resolves must be a ref or null");
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.parser.XMLEntityResolver")));
+  return new Adapter({
+    resolveEntity: function (id) {
+      System.err.println("resolveEntity " + resourceIds(id));
+      return r === null ? null : refs[r.ref];
     },
   });
 }
@@ -727,6 +796,7 @@ function inputStreamDouble(s) {
   if (typeof s.bytes !== "string" || !/^([0-9a-f]{2})*$/.test(s.bytes)) throw new Error("inputStream double: bytes must be lowercase hex, two digits a byte");
   var reads = s.reads === undefined ? [] : s.reads;
   if (!Array.isArray(reads) || !reads.every(function (n) { return typeof n === "number" && Math.floor(n) === n && n >= -1; })) throw new Error("inputStream double: reads must be a list of counts, or -1");
+  if (s.closes !== undefined && s.closes !== "ioe") throw new Error("inputStream double: closes must be \"ioe\" when given");
   var avails = s.avails === undefined ? [] : s.avails;
   if (!Array.isArray(avails) || !avails.every(function (n) { return n === "ioe" || n === "rte" || (typeof n === "number" && Math.floor(n) === n); })) throw new Error("inputStream double: avails must be a list of ints, \"ioe\" or \"rte\"");
   var a = 0;
@@ -763,6 +833,7 @@ function inputStreamDouble(s) {
     },
     close: function () {
       System.err.println("close");
+      if (s.closes === "ioe") Box.raise(new (Java.type("java.io.IOException"))("close"));
     },
   });
 }
@@ -986,8 +1057,14 @@ function step(s, refs) {
     MADE_DOUBLES.push([stream, s.double]);
     return stream;
   }
-  if (s.bytes !== undefined || s.reads !== undefined || s.avails !== undefined) throw new Error("double step: bytes, reads and avails belong to the inputStream double only");
-  if (s.feature !== undefined || s.property !== undefined) throw new Error("double step: feature and property belong to the xmlComponentManager double only");
+  if (s.double === "xmlEntityResolver") {
+    var resolver = entityResolverDouble(s, refs);
+    MADE_DOUBLES.push([resolver, s.double]);
+    return resolver;
+  }
+  if (s.resolves !== undefined) throw new Error("double step: resolves belongs to the xmlEntityResolver double only");
+  if (s.bytes !== undefined || s.reads !== undefined || s.avails !== undefined || s.closes !== undefined) throw new Error("double step: bytes, reads, avails and closes belong to the inputStream double only");
+  if (s.feature !== undefined || s.property !== undefined || s.features !== undefined || s.properties !== undefined) throw new Error("double step: feature, property, features and properties belong to the xmlComponentManager double only");
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
   if (s.saveAnswer !== undefined) {
     // The answer to the next save dialog (header). An approve must name a folder inside the scenario's own that
@@ -1097,6 +1174,19 @@ function pinClock(ms, what) {
 var TimeZone = Java.type("java.util.TimeZone");
 // The JVM's System.err, put back after an "err" scenario and used for the oracle's own failure report.
 var REAL_ERR = System.err;
+/** This JVM's working folder (header): no record may mention it, in either slash. */
+var REAL_USER_DIR = String(System.getProperty("user.dir"));
+var USER_DIR_FORMS = [REAL_USER_DIR.toLowerCase(), REAL_USER_DIR.replace(/\\/g, "/").toLowerCase()];
+/** Whether a record (its strings and keys) mentions this JVM's working folder. */
+function mentionsUserDir(v) {
+  if (typeof v === "string") {
+    var low = v.toLowerCase();
+    return USER_DIR_FORMS.some(function (u) { return low.indexOf(u) >= 0; });
+  }
+  if (Array.isArray(v)) return v.some(mentionsUserDir);
+  if (v !== null && typeof v === "object") return Object.keys(v).some(function (k) { return mentionsUserDir(k) || mentionsUserDir(v[k]); });
+  return false;
+}
 var errBuf = null;
 var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
@@ -1155,6 +1245,10 @@ for (var i = 0; i < scenarios.length; i++) {
     throw new Error(sc.name + ": files must be true when given");
   } else if (sc.seed !== undefined) {
     throw new Error(sc.name + ": a seed needs files: true");
+  }
+  if (sc.userDir !== undefined) {
+    if (typeof sc.userDir !== "string" || sc.userDir === "") throw new Error(sc.name + ": userDir must be a path");
+    System.setProperty("user.dir", withFiles(sc.userDir));
   }
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
   if (sc.readsLogConfig !== undefined) {
@@ -1225,7 +1319,10 @@ for (var i = 0; i < scenarios.length; i++) {
   if (leftAnswers !== 0) throw new Error(sc.name + ": " + leftAnswers + " save or confirm answer(s) queued that no dialog took");
   System.clearProperty(Clock.PROPERTY);
   if (Clock.unpinnedReads() !== unpinnedBefore) throw new Error(sc.name + ": reads the clock while nothing pins it (give the scenario a clock)");
-  out.scenarios.push({ name: sc.name, results: unFiles(results) });
+  var recorded = unFiles(results);
+  if (mentionsUserDir(recorded)) throw new Error(sc.name + ": a record mentions this JVM's working folder (give the scenario a userDir)");
+  out.scenarios.push({ name: sc.name, results: recorded });
+  System.setProperty("user.dir", REAL_USER_DIR);
   if (errBuf !== null) {
     System.setErr(REAL_ERR);
     errBuf = null;

@@ -59,10 +59,11 @@
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/impl/XMLErrorReporter.java (Vineflower's text is the same
 // but for its locals: CFR folds the StringBuffer and the XMLParseException into one Serializable).
 //
-// The members the SAX parse runs (oracle/sax-touched.json), with the fields they read. Still to come, with a
-// method record of the whole CP test (translation-conventions.md section 2): getLocale() and getErrorHandler(),
-// which the slice reaches and the parse does not run. removeMessageFormatter() and getFeature() are not in the
-// slice.
+// The members the SAX parse runs (oracle/sax-touched.json), with the fields they read, and getLocale(), which
+// the parse does not run: XMLEntityManager.createReader calls it on the branches that make a byte reader, so it
+// came with the entity manager's leaves (#113). Still to come, with a method record of the whole CP test
+// (translation-conventions.md section 2): getErrorHandler(), which the slice reaches and the parse does not run.
+// removeMessageFormatter() and getFeature() are not in the slice.
 //
 // A domain with no formatter gives the message "<domain>#<key>?<argument>&<argument>". A handler's own
 // exception passes through; a fatal error throws after the handler returns, unless continue-after-fatal-error
@@ -131,6 +132,11 @@ export class XMLErrorReporter implements XMLComponent {
   // @port java:org.apache.xerces.impl.XMLErrorReporter#setLocale(Ljava/util/Locale;)V
   setLocale(locale: JavaLocale | null): void {
     this.fLocale$$XMLErrorReporter = locale;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLErrorReporter#getLocale()Ljava/util/Locale;
+  getLocale(): JavaLocale | null {
+    return this.fLocale$$XMLErrorReporter;
   }
 
   // @port java:org.apache.xerces.impl.XMLErrorReporter#setDocumentLocator(Lorg/apache/xerces/xni/XMLLocator;)V
