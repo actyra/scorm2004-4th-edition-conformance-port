@@ -673,9 +673,24 @@ export class JavaOutputStreamWriter {
 export interface JavaInputStream {
   /** The next byte, 0..255, or -1 at the end of the stream. */
   read(): number;
-  /** Up to len bytes into b at off; the number read, or -1 at the end of the stream (len > 0). */
-  read$BII(b: Uint8Array, off: number, len: number): number;
+  /**
+   * Up to len bytes into b at off; the number read, or -1 at the end of the stream (len > 0). A byte[] is an
+   * Int8Array where the code reads its bytes as Java does, signed (Xerces's readers), and a Uint8Array in the
+   * port's own shims.
+   */
+  read$BII(b: Uint8Array | Int8Array, off: number, len: number): number;
   close(): void;
+}
+
+/**
+ * java.io.Reader, the superclass of Xerces's readers: read(char[], int, int) and close(), the two Xerces's
+ * scanners call. The other read overloads would be read$C and read$CharBuffer, and read() the bare name
+ * (scripts/ts-names.ts).
+ */
+export abstract class JavaReader {
+  static readonly $javaName: string = "java.io.Reader";
+  abstract read$CII(cbuf: Uint16Array | null, off: number, len: number): number;
+  abstract close(): void;
 }
 
 /** A stream over bytes held in memory: a carried jar resource as getResourceAsStream gives it. */
@@ -691,7 +706,7 @@ export class JavaByteInputStream implements JavaInputStream {
     return this.pos < this.buf.length ? this.buf[this.pos++] : -1;
   }
 
-  read$BII(b: Uint8Array, off: number, len: number): number {
+  read$BII(b: Uint8Array | Int8Array, off: number, len: number): number {
     if (this.pos >= this.buf.length) return -1;
     const n = Math.min(len, this.buf.length - this.pos);
     b.set(this.buf.subarray(this.pos, this.pos + n), off);

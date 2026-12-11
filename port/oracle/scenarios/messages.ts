@@ -69,6 +69,9 @@ export interface Step {
   /** The xmlComponentManager double's answers: a boolean, and a ref or null; one left out throws (oracle/call-oracle.js header). */
   feature?: boolean;
   property?: { ref: string } | null;
+  /** The inputStream double's bytes, as hex, and the most each bulk read gives (oracle/call-oracle.js header). */
+  bytes?: string;
+  reads?: number[];
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits ADL's code made since the last dialogCalls step, as JSON text. */
@@ -78,7 +81,7 @@ export interface Step {
   /** The answer to the next confirm dialog: YES_OPTION 0, NO_OPTION 1 or CLOSED_OPTION -1 (oracle/call-oracle.js header). */
   confirmAnswer?: 0 | 1 | -1;
   field?: string;
-  canon?: "commaParts" | "bytes";
+  canon?: "commaParts" | "bytes" | "chars" | "entries";
   method?: string;
   desc?: string;
   args?: unknown[];

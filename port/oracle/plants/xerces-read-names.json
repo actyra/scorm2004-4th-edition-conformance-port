@@ -1,0 +1,8 @@
+{
+ "plants": [
+  { "name": "UTF8Reader's read(char[], int, int) under the bare name", "file": "ledger/ts-names.json", "from": "  \"java:org.apache.xerces.impl.io.UTF8Reader#read([CII)I\": \"read$CII\",\n", "to": "" },
+  { "name": "RewindableInputStream's read(byte[], int, int) with the char letters", "file": "ledger/ts-names.json", "from": "  \"java:org.apache.xerces.impl.XMLEntityManager$RewindableInputStream#read([BII)I\": \"read$BII\",", "to": "  \"java:org.apache.xerces.impl.XMLEntityManager$RewindableInputStream#read([BII)I\": \"read$CII\"," },
+  { "name": "the read conflicts still listed", "file": "test/names.test.ts", "from": "  assert.equal(table.conflicts.length, 12);", "to": "  assert.equal(table.conflicts.length, 16);" }
+ ],
+ "equivalent": []
+}

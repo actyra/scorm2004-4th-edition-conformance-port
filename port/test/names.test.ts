@@ -60,13 +60,13 @@ test("translated members use the names from ledger/ts-names.json", () => {
  * parse(...). scripts/ts-names.ts gives every JDK-declared list the bare name, so these collide, and the JDK
  * shims already suffix such overloads (src/java/io.ts: read$B, read$BII). The naming of each is decided with
  * the shim it implements, in the pull request that translates the family; until then no Xerces member with
- * one of these names may carry a tag.
+ * one of these names may carry a tag. read is decided (#109, scripts/ts-names.ts JDK_OVERLOADS).
  */
-const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", "parse", "read", "setCols", "setRows", "setSize", "setValue", "setWidth", "startElement"];
+const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", "parse", "setCols", "setRows", "setSize", "setValue", "setWidth", "startElement"];
 
-test("the JDK-overload conflicts are the 16 Xerces ones, and none is translated yet", () => {
+test("the JDK-overload conflicts are the 12 Xerces ones left, and none is translated yet", () => {
   const table = JSON.parse(readFileSync(new URL("../ledger/ts-names.json", import.meta.url), "utf8")) as { conflicts: string[] };
-  assert.equal(table.conflicts.length, 16);
+  assert.equal(table.conflicts.length, 12);
   assert.deepEqual([...new Set(table.conflicts.map((c) => c.slice(0, c.indexOf(":"))))].sort(), XERCES_CONFLICT_NAMES);
   for (const c of table.conflicts) assert.match(c, / in the family of org\.apache\.(xerces|html|xml)\./);
   const tagged: string[] = [];
@@ -78,4 +78,16 @@ test("the JDK-overload conflicts are the 16 Xerces ones, and none is translated 
     }
   }
   assert.deepEqual(tagged, []);
+});
+
+test("read's overloads take the shims' names, as scripts/ts-names.ts JDK_OVERLOADS decides them (#109)", () => {
+  const names = (JSON.parse(readFileSync(new URL("../ledger/ts-names.json", import.meta.url), "utf8")) as { names: Record<string, string> }).names;
+  const io = "java:org.apache.xerces.impl.io.";
+  for (const r of ["UTF8Reader", "ASCIIReader", "UCSReader"]) {
+    assert.equal(names[`${io}${r}#read([CII)I`], "read$CII", r);
+    assert.equal(names[`${io}${r}#read()I`], undefined, r);
+  }
+  const ris = "java:org.apache.xerces.impl.XMLEntityManager$RewindableInputStream";
+  assert.equal(names[`${ris}#read([BII)I`], "read$BII");
+  assert.equal(names[`${ris}#read()I`], undefined);
 });

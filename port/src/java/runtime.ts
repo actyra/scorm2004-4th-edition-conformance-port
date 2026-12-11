@@ -208,14 +208,14 @@ export function javaCheckCast<T>(o: unknown, isT: (v: unknown) => v is T, target
 }
 
 /** Java array read with bounds check (ArrayIndexOutOfBoundsException carries the index, as the JVM's did). */
-export function at<T>(a: readonly T[] | null, i: number): T {
+export function at<T>(a: ArrayLike<T> | null, i: number): T {
   if (a === null) throwJava("NullPointerException");
   if (i < 0 || i >= a.length) throwJava("ArrayIndexOutOfBoundsException", String(i));
   return a[i];
 }
 
 /** Java array write with bounds check. */
-export function aset<T>(a: T[] | null, i: number, v: T): void {
+export function aset<T>(a: { readonly length: number; [i: number]: T } | null, i: number, v: T): void {
   if (a === null) throwJava("NullPointerException");
   if (i < 0 || i >= a.length) throwJava("ArrayIndexOutOfBoundsException", String(i));
   a[i] = v;

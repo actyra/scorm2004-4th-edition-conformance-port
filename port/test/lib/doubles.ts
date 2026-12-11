@@ -11,6 +11,7 @@
  */
 import { deref, JavaException } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
+import type { JavaInputStream } from "../../src/java/io.ts";
 import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
 import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
 import type { XMLErrorHandler } from "../../src/org/apache/xerces/xni/parser/XMLErrorHandler.ts";
@@ -288,6 +289,38 @@ export function jsObjectLog(d: unknown, ref: string): string {
   return text;
 }
 
+/**
+ * inputStream: a java.io.InputStream over the step's bytes, as the oracle's (call-oracle.js inputStreamDouble):
+ * read() gives the next byte or -1; read(byte[], int, int) gives -1 once the bytes are all read, otherwise at
+ * most the next number in reads, or len once reads is used up. Every call prints to System.err.
+ */
+class InputStreamDouble implements JavaInputStream {
+  private pos = 0;
+  private k = 0;
+  private readonly data: Uint8Array;
+  private readonly reads: readonly number[];
+  constructor(data: Uint8Array, reads: readonly number[]) {
+    this.data = data;
+    this.reads = reads;
+  }
+  read(): number {
+    System.err.println("read");
+    return this.pos < this.data.length ? this.data[this.pos++] : -1;
+  }
+  read$BII(b: Uint8Array | Int8Array, off: number, len: number): number {
+    System.err.println("read " + off + " " + len);
+    if (this.pos >= this.data.length) return -1;
+    const most = this.k < this.reads.length ? this.reads[this.k++] : len;
+    const n = Math.min(most, len, this.data.length - this.pos);
+    for (let j = 0; j < n; j++) b[off + j] = this.data[this.pos + j];
+    this.pos += n;
+    return n;
+  }
+  close(): void {
+    System.err.println("close");
+  }
+}
+
 /** Every double makeDouble made, with its name, so a step that returns one records it by name. */
 const madeDoubles = new WeakMap<object, string>();
 
@@ -297,7 +330,16 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; bytes?: unknown; reads?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+  if (name === "inputStream") {
+    const { bytes, reads = [] } = step;
+    if (typeof bytes !== "string" || !/^([0-9a-f]{2})*$/.test(bytes)) throw new Error("replay: inputStream double: bytes must be lowercase hex, two digits a byte");
+    if (!Array.isArray(reads) || !reads.every((n) => Number.isInteger(n) && n >= 0)) throw new Error("replay: inputStream double: reads must be a list of counts");
+    const d = new InputStreamDouble(Uint8Array.from(bytes.match(/../g) ?? [], (h) => parseInt(h, 16)), reads as number[]);
+    madeDoubles.set(d, name);
+    return d;
+  }
+  if (step.bytes !== undefined || step.reads !== undefined) throw new Error("replay: double step: bytes and reads belong to the inputStream double only");
   if (name === "jsobject") {
     const j = makeJSObject(step);
     madeDoubles.set(j, name);

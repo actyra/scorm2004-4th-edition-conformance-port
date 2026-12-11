@@ -18,6 +18,11 @@
  * Or canon: "bytes": a byte[] result is recorded as {"bytes": "<hex>"}, two lowercase digits per byte, so a
  *   table is compared whole (Xerces's XMLChar.CHARS) where an array is otherwise recorded by its length;
  *   null as {"bytes": null}, anything else a harness error.
+ * Or canon: "chars": a char[] result is recorded as {"chars": "<hex>"}, four lowercase digits per char, for a
+ *   buffer a reader filled; null as {"chars": null}, anything else a harness error.
+ * Or canon: "entries": a java.util.Hashtable result is recorded as {"entries": [[key, value], ...]} in the order
+ *   its keys() gives them, each key and value a string (anything else a harness error): a table no translated
+ *   member reads (EncodingMap.fJava2IANAMap), compared whole.
  *   { vector: [...], as: "v" }   a new java.util.Vector holding the given values (strings, booleans,
  *        null, refs; a number has no parameter type to box it by, and is refused); recorded as {"vector": size}, since its toString would print
  *        the identity hashes of its elements
@@ -95,6 +100,11 @@
  *   { double: "xmlComponentManager", feature: true, property: {ref} | null, as: "m" }   a Xerces
  *        XMLComponentManager giving those two answers for any name (componentManagerDouble below); one left out
  *        throws an XNIException
+ *   { double: "inputStream", bytes: "<hex>", reads: [n, ...], as: "in" }   a java.io.InputStream over those bytes
+ *        (inputStreamDouble below): read() gives the next byte or -1; read(byte[], int, int) gives -1 once the
+ *        bytes are all read, otherwise at most the next number in reads (0 included), or len once reads is used
+ *        up; read(byte[]) is a harness error. Each call prints to System.err ("read", "read <off> <len>",
+ *        "close"), so a scenario that makes one needs "err": true.
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
  *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
  *   { dialogCalls: true }   the message dialogs and exits ADL's classes made since the last dialogCalls step
@@ -487,6 +497,34 @@ var LONG_DESC = { J: 1, "Ljava/lang/Long;": 1 };
  * Nashorn presents a boxed Double as a JS number, and JSON would write NaN as null (Java null's record)
  * and -0.0 as 0. Longs as decimal text. Everything else by its runtime class (ret).
  */
+/** canon "entries" (header): a Hashtable's pairs of strings, in keys() order. */
+function hashtableEntries(v) {
+  if (!(v instanceof Java.type("java.util.Hashtable"))) throw new Error("canon entries: the result is not a Hashtable");
+  var out = [];
+  for (var e = v.keys(); e.hasMoreElements(); ) {
+    var key = e.nextElement();
+    var value = v.get(key);
+    var isText = function (x) { return typeof x === "string" || x instanceof JString; };
+    if (!isText(key) || !isText(value)) throw new Error("canon entries: a key or value is not a String");
+    out.push([String(key), String(value)]);
+  }
+  return { entries: out };
+}
+
+/** canon "chars" (header): a char[] as hex, four digits per char. */
+function charsHex(v) {
+  if (v === null) return { chars: null };
+  if (!(v instanceof Java.type("char[]"))) throw new Error("canon chars: the result is not a char[]");
+  var sb = new java.lang.StringBuilder();
+  for (var i = 0; i < v.length; i++) {
+    // Nashorn gives a char[] element as a Character or a number, by version: its code unit either way.
+    var u = v[i];
+    var h = String(java.lang.Integer.toHexString(typeof u === "number" ? u : String(u).charCodeAt(0)));
+    sb.append("0000".substring(h.length)).append(h);
+  }
+  return { chars: String(sb.toString()) };
+}
+
 /** canon "bytes" (header): a byte[] as hex, two digits per byte. */
 function bytesHex(v) {
   if (v === null) return { bytes: null };
@@ -661,6 +699,43 @@ function componentManagerDouble(s, refs) {
       System.err.println("getProperty " + name);
       if (p === undefined) refuse(name);
       return p === null ? null : refs[p.ref];
+    },
+  });
+}
+
+/**
+ * The inputStream double (header): a java.io.InputStream over the step's bytes, each read(byte[], int, int) given
+ * at most the next number of the step's reads, every call printed to System.err.
+ */
+function inputStreamDouble(s) {
+  if (typeof s.bytes !== "string" || !/^([0-9a-f]{2})*$/.test(s.bytes)) throw new Error("inputStream double: bytes must be lowercase hex, two digits a byte");
+  var reads = s.reads === undefined ? [] : s.reads;
+  if (!Array.isArray(reads) || !reads.every(function (n) { return typeof n === "number" && Math.floor(n) === n && n >= 0; })) throw new Error("inputStream double: reads must be a list of counts");
+  var data = [];
+  for (var i = 0; i < s.bytes.length; i += 2) data.push(parseInt(s.bytes.substr(i, 2), 16));
+  var pos = 0;
+  var k = 0;
+  var Adapter = Java.extend(Java.type("java.io.InputStream"));
+  return new Adapter({
+    read: function (b, off, len) {
+      if (arguments.length === 0) {
+        System.err.println("read");
+        return pos < data.length ? data[pos++] : -1;
+      }
+      if (arguments.length !== 3) throw new Error("inputStream double: read(byte[]) is not offered");
+      System.err.println("read " + off + " " + len);
+      if (pos >= data.length) return -1;
+      var most = k < reads.length ? reads[k++] : len;
+      var n = Math.min(most, len, data.length - pos);
+      for (var j = 0; j < n; j++) {
+        var v = data[pos + j];
+        b[off + j] = v > 127 ? v - 256 : v;
+      }
+      pos += n;
+      return n;
+    },
+    close: function () {
+      System.err.println("close");
     },
   });
 }
@@ -879,6 +954,12 @@ function step(s, refs) {
     MADE_DOUBLES.push([manager, s.double]);
     return manager;
   }
+  if (s.double === "inputStream") {
+    var stream = inputStreamDouble(s);
+    MADE_DOUBLES.push([stream, s.double]);
+    return stream;
+  }
+  if (s.bytes !== undefined || s.reads !== undefined) throw new Error("double step: bytes and reads belong to the inputStream double only");
   if (s.feature !== undefined || s.property !== undefined) throw new Error("double step: feature and property belong to the xmlComponentManager double only");
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");
   if (s.saveAnswer !== undefined) {
@@ -1090,6 +1171,8 @@ for (var i = 0; i < scenarios.length; i++) {
       rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : s.window !== undefined ? { window: true } : s.log !== undefined ? { log: true } : s.handlers !== undefined ? { handlers: v } : retTyped(v, desc);
       if (s.canon === "commaParts" && typeof rec.ret === "string") rec.ret = { parts: rec.ret.split(",").sort() };
       if (s.canon === "bytes") rec.ret = bytesHex(v);
+      if (s.canon === "chars") rec.ret = charsHex(v);
+      if (s.canon === "entries") rec.ret = hashtableEntries(v);
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
