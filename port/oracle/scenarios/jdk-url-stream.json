@@ -1,0 +1,3089 @@
+[
+ {
+  "name": "openStream: the forms of a file: URL, a missing file or folder, and an escape that does not decode",
+  "files": true,
+  "seed": {
+   "a.txt": "hello, world\r\nline 2",
+   "big.txt": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefgh",
+   "bin.dat": {
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   },
+   "sp ace/b.txt": "spaced",
+   "empty.txt": "",
+   "Mixed.TXT": "case"
+  },
+  "steps": [
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:/${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:${FILES}\\a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file://localhost/${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file://LocalHost/${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file://~/${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "  url:FILE:///${FILES}/a.txt#ref"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/mixed.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/sp%20ace/b.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/sp ace/b.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a%2Etxt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/sp%20ace/../a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/./a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/missing.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/no/where.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt?q=1"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a%zz.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/%C3.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/%3F.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   }
+  ]
+ },
+ {
+  "name": "the stream: read() to the end, available(), close, and reads after it",
+  "files": true,
+  "seed": {
+   "a.txt": "hello, world\r\nline 2",
+   "big.txt": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefgh",
+   "bin.dat": {
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   },
+   "sp ace/b.txt": "spaced",
+   "empty.txt": "",
+   "Mixed.TXT": "case"
+  },
+  "steps": [
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/bin.dat"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/empty.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "the stream: bulk reads through the buffer and past it, and their bounds",
+  "files": true,
+  "seed": {
+   "a.txt": "hello, world\r\nline 2",
+   "big.txt": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefgh",
+   "bin.dat": {
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   },
+   "sp ace/b.txt": "spaced",
+   "empty.txt": "",
+   "Mixed.TXT": "case"
+  },
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.msg.XMLMessageFormatter",
+    "desc": "()V",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "en",
+     "US"
+    ],
+    "as": "l"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.io.ASCIIReader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "s"
+     },
+     4,
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "l"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     16
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "as": "bb"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "org.apache.xerces.impl.io.ASCIIReader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "s"
+     },
+     100,
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "l"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     100
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "as": "bb"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     100
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     100
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/big.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "org.apache.xerces.impl.io.ASCIIReader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "s"
+     },
+     10000,
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "l"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     10000
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "as": "bb"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     10000
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8192
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     10000
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     10000
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/big.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.io.ASCIIReader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "s"
+     },
+     8192,
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "l"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     8192
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "as": "bb"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8192
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8192
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8192
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     8192
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/big.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.io.ASCIIReader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "s"
+     },
+     16384,
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "l"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     16384
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "as": "bb"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16384
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     16384
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/bin.dat"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "org.apache.xerces.impl.io.ASCIIReader",
+    "desc": "(Ljava/io/InputStream;ILorg/apache/xerces/util/MessageFormatter;Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "s"
+     },
+     256,
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "l"
+     }
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     256
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "as": "bb"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     256
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "new": "java.net.URL",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///${FILES}/a.txt"
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "openStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     0,
+     0
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     -1,
+     1
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     0,
+     -1
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     250,
+     7
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     256,
+     0
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     250,
+     6
+    ]
+   },
+   {
+    "get": "r",
+    "field": "fBuffer",
+    "canon": "bytes"
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     0,
+     256
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     0,
+     0
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "call": "s",
+    "method": "available",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     {
+      "ref": "bb"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "call": "s",
+    "method": "read",
+    "desc": "([BII)I",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   }
+  ]
+ }
+]

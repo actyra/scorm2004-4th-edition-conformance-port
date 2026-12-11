@@ -110,7 +110,7 @@ export interface Scenario {
   /** The pinned clock, decimal milliseconds (oracle/call-oracle.js header). */
   clock?: string;
   /** Folders ("a/" null) and ASCII files made in the scenario's folder before any step (oracle/call-oracle.js header). */
-  seed?: Record<string, string | null>;
+  seed?: Record<string, string | { hex: string } | null>;
   /** LogManager.readConfiguration reads the configured file; no log steps (oracle/call-oracle.js header). */
   readsLogConfig?: true;
   /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */

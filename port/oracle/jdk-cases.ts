@@ -225,6 +225,10 @@ export type JdkCase =
   | { fn: "caseInsensitive"; a: string | null; b: string | null }
   /** new Locale(lang, country): language, country, toString, equals new Locale(lang2, country2), equals the default. */
   | { fn: "locale"; lang: string | null; country: string; lang2: string; country2: string }
+  /** new URL(spec): protocol, authority, userInfo, host, port, path, query, ref, file and toString. */
+  | { fn: "url"; spec: string | null }
+  /** sun.net.www.ParseUtil.decode(s), which the file: handler runs on a URL's file part: the UTF-16 units. */
+  | { fn: "parseDecode"; s: string }
   /** Locale.ENGLISH: language, country, toString, whether two reads are one object, equals the default. */
   | { fn: "localeConst" }
   /** s.toUpperCase(locale): Locale.ENGLISH, null, or new Locale(language, country). */
@@ -429,6 +433,28 @@ function* cases(): Generator<JdkCase> {
     yield { fn: "toLowerCase", s };
     yield { fn: "toUpperCase", s };
   }
+  // new URL(String), as XMLEntityManager.startEntity makes one of an expanded system ID: the forms Xerces's
+  // expandSystemId gives (file:///C:/..., with escapes), and the parse's edges: the trim, "url:", the protocol's
+  // characters and case, no protocol and an unknown one, the authority's userInfo and port, the query and ref,
+  // a '\' in a file: URL, and the four slashes of a UNC name.
+  const URL_SPECS = [
+    "file:///C:/a/b.xsd", "file:/C:/a/b.xsd", "file://C:/a/b.xsd", "file:C:/a/b.xsd", "FILE:///c:/x", "File:///C:\\a\\b.xsd",
+    "file:///C:/a%20b/c%2Fd.xsd", "file:///C:/a b/c.xsd", "file:////server/share/x.xsd", "file://server/share/x", "file://localhost/C:/x",
+    "file://user@host:80/p?q#r", "file://a@b@c/x", "file://h:x/", "file://h:-5/", "file://h:-1/", "file://h:/", "file://h:+8/", "file://h:99999999999/",
+    "  file:///x  ", "\u0001file:///x\u0000", "url:file:///x", "URL:http://h/x", "#frag", "#x:y", "", "   ", "x", "c:/foo", "1abc:x", "h2:x", "h2", "file:///C:/x#a:b", "a+b.c-d:x", "foo/bar:x",
+    "\u00e9:x", "\u00c9COLE:x", "http://h/x?y?z#w#v", "http:x", "http:?q", "http://", "http:///x", "ftp://u:p@h:21/x;type=a", "netdoc:x",
+    "https://H:443", "file:", "file:#r", "file:?q", "file://", "file:///", "file://h?q", "file://h#r", "file:x?a#b?c", "file:///C:/x#",
+  ];
+  for (const spec of URL_SPECS) yield { fn: "url", spec };
+  yield { fn: "url", spec: null };
+  // ParseUtil.decode: each run of escapes as strict UTF-8; an escape Integer.parseInt(.., 16) refuses; one the end
+  // cuts short; and what parseInt accepts that is no hex pair ("-1", "+4", a digit outside ASCII).
+  const DECODES = [
+    "", "abc", "%41", "%41%42c", "a%2", "a%", "%", "%41%", "%zz", "%-1", "%+4", "%4g", "%C3%A9", "%c3%a9x%41", "%C3", "%C3x", "%E2%82%AC",
+    "%EF%BB%BF", "%ED%A0%80", "%F0%9F%98%80", "%F4%90%80%80", "%C0%80", "%E0%80%80", "%80", "%%41", "x%", "%\u06634", "%\uff21\uff21",
+    "a%20b", "C:/a%20b/c.xsd", "%25", "%2", "%7F%00",
+  ];
+  for (const s of DECODES) yield { fn: "parseDecode", s };
   // String.toUpperCase(Locale.ENGLISH), as XMLEntityManager.createReader and EntityScanner.setEncoding case a
   // document's encoding name: the case strings, and names a document can declare; a null locale before and
   // after a char that changes; and a Locale of another language that is not tr, az or lt.

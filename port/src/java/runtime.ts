@@ -77,6 +77,7 @@ const HIERARCHY: Record<string, string> = {
   XNIException: "RuntimeException",
   XMLParseException: "XNIException",
   URI$MalformedURIException: "IOException",
+  MalformedURLException: "IOException",
   // org.xml.sax (src/java/sax.ts).
   SAXException: "Exception",
   SAXParseException: "SAXException",
@@ -110,6 +111,7 @@ const PACKAGE: Record<string, string> = {
   XNIException: "org.apache.xerces.xni",
   XMLParseException: "org.apache.xerces.xni.parser",
   URI$MalformedURIException: "org.apache.xerces.util",
+  MalformedURLException: "java.net",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",
 };

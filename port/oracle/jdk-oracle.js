@@ -1025,6 +1025,15 @@ function run(c) {
       var lo2 = new java.util.Locale(str(c.lang2), str(c.country2));
       return { language: js(lo.getLanguage()), country: js(lo.getCountry()), str: js(lo.toString()), equals: lo.equals(lo2), isDefault: lo.equals(java.util.Locale.getDefault()) };
     }
+    case "url": {
+      var url = new java.net.URL(c.spec === null ? null : str(c.spec));
+      return {
+        protocol: js(url.getProtocol()), authority: js(url.getAuthority()), userInfo: js(url.getUserInfo()), host: js(url.getHost()),
+        port: url.getPort() | 0, path: js(url.getPath()), query: js(url.getQuery()), ref: js(url.getRef()), file: js(url.getFile()),
+        str: String(url.toString()),
+      };
+    }
+    case "parseDecode": return units(Java.type("sun.net.www.ParseUtil").decode(str(c.s)));
     case "localeConst": {
       var le = java.util.Locale.ENGLISH;
       return { language: js(le.getLanguage()), country: js(le.getCountry()), str: js(le.toString()), same: le === java.util.Locale.ENGLISH, isDefault: le.equals(java.util.Locale.getDefault()) };

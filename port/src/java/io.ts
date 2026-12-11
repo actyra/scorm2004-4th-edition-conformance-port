@@ -356,6 +356,8 @@ export interface HostFileSystem {
   openForRead(path: string): { handle: number } | { reason: string };
   /** Reads up to max (> 0) bytes from the handle's position: fewer at the end, none (empty) past it. */
   read(handle: number, max: number): Uint8Array;
+  /** The bytes from the handle's position to the file's end (FileInputStream.available on a file). */
+  remaining(handle: number): number;
   /**
    * Opens the file at path for writing at its end, creating it when it is missing (FileOutputStream with
    * append true): a handle, or the reason Windows gives, as openForWrite.
@@ -444,6 +446,23 @@ export class JavaFileInputStream implements JavaFileReadStream {
     if (got.length === 0) return -1;
     b.set(got, 0);
     return got.length;
+  }
+
+  /**
+   * read(byte[], int, int), as BufferedInputStream calls it: up to len bytes at off, -1 at the end. Its only
+   * caller checked the bounds and a count above 0 and never reads after close, so Java's checks for those are
+   * not reached here.
+   */
+  read$BII(b: Uint8Array | Int8Array, off: number, len: number): number {
+    const got = this.fs.read(this.handle, len);
+    if (got.length === 0) return -1;
+    b.set(got, off);
+    return got.length;
+  }
+
+  /** available(): the bytes left in the file, as Java 8 answers for a file on Windows; called only while open. */
+  available(): number {
+    return this.fs.remaining(this.handle);
   }
 
   /** close(): releases the file once; a second close does nothing. */
