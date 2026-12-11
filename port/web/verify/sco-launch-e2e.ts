@@ -26,6 +26,8 @@
  *     view's HTML; the log's HTML keeps the link; a file:/// link to a missing file opens a 404, and an
  *     ordinary link is left to the browser (endOfTest).
  *
+ * The pages' time zone is Nepal's (ZONE), and the log's name must hold the time there.
+ *
  *   node --experimental-strip-types --no-warnings web/verify/sco-launch-e2e.ts
  */
 import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -95,6 +97,9 @@ chrome.on("Page.javascriptDialogOpening", (p, s) => {
 });
 await chrome.send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
 
+/** The time zone this check's pages are in: Nepal's, which is neither a whole nor a half hour from UTC. */
+const ZONE = "Asia/Kathmandu";
+
 async function openTab(label: string): Promise<Tab> {
   const { targetId } = (await chrome.send("Target.createTarget", { url: "about:blank" })) as { targetId: string };
   const { sessionId } = (await chrome.send("Target.attachToTarget", { targetId, flatten: true })) as { sessionId: string };
@@ -110,6 +115,8 @@ async function openTab(label: string): Promise<Tab> {
   await send("Page.enable");
   await send("Runtime.enable");
   await send("DOM.enable");
+  // The run's time zone is its own, not the machine's (the test run's is UTC): a log's name is the local time.
+  await send("Emulation.setTimezoneOverride", { timezoneId: ZONE });
   const evaluate = async (expr: string, gesture = false): Promise<unknown> => {
     const limit = new Promise<never>((_, reject) => setTimeout(() => reject(new Error(`${label}: no answer in 20 s to ${expr.slice(0, 120)}`)), 20000).unref());
     const r = (await Promise.race([send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true, userGesture: gesture }), limit])) as { result: { value?: unknown }; exceptionDetails?: { text: string; exception?: { description?: string } } };
@@ -243,6 +250,10 @@ async function endOfTest(tab: Tab, label: string): Promise<void> {
     return;
   }
   if (!detailed.href.startsWith("file:///C:/ADL/SCORM_2004_4th_Ed_TS_V1.0_ST/TestSuite/Logs/SCO/")) problems.push(`${label}: the detailed log's link is ${detailed.href}`);
+  const stamp = /\/(\d{4}-\d\d-\d\d_\d\d\.\d\d)\.[^/]*\/[^/]*$/.exec(detailed.href)?.[1] ?? "";
+  // Since the test began, less than an hour ago: the log's minute is one of the last sixty there.
+  const local = (at: number): string => new Date(at + (5 * 60 + 45) * 60000).toISOString().slice(0, 16).replace("T", "_").replace(":", ".").replace("_00.", "_24.");
+  if (!Array.from({ length: 60 }, (_, i) => local(Date.now() - i * 60000)).includes(stamp)) problems.push(`${label}: the detailed log's time is "${stamp}", and in ${ZONE} it is ${local(Date.now())}`);
   if (detailed.target !== "_blank") problems.push(`${label}: the detailed log's link has target ${detailed.target}`);
 
   step(`${label}: clicking the log's link to the detailed log`);

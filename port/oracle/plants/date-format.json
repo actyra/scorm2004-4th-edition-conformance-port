@@ -33,7 +33,7 @@
     {
       "name": "getOffset: an unknown zone is UTC",
       "file": "src/java/TimeZone.ts",
-      "from": "    if (segs === undefined) throw new Error(`TimeZone.getOffset is not supported by the port for ${this.id}: its offsets are not carried (src/java/ZoneOffsets.ts)`);",
+      "from": "    if (segs === undefined) throw new Error(`TimeZone.getOffset is not supported by the port for ${this.id}: it is not a zone Java 8 knows (src/java/ZoneOffsets.ts)`);",
       "to": "    if (segs === undefined) return 0;"
     }
   ],

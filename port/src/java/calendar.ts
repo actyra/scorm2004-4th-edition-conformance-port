@@ -34,12 +34,11 @@ import { JavaTimeZone } from "./TimeZone.ts";
  * to seconds, modulo 60. A zone moves the second only through an offset that is not whole minutes, and in
  * Java 8's tzdata none holds after 1972-01-07T00:44:30Z, when Africa/Monrovia left -0:44:30
  * (oracle/probes/minute-offsets-probe.js, all 632 ids). So from that instant on, any zone gives the second
- * of the UTC time, and a host in a zone the port does not carry still works. Before it, the port answers
- * only for a zone whose offsets it carries (all whole minutes) or a custom zone, and refuses any other
- * (JavaTimeZone.getOffset). Checked by jdk-oracle case "calendarSecond" against Java 8: the carried zones
- * and custom ones around the epoch, a second, a minute, their offset changes, the cutoff and the carried
- * range's end, custom zones before the epoch (where the second is floored), and uncarried zones from the
- * cutoff on. Any other field is refused.
+ * of the UTC time. Before it, the port refuses Monrovia, whose offset is the one that is not whole minutes,
+ * and an instant before 1970 in any zone but a custom one (JavaTimeZone.getOffset). Checked by jdk-oracle
+ * case "calendarSecond" against Java 8: five zones and two custom ones around the epoch, a second, a minute,
+ * their offset changes, the cutoff and the carried range's end, custom zones before the epoch (where the
+ * second is floored), and four other zones from the cutoff on. Any other field is refused.
  */
 /** 1972-01-07T00:44:30Z: from here on, every zone's offset in Java 8's tzdata is whole minutes. */
 const WHOLE_MINUTE_OFFSETS_FROM = 63593070000n;
@@ -66,11 +65,10 @@ export class JavaCalendar {
   /** get(int): only SECOND. */
   get(field: number): number {
     if (field !== JavaCalendar.SECOND) throw new Error(`Calendar.get(${field}): only SECOND is supported by the port`);
-    // Before the cutoff only the carried zones are known to hold whole-minute offsets (every one in
-    // src/java/ZoneOffsets.ts is, test/jdk-shim.test.ts checks them all; a custom zone is by its form):
-    // getOffset refuses any other zone, or an instant it does not carry. A whole-minute offset never moves
-    // the second, so the answer is the UTC time's.
-    if (this.time < WHOLE_MINUTE_OFFSETS_FROM) this.zone.getOffset(this.time);
+    // A whole-minute offset never moves the second, so the answer is the UTC time's. From the cutoff on every
+    // zone's offset is one (test/jdk-shim.test.ts checks them all); before it Monrovia's was not, and getOffset
+    // refuses an instant it does not carry.
+    if (this.time < WHOLE_MINUTE_OFFSETS_FROM && this.zone.getOffset(this.time) % 60000 !== 0) throw new Error(`Calendar.get(SECOND) is not supported by the port for ${this.zone.getID()} at ${this.time}: its offset is not whole minutes`);
     const seconds = this.time >= 0n ? this.time / 1000n : -((-this.time + 999n) / 1000n); // floor
     return Number(((seconds % 60n) + 60n) % 60n);
   }

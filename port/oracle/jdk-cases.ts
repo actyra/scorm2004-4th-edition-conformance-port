@@ -759,6 +759,7 @@ function* cases(): Generator<JdkCase> {
   yield* charsCases();
   yield* messageFormatCases();
   yield* printWriterCases();
+  yield* everyZoneCases();
 }
 
 /**
@@ -972,17 +973,26 @@ function* charIoCases(): Generator<JdkCase> {
   }
 }
 
+/** The zones whose offset changes the cases try one by one: New York, with each kind of zone beside it. */
+const CASE_ZONES = ["America/New_York", "Australia/Sydney", "Asia/Kolkata", "Europe/London", "UTC"];
+/** Zones of the record (oracle/jdk-zone-rules.json), all of them when none are named. */
+function recordedZones(ids?: string[]): { start: number; end: number; zones: { id: string; segments: [number, number][] }[] } {
+  const rec = JSON.parse(readFileSync(new URL("./jdk-zone-rules.json", import.meta.url), "utf8")) as { start: number; end: number; zones: { id: string; history: number }[]; histories: [number, number][][] };
+  const zones = new Map(rec.zones.map((z) => [z.id, rec.histories[z.history]]));
+  return { start: rec.start, end: rec.end, zones: (ids ?? [...zones.keys()]).map((id) => ({ id, segments: zones.get(id) ?? [] })) };
+}
+
 /**
  * Added for phase1/scorte-shims: Calendar.getInstance().get(SECOND) (SCORTETester.launchSCO), the clock pinned
- * and the default zone set. The carried zones (src/java/ZoneOffsets.ts, from oracle/jdk-zone-rules.json) and
+ * and the default zone set. Five zones the port carries (CASE_ZONES) and
  * two custom ones at instants around the epoch, a second, a minute, their first offset changes, the
  * whole-minute cutoff (1972-01-07T00:44:30Z, src/java/calendar.ts), ADL's pinned clocks and the carried
- * range's end; then past that end, and zones the port does not carry (Chicago, Kathmandu at +5:45,
+ * range's end; then past that end, and other zones (Chicago, Kathmandu at +5:45,
  * Chatham at +12:45, Monrovia, whose -0:44:30 ended at the cutoff) from the cutoff on, where the port gives
  * the UTC second; then custom zones before the epoch.
  */
 function* calendarSecondCases(): Generator<JdkCase> {
-  const rec = JSON.parse(readFileSync(new URL("./jdk-zone-rules.json", import.meta.url), "utf8")) as { start: number; end: number; zones: { id: string; segments: [number, number][] }[] };
+  const rec = recordedZones(CASE_ZONES);
   const CUTOFF = 63593070000;
   const ADL_CLOCKS = [1228694400000, 1234567890123];
   for (const zone of [...rec.zones.map((z) => z.id), "GMT+05:30", "GMT-03:00"]) {
@@ -1337,13 +1347,13 @@ function* loggingCases(): Generator<JdkCase> {
 }
 
 /**
- * SimpleDateFormat (src/java/SimpleDateFormat.ts) in every zone the port carries offsets for
- * (oracle/jdk-zone-rules.json), and two custom zones: ADL's pattern at each recorded transition, 1 ms before
+ * SimpleDateFormat (src/java/SimpleDateFormat.ts) in five zones the port carries offsets for (CASE_ZONES),
+ * and two custom zones: ADL's pattern at each recorded transition, 1 ms before
  * and after (the repeated and the skipped hour); local midnight (kk prints 24); milliseconds 0, 7, 42 and 999;
  * the range's ends and 2^31 seconds; 64 spread instants; other letter counts; and the two nulls.
  */
 function* formatCases(): Generator<JdkCase> {
-  const rec = JSON.parse(readFileSync(new URL("./jdk-zone-rules.json", import.meta.url), "utf8")) as { start: number; end: number; zones: { id: string; segments: [number, number][] }[] };
+  const rec = recordedZones(CASE_ZONES);
   const ADL = "yyyy-MM-dd_kk.mm.ssS";
   const zones = [...rec.zones.map((z) => z.id), "GMT+05:30", "GMT-03:00"];
   for (const zone of zones) {
@@ -1366,6 +1376,17 @@ function* formatCases(): Generator<JdkCase> {
   }
   yield { fn: "format", zone: "America/New_York", pattern: null, ms: "0" };
   yield { fn: "format", zone: "America/New_York", pattern: ADL, ms: null };
+}
+
+/**
+ * SimpleDateFormat in every zone Java 8 knows (oracle/jdk-zone-rules.json): ADL's pattern in a January and a
+ * July of 2026 (the two hemispheres' summers), at the epoch (Monrovia's offset held seconds until 1972) and at
+ * the zone's last recorded change of offset.
+ */
+function* everyZoneCases(): Generator<JdkCase> {
+  for (const { id, segments } of recordedZones().zones) {
+    for (const ms of [0, Date.UTC(2026, 0, 15, 15), Date.UTC(2026, 6, 15, 15), segments[segments.length - 1][0] + 1]) yield { fn: "format", zone: id, pattern: "yyyy-MM-dd_kk.mm.ssS", ms: String(ms) };
+  }
 }
 
 /**

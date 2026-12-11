@@ -1193,7 +1193,7 @@ test("System.currentTimeMillis and new Date() read only the host clock, once per
   }
 });
 
-test("Calendar.getInstance reads the zone, then the clock; get refuses other fields, and an uncarried offset before 1972-01-07T00:44:30Z", () => {
+test("Calendar.getInstance reads the zone, then the clock; get refuses other fields, and an offset of part minutes (Monrovia's, before 1972-01-07T00:44:30Z)", () => {
   const prop = JavaSystem.getProperty("user.timezone");
   const at = (zone: string, ms: bigint, field = JavaCalendar.SECOND): number => {
     setHostZone(zone);
@@ -1228,13 +1228,14 @@ test("Calendar.getInstance reads the zone, then the clock; get refuses other fie
     setHostZone(null);
   }
   assert.throws(() => at("UTC", 0n, 12), /Calendar.get\(12\): only SECOND is supported by the port/);
-  // Before the cutoff an uncarried zone's offset is not known, Monrovia's (-0:44:30) included; from it on, any zone.
-  assert.throws(() => at("Africa/Monrovia", 63593069999n), /TimeZone.getOffset is not supported by the port for Africa\/Monrovia/);
-  assert.throws(() => at("America/Chicago", 0n), /TimeZone.getOffset is not supported by the port for America\/Chicago/);
+  assert.throws(() => at("Africa/Monrovia", 63593069999n), /Calendar.get\(SECOND\) is not supported by the port for Africa\/Monrovia at 63593069999/);
+  assert.throws(() => at("Not/AZone", 0n), /TimeZone.getOffset is not supported by the port for Not\/AZone/);
+  assert.equal(at("America/Chicago", 0n), 0);
   assert.equal(at("Africa/Monrovia", 63593070000n), 30);
   assert.equal(at("America/Chicago", 63593070000n), 30);
   assert.equal(at("America/New_York", 63593069999n), 29);
-  // No carried offset fails the whole-minute check from 1970 on (a custom zone cannot either, by its form).
-  for (const [zone, segs] of ZONE_OFFSETS) for (const [start, offset] of segs) assert.ok(offset % 60000 === 0, `${zone} from ${start}: ${offset}`);
+  // No zone's offset is part minutes from the cutoff on (a custom zone's cannot be, by its form).
+  const part = [...ZONE_OFFSETS].flatMap(([zone, segs]) => segs.flatMap(([, offset], i) => (offset % 60000 !== 0 ? [[zone, segs[i + 1][0]]] : [])));
+  assert.deepEqual(part, [["Africa/Monrovia", 63593070000]]);
   assert.throws(() => at("Europe/London", -1n), /offsets are carried from 1970 to 2100 only/);
 });
