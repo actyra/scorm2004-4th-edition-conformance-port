@@ -9,6 +9,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { throwJava } from "../src/java/runtime.ts";
 import { fromJs, invokeJava, JavaException, PAGE_OBJECT_CLASS, parameterTypes, type JavaArg, type JavaMethod } from "../web/host/liveconnect.ts";
 
 type ScenarioArg = { t: "null" } | { t: "String"; v: string } | { t: "Boolean"; v: boolean } | { t: "Integer"; v: number } | { t: "Double"; v: string } | { t: "JSObject"; text: string };
@@ -167,6 +168,25 @@ test("liveconnect: types and results ADL's applets do not have are refused", () 
   assert.throws(() => invokeJava(two, "X", t, "two", [{ t: "null" }]), /a choice between methods of equal cost \(two\) is not modeled/);
   // A tie broken by a later, cheaper method is not a tie: a Boolean costs 0 to Boolean and 50 to String.
   assert.equal(invokeJava(two, "X", t, "two", [{ t: "Boolean", v: true }]), undefined);
+});
+
+test("liveconnect: an exception a method throws reaches the page as an Error with Throwable.toString()'s text", () => {
+  const one = (f: () => void): unknown => invokeJava([{ name: "f", descriptor: "()V", ts: "f" }], "X", { f }, "f", []);
+  const message = (f: () => void): string => {
+    try {
+      one(f);
+    } catch (e) {
+      assert.ok(e instanceof Error);
+      return e.message;
+    }
+    throw new Error("nothing thrown");
+  };
+  assert.equal(message(() => throwJava("IllegalArgumentException", "Element improperly specified")), "java.lang.IllegalArgumentException: Element improperly specified");
+  assert.equal(message(() => throwJava("NoSuchElementException")), "java.util.NoSuchElementException");
+  assert.equal(message(() => void (null as unknown as { x: number }).x), "java.lang.NullPointerException");
+  // Anything else is an error of the port, and passes as it is.
+  const own = new Error("the JVM has ended");
+  assert.throws(() => one(() => { throw own; }), (e: unknown) => e === own);
 });
 
 test("liveconnect: a method the port's class lacks is an error of the port, not a Java exception", () => {

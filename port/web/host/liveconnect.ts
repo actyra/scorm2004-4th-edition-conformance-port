@@ -19,6 +19,7 @@
  * Which Java value the browser hands over for a JavaScript value (fromJs) is NOT from the plug-in's Java code:
  * the browser side made it. It is assumed here, and D6 lists what the IE-mode recording is to settle.
  */
+import { asJava } from "../../src/java/runtime.ts";
 
 /** A Java value as the browser side hands it to the plug-in (sun.plugin2.liveconnect.ArgumentHelper's tags). */
 export type JavaArg =
@@ -169,7 +170,14 @@ export function invokeJava(methods: readonly JavaMethod[], className: string, ta
   const owner = (best.static ? (target as { constructor: unknown }).constructor : target) as Record<string, (...a: unknown[]) => unknown>;
   const f = owner[best.ts];
   if (typeof f !== "function") throw new Error(`LiveConnect: ${className} has no ${best.static ? "static " : ""}method ${best.ts} in the port (${best.name}${best.descriptor})`);
-  const r = f.apply(owner, javaArgs);
+  let r: unknown;
+  try {
+    r = f.apply(owner, javaArgs);
+  } catch (e) {
+    // An exception the method throws reaches the page as the plug-in's own do: an error with the exception's text.
+    const j = asJava(e);
+    throw j === null ? e : new Error(j.toString());
+  }
   return returnType(best.descriptor) === "V" ? undefined : r;
 }
 
