@@ -11,12 +11,12 @@ import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
 import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
-import { JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaStack, JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/java/Random.ts";
 import { PropertyResourceBundle, parseProperties } from "../src/java/properties.ts";
-import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase } from "../src/java/casing.ts";
+import { javaBooleanValueOf, javaCharToLowerCase, javaCharToUpperCase, javaEqualsIgnoreCase, javaGetType, javaIsISOControl, javaIsSpaceChar, javaToLowerCase, javaToUpperCase, javaToUpperCaseLocale } from "../src/java/casing.ts";
 import { javaGetBytes, javaNewString } from "../src/java/charset.ts";
 import { JavaArrayList, type JavaIterator } from "../src/java/collections.ts";
 import { javaIsLowerCase, javaIsUpperCase } from "../src/java/casing.ts";
@@ -131,7 +131,7 @@ function fromBits(bits: string): number {
 }
 
 function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
-  let v = new JavaVector<string | null>();
+  let v: JavaVector<string | null> = new JavaVector<string | null>();
   return ops.map(([op, a, b]) => {
     try {
       let r: unknown;
@@ -153,6 +153,9 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
         case "isEmpty": r = v.isEmpty(); break;
         case "clear": v.clear(); r = null; break;
         case "copy": v = JavaVector.new$Collection(v); r = v.size(); break;
+        case "newStack": v = JavaStack.new$() as JavaStack<string | null>; r = v.size(); break;
+        case "push": r = (v as JavaStack<string | null>).push(a as string | null); break;
+        case "pop": r = (v as JavaStack<string | null>).pop(); break;
         case "copyNull": v = JavaVector.new$Collection<string | null>(null); r = v.size(); break;
         case "newCap": v = JavaVector.new$I(a as number) as JavaVector<string | null>; r = v.size(); break;
         case "size": r = v.size(); break;
@@ -493,6 +496,7 @@ function run(c: JdkCase): unknown {
       const h = c.cap === undefined ? new JavaHashtable<string | number, string>() : new JavaHashtable<string | number, string>(c.cap);
       for (const op of c.ops) {
         if (op[0] === "put") h.put(op[1], op[2]);
+        else if (op[0] === "clear") h.clear();
         else h.remove(op[1]);
       }
       const keys: unknown[] = [];
@@ -945,6 +949,11 @@ function run(c: JdkCase): unknown {
     case "caseTable": return caseTable(c.which);
     case "toLowerCase": return units(javaToLowerCase(c.s));
     case "toUpperCase": return units(javaToUpperCase(c.s));
+    case "localeConst": {
+      const le = JavaLocale.ENGLISH;
+      return { language: le.getLanguage(), country: le.getCountry(), str: le.toString(), same: le === JavaLocale.ENGLISH, isDefault: le.equals(JavaLocale.getDefault()) };
+    }
+    case "upperLocale": return units(javaToUpperCaseLocale(c.s, c.locale === "ENGLISH" ? JavaLocale.ENGLISH : c.locale === null ? null : JavaLocale.new$SS(c.locale[0], c.locale[1])));
     case "equalsIgnoreCase": return javaEqualsIgnoreCase(c.a, c.b);
     case "caseInsensitive": return javaCaseInsensitiveCompare(c.a, c.b);
     case "identityHashNull": return javaIdentityHashCode(null);
@@ -1238,4 +1247,17 @@ test("Calendar.getInstance reads the zone, then the clock; get refuses other fie
   const part = [...ZONE_OFFSETS].flatMap(([zone, segs]) => segs.flatMap(([, offset], i) => (offset % 60000 !== 0 ? [[zone, segs[i + 1][0]]] : [])));
   assert.deepEqual(part, [["Africa/Monrovia", 63593070000]]);
   assert.throws(() => at("Europe/London", -1n), /offsets are carried from 1970 to 2100 only/);
+});
+
+test("String.toUpperCase(Locale) refuses tr, az and lt with a plain Error, once a char would change", () => {
+  for (const lang of ["tr", "az", "lt"]) {
+    const locale = JavaLocale.new$SS(lang, "");
+    // Java reads the language only after it finds a char that changes, so a string with none comes back.
+    assert.equal(javaToUpperCaseLocale("ABC-8", locale), "ABC-8");
+    assert.equal(javaToUpperCaseLocale("", locale), "");
+    assert.throws(
+      () => javaToUpperCaseLocale("utf-8", locale),
+      (e: unknown) => e instanceof Error && !(e instanceof JavaException) && e.message === `String.toUpperCase(Locale) for the language ${lang} is not supported by the port`,
+    );
+  }
 });

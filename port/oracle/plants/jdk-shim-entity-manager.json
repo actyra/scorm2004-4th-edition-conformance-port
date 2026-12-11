@@ -1,0 +1,27 @@
+{
+ "plants": [
+  { "name": "EmptyStackException a NoSuchElementException", "file": "src/java/runtime.ts", "from": "  EmptyStackException: \"RuntimeException\",", "to": "  EmptyStackException: \"NoSuchElementException\"," },
+  { "name": "EmptyStackException in java.lang", "file": "src/java/runtime.ts", "from": "  EmptyStackException: \"java.util\",\n", "to": "" },
+  { "name": "EOFException not an IOException", "file": "src/java/runtime.ts", "from": "  EOFException: \"IOException\",", "to": "  EOFException: \"Exception\"," },
+  { "name": "push returns nothing", "file": "src/java/runtime.ts", "from": "    this.addElement(e);\n    return e;", "to": "    this.addElement(e);\n    return null as T;" },
+  { "name": "push puts at the bottom", "file": "src/java/runtime.ts", "from": "  push(e: T): T {\n    this.addElement(e);", "to": "  push(e: T): T {\n    this.insertElementAt(e, 0);" },
+  { "name": "pop leaves the top", "file": "src/java/runtime.ts", "from": "    const e = this.peek();\n    this.removeElementAt(n - 1);\n    return e;", "to": "    const e = this.peek();\n    return e;" },
+  { "name": "pop takes the bottom", "file": "src/java/runtime.ts", "from": "    this.removeElementAt(n - 1);\n    return e;", "to": "    this.removeElementAt(0);\n    return e;" },
+  { "name": "an empty stack pops null", "file": "src/java/runtime.ts", "from": "    if (n === 0) throwJava(\"EmptyStackException\");\n", "to": "    if (n === 0) return null as T;\n" },
+  { "name": "an empty stack throws the Vector's exception", "file": "src/java/runtime.ts", "from": "    if (n === 0) throwJava(\"EmptyStackException\");\n", "to": "" },
+  { "name": "a new Stack is a Vector", "file": "src/java/runtime.ts", "from": "  static override new$(): JavaStack<unknown> {\n    return new JavaStack<unknown>();", "to": "  static override new$(): JavaStack<unknown> {\n    return new JavaVector<unknown>() as JavaStack<unknown>;" },
+  { "name": "a null locale accepted", "file": "src/java/casing.ts", "from": "  if (locale === null) throwJava(\"NullPointerException\");\n  const up", "to": "  const up" },
+  { "name": "a null locale checked only once a char changes", "file": "src/java/casing.ts", "from": "  if (locale === null) throwJava(\"NullPointerException\");\n  const up = javaToUpperCase(s);\n  if (up === s) return s;", "to": "  const up = javaToUpperCase(s);\n  if (up === s) return s;\n  if (locale === null) throwJava(\"NullPointerException\");" },
+  { "name": "the language read before a char changes", "file": "src/java/casing.ts", "from": "  const up = javaToUpperCase(s);\n  if (up === s) return s;\n  const lang = locale.getLanguage();", "to": "  const lang = locale.getLanguage();\n  if (lang === \"tr\" || lang === \"az\" || lang === \"lt\") throw new Error(`String.toUpperCase(Locale) for the language ${lang} is not supported by the port`);\n  const up = javaToUpperCase(s);\n  if (up === s) return s;" },
+  { "name": "tr cased as English", "file": "src/java/casing.ts", "from": "  if (lang === \"tr\" || lang === \"az\" || lang === \"lt\") throw new Error", "to": "  if (lang === \"az\" || lang === \"lt\") throw new Error" },
+  { "name": "the casing taken from toLowerCase", "file": "src/java/casing.ts", "from": "  const up = javaToUpperCase(s);\n  if (up === s) return s;", "to": "  const up = javaToLowerCase(s);\n  if (up === s) return s;" },
+  { "name": "the refusal a Java exception", "file": "src/java/casing.ts", "from": "  if (lang === \"tr\" || lang === \"az\" || lang === \"lt\") throw new Error(`String.toUpperCase(Locale) for the language ${lang} is not supported by the port`);", "to": "  if (lang === \"tr\" || lang === \"az\" || lang === \"lt\") throwJava(\"IllegalArgumentException\", `String.toUpperCase(Locale) for the language ${lang} is not supported by the port`);" },
+  { "name": "ENGLISH with a country", "file": "src/java/Locale.ts", "from": "  static readonly ENGLISH: JavaLocale = new JavaLocale(\"en\", \"\");", "to": "  static readonly ENGLISH: JavaLocale = new JavaLocale(\"en\", \"GB\");" },
+  { "name": "ENGLISH a new Locale at each read", "file": "src/java/Locale.ts", "from": "  static readonly ENGLISH: JavaLocale = new JavaLocale(\"en\", \"\");", "to": "  static get ENGLISH(): JavaLocale {\n    return new JavaLocale(\"en\", \"\");\n  }" },
+  { "name": "ENGLISH the default", "file": "src/java/Locale.ts", "from": "  static readonly ENGLISH: JavaLocale = new JavaLocale(\"en\", \"\");", "to": "  static readonly ENGLISH: JavaLocale = JavaLocale.DEFAULT;" },
+  { "name": "clear leaves the entries", "file": "src/java/Hashtable.ts", "from": "    this.table.fill(null);\n    this.count = 0;", "to": "    this.count = 0;" },
+  { "name": "clear leaves the count", "file": "src/java/Hashtable.ts", "from": "    this.table.fill(null);\n    this.count = 0;", "to": "    this.table.fill(null);" },
+  { "name": "clear makes a new table of 11", "file": "src/java/Hashtable.ts", "from": "  clear(): void {\n    this.table.fill(null);", "to": "  clear(): void {\n    (this as unknown as { table: unknown[] }).table = new Array(11).fill(null);" }
+ ],
+ "equivalent": []
+}

@@ -1,0 +1,683 @@
+[
+ {
+  "name": "the constructor, and reads to the end of the text",
+  "steps": [
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "x"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "abcdefghij"
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     4
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     0
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     4,
+     0
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "klmnop"
+    ],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     1,
+     2
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     3,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     3
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     ""
+    ],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     0
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "é😀中z"
+    ],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     2
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   }
+  ]
+ },
+ {
+  "name": "the bounds, a null array, and close",
+  "steps": [
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "abcdef"
+    ],
+    "as": "r"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLStringBuffer",
+    "desc": "(I)V",
+    "args": [
+     4
+    ],
+    "as": "b"
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "as": "c"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     -1,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     5,
+     0
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     4,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     -1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     5
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     3,
+     2
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     2,
+     2
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     null,
+     0,
+     0
+    ]
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     3
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     -1,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     0
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "gh"
+    ],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     1
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ij"
+    ],
+    "as": "r"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   },
+   {
+    "call": "r",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "r",
+    "method": "read",
+    "desc": "([CII)I",
+    "args": [
+     {
+      "ref": "c"
+     },
+     0,
+     4
+    ]
+   },
+   {
+    "get": "b",
+    "field": "ch",
+    "canon": "chars"
+   }
+  ]
+ }
+]

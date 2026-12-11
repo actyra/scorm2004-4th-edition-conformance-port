@@ -418,7 +418,7 @@ var M = {
   split1: m("split", [STR]), split2: m("split", [STR, INT]), replaceAll: m("replaceAll", [STR, STR]),
   replaceFirst: m("replaceFirst", [STR, STR]), substring1: m("substring", [INT]), substring2: m("substring", [INT, INT]),
   charAt: m("charAt", [INT]), trim: m("trim", []),
-  toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
+  toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), toUpperCaseLocale: m("toUpperCase", [Java.type("java.util.Locale").class]), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
   getBytes: m("getBytes", [STR]), lastIndexOf: m("lastIndexOf", [STR]),
   concat: m("concat", [STR]), regionMatches: m("regionMatches", [Java.type("boolean").class, INT, STR, INT, INT]), hashCode: m("hashCode", []),
   replaceChar: m("replace", [Java.type("char").class, Java.type("char").class]),
@@ -591,6 +591,7 @@ function run(c) {
       c.ops.forEach(function (op) {
         var key = typeof op[1] === "number" ? Integer.valueOf(op[1] | 0) : new JString(op[1]);
         if (op[0] === "put") h.put(key, new JString(op[2]));
+        else if (op[0] === "clear") h.clear();
         else h.remove(key);
       });
       var keys = [];
@@ -1024,6 +1025,14 @@ function run(c) {
       var lo2 = new java.util.Locale(str(c.lang2), str(c.country2));
       return { language: js(lo.getLanguage()), country: js(lo.getCountry()), str: js(lo.toString()), equals: lo.equals(lo2), isDefault: lo.equals(java.util.Locale.getDefault()) };
     }
+    case "localeConst": {
+      var le = java.util.Locale.ENGLISH;
+      return { language: js(le.getLanguage()), country: js(le.getCountry()), str: js(le.toString()), same: le === java.util.Locale.ENGLISH, isDefault: le.equals(java.util.Locale.getDefault()) };
+    }
+    case "upperLocale": {
+      var ul = c.locale === "ENGLISH" ? java.util.Locale.ENGLISH : c.locale === null ? null : new java.util.Locale(str(c.locale[0]), str(c.locale[1]));
+      return units(call(M.toUpperCaseLocale, recv(c.s), ul));
+    }
     case "dataInput": {
       // A DataInputStream over the bytes, read op by op: z readBoolean, b readByte, ub readUnsignedByte,
       // us readUnsignedShort, i readInt, l readLong (decimal text), utf readUTF (UTF-16 units). The values
@@ -1186,6 +1195,9 @@ function run(c) {
             case "isEmpty": r = v.isEmpty(); break;
             case "clear": v.clear(); r = null; break;
             case "copy": v = new Vector(v); r = v.size(); break;
+            case "newStack": v = new java.util.Stack(); r = v.size(); break;
+            case "push": r = v.push(str(op[1])); break;
+            case "pop": r = v.pop(); break;
             case "copyNull": v = new (Java.type("java.util.Vector")["(java.util.Collection)"])(null); r = v.size(); break;
             case "newCap": v = new (Java.type("java.util.Vector")["(int)"])(op[1]); r = v.size(); break;
             case "size": r = v.size(); break;
