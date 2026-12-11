@@ -109,7 +109,14 @@ export class Chrome {
     const file = join(profile, "DevToolsActivePort");
     for (let i = 0; i < 120; i++) {
       if (existsSync(file)) {
-        const [p, path] = readFileSync(file, "utf8").split(/\r?\n/);
+        let text = "";
+        try {
+          text = readFileSync(file, "utf8");
+        } catch (e) {
+          // Windows refuses the read while Chrome is writing the file.
+          if ((e as NodeJS.ErrnoException).code !== "EBUSY") throw e;
+        }
+        const [p, path] = text.split(/\r?\n/);
         if (p && path) {
           const ws = new WebSocket(`ws://127.0.0.1:${p}${path}`);
           await new Promise((r) => ws.addEventListener("open", r, { once: true }));
