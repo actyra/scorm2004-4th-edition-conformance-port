@@ -114,6 +114,48 @@ function shownBytes(b) {
 }
 
 /**
+ * Case printWriter (oracle/jdk-cases.ts PrintWriterOp): one PrintWriter(OutputStream) over a UTF-8
+ * PrintStream on a ByteArrayOutputStream; each op records { ret } or { thr }, bytes the buffer so far as
+ * case charIo records bytes. The default charset must be UTF-8, as the port assumes (src/java/PrintWriter.ts).
+ */
+function printWriterOps(ops) {
+  var cs = String(Java.type("java.nio.charset.Charset").defaultCharset().name());
+  if (cs !== "UTF-8") throw new Error("printWriter: the default charset is " + cs + ", not UTF-8");
+  var PW = Java.type("java.io.PrintWriter")["(java.io.OutputStream)"];
+  var buf = new (Java.type("java.io.ByteArrayOutputStream"))();
+  var ps = new (Java.type("java.io.PrintStream"))(buf, true, "UTF-8");
+  var pw = null;
+  return ops.map(function (op) {
+    try {
+      switch (op[0]) {
+        case "new": pw = new PW(ps); return { ret: "made" };
+        case "newNull": pw = new PW(null); return { ret: "made" };
+        case "print": {
+          var text = null;
+          if (op[1] !== null) { var parts = []; for (var k = 0; k < op[2]; k++) parts.push(op[1]); text = str(parts.join("")); }
+          pw["print(java.lang.String)"](text);
+          return { ret: "printed" };
+        }
+        case "char": pw["print(char)"](Java.type("java.lang.Character").valueOf(op[1])); return { ret: "printed" };
+        case "int": pw["print(int)"](op[1]); return { ret: "printed" };
+        case "println": pw.println(); return { ret: "printed" };
+        case "flush": pw.flush(); return { ret: "flushed" };
+        case "bytes": {
+          var raw = buf.toByteArray();
+          var b = [];
+          for (var i = 0; i < raw.length; i++) b.push(raw[i] & 0xff);
+          return { ret: shownBytes(b) };
+        }
+        default: throw new Error("bad printWriter op " + op[0]);
+      }
+    } catch (e) {
+      if (!(e instanceof Throwable)) throw e;
+      return { thr: String(e.toString()) };
+    }
+  });
+}
+
+/**
  * Case charIo: ops on a fresh temporary folder T, written "${T}" as in fsOps, over objects named by id (see
  * oracle/jdk-cases.ts CharIoOp). The default charset must be UTF-8, as the port assumes (src/java/chario.ts).
  * Each op records { ret } or { thr }. T is deleted after; objects left open are closed first.
@@ -801,6 +843,7 @@ function run(c) {
     }
     case "fsOps": return fsOps(c.ops);
     case "charIo": return charIo(c.ops);
+    case "printWriter": return printWriterOps(c.ops);
     case "utf8Decode": return utf8Decode(c.seqs);
     case "logging": return loggingOps(c.ops);
     case "format": {

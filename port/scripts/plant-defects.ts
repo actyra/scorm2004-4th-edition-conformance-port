@@ -2,7 +2,16 @@
  * Shows that a replay test discriminates: plants one defect at a time in a translated file, runs the
  * test, and requires it to fail. Restores the file after every plant and checks the restore.
  *
- *   npm run plant -- test/validators.test.ts oracle/plants/validators.json
+ *   npm run plant -- test/validators.test.ts oracle/plants/validators.json [test name pattern]
+ *
+ * A test name pattern (node --test-name-pattern) runs only the tests it matches, for a plant file aimed at one
+ * test of a long file (jdk-shim.test.ts runs every jdk-oracle case). With one, a baseline run comes first: it
+ * must pass and must run at least one test, or the plants would be "caught" by a test that fails anyway, or
+ * "missed" because nothing ran.
+ *
+ * Before planting, the file's original text is written to .tools/plant-in-progress.json, and removed once the
+ * file is restored. A run stopped from outside (a killed process restores nothing) leaves that record, and the
+ * next run puts the file back from it before anything else.
  *
  * The plant file is JSON: { "plants": [{ "name", "file", "from", "to" }], "equivalent": [{ "name", "reason" }] },
  * where `from` must occur exactly once in
@@ -12,7 +21,7 @@
  * plant that only breaks something incidental (an undefined read) also fails the test.
  * Exit status 0 only when every plant was caught.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,10 +43,26 @@ interface PlantFile {
 }
 
 const PORT = fileURLToPath(new URL("..", import.meta.url));
-const [testFile, plantsFile] = process.argv.slice(2);
+const [testFile, plantsFile, namePattern] = process.argv.slice(2);
 if (!testFile || !plantsFile) {
-  console.error("usage: plant-defects.ts <test file> <plants.json>");
+  console.error("usage: plant-defects.ts <test file> <plants.json> [test name pattern]");
   process.exit(2);
+}
+const IN_PROGRESS = join(PORT, ".tools", "plant-in-progress.json");
+if (existsSync(IN_PROGRESS)) {
+  const left = JSON.parse(readFileSync(IN_PROGRESS, "utf8")) as { file: string; orig: string; name: string };
+  writeFileSync(join(PORT, left.file), left.orig);
+  rmSync(IN_PROGRESS);
+  console.log(`restored ${left.file}: a stopped run had left plant "${left.name}" in it`);
+}
+const testArgs = ["--experimental-strip-types", "--no-warnings", "--test", ...(namePattern ? [`--test-name-pattern=${namePattern}`] : []), testFile];
+if (namePattern) {
+  const base = spawnSync(process.execPath, testArgs, { cwd: PORT, encoding: "utf8" });
+  // Not "# tests": with no test matched, node still reports the file itself as one passing test.
+  const re = new RegExp(namePattern);
+  const ran = [...String(base.stdout).matchAll(/^ok \d+ - (.*)$/gm)].filter((m) => re.test(m[1])).length;
+  if (base.status !== 0 || ran === 0) throw new Error(`baseline: ${testFile} with pattern "${namePattern}" must pass and run a test (status ${base.status}, ${ran} tests)`);
+  console.log(`baseline: ${ran} test(s) matching "${namePattern}" pass`);
 }
 const plantFile = JSON.parse(readFileSync(join(PORT, plantsFile), "utf8")) as PlantFile;
 const plants = plantFile.plants;
@@ -53,11 +78,13 @@ for (const p of plants) {
   if (!planted.includes(p.to)) throw new Error(`${p.name}: planted text not found after replacement`);
   let r: ReturnType<typeof spawnSync>;
   try {
+    writeFileSync(IN_PROGRESS, JSON.stringify({ file: p.file, orig, name: p.name }));
     writeFileSync(f, planted);
-    r = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", "--test", testFile], { cwd: PORT, encoding: "utf8" });
+    r = spawnSync(process.execPath, testArgs, { cwd: PORT, encoding: "utf8" });
   } finally {
     writeFileSync(f, orig);
   }
+  rmSync(IN_PROGRESS);
   if (readFileSync(f, "utf8") !== orig) throw new Error(`${p.name}: restore failed`);
   const out = String(r.stdout);
   const failed = r.status !== 0;

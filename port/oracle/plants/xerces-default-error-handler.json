@@ -1,0 +1,23 @@
+{
+ "plants": [
+  { "name": "the warning label", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "this.printError$SO(\"Warning\", xMLParseException);", "to": "this.printError$SO(\"Warn\", xMLParseException);" },
+  { "name": "the error label", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "this.printError$SO(\"Error\", xMLParseException);", "to": "this.printError$SO(\"Warning\", xMLParseException);" },
+  { "name": "fatalError does not rethrow", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "    throw xMLParseException!;\n", "to": "" },
+  { "name": "the first slash, not the last", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "const n = string2.lastIndexOf(\"/\");", "to": "const n = string2.indexOf(\"/\");" },
+  { "name": "the id from its slash", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "string2 = javaSubstring(string2, n + 1);", "to": "string2 = javaSubstring(string2, n);" },
+  { "name": "a missing id printed", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "    if (string2 !== null) {", "to": "    if (true) {" },
+  { "name": "the column for the line", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "print$I(xMLParseException!.getLineNumber());", "to": "print$I(xMLParseException!.getColumnNumber());" },
+  { "name": "no flush after a report", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "    this.fOut$$DefaultErrorHandler!.flush();\n", "to": "" },
+  { "name": "no line separator", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "    this.fOut$$DefaultErrorHandler!.println();\n", "to": "" },
+  { "name": "the message read before the null check point", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "    this.fOut$$DefaultErrorHandler!.print$S(\"[\");\n    this.fOut$$DefaultErrorHandler!.print$S(string);", "to": "    xMLParseException!.getMessage();\n    this.fOut$$DefaultErrorHandler!.print$S(\"[\");\n    this.fOut$$DefaultErrorHandler!.print$S(string);" },
+  { "name": "handlers share one PrintWriter", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "    this.init$O(JavaPrintWriter.new$OutputStream(System.err));", "to": "    this.init$O((DefaultErrorHandler as unknown as { pw?: JavaPrintWriter }).pw ??= JavaPrintWriter.new$OutputStream(System.err));" },
+  { "name": "printing to System.out", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "JavaPrintWriter.new$OutputStream(System.err)", "to": "JavaPrintWriter.new$OutputStream(System.out)" },
+  { "name": "replay: err not recorded", "file": "test/lib/call-replay.ts", "from": "      if (err !== \"\") rec.err = err;\n", "to": "" },
+  { "name": "replay: err not reset per step", "file": "test/lib/call-replay.ts", "from": "      out = \"\";\n      err = \"\";\n", "to": "      out = \"\";\n" },
+  { "name": "replay: err captured without the flag", "file": "test/lib/call-replay.ts", "from": "setSystemErr(scenario.err === true ? (t) => { err += t; } : () => {});", "to": "setSystemErr((t) => { err += t; });" }
+ ],
+ "equivalent": [
+  { "name": "an id without a slash cut", "reason": "Equivalent: with no slash n is -1, and substring(n + 1) is substring(0), the whole string, so cutting anyway prints the same id (Java 8 String.substring(0) returns the string itself)." },
+  { "name": "replay: err recorded before out", "reason": "Equivalent for every reachable step: none writes to both System.out and System.err, so the two keys never meet in one record. The order matches the oracle's (out, then err), and diff compares each record's JSON text, key order included, so a step that wrote both would show a swap." }
+ ]
+}

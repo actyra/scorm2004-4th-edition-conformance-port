@@ -106,6 +106,8 @@ export interface Scenario {
   seed?: Record<string, string | null>;
   /** LogManager.readConfiguration reads the configured file; no log steps (oracle/call-oracle.js header). */
   readsLogConfig?: true;
+  /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */
+  err?: true;
 }
 
 const S = "Ljava/lang/String;";

@@ -409,9 +409,13 @@ schema validation, comes last.
      which the parse does not run but the harness needs to record a thrown one, and the constructors taking
      an Exception, which its null-message branch reads; it keeps the original's doubled public id and the
      missing null check of the three-argument constructor. The Xerces gate tests' example gap moved to
-     ListDatatypeValidator's StringTokenizer. XMLErrorReporter follows in two steps: DefaultErrorHandler first, which reportError falls back to when no
-     handler is set and which writes to System.err, so the harness must capture System.err on both sides
-     before it can compare what that class prints; then XMLErrorReporter itself;
+     ListDatatypeValidator's StringTokenizer. DefaultErrorHandler (#103), which reportError falls back to when no
+     handler is set: the parse sets one, so it does not run there, but the class is in the record of the whole
+     CP test and the fallback is live, so it is translated, not exempted. It prints to System.err through a
+     PrintWriter, so #103 brings the PrintWriter shim (jdk-oracle case "printWriter", both buffers) and an
+     opt-in System.err capture in both harnesses (the scenario flag "err"); its scenarios record what each
+     report prints, and the text a null exception leaves in the PrintWriter's buffer until the next flush.
+     Then XMLErrorReporter itself;
    - (c) the entity manager's members the SAX parse runs. No reader or EncodingMap code runs here (section 5),
      but #87's record of the whole CP test (`oracle/xerces-loaded.json`, verifier off) has UTF8Reader and
      RewindableInputStream: schema loading opens .xsd files as byte streams. They come with step 7, which

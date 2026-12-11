@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 import { JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
-import { setSystemOut, setSystemProperty } from "../../src/java/system.ts";
+import { setSystemErr, setSystemOut, setSystemProperty } from "../../src/java/system.ts";
 import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
 import { setHostExec } from "../../src/java/process.ts";
 import { setHostClock } from "../../src/java/Date.ts";
@@ -138,6 +138,8 @@ export interface Scenario {
   readsLogConfig?: true;
   /** java.version and sun.os.patch.level for this scenario (null: unset); otherwise both unset (call-oracle.js header). */
   props?: Record<string, string | null>;
+  /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */
+  err?: true;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -145,6 +147,7 @@ export interface StepRecord {
   /** The step used a ref left unset by a step that threw, and was not run (oracle/call-oracle.js header). */
   noRef?: boolean;
   out?: string;
+  err?: string;
   jul?: Record<string, unknown[]>;
   files?: Record<string, string>;
   /** The folders a step made under ${FILES}, relative with "/", in Files.walk's order. */
@@ -330,6 +333,10 @@ function method(javaClass: string, key: string, receiver: Record<string, unknown
 export function replay(scenario: Scenario): StepRecord[] {
   setJavaProfile("8");
   let out = "";
+  // System.err, captured only for a scenario that asks (the oracle's err flag); otherwise it goes nowhere.
+  let err = "";
+  if (scenario.err !== undefined && scenario.err !== true) throw new Error(`replay: ${scenario.name}: err must be true when given`);
+  setSystemErr(scenario.err === true ? (t) => { err += t; } : () => {});
   // Records by thread name, in the order each thread first logs, as the oracle groups them.
   let jul: Record<string, unknown[]> = {};
   setSystemOut((t) => {
@@ -479,6 +486,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     };
     const records = scenario.steps.map((s) => {
       out = "";
+      err = "";
       jul = {};
       const rec: StepRecord = {};
       if (usesUnset(s)) {
@@ -760,6 +768,7 @@ export function replay(scenario: Scenario): StepRecord[] {
       // The threads in name order, as the oracle records them (call-oracle.js byThreadName).
       if (Object.keys(jul).length > 0) rec.jul = Object.fromEntries(Object.keys(jul).sort().map((t) => [t, jul[t]]));
       if (out !== "") rec.out = out;
+      if (err !== "") rec.err = err;
       if (fs !== null) {
         const files = fileDeltas(fs, seen);
         if (Object.keys(files).length > 0) rec.files = files;
@@ -780,6 +789,7 @@ export function replay(scenario: Scenario): StepRecord[] {
       Logger.reset();
     }
     setSystemOut(() => {});
+    setSystemErr(() => {});
     Logger.recordSink = prevSink;
     setHostSchedule(null);
     setHostSleep(null);

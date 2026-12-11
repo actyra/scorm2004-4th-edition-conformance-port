@@ -1,0 +1,22 @@
+{
+ "plants": [
+  { "name": "char buffer of 8191", "file": "src/java/PrintWriter.ts", "from": "const CHAR_BUFFER = 8192;", "to": "const CHAR_BUFFER = 8191;" },
+  { "name": "byte buffer of 8191", "file": "src/java/PrintWriter.ts", "from": "const BYTE_BUFFER = 8192;", "to": "const BYTE_BUFFER = 8191;" },
+  { "name": "print(char) passes the buffer on after adding", "file": "src/java/PrintWriter.ts", "from": "    if (this.chars.length >= CHAR_BUFFER) this.flushBuffer();\n    this.chars += String.fromCharCode(c);", "to": "    this.chars += String.fromCharCode(c);\n    if (this.chars.length >= CHAR_BUFFER) this.flushBuffer();" },
+  { "name": "print(String) passes a full buffer on at the next write", "file": "src/java/PrintWriter.ts", "from": "      const d = Math.min(CHAR_BUFFER - this.chars.length, s.length - b);\n      this.chars += s.substring(b, b + d);\n      b += d;\n      if (this.chars.length >= CHAR_BUFFER) this.flushBuffer();\n", "to": "      if (this.chars.length >= CHAR_BUFFER) this.flushBuffer();\n      const d = Math.min(CHAR_BUFFER - this.chars.length, s.length - b);\n      this.chars += s.substring(b, b + d);\n      b += d;\n" },
+  { "name": "the byte buffer written when exactly full", "file": "src/java/PrintWriter.ts", "from": "    if (this.encodedBytes + bytes > BYTE_BUFFER) this.emit();", "to": "    if (this.encodedBytes + bytes >= BYTE_BUFFER) this.emit();" },
+  { "name": "flush leaves the encoder's bytes", "file": "src/java/PrintWriter.ts", "from": "    this.flushBuffer();\n    this.emit();", "to": "    this.flushBuffer();" },
+  { "name": "flush writes a held high surrogate", "file": "src/java/PrintWriter.ts", "from": "  flush(): void {\n    this.flushBuffer();", "to": "  flush(): void {\n    this.flushBuffer();\n    if (this.held !== null) { this.put(\"?\", 1); this.held = null; }" },
+  { "name": "a lone low surrogate passed through", "file": "src/java/PrintWriter.ts", "from": "      if (isLow(c)) this.put(\"?\", 1);", "to": "      if (isLow(c)) this.put(text[i], 3);" },
+  { "name": "a high surrogate without its partner passed through", "file": "src/java/PrintWriter.ts", "from": "        this.put(\"?\", 1);\n        i += 1;\n        continue;", "to": "        this.put(text[i], 3);\n        i += 1;\n        continue;" },
+  { "name": "a 2-byte character counted as 1", "file": "src/java/PrintWriter.ts", "from": "c < 0x80 ? 1 : c < 0x800 ? 2 : 3", "to": "c < 0x80 ? 1 : c < 0x800 ? 1 : 3" },
+  { "name": "a pair counted as 3 bytes", "file": "src/java/PrintWriter.ts", "from": "this.put(text.substring(i, i + 2), 4);", "to": "this.put(text.substring(i, i + 2), 3);" },
+  { "name": "print(null) prints nothing", "file": "src/java/PrintWriter.ts", "from": "this.write(s === null ? \"null\" : s);", "to": "this.write(s === null ? \"\" : s);" },
+  { "name": "a null stream accepted", "file": "src/java/PrintWriter.ts", "from": "    if (out === null) throwJava(\"NullPointerException\");\n", "to": "" },
+  { "name": "println writes a bare newline", "file": "src/java/PrintWriter.ts", "from": "    this.write(deref(this.lineSeparator));", "to": "    this.write(\"\\n\");" }
+ ],
+ "equivalent": [],
+ "hangs": [
+  { "name": "print(String) keeps a full buffer", "file": "src/java/PrintWriter.ts", "from": "      if (this.chars.length >= CHAR_BUFFER) this.flushBuffer();\n    }", "to": "      if (this.chars.length > CHAR_BUFFER) this.flushBuffer();\n    }", "observed": "Caught by never finishing: once the buffer holds exactly 8192 chars, d is 0, b no longer advances, and write loops for ever (case print a 8192). The run (#103) sat on it for hours until it was stopped; the file was put back from .tools/plant-in-progress.json. The plant above, the check moved to the top of the loop, covers the same line and ends." }
+ ]
+}
