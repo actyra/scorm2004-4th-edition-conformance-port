@@ -35,8 +35,9 @@ test("the list counts the classes whose code runs", () => {
   // RuntimeException(String), XNIException's super(message). 95 since #102: Throwable.getMessage, XMLParseException's
   // toString and XNIException(Exception). 94 since #103: System.err, DefaultErrorHandler's (DTDGrammar and XMLDTDValidator also
   // reference it, in members not translated yet). 92 since #109: InputStream.read() and Integer.toHexString,
-  // UTF8Reader's (XMLEntityManager and the scanners reference them too).
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 92]);
+  // UTF8Reader's (XMLEntityManager and the scanners reference them too). 91 since #110: InputStreamReader(InputStream,
+  // String), XMLEntityManager.createReader's.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 91]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

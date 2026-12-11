@@ -111,9 +111,10 @@ export interface Step {
   confirmAnswer?: unknown;
   field?: string;
   canon?: "commaParts" | "bytes" | "chars" | "entries";
-  /** The inputStream double's bytes, as hex, and the most each bulk read gives (oracle/call-oracle.js header). */
+  /** The inputStream double's bytes, as hex, the most each bulk read gives, and what available() answers (oracle/call-oracle.js header). */
   bytes?: string;
   reads?: number[];
+  avails?: (number | "ioe" | "rte")[];
   method?: string;
   desc?: string;
   args?: unknown[];
