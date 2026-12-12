@@ -62,8 +62,10 @@
 // Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
 // them (test/xerces-split.test.ts): the members the SAX parse runs (oracle/sax-touched.json), QName(), clear()
 // and both setValues, and the QName(String, String, String, String) and QName(QName) constructors, which
-// methods it needs call (#117), and hashCode(), equals(Object) and toString(), which the JDK calls back
-// (a Hashtable keyed by a QName, a StringBuffer appending one; #119). Still to come with a later step: clone().
+// methods it needs call (#117), and hashCode(), equals(Object) and toString(), which the JDK may call back:
+// the fixpoint resolves a Hashtable's or Vector's calls of its keys' hashCode and equals, and a StringBuffer's
+// call of an appended object's toString, in every class the required code creates, QName among them (#119;
+// scripts/sax-frontier.ts JDK_CALLBACKS). Still to come with a later step: clone().
 import { registerClass } from "../../../../java/classes.ts";
 import { stringHashCode } from "../../../../java/Hashtable.ts";
 import { deref } from "../../../../java/runtime.ts";

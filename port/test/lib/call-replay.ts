@@ -10,7 +10,7 @@
  * oracle's JVM, and records the same channels: ret / thr, System.out, java.util.logging records.
  */
 import { readFileSync } from "node:fs";
-import { JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
+import { type JavaException, JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemErr, setSystemOut, setSystemProperty } from "../../src/java/system.ts";
 import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
@@ -197,6 +197,17 @@ function hashtableEntries(v: unknown): { entries: [string, string][] } {
     out.push([key, value]);
   }
   return { entries: out };
+}
+
+/** What a step that threw records: Throwable.toString(), or when that throws, the class name and what it threw (call-oracle.js header). */
+function thrownText(j: JavaException): string {
+  try {
+    return j.toString();
+  } catch (e2) {
+    const j2 = asJava(e2);
+    if (j2 === null) throw e2;
+    return j.className() + " (toString threw " + j2.toString() + ")";
+  }
 }
 
 /** canon "chars" (oracle/call-oracle.js header): a char[] (a Uint16Array in the port) as hex, four digits per char. */
@@ -832,7 +843,7 @@ export function replay(scenario: Scenario): StepRecord[] {
         const j = asJava(e);
         if (e instanceof ReplayExit) rec.thr = "portoracle.Exit";
         else if (j === null) throw e;
-        else rec.thr = j.toString();
+        else rec.thr = thrownText(j);
         if (s.as !== undefined) unset.add(s.as);
         // As the oracle does (call-oracle.js header): the throwable kept for later steps.
         if (s.thrownAs !== undefined && j !== null) refs[s.thrownAs] = j;

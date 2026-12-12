@@ -99,10 +99,12 @@ export class Messages {
   **Calls on JDK owners (#119).** A Xerces call on a JDK class or interface is virtual like any other: the
   scanner reads through `java.io.Reader`, so the UTF8Reader that `createReader` makes runs its own `read`. The
   superclass walk goes on through the JDK classes Xerces extends (`JDK_SUPERS`: Exception to Throwable, the
-  SAX DefaultHandler to its four interfaces), and every chain ends at `java.lang.Object`, so a call on
-  Throwable reaches DatatypeException's `getMessage`. What the JDK's own body calls back is followed in turn
-  (`JDK_CALLBACKS`): a Hashtable runs its key's `hashCode` and `equals` (DFAContentModel keys one with
-  CMStateSet), a StringBuffer appending an object runs its `toString`, and Throwable's `toString` runs
+  SAX DefaultHandler to its four interfaces), so a call on Throwable reaches DatatypeException's
+  `getMessage`; each chain ends at `java.lang.Object`, which needs no entry. What the JDK's own body calls
+  back is followed in turn (`JDK_CALLBACKS`), resolved like any virtual call in every class the required code
+  creates, whatever the objects passed: a Hashtable runs its key's `hashCode` and `equals` (DFAContentModel
+  keys one with CMStateSet; QName's come too, as any created class's override does), a
+  StringBuffer appending an object runs its `toString`, and Throwable's `toString` runs
   `getLocalizedMessage`, which runs `getMessage`. One call is not dispatched: `Object.clone` on
   `java.lang.Object` is an array's, since the method is protected and javac names the class's own type for a
   call on an object of it. The rule added 37 members, none removed: QName's `hashCode`, `equals` and
@@ -277,6 +279,18 @@ export class Messages {
   name, merged by TypeScript: the interface, and an abstract class with no instances that holds the fields
   and `$clinit`, carries the Java name and is registered, so call sites read `NamespaceContext.XML_URI` as
   Java's do and the call harness finds the fields by that name.
+- **A class named by a String** (`Class.forName(name).newInstance()`; first DTDDVFactory.getInstance(String),
+  #120). `JavaClass.forName` (src/java/Thread.ts) finds a class in the registry by its Java name,
+  initializes it as Java's one-argument forName does, and its `newInstance()` calls the class's
+  no-argument factory `new$`. The registry holds only classes whose modules have run, so the port's class
+  path is its import graph: the module that leads to the call imports the module of every class the String
+  can name. Where the name is a constant, the class that holds the constant's caller imports it, unless the
+  named class extends that class (DTDDVFactoryImpl extends DTDDVFactory, so DTDDVFactory.ts cannot import
+  it: the subclass's module would run first, with its superclass undefined); then the class that calls the
+  factory imports it (DTDConfiguration, cp-xml.md section 6, entry 13). A name nothing has loaded, and null,
+  throw a plain Error naming the class, not ClassNotFoundException: in the port that is a missing import, a
+  defect of the port, which the original's catch of ClassNotFoundException would hide. A class without a
+  no-argument factory refuses newInstance the same way.
 
 TypeScript is limited to erasable syntax (`erasableSyntaxOnly`), so Node can run sources by stripping
 types. No parameter properties, `enum` or `namespace`. Fields are declared and assigned explicitly,
@@ -433,6 +447,8 @@ the first one is met.
 | C25 | `TestCaseEvaluator`: `(FailedResult) mCurrRetResult` and `(SpecialResult) mCurrRetResult` in `evaluateCurrentResult`; `(DataModel) mDataModels.get(...)` in `addDM` and `getDataModel` | The two Result casts follow an `instanceof` test of the same field in the same condition chain. `mDataModels` is private and its only writer, `addDM`, puts the `DataModel` `DMFactory.createDM` returned. The cast of the expected Result to `SpecialResult` in the same branch can fail and goes through `javaCheckCast` (recorded: a plain expected Result throws `ClassCastException`). |
 | C26 | `LMSSession.setSessionStateFromMemento`: `(LMSSession.LMSSessionMemento) var1` | It follows an `instanceof LMSSessionMemento` test of the same local, which nothing assigns in between (javap: `instanceof`, `ifeq`, `checkcast`); TypeScript narrows the type by the same test, so no `as` is written. |
 | C28 | `XMLErrorReporter.getMessageFormatter`: `(MessageFormatter) this.fMessageFormatters.get(...)` | `fMessageFormatters` is protected, no class of the jar extends `XMLErrorReporter`, and its only writer is `putMessageFormatter(String, MessageFormatter)`. |
+| C29 | `DFAContentModel.buildDFA`: `(CMBinOp) this.fHeadNode` before its left child's `isNullable()`; `((Integer) hashtable.get(cMStateSet2)).intValue()` | `fHeadNode` is private; its writers are the constructor (null) and `buildDFA`, which sets it to `new CMBinOp(5, ...)` at its start and to null at its end, and nothing called in between writes it. The state table is a local of `buildDFA`, filled only by its own `put(cMStateSet2, new Integer(n13))`. |
+| C30 | `DTDDVFactoryImpl.getBuiltInDV`: `(DatatypeValidator) fBuiltInTypes.get(string)` | `fBuiltInTypes` is package-private and static; no other class of the jar's 649 reads or writes it (`javap -c -p` over all of them; `SchemaDVFactoryImpl` has a field of its own by that name), and its only writer, `createBuiltInTypes`, puts only the seven validators and their two list validators. |
 
 Xerces's one cast that can fail (C27): `XMLErrorReporter.reset` and `setProperty` cast what a component manager or a
 caller gives to `XMLErrorHandler`, an interface, so `javaCheckCast` asks for the marker the port's

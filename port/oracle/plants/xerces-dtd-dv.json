@@ -1,0 +1,652 @@
+{
+ "plants": [
+  {
+   "name": "CMStateSet: a count of -1 accepted",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "    if (this.fBitCount < 0) {",
+   "to": "    if (this.fBitCount < -1) {"
+  },
+  {
+   "name": "CMStateSet: 65 bits kept in the ints",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "    if (this.fBitCount > 64) {",
+   "to": "    if (this.fBitCount > 65) {"
+  },
+  {
+   "name": "CMStateSet: the byte count not rounded up",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      if (this.fBitCount % 8 !== 0) {\n        ++this.fByteCount;\n      }",
+   "to": "      if (this.fBitCount % 8 !== 0) {\n        this.fByteCount += 0;\n      }"
+  },
+  {
+   "name": "CMStateSet.hashCode: the bytes read unsigned",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      n = (at(this.fByteArray, n2) + Math.imul(n, 31)) | 0;",
+   "to": "      n = ((at(this.fByteArray, n2) & 255) + Math.imul(n, 31)) | 0;"
+  },
+  {
+   "name": "CMStateSet: bytes held in a Uint8Array (the replay refuses the array it reads)",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      this.fByteArray = new Int8Array(this.fByteCount);",
+   "to": "      this.fByteArray = new Uint8Array(this.fByteCount) as unknown as Int8Array;"
+  },
+  {
+   "name": "CMStateSet.getBit: bit 31 read from fBits2",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      const n2 = 1 << n % 32;\n      if (n < 32) {\n        return",
+   "to": "      const n2 = 1 << n % 32;\n      if (n < 31) {\n        return"
+  },
+  {
+   "name": "CMStateSet.getBit: the byte index by an unsigned shift",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "    const n3 = n >> 3;\n    const by = ((1 << n % 8) << 24) >> 24;\n    return",
+   "to": "    const n3 = n >>> 3;\n    const by = ((1 << n % 8) << 24) >> 24;\n    return"
+  },
+  {
+   "name": "CMStateSet.getBit: the bit count's test off by one",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "  getBit(n: number): boolean {\n    if (n >= this.fBitCount) {",
+   "to": "  getBit(n: number): boolean {\n    if (n > this.fBitCount) {"
+  },
+  {
+   "name": "CMStateSet.setBit: bit 32 set in fBits1",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      if (n < 32) {\n        this.fBits1 &= ~n2;",
+   "to": "      if (n <= 32) {\n        this.fBits1 &= ~n2;"
+  },
+  {
+   "name": "CMStateSet.setBit: the byte path skipped",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      aset(this.fByteArray, n3, at(this.fByteArray, n3) | by);",
+   "to": "      void by;"
+  },
+  {
+   "name": "CMStateSet.isEmpty: a negative byte counted as empty",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      if (at(this.fByteArray, n) !== 0) {\n        return false;",
+   "to": "      if (at(this.fByteArray, n) > 0) {\n        return false;"
+  },
+  {
+   "name": "CMStateSet.isEmpty: fBits2 not read",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      return this.fBits1 === 0 && this.fBits2 === 0;",
+   "to": "      return this.fBits1 === 0;"
+  },
+  {
+   "name": "CMStateSet.isSameSet: the bit counts not compared",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "    if (this.fBitCount !== deref(cMStateSet).fBitCount) {\n      return false;\n    }\n    if (this.fBitCount < 65) {\n      return this.fBits1",
+   "to": "    void deref(cMStateSet).fBitCount;\n    if (this.fBitCount < 65) {\n      return this.fBits1"
+  },
+  {
+   "name": "CMStateSet.isSameSet: byte 0 not compared",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      if (at(this.fByteArray, n) !== at(cMStateSet!.fByteArray, n)) {",
+   "to": "      if (n > 0 && at(this.fByteArray, n) !== at(cMStateSet!.fByteArray, n)) {"
+  },
+  {
+   "name": "CMStateSet.union: fBits2 not or-ed",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      this.fBits2 |= cMStateSet!.fBits2;",
+   "to": "      void cMStateSet!.fBits2;"
+  },
+  {
+   "name": "CMStateSet.setTo: sets of other sizes accepted",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "  setTo(cMStateSet: CMStateSet | null): void {\n    if (this.fBitCount !== deref(cMStateSet).fBitCount) {",
+   "to": "  setTo(cMStateSet: CMStateSet | null): void {\n    if (this.fBitCount === -2 && deref(cMStateSet).fBitCount === -3) {"
+  },
+  {
+   "name": "CMStateSet.setTo: the bytes not copied",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "        aset(this.fByteArray, n, at(cMStateSet!.fByteArray, n));",
+   "to": "        void at(cMStateSet!.fByteArray, n);"
+  },
+  {
+   "name": "CMStateSet.zeroBits: byte 0 left set",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      for (let n = this.fByteCount - 1; n >= 0; --n) {\n        aset(this.fByteArray, n, 0);",
+   "to": "      for (let n = this.fByteCount - 1; n > 0; --n) {\n        aset(this.fByteArray, n, 0);"
+  },
+  {
+   "name": "CMStateSet.equals: no instanceof test (a null argument dereferenced)",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "    if (!(object instanceof CMStateSet)) {\n      return false;\n    }\n    return this.isSameSet(object);",
+   "to": "    return this.isSameSet(object as CMStateSet);"
+  },
+  {
+   "name": "CMStateSet.hashCode: the int sum not wrapped",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      return (this.fBits1 + Math.imul(this.fBits2, 31)) | 0;",
+   "to": "      return this.fBits1 + Math.imul(this.fBits2, 31);"
+  },
+  {
+   "name": "CMStateSet.hashCode: the bytes hashed from the bottom up",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "    for (let n2 = this.fByteCount - 1; n2 >= 0; --n2) {\n      n = (at(this.fByteArray, n2)",
+   "to": "    for (let n2 = 0; n2 < this.fByteCount; ++n2) {\n      n = (at(this.fByteArray, n2)"
+  },
+  {
+   "name": "CMStateSet.toString: the catch rethrows",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      caught($e, \"RuntimeException\");",
+   "to": "      throw $e;"
+  },
+  {
+   "name": "CMStateSet.toString: the catch takes NullPointerException only",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMStateSet.ts",
+   "from": "      caught($e, \"RuntimeException\");",
+   "to": "      caught($e, \"NullPointerException\");"
+  },
+  {
+   "name": "CMNode: fMaxStates starts at 0",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMNode.ts",
+   "from": "    this.fMaxStates = -1;",
+   "to": "    this.fMaxStates = 0;"
+  },
+  {
+   "name": "CMNode.firstPos: not cached",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMNode.ts",
+   "from": "    if (this.fFirstPos === null) {\n      this.fFirstPos = CMStateSet.new$I(this.fMaxStates);",
+   "to": "    if (this.fFirstPos === null || this.fFirstPos !== null) {\n      this.fFirstPos = CMStateSet.new$I(this.fMaxStates);"
+  },
+  {
+   "name": "CMNode.firstPos: assigned after its calculation",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMNode.ts",
+   "from": "      this.fFirstPos = CMStateSet.new$I(this.fMaxStates);\n      this.calcFirstPos(this.fFirstPos);",
+   "to": "      const set = CMStateSet.new$I(this.fMaxStates);\n      this.calcFirstPos(set);\n      this.fFirstPos = set;"
+  },
+  {
+   "name": "CMNode.lastPos: calculated as firstPos",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMNode.ts",
+   "from": "      this.calcLastPos(this.fLastPos);",
+   "to": "      this.calcFirstPos(this.fLastPos);"
+  },
+  {
+   "name": "CMAny.toString: no position for 0",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMAny.ts",
+   "from": "    if (this.fPosition$$CMAny >= 0) {",
+   "to": "    if (this.fPosition$$CMAny > 0) {"
+  },
+  {
+   "name": "CMAny.calcFirstPos: position 0 taken for none",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMAny.ts",
+   "from": "  protected calcFirstPos(cMStateSet: CMStateSet | null): void {\n    if (this.fPosition$$CMAny === -1) {",
+   "to": "  protected calcFirstPos(cMStateSet: CMStateSet | null): void {\n    if (this.fPosition$$CMAny <= 0) {"
+  },
+  {
+   "name": "CMAny: the uri not kept",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMAny.ts",
+   "from": "    this.fURI = string;",
+   "to": "    void string;"
+  },
+  {
+   "name": "CMLeaf: the QName shared, not copied",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMLeaf.ts",
+   "from": "    this.fElement.setValues$O(qName);\n    this.fPosition$$CMLeaf = n;",
+   "to": "    this.fElement = deref(qName);\n    this.fPosition$$CMLeaf = n;"
+  },
+  {
+   "name": "CMLeaf(QName): position 0",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMLeaf.ts",
+   "from": "    this.fElement.setValues$O(qName);\n  }\n  static new$O",
+   "to": "    this.fElement.setValues$O(qName);\n    this.fPosition$$CMLeaf = 0;\n  }\n  static new$O"
+  },
+  {
+   "name": "CMLeaf.toString: localpart and uri swapped",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMLeaf.ts",
+   "from": "    stringBuffer += String(this.fElement!.uri);\n    stringBuffer += \",\";\n    stringBuffer += String(this.fElement!.localpart);",
+   "to": "    stringBuffer += String(this.fElement!.localpart);\n    stringBuffer += \",\";\n    stringBuffer += String(this.fElement!.uri);"
+  },
+  {
+   "name": "CMBinOp: a sequence refused",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMBinOp.ts",
+   "from": "    if (this.type() !== 4 && this.type() !== 5) {",
+   "to": "    if (this.type() !== 4) {"
+  },
+  {
+   "name": "CMBinOp.isNullable: a choice needs both",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMBinOp.ts",
+   "from": "      return deref(this.fLeftChild$$CMBinOp).isNullable() || deref(this.fRightChild$$CMBinOp).isNullable();",
+   "to": "      return deref(this.fLeftChild$$CMBinOp).isNullable() && deref(this.fRightChild$$CMBinOp).isNullable();"
+  },
+  {
+   "name": "CMBinOp.calcFirstPos: a sequence always unions its right",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMBinOp.ts",
+   "from": "      if (this.fLeftChild$$CMBinOp!.isNullable()) {\n        cMStateSet!.union(deref(this.fRightChild$$CMBinOp).firstPos());",
+   "to": "      if (this.fLeftChild$$CMBinOp !== null) {\n        cMStateSet!.union(deref(this.fRightChild$$CMBinOp).firstPos());"
+  },
+  {
+   "name": "CMBinOp.calcLastPos: the left child's nullability tested",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMBinOp.ts",
+   "from": "      if (this.fRightChild$$CMBinOp!.isNullable()) {",
+   "to": "      if (deref(this.fLeftChild$$CMBinOp).isNullable()) {"
+  },
+  {
+   "name": "CMUniOp: one or more refused",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMUniOp.ts",
+   "from": "    if (this.type() !== 1 && this.type() !== 2 && this.type() !== 3) {",
+   "to": "    if (this.type() !== 1 && this.type() !== 2) {"
+  },
+  {
+   "name": "CMUniOp.isNullable: zero or more tests its child",
+   "file": "src/org/apache/xerces/impl/dtd/models/CMUniOp.ts",
+   "from": "    if (this.type() === 3) {",
+   "to": "    if (this.type() === 2) {"
+  },
+  {
+   "name": "SimpleContentModel leaf: a second child accepted",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "        if (raw(n) !== deref(this.fFirstChild).rawname) {\n          return 0;\n        }\n        if (n2 <= 1) break;\n        return 1;",
+   "to": "        if (raw(n) !== deref(this.fFirstChild).rawname) {\n          return 0;\n        }\n        break;"
+  },
+  {
+   "name": "SimpleContentModel zero or one: the first child tested at any count",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "        if (n2 === 1 && raw(n) !== deref(this.fFirstChild).rawname) {",
+   "to": "        if (n2 >= 1 && raw(n) !== deref(this.fFirstChild).rawname) {"
+  },
+  {
+   "name": "SimpleContentModel zero or more: the last child not tested",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "        for (let n3 = 0; n3 < n2; ++n3) {",
+   "to": "        for (let n3 = 0; n3 < n2 - 1; ++n3) {"
+  },
+  {
+   "name": "SimpleContentModel one or more: no child valid",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "      case 3: {\n        if (n2 === 0) {\n          return 0;",
+   "to": "      case 3: {\n        if (n2 === 0) {\n          return -1;"
+  },
+  {
+   "name": "SimpleContentModel choice: the second child not compared",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "        if (raw(n) !== deref(this.fFirstChild).rawname && raw(n) !== deref(this.fSecondChild).rawname) {",
+   "to": "        if (raw(n) !== deref(this.fFirstChild).rawname) {"
+  },
+  {
+   "name": "SimpleContentModel sequence: too many children reported at 3",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "        if (n2 > 2) {\n          return 2;",
+   "to": "        if (n2 > 2) {\n          return 3;"
+  },
+  {
+   "name": "SimpleContentModel: an unknown operator accepted",
+   "file": "src/org/apache/xerces/impl/dtd/models/SimpleContentModel.ts",
+   "from": "        throwJava(\"RuntimeException\", \"ImplementationMessages.VAL_CST\");",
+   "to": "        void throwJava;"
+  },
+  {
+   "name": "MixedContentModel ordered ##any: the child's own uri (the bug fixed)",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "            if (string !== null && string !== deref(at(qNameArray, n4)).uri) {",
+   "to": "            if (string !== null && string !== deref(at(qNameArray, n + n4)).uri) {"
+  },
+  {
+   "name": "MixedContentModel ordered ##local: the child's own uri (the bug fixed)",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "            if (deref(at(qNameArray, n4)).uri !== null) {",
+   "to": "            if (deref(at(qNameArray, n + n4)).uri !== null) {"
+  },
+  {
+   "name": "MixedContentModel ordered ##other: the child's own uri (the bug fixed)",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "n5 === 7 && deref(at(this.fChildren, n3)).uri === deref(at(qNameArray, n4)).uri",
+   "to": "n5 === 7 && deref(at(this.fChildren, n3)).uri === deref(at(qNameArray, n + n4)).uri"
+  },
+  {
+   "name": "MixedContentModel unordered ##any: the child's own uri (the bug fixed)",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "              if (string === null || string === deref(at(qNameArray, n6)).uri) {",
+   "to": "              if (string === null || string === deref(at(qNameArray, n + n6)).uri) {"
+  },
+  {
+   "name": "MixedContentModel unordered ##local: the child's own uri (the bug fixed)",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "n8 === 8 ? deref(at(qNameArray, n6)).uri === null",
+   "to": "n8 === 8 ? deref(at(qNameArray, n + n6)).uri === null"
+  },
+  {
+   "name": "MixedContentModel unordered ##other: the child's own uri (the bug fixed)",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "n8 === 7 && deref(at(this.fChildren, n7)).uri !== deref(at(qNameArray, n6)).uri",
+   "to": "n8 === 7 && deref(at(this.fChildren, n7)).uri !== deref(at(qNameArray, n + n6)).uri"
+  },
+  {
+   "name": "MixedContentModel ordered: character data counted",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "          ++n3;\n        }\n      }\n    } else {",
+   "to": "        }\n        ++n3;\n      }\n    } else {"
+  },
+  {
+   "name": "MixedContentModel unordered: the last child never matches",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "          if (n7 === this.fCount) {",
+   "to": "          if (n7 >= this.fCount - 1) {"
+  },
+  {
+   "name": "MixedContentModel: children copied without the offset",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "      aset(this.fChildren, n3, QName.new$O(at(qNameArray, n + n3)));",
+   "to": "      aset(this.fChildren, n3, QName.new$O(at(qNameArray, n3)));"
+  },
+  {
+   "name": "MixedContentModel: types copied without the offset",
+   "file": "src/org/apache/xerces/impl/dtd/models/MixedContentModel.ts",
+   "from": "      aset(this.fChildrenType, n3, at(nArray, n + n3));",
+   "to": "      aset(this.fChildrenType, n3, at(nArray, n3));"
+  },
+  {
+   "name": "DFAContentModel: another epsilon text",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "    DFAContentModel.fEpsilonString = \"<<CMNODE_EPSILON>>\";",
+   "to": "    DFAContentModel.fEpsilonString = \"<<CMNODE_EPSILON>>.\";"
+  },
+  {
+   "name": "DFAContentModel.postTreeBuildInit: an epsilon leaf entered",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      if (deref(qName).localpart !== DFAContentModel.fEpsilonString) {",
+   "to": "      if (deref(qName).localpart !== null) {"
+  },
+  {
+   "name": "DFAContentModel.validate: the type not masked with 15",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "          const n6 = at(this.fElemMapType, n5) & 15;",
+   "to": "          const n6 = at(this.fElemMapType, n5);"
+  },
+  {
+   "name": "DFAContentModel.validate: character data not skipped in mixed content",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      if (!this.fMixed || deref(qName).localpart !== null) {",
+   "to": "      if (deref(qName) !== null) {"
+  },
+  {
+   "name": "DFAContentModel.validate: character data skipped without mixed content",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      if (!this.fMixed || deref(qName).localpart !== null) {",
+   "to": "      if (deref(qName).localpart !== null) {"
+  },
+  {
+   "name": "DFAContentModel.validate: ##local accepts a child in a namespace",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "n6 === 8 ? deref(qName).uri === null",
+   "to": "n6 === 8 ? deref(qName).uri !== undefined"
+  },
+  {
+   "name": "DFAContentModel.validate: final and non-final swapped",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "    return !at(this.fFinalStateFlags, n3) ? n2 : -1;",
+   "to": "    return !at(this.fFinalStateFlags, n3) ? -1 : n2;"
+  },
+  {
+   "name": "DFAContentModel.validate: a dead transition not reported",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "        if (n3 === -1) {\n          return n4;\n        }",
+   "to": "        if (n3 === -2) {\n          return n4;\n        }"
+  },
+  {
+   "name": "DFAContentModel.buildDFA: names not shared between leaves",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      while (n3 < this.fElemMapSize && deref(at(this.fElemMap, n3)).rawname !== deref(qName).rawname) {",
+   "to": "      while (n3 < this.fElemMapSize) {"
+  },
+  {
+   "name": "DFAContentModel.buildDFA: the tables doubled when full",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "            const n14 = Math.trunc(n7 * 1.5);",
+   "to": "            const n14 = n7 * 2;"
+  },
+  {
+   "name": "DFAContentModel.buildDFA: growth one state late",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "          if (n9 === n7) {",
+   "to": "          if (n9 > n7) {"
+  },
+  {
+   "name": "DFAContentModel.buildDFA: empty content judged by the end leaf",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "    this.fEmptyContentIsValid = deref((this.fHeadNode as CMBinOp).getLeft()).isNullable();",
+   "to": "    this.fEmptyContentIsValid = deref((this.fHeadNode as CMBinOp).getRight()).isNullable();"
+  },
+  {
+   "name": "DFAContentModel.buildDFA: the tree kept after the build",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "    this.fHeadNode = null;\n    this.fLeafList = null;",
+   "to": "    this.fLeafList = null;"
+  },
+  {
+   "name": "DFAContentModel.buildDFA: the end at the last leaf's position",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "    this.fEOCPos = this.fLeafCount;",
+   "to": "    this.fEOCPos = this.fLeafCount - 1;"
+  },
+  {
+   "name": "DFAContentModel.calcFollowList: a sequence's left follows itself",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "          deref(at(this.fFollowList, n)).union(cMStateSet2);\n        }\n      }\n    } else if",
+   "to": "          deref(at(this.fFollowList, n)).union(cMStateSet);\n        }\n      }\n    } else if"
+  },
+  {
+   "name": "DFAContentModel.calcFollowList: zero or one not descended",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      if (cMNode!.type() === 1) {\n        this.calcFollowList(asUniOp(cMNode).getChild());",
+   "to": "      if (cMNode!.type() === -1) {\n        this.calcFollowList(asUniOp(cMNode).getChild());"
+  },
+  {
+   "name": "DFAContentModel.calcFollowList: a repetition's first follows its first",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "        if (cMStateSet2.getBit(n)) {\n          deref(at(this.fFollowList, n)).union(cMStateSet);",
+   "to": "        if (cMStateSet.getBit(n)) {\n          deref(at(this.fFollowList, n)).union(cMStateSet);"
+  },
+  {
+   "name": "DFAContentModel.postTreeBuildInit: the CMLeaf cast unchecked",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      const qName = deref(javaCheckCast(cMNode, isCMLeaf, \"org.apache.xerces.impl.dtd.models.CMLeaf\")).getElement();",
+   "to": "      const qName = (cMNode as CMLeaf).getElement();"
+  },
+  {
+   "name": "DFAContentModel.postTreeBuildInit: the node type left out of VAL_NIICM",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "        throwJava(\"RuntimeException\", \"ImplementationMessages.VAL_NIICM: type=\" + cMNode!.type());",
+   "to": "        throwJava(\"RuntimeException\", \"ImplementationMessages.VAL_NIICM\");"
+  },
+  {
+   "name": "DFAContentModel.makeDefStateList: rows start at state 0",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "      aset(nArray, n, -1);\n    }\n    return nArray;",
+   "to": "      aset(nArray, n, 0);\n    }\n    return nArray;"
+  },
+  {
+   "name": "DTDDVFactoryImpl: ENTITY shares ENTITIES's validator (the quirk fixed)",
+   "file": "src/org/apache/xerces/impl/dv/dtd/DTDDVFactoryImpl.ts",
+   "from": "    table.put(\"ENTITY\", ENTITYDatatypeValidator.new$());",
+   "to": "    table.put(\"ENTITY\", eNTITYDatatypeValidator);"
+  },
+  {
+   "name": "DTDDVFactoryImpl: IDREF not shared with IDREFS",
+   "file": "src/org/apache/xerces/impl/dv/dtd/DTDDVFactoryImpl.ts",
+   "from": "    table.put(\"IDREF\", iDREFDatatypeValidator);",
+   "to": "    table.put(\"IDREF\", IDREFDatatypeValidator.new$());"
+  },
+  {
+   "name": "DTDDVFactoryImpl: no NOTATION entry",
+   "file": "src/org/apache/xerces/impl/dv/dtd/DTDDVFactoryImpl.ts",
+   "from": "    table.put(\"NOTATION\", NOTATIONDatatypeValidator.new$());",
+   "to": "    void NOTATIONDatatypeValidator;"
+  },
+  {
+   "name": "DTDDVFactory.getInstance: another factory name",
+   "file": "src/org/apache/xerces/impl/dv/DTDDVFactory.ts",
+   "from": "    return DTDDVFactory.getInstance$S(\"org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl\");",
+   "to": "    return DTDDVFactory.getInstance$S(\"org.apache.xerces.impl.dv.dtd.DTDDVFactory\");"
+  },
+  {
+   "name": "Class.newInstance: the class itself returned, not an instance",
+   "file": "src/java/Thread.ts",
+   "from": "        return make.call(c);",
+   "to": "        return c;"
+  },
+  {
+   "name": "ListDatatypeValidator: an empty list accepted",
+   "file": "src/org/apache/xerces/impl/dv/dtd/ListDatatypeValidator.ts",
+   "from": "    if (n === 0) {",
+   "to": "    if (n < 0) {"
+  },
+  {
+   "name": "ListDatatypeValidator: split on spaces only",
+   "file": "src/org/apache/xerces/impl/dv/dtd/ListDatatypeValidator.ts",
+   "from": "    const stringTokenizer = new StringTokenizer(string);",
+   "to": "    const stringTokenizer = new StringTokenizer(string, \" \");"
+  },
+  {
+   "name": "StringTokenizer(String): form feed not a delimiter",
+   "file": "src/java/runtime.ts",
+   "from": "  constructor(str: string | null, delims: string = \" \\t\\n\\r\\f\") {",
+   "to": "  constructor(str: string | null, delims: string = \" \\t\\n\\r\") {"
+  },
+  {
+   "name": "ENTITYDatatypeValidator: the test negated",
+   "file": "src/org/apache/xerces/impl/dv/dtd/ENTITYDatatypeValidator.ts",
+   "from": "    if (!deref(validationContext).isEntityUnparsed(string)) {",
+   "to": "    if (deref(validationContext).isEntityUnparsed(string)) {"
+  },
+  {
+   "name": "IDDatatypeValidator: a duplicate ID accepted",
+   "file": "src/org/apache/xerces/impl/dv/dtd/IDDatatypeValidator.ts",
+   "from": "    if (deref(validationContext).isIdDeclared(string)) {",
+   "to": "    if (deref(validationContext).isIdDeclared(string) && string === \"\") {"
+  },
+  {
+   "name": "IDDatatypeValidator: the ID not recorded",
+   "file": "src/org/apache/xerces/impl/dv/dtd/IDDatatypeValidator.ts",
+   "from": "    validationContext!.addId(string);",
+   "to": "    void validationContext;"
+  },
+  {
+   "name": "IDDatatypeValidator: another key",
+   "file": "src/org/apache/xerces/impl/dv/dtd/IDDatatypeValidator.ts",
+   "from": "      throw InvalidDatatypeValueException.new$SAO(\"IDInvalid\", [string]);",
+   "to": "      throw InvalidDatatypeValueException.new$SAO(\"IDREFInvalid\", [string]);"
+  },
+  {
+   "name": "IDREFDatatypeValidator: the reference not recorded",
+   "file": "src/org/apache/xerces/impl/dv/dtd/IDREFDatatypeValidator.ts",
+   "from": "    deref(validationContext).addIdRef(string);",
+   "to": "    void deref(validationContext);"
+  },
+  {
+   "name": "IDREFDatatypeValidator: no arguments",
+   "file": "src/org/apache/xerces/impl/dv/dtd/IDREFDatatypeValidator.ts",
+   "from": "      throw InvalidDatatypeValueException.new$SAO(\"IDREFInvalid\", [string]);",
+   "to": "      throw InvalidDatatypeValueException.new$SAO(\"IDREFInvalid\", null);"
+  },
+  {
+   "name": "NMTOKENDatatypeValidator: a Name required",
+   "file": "src/org/apache/xerces/impl/dv/dtd/NMTOKENDatatypeValidator.ts",
+   "from": "    if (!XMLChar.isValidNmtoken(string)) {",
+   "to": "    if (!XMLChar.isValidName(string)) {"
+  },
+  {
+   "name": "DatatypeException.getMessage: formatted without arguments too",
+   "file": "src/org/apache/xerces/impl/dv/DatatypeException.ts",
+   "from": "    if (this.args !== null) {\n      try {",
+   "to": "    if (this.args !== null || this.args === null) {\n      try {"
+  },
+  {
+   "name": "DatatypeException.getMessage: FormatFailed without the message",
+   "file": "src/org/apache/xerces/impl/dv/DatatypeException.ts",
+   "from": "        string = string + \" \" + resourceBundle.getString(this.key);",
+   "to": "        void this.key;"
+  },
+  {
+   "name": "DatatypeException.getMessage: the catch takes IllegalArgumentException only",
+   "file": "src/org/apache/xerces/impl/dv/DatatypeException.ts",
+   "from": "        caught($e, \"Exception\");",
+   "to": "        caught($e, \"IllegalArgumentException\");"
+  },
+  {
+   "name": "DatatypeException.getMessage: another bundle",
+   "file": "src/org/apache/xerces/impl/dv/DatatypeException.ts",
+   "from": "    const resourceBundle = getBundle(\"org.apache.xerces.impl.msg.XMLSchemaMessages\");",
+   "to": "    const resourceBundle = getBundle(\"org.apache.xerces.impl.msg.XMLMessages\");"
+  },
+  {
+   "name": "Throwable.toString: the stored message, not getMessage()",
+   "file": "src/java/runtime.ts",
+   "from": "    const name = this.className();\n    const message = this.getMessage();",
+   "to": "    const name = this.className();\n    const message = this.javaMessage;"
+  },
+  {
+   "name": "runtime: DatatypeException's package",
+   "file": "src/java/runtime.ts",
+   "from": "  DatatypeException: \"org.apache.xerces.impl.dv\",",
+   "to": "  DatatypeException: \"org.apache.xerces.impl\","
+  },
+  {
+   "name": "newArray: a negative length not refused",
+   "file": "src/java/runtime.ts",
+   "from": "  if (n < 0) throwJava(\"NegativeArraySizeException\");\n  return new Array<T>(n).fill(fill);",
+   "to": "  return new Array<T>(n).fill(fill);"
+  },
+  {
+   "name": "replay: a toString that throws recorded with other words",
+   "file": "test/lib/call-replay.ts",
+   "from": "    return j.className() + \" (toString threw \" + j2.toString() + \")\";",
+   "to": "    return j.className() + \" (toString failed \" + j2.toString() + \")\";"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "CMStateSet.getBit: the byte mask not sign-extended",
+   "reason": "getBit only tests the and of the mask with a byte for zero: Int8Array reads byte 7 as -128, and -128 & 128 and -128 & -128 are both non-zero, so (1 << n % 8) and its sign-extended byte give the same answer for every n."
+  },
+  {
+   "name": "CMStateSet.setBit: the clear before the set dropped",
+   "reason": "x & ~m | m equals x | m for every x and m, so setBit's &= ~n2 (and &= ~by) before |= cannot change a result."
+  },
+  {
+   "name": "CMStateSet.setBit: the byte mask not sign-extended",
+   "reason": "the or is stored into an Int8Array, which wraps 128 to -128 as Java's (byte) cast does, so storing x | 128 or x | -128 gives the same byte."
+  },
+  {
+   "name": "CMStateSet.hashCode: Math.imul replaced by *",
+   "reason": "both operands are ints, so the product is below 2^53 in magnitude and exact as a double, and | 0 then gives the same 32 bits as Math.imul."
+  },
+  {
+   "name": "SimpleContentModel: no second child left uncleared",
+   "reason": "fSecondChild is a new QName, whose four fields are already null, so clear() on it changes nothing."
+  },
+  {
+   "name": "DFAContentModel.postTreeBuildInit: the CMAny cast unchecked",
+   "reason": "among translated classes only CMAny can have a type whose low four bits are 6, 7 or 8 (CMLeaf is 0, CMUniOp 1 to 3, CMBinOp 4 or 5, fixed by their constructors); XSCMLeaf, XSCMUniOp and XSCMBinOp, which also extend CMNode, are not translated yet, so no replay can reach the cast with another class."
+  },
+  {
+   "name": "DTDDVFactory.getInstance: the DTDDVFactory cast unchecked",
+   "reason": "the only name passed is DTDDVFactoryImpl's, whose new$ gives a DTDDVFactoryImpl, which extends DTDDVFactory."
+  },
+  {
+   "name": "Class.forName: the class not initialized",
+   "reason": "registerClass initializes every class not marked $lazyInit when it is registered (src/java/classes.ts), DTDDVFactoryImpl included, and the replay's reinitializeClasses runs the static initializers again itself, so initClass in forName finds the class initialized."
+  },
+  {
+   "name": "runtime: InvalidDatatypeValueException's superclass Exception",
+   "reason": "the hierarchy table is read only by caught() and isJava(), and no translated code catches a DatatypeException yet (XMLDTDValidator, which does, is cp-xml.md entry 11); toString reads the package table, not this one."
+  }
+ ],
+ "hangs": [
+  {
+   "name": "DFAContentModel.buildDFA: a known state never found",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "          const integer = hashtable.get(cMStateSet2);",
+   "to": "          const integer = null as number | null;",
+   "observed": "every transition makes a new state, so the state loop never ends; the tables grow by half each time until memory runs out (run once by hand with a 120 s limit on the 129-state test: the test process stopped after 30 s with V8's fatal error, reached heap limit, JavaScript heap out of memory, and the test failed)."
+  },
+  {
+   "name": "DFAContentModel.buildDFA: a known state's number off by one",
+   "file": "src/org/apache/xerces/impl/dtd/models/DFAContentModel.ts",
+   "from": "          const n13 = integer === null ? n9 : integer;",
+   "to": "          const n13 = integer === null ? n9 : integer + 1;",
+   "observed": "a known state numbered integer + 1 equals n9 when it was the last one made, and is then made again, so states keep being added; in the first plant run the whole test file stopped after 25 s with exit code 134 (V8's abort on a full heap), not with a recorded mismatch, so it is kept here rather than as a plant."
+  }
+ ]
+}

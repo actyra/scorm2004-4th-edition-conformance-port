@@ -933,7 +933,7 @@ function run(c: JdkCase): unknown {
       return picks;
     }
     case "tokenizer": {
-      const st = new StringTokenizer(c.s, c.d);
+      const st = c.d === null ? new StringTokenizer(c.s) : new StringTokenizer(c.s, c.d);
       const count = st.countTokens();
       const tokens: number[][] = [];
       while (st.hasMoreTokens()) tokens.push(units(st.nextToken()));

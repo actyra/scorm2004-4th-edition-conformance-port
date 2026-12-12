@@ -150,7 +150,9 @@
  * symbols (XMLEntityManager.startEntity compares entity names by reference). A byte[] argument's elements are
  * Java's bytes, -128 to 127.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
- * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
+ * "str": toString()} for objects, and thr is Throwable.toString(); when that toString itself throws (a
+ * DatatypeException whose key its bundle lacks: getMessage throws MissingResourceException), thr is the
+ * class name, then " (toString threw " and that throwable's toString, then ")". jul/out as in sco-oracle.js.
  * A step with "thrownAs": "<ref>" keeps what it throws under that ref, so later steps can read the
  * throwable's state (XMLConfigurationException.getType, which its toString leaves out); a step that
  * returns leaves the ref unset, so the steps that use it are recorded as noRef.
@@ -567,6 +569,16 @@ function hashtableEntries(v) {
 }
 
 /** canon "chars" (header): a char[] as hex, four digits per char. */
+/** What a step that threw records: Throwable.toString(), or when that throws, the class name and what it threw (header). */
+function thrownText(t) {
+  try {
+    return String(t.toString());
+  } catch (e2) {
+    if (!(e2 instanceof Java.type("java.lang.Throwable"))) throw e2;
+    return String(t.getClass().getName()) + " (toString threw " + String(e2.toString()) + ")";
+  }
+}
+
 function charsHex(v) {
   if (v === null) return { chars: null };
   if (!(v instanceof Java.type("char[]"))) throw new Error("canon chars: the result is not a char[]");
@@ -1333,7 +1345,7 @@ for (var i = 0; i < scenarios.length; i++) {
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
-      rec.thr = String(t.toString());
+      rec.thr = thrownText(t);
       if (s.as !== undefined) unset[s.as] = true;
       if (s.thrownAs !== undefined) refs[s.thrownAs] = t;
     }

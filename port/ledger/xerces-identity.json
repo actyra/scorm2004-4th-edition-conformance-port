@@ -88,6 +88,56 @@
    "kind": "interned",
    "reason": "Attribute type names, which getAttributeTypeName and the scanner take from XMLSymbols (fCDATASymbol, fIDSymbol, ...; each \"...\".intern()) or build with fSymbolTable.addSymbol (an enumeration), against fCDATASymbol; and attribute raw names from the grammar and the attributes, symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), against each other."
   },
+  "org.apache.xerces.impl.dtd.models.DFAContentModel#buildDFA(Lorg/apache/xerces/impl/dtd/models/CMNode;)V": {
+   "sites": [
+    "ne@226",
+    "ne@364"
+   ],
+   "kind": "interned",
+   "reason": "Raw names of the leaves' QNames against the element map's, which are copies of those QNames: DTDGrammar fills a content model's leaves from its content specs, whose names are the DTD scanner's symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns); a wildcard's rawname is null. The call scenarios pass every part as {\"intern\": ...} (oracle/call-oracle.js)."
+  },
+  "org.apache.xerces.impl.dtd.models.DFAContentModel#postTreeBuildInit(Lorg/apache/xerces/impl/dtd/models/CMNode;I)I": {
+   "sites": [
+    "eq@206"
+   ],
+   "kind": "interned",
+   "reason": "A leaf's localpart, a DTD scanner symbol (symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns)) or the epsilon leaf's, against fEpsilonString, which the static initializer makes with \"<<CMNODE_EPSILON>>\".intern(); the scenarios pass the epsilon leaf's localpart as {\"intern\": \"<<CMNODE_EPSILON>>\"}."
+  },
+  "org.apache.xerces.impl.dtd.models.DFAContentModel#validate([Lorg/apache/xerces/xni/QName;II)I": {
+   "sites": [
+    "ne@90",
+    "ne@127",
+    "eq@173"
+   ],
+   "kind": "interned",
+   "reason": "A child's rawname and uri against the element map's: the children are the validator's element QNames, which the scanner fills with symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) and the binder's URIs (the same symbols), or null; the map's are the grammar's, symbols too. The call scenarios pass every part as {\"intern\": ...}."
+  },
+  "org.apache.xerces.impl.dtd.models.MixedContentModel#validate([Lorg/apache/xerces/xni/QName;II)I": {
+   "sites": [
+    "eq@68",
+    "eq@107",
+    "ne@157",
+    "ne@238",
+    "ne@277",
+    "eq@327"
+   ],
+   "kind": "interned",
+   "reason": "A child's rawname and uri against fChildren's, copies of the grammar's QNames: on both sides symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or null, as in DFAContentModel.validate. The original's reading of qNameArray at the loop index rather than the offset (n4, n6) is kept; it changes which child is compared, not how. The call scenarios pass every part as {\"intern\": ...}."
+  },
+  "org.apache.xerces.impl.dtd.models.SimpleContentModel#validate([Lorg/apache/xerces/xni/QName;II)I": {
+   "sites": [
+    "eq@63",
+    "eq@93",
+    "eq@131",
+    "eq@177",
+    "eq@214",
+    "eq@230",
+    "eq@260",
+    "eq@280"
+   ],
+   "kind": "interned",
+   "reason": "A child's rawname against fFirstChild's and fSecondChild's, copies of the grammar's QNames: symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or null on both sides. The call scenarios pass every part as {\"intern\": ...}."
+  },
   "org.apache.xerces.impl.msg.XMLMessageFormatter#formatMessage(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;": {
    "sites": [
     "eq@12"
@@ -132,7 +182,7 @@
     "ne@62"
    ],
    "kind": "interned",
-   "reason": "uri, localpart and rawname of two QNames. Wherever the parse and the content models fill a QName its parts are symbols (the scanner's, or what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), constants or null; the call scenarios pass them as {\"intern\": ...} (oracle/call-oracle.js). The JDK runs it as a Hashtable or Vector key's equals (scripts/sax-frontier.ts JDK_CALLBACKS, #119)."
+   "reason": "uri, localpart and rawname of two QNames. Wherever the parse and the content models fill a QName its parts are symbols (the scanner's, or what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), constants or null; the call scenarios pass them as {\"intern\": ...} (oracle/call-oracle.js). The fixpoint brings it as the equals a Hashtable or Vector may call on its keys, resolved in every class the required code creates (scripts/sax-frontier.ts JDK_CALLBACKS, #119)."
   }
  }
 }

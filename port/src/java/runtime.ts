@@ -77,6 +77,9 @@ const HIERARCHY: Record<string, string> = {
   XNIException: "RuntimeException",
   XMLParseException: "XNIException",
   XMLConfigurationException: "XNIException",
+  DVFactoryException: "RuntimeException",
+  DatatypeException: "Exception",
+  InvalidDatatypeValueException: "DatatypeException",
   URI$MalformedURIException: "IOException",
   MalformedURLException: "IOException",
   // org.xml.sax (src/java/sax.ts).
@@ -112,6 +115,9 @@ const PACKAGE: Record<string, string> = {
   XNIException: "org.apache.xerces.xni",
   XMLParseException: "org.apache.xerces.xni.parser",
   XMLConfigurationException: "org.apache.xerces.xni.parser",
+  DVFactoryException: "org.apache.xerces.impl.dv",
+  DatatypeException: "org.apache.xerces.impl.dv",
+  InvalidDatatypeValueException: "org.apache.xerces.impl.dv",
   URI$MalformedURIException: "org.apache.xerces.util",
   MalformedURLException: "java.net",
   SAXException: "org.xml.sax",
@@ -120,6 +126,12 @@ const PACKAGE: Record<string, string> = {
 
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */
 export class JavaException extends Error {
+  /**
+   * The Throwable methods a call step may name on a translated exception that does not declare them
+   * (test/lib/call-replay.ts method(); a subclass inherits the table): toString and getMessage, as the oracle
+   * calls them on the JVM's object (replay xerces-dtd-dv.test.ts: DVFactoryException and DatatypeException).
+   */
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "toString()Ljava/lang/String;": "toString", "getMessage()Ljava/lang/String;": "getMessage" };
   readonly javaClass: string;
   /**
    * Throwable.getMessage(): null when the exception was created without a message. An empty message stays
@@ -144,10 +156,19 @@ export class JavaException extends Error {
   getMessage(): string | null {
     return this.javaMessage;
   }
-  /** Throwable.toString(): the binary class name, then ": " and the message when there is one. */
+  /** getClass().getName(): the binary name, its package from the table above (java.lang when not listed). */
+  className(): string {
+    return (PACKAGE[this.javaClass] ?? "java.lang") + "." + this.javaClass;
+  }
+  /**
+   * Throwable.toString(): the binary class name, then ": " and the message when there is one. The message is
+   * getLocalizedMessage(), which is getMessage(), so a subclass that overrides getMessage (Xerces's
+   * DatatypeException formats its key from a bundle) prints its own (#120).
+   */
   override toString(): string {
-    const name = (PACKAGE[this.javaClass] ?? "java.lang") + "." + this.javaClass;
-    return this.javaMessage === null ? name : name + ": " + this.javaMessage;
+    const name = this.className();
+    const message = this.getMessage();
+    return message === null ? name : name + ": " + message;
   }
   /**
    * Throwable.printStackTrace(): toString() on System.err, without the "\tat ..." frames, which name the
@@ -213,6 +234,18 @@ export function javaCheckCast<T>(o: unknown, isT: (v: unknown) => v is T, target
   throwJava("ClassCastException", `${name} cannot be cast to ${target}`);
 }
 
+/**
+ * `new T[n]` (anewarray, newarray) as a JavaScript array: n elements of `fill`, which is null for a reference
+ * type, 0 for a number and false for a boolean; a negative n is NegativeArraySizeException, without a message
+ * on Java 8's HotSpot, where a plain `new Array(n)` would throw a RangeError. (A char[] is chars.newChars, a
+ * byte[] an Int8Array.) Evidence: replay xerces-dtd-dv.test.ts (MixedContentModel and DFAContentModel given
+ * a negative count).
+ */
+export function newArray<T>(n: number, fill: T): T[] {
+  if (n < 0) throwJava("NegativeArraySizeException");
+  return new Array<T>(n).fill(fill);
+}
+
 /** Java array read with bounds check (ArrayIndexOutOfBoundsException carries the index, as the JVM's did). */
 export function at<T>(a: ArrayLike<T> | null, i: number): T {
   if (a === null) throwJava("NullPointerException");
@@ -240,12 +273,14 @@ export function javaCharAt(s: string, i: number): string {
  * characters the two give the same tokens (a surrogate is never a BMP delimiter, and a lone one is its
  * own step either way), and every set ADL passes is BMP: ".", ",", " ", "&", File.separator. Checked
  * against the JVM by the jdk oracle's tokenizer cases. The (str, delims, true) form is a different
- * constructor and is not ported.
+ * constructor and is not ported. StringTokenizer(str), which Xerces's list validators use, is
+ * (str, " \t\n\r\f"): space, tab, newline, carriage return and form feed, all BMP (jdk-oracle tokenizer
+ * cases with no delimiter argument).
  */
 export class StringTokenizer {
   private readonly tokens: string[];
   private pos = 0;
-  constructor(str: string | null, delims: string) {
+  constructor(str: string | null, delims: string = " \t\n\r\f") {
     if (str === null) throwJava("NullPointerException");
     this.tokens = [];
     let cur = "";

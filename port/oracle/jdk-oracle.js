@@ -1167,7 +1167,8 @@ function run(c) {
     case "tokenizer": {
       // Tokens as UTF-16 units (a lone surrogate survives), the count before any nextToken(), and what one
       // nextToken() past the end throws.
-      var st = new StringTokenizer(c.s === null ? null : new JString(c.s), new JString(c.d));
+      // d null: the one-argument constructor (default delimiters).
+      var st = c.d === null ? new StringTokenizer(c.s === null ? null : new JString(c.s)) : new StringTokenizer(c.s === null ? null : new JString(c.s), new JString(c.d));
       var count = st.countTokens();
       var toks = [];
       while (st.hasMoreTokens()) toks.push(units(st.nextToken()));

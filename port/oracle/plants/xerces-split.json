@@ -83,13 +83,15 @@
    "file": "scripts/sax-frontier.ts",
    "from": "  \"java.util.Hashtable#get(Ljava/lang/Object;)Ljava/lang/Object;\": [HASH, EQUALS],\n  \"java.util.Hashtable#put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\": [HASH, EQUALS],\n  \"java.util.Hashtable#containsKey(Ljava/lang/Object;)Z\": [HASH, EQUALS],\n  \"java.util.Hashtable#remove(Ljava/lang/Object;)Ljava/lang/Object;\": [HASH, EQUALS],\n",
    "to": ""
+  },
+  {
+   "name": "the fixpoint without static initializers",
+   "file": "scripts/sax-frontier.ts",
+   "from": "      if (ci.methods.some((m) => m.name === \"<clinit>\")) add(x, \"<clinit>()V\");\n",
+   "to": "      void ci;\n"
   }
  ],
  "equivalent": [
-  {
-   "name": "the fixpoint without static initializers",
-   "reason": "Today it changes the needs of no split class. Dropping the rule takes four initializers out of saxRequired(): DFAContentModel's and DefaultValidationErrorHandler's (no member of either is translated yet) and EncodingMap's and URI's (whole classes, which the ledger's R4 holds to every slice member, not this test). Measured by running saxRequired() with and without the rule. The first class of part (d) that brings DFAContentModel or DefaultValidationErrorHandler sees it red."
-  },
   {
    "name": "the listing of ValidationManager dropped",
    "reason": "No class is listed since #118, which made ValidationManager whole (test/xerces-entity-leaves.test.ts holds every slice member tagged, and the ledger's R4 holds it as a whole class), so there is no listing to drop. The LISTED mechanism stays, empty, for the next class translated in part; its own checks (a listed class that matches, or that is not split) are seen red again when a class is next listed."
@@ -101,6 +103,10 @@
   {
    "name": "getLocalizedMessage's callback to getMessage dropped",
    "reason": "Today it changes nothing: the one getMessage it would bring, DatatypeException's, the required code already reaches by its own calls on Throwable.getMessage (XNIException's constructor, AbstractSAXParser.parse, DefaultErrorHandler.printError, ErrorHandlerWrapper). Measured by running saxRequired() with and without the entry (#119). The chain stays for an exception that only printStackTrace or a StringBuffer reaches."
+  },
+  {
+   "name": "Object.toString's call of hashCode not followed",
+   "reason": "Java's Object.toString calls hashCode(), and JDK_CALLBACKS gives TO_STRING only LOCALIZED. Adding HASH changes nothing: saxRequired() has 1462 members with it and without it, none added and none removed (measured at #119 and again at #120 by running saxRequired() both ways). Of the slice's 17 hashCode overrides, 5 are required already (QName, CMStateSet, XMLContentSpec, XMLDTDDescription and XMLResourceIdentifierImpl); the other 12 are schema, regular-expression and JDOM classes the SAX parse never creates."
   }
  ]
 }
