@@ -63,8 +63,8 @@
 //
 // A Java interface (javap: two public abstract methods), so a TypeScript interface with no run-time form. The
 // slice lists no member of its own (ledger/xerces-slice.json): the unit tag accounts for the unit. Declared:
-// isEntityUnparsed, which ValidationState calls through it (#118). The parse's implementer is DTDGrammar; until
-// it is translated, the call harness's entityState double stands in (test/lib/doubles.ts).
+// isEntityUnparsed, which ValidationState calls through it (#118). The parse's implementer is DTDGrammar
+// (#121); the call harness's entityState double (test/lib/doubles.ts) stands in where a scenario has no grammar.
 
 export interface EntityState {
   isEntityUnparsed(string: string | null): boolean;
