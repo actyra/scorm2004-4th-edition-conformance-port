@@ -56,8 +56,9 @@
  */
 // Derived from Apache Xerces-J 2.1.0, under the license above: translated to TypeScript, so changed from
 // the original. License: third-party/xerces-j-2.1.0/LICENSE; see NOTICE.
-// Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/impl/XMLEntityManager.java, but for one
-// arm of expandSystemId, which follows port/decompiled/vineflower: CFR drops the else after the test of a base
+// Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/impl/XMLEntityManager.java, but for
+// EntityScanner, which follows port/decompiled/vineflower whole (its own comment says why), and one
+// arm of expandSystemId, which follows port/decompiled/vineflower too: CFR drops the else after the test of a base
 // id holding ':', so that both of its URIs are built and the second kept; the bytecode, Vineflower and the
 // recorded results (a base "C:\base\doc.xml" gives "file:///C:/base/a.xml") have the else.
 //
@@ -66,8 +67,7 @@
 // The manager with every slice member (ledger/xerces-slice.json), and its nested classes Entity, ExternalEntity,
 // InternalEntity, ScannedEntity and RewindableInputStream whole. RewindableInputStream's available() is in the
 // slice since #114: an InputStreamReader asks its stream available() (scripts/xerces-slice.ts CALLBACKS), and
-// createReader gives one the RewindableInputStream startEntity made. Of EntityScanner only the constructor and
-// this$0 are here, so it carries member tags and no unit tag; its other members are the next part.
+// createReader gives one the RewindableInputStream startEntity made. EntityScanner is whole since #115.
 //
 // isStandalone() and print() are not in the slice. The DEBUG_* booleans, the DEFAULT_* sizes and the feature
 // and property names are compile-time constants, which javac inlines, so they are not members the slice reaches.
@@ -88,9 +88,9 @@ import { JavaLocale } from "../../../../java/Locale.ts";
 import { JavaStringReader } from "../../../../java/StringReader.ts";
 import { JavaURL } from "../../../../java/URL.ts";
 import { javaCharToUpperCase, javaToUpperCaseLocale } from "../../../../java/casing.ts";
-import { newChars } from "../../../../java/chars.ts";
+import { arraycopyChars, charCode, newChars, readChar, writeChar } from "../../../../java/chars.ts";
 import { System } from "../../../../java/system.ts";
-import { JavaStack, JavaVector, aset, at, caught, deref, javaCharAt, javaCheckCast, javaPrimitiveArrayStringValueOf, javaReplaceChar, javaStringValueOf, javaSubstring } from "../../../../java/runtime.ts";
+import { JavaStack, JavaVector, aset, at, caught, deref, javaCharAt, javaCheckCast, javaPrimitiveArrayStringValueOf, javaReplaceChar, javaStringValueOf, javaSubstring, throwJava } from "../../../../java/runtime.ts";
 import { ASCIIReader } from "./io/ASCIIReader.ts";
 import { UCSReader } from "./io/UCSReader.ts";
 import { UTF8Reader } from "./io/UTF8Reader.ts";
@@ -103,7 +103,9 @@ import { SymbolTable } from "../util/SymbolTable.ts";
 import { URI } from "../util/URI.ts";
 import { XMLChar } from "../util/XMLChar.ts";
 import { XMLResourceIdentifierImpl } from "../util/XMLResourceIdentifierImpl.ts";
+import type { QName } from "../xni/QName.ts";
 import type { XMLResourceIdentifier } from "../xni/XMLResourceIdentifier.ts";
+import type { XMLString } from "../xni/XMLString.ts";
 import type { XMLComponent } from "../xni/parser/XMLComponent.ts";
 import type { XMLComponentManager } from "../xni/parser/XMLComponentManager.ts";
 import type { XMLEntityResolver } from "../xni/parser/XMLEntityResolver.ts";
@@ -141,7 +143,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   // @port java:org.apache.xerces.impl.XMLEntityManager#fWarnDuplicateEntityDef:Z
   protected fWarnDuplicateEntityDef: boolean = false;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fSymbolTable:Lorg/apache/xerces/util/SymbolTable;
-  protected fSymbolTable$$XMLEntityManager: SymbolTable | null = null;
+  // Not protected in the port: the inner EntityScanner reads it.
+  fSymbolTable$$XMLEntityManager: SymbolTable | null = null;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fErrorReporter:Lorg/apache/xerces/impl/XMLErrorReporter;
   protected fErrorReporter$$XMLEntityManager: XMLErrorReporter | null = null;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fEntityResolver:Lorg/apache/xerces/xni/parser/XMLEntityResolver;
@@ -149,7 +152,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   // @port java:org.apache.xerces.impl.XMLEntityManager#fValidationManager:Lorg/apache/xerces/impl/validation/ValidationManager;
   protected fValidationManager$$XMLEntityManager: ValidationManager | null = null;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fBufferSize:I
-  // Not protected in the port: the inner ScannedEntity reads it, as Java's inner classes read the outer's fields.
+  // Not protected in the port: the inner ScannedEntity and EntityScanner read it, as Java's inner classes read the
+  // outer's fields.
   fBufferSize: number = 0;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fStandalone:Z
   protected fStandalone$$XMLEntityManager: boolean = false;
@@ -160,9 +164,10 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   // @port java:org.apache.xerces.impl.XMLEntityManager#fEntities:Ljava/util/Hashtable;
   protected fEntities: JavaHashtable<unknown, unknown> | null = null;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fEntityStack:Ljava/util/Stack;
-  protected fEntityStack$$XMLEntityManager: JavaStack<unknown> | null = null;
+  // Not protected in the port: the inner EntityScanner reads it.
+  fEntityStack$$XMLEntityManager: JavaStack<unknown> | null = null;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fCurrentEntity:Lorg/apache/xerces/impl/XMLEntityManager$ScannedEntity;
-  // Not protected in the port: the inner RewindableInputStream reads it.
+  // Not protected in the port: the inner RewindableInputStream and EntityScanner read it.
   fCurrentEntity: XMLEntityManager$ScannedEntity | null = null;
   // @port java:org.apache.xerces.impl.XMLEntityManager#fDeclaredEntities:Ljava/util/Hashtable;
   protected fDeclaredEntities: JavaHashtable<unknown, unknown> | null = null;
@@ -655,7 +660,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   }
 
   // @port java:org.apache.xerces.impl.XMLEntityManager#endEntity()V
-  protected endEntity$(): void {
+  // Not protected in the port: the inner EntityScanner's load() calls it.
+  endEntity$(): void {
     if (this.fEntityHandler !== null) {
       this.fEntityHandler.endEntity(deref(this.fCurrentEntity).name);
     }
@@ -711,7 +717,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   }
 
   // @port java:org.apache.xerces.impl.XMLEntityManager#createReader(Ljava/io/InputStream;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/io/Reader;
-  protected createReader(inputStream: JavaInputStream | null, string: string | null, bl: boolean | null): JavaReader | null {
+  // Not protected in the port: the inner EntityScanner's setEncoding() calls it.
+  createReader(inputStream: JavaInputStream | null, string: string | null, bl: boolean | null): JavaReader | null {
     let string2: string | null;
     if (string === null) {
       string = "UTF-8";
@@ -938,7 +945,16 @@ export class XMLEntityManager$RewindableInputStream implements JavaInputStream {
   }
 }
 
-// Member tags only: the class's other members are the next part (file header).
+// @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner
+//
+// Translated from port/decompiled/vineflower, not CFR: CFR cannot structure scanName ("Unable to fully structure
+// code") and its reading would increment position before the name-start test, which the bytecode does not do
+// (javap: position is stored, ch[position] tested, and only then incremented). Each method reads
+// XMLEntityManager.this.fCurrentEntity afresh at every use, as the bytecode does, since load() can end the entity
+// and make another current. scanData sets count in its '\n' arm and not in its '\r' arm, and scanContent and
+// scanLiteral set it in neither: so the bytecode has it (one putfield count in scanData, none in the others).
+// getLineNumber and getColumnNumber stop the stack search above index 0 (var2 > 0), so the bottom entity is never
+// asked: kept.
 export class XMLEntityManager$EntityScanner extends XMLEntityScanner {
   static override readonly $javaName: string = "org.apache.xerces.impl.XMLEntityManager$EntityScanner";
 
@@ -955,6 +971,688 @@ export class XMLEntityManager$EntityScanner extends XMLEntityScanner {
     o.init$O(this$0);
     return o;
   }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#getBaseSystemId()Ljava/lang/String;
+  getBaseSystemId(): string | null {
+    return deref(this.this$0).fCurrentEntity !== null && deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity !== null
+      ? deref(deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity).getExpandedSystemId()
+      : null;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#setEncoding(Ljava/lang/String;)V
+  setEncoding(string: string | null): void {
+    if (cur(this).stream !== null && (cur(this).encoding === null || !(cur(this).encoding === string))) {
+      if (cur(this).encoding !== null && deref(cur(this).encoding).startsWith("UTF-16")) {
+        const string2 = javaToUpperCaseLocale(deref(string), JavaLocale.ENGLISH);
+        if (string2 === "UTF-16") {
+          return;
+        }
+        if (string2 === "ISO-10646-UCS-4") {
+          if (cur(this).encoding === "UTF-16BE") {
+            cur(this).reader = UCSReader.new$OH(cur(this).stream, 8);
+          } else {
+            cur(this).reader = UCSReader.new$OH(cur(this).stream, 4);
+          }
+          return;
+        }
+        if (string2 === "ISO-10646-UCS-2") {
+          if (cur(this).encoding === "UTF-16BE") {
+            cur(this).reader = UCSReader.new$OH(cur(this).stream, 2);
+          } else {
+            cur(this).reader = UCSReader.new$OH(cur(this).stream, 1);
+          }
+          return;
+        }
+      }
+      cur(this).reader = deref(this.this$0).createReader(cur(this).stream, string, null);
+    }
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#isExternal()Z
+  isExternal(): boolean {
+    return cur(this).isExternal();
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#peekChar()I
+  peekChar(): number {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    const c = readChar(cur(this).ch, cur(this).position);
+    if (cur(this).isExternal()) {
+      return c !== 13 ? c : 10;
+    }
+    return c;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanChar()I
+  scanChar(): number {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    let c = readChar(cur(this).ch, cur(this).position++);
+    let bl = false;
+    if (c === 10 || (c === 13 && (bl = cur(this).isExternal()))) {
+      cur(this).lineNumber++;
+      cur(this).columnNumber = 1;
+      if (cur(this).position === cur(this).count) {
+        writeChar(cur(this).ch, 0, c);
+        this.load(1, false);
+      }
+      if (c === 13 && bl) {
+        if (readChar(cur(this).ch, cur(this).position++) !== 10) {
+          cur(this).position--;
+        }
+        c = 10;
+      }
+    }
+    cur(this).columnNumber++;
+    return c;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanNmtoken()Ljava/lang/String;
+  scanNmtoken(): string | null {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    let n = cur(this).position;
+    while (XMLChar.isName(readChar(cur(this).ch, cur(this).position))) {
+      if (++cur(this).position === cur(this).count) {
+        const n2 = cur(this).position - n;
+        if (n2 === deref(this.this$0).fBufferSize) {
+          const cArray = newChars(deref(this.this$0).fBufferSize * 2);
+          arraycopyChars(cur(this).ch, n, cArray, 0, n2);
+          cur(this).ch = cArray;
+          deref(this.this$0).fBufferSize *= 2;
+        } else {
+          arraycopyChars(cur(this).ch, n, cur(this).ch, 0, n2);
+        }
+        n = 0;
+        if (this.load(n2, false)) {
+          break;
+        }
+      }
+    }
+    const n3 = cur(this).position - n;
+    cur(this).columnNumber += n3;
+    let string: string | null = null;
+    if (n3 > 0) {
+      string = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n, n3);
+    }
+    return string;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanName()Ljava/lang/String;
+  scanName(): string | null {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    let n = cur(this).position;
+    if (XMLChar.isNameStart(readChar(cur(this).ch, n))) {
+      if (++cur(this).position === cur(this).count) {
+        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));
+        n = 0;
+        if (this.load(1, false)) {
+          cur(this).columnNumber++;
+          return deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, 0, 1);
+        }
+      }
+      while (XMLChar.isName(readChar(cur(this).ch, cur(this).position))) {
+        if (++cur(this).position === cur(this).count) {
+          const n2 = cur(this).position - n;
+          if (n2 === deref(this.this$0).fBufferSize) {
+            const cArray = newChars(deref(this.this$0).fBufferSize * 2);
+            arraycopyChars(cur(this).ch, n, cArray, 0, n2);
+            cur(this).ch = cArray;
+            deref(this.this$0).fBufferSize *= 2;
+          } else {
+            arraycopyChars(cur(this).ch, n, cur(this).ch, 0, n2);
+          }
+          n = 0;
+          if (this.load(n2, false)) {
+            break;
+          }
+        }
+      }
+    }
+    const n3 = cur(this).position - n;
+    cur(this).columnNumber += n3;
+    let string: string | null = null;
+    if (n3 > 0) {
+      string = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n, n3);
+    }
+    return string;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanQName(Lorg/apache/xerces/xni/QName;)Z
+  scanQName(qName: QName | null): boolean {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    let n = cur(this).position;
+    if (XMLChar.isNameStart(readChar(cur(this).ch, n))) {
+      if (++cur(this).position === cur(this).count) {
+        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));
+        n = 0;
+        if (this.load(1, false)) {
+          cur(this).columnNumber++;
+          const string = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, 0, 1);
+          deref(qName).setValues$SSSS(null, string, string, null);
+          return true;
+        }
+      }
+      let n2 = -1;
+      while (XMLChar.isName(readChar(cur(this).ch, cur(this).position))) {
+        const c = readChar(cur(this).ch, cur(this).position);
+        if (c === 58) {
+          if (n2 !== -1) {
+            break;
+          }
+          n2 = cur(this).position;
+        }
+        if (++cur(this).position === cur(this).count) {
+          const n3 = cur(this).position - n;
+          if (n3 === deref(this.this$0).fBufferSize) {
+            const cArray = newChars(deref(this.this$0).fBufferSize * 2);
+            arraycopyChars(cur(this).ch, n, cArray, 0, n3);
+            cur(this).ch = cArray;
+            deref(this.this$0).fBufferSize *= 2;
+          } else {
+            arraycopyChars(cur(this).ch, n, cur(this).ch, 0, n3);
+          }
+          if (n2 !== -1) {
+            n2 -= n;
+          }
+          n = 0;
+          if (this.load(n3, false)) {
+            break;
+          }
+        }
+      }
+      const n4 = cur(this).position - n;
+      cur(this).columnNumber += n4;
+      if (n4 > 0) {
+        let string: string | null = null;
+        let string2: string | null = null;
+        const string3 = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n, n4);
+        if (n2 !== -1) {
+          const n5 = n2 - n;
+          string = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n, n5);
+          const n6 = n4 - n5 - 1;
+          string2 = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n2 + 1, n6);
+        } else {
+          string2 = string3;
+        }
+        deref(qName).setValues$SSSS(string, string2, string3, null);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanContent(Lorg/apache/xerces/xni/XMLString;)I
+  scanContent(xMLString: XMLString | null): number {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    } else if (cur(this).position === cur(this).count - 1) {
+      writeChar(cur(this).ch, 0, readChar(cur(this).ch, cur(this).count - 1));
+      this.load(1, false);
+      cur(this).position = 0;
+    }
+    let n = cur(this).position;
+    let n2 = readChar(cur(this).ch, n);
+    let n3 = 0;
+    const bl = cur(this).isExternal();
+    if (n2 === 10 || (n2 === 13 && bl)) {
+      do {
+        n2 = readChar(cur(this).ch, cur(this).position++);
+        if (n2 === 13 && bl) {
+          n3++;
+          cur(this).lineNumber++;
+          cur(this).columnNumber = 1;
+          if (cur(this).position === cur(this).count) {
+            n = 0;
+            cur(this).position = n3;
+            if (this.load(n3, false)) {
+              break;
+            }
+          }
+          if (readChar(cur(this).ch, cur(this).position) === 10) {
+            cur(this).position++;
+            n++;
+          } else {
+            n3++;
+          }
+        } else {
+          if (n2 !== 10) {
+            cur(this).position--;
+            break;
+          }
+          n3++;
+          cur(this).lineNumber++;
+          cur(this).columnNumber = 1;
+          if (cur(this).position === cur(this).count) {
+            n = 0;
+            cur(this).position = n3;
+            if (this.load(n3, false)) {
+              break;
+            }
+          }
+        }
+      } while (cur(this).position < cur(this).count - 1);
+      for (let i = n; i < cur(this).position; i++) {
+        writeChar(cur(this).ch, i, 10);
+      }
+      const n4 = cur(this).position - n;
+      if (cur(this).position === cur(this).count - 1) {
+        deref(xMLString).setValues$ACII(cur(this).ch, n, n4);
+        return -1;
+      }
+    }
+    while (cur(this).position < cur(this).count) {
+      n2 = readChar(cur(this).ch, cur(this).position++);
+      if (!XMLChar.isContent(n2)) {
+        cur(this).position--;
+        break;
+      }
+    }
+    const n5 = cur(this).position - n;
+    cur(this).columnNumber += n5 - n3;
+    deref(xMLString).setValues$ACII(cur(this).ch, n, n5);
+    if (cur(this).position !== cur(this).count) {
+      n2 = readChar(cur(this).ch, cur(this).position);
+      if (n2 === 13 && bl) {
+        n2 = 10;
+      }
+    } else {
+      n2 = -1;
+    }
+    return n2;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanLiteral(ILorg/apache/xerces/xni/XMLString;)I
+  scanLiteral(n: number, xMLString: XMLString | null): number {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    } else if (cur(this).position === cur(this).count - 1) {
+      writeChar(cur(this).ch, 0, readChar(cur(this).ch, cur(this).count - 1));
+      this.load(1, false);
+      cur(this).position = 0;
+    }
+    let n2 = cur(this).position;
+    let n3 = readChar(cur(this).ch, n2);
+    let n4 = 0;
+    const bl = cur(this).isExternal();
+    if (n3 === 10 || (n3 === 13 && bl)) {
+      do {
+        n3 = readChar(cur(this).ch, cur(this).position++);
+        if (n3 === 13 && bl) {
+          n4++;
+          cur(this).lineNumber++;
+          cur(this).columnNumber = 1;
+          if (cur(this).position === cur(this).count) {
+            n2 = 0;
+            cur(this).position = n4;
+            if (this.load(n4, false)) {
+              break;
+            }
+          }
+          if (readChar(cur(this).ch, cur(this).position) === 10) {
+            cur(this).position++;
+            n2++;
+          } else {
+            n4++;
+          }
+        } else {
+          if (n3 !== 10) {
+            cur(this).position--;
+            break;
+          }
+          n4++;
+          cur(this).lineNumber++;
+          cur(this).columnNumber = 1;
+          if (cur(this).position === cur(this).count) {
+            n2 = 0;
+            cur(this).position = n4;
+            if (this.load(n4, false)) {
+              break;
+            }
+          }
+        }
+      } while (cur(this).position < cur(this).count - 1);
+      for (let i = n2; i < cur(this).position; i++) {
+        writeChar(cur(this).ch, i, 10);
+      }
+      const n5 = cur(this).position - n2;
+      if (cur(this).position === cur(this).count - 1) {
+        deref(xMLString).setValues$ACII(cur(this).ch, n2, n5);
+        return -1;
+      }
+    }
+    while (cur(this).position < cur(this).count) {
+      n3 = readChar(cur(this).ch, cur(this).position++);
+      if ((n3 === n && (!cur(this).literal || bl)) || n3 === 37 || !XMLChar.isContent(n3)) {
+        cur(this).position--;
+        break;
+      }
+    }
+    const n6 = cur(this).position - n2;
+    cur(this).columnNumber += n6 - n4;
+    deref(xMLString).setValues$ACII(cur(this).ch, n2, n6);
+    if (cur(this).position !== cur(this).count) {
+      n3 = readChar(cur(this).ch, cur(this).position);
+      if (n3 === n && cur(this).literal) {
+        n3 = -1;
+      }
+    } else {
+      n3 = -1;
+    }
+    return n3;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanData(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;)Z
+  scanData(string: string | null, xMLString: XMLString | null): boolean {
+    const n = deref(string).length;
+    const c = charCode(deref(string), 0);
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    } else if (cur(this).position >= cur(this).count - n) {
+      arraycopyChars(cur(this).ch, cur(this).position, cur(this).ch, 0, cur(this).count - cur(this).position);
+      this.load(cur(this).count - cur(this).position, false);
+      cur(this).position = 0;
+    }
+    let n2 = cur(this).position;
+    let c2 = readChar(cur(this).ch, n2);
+    let n3 = 0;
+    const bl = cur(this).isExternal();
+    if (c2 === 10 || (c2 === 13 && bl)) {
+      do {
+        c2 = readChar(cur(this).ch, cur(this).position++);
+        if (c2 === 13 && bl) {
+          n3++;
+          cur(this).lineNumber++;
+          cur(this).columnNumber = 1;
+          if (cur(this).position === cur(this).count) {
+            n2 = 0;
+            cur(this).position = n3;
+            if (this.load(n3, false)) {
+              break;
+            }
+          }
+          if (readChar(cur(this).ch, cur(this).position) === 10) {
+            cur(this).position++;
+            n2++;
+          } else {
+            n3++;
+          }
+        } else {
+          if (c2 !== 10) {
+            cur(this).position--;
+            break;
+          }
+          n3++;
+          cur(this).lineNumber++;
+          cur(this).columnNumber = 1;
+          if (cur(this).position === cur(this).count) {
+            n2 = 0;
+            cur(this).position = n3;
+            cur(this).count = n3;
+            if (this.load(n3, false)) {
+              break;
+            }
+          }
+        }
+      } while (cur(this).position < cur(this).count - 1);
+      for (let i = n2; i < cur(this).position; i++) {
+        writeChar(cur(this).ch, i, 10);
+      }
+      const n4 = cur(this).position - n2;
+      if (cur(this).position === cur(this).count - 1) {
+        deref(xMLString).setValues$ACII(cur(this).ch, n2, n4);
+        return true;
+      }
+    }
+    let bl2 = false;
+    outer: while (cur(this).position < cur(this).count) {
+      c2 = readChar(cur(this).ch, cur(this).position++);
+      if (c2 === c) {
+        const n5 = cur(this).position - 1;
+        for (let i = 1; i < n; i++) {
+          if (cur(this).position === cur(this).count) {
+            cur(this).position -= i;
+            break outer;
+          }
+          c2 = readChar(cur(this).ch, cur(this).position++);
+          if (charCode(deref(string), i) !== c2) {
+            cur(this).position--;
+            break;
+          }
+        }
+        if (cur(this).position === n5 + n) {
+          bl2 = true;
+          break;
+        }
+      } else {
+        if (c2 !== 10 && (!bl || c2 !== 13)) {
+          if (!XMLChar.isInvalid(c2)) {
+            continue;
+          }
+          cur(this).position--;
+          break;
+        }
+        cur(this).position--;
+        break;
+      }
+    }
+    let n6 = cur(this).position - n2;
+    cur(this).columnNumber += n6 - n3;
+    if (bl2) {
+      n6 -= n;
+    }
+    deref(xMLString).setValues$ACII(cur(this).ch, n2, n6);
+    return !bl2;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#skipChar(I)Z
+  skipChar(n: number): boolean {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    const c = readChar(cur(this).ch, cur(this).position);
+    if (c === n) {
+      cur(this).position++;
+      if (n === 10) {
+        cur(this).lineNumber++;
+        cur(this).columnNumber = 1;
+      } else {
+        cur(this).columnNumber++;
+      }
+      return true;
+    }
+    if (n === 10 && c === 13 && cur(this).isExternal()) {
+      if (cur(this).position === cur(this).count) {
+        writeChar(cur(this).ch, 0, c);
+        this.load(1, false);
+      }
+      cur(this).position++;
+      if (readChar(cur(this).ch, cur(this).position) === 10) {
+        cur(this).position++;
+      }
+      cur(this).lineNumber++;
+      cur(this).columnNumber = 1;
+      return true;
+    }
+    return false;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#skipSpaces()Z
+  skipSpaces(): boolean {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    let c = readChar(cur(this).ch, cur(this).position);
+    if (!XMLChar.isSpace(c)) {
+      return false;
+    }
+    const bl = cur(this).isExternal();
+    do {
+      let bl2 = false;
+      if (c === 10 || (bl && c === 13)) {
+        cur(this).lineNumber++;
+        cur(this).columnNumber = 1;
+        if (cur(this).position === cur(this).count - 1) {
+          writeChar(cur(this).ch, 0, c);
+          bl2 = this.load(1, true);
+          if (!bl2) {
+            cur(this).position = 0;
+          }
+        }
+        if (c === 13 && bl && readChar(cur(this).ch, ++cur(this).position) !== 10) {
+          cur(this).position--;
+        }
+      } else {
+        cur(this).columnNumber++;
+      }
+      if (!bl2) {
+        cur(this).position++;
+      }
+      if (cur(this).position === cur(this).count) {
+        this.load(0, true);
+      }
+    } while (XMLChar.isSpace((c = readChar(cur(this).ch, cur(this).position))));
+    return true;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#skipString(Ljava/lang/String;)Z
+  skipString(string: string | null): boolean {
+    if (cur(this).position === cur(this).count) {
+      this.load(0, true);
+    }
+    const n = deref(string).length;
+    for (let i = 0; i < n; i++) {
+      const c = readChar(cur(this).ch, cur(this).position++);
+      if (c !== charCode(deref(string), i)) {
+        cur(this).position -= i + 1;
+        return false;
+      }
+      if (i < n - 1 && cur(this).position === cur(this).count) {
+        arraycopyChars(cur(this).ch, cur(this).count - i - 1, cur(this).ch, 0, i + 1);
+        if (this.load(i + 1, false)) {
+          cur(this).position -= i + 1;
+          return false;
+        }
+      }
+    }
+    cur(this).columnNumber += n;
+    return true;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#getPublicId()Ljava/lang/String;
+  getPublicId(): string | null {
+    return deref(this.this$0).fCurrentEntity !== null && deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity !== null
+      ? deref(deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity).getPublicId()
+      : null;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#getExpandedSystemId()Ljava/lang/String;
+  getExpandedSystemId(): string | null {
+    if (deref(this.this$0).fCurrentEntity !== null) {
+      if (cur(this).entityLocation$$XMLEntityManager$ScannedEntity !== null && deref(cur(this).entityLocation$$XMLEntityManager$ScannedEntity).getExpandedSystemId() !== null) {
+        return deref(cur(this).entityLocation$$XMLEntityManager$ScannedEntity).getExpandedSystemId();
+      }
+      const n = deref(deref(this.this$0).fEntityStack$$XMLEntityManager).size();
+      for (let i = n - 1; i >= 0; i--) {
+        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, "org.apache.xerces.impl.XMLEntityManager$ScannedEntity"));
+        if (scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity !== null && scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getExpandedSystemId() !== null) {
+          return scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getExpandedSystemId();
+        }
+      }
+    }
+    return null;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#getLiteralSystemId()Ljava/lang/String;
+  getLiteralSystemId(): string | null {
+    if (deref(this.this$0).fCurrentEntity !== null) {
+      if (cur(this).entityLocation$$XMLEntityManager$ScannedEntity !== null && deref(cur(this).entityLocation$$XMLEntityManager$ScannedEntity).getLiteralSystemId() !== null) {
+        return deref(cur(this).entityLocation$$XMLEntityManager$ScannedEntity).getLiteralSystemId();
+      }
+      const n = deref(deref(this.this$0).fEntityStack$$XMLEntityManager).size();
+      for (let i = n - 1; i >= 0; i--) {
+        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, "org.apache.xerces.impl.XMLEntityManager$ScannedEntity"));
+        if (scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity !== null && scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getLiteralSystemId() !== null) {
+          return scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getLiteralSystemId();
+        }
+      }
+    }
+    return null;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#getLineNumber()I
+  getLineNumber(): number {
+    if (deref(this.this$0).fCurrentEntity !== null) {
+      if (cur(this).isExternal()) {
+        return cur(this).lineNumber;
+      }
+      const n = deref(deref(this.this$0).fEntityStack$$XMLEntityManager).size();
+      for (let i = n - 1; i > 0; i--) {
+        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, "org.apache.xerces.impl.XMLEntityManager$ScannedEntity"));
+        if (scannedEntity.isExternal()) {
+          return scannedEntity.lineNumber;
+        }
+      }
+    }
+    return -1;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#getColumnNumber()I
+  getColumnNumber(): number {
+    if (deref(this.this$0).fCurrentEntity !== null) {
+      if (cur(this).isExternal()) {
+        return cur(this).columnNumber;
+      }
+      const n = deref(deref(this.this$0).fEntityStack$$XMLEntityManager).size();
+      for (let i = n - 1; i > 0; i--) {
+        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, "org.apache.xerces.impl.XMLEntityManager$ScannedEntity"));
+        if (scannedEntity.isExternal()) {
+          return scannedEntity.columnNumber;
+        }
+      }
+    }
+    return -1;
+  }
+
+  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#load(IZ)Z
+  load(n: number, bl: boolean): boolean {
+    const n2 = cur(this).mayReadChunks ? deref(cur(this).ch).length - n : 64;
+    const n3 = deref(cur(this).reader).read$CII(cur(this).ch, n, n2);
+    let bl2 = false;
+    if (n3 !== -1) {
+      if (n3 !== 0) {
+        cur(this).count = n3 + n;
+        cur(this).position = n;
+      }
+    } else {
+      cur(this).count = n;
+      cur(this).position = n;
+      bl2 = true;
+      if (bl) {
+        deref(this.this$0).endEntity$();
+        if (deref(this.this$0).fCurrentEntity === null) {
+          throwJava("EOFException");
+        }
+        if (cur(this).position === cur(this).count) {
+          this.load(0, true);
+        }
+      }
+    }
+    return bl2;
+  }
+}
+
+/** XMLEntityManager.this.fCurrentEntity, read at each use as the bytecode reads it (load() can change it). */
+function cur(s: XMLEntityManager$EntityScanner): XMLEntityManager$ScannedEntity {
+  return deref(deref(s.this$0).fCurrentEntity);
 }
 
 // @port java:org.apache.xerces.impl.XMLEntityManager$Entity

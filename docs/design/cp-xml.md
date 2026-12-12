@@ -487,7 +487,19 @@ schema validation, comes last.
        known bugs are kept (the null entity's name read once it is found, endEntity with nothing current,
        new URL(null) for a source with no stream and no id). The slice gains RewindableInputStream.available,
        which InputStreamReader.ready calls back (4454 Xerces members);
-     - the entity scanner's other members;
+     - #115: the entity scanner's other members, so EntityScanner is whole, and XMLEntityScanner declares the
+       nineteen abstract methods its javap lists and implements XMLLocator. The scanner follows Vineflower
+       (checked against the bytecode where the two decompilers part), as the manager's expandSystemId does.
+       14 scenarios (3402 steps) recorded on Java 8 drive every member through the manager that owns it: line
+       ends in external and internal entities, the 64-char load edges, a buffer that doubles (a small buffer
+       read in chunks, and a 2100-char name in the default one), the end of an entity going back to the one
+       below and the document's end (EOFException), a read of 0, setEncoding's arms, and the locator getters
+       down the stack, with the scanner as the error reporter's locator. Some effects are seen only in what a
+       later step reads: the char kept in ch[0] before a load (the buffer is recorded), the count scanData sets
+       before a read of 0, and the reader setEncoding keeps, which has read ahead of the scanner (a new one
+       would start further on in the stream). The scanner's known bugs are kept:
+       scanData sets the entity's count in its '\n' arm only, and getLineNumber and getColumnNumber stop their
+       search of the stack at index 1, so the bottom entity is never asked;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
      golden's errors for all 215 inputs.
