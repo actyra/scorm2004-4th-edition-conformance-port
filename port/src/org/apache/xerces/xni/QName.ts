@@ -62,9 +62,10 @@
 // Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
 // them (test/xerces-split.test.ts): the members the SAX parse runs (oracle/sax-touched.json), QName(), clear()
 // and both setValues, and the QName(String, String, String, String) and QName(QName) constructors, which
-// methods it needs call (#117). Still to come with a later step: clone(), hashCode(), equals(Object) and
-// toString().
+// methods it needs call (#117), and hashCode(), equals(Object) and toString(), which the JDK calls back
+// (a Hashtable keyed by a QName, a StringBuffer appending one; #119). Still to come with a later step: clone().
 import { registerClass } from "../../../../java/classes.ts";
+import { stringHashCode } from "../../../../java/Hashtable.ts";
 import { deref } from "../../../../java/runtime.ts";
 
 export class QName {
@@ -134,6 +135,59 @@ export class QName {
     this.localpart = null;
     this.rawname = null;
     this.uri = null;
+  }
+
+  // @port java:org.apache.xerces.xni.QName#hashCode()I
+  hashCode(): number {
+    if (this.uri !== null) {
+      return (stringHashCode(this.uri) + stringHashCode(deref(this.localpart))) | 0;
+    }
+    return stringHashCode(deref(this.rawname));
+  }
+
+  // @port java:org.apache.xerces.xni.QName#equals(Ljava/lang/Object;)Z
+  equals(object: unknown): boolean {
+    if (object instanceof QName) {
+      const qName = object;
+      if (qName.uri !== null) {
+        return this.uri === qName.uri && this.localpart === qName.localpart;
+      }
+      if (this.uri === null) {
+        return this.rawname === qName.rawname;
+      }
+    }
+    return false;
+  }
+
+  // @port java:org.apache.xerces.xni.QName#toString()Ljava/lang/String;
+  toString(): string {
+    let stringBuffer = "";
+    let bl = false;
+    if (this.prefix !== null) {
+      stringBuffer += 'prefix="' + this.prefix + '"';
+      bl = true;
+    }
+    if (this.localpart !== null) {
+      if (bl) {
+        stringBuffer += ",";
+      }
+      stringBuffer += 'localpart="' + this.localpart + '"';
+      bl = true;
+    }
+    if (this.rawname !== null) {
+      if (bl) {
+        stringBuffer += ",";
+      }
+      stringBuffer += 'rawname="' + this.rawname + '"';
+      bl = true;
+    }
+    if (this.uri !== null) {
+      if (bl) {
+        stringBuffer += ",";
+      }
+      stringBuffer += 'uri="' + this.uri + '"';
+    }
+    return stringBuffer;
   }
 }
 

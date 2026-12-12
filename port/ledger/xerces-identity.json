@@ -124,6 +124,15 @@
    ],
    "kind": "interned",
    "reason": "The URI asked for against an attribute's URI. Its one caller step 2 needs is addAttribute, with a QName's uri; declared URIs are symbols (XMLNamespaceBinder adds each with fSymbolTable.addSymbol) or the interned NamespaceContext constants, and null. Whatever the operands, the == arm is followed by uri != null && uri.equals(arg), so the comparison is by content, as === is. The parse never ran it; the fixpoint of step 2 translates it (#118)."
+  },
+  "org.apache.xerces.xni.QName#equals(Ljava/lang/Object;)Z": {
+   "sites": [
+    "ne@27",
+    "ne@38",
+    "ne@62"
+   ],
+   "kind": "interned",
+   "reason": "uri, localpart and rawname of two QNames. Wherever the parse and the content models fill a QName its parts are symbols (the scanner's, or what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), constants or null; the call scenarios pass them as {\"intern\": ...} (oracle/call-oracle.js). The JDK runs it as a Hashtable or Vector key's equals (scripts/sax-frontier.ts JDK_CALLBACKS, #119)."
   }
  }
 }

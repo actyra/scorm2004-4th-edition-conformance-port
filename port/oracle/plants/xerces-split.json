@@ -46,7 +46,43 @@
    "name": "QName: a tag on a member step 2 does not need (from the strings plants)",
    "file": "src/org/apache/xerces/xni/QName.ts",
    "from": "  // @port java:org.apache.xerces.xni.QName#clear()V\n",
-   "to": "  // @port java:org.apache.xerces.xni.QName#hashCode()I\n  hashCode(): number {\n    return 0;\n  }\n\n  // @port java:org.apache.xerces.xni.QName#clear()V\n"
+   "to": "  // @port java:org.apache.xerces.xni.QName#clone()Ljava/lang/Object;\n  clone(): unknown {\n    return QName.new$O(this);\n  }\n\n  // @port java:org.apache.xerces.xni.QName#clear()V\n"
+  },
+  {
+   "name": "a call on a JDK owner not dispatched to the Xerces overrides, only its callbacks followed",
+   "file": "scripts/sax-frontier.ts",
+   "from": "          if (ins.op !== OP.invokestatic && ins.op !== OP.invokespecial) jdkCall(k);\n          else for (const n of JDK_CALLBACKS[k] ?? []) jdkCall(n);\n",
+   "to": "          for (const n of JDK_CALLBACKS[k] ?? []) jdkCall(n);\n"
+  },
+  {
+   "name": "the JDK's callbacks not followed",
+   "file": "scripts/sax-frontier.ts",
+   "from": "    for (const n of JDK_CALLBACKS[k] ?? []) jdkCall(n);\n  };",
+   "to": "  };"
+  },
+  {
+   "name": "the JDK's superclasses not walked",
+   "file": "scripts/sax-frontier.ts",
+   "from": "        for (const s of JDK_SUPERS[x] ?? []) walk(s);\n",
+   "to": ""
+  },
+  {
+   "name": "a chain not ended at java.lang.Object",
+   "file": "scripts/sax-frontier.ts",
+   "from": "    if (!out.includes(OBJECT)) out.push(OBJECT);\n",
+   "to": ""
+  },
+  {
+   "name": "a virtual Object.clone taken for a call that may run an override",
+   "file": "scripts/sax-frontier.ts",
+   "from": "          if (k === ARRAY_CLONE) continue;\n",
+   "to": ""
+  },
+  {
+   "name": "a Hashtable without its callbacks into its keys (get, put, containsKey and remove)",
+   "file": "scripts/sax-frontier.ts",
+   "from": "  \"java.util.Hashtable#get(Ljava/lang/Object;)Ljava/lang/Object;\": [HASH, EQUALS],\n  \"java.util.Hashtable#put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\": [HASH, EQUALS],\n  \"java.util.Hashtable#containsKey(Ljava/lang/Object;)Z\": [HASH, EQUALS],\n  \"java.util.Hashtable#remove(Ljava/lang/Object;)Ljava/lang/Object;\": [HASH, EQUALS],\n",
+   "to": ""
   }
  ],
  "equivalent": [
@@ -61,6 +97,10 @@
   {
    "name": "ValidationManager tagged as step 2 needs while still listed",
    "reason": "As the listing plant: with no class listed, the listed-class branch of the per-class test has nothing to run on. ValidationManager tagged whole is the state #118 commits, held by test/xerces-entity-leaves.test.ts."
+  },
+  {
+   "name": "getLocalizedMessage's callback to getMessage dropped",
+   "reason": "Today it changes nothing: the one getMessage it would bring, DatatypeException's, the required code already reaches by its own calls on Throwable.getMessage (XNIException's constructor, AbstractSAXParser.parse, DefaultErrorHandler.printError, ErrorHandlerWrapper). Measured by running saxRequired() with and without the entry (#119). The chain stays for an exception that only printStackTrace or a StringBuffer reaches."
   }
  ]
 }

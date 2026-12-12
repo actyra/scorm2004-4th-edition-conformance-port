@@ -1,0 +1,770 @@
+[
+ {
+  "name": "QName.hashCode: rawname's with no uri, uri's and localpart's summed in 32 bits",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "manifest"
+     },
+     {
+      "intern": "p:manifest"
+     },
+     null
+    ],
+    "as": "raw"
+   },
+   {
+    "call": "raw",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     {
+      "intern": "manifest"
+     },
+     {
+      "intern": "manifest"
+     },
+     {
+      "intern": "urn:example:ns"
+     }
+    ],
+    "as": "ns"
+   },
+   {
+    "call": "ns",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     {
+      "intern": "resource"
+     },
+     {
+      "intern": "resource"
+     },
+     {
+      "intern": "http://www.w3.org/1999/xhtml"
+     }
+    ],
+    "as": "over"
+   },
+   {
+    "call": "over",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "adlcp"
+     },
+     {
+      "intern": "organization"
+     },
+     {
+      "intern": "adlcp:organization"
+     },
+     {
+      "intern": "http://www.adlnet.org/xsd/adlcp_v1p3"
+     }
+    ],
+    "as": "under"
+   },
+   {
+    "call": "under",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": ""
+     },
+     {
+      "intern": ""
+     },
+     {
+      "intern": ""
+     },
+     {
+      "intern": ""
+     }
+    ],
+    "as": "empty"
+   },
+   {
+    "call": "empty",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     null,
+     {
+      "intern": "p:x"
+     },
+     {
+      "intern": "urn:example:ns"
+     }
+    ],
+    "as": "nolocal"
+   },
+   {
+    "call": "nolocal",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "x"
+     },
+     null,
+     null
+    ],
+    "as": "noraw"
+   },
+   {
+    "call": "noraw",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "blank",
+    "args": []
+   },
+   {
+    "call": "blank",
+    "method": "hashCode",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "QName.equals: not a QName, the other's uri set, the other's uri null",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "item"
+     },
+     {
+      "intern": "p:item"
+     },
+     {
+      "intern": "urn:example:ns"
+     }
+    ],
+    "as": "a"
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     "p:item"
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "q"
+     },
+     {
+      "intern": "item"
+     },
+     {
+      "intern": "q:item"
+     },
+     {
+      "intern": "urn:example:ns"
+     }
+    ],
+    "as": "same"
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "same"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "title"
+     },
+     {
+      "intern": "p:item"
+     },
+     {
+      "intern": "urn:example:ns"
+     }
+    ],
+    "as": "otherlocal"
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "otherlocal"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "item"
+     },
+     {
+      "intern": "p:item"
+     },
+     {
+      "intern": "http://www.w3.org/1999/xhtml"
+     }
+    ],
+    "as": "otheruri"
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "otheruri"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "item"
+     },
+     {
+      "intern": "p:item"
+     },
+     null
+    ],
+    "as": "raw"
+   },
+   {
+    "call": "raw",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "x"
+     },
+     {
+      "intern": "y"
+     },
+     {
+      "intern": "p:item"
+     },
+     null
+    ],
+    "as": "raw2"
+   },
+   {
+    "call": "raw",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "raw2"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "item"
+     },
+     {
+      "intern": "p:title"
+     },
+     null
+    ],
+    "as": "raw3"
+   },
+   {
+    "call": "raw",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "raw3"
+     }
+    ]
+   },
+   {
+    "call": "a",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "raw"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "b1",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "b2",
+    "args": []
+   },
+   {
+    "call": "b1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "b2"
+     }
+    ]
+   },
+   {
+    "call": "b1",
+    "method": "equals",
+    "desc": "(Ljava/lang/Object;)Z",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "QName.toString: the parts that are set, in order, comma-separated",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "none",
+    "args": []
+   },
+   {
+    "call": "none",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     null,
+     null,
+     null
+    ],
+    "as": "p"
+   },
+   {
+    "call": "p",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     {
+      "intern": "local"
+     },
+     null,
+     null
+    ],
+    "as": "l"
+   },
+   {
+    "call": "l",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     {
+      "intern": "raw"
+     },
+     null
+    ],
+    "as": "raw"
+   },
+   {
+    "call": "raw",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     null,
+     {
+      "intern": "urn:u"
+     }
+    ],
+    "as": "u"
+   },
+   {
+    "call": "u",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     null,
+     {
+      "intern": "p:raw"
+     },
+     null
+    ],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     {
+      "intern": "local"
+     },
+     null,
+     {
+      "intern": "urn:u"
+     }
+    ],
+    "as": "lu"
+   },
+   {
+    "call": "lu",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "local"
+     },
+     {
+      "intern": "p:local"
+     },
+     {
+      "intern": "urn:u"
+     }
+    ],
+    "as": "all"
+   },
+   {
+    "call": "all",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": ""
+     },
+     {
+      "intern": ""
+     },
+     null,
+     {
+      "intern": ""
+     }
+    ],
+    "as": "emptyparts"
+   },
+   {
+    "call": "emptyparts",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "AugmentationsImpl.toString: the SmallContainer's twenty slots, whatever fNumEntries says",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.AugmentationsImpl",
+    "desc": "()V",
+    "as": "aug",
+    "args": []
+   },
+   {
+    "call": "aug",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "aug",
+    "field": "fAugmentationsContainer",
+    "as": "sc"
+   },
+   {
+    "call": "sc",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     {
+      "intern": "p"
+     },
+     {
+      "intern": "local"
+     },
+     {
+      "intern": "p:local"
+     },
+     {
+      "intern": "urn:u"
+     }
+    ],
+    "as": "item"
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "as": "table",
+    "args": []
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": [
+     "k1",
+     "v1",
+     "k2",
+     {
+      "ref": "item"
+     },
+     {
+      "ref": "table"
+     },
+     null,
+     null,
+     "v4",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 2
+   },
+   {
+    "call": "aug",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": -3
+   },
+   {
+    "call": "sc",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": [
+     "k1",
+     "v1",
+     "k2",
+     "v2"
+    ]
+   },
+   {
+    "call": "sc",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": null
+   },
+   {
+    "call": "sc",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "set": "aug",
+    "field": "fAugmentationsContainer",
+    "value": null
+   },
+   {
+    "call": "aug",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ }
+]

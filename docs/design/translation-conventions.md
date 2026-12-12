@@ -96,6 +96,18 @@ export class Messages {
   in the classes the parse instantiates or the added code creates, with the fields the methods use and the
   static initializers of the classes they reach. `npm run sax-frontier` prints what is still open, the work
   list for part (d) (docs/design/cp-xml.md section 6); the split test above holds the tags to it.
+  **Calls on JDK owners (#119).** A Xerces call on a JDK class or interface is virtual like any other: the
+  scanner reads through `java.io.Reader`, so the UTF8Reader that `createReader` makes runs its own `read`. The
+  superclass walk goes on through the JDK classes Xerces extends (`JDK_SUPERS`: Exception to Throwable, the
+  SAX DefaultHandler to its four interfaces), and every chain ends at `java.lang.Object`, so a call on
+  Throwable reaches DatatypeException's `getMessage`. What the JDK's own body calls back is followed in turn
+  (`JDK_CALLBACKS`): a Hashtable runs its key's `hashCode` and `equals` (DFAContentModel keys one with
+  CMStateSet), a StringBuffer appending an object runs its `toString`, and Throwable's `toString` runs
+  `getLocalizedMessage`, which runs `getMessage`. One call is not dispatched: `Object.clone` on
+  `java.lang.Object` is an array's, since the method is protected and javac names the class's own type for a
+  call on an object of it. The rule added 37 members, none removed: QName's `hashCode`, `equals` and
+  `toString` and AugmentationsImpl's two `toString`s, translated with it; the byte readers' `read` and
+  `close`, already translated whole (#109); and members of classes later pull requests translate.
 - A reached member is also held back when no object that runs it can be built yet: an inherited member
   whose every translated subclass overrides it. Batch B met three (`BaseDateTimeField.remainder`,
   `PreciseDurationDateTimeField.set` and `getMaximumValueForSet`): only chronology fields inherit them.

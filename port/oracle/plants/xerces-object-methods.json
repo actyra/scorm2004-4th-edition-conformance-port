@@ -1,0 +1,119 @@
+{
+ "plants": [
+  {
+   "name": "QName.hashCode: the sum not wrapped to 32 bits",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      return (stringHashCode(this.uri) + stringHashCode(deref(this.localpart))) | 0;",
+   "to": "      return stringHashCode(this.uri) + stringHashCode(deref(this.localpart));"
+  },
+  {
+   "name": "QName.hashCode: localpart's hash alone",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      return (stringHashCode(this.uri) + stringHashCode(deref(this.localpart))) | 0;",
+   "to": "      return stringHashCode(deref(this.localpart));"
+  },
+  {
+   "name": "QName.hashCode: a null rawname hashed as empty",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    return stringHashCode(deref(this.rawname));",
+   "to": "    return stringHashCode(this.rawname ?? \"\");"
+  },
+  {
+   "name": "QName.hashCode: the uri test on localpart",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    if (this.uri !== null) {\n      return (stringHashCode",
+   "to": "    if (this.localpart !== null) {\n      return (stringHashCode"
+  },
+  {
+   "name": "QName.equals: localpart not compared",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "        return this.uri === qName.uri && this.localpart === qName.localpart;",
+   "to": "        return this.uri === qName.uri;"
+  },
+  {
+   "name": "QName.equals: uri not compared",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "        return this.uri === qName.uri && this.localpart === qName.localpart;",
+   "to": "        return this.localpart === qName.localpart;"
+  },
+  {
+   "name": "QName.equals: rawname compared whatever this uri is",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      if (this.uri === null) {\n        return this.rawname === qName.rawname;",
+   "to": "      if (true) {\n        return this.rawname === qName.rawname;"
+  },
+  {
+   "name": "QName.equals: no instanceof test",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    if (object instanceof QName) {\n      const qName = object;",
+   "to": "    if (true) {\n      const qName = object as QName;"
+  },
+  {
+   "name": "QName.equals: true for anything that is not a QName",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      }\n    }\n    return false;\n  }",
+   "to": "      }\n      return false;\n    }\n    return true;\n  }"
+  },
+  {
+   "name": "QName.toString: no comma before localpart",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      if (bl) {\n        stringBuffer += \",\";\n      }\n      stringBuffer += 'localpart=\"'",
+   "to": "      stringBuffer += 'localpart=\"'"
+  },
+  {
+   "name": "QName.toString: a prefix not counted as set",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      stringBuffer += 'prefix=\"' + this.prefix + '\"';\n      bl = true;",
+   "to": "      stringBuffer += 'prefix=\"' + this.prefix + '\"';"
+  },
+  {
+   "name": "QName.toString: uri always after a comma",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "      if (bl) {\n        stringBuffer += \",\";\n      }\n      stringBuffer += 'uri=\"'",
+   "to": "      stringBuffer += \",\";\n      stringBuffer += 'uri=\"'"
+  },
+  {
+   "name": "QName.toString: an empty part taken as unset",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    if (this.localpart !== null) {\n      if (bl) {",
+   "to": "    if (this.localpart) {\n      if (bl) {"
+  },
+  {
+   "name": "SmallContainer.toString: only the slots below fNumEntries",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "    for (let n = 0; n < 20; n += 2) {",
+   "to": "    for (let n = 0; n < this.fNumEntries * 2; n += 2) {"
+  },
+  {
+   "name": "SmallContainer.toString: String() for an object that does not override toString",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "      stringBuffer += javaStringValueOf(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n));",
+   "to": "      stringBuffer += String(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n));"
+  },
+  {
+   "name": "SmallContainer.toString: the key printed for the value",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "      stringBuffer += javaStringValueOf(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n + 1));",
+   "to": "      stringBuffer += javaStringValueOf(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n));"
+  },
+  {
+   "name": "SmallContainer.toString: the count left out",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "    stringBuffer += \"SmallContainer - fNumEntries == \" + this.fNumEntries;",
+   "to": "    stringBuffer += \"SmallContainer - fNumEntries == \";"
+  },
+  {
+   "name": "SmallContainer.toString: a missing slot read as null",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "      stringBuffer += javaStringValueOf(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n));",
+   "to": "      stringBuffer += javaStringValueOf(this.fAugmentations$$AugmentationsImpl$SmallContainer?.[n] ?? null);"
+  },
+  {
+   "name": "AugmentationsImpl.toString: an empty string with no container",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "    return deref(this.fAugmentationsContainer).toString();",
+   "to": "    return this.fAugmentationsContainer === null ? \"\" : this.fAugmentationsContainer.toString();"
+  }
+ ],
+ "equivalent": []
+}

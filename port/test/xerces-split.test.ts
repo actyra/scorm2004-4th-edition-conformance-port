@@ -46,6 +46,23 @@ for (const { cls, tagged } of split) {
   });
 }
 
+// #119: calls on JDK owners (scripts/sax-frontier.ts). The JDK calls back: a Hashtable keyed by CMStateSet
+// (DFAContentModel.buildDFA) runs its hashCode and equals, and equals runs isSameSet; a StringBuffer appending
+// an object runs its toString, resolved in every class the code creates, XMLParseException's too, whose
+// superclasses end at RuntimeException within the slice. A Xerces call on a JDK owner dispatches like any
+// virtual call: the scanner reads through java.io.Reader, so the UTF8Reader createReader makes runs its own
+// read; and through the JDK's superclasses, so XNIException's constructor asking a Throwable for its message
+// runs DatatypeException's getMessage. Object.clone on java.lang.Object is an array's, so QName's is not.
+test("calls on JDK owners: overrides, the JDK's callbacks, and the JDK's superclasses", () => {
+  const pick = (cls: string, ...want: string[]): string[] => want.filter((k) => (required.get(`org.apache.xerces.${cls}`) ?? []).includes(k));
+  const cm = ["equals(Ljava/lang/Object;)Z", "hashCode()I", "isSameSet(Lorg/apache/xerces/impl/dtd/models/CMStateSet;)Z"];
+  assert.deepEqual(pick("impl.dtd.models.CMStateSet", ...cm), cm);
+  assert.deepEqual(pick("xni.parser.XMLParseException", "toString()Ljava/lang/String;"), ["toString()Ljava/lang/String;"]);
+  assert.deepEqual(pick("impl.io.UTF8Reader", "read([CII)I", "close()V"), ["read([CII)I", "close()V"]);
+  assert.deepEqual(pick("impl.dv.DatatypeException", "getMessage()Ljava/lang/String;"), ["getMessage()Ljava/lang/String;"]);
+  assert.deepEqual(pick("xni.QName", "clone()Ljava/lang/Object;"), []);
+});
+
 test("every listed class is a split Xerces class", () => {
   for (const cls of Object.keys(LISTED)) assert.ok(split.some((c) => c.cls === cls), `${cls} is listed but not split`);
 });

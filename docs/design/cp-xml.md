@@ -539,20 +539,28 @@ schema validation, comes last.
           NamespaceContext, ValidationContext, EntityState), with the entityState double on both sides. The
           identity scan now covers every translated Xerces method, which added two sites, and XMLAttributesImpl's
           getIndex, getValue and setValue take their family's names, outside the JDK-overload conflicts;
-       4. the DTD datatypes and content models (73): DTDDVFactory and its implementation, the seven DTD
-          datatype validators and their exceptions, the CM nodes, CMStateSet, DFAContentModel,
-          MixedContentModel and SimpleContentModel;
-       5. the DTD grammar (112): DTDGrammar (82) with its QNameHashtable and ChildrenList, the
+       4. #119: calls on JDK owners in the fixpoint (translation-conventions.md section 2): a Xerces call on a
+          JDK owner dispatches to Xerces overrides, through the JDK's superclasses, with what the JDK's body
+          calls back (a Hashtable key's hashCode and equals, which DFAContentModel's CMStateSet keys need).
+          It added 37 members and removed none; QName's hashCode, equals and toString and AugmentationsImpl's
+          two toStrings come with it, with their replay, and QName.equals adds three identity sites;
+       5. the DTD datatypes and content models (79 at #119): DTDDVFactory and its implementation, the seven DTD
+          datatype validators and their exceptions (DatatypeException's getMessage now among them, which a
+          call on Throwable reaches), the CM nodes (CMAny's and CMLeaf's toString too), CMStateSet (its
+          hashCode, equals, isSameSet and toString too), DFAContentModel, MixedContentModel and
+          SimpleContentModel;
+       6. the DTD grammar (112, and XMLContentSpec's equals and hashCode and XMLDTDDescription's equals and
+          getGrammarType since #119): DTDGrammar (82) with its QNameHashtable and ChildrenList, the
           declaration classes, XMLDTDDescription and DTDGrammarBucket;
-       6. XMLDTDProcessor (43) and XMLDTDValidator (41), with the doubles for the XNI handlers they forward to;
-       7. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
-       8. XMLDocumentScannerImpl (15) and its five dispatchers;
-       9. XMLDTDScannerImpl (37);
-       10. XMLNamespaceBinder (30);
-       11. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
+       7. XMLDTDProcessor (43) and XMLDTDValidator (41), with the doubles for the XNI handlers they forward to;
+       8. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
+       9. XMLDocumentScannerImpl (15) and its five dispatchers;
+       10. XMLDTDScannerImpl (37);
+       11. XMLNamespaceBinder (30);
+       12. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
            actions, ErrorHandlerWrapper, EntityResolverWrapper, and the class-by-name lookup ObjectFactory
            needs in the port, with the SAX handler doubles;
-       12. the configurations and parsers: BasicParserConfiguration, DTDConfiguration,
+       13. the configurations and parsers (DefaultValidationErrorHandler's error too, since #119): BasicParserConfiguration, DTDConfiguration,
            StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
            AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and
            DefaultValidationErrorHandler; then the SAX parse against both goldens.
