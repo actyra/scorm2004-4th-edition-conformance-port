@@ -106,6 +106,8 @@
  *        an XNIException
  *   { double: "xmlEntityResolver", resolves: {ref} | null, as: "r" }   a Xerces XMLEntityResolver whose
  *        resolveEntity prints its four ids to System.err and returns that ref (read at the call) or null
+ *   { double: "xmlEntityResolver", byId: { "<literal system id>": {ref} | null, ... }, as: "r" }   the same,
+ *        answering by the identifier's literal system id; an id the map leaves out is an error of the scenario
  *   { double: "xmlEntityHandler", as: "h" }   a Xerces XMLEntityHandler (org.apache.xerces.impl) printing each
  *        call to System.err: "startEntity <name> <public> <literal> <base> <expanded> <encoding>" and
  *        "endEntity <name>". A null resource identifier is a harness error on both sides
@@ -961,11 +963,20 @@ function componentManagerDouble(s, refs) {
 /** The xmlEntityResolver double (header): prints its four ids, then answers the step's ref, read at the call, or null. */
 function entityResolverDouble(s, refs) {
   var r = s.resolves;
-  if (r !== null && (r === undefined || typeof r !== "object" || Array.isArray(r) || Object.keys(r).join() !== "ref" || !Object.prototype.hasOwnProperty.call(refs, r.ref))) throw new Error("xmlEntityResolver double: resolves must be a ref or null");
+  var by = s.byId;
+  if (by !== undefined) {
+    var isRefTo = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && Object.prototype.hasOwnProperty.call(refs, v.ref); };
+    if (r !== undefined || by === null || typeof by !== "object" || Array.isArray(by) || !Object.keys(by).every(function (k) { return by[k] === null || isRefTo(by[k]); })) throw new Error("xmlEntityResolver double: byId must map system ids to a ref or null, without resolves");
+  } else if (r !== null && (r === undefined || typeof r !== "object" || Array.isArray(r) || Object.keys(r).join() !== "ref" || !Object.prototype.hasOwnProperty.call(refs, r.ref))) throw new Error("xmlEntityResolver double: resolves must be a ref or null");
   var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.parser.XMLEntityResolver")));
   return new Adapter({
     resolveEntity: function (id) {
       System.err.println("resolveEntity " + resourceIds(id));
+      if (by !== undefined) {
+        var k = String(id.getLiteralSystemId());
+        if (!Object.prototype.hasOwnProperty.call(by, k)) throw new Error("xmlEntityResolver double: no answer for the system id " + k);
+        return by[k] === null ? null : refs[by[k].ref];
+      }
       return r === null ? null : refs[r.ref];
     },
   });
@@ -1281,7 +1292,7 @@ function step(s, refs) {
     return pool;
   }
   if (s.initial !== undefined || s.retrieves !== undefined) throw new Error("double step: initial and retrieves belong to the xmlGrammarPool double only");
-  if (s.resolves !== undefined) throw new Error("double step: resolves belongs to the xmlEntityResolver double only");
+  if (s.resolves !== undefined || s.byId !== undefined) throw new Error("double step: resolves and byId belong to the xmlEntityResolver double only");
   if (s.bytes !== undefined || s.reads !== undefined || s.avails !== undefined || s.closes !== undefined) throw new Error("double step: bytes, reads, avails and closes belong to the inputStream double only");
   if (s.feature !== undefined || s.property !== undefined || s.features !== undefined || s.properties !== undefined) throw new Error("double step: feature, property, features and properties belong to the xmlComponentManager double only");
   if (s.answers !== undefined || s.otherwise !== undefined) throw new Error("double step: answers and otherwise belong to the jsobject double only");

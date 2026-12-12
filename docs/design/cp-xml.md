@@ -625,7 +625,30 @@ schema validation, comes last.
           (`javap -c -p`, XMLScanner.ts header). The replay writes an unpaired surrogate in captured System.err
           as "?", as the oracle's UTF-8 PrintStream does. No new cast row: every cast is checked with
           javaCheckCast;
-       10. XMLDTDScannerImpl (37);
+       10. #125: XMLDTDScannerImpl (37 methods, every field but the folded constants), whole; the three-argument
+           constructor, the no-argument reset and getScannerStateName are outside the slice. XMLScanner's fString,
+           fStringBuffer and fStringBuffer2 are private, so the DTD scanner's are its own fields ($$XMLDTDScannerImpl;
+           javap: every getfield of those names in the class names XMLDTDScannerImpl). #123's xmlDTDScanner double
+           stays, with its goldens, for the document scanner's own scenarios. The xmlEntityResolver double gains a
+           byId form (an answer by literal system id, an id it does not list a harness error), so every external
+           entity a scenario names is answered. 36 scenarios (7762 steps) recorded on Java 8: internal subsets
+           through the real XMLDocumentScannerImpl, external subsets through setInputSource, each with both, one
+           or neither handler and validating or not, entities read as bytes so a text declaration's encoding is
+           used, and every error in a document of its own, a declaration at a time, since markup the scanner
+           reports without reading past is met again by the next pass. Kept as the original has them:
+           startEntity tests the DTD handler for null before startDTD but not before startExternalSubset, so
+           with no DTD handler the external subset ends in NullPointerException before fExtEntityDepth++ and is
+           then scanned as if internal; a missing parameter-entity name starts "%null"; an attribute-list
+           declaration with no attribute leaves fReportEntity false; scanEntityDecl expands the system id twice;
+           the ignored characters of a conditional section drop the buffer's last two. Two loops are the
+           original's and not recorded: a complete scan of markup it reports without reading past, and a text
+           declaration at the start of an external parameter entity referred to in an entity value (the entity
+           is literal, so scanLiteral gives -1 at the quote; the Java oracle was still running at 240 s). Three
+           arms are dead in the original and exempted: scanEntityDecl's percent-sign arm and its loop's continue,
+           each after a skipSeparator whose own skipChar(37) has just failed at the same position, and
+           CloseQuoteMissingInDecl, tested just after scanLiteral gave the quote. #123's XMLScanner exemptions
+           were run again with this class as caller and stay unreached. No cast row: the only casts are the
+           clones of the two recognized lists;
        11. XMLNamespaceBinder (30);
        12. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
            actions, ErrorHandlerWrapper, EntityResolverWrapper, and the class-by-name lookup ObjectFactory

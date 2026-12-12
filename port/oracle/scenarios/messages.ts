@@ -74,6 +74,8 @@ export interface Step {
   properties?: Record<string, { ref: string } | null | "xce">;
   /** The xmlEntityResolver double's answer: a ref, read at the call, or null (oracle/call-oracle.js header). */
   resolves?: { ref: string } | null;
+  /** The xmlEntityResolver double's answers by literal system id, each a ref or null (oracle/call-oracle.js header). */
+  byId?: Record<string, { ref: string } | null>;
   /** The xmlDTDScanner double's answers, true, false or "eof" each (oracle/call-oracle.js header). */
   internal?: (boolean | "eof")[];
   external?: (boolean | "eof")[];
