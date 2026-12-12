@@ -56,6 +56,11 @@ const TOKENIZER_INPUTS: (string | null)[] = [
   "a.😀.b", "\uD83D.a", "a.\uDE00", "😀", " . ", "a․b", "a．b",
 ];
 
+const WS_TOKENIZER_INPUTS: (string | null)[] = [
+  null, "", " ", "   ", "\t", "\n", "\r", "\f", " \t\n\r\f ", "a", " a ", "a b", "a  b", "a\tb", "a\nb", "a\rb", "a\r\nb",
+  "a\fb", "a\u000Bb", "a\u0085b", "a\u00A0b", "a\u2028b", "a\u3000b", "\tid1 id2\n id3\r", "a.b,c", "a\uD83D\uDE00 b",
+];
+
 export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
 
 /** Values of non-literal pattern arguments, added as their call sites are translated. */
@@ -188,7 +193,8 @@ export type JdkCase =
   | { fn: "oswNew"; out: boolean; cs: string | null }
   | { fn: "patternSplit"; p: string; s: string | null }
   | { fn: "patternCompile"; p: string }
-  | { fn: "tokenizer"; s: string | null; d: string }
+  /** d null: the one-argument constructor, StringTokenizer(s) (Xerces's ListDatatypeValidator). */
+  | { fn: "tokenizer"; s: string | null; d: string | null }
   | { fn: "random"; seed: string; n: number }
   | { fn: "seedUniquifier"; n: number }
   | { fn: "containsKey"; keys: (string | number)[]; probe: string | number | null }
@@ -516,6 +522,10 @@ function* cases(): Generator<JdkCase> {
   // all), leading/trailing/doubled dots, surrogate pairs and a lone surrogate, other delimiters left alone.
   for (const s of TOKENIZER_INPUTS) yield { fn: "tokenizer", s, d: "." };
   yield { fn: "tokenizer", s: "a.b,c d", d: ", " };
+  // StringTokenizer(s) as ListDatatypeValidator uses it on IDREFS, ENTITIES and NMTOKENS values: the default
+  // delimiters (space, tab, newline, carriage return, form feed) one by one, runs and mixes of them, and the
+  // other whitespace they leave alone (vertical tab, next line, no-break space, line separator, ideographic space).
+  for (const s of WS_TOKENIZER_INPUTS) yield { fn: "tokenizer", s, d: null };
 
   // java.util.Random (Children.getValue): the seed scramble and the LCG, from seeds across the long range.
   for (const seed of ["0", "1", "-1", "42", "123456789", "25214903917", "281474976710655", "281474976710656", "8682522807148012", "9223372036854775807", "-9223372036854775808"]) {

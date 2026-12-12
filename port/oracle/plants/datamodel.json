@@ -327,8 +327,8 @@
     {
       "name": "replay: a ref whose constructor threw is not marked unset",
       "file": "test/lib/call-replay.ts",
-      "from": "        else rec.thr = j.toString();\n        if (s.as !== undefined) unset.add(s.as);\n",
-      "to": "        else rec.thr = j.toString();\n"
+      "from": "        else rec.thr = thrownText(j);\n        if (s.as !== undefined) unset.add(s.as);\n",
+      "to": "        else rec.thr = thrownText(j);\n"
     },
     {
       "name": "replay: a call on null is not a bare NullPointerException",

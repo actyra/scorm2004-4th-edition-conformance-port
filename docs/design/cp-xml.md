@@ -544,11 +544,19 @@ schema validation, comes last.
           calls back (a Hashtable key's hashCode and equals, which DFAContentModel's CMStateSet keys need).
           It added 37 members and removed none; QName's hashCode, equals and toString and AugmentationsImpl's
           two toStrings come with it, with their replay, and QName.equals adds three identity sites;
-       5. the DTD datatypes and content models (79 at #119): DTDDVFactory and its implementation, the seven DTD
-          datatype validators and their exceptions (DatatypeException's getMessage now among them, which a
-          call on Throwable reaches), the CM nodes (CMAny's and CMLeaf's toString too), CMStateSet (its
-          hashCode, equals, isSameSet and toString too), DFAContentModel, MixedContentModel and
-          SimpleContentModel;
+       5. #120: the DTD datatypes and content models, 80 methods in 23 classes, each whole: DTDDVFactory and its
+          implementation, the seven DTD datatype validators and their exceptions (DatatypeException's
+          getMessage among them, which a call on Throwable reaches), the CM nodes (CMAny's and CMLeaf's
+          toString too), CMStateSet (its hashCode, equals, isSameSet and toString too), DFAContentModel,
+          MixedContentModel and SimpleContentModel. (This entry said 79 at #119; `saxRequired()` and the
+          slice both give 80 for these classes at #120, and neither's inputs changed in between, so the 79
+          is not reproduced.) 16 scenarios (1543 steps) recorded on Java 8. Kept as the original has them:
+          MixedContentModel's wildcard arms read the child at the loop index, not at the offset, in both
+          loops; ENTITY's table entry is a second validator, not the one ENTITIES wraps; CMNode caches a
+          set sized by fMaxStates when first asked, so a node reused after setMaxStates throws VAL_CMSI.
+          DTDDVFactory.getInstance(String) names its class by a String, so `JavaClass.forName` now finds a
+          translated class whose module is loaded (translation-conventions.md section 3). The Xerces gate tests' example
+          gap moved from ListDatatypeValidator's StringTokenizer, shimmed here, to DoubleDV's Double.valueOf (step 6);
        6. the DTD grammar (112, and XMLContentSpec's equals and hashCode and XMLDTDDescription's equals and
           getGrammarType since #119): DTDGrammar (82) with its QNameHashtable and ChildrenList, the
           declaration classes, XMLDTDDescription and DTDGrammarBucket;
@@ -563,7 +571,11 @@ schema validation, comes last.
        13. the configurations and parsers (DefaultValidationErrorHandler's error too, since #119): BasicParserConfiguration, DTDConfiguration,
            StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
            AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and
-           DefaultValidationErrorHandler; then the SAX parse against both goldens.
+           DefaultValidationErrorHandler; then the SAX parse against both goldens. DTDConfiguration's
+           constructor calls `DTDDVFactory.getInstance()` (javap: it and NonValidatingConfiguration are the
+           jar's only callers), which finds DTDDVFactoryImpl by name, so DTDConfiguration.ts must import
+           DTDDVFactoryImpl.ts: DTDDVFactory.ts cannot, since the implementation extends it and the cycle
+           would leave the superclass undefined when the subclass's module runs (#120).
 
        A class the fixpoint reaches mostly whole is translated whole, and its PR says so.
 

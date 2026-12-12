@@ -63,6 +63,19 @@ test("calls on JDK owners: overrides, the JDK's callbacks, and the JDK's supercl
   assert.deepEqual(pick("xni.QName", "clone()Ljava/lang/Object;"), []);
 });
 
+// A class whose method runs, whose static member is used, or that is created brings its static initializer
+// (scripts/sax-frontier.ts). The split classes above have none that the rule decides, so the per-class tests
+// cannot see it dropped: the four initializers it adds (measured at #119 by running saxRequired() with and
+// without the rule) are named here. DFAContentModel's came whole in #120, and so did URI's and EncodingMap's
+// before it; the ledger's R4, not this file, holds a whole class to its tags.
+test("the fixpoint brings the static initializers of the classes it initializes", () => {
+  const clinit = (cls: string): boolean => (required.get(`org.apache.xerces.${cls}`) ?? []).includes("<clinit>()V");
+  assert.deepEqual(
+    ["impl.dtd.models.DFAContentModel", "jaxp.DefaultValidationErrorHandler", "util.EncodingMap", "util.URI"].map(clinit),
+    [true, true, true, true],
+  );
+});
+
 test("every listed class is a split Xerces class", () => {
   for (const cls of Object.keys(LISTED)) assert.ok(split.some((c) => c.cls === cls), `${cls} is listed but not split`);
 });
