@@ -682,10 +682,25 @@ schema validation, comes last.
                 handler's NullPointerException is inside each report's try but is no SAXException, so it
                 passes through; EntityResolverWrapper reads the identifier before testing it for null, so
                 that test is dead (it leaves no uncovered range, so no exemption);
-           12b. ObjectFactory with ObjectFactory$ConfigurationError, SecuritySupport, and SecuritySupport12
-                with its four actions, and the class-by-name lookup ObjectFactory needs in the port, each
-                host fact (the system property, the properties file, the services entry) pinned per
-                scenario;
+           12b. (#128) ObjectFactory with ObjectFactory$ConfigurationError, SecuritySupport, and
+                SecuritySupport12 with its four actions, and the class-by-name lookup ObjectFactory needs
+                in the port (src/java/ClassLoader.ts: a translated class whose module is loaded is found;
+                ClassNotFoundException only for a name no jar of the suite or the JDK could define, by its
+                first package segment; anything else is refused). Each host fact is pinned per scenario:
+                the factory id's system property, java.home and the properties file in it, the context
+                class loader (a contextLoader step: the scenario's loader, null, or a classLoader double),
+                and a loader's META-INF/services entry (the classLoader double's resources, an inputStream
+                double each, its reads and close printed). None of the suite's jars has a services entry for
+                XMLParserConfiguration (xercesImpl.jar has DocumentBuilderFactory, SAXParserFactory and
+                org.xml.sax.driver only), so the double is the only way to reach those arms. New shims:
+                BufferedReader over a Reader and InputStreamReader's UTF-8 decoder (Java 8's
+                decodeArrayLoop), both held to the JDK oracle's readLines and utf8Decode records under
+                every chunking; doPrivileged(PrivilegedExceptionAction) with PrivilegedActionException;
+                Thread.getContextClassLoader, the port's default the application loader, as the Java
+                plug-in gives an applet's threads. 22 scenarios recorded on Java 8. Kept as the original
+                has them: the properties file is the literal propertiesFilename (javap ldc at offset 100),
+                not jaxp.properties, and createObject(String,String,String) never reads its second
+                argument;
        13. the configurations and parsers (DefaultValidationErrorHandler's error too, since #119): BasicParserConfiguration, DTDConfiguration,
            StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
            AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and
@@ -694,6 +709,15 @@ schema validation, comes last.
            jar's only callers), which finds DTDDVFactoryImpl by name, so DTDConfiguration.ts must import
            DTDDVFactoryImpl.ts: DTDDVFactory.ts cannot, since the implementation extends it and the cycle
            would leave the superclass undefined when the subclass's module runs (#120).
+           From #127 and #128, entry 13 also: runs #127's equivalent plant (SAXException(Exception)
+           taking the wrapped exception's message as its own) again against its scenarios, since the SAX
+           parser makes that exception; records parses where the SAX ErrorHandler and EntityResolver
+           throw; and settles ObjectFactory's production path. In production java.home is unset, so
+           createObject opens "null\lib\propertiesFilename", and without a host file system the
+           port's FileInputStream refuses with a plain Error, which escapes createObject's
+           catch (Exception) where the plug-in's JRE gives FileNotFoundException (the file is not in a
+           JRE) and goes on. Entry 13 must give that open the plug-in's answer, or pin java.home and the
+           file system, before a parse reaches createObject outside a scenario.
 
        A class the fixpoint reaches mostly whole is translated whole, and its PR says so.
 

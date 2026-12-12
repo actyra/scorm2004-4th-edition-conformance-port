@@ -47,7 +47,10 @@ test("the list counts the classes whose code runs", () => {
   // 54 since #127: the org.xml.sax members ErrorHandlerWrapper and EntityResolverWrapper call (ErrorHandler's three
   // reports, EntityResolver.resolveEntity, InputSource's five getters, SAXException's getMessage and getException,
   // and SAXParseException's six-argument constructor and four getters).
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 54]);
+  // 49 since #128: ClassLoader.loadClass, NoClassDefFoundError(String), Thread.getContextClassLoader,
+  // doPrivileged(PrivilegedExceptionAction) and PrivilegedActionException.getException, ObjectFactory's and
+  // SecuritySupport12's.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 49]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

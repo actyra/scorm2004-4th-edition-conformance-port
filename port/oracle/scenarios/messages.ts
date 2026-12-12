@@ -80,6 +80,12 @@ export interface Step {
   throws?: Partial<Record<"warning" | "error" | "fatalError", { ref: string }>> | { ref: string };
   /** The saxEntityResolver double's answer: an InputSource ref, read at the call, or null (oracle/call-oracle.js header). */
   source?: { ref: string } | null;
+  /** The classLoader double's resources by name, a ref or null (oracle/call-oracle.js header). */
+  resources?: Record<string, { ref: string } | null>;
+  /** The classLoader double's exceptions by class name (oracle/call-oracle.js header). */
+  loadThrows?: Record<string, { ref: string }>;
+  /** Sets the thread's context class loader from this step on (oracle/call-oracle.js header). */
+  contextLoader?: "scenario" | null | { ref: string };
   /** The xmlDTDScanner double's answers, true, false or "eof" each (oracle/call-oracle.js header). */
   internal?: (boolean | "eof")[];
   external?: (boolean | "eof")[];
@@ -138,6 +144,8 @@ export interface Scenario {
   err?: true;
   /** user.dir for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */
   userDir?: string;
+  /** java.home for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */
+  javaHome?: string;
 }
 
 const S = "Ljava/lang/String;";

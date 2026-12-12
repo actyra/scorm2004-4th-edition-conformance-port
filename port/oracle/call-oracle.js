@@ -36,6 +36,11 @@
  *        DetailedLogWriter(OutputStreamWriter); recorded as {"outputStreamWriter": true}
  *   { closeWriter: "w" }   close() on the OutputStreamWriter the ref holds; recorded as ret null
  *   { clock: "<millis>" }   pins the clock from this step on (as a scenario's "clock" does); recorded as ret null
+ *   { contextLoader: "scenario" | null | {ref} }   sets this thread's context class loader from this step on: the
+ *        scenario's loader (what the Java plug-in gives an applet's threads, the applet's loader), none, or a
+ *        classLoader double; put back after the scenario. Recorded as ret null. The replay refuses a scenario
+ *        that reads the context loader before a contextLoader step, since this JVM's own (the class path's
+ *        loader, without the suite's jars) is no loader the suite ever runs with
  *   { writeTo: "w", value: "<text>" }   write(text) then flush() on the OutputStreamWriter the ref holds, to show
  *        whether a writer a class was given is still open; recorded as ret null
  *   { addTo: "l", value: "<text>" | {ref} }   add(value) on the java.util.List the ref holds, to put into a
@@ -116,6 +121,11 @@
  *        (saxEntityResolverDouble below) printing "resolveEntity <publicId> <systemId>" to System.err, then
  *        throwing the throws ref's exception, or answering the source ref (an InputSource) or null; exactly
  *        one of source and throws
+ *   { double: "classLoader", resources: { "<name>": {ref} | null }, loadThrows: { "<class name>": {ref} }, as: "l" }
+ *        a java.lang.ClassLoader (classLoaderDouble below) printing each call to System.err: "getResourceAsStream
+ *        <name>", answering the name's ref (an inputStream double, read at the call) or null, and null for a
+ *        name resources leaves out; "loadClass <name>", throwing the name's loadThrows ref or else asking the
+ *        scenario's loader. Recorded as {"double": "classLoader"}
  *   { double: "xmlEntityHandler", as: "h" }   a Xerces XMLEntityHandler (org.apache.xerces.impl) printing each
  *        call to System.err: "startEntity <name> <public> <literal> <base> <expanded> <encoding>" and
  *        "endEntity <name>". A null resource identifier is a harness error on both sides
@@ -220,6 +230,13 @@
  * (in either slash, case ignored): a scenario that reads it without "userDir" fails to record instead of
  * writing the recording machine's folder into a golden that the replay, whose working folder differs,
  * could not match anyway.
+ * A scenario with "javaHome": "<path>" runs with System property java.home set to that path ("${FILES}" in it
+ * stands for the scenario's folder, so it needs "files": true) and put back after: the folder Xerces's
+ * ObjectFactory looks for lib\propertiesFilename in. Keep such a scenario to ObjectFactory's calls: the JDK
+ * reads java.home when some of its classes initialize. The props a scenario may pin include the factory id
+ * org.apache.xerces.xni.parser.XMLParserConfiguration, the system property ObjectFactory reads first.
+ * A java.lang.ClassLoader a step returns is recorded as {"classLoader": "scenario"} when it is the scenario's
+ * loader, by its double's name when it is one; any other is a harness error (its toString is an identity hash).
  * A scenario with "readsLogConfig": true runs with java.util.logging.config.class cleared, so
  * LogManager.readConfiguration() reads the file java.util.logging.config.file names, as in the Test Suite
  * (harness.js otherwise makes it read nothing). Its reset removes the harness's capture from the loggers, so
@@ -545,6 +562,7 @@ function stepDescriptor(s, refs) {
   if (s.outputStreamWriter !== undefined) return "Ljava/io/OutputStreamWriter;";
   if (s.closeWriter !== undefined) return "V";
   if (s.clock !== undefined) return "V";
+  if (s.contextLoader !== undefined) return "V";
   if (s.writeTo !== undefined) return "V";
   if (s.addTo !== undefined) return "Z";
   if (s.iterate !== undefined) return "Ljava/util/Iterator;";
@@ -639,6 +657,11 @@ function ret(v) {
   if (v instanceof JString) return String(v);
   // A test double handed back (MetadataData.getRootLOMNode): by its name, as the double step records it.
   for (var di = 0; di < MADE_DOUBLES.length; di++) if (MADE_DOUBLES[di][0] === v) return { double: MADE_DOUBLES[di][1] };
+  // A ClassLoader (header): the scenario's by that name; any other's toString is an identity hash.
+  if (v instanceof Java.type("java.lang.ClassLoader")) {
+    if (v === H.loader()) return { classLoader: "scenario" };
+    throw new Error("a step gave a ClassLoader that is neither the scenario's nor a double");
+  }
   var c = v.getClass();
   var n = String(c.getName());
   if (n === "java.lang.Integer" || n === "java.lang.Short" || n === "java.lang.Byte") return v.intValue();
@@ -1027,6 +1050,30 @@ function saxEntityResolverDouble(s, refs) {
   });
 }
 
+/** The classLoader double (header): prints each call, then answers a resource's ref or null, or throws a class's ref or asks the scenario's loader. */
+function classLoaderDouble(s, refs) {
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var isRef = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && own(refs, v.ref); };
+  var isMap = function (m) { return m !== null && typeof m === "object" && !Array.isArray(m); };
+  var res = s.resources === undefined ? {} : s.resources;
+  var lt = s.loadThrows === undefined ? {} : s.loadThrows;
+  if (!isMap(res) || !Object.keys(res).every(function (k) { return res[k] === null || isRef(res[k]); })) throw new Error("classLoader double: resources must map names to a ref or null");
+  if (!isMap(lt) || !Object.keys(lt).every(function (k) { return isRef(lt[k]); })) throw new Error("classLoader double: loadThrows must map class names to a ref");
+  var scenarioLoader = H.loader();
+  var Adapter = Java.extend(Java.type("java.lang.ClassLoader"));
+  return new Adapter({
+    loadClass: function (name) {
+      System.err.println("loadClass " + name);
+      if (name !== null && own(lt, String(name))) Box.raise(refs[lt[String(name)].ref]);
+      return scenarioLoader.loadClass(name);
+    },
+    getResourceAsStream: function (name) {
+      System.err.println("getResourceAsStream " + name);
+      return name !== null && own(res, String(name)) && res[String(name)] !== null ? refs[res[String(name)].ref] : null;
+    },
+  });
+}
+
 /**
  * The xmlDTDScanner double (header): a Xerces XMLDTDScanner standing for the DTD scanner (part (d) entry 10) that
  * XMLDocumentScannerImpl hands its subsets to, answering from the step's two lists.
@@ -1289,6 +1336,16 @@ function step(s, refs) {
     pinClock(s.clock, "clock step");
     return null;
   }
+  if (s.contextLoader !== undefined) {
+    var want = s.contextLoader;
+    var ctx;
+    if (want === "scenario") ctx = H.loader();
+    else if (want === null) ctx = null;
+    else if (want !== null && typeof want === "object" && Object.keys(want).join() === "ref" && Object.prototype.hasOwnProperty.call(refs, want.ref) && refs[want.ref] instanceof Java.type("java.lang.ClassLoader")) ctx = refs[want.ref];
+    else throw new Error("contextLoader step: give \"scenario\", null or a ref to a classLoader double");
+    Java.type("java.lang.Thread").currentThread().setContextClassLoader(ctx);
+    return null;
+  }
   if (s.closeWriter !== undefined) {
     var wRef = refs[s.closeWriter];
     if (wRef === null || typeof wRef !== "object" || !(wRef instanceof Java.type("java.io.OutputStreamWriter"))) {
@@ -1304,6 +1361,8 @@ function step(s, refs) {
     }
     return sbRef.toString();
   }
+  // Before every double: the classLoader double's keys on any other double are refused (#128).
+  if (s.double !== undefined && s.double !== "classLoader" && (s.resources !== undefined || s.loadThrows !== undefined)) throw new Error("double step: resources and loadThrows belong to the classLoader double only");
   if (s.double === "jsobject") {
     var page = jsObjectDouble(s);
     MADE_DOUBLES.push([page.made, s.double]);
@@ -1337,6 +1396,11 @@ function step(s, refs) {
   }
   if (s.throws !== undefined) throw new Error("double step: throws belongs to the saxErrorHandler and saxEntityResolver doubles only");
   if (s.source !== undefined) throw new Error("double step: source belongs to the saxEntityResolver double only");
+  if (s.double === "classLoader") {
+    var classLoader = classLoaderDouble(s, refs);
+    MADE_DOUBLES.push([classLoader, s.double]);
+    return classLoader;
+  }
   if (s.double === "xmlDTDScanner") {
     var dtdScanner = dtdScannerDouble(s);
     MADE_DOUBLES.push([dtdScanner, s.double]);
@@ -1465,6 +1529,8 @@ var TimeZone = Java.type("java.util.TimeZone");
 var REAL_ERR = System.err;
 /** This JVM's working folder (header): no record may mention it, in either slash. */
 var REAL_USER_DIR = String(System.getProperty("user.dir"));
+var REAL_JAVA_HOME = String(System.getProperty("java.home"));
+var REAL_CONTEXT_LOADER = Java.type("java.lang.Thread").currentThread().getContextClassLoader();
 var USER_DIR_FORMS = [REAL_USER_DIR.toLowerCase(), REAL_USER_DIR.replace(/\\/g, "/").toLowerCase()];
 /** Whether a record (its strings and keys) mentions this JVM's working folder. */
 function mentionsUserDir(v) {
@@ -1481,7 +1547,7 @@ var pinnedZoneProperty = System.getProperty("user.timezone");
 var pinnedZone = TimeZone.getDefault();
 var pinnedOsName = System.getProperty("os.name");
 /** The properties a scenario's props may pin (header), and their values in this JVM, put back after each. */
-var PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf"];
+var PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf", "org.apache.xerces.xni.parser.XMLParserConfiguration"];
 var pinnedProps = {};
 PINNABLE_PROPS.forEach(function (k) {
   var pv = System.getProperty(k);
@@ -1538,6 +1604,10 @@ for (var i = 0; i < scenarios.length; i++) {
   if (sc.userDir !== undefined) {
     if (typeof sc.userDir !== "string" || sc.userDir === "") throw new Error(sc.name + ": userDir must be a path");
     System.setProperty("user.dir", withFiles(sc.userDir));
+  }
+  if (sc.javaHome !== undefined) {
+    if (typeof sc.javaHome !== "string" || sc.javaHome === "") throw new Error(sc.name + ": javaHome must be a path");
+    System.setProperty("java.home", withFiles(sc.javaHome));
   }
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
   if (sc.readsLogConfig !== undefined) {
@@ -1614,6 +1684,8 @@ for (var i = 0; i < scenarios.length; i++) {
   if (mentionsUserDir(recorded)) throw new Error(sc.name + ": a record mentions this JVM's working folder (give the scenario a userDir)");
   out.scenarios.push({ name: sc.name, results: recorded });
   System.setProperty("user.dir", REAL_USER_DIR);
+  System.setProperty("java.home", REAL_JAVA_HOME);
+  Java.type("java.lang.Thread").currentThread().setContextClassLoader(REAL_CONTEXT_LOADER);
   if (errBuf !== null) {
     System.setErr(REAL_ERR);
     errBuf = null;

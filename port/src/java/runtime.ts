@@ -62,6 +62,9 @@ const HIERARCHY: Record<string, string> = {
   CloneNotSupportedException: "Exception",
   ReflectiveOperationException: "Exception",
   ClassNotFoundException: "ReflectiveOperationException",
+  PrivilegedActionException: "Exception",
+  LinkageError: "Error",
+  NoClassDefFoundError: "LinkageError",
   InterruptedException: "Exception",
   URISyntaxException: "Exception",
   IOException: "Exception",
@@ -85,6 +88,7 @@ const HIERARCHY: Record<string, string> = {
   // org.xml.sax (src/java/sax.ts).
   SAXException: "Exception",
   SAXParseException: "SAXException",
+  ObjectFactory$ConfigurationError: "Error",
 };
 
 /** The simple name of an exception class's superclass, following the table above; null for Throwable. */
@@ -122,6 +126,8 @@ const PACKAGE: Record<string, string> = {
   MalformedURLException: "java.net",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",
+  PrivilegedActionException: "java.security",
+  ObjectFactory$ConfigurationError: "org.apache.xerces.util",
 };
 
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */
