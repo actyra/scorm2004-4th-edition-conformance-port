@@ -1,0 +1,545 @@
+{
+ "plants": [
+  {
+   "name": "peekChar gives '\\r' in an external entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      return c !== 13 ? c : 10;",
+   "to": "      return c;"
+  },
+  {
+   "name": "scanChar: a '\\r' in an internal entity is a line end",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "if (c === 10 || (c === 13 && (bl = cur(this).isExternal()))) {",
+   "to": "if (c === 10 || (c === 13 && (bl = true))) {"
+  },
+  {
+   "name": "scanChar: a '\\n' ending a load not kept",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        writeChar(cur(this).ch, 0, c);\n        this.load(1, false);\n      }\n      if (c === 13 && bl) {",
+   "to": "        this.load(1, false);\n      }\n      if (c === 13 && bl) {"
+  },
+  {
+   "name": "scanChar: the '\\n' of \"\\r\\n\" left",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (readChar(cur(this).ch, cur(this).position++) !== 10) {\n          cur(this).position--;\n        }\n        c = 10;",
+   "to": "        if (readChar(cur(this).ch, cur(this).position++) !== 13) {\n          cur(this).position--;\n        }\n        c = 10;"
+  },
+  {
+   "name": "scanChar: a lone '\\r' returned as itself",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          cur(this).position--;\n        }\n        c = 10;",
+   "to": "          cur(this).position--;\n        }"
+  },
+  {
+   "name": "scanChar: the column not advanced",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    cur(this).columnNumber++;\n    return c;\n  }\n\n  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanNmtoken",
+   "to": "    return c;\n  }\n\n  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanNmtoken"
+  },
+  {
+   "name": "scanNmtoken: only name-start chars taken",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    let n = cur(this).position;\n    while (XMLChar.isName(",
+   "to": "    let n = cur(this).position;\n    while (XMLChar.isNameStart("
+  },
+  {
+   "name": "scanNmtoken: the buffer not doubled",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          arraycopyChars(cur(this).ch, n, cArray, 0, n2);\n          cur(this).ch = cArray;\n          deref(this.this$0).fBufferSize *= 2;\n        } else {",
+   "to": "          arraycopyChars(cur(this).ch, n, cArray, 0, n2);\n          deref(this.this$0).fBufferSize *= 2;\n        } else {"
+  },
+  {
+   "name": "scanNmtoken: the column not advanced",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    const n3 = cur(this).position - n;\n    cur(this).columnNumber += n3;\n    let string: string | null = null;\n    if (n3 > 0) {\n      string = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n, n3);\n    }\n    return string;\n  }\n\n  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanName",
+   "to": "    const n3 = cur(this).position - n;\n    let string: string | null = null;\n    if (n3 > 0) {\n      string = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n, n3);\n    }\n    return string;\n  }\n\n  // @port java:org.apache.xerces.impl.XMLEntityManager$EntityScanner#scanName"
+  },
+  {
+   "name": "scanName: the first char need not be a name start",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    let n = cur(this).position;\n    if (XMLChar.isNameStart(readChar(cur(this).ch, n))) {\n      if (++cur(this).position === cur(this).count) {\n        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));\n        n = 0;\n        if (this.load(1, false)) {\n          cur(this).columnNumber++;\n          return",
+   "to": "    let n = cur(this).position;\n    if (XMLChar.isName(readChar(cur(this).ch, n))) {\n      if (++cur(this).position === cur(this).count) {\n        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));\n        n = 0;\n        if (this.load(1, false)) {\n          cur(this).columnNumber++;\n          return"
+  },
+  {
+   "name": "scanName: the first char not kept at a load edge",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));\n        n = 0;\n        if (this.load(1, false)) {\n          cur(this).columnNumber++;\n          return",
+   "to": "        n = 0;\n        if (this.load(1, false)) {\n          cur(this).columnNumber++;\n          return"
+  },
+  {
+   "name": "scanName: a one-char name at the end not in the column",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          cur(this).columnNumber++;\n          return deref(",
+   "to": "          return deref("
+  },
+  {
+   "name": "scanName: the buffer's size not doubled",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            arraycopyChars(cur(this).ch, n, cArray, 0, n2);\n            cur(this).ch = cArray;\n            deref(this.this$0).fBufferSize *= 2;",
+   "to": "            arraycopyChars(cur(this).ch, n, cArray, 0, n2);\n            cur(this).ch = cArray;"
+  },
+  {
+   "name": "scanName: the name not moved to the start at a load edge",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            arraycopyChars(cur(this).ch, n, cur(this).ch, 0, n2);\n          }\n          n = 0;\n          if (this.load(n2, false)) {",
+   "to": "          }\n          n = 0;\n          if (this.load(n2, false)) {"
+  },
+  {
+   "name": "scanQName: a second colon taken into the local part",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          if (n2 !== -1) {\n            break;\n          }\n          n2 = cur(this).position;",
+   "to": "          if (n2 === -1) {\n            n2 = cur(this).position;\n          }"
+  },
+  {
+   "name": "scanQName: the colon's place not moved with the load",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          if (n2 !== -1) {\n            n2 -= n;\n          }\n",
+   "to": ""
+  },
+  {
+   "name": "scanQName: no prefix gives no local part",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          string2 = string3;",
+   "to": "          string2 = null;"
+  },
+  {
+   "name": "scanQName: the local part takes the colon",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          const n6 = n4 - n5 - 1;\n          string2 = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n2 + 1, n6);",
+   "to": "          const n6 = n4 - n5;\n          string2 = deref(deref(this.this$0).fSymbolTable$$XMLEntityManager).addSymbol$ACII(cur(this).ch, n2, n6);"
+  },
+  {
+   "name": "scanQName: a one-char name at the end has no local part",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          deref(qName).setValues$SSSS(null, string, string, null);",
+   "to": "          deref(qName).setValues$SSSS(null, null, string, null);"
+  },
+  {
+   "name": "scanQName: the buffer not doubled",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            arraycopyChars(cur(this).ch, n, cArray, 0, n3);\n            cur(this).ch = cArray;",
+   "to": "            arraycopyChars(cur(this).ch, n, cArray, 0, n3);"
+  },
+  {
+   "name": "scanQName: a name not found reports one",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        deref(qName).setValues$SSSS(string, string2, string3, null);\n        return true;\n      }\n    }\n    return false;",
+   "to": "        deref(qName).setValues$SSSS(string, string2, string3, null);\n        return true;\n      }\n    }\n    return true;"
+  },
+  {
+   "name": "scanContent: one char before the edge not moved",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "  scanContent(xMLString: XMLString | null): number {\n    if (cur(this).position === cur(this).count) {\n      this.load(0, true);\n    } else if (cur(this).position === cur(this).count - 1) {\n      writeChar(cur(this).ch, 0, readChar(cur(this).ch, cur(this).count - 1));\n",
+   "to": "  scanContent(xMLString: XMLString | null): number {\n    if (cur(this).position === cur(this).count) {\n      this.load(0, true);\n    } else if (cur(this).position === cur(this).count - 1) {\n"
+  },
+  {
+   "name": "scanContent: a '\\r' in an internal entity starts a run",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (n2 === 10 || (n2 === 13 && bl)) {",
+   "to": "    if (n2 === 10 || n2 === 13) {"
+  },
+  {
+   "name": "scanContent: \"\\r\\n\" counted as two line ends",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            n++;\n          } else {\n            n3++;\n          }",
+   "to": "            n++;\n            n3++;\n          } else {\n            n3++;\n          }"
+  },
+  {
+   "name": "scanContent: line ends not written as '\\n'",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      for (let i = n; i < cur(this).position; i++) {\n        writeChar(cur(this).ch, i, 10);",
+   "to": "      for (let i = n; i < cur(this).position; i++) {\n        writeChar(cur(this).ch, i, 13);"
+  },
+  {
+   "name": "scanContent: a run to the end not returned as -1",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        deref(xMLString).setValues$ACII(cur(this).ch, n, n4);\n        return -1;",
+   "to": "        deref(xMLString).setValues$ACII(cur(this).ch, n, n4);\n        return 10;"
+  },
+  {
+   "name": "scanContent: the column counts the line ends",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    cur(this).columnNumber += n5 - n3;",
+   "to": "    cur(this).columnNumber += n5;"
+  },
+  {
+   "name": "scanContent: a '\\r' next returned as itself",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (n2 === 13 && bl) {\n        n2 = 10;\n      }",
+   "to": "      if (n2 === 13 && bl) {\n      }"
+  },
+  {
+   "name": "scanContent: the end returned as 0",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    } else {\n      n2 = -1;\n    }\n    return n2;",
+   "to": "    } else {\n      n2 = 0;\n    }\n    return n2;"
+  },
+  {
+   "name": "scanContent: a '\\n' line end not counted",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          if (n2 !== 10) {\n            cur(this).position--;\n            break;\n          }\n          n3++;\n          cur(this).lineNumber++;",
+   "to": "          if (n2 !== 10) {\n            cur(this).position--;\n            break;\n          }\n          n3++;"
+  },
+  {
+   "name": "scanLiteral: one char before the edge not moved",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "  scanLiteral(n: number, xMLString: XMLString | null): number {\n    if (cur(this).position === cur(this).count) {\n      this.load(0, true);\n    } else if (cur(this).position === cur(this).count - 1) {\n      writeChar(cur(this).ch, 0, readChar(cur(this).ch, cur(this).count - 1));\n",
+   "to": "  scanLiteral(n: number, xMLString: XMLString | null): number {\n    if (cur(this).position === cur(this).count) {\n      this.load(0, true);\n    } else if (cur(this).position === cur(this).count - 1) {\n"
+  },
+  {
+   "name": "scanLiteral: a '\\r' in an internal entity starts a run",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (n3 === 10 || (n3 === 13 && bl)) {",
+   "to": "    if (n3 === 10 || n3 === 13) {"
+  },
+  {
+   "name": "scanLiteral: the quote does not stop a literal external entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "(n3 === n && (!cur(this).literal || bl))",
+   "to": "(n3 === n && !cur(this).literal)"
+  },
+  {
+   "name": "scanLiteral: the quote stops a literal internal entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "(n3 === n && (!cur(this).literal || bl))",
+   "to": "(n3 === n)"
+  },
+  {
+   "name": "scanLiteral: '%' does not stop it",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": " || n3 === 37 || ",
+   "to": " || n3 === 38 || "
+  },
+  {
+   "name": "scanLiteral: a quote next in a literal entity returned as itself",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (n3 === n && cur(this).literal) {\n        n3 = -1;\n      }",
+   "to": "      if (n3 === n && cur(this).literal) {\n      }"
+  },
+  {
+   "name": "scanLiteral: the column counts the line ends",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    cur(this).columnNumber += n6 - n4;",
+   "to": "    cur(this).columnNumber += n6;"
+  },
+  {
+   "name": "scanLiteral: \"\\r\\n\" counted as two line ends",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            n2++;\n          } else {\n            n4++;\n          }",
+   "to": "            n2++;\n            n4++;\n          } else {\n            n4++;\n          }"
+  },
+  {
+   "name": "scanData: near the edge, the rest not moved to the start",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      arraycopyChars(cur(this).ch, cur(this).position, cur(this).ch, 0, cur(this).count - cur(this).position);\n",
+   "to": ""
+  },
+  {
+   "name": "scanData: only at the last char is it near the edge",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    } else if (cur(this).position >= cur(this).count - n) {",
+   "to": "    } else if (cur(this).position >= cur(this).count - 1) {"
+  },
+  {
+   "name": "scanData: the count not set at a load edge in the '\\n' arm",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            cur(this).count = n3;\n",
+   "to": ""
+  },
+  {
+   "name": "scanData: a '\\r' in an internal entity starts a run",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (c2 === 10 || (c2 === 13 && bl)) {",
+   "to": "    if (c2 === 10 || c2 === 13) {"
+  },
+  {
+   "name": "scanData: a partial match not backed up",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          if (charCode(deref(string), i) !== c2) {\n            cur(this).position--;\n            break;",
+   "to": "          if (charCode(deref(string), i) !== c2) {\n            break;"
+  },
+  {
+   "name": "scanData: a delimiter split by the edge not backed up",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            cur(this).position -= i;\n            break outer;",
+   "to": "            break outer;"
+  },
+  {
+   "name": "scanData: the delimiter left in the text",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (bl2) {\n      n6 -= n;\n    }",
+   "to": "    if (bl2) {\n    }"
+  },
+  {
+   "name": "scanData: an invalid char does not stop it",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          if (!XMLChar.isInvalid(c2)) {",
+   "to": "          if (true) {"
+  },
+  {
+   "name": "scanData: a line end does not stop it",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (c2 !== 10 && (!bl || c2 !== 13)) {",
+   "to": "        if (true) {"
+  },
+  {
+   "name": "scanData: a '\\r' in an internal entity stops it",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (c2 !== 10 && (!bl || c2 !== 13)) {",
+   "to": "        if (c2 !== 10 && c2 !== 13) {"
+  },
+  {
+   "name": "scanData: gives true when the delimiter is found",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    return !bl2;",
+   "to": "    return bl2;"
+  },
+  {
+   "name": "scanData: a run to the end returns false",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        deref(xMLString).setValues$ACII(cur(this).ch, n2, n4);\n        return true;",
+   "to": "        deref(xMLString).setValues$ACII(cur(this).ch, n2, n4);\n        return false;"
+  },
+  {
+   "name": "scanData: the delimiter's first char from its last",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    const c = charCode(deref(string), 0);",
+   "to": "    const c = charCode(deref(string), n - 1);"
+  },
+  {
+   "name": "scanData: the '\\r' arm sets the count before a load too",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (c2 === 13 && bl) {\n          n3++;\n          cur(this).lineNumber++;\n          cur(this).columnNumber = 1;\n          if (cur(this).position === cur(this).count) {\n            n2 = 0;\n            cur(this).position = n3;\n",
+   "to": "        if (c2 === 13 && bl) {\n          n3++;\n          cur(this).lineNumber++;\n          cur(this).columnNumber = 1;\n          if (cur(this).position === cur(this).count) {\n            n2 = 0;\n            cur(this).position = n3;\n            cur(this).count = n3;\n"
+  },
+  {
+   "name": "scanName as CFR reads it: the position taken past the first char before its test",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    let n = cur(this).position;\n    if (XMLChar.isNameStart(readChar(cur(this).ch, n))) {\n      if (++cur(this).position === cur(this).count) {\n        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));\n        n = 0;\n        if (this.load(1, false)) {\n          cur(this).columnNumber++;\n          return",
+   "to": "    let n = cur(this).position++;\n    if (XMLChar.isNameStart(readChar(cur(this).ch, n))) {\n      if (cur(this).position === cur(this).count) {\n        writeChar(cur(this).ch, 0, readChar(cur(this).ch, n));\n        n = 0;\n        if (this.load(1, false)) {\n          cur(this).columnNumber++;\n          return"
+  },
+  {
+   "name": "skipChar('\\n') does not take a '\\r'",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (n === 10 && c === 13 && cur(this).isExternal()) {",
+   "to": "    if (false) {"
+  },
+  {
+   "name": "skipChar('\\n') takes a '\\r' in an internal entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (n === 10 && c === 13 && cur(this).isExternal()) {",
+   "to": "    if (n === 10 && c === 13) {"
+  },
+  {
+   "name": "skipChar: a '\\n' counted as a column",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (n === 10) {\n        cur(this).lineNumber++;",
+   "to": "      if (n === 11) {\n        cur(this).lineNumber++;"
+  },
+  {
+   "name": "skipChar: the '\\r' at the edge not kept",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        writeChar(cur(this).ch, 0, c);\n        this.load(1, false);\n      }\n      cur(this).position++;",
+   "to": "        this.load(1, false);\n      }\n      cur(this).position++;"
+  },
+  {
+   "name": "skipChar: the '\\n' of \"\\r\\n\" left",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (readChar(cur(this).ch, cur(this).position) === 10) {\n        cur(this).position++;\n      }\n      cur(this).lineNumber++;",
+   "to": "      cur(this).lineNumber++;"
+  },
+  {
+   "name": "skipChar: a char skipped not counted in the column",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      } else {\n        cur(this).columnNumber++;\n      }\n      return true;",
+   "to": "      }\n      return true;"
+  },
+  {
+   "name": "skipSpaces: a '\\r' in an internal entity is a line end",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (c === 10 || (bl && c === 13)) {",
+   "to": "      if (c === 10 || c === 13) {"
+  },
+  {
+   "name": "skipSpaces: the line end at the edge loaded with end false",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          bl2 = this.load(1, true);",
+   "to": "          bl2 = this.load(1, false);"
+  },
+  {
+   "name": "skipSpaces: position not reset after loading at the edge",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          if (!bl2) {\n            cur(this).position = 0;\n          }",
+   "to": "          if (!bl2) {\n          }"
+  },
+  {
+   "name": "skipSpaces: the '\\n' of \"\\r\\n\" left",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "readChar(cur(this).ch, ++cur(this).position) !== 10",
+   "to": "readChar(cur(this).ch, ++cur(this).position) !== 13"
+  },
+  {
+   "name": "skipSpaces: a space not counted in the column",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      } else {\n        cur(this).columnNumber++;\n      }\n      if (!bl2) {",
+   "to": "      } else {\n      }\n      if (!bl2) {"
+  },
+  {
+   "name": "skipSpaces: no space gives true",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (!XMLChar.isSpace(c)) {\n      return false;",
+   "to": "    if (!XMLChar.isSpace(c)) {\n      return true;"
+  },
+  {
+   "name": "skipString: a mismatch backs up one less",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        cur(this).position -= i + 1;\n        return false;\n      }\n      if (i < n - 1",
+   "to": "        cur(this).position -= i;\n        return false;\n      }\n      if (i < n - 1"
+  },
+  {
+   "name": "skipString: a string across an edge not moved to the start",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        arraycopyChars(cur(this).ch, cur(this).count - i - 1, cur(this).ch, 0, i + 1);\n",
+   "to": ""
+  },
+  {
+   "name": "skipString: cut off by the end gives true",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (this.load(i + 1, false)) {\n          cur(this).position -= i + 1;\n          return false;",
+   "to": "        if (this.load(i + 1, false)) {\n          cur(this).position -= i + 1;\n          return true;"
+  },
+  {
+   "name": "skipString: the column not advanced",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    cur(this).columnNumber += n;\n    return true;",
+   "to": "    return true;"
+  },
+  {
+   "name": "getLineNumber asks the bottom entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      for (let i = n - 1; i > 0; i--) {\n        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, \"org.apache.xerces.impl.XMLEntityManager$ScannedEntity\"));\n        if (scannedEntity.isExternal()) {\n          return scannedEntity.lineNumber;",
+   "to": "      for (let i = n - 1; i >= 0; i--) {\n        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, \"org.apache.xerces.impl.XMLEntityManager$ScannedEntity\"));\n        if (scannedEntity.isExternal()) {\n          return scannedEntity.lineNumber;"
+  },
+  {
+   "name": "getColumnNumber asks the bottom entity",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      for (let i = n - 1; i > 0; i--) {\n        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, \"org.apache.xerces.impl.XMLEntityManager$ScannedEntity\"));\n        if (scannedEntity.isExternal()) {\n          return scannedEntity.columnNumber;",
+   "to": "      for (let i = n - 1; i >= 0; i--) {\n        const scannedEntity = deref(javaCheckCast(deref(deref(this.this$0).fEntityStack$$XMLEntityManager).elementAt(i), isScannedEntity, \"org.apache.xerces.impl.XMLEntityManager$ScannedEntity\"));\n        if (scannedEntity.isExternal()) {\n          return scannedEntity.columnNumber;"
+  },
+  {
+   "name": "getLineNumber gives an internal entity's own line",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (cur(this).isExternal()) {\n        return cur(this).lineNumber;",
+   "to": "      if (true) {\n        return cur(this).lineNumber;"
+  },
+  {
+   "name": "getColumnNumber does not look down the stack",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          return scannedEntity.columnNumber;",
+   "to": "          return -1;"
+  },
+  {
+   "name": "getExpandedSystemId does not look down the stack",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          return scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getExpandedSystemId();",
+   "to": "          return null;"
+  },
+  {
+   "name": "getLiteralSystemId does not look down the stack",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "          return scannedEntity.entityLocation$$XMLEntityManager$ScannedEntity.getLiteralSystemId();",
+   "to": "          return null;"
+  },
+  {
+   "name": "getPublicId gives the base id",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      ? deref(deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity).getPublicId()",
+   "to": "      ? deref(deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity).getBaseSystemId()"
+  },
+  {
+   "name": "getBaseSystemId gives the literal id",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      ? deref(deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity).getExpandedSystemId()",
+   "to": "      ? deref(deref(deref(this.this$0).fCurrentEntity).entityLocation$$XMLEntityManager$ScannedEntity).getLiteralSystemId()"
+  },
+  {
+   "name": "setEncoding makes a reader for the same encoding",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "(cur(this).encoding === null || !(cur(this).encoding === string))",
+   "to": "(cur(this).encoding === null || true)"
+  },
+  {
+   "name": "setEncoding makes a reader without a stream",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    if (cur(this).stream !== null && (",
+   "to": "    if (true && ("
+  },
+  {
+   "name": "setEncoding: UTF-16 not kept",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (string2 === \"UTF-16\") {\n          return;\n        }",
+   "to": "        if (string2 === \"UTF-16\") {\n        }"
+  },
+  {
+   "name": "setEncoding: UCS-4 big-endian read as little-endian",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            cur(this).reader = UCSReader.new$OH(cur(this).stream, 8);",
+   "to": "            cur(this).reader = UCSReader.new$OH(cur(this).stream, 4);"
+  },
+  {
+   "name": "setEncoding: UCS-2 little-endian read as big-endian",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "            cur(this).reader = UCSReader.new$OH(cur(this).stream, 1);",
+   "to": "            cur(this).reader = UCSReader.new$OH(cur(this).stream, 2);"
+  },
+  {
+   "name": "setEncoding: the name not upper-cased",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        const string2 = javaToUpperCaseLocale(deref(string), JavaLocale.ENGLISH);",
+   "to": "        const string2 = deref(string);"
+  },
+  {
+   "name": "setEncoding: only UTF-16 encodings looked at for UCS",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "deref(cur(this).encoding).startsWith(\"UTF-16\")",
+   "to": "deref(cur(this).encoding).startsWith(\"UTF-8\")"
+  },
+  {
+   "name": "load reads 64 chars in chunks too",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    const n2 = cur(this).mayReadChunks ? deref(cur(this).ch).length - n : 64;",
+   "to": "    const n2 = 64;"
+  },
+  {
+   "name": "load reads the whole buffer without chunks",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    const n2 = cur(this).mayReadChunks ? deref(cur(this).ch).length - n : 64;",
+   "to": "    const n2 = deref(cur(this).ch).length - n;"
+  },
+  {
+   "name": "load: a read of 0 moves to it",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      if (n3 !== 0) {\n        cur(this).count = n3 + n;",
+   "to": "      if (true) {\n        cur(this).count = n3 + n;"
+  },
+  {
+   "name": "load: the end of an entity not reported",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "      cur(this).position = n;\n      bl2 = true;\n      if (bl) {",
+   "to": "      cur(this).position = n;\n      if (bl) {"
+  },
+  {
+   "name": "load: no EOFException at the document's end",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (deref(this.this$0).fCurrentEntity === null) {\n          throwJava(\"EOFException\");\n        }",
+   "to": "        if (deref(this.this$0).fCurrentEntity === null) {\n          return bl2;\n        }"
+  },
+  {
+   "name": "load: the entity below not loaded when it is at its end",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "        if (cur(this).position === cur(this).count) {\n          this.load(0, true);\n        }\n      }\n    }\n    return bl2;",
+   "to": "      }\n    }\n    return bl2;"
+  }
+ ],
+ "equivalent": []
+}

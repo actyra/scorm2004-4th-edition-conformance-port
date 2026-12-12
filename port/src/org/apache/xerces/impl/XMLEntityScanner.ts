@@ -60,18 +60,40 @@
 //
 // @port java:org.apache.xerces.impl.XMLEntityScanner
 //
-// An abstract class (it implements XMLLocator) whose one slice member is its constructor
-// (ledger/xerces-slice.json): every other method is abstract, and XMLEntityManager$EntityScanner implements
-// them. The abstract methods come with the scanner's own members, the next part, so the class does not declare
-// XMLLocator yet: nothing calls a scanner through it before then.
+// An abstract class implementing XMLLocator whose one slice member is its constructor
+// (ledger/xerces-slice.json): every other method is abstract, declared here as javap lists them, and
+// XMLEntityManager$EntityScanner implements them.
 import { registerClass } from "../../../../java/classes.ts";
+import type { QName } from "../xni/QName.ts";
+import type { XMLLocator } from "../xni/XMLLocator.ts";
+import type { XMLString } from "../xni/XMLString.ts";
 
-export abstract class XMLEntityScanner {
+export abstract class XMLEntityScanner implements XMLLocator {
   static readonly $javaName: string = "org.apache.xerces.impl.XMLEntityScanner";
 
   // @port java:org.apache.xerces.impl.XMLEntityScanner#<init>()V
   protected init$(): void {
     // super(): java.lang.Object
   }
+
+  abstract getBaseSystemId(): string | null;
+  abstract setEncoding(string: string | null): void;
+  abstract isExternal(): boolean;
+  abstract peekChar(): number;
+  abstract scanChar(): number;
+  abstract scanNmtoken(): string | null;
+  abstract scanName(): string | null;
+  abstract scanQName(qName: QName | null): boolean;
+  abstract scanContent(xMLString: XMLString | null): number;
+  abstract scanLiteral(n: number, xMLString: XMLString | null): number;
+  abstract scanData(string: string | null, xMLString: XMLString | null): boolean;
+  abstract skipChar(n: number): boolean;
+  abstract skipSpaces(): boolean;
+  abstract skipString(string: string | null): boolean;
+  abstract getColumnNumber(): number;
+  abstract getLineNumber(): number;
+  abstract getLiteralSystemId(): string | null;
+  abstract getExpandedSystemId(): string | null;
+  abstract getPublicId(): string | null;
 }
 registerClass(XMLEntityScanner);
