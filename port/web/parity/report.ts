@@ -5,8 +5,9 @@
  *
  *   node --experimental-strip-types --no-warnings web/parity/report.ts
  *
- * The PDF is 4.5 MB and differs in every byte each time it is printed, so it is printed again only when a screenshot
- * changed, a ported flow does not match, or --pdf is given; otherwise the one there is kept.
+ * The PDF is 4.5 MB and differs in every byte each time it is printed, so it is printed again only when the page
+ * changed (any text but its version and date line, or a screenshot), a ported flow does not match, or --pdf is
+ * given; otherwise the one there is kept.
  *
  * Exits 1, after writing the document, when a ported flow does not match: the document then says so.
  */
@@ -59,7 +60,10 @@ function screenshots(): string {
   return names.map((n) => `${n} ${createHash("sha256").update(readFileSync(join(dir, n))).digest("hex")}`).join("\n");
 }
 const PDF = join(OUT, "parity.pdf");
-const before = { screenshots: screenshots(), pdf: existsSync(PDF) ? readFileSync(PDF) : null };
+/** The page without its version and date line, which alone does not reprint the PDF. */
+const pageText = (h: string): string => h.split("\n").filter((line) => !line.includes(". Port version ")).join("\n");
+const HTML = join(OUT, "index.html");
+const before = { screenshots: screenshots(), pdf: existsSync(PDF) ? readFileSync(PDF) : null, page: existsSync(HTML) ? pageText(readFileSync(HTML, "utf8")) : null };
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
@@ -157,7 +161,7 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <h1>The original and the port, side by side</h1>
-<p>ADL SCORM 2004 4th Edition Test Suite, Version 1.0 (Self Test). Port version ${esc(version)}. ${esc(today)}. The PDF of this page is made again when a screen changes, so it can name an earlier version.</p>
+<p>ADL SCORM 2004 4th Edition Test Suite, Version 1.0 (Self Test). Port version ${esc(version)}. ${esc(today)}. The PDF of this page is made again when anything on it but this line changes, so it can name an earlier version and date.</p>
 
 <h2>Result</h2>
 <p><b>${matching === ported.length ? `Every part ported so far matches the original in everything compared.` : `${ported.length - matching} of the ${ported.length} ported parts compared do not match the original.`}</b> ${num(total((r) => r.steps.length))} screens, ${num(total((r) => r.answers.total))} SCORM calls made by a running SCO and ${num(total((r) => r.files.length))} files the suite wrote were compared. The content package test, the LMS test and the manifest utility are not ported yet, so the port cannot run them.</p>
@@ -259,12 +263,12 @@ for (let i = 0; ; i++) {
   if (i > 100) throw new Error("the document did not load");
   await new Promise((done) => setTimeout(done, 100));
 }
-const keep = before.pdf !== null && before.screenshots === screenshots() && matching === ported.length && !process.argv.includes("--pdf");
+const keep = before.pdf !== null && before.screenshots === screenshots() && before.page === pageText(html) && matching === ported.length && !process.argv.includes("--pdf");
 if (keep) writeFileSync(PDF, before.pdf!);
 else {
   const { data } = (await chrome.send("Page.printToPDF", { preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true, headerTemplate: "<span></span>", footerTemplate: `<div style="font-size:8px;width:100%;text-align:center">SCORM 2004 4th Edition Test Suite port ${version}: page <span class="pageNumber"></span> of <span class="totalPages"></span></div>` }, sessionId)) as { data: string };
   writeFileSync(PDF, Buffer.from(data, "base64"));
 }
 await chrome.close();
-console.log(`docs/parity written: ${matching} of ${ported.length} ported parts match${keep ? "; no screenshot changed, so the PDF is kept" : ""}`);
+console.log(`docs/parity written: ${matching} of ${ported.length} ported parts match${keep ? "; the page did not change, so the PDF is kept" : ""}`);
 process.exit(matching === ported.length ? 0 : 1);

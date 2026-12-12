@@ -502,7 +502,54 @@ schema validation, comes last.
        search of the stack at index 1, so the bottom entity is never asked;
    - (d) the scanners, the namespace binder, the DTD validator and StandardParserConfiguration, closed
      against both goldens: the port's SAX parse must give the content golden's SAX record and the parse
-     golden's errors for all 215 inputs.
+     golden's errors for all 215 inputs. Measured in #116:
+     - **What it translates.** 348 of the 476 methods the SAX parse ran are open, in 62 classes. Each is
+       translated whole, so what their bytecode can call comes too (translation-conventions.md section 2):
+       `npm run sax-frontier` takes that to a fixpoint, 629 methods in 83 classes, with their fields and the
+       interface declarations they call through. The touched record already covers all 215 inputs
+       (`scripts/sax-touched.ts` writes the same corpus as the goldens). The slice's own RTA from the
+       touched methods is no measure: it follows every branch, and reaches 4064 of the 4097 open members.
+     - **One held arm.** The only crossing into a later step is StandardParserConfiguration.configurePipeline's
+       arm for the schema validation feature, which builds XMLSchemaValidator and XSMessageFormatter: 1107
+       members in 105 classes, steps 6 and 7. Only SchemaValidationDOMParser, a step 7 parse, sets the
+       feature, so the arm is held for step 7 (translation-conventions.md section 2, "Held arms").
+     - **The jar's services.** xercesImpl.jar has three META-INF/services entries (DocumentBuilderFactory,
+       SAXParserFactory, org.xml.sax.driver), all in the slice already; none names a parser configuration,
+       so ObjectFactory falls back to its default class after its system property, jaxp.properties and
+       classpath lookups, which the configuration PR models as host facts.
+     - **The finish line.** The content golden's SAX record is ADL's WellformednessSaxParser's calls, with
+       the Locator, and the lexical and declaration handlers' calls; the parse golden's are its
+       ErrorHandler's. WellformednessSaxParser is ADL's (step 4), so (d) closes with a port-side driver that
+       configures JAXP's SAXParser as WellformednessSaxParser does and records the same calls, compared with
+       both goldens for all 215 inputs. The DOM records are step 3's, the schema records step 7's.
+     - **The PRs**, each closed by call scenarios recorded on Java 8, at 100% coverage, with plants (method
+       counts from `npm run sax-frontier` at #116):
+       1. #116: this plan, the held-arm convention, `scripts/sax-frontier.ts`, and the parity PDF made again
+          whenever the page changes;
+       2. the harness: call doubles for the XNI document, DTD and DTD content model handlers and for the SAX
+          handlers, each printing what it is given, and any argument or record forms XMLAttributes needs;
+       3. the utilities (about 80): XMLAttributesImpl, NamespaceSupport and its Context, AugmentationsImpl and
+          its containers, XMLSymbols, ValidationState, ValidationManager's rest, ParserConfigurationSettings,
+          and the XMLChar, XMLString, QName and NamespaceContext members the others call;
+       4. the DTD datatypes and content models (about 80): DTDDVFactory and its implementation, the seven DTD
+          datatype validators and their exceptions, the CM nodes, CMStateSet, DFAContentModel,
+          MixedContentModel and SimpleContentModel;
+       5. the DTD grammar (about 108): DTDGrammar (78) with its QNameHashtable and ChildrenList, the
+          declaration classes, XMLDTDDescription and DTDGrammarBucket;
+       6. XMLDTDProcessor (39) and XMLDTDValidator (41);
+       7. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
+       8. XMLDocumentScannerImpl (15) and its five dispatchers;
+       9. XMLDTDScannerImpl (32);
+       10. XMLNamespaceBinder (30);
+       11. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
+           actions, ErrorHandlerWrapper, EntityResolverWrapper, and the class-by-name lookup ObjectFactory
+           needs in the port;
+       12. the configurations and parsers: BasicParserConfiguration, DTDConfiguration,
+           StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
+           AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and
+           DefaultValidationErrorHandler; then the SAX parse against both goldens.
+
+       A class the fixpoint reaches mostly whole is translated whole, and its PR says so.
 
    The translated files carry the Xerces license (`scripts/third-party-notices.ts` stamps them), and the
    100% coverage gate applies to them: every branch is reached by a scenario recorded on Java 8, as in the
