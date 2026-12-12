@@ -1122,6 +1122,35 @@ function run(c) {
       }
       return units(sb.toString());
     }
+    case "stringBufferOps": {
+      // Each op by reflection with its exact parameter types; charAt's char comes back as its code unit.
+      var sbo = new java.lang.StringBuffer();
+      var SB = java.lang.StringBuffer.class;
+      var sboLog = [];
+      c.ops.forEach(function (op) {
+        try {
+          var r;
+          switch (op[0]) {
+            case "s": SB.getMethod("append", Java.to([STR], "java.lang.Class[]")).invoke(sbo, Java.to([str(op[1])], "java.lang.Object[]")); r = null; break;
+            case "c": {
+              var boxedC = call(M.charAt, new JString(String.fromCharCode(op[1])), java.lang.Integer.valueOf(0));
+              SB.getMethod("append", Java.to([Java.type("char").class], "java.lang.Class[]")).invoke(sbo, Java.to([boxedC], "java.lang.Object[]"));
+              r = null;
+              break;
+            }
+            case "len": call(SB.getMethod("setLength", Java.to([INT], "java.lang.Class[]")), sbo, java.lang.Integer.valueOf(op[1])); r = null; break;
+            case "at": r = code(call(SB.getMethod("charAt", Java.to([INT], "java.lang.Class[]")), sbo, java.lang.Integer.valueOf(op[1]))); break;
+            case "str": r = units(sbo.toString()); break;
+            default: throw new Error("bad stringBufferOps op " + op[0]);
+          }
+          sboLog.push({ ret: r });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          sboLog.push({ thr: String(e.toString()) });
+        }
+      });
+      return sboLog;
+    }
     case "random": {
       // The scrambled seed is read back by reflection, as decimal text, so a long lost on its way in shows.
       var r = new JRandom(JLong.valueOf(c.seed));

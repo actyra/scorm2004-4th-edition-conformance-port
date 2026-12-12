@@ -49,7 +49,7 @@ test("the translated methods widen the parse's: the two the fixpoint added are s
 
 test("the classified sites are the reference comparisons the jar has, method by method", () => {
   assert.deepEqual(Object.fromEntries(Object.entries(file.methods).map(([m, c]) => [m, c.sites])), scanned);
-  assert.deepEqual([Object.keys(scanned).length, Object.values(scanned).flat().length], [21, 72]);
+  assert.deepEqual([Object.keys(scanned).length, Object.values(scanned).flat().length], [23, 93]);
 });
 
 test("each method has a kind and a reason; the one non-string comparison is XMLMessageFormatter's Locale", () => {
@@ -60,12 +60,12 @@ test("each method has a kind and a reason; the one non-string comparison is XMLM
   const objects = Object.entries(file.methods).filter(([, c]) => c.kind === "object");
   assert.deepEqual(objects.map(([m, c]) => [m.slice(0, m.indexOf("#")), c.sites]), [["org.apache.xerces.impl.msg.XMLMessageFormatter", ["eq@12"]]]);
   const strings = Object.values(file.methods).filter((c) => c.kind === "interned").flatMap((c) => c.sites);
-  assert.equal(strings.length, 71);
+  assert.equal(strings.length, 92);
 });
 
 test("the String.intern shim's evidence names this file and the count", () => {
   const shims = JSON.parse(readFileSync(new URL("../ledger/jdk-shims.json", import.meta.url), "utf8")) as Record<string, string>;
   const intern = shims["java/lang/String.intern:()Ljava/lang/String;"];
-  assert.match(intern, /ledger\/xerces-identity\.json, 71 sites/);
+  assert.match(intern, /ledger\/xerces-identity\.json, 92 sites/);
   assert.match(intern, /test\/xerces-identity\.test\.ts/);
 });

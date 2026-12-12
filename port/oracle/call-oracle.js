@@ -109,6 +109,12 @@
  *   { double: "xmlEntityHandler", as: "h" }   a Xerces XMLEntityHandler (org.apache.xerces.impl) printing each
  *        call to System.err: "startEntity <name> <public> <literal> <base> <expanded> <encoding>" and
  *        "endEntity <name>". A null resource identifier is a harness error on both sides
+ *   { double: "xmlGrammarPool", initial: [{ref} | null, ...] | null, retrieves: {ref} | null, as: "p" }   a Xerces
+ *        XMLGrammarPool (grammarPoolDouble below) printing each call to System.err: retrieveInitialGrammarSet
+ *        answers a Grammar[] of the initial refs (null: no array), retrieveGrammar the retrieves ref or null,
+ *        both read at the call; cacheGrammars prints each grammar's root name
+ *   { double: "xniSink", as: "k" }   an XMLDocumentHandler, XMLDTDHandler and XMLDTDContentModelHandler in one,
+ *        printing each call and its arguments to System.err (DOUBLES, xniPrint below)
  *   { double: "inputStream", bytes: "<hex>", reads: [n, ...], avails: [n | "ioe" | "rte", ...], as: "in" }
  *        java.io.InputStream over those bytes (inputStreamDouble below): read() gives the next byte or -1;
  *        read(byte[], int, int) gives -1 once the bytes are all read, otherwise at most the next number in reads
@@ -761,7 +767,132 @@ var DOUBLES = {
       endEntity: function (name) { System.err.println("endEntity " + name); },
     },
   },
+  // A Xerces XNI handler for each of the three pipelines XMLDTDProcessor and XMLDTDValidator pass events down:
+  // XMLDocumentHandler, XMLDTDHandler and XMLDTDContentModelHandler in one, printing each call and its arguments
+  // to System.err (xniText below), where a scenario with "err": true records them. The arguments are printed at
+  // the call, since the scanner reuses its QNames and buffers.
+  xniSink: {
+    cls: "org.apache.xerces.xni.XMLDocumentHandler",
+    also: ["org.apache.xerces.xni.XMLDTDHandler", "org.apache.xerces.xni.XMLDTDContentModelHandler"],
+    methods: {
+      startDocument: function (l, enc, a) { xniPrint("startDocument", [xniIds(l), enc, xniAug(a)]); },
+      xmlDecl: function (v, enc, sa, a) { xniPrint("xmlDecl", [v, enc, sa, xniAug(a)]); },
+      doctypeDecl: function (root, pub, sys, a) { xniPrint("doctypeDecl", [root, pub, sys, xniAug(a)]); },
+      comment: function (t, a) { xniPrint("comment", [xniStr(t), xniAug(a)]); },
+      processingInstruction: function (target, d, a) { xniPrint("processingInstruction", [target, xniStr(d), xniAug(a)]); },
+      startPrefixMapping: function (p, u, a) { xniPrint("startPrefixMapping", [p, u, xniAug(a)]); },
+      startElement: function (q, at, a) { xniPrint("startElement", [xniQName(q), xniAttrs(at), xniAug(a)]); },
+      emptyElement: function (q, at, a) { xniPrint("emptyElement", [xniQName(q), xniAttrs(at), xniAug(a)]); },
+      startGeneralEntity: function (n, id, enc, a) { xniPrint("startGeneralEntity", [n, xniIds(id), enc, xniAug(a)]); },
+      textDecl: function (v, enc, a) { xniPrint("textDecl", [v, enc, xniAug(a)]); },
+      endGeneralEntity: function (n, a) { xniPrint("endGeneralEntity", [n, xniAug(a)]); },
+      characters: function (t, a) { xniPrint("characters", [xniStr(t), xniAug(a)]); },
+      ignorableWhitespace: function (t, a) { xniPrint("ignorableWhitespace", [xniStr(t), xniAug(a)]); },
+      endElement: function (q, a) { xniPrint("endElement", [xniQName(q), xniAug(a)]); },
+      endPrefixMapping: function (p, a) { xniPrint("endPrefixMapping", [p, xniAug(a)]); },
+      startCDATA: function (a) { xniPrint("startCDATA", [xniAug(a)]); },
+      endCDATA: function (a) { xniPrint("endCDATA", [xniAug(a)]); },
+      endDocument: function (a) { xniPrint("endDocument", [xniAug(a)]); },
+      setDocumentSource: function (src) { xniPrint("setDocumentSource", [src === null ? null : "source"]); },
+      startDTD: function (l, a) { xniPrint("startDTD", [xniIds(l), xniAug(a)]); },
+      startParameterEntity: function (n, id, enc, a) { xniPrint("startParameterEntity", [n, xniIds(id), enc, xniAug(a)]); },
+      endParameterEntity: function (n, a) { xniPrint("endParameterEntity", [n, xniAug(a)]); },
+      startExternalSubset: function (id, a) { xniPrint("startExternalSubset", [xniIds(id), xniAug(a)]); },
+      endExternalSubset: function (a) { xniPrint("endExternalSubset", [xniAug(a)]); },
+      elementDecl: function (n, m, a) { xniPrint("elementDecl", [n, m, xniAug(a)]); },
+      startAttlist: function (n, a) { xniPrint("startAttlist", [n, xniAug(a)]); },
+      attributeDecl: function (el, at, type, en, dt, dv, ndv, a) { xniPrint("attributeDecl", [el, at, type, xniArr(en), dt, xniStr(dv), xniStr(ndv), xniAug(a)]); },
+      endAttlist: function (a) { xniPrint("endAttlist", [xniAug(a)]); },
+      internalEntityDecl: function (n, t, nt, a) { xniPrint("internalEntityDecl", [n, xniStr(t), xniStr(nt), xniAug(a)]); },
+      externalEntityDecl: function (n, id, a) { xniPrint("externalEntityDecl", [n, xniIds(id), xniAug(a)]); },
+      unparsedEntityDecl: function (n, id, no, a) { xniPrint("unparsedEntityDecl", [n, xniIds(id), no, xniAug(a)]); },
+      notationDecl: function (n, id, a) { xniPrint("notationDecl", [n, xniIds(id), xniAug(a)]); },
+      startConditional: function (t, a) { xniPrint("startConditional", [String(t), xniAug(a)]); },
+      ignoredCharacters: function (t, a) { xniPrint("ignoredCharacters", [xniStr(t), xniAug(a)]); },
+      endConditional: function (a) { xniPrint("endConditional", [xniAug(a)]); },
+      endDTD: function (a) { xniPrint("endDTD", [xniAug(a)]); },
+      startContentModel: function (n, a) { xniPrint("startContentModel", [n, xniAug(a)]); },
+      any: function (a) { xniPrint("any", [xniAug(a)]); },
+      empty: function (a) { xniPrint("empty", [xniAug(a)]); },
+      startGroup: function (a) { xniPrint("startGroup", [xniAug(a)]); },
+      pcdata: function (a) { xniPrint("pcdata", [xniAug(a)]); },
+      element: function (n, a) { xniPrint("element", [n, xniAug(a)]); },
+      separator: function (t, a) { xniPrint("separator", [String(t), xniAug(a)]); },
+      occurrence: function (t, a) { xniPrint("occurrence", [String(t), xniAug(a)]); },
+      endGroup: function (a) { xniPrint("endGroup", [xniAug(a)]); },
+      endContentModel: function (a) { xniPrint("endContentModel", [xniAug(a)]); },
+    },
+  },
+  // A Xerces XMLDocumentSource that prints the handler XMLDTDValidator gives it when it takes itself out of the
+  // pipeline (no grammar): "setDocumentHandler handler" or "setDocumentHandler null".
+  xmlDocumentSource: {
+    cls: "org.apache.xerces.xni.parser.XMLDocumentSource",
+    methods: {
+      setDocumentHandler: function (h) { xniPrint("setDocumentHandler", [h === null ? null : "handler"]); },
+    },
+  },
 };
+
+/**
+ * The xniSink double's text (DOUBLES): the method's name and each argument, a space between. A QName is its four
+ * parts in braces; an XMLAttributes its length and each attribute's qname=value/non-normalized value/specified
+ * in brackets; an XMLString its text in brackets; a resource identifier or locator its four ids; a String[]
+ * its elements in brackets; Augmentations "aug". Null is "null" for each.
+ */
+function xniPrint(method, parts) {
+  System.err.println(method + " " + parts.map(function (p) { return p === null || p === undefined ? "null" : String(p); }).join(" "));
+}
+function xniQName(q) {
+  return q === null ? null : "{" + q.prefix + "," + q.localpart + "," + q.rawname + "," + q.uri + "}";
+}
+function xniAttrs(at) {
+  if (at === null) return null;
+  var n = at.getLength();
+  var each = [];
+  for (var i = 0; i < n; i++) each.push(at.getQName(i) + "=" + at.getValue(i) + "/" + at.getNonNormalizedValue(i) + "/" + at.isSpecified(i));
+  return n + "[" + each.join(" ") + "]";
+}
+function xniStr(t) {
+  return t === null ? null : "[" + t.toString() + "]";
+}
+function xniIds(id) {
+  return id === null ? null : resourceIds(id);
+}
+function xniArr(a) {
+  return a === null ? null : "[" + Java.from(a).map(function (x) { return x === null ? "null" : String(x); }).join(",") + "]";
+}
+function xniAug(a) {
+  return a === null ? null : "aug";
+}
+
+/**
+ * The xmlGrammarPool double (header): a Xerces XMLGrammarPool that prints each call to System.err and answers
+ * retrieveInitialGrammarSet with a Grammar[] of the step's initial refs (null: a null array) and retrieveGrammar
+ * with the step's retrieves ref or null, both read at the call. cacheGrammars prints each grammar's root name.
+ */
+function grammarPoolDouble(s, refs) {
+  var isRef = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && Object.prototype.hasOwnProperty.call(refs, v.ref); };
+  if (s.initial !== null && !(Array.isArray(s.initial) && s.initial.every(function (v) { return v === null || isRef(v); }))) throw new Error("xmlGrammarPool double: initial must be a list of refs and nulls, or null");
+  if (s.retrieves !== null && !isRef(s.retrieves)) throw new Error("xmlGrammarPool double: retrieves must be a ref or null");
+  var G = H.cls("org.apache.xerces.xni.grammars.Grammar");
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.grammars.XMLGrammarPool")));
+  return new Adapter({
+    retrieveInitialGrammarSet: function (type) {
+      xniPrint("retrieveInitialGrammarSet", [type]);
+      if (s.initial === null) return null;
+      var out = java.lang.reflect.Array.newInstance(G, s.initial.length);
+      for (var i = 0; i < s.initial.length; i++) java.lang.reflect.Array.set(out, i, s.initial[i] === null ? null : refs[s.initial[i].ref]);
+      return out;
+    },
+    retrieveGrammar: function (d) {
+      xniPrint("retrieveGrammar", [d === null ? null : resourceIds(d) + " " + d.getRootName()]);
+      return s.retrieves === null ? null : refs[s.retrieves.ref];
+    },
+    cacheGrammars: function (type, gs) {
+      xniPrint("cacheGrammars", [type, gs === null ? null : "[" + Java.from(gs).map(function (g) { return g === null ? "null" : String(g.getGrammarDescription().getRootName()); }).join(",") + "]"]);
+    },
+  });
+}
 
 /** A Xerces XMLResourceIdentifier's four ids, as the entity doubles print them (header); null is refused. */
 function resourceIds(id) {
@@ -1109,6 +1240,12 @@ function step(s, refs) {
     MADE_DOUBLES.push([resolver, s.double]);
     return resolver;
   }
+  if (s.double === "xmlGrammarPool") {
+    var pool = grammarPoolDouble(s, refs);
+    MADE_DOUBLES.push([pool, s.double]);
+    return pool;
+  }
+  if (s.initial !== undefined || s.retrieves !== undefined) throw new Error("double step: initial and retrieves belong to the xmlGrammarPool double only");
   if (s.resolves !== undefined) throw new Error("double step: resolves belongs to the xmlEntityResolver double only");
   if (s.bytes !== undefined || s.reads !== undefined || s.avails !== undefined || s.closes !== undefined) throw new Error("double step: bytes, reads, avails and closes belong to the inputStream double only");
   if (s.feature !== undefined || s.property !== undefined || s.features !== undefined || s.properties !== undefined) throw new Error("double step: feature, property, features and properties belong to the xmlComponentManager double only");
@@ -1160,7 +1297,9 @@ function step(s, refs) {
   if (s.double !== undefined) {
     var dbl = DOUBLES[s.double];
     if (dbl === undefined) throw new Error("double step: unknown double " + s.double);
-    var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls(dbl.cls)));
+    var st = function (c) { return Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls(c)); };
+    // Java.extend takes the class or first interface and any further interfaces (xniSink's also).
+    var Adapter = dbl.also === undefined ? Java.extend(st(dbl.cls)) : Java.extend.apply(Java, [st(dbl.cls)].concat(dbl.also.map(st)));
     var made = new Adapter(dbl.methods);
     MADE_DOUBLES.push([made, s.double]);
     return made;

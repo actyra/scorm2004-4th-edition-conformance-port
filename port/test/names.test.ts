@@ -71,7 +71,10 @@ const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", 
  * DOMNormalizer$XMLAttributesProxy (every class in xercesImpl.jar that implements or extends either, by javap),
  * none with a JDK supertype; the SAX Attributes overloads are AbstractSAXParser$AttributesProxy's, which holds
  * an XMLAttributes by composition, and setValue's conflict is the HTML DOM's. Its own overloads take the
- * family's suffixes.
+ * family's suffixes. XMLDTDValidator's startElement and endElement (#122): its family is the XNI document
+ * handlers (XMLDocumentHandler, its filters, the DTD, schema and namespace components, and the
+ * AbstractXMLDocumentParser line), whose JDK supertypes (SAX's Parser and XMLReader) declare neither name;
+ * the conflicts are SAX1's and SAX2's handlers in org.apache.xml.serialize.
  */
 const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.xni.parser.XMLConfigurationException#getType()S": null,
@@ -79,6 +82,8 @@ const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.util.XMLAttributesImpl#getValue(I)Ljava/lang/String;": "getValue$I",
   "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;)I": "getIndex$S",
   "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;Ljava/lang/String;)I": "getIndex$SS",
+  "java:org.apache.xerces.impl.dtd.XMLDTDValidator#startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V": null,
+  "java:org.apache.xerces.impl.dtd.XMLDTDValidator#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
 };
 
 test("the JDK-overload conflicts are the 12 Xerces ones left, and none is translated yet", () => {

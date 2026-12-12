@@ -575,7 +575,28 @@ schema validation, comes last.
           with a null otherValue is taken by the first test), as is XMLDTDDescription.equals's grammar-type
           test (the slice has no other XMLGrammarDescription, and nothing extends XMLDTDDescription). Cast
           row C31;
-       7. XMLDTDProcessor (43) and XMLDTDValidator (41), with the doubles for the XNI handlers they forward to;
+       7. #122: XMLDTDProcessor (43 methods, every field but fLocale, which nothing reads or writes) and
+          XMLDTDValidator (41 methods, 48 fields; getDocumentHandler, getDocumentSource and invalidStandaloneAttDef
+          are outside the slice), each whole, with the XNI interfaces they implement or call (XMLDocumentHandler,
+          XMLGrammarPool, XMLDocumentSource, XMLDTDSource, XMLDTDContentModelSource and the three filters), and
+          three doubles on both sides (xniSink, every document, DTD and content model event printed as it
+          arrives; xmlGrammarPool; xmlDocumentSource). JavaStringBuffer gains setLength and charAt (jdk-oracle
+          case stringBufferOps), and the replay converts each element of an object array as the oracle does, so
+          an enumeration can pass the scanner's symbols. 19 scenarios (3539 steps) recorded on Java 8 through the
+          parser's pipeline (a real error reporter, symbol table, validation manager and datatype validator
+          factory). Kept as the original has them: an endElement with no element open is FWK008, but after a
+          validated document (reset leaves fPerformValidation set) ArrayIndexOutOfBoundsException -1;
+          normalizeDefaultAttrValue keeps a single trailing space and gives an all-space default length -1; an
+          "&" with no ";" in a standalone document's attribute value is StringIndexOutOfBoundsException, and an
+          external entity declared in the internal subset is a NullPointerException in the recursion; endDTD
+          leaves the ID and NOTATION tables null, so a declaration after it throws; validateDTDattribute passes
+          its StringBuffer as a message argument; the undeclared notations come out in the Hashtables' order.
+          The Processor's fPerformValidation is never written (javap), so startParameterEntity's standalone
+          check is dead in the original and exempted. attributeDecl adds 20 identity sites and
+          validateDTDattribute one. Cast row C32. init's printStackTrace prints toString without the frames,
+          so the scenario that reaches it does not record System.err; startElement and endElement keep their
+          bare names (names.test.ts OUTSIDE_CONFLICTS: the conflicts are SAX1's and SAX2's in
+          org.apache.xml.serialize, not this family's);
        8. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
        9. XMLDocumentScannerImpl (15) and its five dispatchers;
        10. XMLDTDScannerImpl (37);

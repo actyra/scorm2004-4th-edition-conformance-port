@@ -74,6 +74,9 @@ export interface Step {
   properties?: Record<string, { ref: string } | null | "xce">;
   /** The xmlEntityResolver double's answer: a ref, read at the call, or null (oracle/call-oracle.js header). */
   resolves?: { ref: string } | null;
+  /** The xmlGrammarPool double's answers (oracle/call-oracle.js header). */
+  initial?: ({ ref: string } | null)[] | null;
+  retrieves?: { ref: string } | null;
   /** The inputStream double's bytes, as hex, and the most each bulk read gives (oracle/call-oracle.js header). */
   bytes?: string;
   reads?: number[];

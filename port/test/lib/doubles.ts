@@ -33,6 +33,18 @@ import { JSObject } from "../../src/java/JSObject.ts";
 import { PackageChecker } from "../../src/org/adl/validator/packagechecker/PackageChecker.ts";
 import type { Result } from "../../src/org/adl/validator/util/Result.ts";
 import type { XMLLocator } from "../../src/org/apache/xerces/xni/XMLLocator.ts";
+import type { Augmentations } from "../../src/org/apache/xerces/xni/Augmentations.ts";
+import type { QName } from "../../src/org/apache/xerces/xni/QName.ts";
+import type { XMLAttributes } from "../../src/org/apache/xerces/xni/XMLAttributes.ts";
+import type { XMLDocumentHandler } from "../../src/org/apache/xerces/xni/XMLDocumentHandler.ts";
+import type { XMLDTDContentModelHandler } from "../../src/org/apache/xerces/xni/XMLDTDContentModelHandler.ts";
+import type { XMLDTDHandler } from "../../src/org/apache/xerces/xni/XMLDTDHandler.ts";
+import type { XMLString } from "../../src/org/apache/xerces/xni/XMLString.ts";
+import type { Grammar } from "../../src/org/apache/xerces/xni/grammars/Grammar.ts";
+import type { XMLGrammarDescription } from "../../src/org/apache/xerces/xni/grammars/XMLGrammarDescription.ts";
+import type { XMLGrammarPool } from "../../src/org/apache/xerces/xni/grammars/XMLGrammarPool.ts";
+import type { XMLDocumentSource } from "../../src/org/apache/xerces/xni/parser/XMLDocumentSource.ts";
+import type { XMLDTDDescription } from "../../src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts";
 
 function adapterUnsupported(): never {
   throw new JavaException("UnsupportedOperationException");
@@ -411,6 +423,126 @@ class XMLEntityResolverDouble implements XMLEntityResolver {
   }
 }
 
+/**
+ * The xniSink double's text, as the oracle's xniPrint: the method's name and each argument, a space between. A
+ * QName is its four parts in braces; an XMLAttributes its length and each attribute's qname=value/non-normalized
+ * value/specified in brackets; an XMLString its text in brackets; a resource identifier or locator its four ids;
+ * a String[] its elements in brackets; Augmentations "aug". Null is "null" for each.
+ */
+function xniPrint(method: string, parts: readonly (string | null)[]): void {
+  System.err.println(method + " " + parts.map((p) => (p === null ? "null" : p)).join(" "));
+}
+const xniQName = (q: QName | null): string | null => (q === null ? null : `{${q.prefix},${q.localpart},${q.rawname},${q.uri}}`);
+function xniAttrs(at: XMLAttributes | null): string | null {
+  if (at === null) return null;
+  const n = at.getLength();
+  const each: string[] = [];
+  for (let i = 0; i < n; i++) each.push(`${at.getQName(i)}=${at.getValue$I(i)}/${at.getNonNormalizedValue(i)}/${at.isSpecified(i)}`);
+  return `${n}[${each.join(" ")}]`;
+}
+const xniStr = (t: XMLString | null): string | null => (t === null ? null : `[${t.toString()}]`);
+const xniIds = (id: XMLResourceIdentifier | null): string | null => (id === null ? null : resourceIds(id));
+const xniArr = (a: readonly (string | null)[] | null): string | null => (a === null ? null : `[${a.map((x) => String(x)).join(",")}]`);
+const xniAug = (a: Augmentations | null): string | null => (a === null ? null : "aug");
+
+/** xniSink: an XMLDocumentHandler, XMLDTDHandler and XMLDTDContentModelHandler in one, printing each call, as the oracle's (call-oracle.js DOUBLES). */
+class XniSinkDouble implements XMLDocumentHandler, XMLDTDHandler, XMLDTDContentModelHandler {
+  static readonly $javaName: string = "org.apache.xerces.xni.XMLDocumentHandler";
+  startDocument(l: XMLLocator | null, enc: string | null, a: Augmentations | null): void { xniPrint("startDocument", [xniIds(l), enc, xniAug(a)]); }
+  xmlDecl(v: string | null, enc: string | null, sa: string | null, a: Augmentations | null): void { xniPrint("xmlDecl", [v, enc, sa, xniAug(a)]); }
+  doctypeDecl(root: string | null, pub: string | null, sys: string | null, a: Augmentations | null): void { xniPrint("doctypeDecl", [root, pub, sys, xniAug(a)]); }
+  comment(t: XMLString | null, a: Augmentations | null): void { xniPrint("comment", [xniStr(t), xniAug(a)]); }
+  processingInstruction(target: string | null, d: XMLString | null, a: Augmentations | null): void { xniPrint("processingInstruction", [target, xniStr(d), xniAug(a)]); }
+  startPrefixMapping(p: string | null, u: string | null, a: Augmentations | null): void { xniPrint("startPrefixMapping", [p, u, xniAug(a)]); }
+  startElement(q: QName | null, at: XMLAttributes | null, a: Augmentations | null): void { xniPrint("startElement", [xniQName(q), xniAttrs(at), xniAug(a)]); }
+  emptyElement(q: QName | null, at: XMLAttributes | null, a: Augmentations | null): void { xniPrint("emptyElement", [xniQName(q), xniAttrs(at), xniAug(a)]); }
+  startGeneralEntity(n: string | null, id: XMLResourceIdentifier | null, enc: string | null, a: Augmentations | null): void { xniPrint("startGeneralEntity", [n, xniIds(id), enc, xniAug(a)]); }
+  textDecl$SSO(v: string | null, enc: string | null, a: Augmentations | null): void { xniPrint("textDecl", [v, enc, xniAug(a)]); }
+  endGeneralEntity(n: string | null, a: Augmentations | null): void { xniPrint("endGeneralEntity", [n, xniAug(a)]); }
+  characters(t: XMLString | null, a: Augmentations | null): void { xniPrint("characters", [xniStr(t), xniAug(a)]); }
+  ignorableWhitespace(t: XMLString | null, a: Augmentations | null): void { xniPrint("ignorableWhitespace", [xniStr(t), xniAug(a)]); }
+  endElement(q: QName | null, a: Augmentations | null): void { xniPrint("endElement", [xniQName(q), xniAug(a)]); }
+  endPrefixMapping(p: string | null, a: Augmentations | null): void { xniPrint("endPrefixMapping", [p, xniAug(a)]); }
+  startCDATA(a: Augmentations | null): void { xniPrint("startCDATA", [xniAug(a)]); }
+  endCDATA(a: Augmentations | null): void { xniPrint("endCDATA", [xniAug(a)]); }
+  endDocument(a: Augmentations | null): void { xniPrint("endDocument", [xniAug(a)]); }
+  setDocumentSource(src: XMLDocumentSource | null): void { xniPrint("setDocumentSource", [src === null ? null : "source"]); }
+  startDTD(l: XMLLocator | null, a: Augmentations | null): void { xniPrint("startDTD", [xniIds(l), xniAug(a)]); }
+  startParameterEntity(n: string | null, id: XMLResourceIdentifier | null, enc: string | null, a: Augmentations | null): void { xniPrint("startParameterEntity", [n, xniIds(id), enc, xniAug(a)]); }
+  endParameterEntity(n: string | null, a: Augmentations | null): void { xniPrint("endParameterEntity", [n, xniAug(a)]); }
+  startExternalSubset(id: XMLResourceIdentifier | null, a: Augmentations | null): void { xniPrint("startExternalSubset", [xniIds(id), xniAug(a)]); }
+  endExternalSubset(a: Augmentations | null): void { xniPrint("endExternalSubset", [xniAug(a)]); }
+  elementDecl(n: string | null, m: string | null, a: Augmentations | null): void { xniPrint("elementDecl", [n, m, xniAug(a)]); }
+  startAttlist(n: string | null, a: Augmentations | null): void { xniPrint("startAttlist", [n, xniAug(a)]); }
+  attributeDecl(el: string | null, at: string | null, type: string | null, en: readonly (string | null)[] | null, dt: string | null, dv: XMLString | null, ndv: XMLString | null, a: Augmentations | null): void {
+    xniPrint("attributeDecl", [el, at, type, xniArr(en), dt, xniStr(dv), xniStr(ndv), xniAug(a)]);
+  }
+  endAttlist(a: Augmentations | null): void { xniPrint("endAttlist", [xniAug(a)]); }
+  internalEntityDecl(n: string | null, t: XMLString | null, nt: XMLString | null, a: Augmentations | null): void { xniPrint("internalEntityDecl", [n, xniStr(t), xniStr(nt), xniAug(a)]); }
+  externalEntityDecl(n: string | null, id: XMLResourceIdentifier | null, a: Augmentations | null): void { xniPrint("externalEntityDecl", [n, xniIds(id), xniAug(a)]); }
+  unparsedEntityDecl(n: string | null, id: XMLResourceIdentifier | null, no: string | null, a: Augmentations | null): void { xniPrint("unparsedEntityDecl", [n, xniIds(id), no, xniAug(a)]); }
+  notationDecl(n: string | null, id: XMLResourceIdentifier | null, a: Augmentations | null): void { xniPrint("notationDecl", [n, xniIds(id), xniAug(a)]); }
+  startConditional(t: number, a: Augmentations | null): void { xniPrint("startConditional", [String(t), xniAug(a)]); }
+  ignoredCharacters(t: XMLString | null, a: Augmentations | null): void { xniPrint("ignoredCharacters", [xniStr(t), xniAug(a)]); }
+  endConditional(a: Augmentations | null): void { xniPrint("endConditional", [xniAug(a)]); }
+  endDTD(a: Augmentations | null): void { xniPrint("endDTD", [xniAug(a)]); }
+  startContentModel$SO(n: string | null, a: Augmentations | null): void { xniPrint("startContentModel", [n, xniAug(a)]); }
+  any(a: Augmentations | null): void { xniPrint("any", [xniAug(a)]); }
+  empty(a: Augmentations | null): void { xniPrint("empty", [xniAug(a)]); }
+  startGroup(a: Augmentations | null): void { xniPrint("startGroup", [xniAug(a)]); }
+  pcdata(a: Augmentations | null): void { xniPrint("pcdata", [xniAug(a)]); }
+  element(n: string | null, a: Augmentations | null): void { xniPrint("element", [n, xniAug(a)]); }
+  separator(t: number, a: Augmentations | null): void { xniPrint("separator", [String(t), xniAug(a)]); }
+  occurrence(t: number, a: Augmentations | null): void { xniPrint("occurrence", [String(t), xniAug(a)]); }
+  endGroup(a: Augmentations | null): void { xniPrint("endGroup", [xniAug(a)]); }
+  endContentModel$O(a: Augmentations | null): void { xniPrint("endContentModel", [xniAug(a)]); }
+}
+
+/** xmlDocumentSource: prints the handler XMLDTDValidator gives it, as the oracle's (call-oracle.js DOUBLES). */
+class XMLDocumentSourceDouble implements XMLDocumentSource {
+  static readonly $javaName: string = "org.apache.xerces.xni.parser.XMLDocumentSource";
+  setDocumentHandler$XMLDocumentHandler(h: XMLDocumentHandler | null): void {
+    xniPrint("setDocumentHandler", [h === null ? null : "handler"]);
+  }
+}
+
+/**
+ * xmlGrammarPool: prints each call, answers retrieveInitialGrammarSet with the initial refs (null: no array) and
+ * retrieveGrammar with the retrieves ref or null, both read at the call, as the oracle's (call-oracle.js
+ * grammarPoolDouble). lockPool, unlockPool and clear are the adapter's unimplemented methods, which no reached
+ * code calls.
+ */
+class XMLGrammarPoolDouble implements XMLGrammarPool {
+  static readonly $javaName: string = "org.apache.xerces.xni.grammars.XMLGrammarPool";
+  readonly $xmlGrammarPool = true as const;
+  private readonly initial: (() => (Grammar | null)[]) | null;
+  private readonly retrieves: () => Grammar | null;
+  constructor(initial: (() => (Grammar | null)[]) | null, retrieves: () => Grammar | null) {
+    this.initial = initial;
+    this.retrieves = retrieves;
+  }
+  retrieveInitialGrammarSet(type: string | null): (Grammar | null)[] | null {
+    xniPrint("retrieveInitialGrammarSet", [type]);
+    return this.initial === null ? null : this.initial();
+  }
+  retrieveGrammar(d: XMLGrammarDescription | null): Grammar | null {
+    xniPrint("retrieveGrammar", [d === null ? null : resourceIds(d) + " " + String((d as unknown as XMLDTDDescription).getRootName())]);
+    return this.retrieves();
+  }
+  cacheGrammars(type: string | null, gs: (Grammar | null)[] | null): void {
+    xniPrint("cacheGrammars", [type, gs === null ? null : `[${gs.map((g) => (g === null ? "null" : String((deref(g.getGrammarDescription()) as unknown as XMLDTDDescription).getRootName()))).join(",")}]`]);
+  }
+  lockPool(): void {
+    throw new Error("replay: xmlGrammarPool double: lockPool is not implemented");
+  }
+  unlockPool(): void {
+    throw new Error("replay: xmlGrammarPool double: unlockPool is not implemented");
+  }
+  clear(): void {
+    throw new Error("replay: xmlGrammarPool double: clear is not implemented");
+  }
+}
+
 /** Every double makeDouble made, with its name, so a step that returns one records it by name. */
 const madeDoubles = new WeakMap<object, string>();
 
@@ -420,7 +552,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -447,6 +579,17 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     return er;
   }
   if (step.resolves !== undefined) throw new Error("replay: double step: resolves belongs to the xmlEntityResolver double only");
+  if (name === "xmlGrammarPool") {
+    const { initial, retrieves } = step;
+    if (initial !== null && !(Array.isArray(initial) && initial.every((v) => v === null || refOf(v) !== undefined))) throw new Error("replay: xmlGrammarPool double: initial must be a list of refs and nulls, or null");
+    const rr = refOf(retrieves);
+    if (retrieves !== null && rr === undefined) throw new Error("replay: xmlGrammarPool double: retrieves must be a ref or null");
+    const list = initial as unknown[] | null;
+    const gp = new XMLGrammarPoolDouble(list === null ? null : () => list.map((v) => (v === null ? null : (refs[refOf(v)!] as Grammar))), () => (rr === undefined ? null : (refs[rr] as Grammar)));
+    madeDoubles.set(gp, name);
+    return gp;
+  }
+  if (step.initial !== undefined || step.retrieves !== undefined) throw new Error("replay: double step: initial and retrieves belong to the xmlGrammarPool double only");
   if (step.bytes !== undefined || step.reads !== undefined || step.avails !== undefined || step.closes !== undefined) throw new Error("replay: double step: bytes, reads, avails and closes belong to the inputStream double only");
   if (name === "jsobject") {
     const j = makeJSObject(step);
@@ -501,6 +644,16 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     const eh = new XMLEntityHandlerDouble();
     madeDoubles.set(eh, name);
     return eh;
+  }
+  if (name === "xniSink") {
+    const k = new XniSinkDouble();
+    madeDoubles.set(k, name);
+    return k;
+  }
+  if (name === "xmlDocumentSource") {
+    const ds = new XMLDocumentSourceDouble();
+    madeDoubles.set(ds, name);
+    return ds;
   }
   if (name === "w3cNode") {
     const n = new W3CNodeDouble();
