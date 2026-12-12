@@ -2,7 +2,9 @@
  "plants": [
   { "name": "UTF8Reader's read(char[], int, int) under the bare name", "file": "ledger/ts-names.json", "from": "  \"java:org.apache.xerces.impl.io.UTF8Reader#read([CII)I\": \"read$CII\",\n", "to": "" },
   { "name": "RewindableInputStream's read(byte[], int, int) with the char letters", "file": "ledger/ts-names.json", "from": "  \"java:org.apache.xerces.impl.XMLEntityManager$RewindableInputStream#read([BII)I\": \"read$BII\",", "to": "  \"java:org.apache.xerces.impl.XMLEntityManager$RewindableInputStream#read([BII)I\": \"read$CII\"," },
-  { "name": "the read conflicts still listed", "file": "test/names.test.ts", "from": "  assert.equal(table.conflicts.length, 12);", "to": "  assert.equal(table.conflicts.length, 16);" }
+  { "name": "the read conflicts still listed", "file": "test/names.test.ts", "from": "  assert.equal(table.conflicts.length, 12);", "to": "  assert.equal(table.conflicts.length, 16);" },
+  { "name": "XMLAttributesImpl's getValue(int) pinned to the bare name", "file": "test/names.test.ts", "from": "  \"java:org.apache.xerces.util.XMLAttributesImpl#getValue(I)Ljava/lang/String;\": \"getValue$I\",", "to": "  \"java:org.apache.xerces.util.XMLAttributesImpl#getValue(I)Ljava/lang/String;\": null," },
+  { "name": "XMLAttributesImpl's setValue taken off the outside list", "file": "test/names.test.ts", "from": "  \"java:org.apache.xerces.util.XMLAttributesImpl#setValue(ILjava/lang/String;)V\": null,\n", "to": "" }
  ],
  "equivalent": []
 }

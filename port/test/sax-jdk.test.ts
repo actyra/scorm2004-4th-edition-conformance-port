@@ -41,7 +41,8 @@ test("the list counts the classes whose code runs", () => {
   // close: what XMLEntityManager and EntityScanner call, but URL(String), openStream, and InputStream reset and skip.
   // 78 since #112: URL(String) and openStream, for file: URLs.
   // 76 since #114: InputStream.reset and skip, for XMLEntityManager.
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 76]);
+  // 74 since #118: Boolean.TRUE and Boolean.FALSE, ParserConfigurationSettings'.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 74]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

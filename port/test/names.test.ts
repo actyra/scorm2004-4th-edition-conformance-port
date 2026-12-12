@@ -64,15 +64,26 @@ test("translated members use the names from ledger/ts-names.json", () => {
  */
 const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", "parse", "setCols", "setRows", "setSize", "setValue", "setWidth", "startElement"];
 /**
- * Members with one of those names in a family with no conflict (no JDK supertype declares the name), so the
- * table gives them the bare name: XMLConfigurationException.getType() (#113), in the family of XNIException,
- * whose JDK supertypes (RuntimeException up to Object) declare no getType.
+ * Members with one of those names in a family with no conflict (no JDK supertype declares the name), with the
+ * name the table gives them (null: the bare name). XMLConfigurationException.getType() (#113), in the family
+ * of XNIException, whose JDK supertypes (RuntimeException up to Object) declare no getType. XMLAttributesImpl's
+ * getIndex, getValue and setValue (#118): its family is the XNI XMLAttributes interface, XMLAttributesImpl and
+ * DOMNormalizer$XMLAttributesProxy (every class in xercesImpl.jar that implements or extends either, by javap),
+ * none with a JDK supertype; the SAX Attributes overloads are AbstractSAXParser$AttributesProxy's, which holds
+ * an XMLAttributes by composition, and setValue's conflict is the HTML DOM's. Its own overloads take the
+ * family's suffixes.
  */
-const OUTSIDE_CONFLICTS = ["java:org.apache.xerces.xni.parser.XMLConfigurationException#getType()S"];
+const OUTSIDE_CONFLICTS: Record<string, string | null> = {
+  "java:org.apache.xerces.xni.parser.XMLConfigurationException#getType()S": null,
+  "java:org.apache.xerces.util.XMLAttributesImpl#setValue(ILjava/lang/String;)V": null,
+  "java:org.apache.xerces.util.XMLAttributesImpl#getValue(I)Ljava/lang/String;": "getValue$I",
+  "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;)I": "getIndex$S",
+  "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;Ljava/lang/String;)I": "getIndex$SS",
+};
 
 test("the JDK-overload conflicts are the 12 Xerces ones left, and none is translated yet", () => {
   const table = JSON.parse(readFileSync(new URL("../ledger/ts-names.json", import.meta.url), "utf8")) as { conflicts: string[]; names: Record<string, string> };
-  for (const k of OUTSIDE_CONFLICTS) assert.equal(table.names[k], undefined, `${k} takes the bare name`);
+  for (const [k, name] of Object.entries(OUTSIDE_CONFLICTS)) assert.equal(table.names[k], name ?? undefined, `${k} takes ${name ?? "the bare name"}`);
   assert.equal(table.conflicts.length, 12);
   assert.deepEqual([...new Set(table.conflicts.map((c) => c.slice(0, c.indexOf(":"))))].sort(), XERCES_CONFLICT_NAMES);
   for (const c of table.conflicts) assert.match(c, / in the family of org\.apache\.(xerces|html|xml)\./);
@@ -81,7 +92,7 @@ test("the JDK-overload conflicts are the 12 Xerces ones left, and none is transl
   for (const f of existsSync(apache) ? files(apache) : []) {
     for (const line of readFileSync(f, "utf8").split(/\r?\n/)) {
       const m = TAG.exec(line);
-      if (m && XERCES_CONFLICT_NAMES.includes(m[2].slice(0, m[2].search(/[(:]/))) && !OUTSIDE_CONFLICTS.includes(`${m[1]}#${m[2]}`)) tagged.push(`${m[1]}#${m[2]}`);
+      if (m && XERCES_CONFLICT_NAMES.includes(m[2].slice(0, m[2].search(/[(:]/))) && !(`${m[1]}#${m[2]}` in OUTSIDE_CONFLICTS)) tagged.push(`${m[1]}#${m[2]}`);
     }
   }
   assert.deepEqual(tagged, []);

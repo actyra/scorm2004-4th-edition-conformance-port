@@ -99,11 +99,11 @@ test("org.apache.xerces.xni.parser.XMLConfigurationException: every slice member
   assert.deepEqual(tagsOf(cls, "xni/parser/XMLConfigurationException.ts").sort(), ["(unit)", ...slice[cls].members].sort());
 });
 
-test("org.apache.xerces.impl.validation.ValidationManager: the slice members but the two that take a ValidationState, and no unit tag", () => {
+// Whole since #118, which added addValidationState and setEntityState with ValidationState
+// (test/xerces-utilities.test.ts replays them).
+test("org.apache.xerces.impl.validation.ValidationManager: every slice member is tagged", () => {
   const cls = "org.apache.xerces.impl.validation.ValidationManager";
-  const later = ["addValidationState(Lorg/apache/xerces/impl/validation/ValidationState;)V", "setEntityState(Lorg/apache/xerces/impl/validation/EntityState;)V"];
-  assert.deepEqual(later.filter((m) => slice[cls].members.includes(m)), later);
-  assert.deepEqual(tagsOf(cls, "impl/validation/ValidationManager.ts").sort(), slice[cls].members.filter((m) => !later.includes(m)).sort());
+  assert.deepEqual(tagsOf(cls, "impl/validation/ValidationManager.ts").sort(), ["(unit)", ...slice[cls].members].sort());
 });
 
 for (const [cls, file] of [

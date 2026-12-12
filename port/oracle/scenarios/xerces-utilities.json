@@ -1,0 +1,5733 @@
+[
+ {
+  "name": "XMLSymbols and NamespaceContext: the interned constants",
+  "steps": [
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "EMPTY_STRING"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "PREFIX_XML"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "PREFIX_XMLNS"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fANYSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fCDATASymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fIDSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fIDREFSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fIDREFSSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fENTITYSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fENTITIESSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fNMTOKENSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fNMTOKENSSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fNOTATIONSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fENUMERATIONSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fIMPLIEDSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fREQUIREDSymbol"
+   },
+   {
+    "get": "org.apache.xerces.util.XMLSymbols",
+    "field": "fFIXEDSymbol"
+   },
+   {
+    "get": "org.apache.xerces.xni.NamespaceContext",
+    "field": "XML_URI"
+   },
+   {
+    "get": "org.apache.xerces.xni.NamespaceContext",
+    "field": "XMLNS_URI"
+   }
+  ]
+ },
+ {
+  "name": "NamespaceSupport: before reset, reset, the built-in prefixes, declarations in nested contexts",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "as": "st",
+    "args": []
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "xml"
+    ],
+    "as": "xml"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "xmlns"
+    ],
+    "as": "xmlns"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "a"
+    ],
+    "as": "a"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "b"
+    ],
+    "as": "b"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "c"
+    ],
+    "as": "c"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "zz"
+    ],
+    "as": "zz"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "urn:u1"
+    ],
+    "as": "u1"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "urn:u2"
+    ],
+    "as": "u2"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "urn:u3"
+    ],
+    "as": "u3"
+   },
+   {
+    "new": "org.apache.xerces.util.NamespaceSupport",
+    "desc": "()V",
+    "as": "fresh",
+    "args": []
+   },
+   {
+    "get": "fresh",
+    "field": "fNamespace"
+   },
+   {
+    "get": "fresh",
+    "field": "fContext"
+   },
+   {
+    "get": "fresh",
+    "field": "fNamespaceSize"
+   },
+   {
+    "get": "fresh",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "fresh",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "fresh",
+    "field": "fCurrentContext"
+   },
+   {
+    "get": "fresh",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "fresh",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.NamespaceSupport",
+    "desc": "()V",
+    "as": "ns",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xmlns"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     14
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     15
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     16
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getParentContext",
+    "desc": "()Lorg/apache/xerces/xni/NamespaceContext;",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "xml"
+     },
+     {
+      "ref": "u1"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "xmlns"
+     },
+     {
+      "ref": "u1"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "a"
+     },
+     {
+      "ref": "u1"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "a"
+     },
+     {
+      "ref": "u2"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "b"
+     },
+     {
+      "ref": "u1"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "b"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "zz"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "a"
+     },
+     {
+      "ref": "u3"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     null,
+     {
+      "ref": "u1"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "c"
+     },
+     null
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "b"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "c"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "zz"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getParentContext",
+    "desc": "()Lorg/apache/xerces/xni/NamespaceContext;",
+    "args": [],
+    "as": "c1"
+   },
+   {
+    "call": "c1",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "c1",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -3
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "zz"
+     }
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getParentContext",
+    "desc": "()Lorg/apache/xerces/xni/NamespaceContext;",
+    "args": [],
+    "as": "c2"
+   },
+   {
+    "same": [
+     "c1",
+     "c2"
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "c1",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "c1",
+    "method": "getParentContext",
+    "desc": "()Lorg/apache/xerces/xni/NamespaceContext;",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "c"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "a"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "xml"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "NamespaceSupport: fContext and fNamespace grow to twice their length",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "as": "st",
+    "args": []
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "urn:g"
+    ],
+    "as": "ug"
+   },
+   {
+    "new": "org.apache.xerces.util.NamespaceSupport",
+    "desc": "()V",
+    "as": "ns",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "call": "ns",
+    "method": "pushContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fContext"
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "get": "ns",
+    "field": "fContext",
+    "as": "ctx"
+   },
+   {
+    "element": "ctx",
+    "index": 0
+   },
+   {
+    "element": "ctx",
+    "index": 1
+   },
+   {
+    "element": "ctx",
+    "index": 2
+   },
+   {
+    "element": "ctx",
+    "index": 3
+   },
+   {
+    "element": "ctx",
+    "index": 4
+   },
+   {
+    "element": "ctx",
+    "index": 5
+   },
+   {
+    "element": "ctx",
+    "index": 6
+   },
+   {
+    "element": "ctx",
+    "index": 7
+   },
+   {
+    "element": "ctx",
+    "index": 8
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p0"
+    ],
+    "as": "p0"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p0"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p1"
+    ],
+    "as": "p1"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p1"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p2"
+    ],
+    "as": "p2"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p2"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p3"
+    ],
+    "as": "p3"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p3"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p4"
+    ],
+    "as": "p4"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p4"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p5"
+    ],
+    "as": "p5"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p5"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p6"
+    ],
+    "as": "p6"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p6"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p7"
+    ],
+    "as": "p7"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p7"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p8"
+    ],
+    "as": "p8"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p8"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p9"
+    ],
+    "as": "p9"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p9"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p10"
+    ],
+    "as": "p10"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p10"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p11"
+    ],
+    "as": "p11"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p11"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p12"
+    ],
+    "as": "p12"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p12"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p13"
+    ],
+    "as": "p13"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p13"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "st",
+    "method": "addSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "p14"
+    ],
+    "as": "p14"
+   },
+   {
+    "call": "ns",
+    "method": "declarePrefix",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Z",
+    "args": [
+     {
+      "ref": "p14"
+     },
+     {
+      "ref": "ug"
+     }
+    ]
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespace",
+    "as": "names"
+   },
+   {
+    "element": "names",
+    "index": 0
+   },
+   {
+    "element": "names",
+    "index": 1
+   },
+   {
+    "element": "names",
+    "index": 2
+   },
+   {
+    "element": "names",
+    "index": 3
+   },
+   {
+    "element": "names",
+    "index": 30
+   },
+   {
+    "element": "names",
+    "index": 31
+   },
+   {
+    "element": "names",
+    "index": 32
+   },
+   {
+    "element": "names",
+    "index": 33
+   },
+   {
+    "element": "names",
+    "index": 34
+   },
+   {
+    "element": "names",
+    "index": 35
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "p0"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "p14"
+     }
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixCount",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     14
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     15
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     31
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "getDeclaredPrefixAt",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     32
+    ]
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "ns",
+    "method": "popContext",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "ns",
+    "field": "fCurrentContext"
+   },
+   {
+    "get": "ns",
+    "field": "fNamespaceSize"
+   },
+   {
+    "call": "ns",
+    "method": "getURI",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     {
+      "ref": "p0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "AugmentationsImpl: getItem and clear, empty and as putItem would leave the SmallContainer",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.AugmentationsImpl",
+    "desc": "()V",
+    "as": "aug",
+    "args": []
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "aug",
+    "field": "fAugmentationsContainer",
+    "as": "sc"
+   },
+   {
+    "get": "sc",
+    "field": "fAugmentations"
+   },
+   {
+    "get": "sc",
+    "field": "fNumEntries"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "item",
+    "args": []
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": [
+     "k1",
+     "v1",
+     "k2",
+     {
+      "ref": "item"
+     },
+     "k3",
+     "v3",
+     "k4",
+     "v4"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 2
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k1"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "v1"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k2"
+    ],
+    "as": "got"
+   },
+   {
+    "same": [
+     "got",
+     "item"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k3"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "sc",
+    "method": "getItem",
+    "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+    "args": [
+     {
+      "ref": "item"
+     }
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 4
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k4"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 5
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "zz"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k4"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": [
+     "k1",
+     "v1",
+     null,
+     "v2",
+     "k3",
+     "v3"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 3
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k1"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k3"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": [
+     "k1",
+     "v1",
+     "k2",
+     "v2",
+     "k3",
+     "v3",
+     "k4",
+     "v4"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 2
+   },
+   {
+    "get": "sc",
+    "field": "fAugmentations",
+    "as": "arr"
+   },
+   {
+    "call": "aug",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "sc",
+    "field": "fNumEntries"
+   },
+   {
+    "element": "arr",
+    "index": 0
+   },
+   {
+    "element": "arr",
+    "index": 1
+   },
+   {
+    "element": "arr",
+    "index": 2
+   },
+   {
+    "element": "arr",
+    "index": 3
+   },
+   {
+    "element": "arr",
+    "index": 4
+   },
+   {
+    "element": "arr",
+    "index": 5
+   },
+   {
+    "element": "arr",
+    "index": 6
+   },
+   {
+    "element": "arr",
+    "index": 7
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k3"
+    ]
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 5
+   },
+   {
+    "call": "aug",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "sc",
+    "field": "fNumEntries"
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": -1
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k1"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "sc",
+    "field": "fNumEntries"
+   },
+   {
+    "set": "sc",
+    "field": "fAugmentations",
+    "value": null
+   },
+   {
+    "set": "sc",
+    "field": "fNumEntries",
+    "value": 1
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k1"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "set": "aug",
+    "field": "fAugmentationsContainer",
+    "value": null
+   },
+   {
+    "call": "aug",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "k1"
+    ]
+   },
+   {
+    "call": "aug",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "XMLAttributesImpl: add, grow, read and set each attribute",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLAttributesImpl",
+    "desc": "()V",
+    "as": "at",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "at",
+    "field": "fAttributes"
+   },
+   {
+    "get": "at",
+    "field": "fAugmentations"
+   },
+   {
+    "get": "at",
+    "field": "fNamespaces"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "a",
+     "a",
+     null
+    ],
+    "as": "q0"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "",
+     "b",
+     "b",
+     ""
+    ],
+    "as": "q1"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "p",
+     "c",
+     "p:c",
+     "urn:u"
+    ],
+    "as": "q2"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "q",
+     "c",
+     "q:c",
+     "urn:u"
+    ],
+    "as": "q2b"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "p",
+     "c",
+     "p2:c",
+     "urn:u2"
+    ],
+    "as": "q3"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "d",
+     null,
+     "urn:u"
+    ],
+    "as": "q4"
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q0"
+     },
+     "CDATA",
+     "v0"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q1"
+     },
+     "ID",
+     "v1"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q2"
+     },
+     "NMTOKEN",
+     "v2"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q0"
+     },
+     "IDREF",
+     "v0b"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q2b"
+     },
+     "ENTITY",
+     "v2b"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "",
+     "zz",
+     "b",
+     ""
+    ],
+    "as": "qb2"
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "qb2"
+     },
+     "CDATA",
+     "vb2"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q3"
+     },
+     "CDATA",
+     "v3"
+    ]
+   },
+   {
+    "get": "at",
+    "field": "fAttributes"
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q4"
+     },
+     "CDATA",
+     "v4"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     null,
+     "raw5",
+     null
+    ],
+    "as": "q5"
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q5"
+     },
+     "CDATA",
+     "v5"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "get": "at",
+    "field": "fAttributes",
+    "as": "attrs"
+   },
+   {
+    "get": "at",
+    "field": "fAugmentations"
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     0
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "out",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     0,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "get": "out",
+    "field": "prefix"
+   },
+   {
+    "get": "out",
+    "field": "localpart"
+   },
+   {
+    "get": "out",
+    "field": "rawname"
+   },
+   {
+    "get": "out",
+    "field": "uri"
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     1
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "out",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     1,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "get": "out",
+    "field": "prefix"
+   },
+   {
+    "get": "out",
+    "field": "localpart"
+   },
+   {
+    "get": "out",
+    "field": "rawname"
+   },
+   {
+    "get": "out",
+    "field": "uri"
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     2
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "out",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     2,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "get": "out",
+    "field": "prefix"
+   },
+   {
+    "get": "out",
+    "field": "localpart"
+   },
+   {
+    "get": "out",
+    "field": "rawname"
+   },
+   {
+    "get": "out",
+    "field": "uri"
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     3
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "out",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     3,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "get": "out",
+    "field": "prefix"
+   },
+   {
+    "get": "out",
+    "field": "localpart"
+   },
+   {
+    "get": "out",
+    "field": "rawname"
+   },
+   {
+    "get": "out",
+    "field": "uri"
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     4
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "out",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     4,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "get": "out",
+    "field": "prefix"
+   },
+   {
+    "get": "out",
+    "field": "localpart"
+   },
+   {
+    "get": "out",
+    "field": "rawname"
+   },
+   {
+    "get": "out",
+    "field": "uri"
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     7
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     8
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     5
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     8
+    ]
+   },
+   {
+    "element": "attrs",
+    "index": 4,
+    "as": "a4"
+   },
+   {
+    "get": "a4",
+    "field": "type"
+   },
+   {
+    "get": "a4",
+    "field": "value"
+   },
+   {
+    "get": "a4",
+    "field": "nonNormalizedValue"
+   },
+   {
+    "get": "a4",
+    "field": "specified"
+   },
+   {
+    "get": "a4",
+    "field": "name",
+    "as": "a4n"
+   },
+   {
+    "get": "a4n",
+    "field": "localpart"
+   },
+   {
+    "element": "attrs",
+    "index": 7,
+    "as": "a7"
+   },
+   {
+    "get": "a7",
+    "field": "type"
+   },
+   {
+    "get": "a7",
+    "field": "name",
+    "as": "a7n"
+   },
+   {
+    "get": "a7n",
+    "field": "rawname"
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "p:c"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "q:c"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "zz"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     null,
+     "a"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "",
+     "b"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "urn:u",
+     "c"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "urn:u2",
+     "c"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "urn:u",
+     "d"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "urn:u",
+     "zz"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "urn:zz",
+     "c"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     null,
+     "c"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     "urn:u",
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     null,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "w0"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setNonNormalizedValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     "raw0"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setNonNormalizedValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     0,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setNonNormalizedValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     1,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setSpecified",
+    "desc": "(IZ)V",
+    "args": [
+     2,
+     true
+    ]
+   },
+   {
+    "call": "at",
+    "method": "isSpecified",
+    "desc": "(I)Z",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setType",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     3,
+     "NOTATION"
+    ]
+   },
+   {
+    "element": "attrs",
+    "index": 3,
+    "as": "a3"
+   },
+   {
+    "get": "a3",
+    "field": "type"
+   },
+   {
+    "call": "at",
+    "method": "setName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     1,
+     {
+      "ref": "q3"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "out",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     1,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "get": "out",
+    "field": "prefix"
+   },
+   {
+    "get": "out",
+    "field": "localpart"
+   },
+   {
+    "get": "out",
+    "field": "rawname"
+   },
+   {
+    "get": "out",
+    "field": "uri"
+   },
+   {
+    "call": "at",
+    "method": "setNamespaces",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     9
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setNamespaces",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     6,
+     "x"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getNonNormalizedValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     6
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     6
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "x"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setType",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     -1,
+     "x"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setSpecified",
+    "desc": "(IZ)V",
+    "args": [
+     8,
+     true
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setNonNormalizedValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setNonNormalizedValue",
+    "desc": "(ILjava/lang/String;)V",
+    "args": [
+     8,
+     "x"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     8,
+     {
+      "ref": "q0"
+     }
+    ]
+   },
+   {
+    "call": "at",
+    "method": "setName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     0,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     8,
+     {
+      "ref": "out"
+     }
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getName",
+    "desc": "(ILorg/apache/xerces/xni/QName;)V",
+    "args": [
+     0,
+     null
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     null,
+     "CDATA",
+     "x"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "XMLAttributesImpl: remove at each place, the moved objects, a negative length",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLAttributesImpl",
+    "desc": "()V",
+    "as": "at",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "n0",
+     "n0",
+     "urn:u0"
+    ],
+    "as": "q0"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "n1",
+     "n1",
+     null
+    ],
+    "as": "q1"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "n2",
+     "n2",
+     null
+    ],
+    "as": "q2"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "n3",
+     "n3",
+     null
+    ],
+    "as": "q3"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "n4",
+     "n4",
+     null
+    ],
+    "as": "q4"
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q0"
+     },
+     "CDATA",
+     "v0"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q1"
+     },
+     "CDATA",
+     "v1"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q2"
+     },
+     "CDATA",
+     "v2"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q3"
+     },
+     "CDATA",
+     "v3"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q4"
+     },
+     "CDATA",
+     "v4"
+    ]
+   },
+   {
+    "get": "at",
+    "field": "fAttributes",
+    "as": "attrs0"
+   },
+   {
+    "element": "attrs0",
+    "index": 0,
+    "as": "a0"
+   },
+   {
+    "element": "attrs0",
+    "index": 1,
+    "as": "a1"
+   },
+   {
+    "element": "attrs0",
+    "index": 2,
+    "as": "a2"
+   },
+   {
+    "element": "attrs0",
+    "index": 3,
+    "as": "a3"
+   },
+   {
+    "element": "attrs0",
+    "index": 4,
+    "as": "a4"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     0
+    ],
+    "as": "g0"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     1
+    ],
+    "as": "g1"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     2
+    ],
+    "as": "g2"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     3
+    ],
+    "as": "g3"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     4
+    ],
+    "as": "g4"
+   },
+   {
+    "call": "at",
+    "method": "removeAttributeAt",
+    "desc": "(I)V",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getValue",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getURI",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getPrefix",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLocalName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     0
+    ],
+    "as": "h0"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     3
+    ],
+    "as": "h3"
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     4
+    ]
+   },
+   {
+    "same": [
+     "h0",
+     "g1"
+    ]
+   },
+   {
+    "same": [
+     "h3",
+     "g4"
+    ]
+   },
+   {
+    "get": "at",
+    "field": "fAttributes",
+    "as": "attrs1"
+   },
+   {
+    "same": [
+     "attrs0",
+     "attrs1"
+    ]
+   },
+   {
+    "element": "attrs1",
+    "index": 4,
+    "as": "b4"
+   },
+   {
+    "same": [
+     "b4",
+     "a0"
+    ]
+   },
+   {
+    "element": "attrs1",
+    "index": 0,
+    "as": "b0"
+   },
+   {
+    "same": [
+     "b0",
+     "a1"
+    ]
+   },
+   {
+    "get": "at",
+    "field": "fAugmentations",
+    "as": "augs1"
+   },
+   {
+    "element": "augs1",
+    "index": 4,
+    "as": "c4"
+   },
+   {
+    "same": [
+     "c4",
+     "g0"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "removeAttributeAt",
+    "desc": "(I)V",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     3
+    ]
+   },
+   {
+    "element": "attrs1",
+    "index": 3,
+    "as": "d3"
+   },
+   {
+    "same": [
+     "d3",
+     "a2"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "removeAttributeAt",
+    "desc": "(I)V",
+    "args": [
+     2
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     2
+    ]
+   },
+   {
+    "element": "attrs1",
+    "index": 2,
+    "as": "e2"
+   },
+   {
+    "same": [
+     "e2",
+     "a4"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "removeAttributeAt",
+    "desc": "(I)V",
+    "args": [
+     10
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "removeAttributeAt",
+    "desc": "(I)V",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getAugmentations",
+    "desc": "(I)Lorg/apache/xerces/xni/Augmentations;",
+    "args": [
+     0
+    ],
+    "as": "k0"
+   },
+   {
+    "get": "k0",
+    "field": "fAugmentationsContainer",
+    "as": "k0c"
+   },
+   {
+    "set": "k0c",
+    "field": "fAugmentations",
+    "value": [
+     "key",
+     "value"
+    ]
+   },
+   {
+    "set": "k0c",
+    "field": "fNumEntries",
+    "value": 1
+   },
+   {
+    "call": "k0",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "key"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q1"
+     },
+     "CDATA",
+     "again"
+    ]
+   },
+   {
+    "get": "k0c",
+    "field": "fNumEntries"
+   },
+   {
+    "call": "k0",
+    "method": "getItem",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "key"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "removeAllAttributes",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getIndex",
+    "desc": "(Ljava/lang/String;)I",
+    "args": [
+     "n2"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "removeAttributeAt",
+    "desc": "(I)V",
+    "args": [
+     0
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q1"
+     },
+     "CDATA",
+     "x"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "addAttribute",
+    "desc": "(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+    "args": [
+     {
+      "ref": "q1"
+     },
+     "CDATA",
+     "y"
+    ]
+   },
+   {
+    "call": "at",
+    "method": "getLength",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "at",
+    "method": "getQName",
+    "desc": "(I)Ljava/lang/String;",
+    "args": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ValidationState: IDs and IDREFs, checkIDRefID in Java's bucket order",
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationState",
+    "desc": "()V",
+    "as": "vs",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ref"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "idA"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "x1"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "chapter"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "fig9"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "n"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "zeta"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "B"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "item42"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "last"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ref"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "idA"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "notReferenced"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "ref"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "idA"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "x1"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "chapter"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "fig9"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "n"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "zeta"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "B"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "item42"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "last"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "notReferenced"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "absent"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u0"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u0"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u1"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u1"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u2"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u2"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u3"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u3"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u4"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u4"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u5"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u5"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u6"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u6"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u7"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u7"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": [],
+    "as": "u8"
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "u8"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "resetIDTables",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "isIdDeclared",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "idA"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "addIdRef",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "late"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "addId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "late"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "checkIDRefID",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "ValidationState: isEntityUnparsed and getSymbol, with no EntityState, the double and a SymbolTable",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationState",
+    "desc": "()V",
+    "as": "vs",
+    "args": []
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "getSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abc"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "getSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "double": "entityState",
+    "as": "es"
+   },
+   {
+    "call": "vs",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     {
+      "ref": "es"
+     }
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "chart"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "other"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "as": "st",
+    "args": []
+   },
+   {
+    "set": "vs",
+    "field": "fSymbolTable",
+    "value": {
+     "ref": "st"
+    }
+   },
+   {
+    "get": "st",
+    "field": "fBuckets",
+    "as": "stb"
+   },
+   {
+    "element": "stb",
+    "index": 67
+   },
+   {
+    "call": "vs",
+    "method": "getSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "abc"
+    ]
+   },
+   {
+    "element": "stb",
+    "index": 67,
+    "as": "ste"
+   },
+   {
+    "get": "ste",
+    "field": "symbol"
+   },
+   {
+    "call": "vs",
+    "method": "getSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "getSymbol",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "chart"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "nope"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "vs",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ValidationManager: setEntityState over its ValidationStates, last to first",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "as": "vm",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationState",
+    "desc": "()V",
+    "as": "v1",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationState",
+    "desc": "()V",
+    "as": "v2",
+    "args": []
+   },
+   {
+    "double": "entityState",
+    "as": "es"
+   },
+   {
+    "call": "vm",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     {
+      "ref": "es"
+     }
+    ]
+   },
+   {
+    "call": "v1",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "addValidationState",
+    "desc": "(Lorg/apache/xerces/impl/validation/ValidationState;)V",
+    "args": [
+     {
+      "ref": "v1"
+     }
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "addValidationState",
+    "desc": "(Lorg/apache/xerces/impl/validation/ValidationState;)V",
+    "args": [
+     {
+      "ref": "v2"
+     }
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     {
+      "ref": "es"
+     }
+    ]
+   },
+   {
+    "call": "v1",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "v2",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "chart"
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "addValidationState",
+    "desc": "(Lorg/apache/xerces/impl/validation/ValidationState;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "v1",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "v2",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "reset",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "vm",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "v1",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "addValidationState",
+    "desc": "(Lorg/apache/xerces/impl/validation/ValidationState;)V",
+    "args": [
+     {
+      "ref": "v2"
+     }
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "addValidationState",
+    "desc": "(Lorg/apache/xerces/impl/validation/ValidationState;)V",
+    "args": [
+     {
+      "ref": "v2"
+     }
+    ]
+   },
+   {
+    "call": "vm",
+    "method": "setEntityState",
+    "desc": "(Lorg/apache/xerces/impl/validation/EntityState;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "v2",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   },
+   {
+    "call": "v1",
+    "method": "isEntityUnparsed",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "logo"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ParserConfigurationSettings: no parent, recognized and unrecognized names",
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.ParserConfigurationSettings",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null
+    ],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "fParentSettings"
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "f"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "f",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "q"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "q",
+     "v"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedFeatures",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "f",
+      "g",
+      "f"
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedFeatures",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedFeatures",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     []
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "f"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "g"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "h"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "f",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "f"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "f",
+     false
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "f"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "g",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "g"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "h",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "h"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "F"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedFeatures",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      null
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedProperties",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "q",
+      "r",
+      "q"
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedProperties",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "q"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "q",
+     "value"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "q"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "q",
+     "second"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "q"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "()V",
+    "as": "obj",
+    "args": []
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "r",
+     {
+      "ref": "obj"
+     }
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "r"
+    ],
+    "as": "back"
+   },
+   {
+    "same": [
+     "back",
+     "obj"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "q",
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "q"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "s"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "s",
+     "x"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     "x"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedProperties",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      null
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     "x"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedFeatures",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "f",
+      null
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "unknown"
+    ],
+    "thrownAs": "xf"
+   },
+   {
+    "call": "xf",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "unknownp"
+    ],
+    "thrownAs": "xp"
+   },
+   {
+    "call": "xp",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "f"
+    ],
+    "thrownAs": "none"
+   },
+   {
+    "call": "none",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "ParserConfigurationSettings: a parent asked for unrecognized names",
+  "err": true,
+  "steps": [
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "pf": true,
+     "pn": false,
+     "px": "xce"
+    },
+    "properties": {
+     "pp": null,
+     "py": "xce"
+    },
+    "as": "mgr"
+   },
+   {
+    "new": "org.apache.xerces.util.ParserConfigurationSettings",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "mgr"
+     }
+    ],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "fParentSettings",
+    "as": "par"
+   },
+   {
+    "same": [
+     "par",
+     "mgr"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "pf"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "pn"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "px"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "other"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "pf",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "pf"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "pn",
+     false
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "pn"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "px",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "px"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "other",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "pp"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "py"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "other"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "pp",
+     "v"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "pp"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "py",
+     "v"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "other",
+     "v"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedFeatures",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "own"
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "own"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "own",
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "own"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "addRecognizedProperties",
+    "desc": "([Ljava/lang/String;)V",
+    "args": [
+     [
+      "ownp"
+     ]
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "ownp"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ }
+]

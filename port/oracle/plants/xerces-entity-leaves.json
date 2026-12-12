@@ -79,22 +79,10 @@
    "to": "    this.fVSs!.removeAllElements();"
   },
   {
-   "name": "reset leaves the states",
-   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
-   "from": "    this.fVSs!.removeAllElements();\n",
-   "to": ""
-  },
-  {
    "name": "getLocale gives null",
    "file": "src/org/apache/xerces/impl/XMLErrorReporter.ts",
    "from": "  getLocale(): JavaLocale | null {\n    return this.fLocale$$XMLErrorReporter;",
    "to": "  getLocale(): JavaLocale | null {\n    return null;"
-  },
-  {
-   "name": "the manager double's xce feature is an XNIException",
-   "file": "test/lib/doubles.ts",
-   "from": "    const own = name === null ? undefined : this.features.get(name);\n    if (own === \"xce\") throw XMLConfigurationException.new$HS(0, name);",
-   "to": "    const own = name === null ? undefined : this.features.get(name);\n    if (own === \"xce\") throw XNIException.new$S(name);"
   },
   {
    "name": "the manager double's xce property is an XNIException",
@@ -184,11 +172,11 @@
  "equivalent": [
   {
    "name": "reset leaves the states",
-   "reason": "Nothing can add to fVSs yet: addValidationState comes with ValidationState in part (d), so the Vector is empty at every reset and removing nothing changes nothing a step can see. The scenarios of part (d) add states before a reset."
+   "reason": "No scenario of this test adds to fVSs (addValidationState came with ValidationState in #118), so the Vector is empty at every reset here and removing nothing changes nothing a step can see. oracle/plants/xerces-utilities.json plants it: its ValidationManager scenario adds a null state and resets before calling setEntityState. Until #118 a plant of the same name was listed too, which the runner plants (it does not skip equivalents) and this test misses; #118 found it MISSED and took it out, with the xce feature plant below."
   },
   {
    "name": "the manager double's xce feature is an XNIException",
-   "reason": "The one translated reader of a feature that can be told to throw, XMLErrorReporter.reset, catches XNIException, so it takes XMLConfigurationException and a plain XNIException alike. XMLEntityManager.reset (#114) catches only XMLConfigurationException around getFeature, and its scenarios tell the two apart."
+   "reason": "The one translated reader of a feature that can be told to throw, XMLErrorReporter.reset, catches XNIException, so it takes XMLConfigurationException and a plain XNIException alike. XMLEntityManager.reset (#114) catches only XMLConfigurationException around getFeature, and its scenarios tell the two apart. oracle/plants/xerces-utilities.json plants it, where ParserConfigurationSettings records the exception its parent throws by class (#118)."
   }
  ]
 }

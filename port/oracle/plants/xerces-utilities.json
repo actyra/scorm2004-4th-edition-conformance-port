@@ -1,0 +1,494 @@
+{
+ "plants": [
+  {
+   "name": "XMLSymbols: fIDREFSSymbol interned as IDREF",
+   "file": "src/org/apache/xerces/util/XMLSymbols.ts",
+   "from": "    XMLSymbols.fIDREFSSymbol = \"IDREFS\";",
+   "to": "    XMLSymbols.fIDREFSSymbol = \"IDREF\";"
+  },
+  {
+   "name": "NamespaceContext: XMLNS_URI without its last slash",
+   "file": "src/org/apache/xerces/xni/NamespaceContext.ts",
+   "from": "    NamespaceContext.XMLNS_URI = \"http://www.w3.org/2000/xmlns/\";",
+   "to": "    NamespaceContext.XMLNS_URI = \"http://www.w3.org/2000/xmlns\";"
+  },
+  {
+   "name": "NamespaceSupport: reset leaves the context at 0",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    ++this.fCurrentContext$$NamespaceSupport;\n  }",
+   "to": "  }"
+  },
+  {
+   "name": "NamespaceSupport: reset declares xml with the xmlns URI",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    aset(this.fNamespace, this.fNamespaceSize++, NamespaceContext.XML_URI);",
+   "to": "    aset(this.fNamespace, this.fNamespaceSize++, NamespaceContext.XMLNS_URI);"
+  },
+  {
+   "name": "NamespaceSupport: fContext grows by one, not twice",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "new Array<number>(this.fContext!.length * 2)",
+   "to": "new Array<number>(this.fContext!.length + 1)"
+  },
+  {
+   "name": "NamespaceSupport: the fContext copy drops its last element",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "for (let i = 0; i < this.fContext!.length; i++)",
+   "to": "for (let i = 0; i < this.fContext!.length - 1; i++)"
+  },
+  {
+   "name": "NamespaceSupport: pushContext grows one context late",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    if (this.fCurrentContext$$NamespaceSupport + 1 === this.fContext!.length) {",
+   "to": "    if (this.fCurrentContext$$NamespaceSupport === this.fContext!.length) {"
+  },
+  {
+   "name": "NamespaceSupport: popContext reads the context it moves to",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "at(this.fContext, this.fCurrentContext$$NamespaceSupport--)",
+   "to": "at(this.fContext, --this.fCurrentContext$$NamespaceSupport)"
+  },
+  {
+   "name": "NamespaceSupport: declarePrefix lets xmlns through",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    if (string === XMLSymbols.PREFIX_XML || string === XMLSymbols.PREFIX_XMLNS) {",
+   "to": "    if (string === XMLSymbols.PREFIX_XML) {"
+  },
+  {
+   "name": "NamespaceSupport: declarePrefix replaces in outer contexts too",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    while (n > at(this.fContext, this.fCurrentContext$$NamespaceSupport)) {",
+   "to": "    while (n > 0) {"
+  },
+  {
+   "name": "NamespaceSupport: declarePrefix replaces the prefix, not the URI",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "        aset(this.fNamespace, n - 1, string2);",
+   "to": "        aset(this.fNamespace, n - 2, string2);"
+  },
+  {
+   "name": "NamespaceSupport: fNamespace grows by one pair, not twice",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "new Array<string | null>(this.fNamespaceSize * 2)",
+   "to": "new Array<string | null>(this.fNamespaceSize + 2)"
+  },
+  {
+   "name": "NamespaceSupport: getURI returns the prefix",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "      if (at(this.fNamespace, n - 2) === string) {\n        return at(this.fNamespace, n - 1);\n      }\n      n -= 2;\n    }\n    return null;\n  }\n\n  // @port java:org.apache.xerces.util.NamespaceSupport#getDeclaredPrefixCount()I",
+   "to": "      if (at(this.fNamespace, n - 2) === string) {\n        return at(this.fNamespace, n - 2);\n      }\n      n -= 2;\n    }\n    return null;\n  }\n\n  // @port java:org.apache.xerces.util.NamespaceSupport#getDeclaredPrefixCount()I"
+  },
+  {
+   "name": "NamespaceSupport: getURI from the outermost declaration in",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "  getURI(string: string | null): string | null {\n    let n = this.fNamespaceSize;\n    while (n > 0) {\n      if (at(this.fNamespace, n - 2) === string) {\n        return at(this.fNamespace, n - 1);\n      }\n      n -= 2;\n    }\n    return null;\n  }\n\n  // @port java:org.apache.xerces.util.NamespaceSupport#getDeclaredPrefixCount()I",
+   "to": "  getURI(string: string | null): string | null {\n    for (let n = 2; n <= this.fNamespaceSize; n += 2) {\n      if (at(this.fNamespace, n - 2) === string) {\n        return at(this.fNamespace, n - 1);\n      }\n    }\n    return null;\n  }\n\n  // @port java:org.apache.xerces.util.NamespaceSupport#getDeclaredPrefixCount()I"
+  },
+  {
+   "name": "NamespaceSupport: getDeclaredPrefixAt gives the URIs",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    return at(this.fNamespace, at(this.fContext, this.fCurrentContext$$NamespaceSupport) + n * 2);",
+   "to": "    return at(this.fNamespace, at(this.fContext, this.fCurrentContext$$NamespaceSupport) + n * 2 + 1);"
+  },
+  {
+   "name": "NamespaceSupport: getParentContext of the first context is a Context",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    if (this.fCurrentContext$$NamespaceSupport === 1) {",
+   "to": "    if (this.fCurrentContext$$NamespaceSupport === 0) {"
+  },
+  {
+   "name": "NamespaceSupport: the parent Context stands for the current context",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "NamespaceSupport$Context.new$OI(this, this.fCurrentContext$$NamespaceSupport - 1)",
+   "to": "NamespaceSupport$Context.new$OI(this, this.fCurrentContext$$NamespaceSupport)"
+  },
+  {
+   "name": "Context: the constructor does not set its context",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    this.this$0 = this$0;\n    this.setCurrentContext(n);",
+   "to": "    this.this$0 = this$0;"
+  },
+  {
+   "name": "Context: getURI scans only the contexts it stands for",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    const outer = this.this$0!;\n    let n = outer.fNamespaceSize;\n    while (n > 0) {",
+   "to": "    const outer = this.this$0!;\n    let n = outer.fNamespaceSize;\n    while (n > at(outer.fContext, this.fCurrentContext$$NamespaceSupport$Context)) {"
+  },
+  {
+   "name": "Context: getDeclaredPrefixCount from the outer object's context",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    return ((outer.fNamespaceSize - at(outer.fContext, this.fCurrentContext$$NamespaceSupport$Context)) / 2) | 0;",
+   "to": "    return ((outer.fNamespaceSize - at(outer.fContext, outer.fNamespaceSize > 0 ? 1 : 0)) / 2) | 0;"
+  },
+  {
+   "name": "Context: getParentContext returns a new Context",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    this.setCurrentContext(this.fCurrentContext$$NamespaceSupport$Context - 1);\n    return this;",
+   "to": "    return NamespaceSupport$Context.new$OI(this.this$0, this.fCurrentContext$$NamespaceSupport$Context - 1);"
+  },
+  {
+   "name": "Context: getParentContext of the first context is itself",
+   "file": "src/org/apache/xerces/util/NamespaceSupport.ts",
+   "from": "    if (this.fCurrentContext$$NamespaceSupport$Context === 1) {",
+   "to": "    if (this.fCurrentContext$$NamespaceSupport$Context === 0) {"
+  },
+  {
+   "name": "SmallContainer: an array of 10",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "new Array<unknown>(20)",
+   "to": "new Array<unknown>(10)"
+  },
+  {
+   "name": "SmallContainer.getItem: one slot at a time, values taken for keys",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "    for (let n = 0; n < this.fNumEntries * 2; n += 2) {\n      if (javaEquals(",
+   "to": "    for (let n = 0; n < this.fNumEntries * 2; n += 1) {\n      if (javaEquals("
+  },
+  {
+   "name": "SmallContainer.getItem: a null key slot skipped, not a NullPointerException",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "javaEquals(deref(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n)), object)",
+   "to": "javaEquals(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n), object)"
+  },
+  {
+   "name": "SmallContainer.getItem: the key returned, not the value",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "        return at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n + 1);",
+   "to": "        return at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n);"
+  },
+  {
+   "name": "SmallContainer.clear: only fNumEntries slots",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "  clear(): void {\n    for (let n = 0; n < this.fNumEntries * 2; n += 2) {",
+   "to": "  clear(): void {\n    for (let n = 0; n < this.fNumEntries; n += 2) {"
+  },
+  {
+   "name": "SmallContainer.clear: the count kept",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "    }\n    this.fNumEntries = 0;\n  }",
+   "to": "    }\n  }"
+  },
+  {
+   "name": "AugmentationsImpl.clear: the container not cleared",
+   "file": "src/org/apache/xerces/util/AugmentationsImpl.ts",
+   "from": "    deref(this.fAugmentationsContainer).clear();",
+   "to": "    deref(this.fAugmentationsContainer);"
+  },
+  {
+   "name": "XMLAttributesImpl: namespaces off at first",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    this.fNamespaces = true;",
+   "to": "    this.fNamespaces = false;"
+  },
+  {
+   "name": "addAttribute: a uri of \"\" looked up by uri and local part",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "q.uri !== null && q.uri !== \"\" ?",
+   "to": "q.uri !== null ?"
+  },
+  {
+   "name": "addAttribute: the arrays grow by 2",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "        const attributeArray = new Array<XMLAttributesImpl$Attribute>(this.fAttributes$$XMLAttributesImpl!.length + 4);\n        const augmentationsArray = new Array<Augmentations>(this.fAttributes$$XMLAttributesImpl!.length + 4);",
+   "to": "        const attributeArray = new Array<XMLAttributesImpl$Attribute>(this.fAttributes$$XMLAttributesImpl!.length + 2);\n        const augmentationsArray = new Array<Augmentations>(this.fAttributes$$XMLAttributesImpl!.length + 2);"
+  },
+  {
+   "name": "addAttribute: growth makes every Attribute anew",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "        for (let i = this.fAttributes$$XMLAttributesImpl!.length; i < attributeArray.length; i++) {",
+   "to": "        for (let i = 0; i < attributeArray.length; i++) {"
+  },
+  {
+   "name": "addAttribute: the augmentations not cleared",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    at(this.fAugmentations$$XMLAttributesImpl, n).clear();\n",
+   "to": "    at(this.fAugmentations$$XMLAttributesImpl, n);\n"
+  },
+  {
+   "name": "addAttribute: specified set true",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    attribute.specified = false;\n    return n;",
+   "to": "    attribute.specified = true;\n    return n;"
+  },
+  {
+   "name": "addAttribute: the non-normalized value is the type",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    attribute.nonNormalizedValue = string2;\n    attribute.specified = false;",
+   "to": "    attribute.nonNormalizedValue = string;\n    attribute.specified = false;"
+  },
+  {
+   "name": "removeAttributeAt: the removed objects not moved to the end",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      aset(this.fAttributes$$XMLAttributesImpl, this.fLength - 1, attribute);\n      aset(this.fAugmentations$$XMLAttributesImpl, this.fLength - 1, augmentations);\n",
+   "to": ""
+  },
+  {
+   "name": "removeAttributeAt: the Augmentations not moved down",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      for (let i = 0; i < this.fLength - n - 1; i++) this.fAugmentations$$XMLAttributesImpl![n + i] = this.fAugmentations$$XMLAttributesImpl![n + 1 + i]; // System.arraycopy (header)\n",
+   "to": ""
+  },
+  {
+   "name": "removeAttributeAt: the length drops only when something moved",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      aset(this.fAugmentations$$XMLAttributesImpl, this.fLength - 1, augmentations);\n    }\n    --this.fLength;",
+   "to": "      aset(this.fAugmentations$$XMLAttributesImpl, this.fLength - 1, augmentations);\n      --this.fLength;\n    }"
+  },
+  {
+   "name": "setValue: the non-normalized value kept",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    attribute.value = string;\n    attribute.nonNormalizedValue = string;",
+   "to": "    attribute.value = string;"
+  },
+  {
+   "name": "setNonNormalizedValue: null stored, not the value",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    if (string === null) {\n      string = at(this.fAttributes$$XMLAttributesImpl, n).value;\n    }\n",
+   "to": ""
+  },
+  {
+   "name": "getValue: the slot at fLength read",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getValue$I(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getValue$I(n: number): string | null {\n    if (n < 0 || n > this.fLength) {"
+  },
+  {
+   "name": "getQName: the slot at fLength read",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getQName(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getQName(n: number): string | null {\n    if (n < 0 || n > this.fLength) {"
+  },
+  {
+   "name": "getQName: a null rawname given as null, not \"\"",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).rawname;\n    return string !== null ? string : \"\";",
+   "to": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).rawname;\n    return string;"
+  },
+  {
+   "name": "getPrefix: a null prefix given as null, not \"\"",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).prefix;\n    return string !== null ? string : \"\";",
+   "to": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).prefix;\n    return string;"
+  },
+  {
+   "name": "getURI: the slot at fLength read",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getURI(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getURI(n: number): string | null {\n    if (n < 0 || n > this.fLength) {"
+  },
+  {
+   "name": "getLocalName: namespaces ignored",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    if (!this.fNamespaces) {\n      return \"\";\n    }\n",
+   "to": ""
+  },
+  {
+   "name": "getAugmentations: the slot at fLength read",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getAugmentations$I(n: number): Augmentations | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getAugmentations$I(n: number): Augmentations | null {\n    if (n < 0 || n > this.fLength) {"
+  },
+  {
+   "name": "getIndex(String): a null rawname matches null",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      if (rawname !== null && rawname === string) {",
+   "to": "      if (rawname === string) {"
+  },
+  {
+   "name": "getIndex(String, String): a null local part matches null",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      if (name.localpart !== null && name.localpart === string2 &&",
+   "to": "      if (name.localpart === string2 &&"
+  },
+  {
+   "name": "getIndex(String, String): the URI not compared",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": " && (string === name.uri || (string !== null && name.uri !== null && name.uri === string))) {",
+   "to": ") {"
+  },
+  {
+   "name": "Attribute: no QName",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    this.name = QName.new$();",
+   "to": ""
+  },
+  {
+   "name": "checkIDRefID: a declared name returned",
+   "file": "src/org/apache/xerces/impl/validation/ValidationState.ts",
+   "from": "      if (!this.fIdTable!.containsKey(string)) {",
+   "to": "      if (this.fIdTable!.containsKey(string)) {"
+  },
+  {
+   "name": "resetIDTables: the IDREF table kept",
+   "file": "src/org/apache/xerces/impl/validation/ValidationState.ts",
+   "from": "    this.fIdTable!.clear();\n    this.fIdRefTable!.clear();\n  }\n\n  // @port java:org.apache.xerces.impl.validation.ValidationState#isEntityUnparsed",
+   "to": "    this.fIdTable!.clear();\n  }\n\n  // @port java:org.apache.xerces.impl.validation.ValidationState#isEntityUnparsed"
+  },
+  {
+   "name": "addId: into the IDREF table",
+   "file": "src/org/apache/xerces/impl/validation/ValidationState.ts",
+   "from": "    this.fIdTable!.put(string!, ValidationState.fNullValue!);",
+   "to": "    this.fIdRefTable!.put(string!, ValidationState.fNullValue!);"
+  },
+  {
+   "name": "isEntityUnparsed: the name passed without getSymbol",
+   "file": "src/org/apache/xerces/impl/validation/ValidationState.ts",
+   "from": "this.fEntityState.isEntityUnparsed(this.getSymbol(string))",
+   "to": "this.fEntityState.isEntityUnparsed(string)"
+  },
+  {
+   "name": "getSymbol: null passed through",
+   "file": "src/org/apache/xerces/impl/validation/ValidationState.ts",
+   "from": " : deref(string); // .intern() dropped (header)",
+   "to": " : string; // .intern() dropped (header)"
+  },
+  {
+   "name": "getSymbol: the SymbolTable not used",
+   "file": "src/org/apache/xerces/impl/validation/ValidationState.ts",
+   "from": "    return this.fSymbolTable !== null ? this.fSymbolTable.addSymbol$S(string) : deref(string);",
+   "to": "    return deref(string);"
+  },
+  {
+   "name": "Hashtable keys() from the first bucket up (insertion-like order)",
+   "file": "src/java/Hashtable.ts",
+   "from": "    let index = table.length;\n    let entry: Entry<K, V> | null = null;\n    return {\n      hasMoreElements(): boolean {\n        while (entry === null && index > 0) entry = table[--index];",
+   "to": "    let index = -1;\n    let entry: Entry<K, V> | null = null;\n    return {\n      hasMoreElements(): boolean {\n        while (entry === null && index < table.length - 1) entry = table[++index];"
+  },
+  {
+   "name": "Hashtable rehash to 2n, not 2n + 1",
+   "file": "src/java/Hashtable.ts",
+   "from": "    const newCapacity = (oldMap.length << 1) + 1;",
+   "to": "    const newCapacity = oldMap.length << 1;"
+  },
+  {
+   "name": "ValidationManager.addValidationState: nothing added",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fVSs!.addElement(validationState);",
+   "to": ""
+  },
+  {
+   "name": "ValidationManager.setEntityState: first to last",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    for (let n = this.fVSs!.size() - 1; n >= 0; n--) {",
+   "to": "    for (let n = 0; n < this.fVSs!.size(); n++) {"
+  },
+  {
+   "name": "ValidationManager.setEntityState: a null state skipped",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "      deref(this.fVSs!.elementAt(n)).setEntityState(entityState);",
+   "to": "      this.fVSs!.elementAt(n)?.setEntityState(entityState);"
+  },
+  {
+   "name": "ParserConfigurationSettings: no parent kept",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "    this.fParentSettings = xMLComponentManager;",
+   "to": ""
+  },
+  {
+   "name": "setFeature: put before the check",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "    this.checkFeature(string);\n    this.fFeatures!.put(string!, bl ? true : false); // Boolean.TRUE : Boolean.FALSE (header)",
+   "to": "    this.fFeatures!.put(string!, bl ? true : false); // Boolean.TRUE : Boolean.FALSE (header)\n    this.checkFeature(string);"
+  },
+  {
+   "name": "getFeature: an unset feature true",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "      this.checkFeature(string);\n      return false;",
+   "to": "      this.checkFeature(string);\n      return true;"
+  },
+  {
+   "name": "getFeature: a set feature checked again",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "    const bl = this.fFeatures!.get(string!);\n    if (bl === null) {\n      this.checkFeature(string);\n      return false;\n    }\n    return bl;",
+   "to": "    const bl = this.fFeatures!.get(string!);\n    this.checkFeature(string);\n    if (bl === null) {\n      return false;\n    }\n    return bl;"
+  },
+  {
+   "name": "getProperty: a set property checked again",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "    if (object === null) {\n      this.checkProperty(string);\n    }",
+   "to": "    this.checkProperty(string);"
+  },
+  {
+   "name": "addRecognizedProperties: into the features list",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "      if (!this.fRecognizedProperties!.contains(string)) {\n        this.fRecognizedProperties!.addElement(string);",
+   "to": "      if (!this.fRecognizedProperties!.contains(string)) {\n        this.fRecognizedFeatures!.addElement(string);"
+  },
+  {
+   "name": "checkFeature: the parent never asked",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "      if (this.fParentSettings !== null) {\n        this.fParentSettings.getFeature(string);\n      } else {",
+   "to": "      if (this.fParentSettings === null) {"
+  },
+  {
+   "name": "checkProperty: the parent asked, its exception swallowed",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "        this.fParentSettings.getProperty(string);",
+   "to": "        try { this.fParentSettings.getProperty(string); } catch { /* swallowed */ }"
+  },
+  {
+   "name": "checkFeature: the exception of type 1",
+   "file": "src/org/apache/xerces/util/ParserConfigurationSettings.ts",
+   "from": "        throw XMLConfigurationException.new$HS(0, string);\n      }\n    }\n  }\n\n  // @port java:org.apache.xerces.util.ParserConfigurationSettings#checkProperty",
+   "to": "        throw XMLConfigurationException.new$HS(1, string);\n      }\n    }\n  }\n\n  // @port java:org.apache.xerces.util.ParserConfigurationSettings#checkProperty"
+  },
+  {
+   "name": "reset leaves the states",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "    this.fVSs!.removeAllElements();\n",
+   "to": ""
+  },
+  {
+   "name": "the manager double's xce feature is an XNIException",
+   "file": "test/lib/doubles.ts",
+   "from": "    const own = name === null ? undefined : this.features.get(name);\n    if (own === \"xce\") throw XMLConfigurationException.new$HS(0, name);",
+   "to": "    const own = name === null ? undefined : this.features.get(name);\n    if (own === \"xce\") throw XNIException.new$S(name);"
+  },
+  {
+   "name": "the replay keeps no thrown exception",
+   "file": "test/lib/call-replay.ts",
+   "from": "        if (s.thrownAs !== undefined && j !== null) refs[s.thrownAs] = j;\n",
+   "to": ""
+  },
+  {
+   "name": "the replay leaves a thrownAs ref set when the step returns",
+   "file": "test/lib/call-replay.ts",
+   "from": "        if (s.thrownAs !== undefined) unset.add(s.thrownAs);\n",
+   "to": ""
+  },
+  {
+   "name": "the entityState double: every name unparsed",
+   "file": "test/lib/doubles.ts",
+   "from": "    return name === \"logo\" || name === \"chart\";",
+   "to": "    return name !== null;"
+  },
+  {
+   "name": "the entityState double: nothing printed",
+   "file": "test/lib/doubles.ts",
+   "from": "    System.err.println(`isEntityUnparsed ${name}`);\n",
+   "to": ""
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "getDeclaredPrefixCount without the | 0",
+   "reason": "fNamespaceSize and every fContext entry are even (reset and declarePrefix add pairs, pushContext records the size), so the difference is even and the division exact; the | 0 is kept for Java's int division in plain sight."
+  },
+  {
+   "name": "removeAttributeAt with <= for <",
+   "reason": "At n = fLength - 1 the loops move no element and the removed objects are stored back at n, where they were: the arrays are unchanged, as when the branch is skipped."
+  },
+  {
+   "name": "removeAttributeAt moving fLength - n elements",
+   "reason": "The extra element written is at fLength - 1, which the next statement overwrites with the removed Attribute (and Augmentations); fLength never exceeds the arrays' length, so the read past it is of a slot the arrays hold, or undefined at their end, overwritten the same way."
+  },
+  {
+   "name": "getIndex(String, String) with only the === arm",
+   "reason": "In JavaScript === on strings compares content, so the equals arm after it (Java's uri.equals(arg) behind the null checks) answers nothing the first arm has not: the two arms are one test (ledger/xerces-identity.json)."
+  },
+  {
+   "name": "addRecognizedFeatures without the contains check",
+   "reason": "A duplicate in a list of recognized names changes no answer: the lists are read only through contains, which finds the first, and nothing in the slice reads their size or order."
+  }
+ ]
+}

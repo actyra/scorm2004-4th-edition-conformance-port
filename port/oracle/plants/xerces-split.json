@@ -31,12 +31,6 @@
    "to": "        } else virtual.set(`${owner}#${s}`, [owner, s]);\n        break;\n      }\n"
   },
   {
-   "name": "the listing of ValidationManager dropped",
-   "file": "test/xerces-split.test.ts",
-   "from": "  \"org.apache.xerces.impl.validation.ValidationManager\": \"test/xerces-entity-leaves.test.ts holds its tags until the utilities of part (d)\",\n",
-   "to": ""
-  },
-  {
    "name": "XMLChar: a tag on a member step 2 does not need, with its body (from the XMLChar plants)",
    "file": "src/org/apache/xerces/util/XMLChar.ts",
    "from": "  // @port java:org.apache.xerces.util.XMLChar#isName(I)Z\n",
@@ -53,18 +47,20 @@
    "file": "src/org/apache/xerces/xni/QName.ts",
    "from": "  // @port java:org.apache.xerces.xni.QName#clear()V\n",
    "to": "  // @port java:org.apache.xerces.xni.QName#hashCode()I\n  hashCode(): number {\n    return 0;\n  }\n\n  // @port java:org.apache.xerces.xni.QName#clear()V\n"
-  },
-  {
-   "name": "ValidationManager tagged as step 2 needs while still listed",
-   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
-   "from": "  // @port java:org.apache.xerces.impl.validation.ValidationManager#isGrammarFound()Z\n",
-   "to": "  // @port java:org.apache.xerces.impl.validation.ValidationManager#addValidationState(Lorg/apache/xerces/impl/validation/ValidationState;)V\n  // @port java:org.apache.xerces.impl.validation.ValidationManager#setEntityState(Lorg/apache/xerces/impl/validation/EntityState;)V\n"
   }
  ],
  "equivalent": [
   {
    "name": "the fixpoint without static initializers",
    "reason": "Today it changes the needs of no split class. Dropping the rule takes four initializers out of saxRequired(): DFAContentModel's and DefaultValidationErrorHandler's (no member of either is translated yet) and EncodingMap's and URI's (whole classes, which the ledger's R4 holds to every slice member, not this test). Measured by running saxRequired() with and without the rule. The first class of part (d) that brings DFAContentModel or DefaultValidationErrorHandler sees it red."
+  },
+  {
+   "name": "the listing of ValidationManager dropped",
+   "reason": "No class is listed since #118, which made ValidationManager whole (test/xerces-entity-leaves.test.ts holds every slice member tagged, and the ledger's R4 holds it as a whole class), so there is no listing to drop. The LISTED mechanism stays, empty, for the next class translated in part; its own checks (a listed class that matches, or that is not split) are seen red again when a class is next listed."
+  },
+  {
+   "name": "ValidationManager tagged as step 2 needs while still listed",
+   "reason": "As the listing plant: with no class listed, the listed-class branch of the per-class test has nothing to run on. ValidationManager tagged whole is the state #118 commits, held by test/xerces-entity-leaves.test.ts."
   }
  ]
 }

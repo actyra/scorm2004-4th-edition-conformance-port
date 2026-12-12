@@ -533,9 +533,12 @@ schema validation, comes last.
        2. #117: `test/xerces-split.test.ts`, which holds every split Xerces class to `saxRequired()`, and what
           that adds to classes already split: XMLChar's surrogate, markup, public id and name tests, QName's
           two constructors, and XMLString's clear and equals(String); the replay records a char return;
-       3. the utilities (68): XMLAttributesImpl, NamespaceSupport and its Context, AugmentationsImpl and
+       3. #118: the utilities (68): XMLAttributesImpl, NamespaceSupport and its Context, AugmentationsImpl and
           its containers, XMLSymbols, ValidationState, ValidationManager's two others (which makes it whole),
-          ParserConfigurationSettings, and the XNI interfaces they implement;
+          ParserConfigurationSettings, and the XNI interfaces they implement (XMLAttributes, Augmentations,
+          NamespaceContext, ValidationContext, EntityState), with the entityState double on both sides. The
+          identity scan now covers every translated Xerces method, which added two sites, and XMLAttributesImpl's
+          getIndex, getValue and setValue take their family's names, outside the JDK-overload conflicts;
        4. the DTD datatypes and content models (73): DTDDVFactory and its implementation, the seven DTD
           datatype validators and their exceptions, the CM nodes, CMStateSet, DFAContentModel,
           MixedContentModel and SimpleContentModel;

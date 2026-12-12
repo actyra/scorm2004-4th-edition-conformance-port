@@ -76,7 +76,14 @@ export class Messages {
   `test/xerces-split.test.ts` checks that its tags are exactly the members `saxRequired()`
   (`scripts/sax-frontier.ts`, below) gives for it, the methods and the fields they use, so a split class is
   never half of what step 2 needs of it. A class it cannot hold yet is listed there with its reason, and the
-  test fails once the listed class matches.
+  test fails once the listed class matches. ValidationManager was listed from #117 to #118, which made it
+  whole; none is listed now.
+- A branch of a needed method that depends on state only an untranslated member sets is reached with a
+  `set` step recorded on Java 8, not exempted (#118): the branch runs in the original, so the coverage
+  exemption, which is for code dead in the original, does not apply. ValidationState.getSymbol's SymbolTable
+  arm (fSymbolTable is set only by setSymbolTable, which step 2 does not need) and SmallContainer's loops
+  (filled only by putItem) are the first; each scenario sets the fields as the untranslated member would
+  leave them and says so.
 - A Xerces member outside that record is translated early when a translated member or the harness cannot
   be checked without it, and then only members the slice reaches. The first case (#102):
   XMLParseException.toString(), because the call harness records a thrown exception by its toString() and
@@ -142,7 +149,12 @@ export class Messages {
   each is decided with the shim its family implements, in the pull request that translates it.
   `test/names.test.ts` pins those left and refuses a tag on a Xerces member with one of those names until then.
   Decided: `read` (#109), as the shims name it: `read()` the bare name, `read$B`, `read$BII`, `read$C`, `read$CII`
-  and `read$CharBuffer` (`scripts/ts-names.ts` `JDK_OVERLOADS`); 12 remain.
+  and `read$CharBuffer` (`scripts/ts-names.ts` `JDK_OVERLOADS`); 12 remain. A member with one of those names
+  in a family that has no conflict takes the table's name, and the test lists it with that name:
+  XMLConfigurationException.getType() (#113), and XMLAttributesImpl's getIndex$S, getIndex$SS, getValue$I and
+  setValue (#118), whose family (the XNI XMLAttributes, XMLAttributesImpl and DOMNormalizer$XMLAttributesProxy)
+  has no JDK supertype; the SAX Attributes overloads belong to AbstractSAXParser$AttributesProxy, which holds an
+  XMLAttributes by composition.
 - **Private instance methods** whose name would collide with another class's instance method in the
   family are `name$$<SimpleClass>`: Java does not dispatch private methods, a prototype chain would.
 - **Instance fields** declared by more than one class of a family, or named like a method, are
@@ -248,6 +260,11 @@ export class Messages {
   What is checked is that their members match the class file (`javap -p`): the names test and the
   ledger's R4 rule, which requires every member to be tagged. An interface whose signatures need a JDK
   type the port does not have yet (`java.util.List`) waits for its implementers.
+- **An interface with a static initializer** (Xerces's NamespaceContext, #118: its two URIs are
+  `"...".intern()`, which javac cannot fold, so code reads them with getstatic) is two declarations of one
+  name, merged by TypeScript: the interface, and an abstract class with no instances that holds the fields
+  and `$clinit`, carries the Java name and is registered, so call sites read `NamespaceContext.XML_URI` as
+  Java's do and the call harness finds the fields by that name.
 
 TypeScript is limited to erasable syntax (`erasableSyntaxOnly`), so Node can run sources by stripping
 types. No parameter properties, `enum` or `namespace`. Fields are declared and assigned explicitly,
@@ -335,11 +352,12 @@ have their own sites; the greps above do not cover them, since they run on ADL's
 **Xerces compares names by reference on purpose** (#96). Its constants are `"...".intern()` and its
 SymbolTable interns every symbol, so the scanner can test `name == fAmpSymbol`. The sites are read from
 the bytecode, not grepped: `scripts/xerces-identity.ts` lists every `if_acmpeq`/`if_acmpne` in the methods
-the SAX parse runs (44 in 11 methods), and `ledger/xerces-identity.json` classifies each method. 43
+the SAX parse runs and, since #118, in every translated Xerces method (the fixpoint of step 2 translates
+methods the parse never ran): 46 in 13 methods, and `ledger/xerces-identity.json` classifies each method. 45
 compare Strings that are all interned constants, symbols or null, where `==` and the port's `===`
 agree; one compares `Locale` objects (XMLMessageFormatter, settled with its translation).
-`test/xerces-identity.test.ts` holds the file to the jar, so a newly executed method's sites fail the
-test until they are classified.
+`test/xerces-identity.test.ts` holds the file to the jar, so a newly executed or newly translated method's
+sites fail the test until they are classified.
 
 **Identity hash codes.** `Object.hashCode()` (and `System.identityHashCode`) of an object whose class
 does not override it is unspecified in Java: the JVM picks it. The port gives every such object 1
@@ -798,6 +816,13 @@ content) or null, and an unknown `same` ref are harness errors on both sides. Ea
 oracle and the replay with a throwaway scenario and stopped both. The null text first recorded a
 `NullPointerException` in the replay, from `JavaStringBuffer`'s constructor; the replay now refuses it as
 the oracle does.
+
+**Thrown exceptions as refs** (#118). A step records a throw as the throwable's `toString()`, which leaves out
+state a caller may read: XMLConfigurationException's type, which tells NOT_RECOGNIZED from NOT_SUPPORTED. A
+step with `thrownAs: "x"` keeps what it throws under ref `x` on both sides, so later steps can call it
+(`getType`). A step that returns leaves `x` unset, so the steps that use it record `{"noRef": true}` and a
+fault that stops the throw shows as a diff. The first users are ParserConfigurationSettings' checkFeature
+and checkProperty (xerces-utilities), until AbstractSAXParser, which reads the type, is translated.
 
 **Long arguments.** A `long` parameter takes a JSON number only when it is a safe integer (|v| < 2^53);
 past that JSON has already rounded it, so a larger long is given as `{"long": "<decimal>"}`. The replay
