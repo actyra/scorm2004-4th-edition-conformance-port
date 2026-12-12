@@ -1,0 +1,2743 @@
+[
+ {
+  "name": "SAXException: each constructor, getMessage, getException and toString",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "in0"
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "m"
+    ],
+    "as": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "in0"
+     }
+    ],
+    "as": "e3"
+   },
+   {
+    "call": "e3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "m",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "e4"
+   },
+   {
+    "call": "e4",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e4",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e4",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ],
+    "as": "e5"
+   },
+   {
+    "call": "e5",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e5",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e5",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "()V",
+    "args": [],
+    "as": "e6"
+   },
+   {
+    "call": "e6",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e6",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e6",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     null
+    ],
+    "as": "e7"
+   },
+   {
+    "call": "e7",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e7",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e7",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     null,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "e8"
+   },
+   {
+    "call": "e8",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e8",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e8",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "e9"
+   },
+   {
+    "call": "e9",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e9",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "e9",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "SAXParseException: the six-argument constructor and its getters",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     "m",
+     "-//P",
+     "file:///s.xml",
+     3,
+     9,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "p1"
+   },
+   {
+    "call": "p1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p1",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     null,
+     null,
+     null,
+     -1,
+     -1,
+     null
+    ],
+    "as": "p2"
+   },
+   {
+    "call": "p2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p2",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     null,
+     "-//P",
+     null,
+     0,
+     -1,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "p3"
+   },
+   {
+    "call": "p3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "p3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p3",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p3",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p3",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p3",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     "m",
+     null,
+     "s.xml",
+     -1,
+     4,
+     null
+    ],
+    "as": "p4"
+   },
+   {
+    "call": "p4",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "p4",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "InputSource: both constructors, every setter and getter",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "i1"
+   },
+   {
+    "call": "i1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///e.xml"
+    ],
+    "as": "i2"
+   },
+   {
+    "call": "i2",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i2",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "double": "inputStream",
+    "bytes": "3c612f3e",
+    "as": "bs"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<b/>"
+    ],
+    "as": "cs"
+   },
+   {
+    "call": "i1",
+    "method": "setPublicId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "-//P"
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "s.xml"
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "setByteStream",
+    "desc": "(Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "bs"
+     }
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "cs"
+     }
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "setEncoding",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "UTF-16"
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "bs2"
+   },
+   {
+    "same": [
+     "bs",
+     "bs2"
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": [],
+    "as": "cs2"
+   },
+   {
+    "same": [
+     "cs",
+     "cs2"
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "i1",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "i1",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "ErrorHandlerWrapper: each report through a handler that returns",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "message"
+    ],
+    "as": "x1"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "bare message",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x2"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     null
+    ],
+    "as": "x4"
+   },
+   {
+    "double": "saxErrorHandler",
+    "as": "h"
+   },
+   {
+    "new": "org.apache.xerces.util.ErrorHandlerWrapper",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     {
+      "ref": "h"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x3"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x3"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x3"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x4"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x4"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x4"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ErrorHandlerWrapper: a handler that throws a SAXParseException, from each report",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "message"
+    ],
+    "as": "x1"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "bare message",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x2"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     null
+    ],
+    "as": "x4"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     "thrown",
+     "-//T",
+     "file:///t.xml",
+     11,
+     22,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "t1"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     null,
+     null,
+     null,
+     -1,
+     -1,
+     null
+    ],
+    "as": "t2"
+   },
+   {
+    "double": "saxErrorHandler",
+    "throws": {
+     "warning": {
+      "ref": "t1"
+     },
+     "error": {
+      "ref": "t2"
+     },
+     "fatalError": {
+      "ref": "t1"
+     }
+    },
+    "as": "h"
+   },
+   {
+    "new": "org.apache.xerces.util.ErrorHandlerWrapper",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     {
+      "ref": "h"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ],
+    "thrownAs": "y1"
+   },
+   {
+    "call": "y1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "y1",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "y1",
+    "field": "fBaseSystemId"
+   },
+   {
+    "call": "y1",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ],
+    "thrownAs": "y2"
+   },
+   {
+    "call": "y2",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "y2",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "y2",
+    "field": "fBaseSystemId"
+   },
+   {
+    "call": "y2",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x3"
+     }
+    ],
+    "thrownAs": "y3"
+   },
+   {
+    "call": "y3",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "getExpandedSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "y3",
+    "field": "fLiteralSystemId"
+   },
+   {
+    "get": "y3",
+    "field": "fBaseSystemId"
+   },
+   {
+    "call": "y3",
+    "method": "getLineNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "getColumnNumber",
+    "desc": "()I",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "y1e"
+   },
+   {
+    "same": [
+     "y1e",
+     "in"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ErrorHandlerWrapper: a handler that throws a SAXException, with a wrapped exception and without",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "message"
+    ],
+    "as": "x1"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "bare message",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x2"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     null
+    ],
+    "as": "x4"
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "said",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "s1"
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "said"
+    ],
+    "as": "s2"
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "s3"
+   },
+   {
+    "double": "saxErrorHandler",
+    "throws": {
+     "warning": {
+      "ref": "s1"
+     },
+     "error": {
+      "ref": "s2"
+     },
+     "fatalError": {
+      "ref": "s3"
+     }
+    },
+    "as": "h"
+   },
+   {
+    "new": "org.apache.xerces.util.ErrorHandlerWrapper",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     {
+      "ref": "h"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ],
+    "thrownAs": "y1"
+   },
+   {
+    "call": "y1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "y1e"
+   },
+   {
+    "same": [
+     "y1e",
+     "in"
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ],
+    "thrownAs": "y2"
+   },
+   {
+    "call": "y2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x4"
+     }
+    ],
+    "thrownAs": "y3"
+   },
+   {
+    "call": "y3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "y3e"
+   },
+   {
+    "same": [
+     "y3e",
+     "in"
+    ]
+   },
+   {
+    "double": "saxErrorHandler",
+    "throws": {
+     "warning": {
+      "ref": "s3"
+     },
+     "error": {
+      "ref": "s1"
+     },
+     "fatalError": {
+      "ref": "s2"
+     }
+    },
+    "as": "h2"
+   },
+   {
+    "call": "w",
+    "method": "setErrorHandler",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     {
+      "ref": "h2"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ],
+    "thrownAs": "y4"
+   },
+   {
+    "call": "y4",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x3"
+     }
+    ],
+    "thrownAs": "y5"
+   },
+   {
+    "call": "y5",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ],
+    "thrownAs": "y6"
+   },
+   {
+    "call": "y6",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "ErrorHandlerWrapper: an exception that is not a SAXException passes through",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "message"
+    ],
+    "as": "x1"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "bare message",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x2"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     null
+    ],
+    "as": "x4"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "not SAX"
+    ],
+    "as": "n1"
+   },
+   {
+    "double": "saxErrorHandler",
+    "throws": {
+     "warning": {
+      "ref": "n1"
+     },
+     "error": {
+      "ref": "n1"
+     },
+     "fatalError": {
+      "ref": "n1"
+     }
+    },
+    "as": "h"
+   },
+   {
+    "new": "org.apache.xerces.util.ErrorHandlerWrapper",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     {
+      "ref": "h"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ],
+    "thrownAs": "y1"
+   },
+   {
+    "same": [
+     "y1",
+     "n1"
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ],
+    "thrownAs": "y2"
+   },
+   {
+    "same": [
+     "y2",
+     "n1"
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x3"
+     }
+    ],
+    "thrownAs": "y3"
+   },
+   {
+    "same": [
+     "y3",
+     "n1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ErrorHandlerWrapper: a null handler, a null XMLParseException, the handler replaced",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "double": "xmlLocator",
+    "as": "loc"
+   },
+   {
+    "double": "xmlLocatorBare",
+    "as": "bare"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     "message"
+    ],
+    "as": "x1"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     "bare message",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x2"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     {
+      "ref": "loc"
+     },
+     null,
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLParseException",
+    "desc": "(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+    "args": [
+     {
+      "ref": "bare"
+     },
+     null
+    ],
+    "as": "x4"
+   },
+   {
+    "new": "org.apache.xerces.util.ErrorHandlerWrapper",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     null
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "double": "saxErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "w",
+    "method": "setErrorHandler",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x1"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "warning",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "fatalError",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "setErrorHandler",
+    "desc": "(Lorg/xml/sax/ErrorHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "error",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+    "args": [
+     "http://dom",
+     "Key",
+     {
+      "ref": "x2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "EntityResolverWrapper: which identifiers ask the resolver, and a resolver answering null",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     null
+    ],
+    "as": "none"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     null,
+     "file:///base/",
+     null
+    ],
+    "as": "pub"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     "file:///base/exp.xml"
+    ],
+    "as": "exp"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     "lit.xml",
+     null,
+     "file:///base/exp.xml"
+    ],
+    "as": "both"
+   },
+   {
+    "double": "saxEntityResolver",
+    "source": null,
+    "as": "res"
+   },
+   {
+    "new": "org.apache.xerces.util.EntityResolverWrapper",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "res"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "pub"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "exp"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "EntityResolverWrapper: a null resolver, then one set",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     null
+    ],
+    "as": "none"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     null,
+     "file:///base/",
+     null
+    ],
+    "as": "pub"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     "file:///base/exp.xml"
+    ],
+    "as": "exp"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     "lit.xml",
+     null,
+     "file:///base/exp.xml"
+    ],
+    "as": "both"
+   },
+   {
+    "new": "org.apache.xerces.util.EntityResolverWrapper",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     null
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "none"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "empty"
+   },
+   {
+    "double": "saxEntityResolver",
+    "source": {
+     "ref": "empty"
+    },
+    "as": "res"
+   },
+   {
+    "call": "w",
+    "method": "setEntityResolver",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "res"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ],
+    "as": "x"
+   },
+   {
+    "call": "x",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "setEntityResolver",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "EntityResolverWrapper: a full InputSource becomes the XMLInputSource",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     null
+    ],
+    "as": "none"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     null,
+     "file:///base/",
+     null
+    ],
+    "as": "pub"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     "file:///base/exp.xml"
+    ],
+    "as": "exp"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     "lit.xml",
+     null,
+     "file:///base/exp.xml"
+    ],
+    "as": "both"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "3c612f3e",
+    "as": "bs"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<b/>"
+    ],
+    "as": "cs"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "file:///answer.xml"
+    ],
+    "as": "src"
+   },
+   {
+    "call": "src",
+    "method": "setPublicId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "-//ANSWER"
+    ]
+   },
+   {
+    "call": "src",
+    "method": "setByteStream",
+    "desc": "(Ljava/io/InputStream;)V",
+    "args": [
+     {
+      "ref": "bs"
+     }
+    ]
+   },
+   {
+    "call": "src",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "cs"
+     }
+    ]
+   },
+   {
+    "call": "src",
+    "method": "setEncoding",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "ISO-8859-1"
+    ]
+   },
+   {
+    "double": "saxEntityResolver",
+    "source": {
+     "ref": "src"
+    },
+    "as": "res"
+   },
+   {
+    "new": "org.apache.xerces.util.EntityResolverWrapper",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "res"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "exp"
+     }
+    ],
+    "as": "x1"
+   },
+   {
+    "call": "x1",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": []
+   },
+   {
+    "call": "x1",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": [],
+    "as": "x1b"
+   },
+   {
+    "same": [
+     "x1b",
+     "bs"
+    ]
+   },
+   {
+    "call": "x1",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": [],
+    "as": "x1c"
+   },
+   {
+    "same": [
+     "x1c",
+     "cs"
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "pub"
+     }
+    ],
+    "as": "x2"
+   },
+   {
+    "call": "x2",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x2",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x2",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x2",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x2",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": []
+   },
+   {
+    "call": "x2",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": []
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ],
+    "as": "x3"
+   },
+   {
+    "call": "x3",
+    "method": "getPublicId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x3",
+    "method": "getSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x3",
+    "method": "getBaseSystemId",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x3",
+    "method": "getEncoding",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x3",
+    "method": "getByteStream",
+    "desc": "()Ljava/io/InputStream;",
+    "args": []
+   },
+   {
+    "call": "x3",
+    "method": "getCharacterStream",
+    "desc": "()Ljava/io/Reader;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "EntityResolverWrapper: a resolver that throws",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     null
+    ],
+    "as": "none"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     null,
+     "file:///base/",
+     null
+    ],
+    "as": "pub"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "lit.xml",
+     "file:///base/",
+     "file:///base/exp.xml"
+    ],
+    "as": "exp"
+   },
+   {
+    "new": "org.apache.xerces.util.XMLResourceIdentifierImpl",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "-//P",
+     "lit.xml",
+     null,
+     "file:///base/exp.xml"
+    ],
+    "as": "both"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "in"
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "said",
+     {
+      "ref": "in"
+     }
+    ],
+    "as": "s1"
+   },
+   {
+    "new": "org.xml.sax.SAXException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "said"
+    ],
+    "as": "s2"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V",
+    "args": [
+     "parse",
+     "-//P",
+     "s.xml",
+     1,
+     2,
+     null
+    ],
+    "as": "s3"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "not SAX"
+    ],
+    "as": "n1"
+   },
+   {
+    "double": "saxEntityResolver",
+    "throws": {
+     "ref": "s1"
+    },
+    "as": "r1"
+   },
+   {
+    "new": "org.apache.xerces.util.EntityResolverWrapper",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "r1"
+     }
+    ],
+    "as": "w"
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ],
+    "thrownAs": "y1"
+   },
+   {
+    "call": "y1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y1",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "y1e"
+   },
+   {
+    "same": [
+     "y1e",
+     "in"
+    ]
+   },
+   {
+    "double": "saxEntityResolver",
+    "throws": {
+     "ref": "s2"
+    },
+    "as": "r2"
+   },
+   {
+    "call": "w",
+    "method": "setEntityResolver",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "r2"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "pub"
+     }
+    ],
+    "thrownAs": "y2"
+   },
+   {
+    "call": "y2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y2",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "y2e"
+   },
+   {
+    "same": [
+     "y2e",
+     "s2"
+    ]
+   },
+   {
+    "double": "saxEntityResolver",
+    "throws": {
+     "ref": "s3"
+    },
+    "as": "r3"
+   },
+   {
+    "call": "w",
+    "method": "setEntityResolver",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "r3"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "exp"
+     }
+    ],
+    "thrownAs": "y3"
+   },
+   {
+    "call": "y3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "y3",
+    "method": "getException",
+    "desc": "()Ljava/lang/Exception;",
+    "args": [],
+    "as": "y3e"
+   },
+   {
+    "same": [
+     "y3e",
+     "s3"
+    ]
+   },
+   {
+    "double": "saxEntityResolver",
+    "throws": {
+     "ref": "n1"
+    },
+    "as": "r4"
+   },
+   {
+    "call": "w",
+    "method": "setEntityResolver",
+    "desc": "(Lorg/xml/sax/EntityResolver;)V",
+    "args": [
+     {
+      "ref": "r4"
+     }
+    ]
+   },
+   {
+    "call": "w",
+    "method": "resolveEntity",
+    "desc": "(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;",
+    "args": [
+     {
+      "ref": "both"
+     }
+    ],
+    "thrownAs": "y4"
+   },
+   {
+    "same": [
+     "y4",
+     "n1"
+    ]
+   }
+  ]
+ }
+]

@@ -108,6 +108,10 @@ export interface Step {
   resolves?: unknown;
   /** The xmlEntityResolver double's answers by literal system id. */
   byId?: unknown;
+  /** The saxErrorHandler double's exceptions by method, the saxEntityResolver double's exception (oracle/call-oracle.js header). */
+  throws?: unknown;
+  /** The saxEntityResolver double's answer: an InputSource ref or null. */
+  source?: unknown;
   initial?: unknown;
   retrieves?: unknown;
   /** The xmlDTDScanner double's answers: lists of true, false and "eof". */

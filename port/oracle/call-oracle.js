@@ -108,6 +108,14 @@
  *        resolveEntity prints its four ids to System.err and returns that ref (read at the call) or null
  *   { double: "xmlEntityResolver", byId: { "<literal system id>": {ref} | null, ... }, as: "r" }   the same,
  *        answering by the identifier's literal system id; an id the map leaves out is an error of the scenario
+ *   { double: "saxErrorHandler", throws: { warning: {ref}, error: {ref}, fatalError: {ref} }, as: "h" }   a SAX
+ *        ErrorHandler (saxErrorHandlerDouble below) printing each call to System.err, "<method> <the
+ *        SAXParseException's toString()> | <its getException(), or null>", then throwing the exception the
+ *        method's throws ref holds (read at the call), or returning when throws does not name the method
+ *   { double: "saxEntityResolver", source: {ref} | null, throws: {ref}, as: "r" }   a SAX EntityResolver
+ *        (saxEntityResolverDouble below) printing "resolveEntity <publicId> <systemId>" to System.err, then
+ *        throwing the throws ref's exception, or answering the source ref (an InputSource) or null; exactly
+ *        one of source and throws
  *   { double: "xmlEntityHandler", as: "h" }   a Xerces XMLEntityHandler (org.apache.xerces.impl) printing each
  *        call to System.err: "startEntity <name> <public> <literal> <base> <expanded> <encoding>" and
  *        "endEntity <name>". A null resource identifier is a harness error on both sides
@@ -982,6 +990,43 @@ function entityResolverDouble(s, refs) {
   });
 }
 
+/** The saxErrorHandler double (header): prints each report and its wrapped exception, then throws the method's ref or returns. */
+function saxErrorHandlerDouble(s, refs) {
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var isRef = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && own(refs, v.ref); };
+  var t = s.throws === undefined ? {} : s.throws;
+  if (t === null || typeof t !== "object" || Array.isArray(t) || !Object.keys(t).every(function (k) { return (k === "warning" || k === "error" || k === "fatalError") && isRef(t[k]); })) throw new Error("saxErrorHandler double: throws must map warning, error and fatalError to a ref");
+  if (s.source !== undefined) throw new Error("double step: source belongs to the saxEntityResolver double only");
+  var report = function (method, e) {
+    var x = e.getException();
+    System.err.println(method + " " + e.toString() + " | " + (x === null ? "null" : x.toString()));
+    if (own(t, method)) Box.raise(refs[t[method].ref]);
+  };
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.xml.sax.ErrorHandler")));
+  return new Adapter({
+    warning: function (e) { report("warning", e); },
+    error: function (e) { report("error", e); },
+    fatalError: function (e) { report("fatalError", e); },
+  });
+}
+
+/** The saxEntityResolver double (header): prints the two ids, then throws the throws ref or answers the source ref or null. */
+function saxEntityResolverDouble(s, refs) {
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var isRef = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && own(refs, v.ref); };
+  var hasSource = s.source !== undefined;
+  var hasThrows = s.throws !== undefined;
+  if (hasSource === hasThrows || (hasSource && s.source !== null && !isRef(s.source)) || (hasThrows && !isRef(s.throws))) throw new Error("saxEntityResolver double: give exactly one of source, a ref or null, and throws, a ref");
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.xml.sax.EntityResolver")));
+  return new Adapter({
+    resolveEntity: function (publicId, systemId) {
+      System.err.println("resolveEntity " + publicId + " " + systemId);
+      if (hasThrows) Box.raise(refs[s.throws.ref]);
+      return s.source === null ? null : refs[s.source.ref];
+    },
+  });
+}
+
 /**
  * The xmlDTDScanner double (header): a Xerces XMLDTDScanner standing for the DTD scanner (part (d) entry 10) that
  * XMLDocumentScannerImpl hands its subsets to, answering from the step's two lists.
@@ -1280,6 +1325,18 @@ function step(s, refs) {
     MADE_DOUBLES.push([resolver, s.double]);
     return resolver;
   }
+  if (s.double === "saxErrorHandler") {
+    var saxHandler = saxErrorHandlerDouble(s, refs);
+    MADE_DOUBLES.push([saxHandler, s.double]);
+    return saxHandler;
+  }
+  if (s.double === "saxEntityResolver") {
+    var saxResolver = saxEntityResolverDouble(s, refs);
+    MADE_DOUBLES.push([saxResolver, s.double]);
+    return saxResolver;
+  }
+  if (s.throws !== undefined) throw new Error("double step: throws belongs to the saxErrorHandler and saxEntityResolver doubles only");
+  if (s.source !== undefined) throw new Error("double step: source belongs to the saxEntityResolver double only");
   if (s.double === "xmlDTDScanner") {
     var dtdScanner = dtdScannerDouble(s);
     MADE_DOUBLES.push([dtdScanner, s.double]);

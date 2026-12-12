@@ -11,6 +11,7 @@
  */
 import { deref, JavaException, throwJava } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
+import type { JavaEntityResolver, JavaErrorHandler, JavaInputSource, JavaSAXParseException } from "../../src/java/sax.ts";
 import type { JavaAvailableInputStream } from "../../src/java/InputStreamReader.ts";
 import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
 import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
@@ -187,6 +188,44 @@ class XMLErrorHandlerDouble implements XMLErrorHandler {
   }
   fatalError(domain: string | null, key: string | null, e: XMLParseException | null): void {
     System.err.println(`fatalError ${domain} ${key} ${deref(e).toString()}`);
+  }
+}
+
+/**
+ * saxErrorHandler: a SAX ErrorHandler, as the oracle's (call-oracle.js saxErrorHandlerDouble): each report printed
+ * with its wrapped exception, then the method's exception thrown (read at the call), or a return.
+ */
+class SaxErrorHandlerDouble implements JavaErrorHandler {
+  private readonly throwing: (method: string) => unknown;
+  constructor(throwing: (method: string) => unknown) {
+    this.throwing = throwing;
+  }
+  private report(method: string, e: JavaSAXParseException | null): void {
+    const x = deref(e).getException();
+    System.err.println(`${method} ${e!.toString()} | ${x === null ? "null" : x.toString()}`);
+    const t = this.throwing(method);
+    if (t !== undefined) throw t;
+  }
+  warning(e: JavaSAXParseException | null): void {
+    this.report("warning", e);
+  }
+  error(e: JavaSAXParseException | null): void {
+    this.report("error", e);
+  }
+  fatalError(e: JavaSAXParseException | null): void {
+    this.report("fatalError", e);
+  }
+}
+
+/** saxEntityResolver: a SAX EntityResolver, as the oracle's (call-oracle.js saxEntityResolverDouble). */
+class SaxEntityResolverDouble implements JavaEntityResolver {
+  private readonly answer: () => unknown;
+  constructor(answer: () => unknown) {
+    this.answer = answer;
+  }
+  resolveEntity(publicId: string | null, systemId: string | null): JavaInputSource | null {
+    System.err.println(`resolveEntity ${publicId} ${systemId}`);
+    return this.answer() as JavaInputSource | null;
   }
 }
 
@@ -593,7 +632,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; source?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -631,6 +670,28 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     return er;
   }
   if (step.resolves !== undefined || step.byId !== undefined) throw new Error("replay: double step: resolves and byId belong to the xmlEntityResolver double only");
+  if (name === "saxErrorHandler") {
+    const t = step.throws === undefined ? {} : step.throws;
+    if (!isMap(t) || !Object.entries(t).every(([k, v]) => (k === "warning" || k === "error" || k === "fatalError") && refOf(v) !== undefined)) throw new Error("replay: saxErrorHandler double: throws must map warning, error and fatalError to a ref");
+    if (step.source !== undefined) throw new Error("replay: double step: source belongs to the saxEntityResolver double only");
+    const h = new SaxErrorHandlerDouble((method) => (Object.hasOwn(t, method) ? refs[refOf(t[method])!] : undefined));
+    madeDoubles.set(h, name);
+    return h;
+  }
+  if (name === "saxEntityResolver") {
+    const { source, throws } = step;
+    const hasSource = source !== undefined;
+    const hasThrows = throws !== undefined;
+    if (hasSource === hasThrows || (hasSource && source !== null && refOf(source) === undefined) || (hasThrows && refOf(throws) === undefined)) throw new Error("replay: saxEntityResolver double: give exactly one of source, a ref or null, and throws, a ref");
+    const r = new SaxEntityResolverDouble(() => {
+      if (hasThrows) throw refs[refOf(throws)!];
+      return source === null ? null : refs[refOf(source)!];
+    });
+    madeDoubles.set(r, name);
+    return r;
+  }
+  if (step.throws !== undefined) throw new Error("replay: double step: throws belongs to the saxErrorHandler and saxEntityResolver doubles only");
+  if (step.source !== undefined) throw new Error("replay: double step: source belongs to the saxEntityResolver double only");
   if (name === "xmlDTDScanner") {
     const ok = (l: unknown): l is (boolean | "eof")[] | undefined => l === undefined || (Array.isArray(l) && l.every((v) => v === true || v === false || v === "eof"));
     const { internal, external } = step;

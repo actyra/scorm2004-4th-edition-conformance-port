@@ -94,51 +94,11 @@
   "org/xml/sax/DocumentHandler.startElement:(Ljava/lang/String;Lorg/xml/sax/AttributeList;)V": [
    "org.apache.xerces.parsers.AbstractSAXParser"
   ],
-  "org/xml/sax/EntityResolver.resolveEntity:(Ljava/lang/String;Ljava/lang/String;)Lorg/xml/sax/InputSource;": [
-   "org.apache.xerces.util.EntityResolverWrapper"
-  ],
-  "org/xml/sax/ErrorHandler.error:(Lorg/xml/sax/SAXParseException;)V": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/ErrorHandler.fatalError:(Lorg/xml/sax/SAXParseException;)V": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/ErrorHandler.warning:(Lorg/xml/sax/SAXParseException;)V": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/InputSource.getByteStream:()Ljava/io/InputStream;": [
-   "org.apache.xerces.parsers.AbstractSAXParser",
-   "org.apache.xerces.util.EntityResolverWrapper"
-  ],
-  "org/xml/sax/InputSource.getCharacterStream:()Ljava/io/Reader;": [
-   "org.apache.xerces.parsers.AbstractSAXParser",
-   "org.apache.xerces.util.EntityResolverWrapper"
-  ],
-  "org/xml/sax/InputSource.getEncoding:()Ljava/lang/String;": [
-   "org.apache.xerces.parsers.AbstractSAXParser",
-   "org.apache.xerces.util.EntityResolverWrapper"
-  ],
-  "org/xml/sax/InputSource.getPublicId:()Ljava/lang/String;": [
-   "org.apache.xerces.parsers.AbstractSAXParser",
-   "org.apache.xerces.util.EntityResolverWrapper"
-  ],
-  "org/xml/sax/InputSource.getSystemId:()Ljava/lang/String;": [
-   "org.apache.xerces.parsers.AbstractSAXParser",
-   "org.apache.xerces.util.EntityResolverWrapper"
-  ],
   "org/xml/sax/SAXException.<init>:(Ljava/lang/Exception;)V": [
    "org.apache.xerces.parsers.AbstractSAXParser"
   ],
   "org/xml/sax/SAXException.<init>:(Ljava/lang/String;)V": [
    "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXException.getException:()Ljava/lang/Exception;": [
-   "org.apache.xerces.util.EntityResolverWrapper",
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/SAXException.getMessage:()Ljava/lang/String;": [
-   "org.apache.xerces.jaxp.SAXParserFactoryImpl",
-   "org.apache.xerces.util.ErrorHandlerWrapper"
   ],
   "org/xml/sax/SAXNotRecognizedException.<init>:(Ljava/lang/String;)V": [
    "org.apache.xerces.parsers.AbstractSAXParser"
@@ -147,23 +107,8 @@
    "org.apache.xerces.jaxp.SAXParserImpl",
    "org.apache.xerces.parsers.AbstractSAXParser"
   ],
-  "org/xml/sax/SAXParseException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
   "org/xml/sax/SAXParseException.<init>:(Ljava/lang/String;Lorg/xml/sax/Locator;)V": [
    "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXParseException.getColumnNumber:()I": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/SAXParseException.getLineNumber:()I": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/SAXParseException.getPublicId:()Ljava/lang/String;": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
-  ],
-  "org/xml/sax/SAXParseException.getSystemId:()Ljava/lang/String;": [
-   "org.apache.xerces.util.ErrorHandlerWrapper"
   ],
   "org/xml/sax/XMLReader.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V": [
    "org.apache.xerces.jaxp.SAXParserImpl"
