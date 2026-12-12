@@ -649,7 +649,25 @@ schema validation, comes last.
            CloseQuoteMissingInDecl, tested just after scanLiteral gave the quote. #123's XMLScanner exemptions
            were run again with this class as caller and stay unreached. No cast row: the only casts are the
            clones of the two recognized lists;
-       11. XMLNamespaceBinder (30);
+       11. #126: XMLNamespaceBinder (30 methods, every field but the three folded constants), whole;
+           getNamespaceContext, getDocumentHandler, getDocumentSource and the two accessors of
+           fOnlyPassPrefixMappingEvents are outside the slice. The setter is public in the jar, so the field can
+           be true and every arm testing it is live: the call scenarios set it directly. 22 scenarios (1144
+           steps) recorded on Java 8, every name passed as a symbol: every event with a handler, without
+           one and with only prefix-mapping events passed; the namespaces feature on, off and not
+           recognized; each namespace error in an element of its own; the constructor's NamespaceContext two and three levels deep, never
+           reset and reset first; no reset (NullPointerException at an xmlns attribute and at an error report);
+           continue-after-fatal-error off; and two documents through the real XMLDocumentScannerImpl and
+           XMLDTDScannerImpl, the binder their document handler. After each element event the scenarios read
+           every attribute's prefix, local part and URI, which the sink does not print. Kept as the original
+           has them: reset reaches only the levels NamespaceSupport's getParentContext gives, which stop at
+           context 1, so a support never reset keeps its first declarations in context 0 and they are not
+           passed on; an empty element's end sends its endPrefixMapping events but no endElement. One plant is
+           equivalent and recorded with its reason: reset declaring an already-bound prefix again writes the
+           URI it already has, since both getURI searches cover the whole stack. Its startElement and
+           endElement take the bare name, in the XNI handler family #122 cleared for XMLDTDValidator. No new
+           cast row: reset's and setProperty's casts are checked with javaCheckCast (each recorded with a
+           property of another class), and the others are the clones of the two recognized lists;
        12. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
            actions, ErrorHandlerWrapper, EntityResolverWrapper, and the class-by-name lookup ObjectFactory
            needs in the port, with the SAX handler doubles;

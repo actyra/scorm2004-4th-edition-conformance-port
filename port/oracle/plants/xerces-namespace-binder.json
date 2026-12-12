@@ -1,0 +1,347 @@
+{
+  "plants": [
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#reset: equality (XMLNamespaceBinder.ts line 187)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    for (let namespaceContext = this.fNamespaceContext; namespaceContext !== null; namespaceContext = namespaceContext.getParentContext()) {",
+      "to": "    for (let namespaceContext = this.fNamespaceContext; namespaceContext === null; namespaceContext = namespaceContext.getParentContext()) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#reset: relational (XMLNamespaceBinder.ts line 189)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      for (let i = 0; i < n; i++) {",
+      "to": "      for (let i = 0; i <= n; i++) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#setProperty: equality (XMLNamespaceBinder.ts line 216)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      if (string2 === \"internal/symbol-table\") {",
+      "to": "      if (string2 !== \"internal/symbol-table\") {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#startGeneralEntity: equality (XMLNamespaceBinder.ts line 236)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  startGeneralEntity(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  startGeneralEntity(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#textDecl: equality (XMLNamespaceBinder.ts line 243)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  textDecl$SSO(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  textDecl$SSO(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#startDocument: equality (XMLNamespaceBinder.ts line 250)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  startDocument(xMLLocator: XMLLocator | null, string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  startDocument(xMLLocator: XMLLocator | null, string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#xmlDecl: equality (XMLNamespaceBinder.ts line 257)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  xmlDecl(string: string | null, string2: string | null, string3: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  xmlDecl(string: string | null, string2: string | null, string3: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#doctypeDecl: equality (XMLNamespaceBinder.ts line 264)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  doctypeDecl(string: string | null, string2: string | null, string3: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  doctypeDecl(string: string | null, string2: string | null, string3: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#comment: equality (XMLNamespaceBinder.ts line 271)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  comment(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  comment(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#processingInstruction: equality (XMLNamespaceBinder.ts line 278)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  processingInstruction(string: string | null, xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  processingInstruction(string: string | null, xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#startPrefixMapping: equality (XMLNamespaceBinder.ts line 285)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  startPrefixMapping(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "  startPrefixMapping(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#startElement: equality (XMLNamespaceBinder.ts line 294)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      this.handleStartElement$OOOZ(qName, xMLAttributes, augmentations, false);\n    } else if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "      this.handleStartElement$OOOZ(qName, xMLAttributes, augmentations, false);\n    } else if (this.fDocumentHandler$$XMLNamespaceBinder === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#emptyElement: equality (XMLNamespaceBinder.ts line 304)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      this.handleEndElement$OOZ(qName, augmentations, true);\n    } else if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "      this.handleEndElement$OOZ(qName, augmentations, true);\n    } else if (this.fDocumentHandler$$XMLNamespaceBinder === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#characters: equality (XMLNamespaceBinder.ts line 311)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  characters(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  characters(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#ignorableWhitespace: equality (XMLNamespaceBinder.ts line 318)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  ignorableWhitespace(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  ignorableWhitespace(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#endElement: equality (XMLNamespaceBinder.ts line 327)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      this.handleEndElement$OOZ(qName, augmentations, false);\n    } else if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "      this.handleEndElement$OOZ(qName, augmentations, false);\n    } else if (this.fDocumentHandler$$XMLNamespaceBinder === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#endPrefixMapping: equality (XMLNamespaceBinder.ts line 334)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  endPrefixMapping(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "  endPrefixMapping(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#startCDATA: equality (XMLNamespaceBinder.ts line 341)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  startCDATA(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  startCDATA(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#endCDATA: equality (XMLNamespaceBinder.ts line 348)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  endCDATA(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  endCDATA(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#endDocument: equality (XMLNamespaceBinder.ts line 355)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  endDocument(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  endDocument(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#endGeneralEntity: equality (XMLNamespaceBinder.ts line 362)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  endGeneralEntity(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {",
+      "to": "  endGeneralEntity(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder === null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: equality (XMLNamespaceBinder.ts line 370)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    if (deref(qName).prefix === XMLSymbols.PREFIX_XMLNS) {",
+      "to": "    if (deref(qName).prefix !== XMLSymbols.PREFIX_XMLNS) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: constant (XMLNamespaceBinder.ts line 371)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      deref(this.fErrorReporter$$XMLNamespaceBinder).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-names-19990114\", \"ElementXMLNSPrefix\", [qName!.rawname], 2);",
+      "to": "      deref(this.fErrorReporter$$XMLNamespaceBinder).reportError$SSAOH(\"http://www.w3.org/TR/2000/REC-xml-names-19990114\", \"ElementXMLNSPrefix\", [qName!.rawname], 2);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleEndElement: equality (XMLNamespaceBinder.ts line 449)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    const string = deref(qName).prefix !== null ? qName!.prefix : XMLSymbols.EMPTY_STRING;",
+      "to": "    const string = deref(qName).prefix === null ? qName!.prefix : XMLSymbols.EMPTY_STRING;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleEndElement: logical (XMLNamespaceBinder.ts line 454)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents && !bl) {",
+      "to": "    if (this.fDocumentHandler$$XMLNamespaceBinder !== null || !this.fOnlyPassPrefixMappingEvents && !bl) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#reset: the not-recognized default false (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      this.fNamespaces$$XMLNamespaceBinder = true;\n",
+      "to": "      this.fNamespaces$$XMLNamespaceBinder = false;\n"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#reset: the inner context's binding replaced by the outer (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "          const string2 = namespaceContext.getURI(string);",
+      "to": "          const string2 = namespaceContext.getParentContext() !== null ? namespaceContext.getParentContext()!.getURI(string) ?? namespaceContext.getURI(string) : namespaceContext.getURI(string);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#setProperty: the error reporter not kept (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        this.fErrorReporter$$XMLNamespaceBinder = javaCheckCast(object, isXMLErrorReporter, \"org.apache.xerces.impl.XMLErrorReporter\");",
+      "to": "        javaCheckCast(object, isXMLErrorReporter, \"org.apache.xerces.impl.XMLErrorReporter\");"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#setProperty: the prefix test inverted (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    if (deref(string).startsWith(\"http://apache.org/xml/properties/\")) {",
+      "to": "    if (!deref(string).startsWith(\"http://apache.org/xml/properties/\")) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#startPrefixMapping: dropped with only prefix-mapping events (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  startPrefixMapping(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "  startPrefixMapping(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#endPrefixMapping: dropped with only prefix-mapping events (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "  endPrefixMapping(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null) {",
+      "to": "  endPrefixMapping(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLNamespaceBinder !== null && !this.fOnlyPassPrefixMappingEvents) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#emptyElement: sent as a start element (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      this.handleStartElement$OOOZ(qName, xMLAttributes, augmentations, true);",
+      "to": "      this.handleStartElement$OOOZ(qName, xMLAttributes, augmentations, false);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#emptyElement: its end sends endElement (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      this.handleEndElement$OOZ(qName, augmentations, true);",
+      "to": "      this.handleEndElement$OOZ(qName, augmentations, false);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the default declaration not recognized (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "(string2 === XMLSymbols.EMPTY_STRING && string === XMLSymbols.PREFIX_XMLNS)",
+      "to": "(string2 === XMLSymbols.EMPTY_STRING && string === XMLSymbols.PREFIX_XML)"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: xmlns:xmlns not refused (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        if (string2 === XMLSymbols.PREFIX_XMLNS && string === XMLSymbols.PREFIX_XMLNS) {",
+      "to": "        if (string2 === XMLSymbols.PREFIX_XMLNS && string === XMLSymbols.PREFIX_XML) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the xmlns URI bound without error (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        if (string3 === NamespaceContext.XMLNS_URI) {",
+      "to": "        if (string3 === NamespaceContext.XML_URI && string === XMLSymbols.PREFIX_XMLNS) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: xml bound elsewhere without error (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "          if (string3 !== NamespaceContext.XML_URI) {",
+      "to": "          if (string3 === NamespaceContext.XMLNS_URI) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: another prefix on xml's URI without error (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        } else if (string3 === NamespaceContext.XML_URI) {",
+      "to": "        } else if (string3 === NamespaceContext.XMLNS_URI && string3 === NamespaceContext.XML_URI) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the default declaration's prefix kept as xmlns (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        string2 = string !== XMLSymbols.PREFIX_XMLNS ? string : XMLSymbols.EMPTY_STRING;",
+      "to": "        string2 = string;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: an empty default allowed only with a prefix (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        if (string3 === XMLSymbols.EMPTY_STRING && string !== XMLSymbols.PREFIX_XMLNS) {",
+      "to": "        if (string3 === XMLSymbols.EMPTY_STRING && string === XMLSymbols.PREFIX_XMLNS) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: an empty URI bound as empty, not unbound (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "declarePrefix(string2, deref(string3).length !== 0 ? string3 : null);",
+      "to": "declarePrefix(string2, string3);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: startPrefixMapping not sent (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "            this.fDocumentHandler$$XMLNamespaceBinder.startPrefixMapping(string2, string3, augmentations);",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: an unprefixed element given no default namespace (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    qName!.uri = this.fNamespaceSupport$$XMLNamespaceBinder!.getURI(string4);",
+      "to": "    qName!.uri = qName!.prefix !== null ? this.fNamespaceSupport$$XMLNamespaceBinder!.getURI(string4) : null;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the empty prefix not set (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      qName!.prefix = XMLSymbols.EMPTY_STRING;\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: ElementPrefixUnbound for no prefix too (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    if (qName!.prefix !== null && qName!.uri === null) {",
+      "to": "    if (qName!.uri === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the xmlns attribute's URI not set (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        this.fAttributeQName$$XMLNamespaceBinder!.uri = this.fNamespaceSupport$$XMLNamespaceBinder!.getURI(XMLSymbols.PREFIX_XMLNS);\n        xMLAttributes!.setName(i, this.fAttributeQName$$XMLNamespaceBinder);\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: an unprefixed attribute given the default namespace (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      } else if (string5 !== XMLSymbols.EMPTY_STRING) {",
+      "to": "      } else {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: AttributePrefixUnbound never reported (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        if (this.fAttributeQName$$XMLNamespaceBinder!.uri === null) {",
+      "to": "        if (this.fAttributeQName$$XMLNamespaceBinder!.uri === undefined) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: a prefixed attribute's URI not stored (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        }\n        xMLAttributes!.setName(i, this.fAttributeQName$$XMLNamespaceBinder);\n      }\n    }\n    const n2",
+      "to": "        }\n      }\n    }\n    const n2"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the outer loop stops one early (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    for (let i = 0; i < n2 - 1; i++) {",
+      "to": "    for (let i = 0; i < n2 - 2; i++) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the inner loop starts one late (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      for (let j = i + 1; j < n2; j++) {",
+      "to": "      for (let j = i + 2; j < n2; j++) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: AttributeNSNotUnique by local name alone (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "        if (string7 === string9 && string8 === string10) {",
+      "to": "        if (string7 === string9) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleStartElement: the start sent as empty (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      if (bl) {\n        this.fDocumentHandler$$XMLNamespaceBinder.emptyElement",
+      "to": "      if (!bl) {\n        this.fDocumentHandler$$XMLNamespaceBinder.emptyElement"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleEndElement: the prefix not set from the binding (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    if (qName!.uri !== null) {\n      qName!.prefix = string;\n    }",
+      "to": "    if (qName!.uri === null) {\n      qName!.prefix = string;\n    }"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleEndElement: endPrefixMapping first declared first (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "      for (let i = n - 1; i >= 0; i--) {",
+      "to": "      for (let i = 0; i < n; i++) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#handleEndElement: the context not popped (hand)",
+      "file": "src/org/apache/xerces/impl/XMLNamespaceBinder.ts",
+      "from": "    this.fNamespaceSupport$$XMLNamespaceBinder!.popContext();\n",
+      "to": ""
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "org.apache.xerces.impl.XMLNamespaceBinder#reset: a prefix already bound declared again (hand)",
+      "reason": "Equivalent: a prefix reset meets again resolves to the URI it was first declared with, since NamespaceSupport.getURI and NamespaceSupport$Context.getURI both search the whole stack (fNamespaceSize down), whatever the level; declaring it again in the binder's support writes that same URI in place (declarePrefix replaces a prefix already in the current context, the root one here), and xml and xmlns it refuses (returns false). Measured: the replay passes with the plant in place, over contexts two and three deep, never reset and reset first (2026-12-13)."
+    }
+  ],
+  "hangs": []
+}
