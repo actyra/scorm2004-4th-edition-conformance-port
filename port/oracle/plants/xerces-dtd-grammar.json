@@ -1,0 +1,1151 @@
+{
+ "plants": [
+  {
+   "name": "getElementDeclIsExternal: a negative index read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  getElementDeclIsExternal(n: number): boolean {\n    if (n < 0) {",
+   "to": "  getElementDeclIsExternal(n: number): boolean {\n    if (n < -1) {"
+  },
+  {
+   "name": "getElementDeclIsExternal: the flag inverted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    return at(at(this.fElementDeclIsExternal, n2), n3) !== 0;",
+   "to": "    return at(at(this.fElementDeclIsExternal, n2), n3) === 0;"
+  },
+  {
+   "name": "getAttributeDeclIsExternal: a negative index read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  getAttributeDeclIsExternal(n: number): boolean {\n    if (n < 0) {",
+   "to": "  getAttributeDeclIsExternal(n: number): boolean {\n    if (n < -1) {"
+  },
+  {
+   "name": "startParameterEntity: the stack not grown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (this.fPEDepth$$DTDGrammar === deref(this.fPEntityStack).length) {",
+   "to": "    if (this.fPEDepth$$DTDGrammar > deref(this.fPEntityStack).length) {"
+  },
+  {
+   "name": "startParameterEntity: the external flag not saved",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(this.fPEntityStack, this.fPEDepth$$DTDGrammar, this.fReadingExternalDTD);",
+   "to": "    aset(this.fPEntityStack, this.fPEDepth$$DTDGrammar, false);"
+  },
+  {
+   "name": "endParameterEntity: the flag read before the pop",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    --this.fPEDepth$$DTDGrammar;\n    this.fReadingExternalDTD = at(this.fPEntityStack, this.fPEDepth$$DTDGrammar);",
+   "to": "    this.fReadingExternalDTD = at(this.fPEntityStack, this.fPEDepth$$DTDGrammar) === true;\n    --this.fPEDepth$$DTDGrammar;"
+  },
+  {
+   "name": "startExternalSubset: the flag not set",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  startExternalSubset(_xMLResourceIdentifier: XMLResourceIdentifier | null, _augmentations: Augmentations | null): void {\n    this.fReadingExternalDTD = true;",
+   "to": "  startExternalSubset(_xMLResourceIdentifier: XMLResourceIdentifier | null, _augmentations: Augmentations | null): void {\n    this.fReadingExternalDTD = false;"
+  },
+  {
+   "name": "endExternalSubset: the flag kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  endExternalSubset(_augmentations: Augmentations | null): void {\n    this.fReadingExternalDTD = false;",
+   "to": "  endExternalSubset(_augmentations: Augmentations | null): void {\n    this.fReadingExternalDTD = true;"
+  },
+  {
+   "name": "getAttributeDeclIndex: -1 not refused",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (n === -1) {\n      return -1;\n    }\n    let n2 = this.getFirstAttributeDeclIndex(n);",
+   "to": "    if (n === -2) {\n      return -1;\n    }\n    let n2 = this.getFirstAttributeDeclIndex(n);"
+  },
+  {
+   "name": "getAttributeDeclIndex: a null name not dereferenced",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "deref(string) === this.fAttributeDecl!.name!.rawname",
+   "to": "string === this.fAttributeDecl!.name!.rawname"
+  },
+  {
+   "name": "getAttributeDeclIndex: the list not walked",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      n2 = this.getNextAttributeDeclIndex(n2);\n    }\n    return -1;",
+   "to": "      n2 = -1;\n    }\n    return -1;"
+  },
+  {
+   "name": "elementDecl: a declared element declared again",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (xMLElementDecl.type !== -1) return;",
+   "to": "      if (xMLElementDecl.type !== -2) return;"
+  },
+  {
+   "name": "elementDecl: an attribute-made element made again",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      this.fCurrentElementIndex$$DTDGrammar = this.getElementDeclIndex$S(string);\n    } else {",
+   "to": "      this.fCurrentElementIndex$$DTDGrammar = this.createElementDecl();\n    } else {"
+  },
+  {
+   "name": "elementDecl: EMPTY typed as ANY",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (contentType === \"EMPTY\") {\n      xMLElementDecl2.type = 1;",
+   "to": "    if (contentType === \"EMPTY\") {\n      xMLElementDecl2.type = 0;"
+  },
+  {
+   "name": "elementDecl: ANY typed as EMPTY",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (contentType === \"ANY\") {\n      xMLElementDecl2.type = 0;",
+   "to": "    } else if (contentType === \"ANY\") {\n      xMLElementDecl2.type = 1;"
+  },
+  {
+   "name": "elementDecl: #PCDATA looked for past the parenthesis",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "contentType.indexOf(\"#PCDATA\") > 0 ? 2 : 3",
+   "to": "contentType.indexOf(\"#PCDATA\") > 1 ? 2 : 3"
+  },
+  {
+   "name": "elementDecl: the depth-0 test at depth 1",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if ((this.fDepth$$DTDGrammar === 0 || (this.fDepth$$DTDGrammar === 1 && xMLElementDecl2.type === 2)) && this.fNodeIndexStack !== null) {",
+   "to": "    if ((this.fDepth$$DTDGrammar === 0 || (this.fDepth$$DTDGrammar === 1 && xMLElementDecl2.type === 3)) && this.fNodeIndexStack !== null) {"
+  },
+  {
+   "name": "elementDecl: the #PCDATA leaf left out of a mixed model",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        n = this.addUniqueLeafNode(null);\n        aset(this.fNodeIndexStack, 0,",
+   "to": "        n = this.addUniqueLeafNode(\"#PCDATA\");\n        aset(this.fNodeIndexStack, 0,"
+  },
+  {
+   "name": "elementDecl: the mixed choice's children swapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "this.addContentSpecNode$HII(4, n, at(this.fNodeIndexStack, 0)));",
+   "to": "this.addContentSpecNode$HII(4, at(this.fNodeIndexStack, 0), n));"
+  },
+  {
+   "name": "elementDecl: the content spec index from depth 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      this.setContentSpecIndex(this.fCurrentElementIndex$$DTDGrammar, at(this.fNodeIndexStack, this.fDepth$$DTDGrammar));",
+   "to": "      this.setContentSpecIndex(this.fCurrentElementIndex$$DTDGrammar, at(this.fNodeIndexStack, 0));"
+  },
+  {
+   "name": "elementDecl: the external flag inverted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fElementDeclIsExternal, n), n2, this.fReadingExternalDTD ? 1 : 0);",
+   "to": "    aset(at(this.fElementDeclIsExternal, n), n2, this.fReadingExternalDTD ? 0 : 1);"
+  },
+  {
+   "name": "attributeDecl: the element never made",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (!deref(this.fElementDeclTab).containsKey(string!)) {",
+   "to": "    if (deref(this.fElementDeclTab).containsKey(string!)) {"
+  },
+  {
+   "name": "attributeDecl: an attribute declared twice kept twice",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (this.getAttributeDeclIndex(n, string2) !== -1) {\n      return;",
+   "to": "    if (this.getAttributeDeclIndex(n, string2) === -2) {\n      return;"
+  },
+  {
+   "name": "attributeDecl: #FIXED as #REQUIRED",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (string4 === \"#FIXED\") {\n        simpleType.defaultType = 1;",
+   "to": "      if (string4 === \"#FIXED\") {\n        simpleType.defaultType = 2;"
+  },
+  {
+   "name": "attributeDecl: #REQUIRED as #IMPLIED",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      } else if (string4 === \"#REQUIRED\") {\n        simpleType.defaultType = 2;",
+   "to": "      } else if (string4 === \"#REQUIRED\") {\n        simpleType.defaultType = 0;"
+  },
+  {
+   "name": "attributeDecl: the default value dropped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    simpleType.defaultValue = xMLString !== null ? xMLString.toString() : null;",
+   "to": "    simpleType.defaultValue = null;"
+  },
+  {
+   "name": "attributeDecl: the non-normalized value from the normalized one",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    simpleType.nonNormalizedDefaultValue = xMLString2 !== null ? xMLString2.toString() : null;",
+   "to": "    simpleType.nonNormalizedDefaultValue = xMLString !== null ? xMLString.toString() : null;"
+  },
+  {
+   "name": "attributeDecl: ID typed as CDATA",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (attType === \"ID\") {\n      simpleType.type = 3;",
+   "to": "    } else if (attType === \"ID\") {\n      simpleType.type = 0;"
+  },
+  {
+   "name": "attributeDecl: IDREFS not a list",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (attType.indexOf(\"S\") > 0) {",
+   "to": "      if (attType.indexOf(\"S\") > 5) {"
+  },
+  {
+   "name": "attributeDecl: ENTITIES not a list",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (attType === \"ENTITIES\") {\n      simpleType.type = 1;\n      simpleType.list = true;",
+   "to": "    } else if (attType === \"ENTITIES\") {\n      simpleType.type = 1;\n      simpleType.list = false;"
+  },
+  {
+   "name": "attributeDecl: NMTOKENS typed as IDREF",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (attType === \"NMTOKENS\") {\n      simpleType.type = 5;",
+   "to": "    } else if (attType === \"NMTOKENS\") {\n      simpleType.type = 4;"
+  },
+  {
+   "name": "attributeDecl: NOTATION typed as ENUMERATION",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      simpleType.type = 6;\n      hashtable.put(",
+   "to": "      simpleType.type = 2;\n      hashtable.put("
+  },
+  {
+   "name": "attributeDecl: NOTATION's enumeration not put",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      simpleType.type = 6;\n      hashtable.put(\"enumeration\", simpleType.enumeration!);",
+   "to": "      simpleType.type = 6;\n      void hashtable;"
+  },
+  {
+   "name": "attributeDecl: the unknown type not printed",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      System.err.println(\"!!! unknown attribute type \" + attType);",
+   "to": "      void System;"
+  },
+  {
+   "name": "attributeDecl: the external flag inverted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fAttributeDeclIsExternal, n2), n3, this.fReadingExternalDTD ? 1 : 0);",
+   "to": "    aset(at(this.fAttributeDeclIsExternal, n2), n3, this.fReadingExternalDTD ? 0 : 1);"
+  },
+  {
+   "name": "internalEntityDecl: a declared entity declared again",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, _xMLString2: XMLString | null, _augmentations: Augmentations | null): void {\n    let n = this.getEntityDeclIndex(string);\n    if (n === -1) {",
+   "to": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, _xMLString2: XMLString | null, _augmentations: Augmentations | null): void {\n    let n = this.getEntityDeclIndex(string);\n    if (n !== -2) {"
+  },
+  {
+   "name": "internalEntityDecl: a parameter entity by &",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      const bl = deref(string).startsWith(\"%\");\n      const bl2 = this.fReadingExternalDTD;\n      const xMLEntityDecl = XMLEntityDecl.new$();\n      xMLEntityDecl.setValues$SSSSSSZZ(string, null, null, null, null,",
+   "to": "      const bl = deref(string).startsWith(\"&\");\n      const bl2 = this.fReadingExternalDTD;\n      const xMLEntityDecl = XMLEntityDecl.new$();\n      xMLEntityDecl.setValues$SSSSSSZZ(string, null, null, null, null,"
+  },
+  {
+   "name": "externalEntityDecl: the public and literal ids swapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      xMLEntityDecl.setValues$SSSSSSZZ(\n        string,\n        deref(xMLResourceIdentifier).getPublicId(),\n        xMLResourceIdentifier!.getLiteralSystemId(),\n        xMLResourceIdentifier!.getBaseSystemId(),\n        null,\n        null,",
+   "to": "      xMLEntityDecl.setValues$SSSSSSZZ(\n        string,\n        deref(xMLResourceIdentifier).getLiteralSystemId(),\n        xMLResourceIdentifier!.getPublicId(),\n        xMLResourceIdentifier!.getBaseSystemId(),\n        null,\n        null,"
+  },
+  {
+   "name": "unparsedEntityDecl: the notation dropped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      xMLResourceIdentifier!.getBaseSystemId(),\n      string2,\n      null,",
+   "to": "      xMLResourceIdentifier!.getBaseSystemId(),\n      null,\n      null,"
+  },
+  {
+   "name": "unparsedEntityDecl: a declared entity replaced",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    let n = this.getEntityDeclIndex(string);\n    if (n === -1) {\n      n = this.createEntityDecl();\n      this.setEntityDecl(n, xMLEntityDecl);",
+   "to": "    let n = this.getEntityDeclIndex(string);\n    if (n !== -2) {\n      n = this.createEntityDecl();\n      this.setEntityDecl(n, xMLEntityDecl);"
+  },
+  {
+   "name": "notationDecl: a declared notation replaced",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    let n = this.getNotationDeclIndex(string);\n    if (n === -1) {",
+   "to": "    let n = this.getNotationDeclIndex(string);\n    if (n !== -2) {"
+  },
+  {
+   "name": "endDTD: possible roots given with a root name",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (deref(this.fGrammarDescription$$DTDGrammar).getRootName() === null) {",
+   "to": "    if (deref(this.fGrammarDescription$$DTDGrammar).getRootName() !== null) {"
+  },
+  {
+   "name": "endDTD: the names not added",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        vector.addElement(string);",
+   "to": "        void vector;"
+  },
+  {
+   "name": "endDTD: the grammar left mutable",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    this.fIsImmutable = true;",
+   "to": "    this.fIsImmutable = false;"
+  },
+  {
+   "name": "startContentModel: the depth not reset",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    this.fDepth$$DTDGrammar = 0;\n    this.initializeContentModelStack();",
+   "to": "    this.initializeContentModelStack();"
+  },
+  {
+   "name": "startGroup: mixed carried into the next group",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    this.initializeContentModelStack();\n    this.fMixed$$DTDGrammar = false;",
+   "to": "    this.initializeContentModelStack();"
+  },
+  {
+   "name": "pcdata: not mixed",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  pcdata(_augmentations: Augmentations | null): void {\n    this.fMixed$$DTDGrammar = true;",
+   "to": "  pcdata(_augmentations: Augmentations | null): void {\n    this.fMixed$$DTDGrammar = false;"
+  },
+  {
+   "name": "element: a mixed choice's children swapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": ": this.addContentSpecNode$HII(4, at(this.fNodeIndexStack, this.fDepth$$DTDGrammar), this.addUniqueLeafNode(string))",
+   "to": ": this.addContentSpecNode$HII(4, this.addUniqueLeafNode(string), at(this.fNodeIndexStack, this.fDepth$$DTDGrammar))"
+  },
+  {
+   "name": "separator: a choice after a sequence",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (at(this.fOpStack, this.fDepth$$DTDGrammar) !== 5 && s === 0) {",
+   "to": "      if (s === 0) {"
+  },
+  {
+   "name": "separator: a sequence made a choice",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        aset(this.fOpStack, this.fDepth$$DTDGrammar, 5);",
+   "to": "        aset(this.fOpStack, this.fDepth$$DTDGrammar, 4);"
+  },
+  {
+   "name": "separator: the previous node not kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        aset(this.fPrevNodeIndexStack, this.fDepth$$DTDGrammar, at(this.fNodeIndexStack, this.fDepth$$DTDGrammar));\n        aset(this.fOpStack, this.fDepth$$DTDGrammar, 4);",
+   "to": "        aset(this.fOpStack, this.fDepth$$DTDGrammar, 4);"
+  },
+  {
+   "name": "occurrence: ? made *",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        aset(this.fNodeIndexStack, this.fDepth$$DTDGrammar, this.addContentSpecNode$HII(1,",
+   "to": "        aset(this.fNodeIndexStack, this.fDepth$$DTDGrammar, this.addContentSpecNode$HII(2,"
+  },
+  {
+   "name": "occurrence: + made ?",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        aset(this.fNodeIndexStack, this.fDepth$$DTDGrammar, this.addContentSpecNode$HII(3,",
+   "to": "        aset(this.fNodeIndexStack, this.fDepth$$DTDGrammar, this.addContentSpecNode$HII(1,"
+  },
+  {
+   "name": "occurrence: applied in mixed content",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  occurrence(s: number, _augmentations: Augmentations | null): void {\n    if (!this.fMixed$$DTDGrammar) {",
+   "to": "  occurrence(s: number, _augmentations: Augmentations | null): void {\n    if (this.fMixed$$DTDGrammar || true) {"
+  },
+  {
+   "name": "endGroup: the node stored at the old depth (CFR's reading)",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      const n = at(this.fNodeIndexStack, this.fDepth$$DTDGrammar--);\n      aset(this.fNodeIndexStack, this.fDepth$$DTDGrammar, n);",
+   "to": "      const n = at(this.fNodeIndexStack, this.fDepth$$DTDGrammar--);\n      aset(this.fNodeIndexStack, this.fDepth$$DTDGrammar + 1, n);"
+  },
+  {
+   "name": "endGroup: the pending operator not applied",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  endGroup(_augmentations: Augmentations | null): void {\n    if (!this.fMixed$$DTDGrammar) {\n      if (at(this.fPrevNodeIndexStack, this.fDepth$$DTDGrammar) !== -1) {",
+   "to": "  endGroup(_augmentations: Augmentations | null): void {\n    if (!this.fMixed$$DTDGrammar) {\n      if (at(this.fPrevNodeIndexStack, this.fDepth$$DTDGrammar) === -2) {"
+  },
+  {
+   "name": "getElementDecl: the count itself read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  getElementDecl$IO(n: number, xMLElementDecl: XMLElementDecl | null): boolean {\n    if (n < 0 || n >= this.fElementDeclCount) {",
+   "to": "  getElementDecl$IO(n: number, xMLElementDecl: XMLElementDecl | null): boolean {\n    if (n < 0 || n > this.fElementDeclCount) {"
+  },
+  {
+   "name": "getElementDecl: the list flag not masked",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      decl.type = at(at(this.fElementDeclType, n2), n3) & 0xffffff7f;",
+   "to": "      decl.type = at(at(this.fElementDeclType, n2), n3);"
+  },
+  {
+   "name": "getElementDecl: the list flag's bit",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      deref(decl.simpleType).list = (at(at(this.fElementDeclType, n2), n3) & 0x80) !== 0;",
+   "to": "      deref(decl.simpleType).list = (at(at(this.fElementDeclType, n2), n3) & 0x40) !== 0;"
+  },
+  {
+   "name": "getElementDecl: no validator for children",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (decl.type === 3 || decl.type === 2) {",
+   "to": "    if (decl.type === 2) {"
+  },
+  {
+   "name": "getElementDecl: the default type left",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    decl.simpleType!.defaultType = -1;",
+   "to": "    decl.simpleType!.defaultType = 0;"
+  },
+  {
+   "name": "getAttributeDecl: the count itself read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (n < 0 || n >= this.fAttributeDeclCount) {",
+   "to": "    if (n < 0 || n > this.fAttributeDeclCount) {"
+  },
+  {
+   "name": "getAttributeDecl: never a list",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      bl = (at(at(this.fAttributeDeclType, n2), n3) & 0x80) !== 0;",
+   "to": "      bl = false;"
+  },
+  {
+   "name": "getAttributeDecl: the unset type read as 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (at(at(this.fAttributeDeclType, n2), n3) === -1) {\n      s = -1;",
+   "to": "    if (at(at(this.fAttributeDeclType, n2), n3) === -1) {\n      s = 0;"
+  },
+  {
+   "name": "getEntityDeclIndex: null found at 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  getEntityDeclIndex(string: string | null): number {\n    if (string === null) {\n      return -1;",
+   "to": "  getEntityDeclIndex(string: string | null): number {\n    if (string === null) {\n      return 0;"
+  },
+  {
+   "name": "getEntityDecl: isPE inverted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      at(at(this.fEntityIsPE, n2), n3) !== 0,",
+   "to": "      at(at(this.fEntityIsPE, n2), n3) === 0,"
+  },
+  {
+   "name": "getEntityDecl: value and notation swapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      at(at(this.fEntityNotation, n2), n3),\n      at(at(this.fEntityValue, n2), n3),",
+   "to": "      at(at(this.fEntityValue, n2), n3),\n      at(at(this.fEntityNotation, n2), n3),"
+  },
+  {
+   "name": "getNotationDeclIndex: null found at 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  getNotationDeclIndex(string: string | null): number {\n    if (string === null) {\n      return -1;",
+   "to": "  getNotationDeclIndex(string: string | null): number {\n    if (string === null) {\n      return 0;"
+  },
+  {
+   "name": "getContentSpec: -1 read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (n < 0 || n >= this.fContentSpecCount) {\n      return false;\n    }\n    const n2 = n >> 8;\n    const n3 = n & 0xff;\n    const type =",
+   "to": "    if (n < -1 || n >= this.fContentSpecCount) {\n      return false;\n    }\n    const n2 = n >> 8;\n    const n3 = n & 0xff;\n    const type ="
+  },
+  {
+   "name": "getContentSpec: otherValue from value",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    const otherValue = at(at(this.fContentSpecOtherValue, n2), n3);",
+   "to": "    const otherValue = at(at(this.fContentSpecValue, n2), n3);"
+  },
+  {
+   "name": "isEntityUnparsed: inverted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      return at(at(this.fEntityNotation, n2), n3) !== null;",
+   "to": "      return at(at(this.fEntityNotation, n2), n3) === null;"
+  },
+  {
+   "name": "getContentSpecAsString: the count itself read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  getContentSpecAsString(n: number): string | null {\n    if (n < 0 || n >= this.fElementDeclCount) {",
+   "to": "  getContentSpecAsString(n: number): string | null {\n    if (n < 0 || n > this.fElementDeclCount) {"
+  },
+  {
+   "name": "getContentSpecAsString: the type's high bits kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      const n5 = xMLContentSpec.type & 0xf;",
+   "to": "      const n5 = xMLContentSpec.type & 0xff;"
+  },
+  {
+   "name": "getContentSpecAsString: #PCDATA spelled out",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "          if (xMLContentSpec.value === null && xMLContentSpec.otherValue === null) {\n            stringBuffer.append(\"#PCDATA\");\n          } else {\n            stringBuffer.append(javaStringValueOf(xMLContentSpec.value));\n          }",
+   "to": "          if (xMLContentSpec.value === null && xMLContentSpec.otherValue === null) {\n            stringBuffer.append(\"PCDATA\");\n          } else {\n            stringBuffer.append(javaStringValueOf(xMLContentSpec.value));\n          }"
+  },
+  {
+   "name": "getContentSpecAsString: ? written as *",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "          stringBuffer.appendChar(0x3f); // '?'\n          break;\n        }\n        case 2: {\n          this.getContentSpec(",
+   "to": "          stringBuffer.appendChar(0x2a); // '?'\n          break;\n        }\n        case 2: {\n          this.getContentSpec("
+  },
+  {
+   "name": "getContentSpecAsString: a ? of a leaf without parentheses",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "          if (s === 0) {\n            stringBuffer.appendChar(0x28);\n            stringBuffer.append(javaStringValueOf(xMLContentSpec.value));\n            stringBuffer.appendChar(0x29);\n          } else if",
+   "to": "          if (s === 0) {\n            stringBuffer.append(javaStringValueOf(xMLContentSpec.value));\n          } else if"
+  },
+  {
+   "name": "getContentSpecAsString: the any uri's prefix",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "            } else if (xMLContentSpec.otherValue !== null) {\n              stringBuffer.append(\"##any:uri=\" + javaStringValueOf(xMLContentSpec.otherValue));\n            // Dead in the original: a null value with a null otherValue took the first arm and a non-null otherValue the second, so the value is not null here.\n            /* node:coverage ignore next */\n            } else if (xMLContentSpec.value === null) { stringBuffer.append(\"##any\"); } else {\n              this.appendContentSpec(",
+   "to": "            } else if (xMLContentSpec.otherValue !== null) {\n              stringBuffer.append(\"##any:url=\" + javaStringValueOf(xMLContentSpec.otherValue));\n            // Dead in the original: a null value with a null otherValue took the first arm and a non-null otherValue the second, so the value is not null here.\n            /* node:coverage ignore next */\n            } else if (xMLContentSpec.value === null) { stringBuffer.append(\"##any\"); } else {\n              this.appendContentSpec("
+  },
+  {
+   "name": "getContentSpecAsString: + written as ?",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "          stringBuffer.appendChar(0x2b); // '+'\n          break;\n        }\n        case 4:\n        case 5: {\n          this.appendContentSpec(xMLContentSpec, stringBuffer, true, n5);",
+   "to": "          stringBuffer.appendChar(0x3f); // '+'\n          break;\n        }\n        case 4:\n        case 5: {\n          this.appendContentSpec(xMLContentSpec, stringBuffer, true, n5);"
+  },
+  {
+   "name": "getContentSpecAsString: a choice without parentheses",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        case 4:\n        case 5: {\n          this.appendContentSpec(xMLContentSpec, stringBuffer, true, n5);",
+   "to": "        case 4:\n        case 5: {\n          this.appendContentSpec(xMLContentSpec, stringBuffer, false, n5);"
+  },
+  {
+   "name": "getContentSpecAsString: ##any without its uri test",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        case 6: {\n          stringBuffer.append(\"##any\");\n          if (xMLContentSpec.otherValue === null) break;\n          stringBuffer.append(\":uri=\");\n          stringBuffer.append(javaStringValueOf(xMLContentSpec.otherValue));\n          break;\n        }\n        case 7: {\n          stringBuffer.append(\"##other:uri=\");\n          stringBuffer.append(javaStringValueOf(xMLContentSpec.otherValue));\n          break;\n        }\n        case 8: {\n          stringBuffer.append(\"##local\");\n          break;\n        }\n        default: {\n          stringBuffer.append(\"???\");\n        }\n      }\n      return stringBuffer.toString();",
+   "to": "        case 6: {\n          stringBuffer.append(\"##any\");\n          stringBuffer.append(\":uri=\");\n          stringBuffer.append(javaStringValueOf(xMLContentSpec.otherValue));\n          break;\n        }\n        case 7: {\n          stringBuffer.append(\"##other:uri=\");\n          stringBuffer.append(javaStringValueOf(xMLContentSpec.otherValue));\n          break;\n        }\n        case 8: {\n          stringBuffer.append(\"##local\");\n          break;\n        }\n        default: {\n          stringBuffer.append(\"???\");\n        }\n      }\n      return stringBuffer.toString();"
+  },
+  {
+   "name": "appendContentSpec: the operator's parentheses inverted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      case 5: {\n        if (bl) {\n          stringBuffer.appendChar(0x28);\n        }",
+   "to": "      case 5: {\n        if (!bl) {\n          stringBuffer.appendChar(0x28);\n        }"
+  },
+  {
+   "name": "appendContentSpec: a nested same operator in parentheses",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "this.appendContentSpec(xMLContentSpec, stringBuffer, xMLContentSpec.type !== s, n2);",
+   "to": "this.appendContentSpec(xMLContentSpec, stringBuffer, true, n2);"
+  },
+  {
+   "name": "appendContentSpec: | and , swapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        if (s === 4) {\n          stringBuffer.appendChar(0x7c); // '|'",
+   "to": "        if (s === 5) {\n          stringBuffer.appendChar(0x7c); // '|'"
+  },
+  {
+   "name": "appendContentSpec: a ? under a ? without parentheses",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      case 1: {\n        if (n === 3 || n === 2 || n === 1) {",
+   "to": "      case 1: {\n        if (n === 3 || n === 2) {"
+  },
+  {
+   "name": "appendContentSpec: a * under a + without parentheses",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      case 2: {\n        if (n === 3 || n === 2 || n === 1) {",
+   "to": "      case 2: {\n        if (n === 2 || n === 1) {"
+  },
+  {
+   "name": "appendContentSpec: a + never in parentheses",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      case 3: {\n        if (n === 3 || n === 2 || n === 1) {",
+   "to": "      case 3: {\n        if (n === -3) {"
+  },
+  {
+   "name": "appendContentSpec: ##other's prefix",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      case 7: {\n        stringBuffer.append(\"##other:uri=\");\n        stringBuffer.append(javaStringValueOf(xMLContentSpec.otherValue));\n        break;\n      }\n      case 8: {\n        stringBuffer.append(\"##local\");\n        break;\n      }\n      default: {\n        stringBuffer.append(\"???\");\n      }\n    }\n  }",
+   "to": "      case 7: {\n        stringBuffer.append(\"##other:\");\n        stringBuffer.append(javaStringValueOf(xMLContentSpec.otherValue));\n        break;\n      }\n      case 8: {\n        stringBuffer.append(\"##local\");\n        break;\n      }\n      default: {\n        stringBuffer.append(\"???\");\n      }\n    }\n  }"
+  },
+  {
+   "name": "appendContentSpec: the any uri of a leaf",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        if (xMLContentSpec.value === null && xMLContentSpec.otherValue !== null) {\n          stringBuffer.append(\"##any:uri=\" + javaStringValueOf(xMLContentSpec.otherValue));",
+   "to": "        if (xMLContentSpec.value === null && xMLContentSpec.otherValue !== null) {\n          stringBuffer.append(\"##any:uri=\");"
+  },
+  {
+   "name": "getElementContentModelValidator: not cached",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (contentModelValidator !== null) {\n      return contentModelValidator;\n    }\n    const s = at(at(this.fElementDeclType, n2), n3);",
+   "to": "    const s = at(at(this.fElementDeclType, n2), n3);"
+  },
+  {
+   "name": "getElementContentModelValidator: type 4 given a model",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (s === 4) {\n      return null;\n    }",
+   "to": "    if (s === 5) {\n      return null;\n    }"
+  },
+  {
+   "name": "getElementContentModelValidator: mixed content ordered",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "MixedContentModel.new$AOAIIIZ(childrenList.qname, childrenList.type, 0, childrenList.length, false);",
+   "to": "MixedContentModel.new$AOAIIIZ(childrenList.qname, childrenList.type, 0, childrenList.length, true);"
+  },
+  {
+   "name": "getElementContentModelValidator: the validator not stored",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fElementDeclContentModelValidator, n2), n3, contentModelValidator);\n    return contentModelValidator;",
+   "to": "    return contentModelValidator;"
+  },
+  {
+   "name": "createChildModel: VAL_NPCD not thrown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        if (xMLContentSpec.value === null && xMLContentSpec.otherValue === null) {\n          throwJava(\"RuntimeException\", \"ImplementationMessages.VAL_NPCD\");",
+   "to": "        if (xMLContentSpec.value === null && xMLContentSpec.otherValue === null && false) {\n          throwJava(\"RuntimeException\", \"ImplementationMessages.VAL_NPCD\");"
+  },
+  {
+   "name": "createChildModel: a pair simple when one side is a leaf",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        if (object.type === 0 && xMLContentSpec2.type === 0) {",
+   "to": "        if (object.type === 0 || xMLContentSpec2.type === 0) {"
+  },
+  {
+   "name": "createChildModel: a repetition of a leaf left to the DFA",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        if (object.type === 0) {\n          deref(this.fQName$$DTDGrammar).setValues$SSSS(null, str(object.value), str(object.value), str(object.otherValue));\n          return SimpleContentModel.new$HOO(xMLContentSpec.type, this.fQName$$DTDGrammar, null);",
+   "to": "        if (object.type === -9) {\n          deref(this.fQName$$DTDGrammar).setValues$SSSS(null, str(object.value), str(object.value), str(object.otherValue));\n          return SimpleContentModel.new$HOO(xMLContentSpec.type, this.fQName$$DTDGrammar, null);"
+  },
+  {
+   "name": "createChildModel: an unknown type left to the DFA",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      } else {\n        throwJava(\"RuntimeException\", \"ImplementationMessages.VAL_CST\");\n      }\n    }\n    this.fLeafCount = 0;",
+   "to": "      }\n    }\n    this.fLeafCount = 0;"
+  },
+  {
+   "name": "createChildModel: the leaf count not reset",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    this.fLeafCount = 0;\n    this.fLeafCount = 0;\n    const cMNode",
+   "to": "    const cMNode"
+  },
+  {
+   "name": "buildSyntaxTree: ##other's uri dropped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if ((xMLContentSpec.type & 0xf) === 7) {\n      cMNode = CMAny.new$ISI(xMLContentSpec.type, str(xMLContentSpec.otherValue), this.fLeafCount++);",
+   "to": "    } else if ((xMLContentSpec.type & 0xf) === 7) {\n      cMNode = CMAny.new$ISI(xMLContentSpec.type, null, this.fLeafCount++);"
+  },
+  {
+   "name": "buildSyntaxTree: a leaf's position not counted",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      cMNode = CMLeaf.new$OI(this.fQName$$DTDGrammar, this.fLeafCount++);",
+   "to": "      cMNode = CMLeaf.new$OI(this.fQName$$DTDGrammar, this.fLeafCount);"
+  },
+  {
+   "name": "buildSyntaxTree: a binary node's children swapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        cMNode = CMBinOp.new$IOO(xMLContentSpec.type, this.buildSyntaxTree(n2, xMLContentSpec), this.buildSyntaxTree(n3, xMLContentSpec));",
+   "to": "        cMNode = CMBinOp.new$IOO(xMLContentSpec.type, this.buildSyntaxTree(n3, xMLContentSpec), this.buildSyntaxTree(n2, xMLContentSpec));"
+  },
+  {
+   "name": "buildSyntaxTree: an unknown type made a repetition",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      } else if (xMLContentSpec.type === 2 || xMLContentSpec.type === 1 || xMLContentSpec.type === 3) {",
+   "to": "      } else if (xMLContentSpec.type >= 0) {"
+  },
+  {
+   "name": "contentSpecTree: ChildrenList not grown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (childrenList.length === deref(childrenList.qname).length) {",
+   "to": "      if (childrenList.length > deref(childrenList.qname).length) {"
+  },
+  {
+   "name": "contentSpecTree: a child's type not kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      aset(childrenList.type, childrenList.length, xMLContentSpec.type);",
+   "to": "      aset(childrenList.type, childrenList.length, 0);"
+  },
+  {
+   "name": "contentSpecTree: no second value read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (xMLContentSpec.otherValue === null) {\n      return;\n    }\n    n3 = at(ints(xMLContentSpec.otherValue), 0);",
+   "to": "    n3 = at(ints(xMLContentSpec.otherValue), 0);"
+  },
+  {
+   "name": "contentSpecTree: a binary node's right child skipped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      this.contentSpecTree(n2, xMLContentSpec, childrenList);\n      this.contentSpecTree(n3, xMLContentSpec, childrenList);",
+   "to": "      this.contentSpecTree(n2, xMLContentSpec, childrenList);"
+  },
+  {
+   "name": "contentSpecTree: an unknown type ignored",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    throwJava(\"RuntimeException\", \"Invalid content spec type seen in contentSpecTree() method of AbstractDTDGrammar class : \" + xMLContentSpec.type);",
+   "to": "    void throwJava;"
+  },
+  {
+   "name": "createElementDecl: a fresh element typed 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fElementDeclType, n), n2, -1);\n    aset(at(this.fElementDeclContentModelValidator, n), n2, null);",
+   "to": "    aset(at(this.fElementDeclType, n), n2, 0);\n    aset(at(this.fElementDeclContentModelValidator, n), n2, null);"
+  },
+  {
+   "name": "createElementDecl: no attributes as index 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fElementDeclFirstAttributeDeclIndex, n), n2, -1);\n    aset(at(this.fElementDeclLastAttributeDeclIndex, n), n2, -1);",
+   "to": "    aset(at(this.fElementDeclFirstAttributeDeclIndex, n), n2, 0);\n    aset(at(this.fElementDeclLastAttributeDeclIndex, n), n2, -1);"
+  },
+  {
+   "name": "setElementDecl: the count itself written",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  protected setElementDecl(n: number, xMLElementDecl: XMLElementDecl | null): void {\n    if (n < 0 || n >= this.fElementDeclCount) {",
+   "to": "  protected setElementDecl(n: number, xMLElementDecl: XMLElementDecl | null): void {\n    if (n < 0 || n > this.fElementDeclCount) {"
+  },
+  {
+   "name": "setElementDecl: the list flag's bit",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (deref(decl.simpleType).list) {\n      const sArray = at(this.fElementDeclType, n2);\n      const n5 = n3;\n      aset(sArray, n5, at(sArray, n5) | 0x80);",
+   "to": "    if (deref(decl.simpleType).list) {\n      const sArray = at(this.fElementDeclType, n2);\n      const n5 = n3;\n      aset(sArray, n5, at(sArray, n5) | 0x40);"
+  },
+  {
+   "name": "setElementDecl: the name not mapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    deref(this.fElementIndexMap).put(deref(decl.name).rawname, n);",
+   "to": "    void this.fElementIndexMap;"
+  },
+  {
+   "name": "setContentSpecIndex: the count itself written",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  protected setContentSpecIndex(n: number, n2: number): void {\n    if (n < 0 || n >= this.fElementDeclCount) {",
+   "to": "  protected setContentSpecIndex(n: number, n2: number): void {\n    if (n < 0 || n > this.fElementDeclCount) {"
+  },
+  {
+   "name": "createAttributeDecl: the default type 1",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fAttributeDeclDefaultType, n), n2, 0);",
+   "to": "    aset(at(this.fAttributeDeclDefaultType, n), n2, 1);"
+  },
+  {
+   "name": "setAttributeDecl: the list flag dropped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (decl.simpleType!.list) {\n      const sArray = at(this.fAttributeDeclType, n3);",
+   "to": "    if (decl.simpleType!.list && false) {\n      const sArray = at(this.fAttributeDeclType, n3);"
+  },
+  {
+   "name": "setAttributeDecl: the enumeration dropped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fAttributeDeclEnumeration, n3), n4, decl.simpleType!.enumeration);",
+   "to": "    aset(at(this.fAttributeDeclEnumeration, n3), n4, null);"
+  },
+  {
+   "name": "setAttributeDecl: a second attribute replaces the first",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        aset(at(this.fAttributeDeclNextAttributeDeclIndex, n3), n4, n2);\n      }\n      aset(at(this.fElementDeclLastAttributeDeclIndex, n6), n7, n2);",
+   "to": "        aset(at(this.fElementDeclFirstAttributeDeclIndex, n6), n7, n2);\n      }\n      aset(at(this.fElementDeclLastAttributeDeclIndex, n6), n7, n2);"
+  },
+  {
+   "name": "createContentSpec: a fresh spec typed 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fContentSpecType, n), n2, -1);",
+   "to": "    aset(at(this.fContentSpecType, n), n2, 0);"
+  },
+  {
+   "name": "setEntityDecl: isPE never set",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fEntityIsPE, n2), n3, decl.isPE ? 1 : 0);",
+   "to": "    aset(at(this.fEntityIsPE, n2), n3, 0);"
+  },
+  {
+   "name": "setEntityDecl: inExternal never set",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fEntityInExternal, n2), n3, decl.inExternal ? 1 : 0);",
+   "to": "    aset(at(this.fEntityInExternal, n2), n3, 0);"
+  },
+  {
+   "name": "setEntityDecl: the name not mapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    deref(this.fEntityIndexMap).put(decl.name, n);",
+   "to": "    void this.fEntityIndexMap;"
+  },
+  {
+   "name": "setNotationDecl: the system id from the public id",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(at(this.fNotationSystemId, n2), n3, decl.systemId);",
+   "to": "    aset(at(this.fNotationSystemId, n2), n3, decl.publicId);"
+  },
+  {
+   "name": "setNotationDecl: the name not mapped",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    deref(this.fNotationIndexMap).put(decl.name, n);",
+   "to": "    void this.fNotationIndexMap;"
+  },
+  {
+   "name": "addUniqueLeafNode: typed as a repetition",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    deref(this.fContentSpec).setValues$HOO(0, string, null);\n    this.setContentSpec(n, this.fContentSpec);\n    return n;\n  }\n\n  // @port java:org.apache.xerces.impl.dtd.DTDGrammar#addContentSpecNode(SII)I",
+   "to": "    deref(this.fContentSpec).setValues$HOO(1, string, null);\n    this.setContentSpec(n, this.fContentSpec);\n    return n;\n  }\n\n  // @port java:org.apache.xerces.impl.dtd.DTDGrammar#addContentSpecNode(SII)I"
+  },
+  {
+   "name": "addContentSpecNode: the second child the first",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    nArray2[0] = n2;",
+   "to": "    nArray2[0] = n;"
+  },
+  {
+   "name": "initializeContentModelStack: not grown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (this.fDepth$$DTDGrammar === this.fOpStack.length) {",
+   "to": "    } else if (this.fDepth$$DTDGrammar > this.fOpStack.length) {"
+  },
+  {
+   "name": "initializeContentModelStack: grown by one",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      const sArray = newArray<number>(this.fDepth$$DTDGrammar * 2, 0);",
+   "to": "      const sArray = newArray<number>(this.fDepth$$DTDGrammar + 1, 0);"
+  },
+  {
+   "name": "initializeContentModelStack: the previous nodes not copied",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      for (let i = 0; i < this.fDepth$$DTDGrammar; i++) nArray[i] = this.fPrevNodeIndexStack![i]; // System.arraycopy (header)",
+   "to": "      void nArray;"
+  },
+  {
+   "name": "initializeContentModelStack: the operator 0",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    aset(this.fOpStack, this.fDepth$$DTDGrammar, -1);",
+   "to": "    aset(this.fOpStack, this.fDepth$$DTDGrammar, 0);"
+  },
+  {
+   "name": "isImmutable: always false",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  isImmutable(): boolean {\n    return this.fIsImmutable;",
+   "to": "  isImmutable(): boolean {\n    return false;"
+  },
+  {
+   "name": "ensureElementDeclCapacity: not grown at the length",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (n >= deref(this.fElementDeclName).length) {",
+   "to": "    if (n > deref(this.fElementDeclName).length) {"
+  },
+  {
+   "name": "ensureElementDeclCapacity: a chunk made again",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (at(this.fElementDeclName, n) !== null) {\n      return;\n    }",
+   "to": "    }"
+  },
+  {
+   "name": "ensureAttributeDeclCapacity: the enumerations not grown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      this.fAttributeDeclEnumeration = DTDGrammar.resize$AAASI(this.fAttributeDeclEnumeration, deref(this.fAttributeDeclEnumeration).length * 2);",
+   "to": "      void DTDGrammar.resize$AAASI;"
+  },
+  {
+   "name": "ensureEntityDeclCapacity: the notations not grown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      this.fEntityNotation = DTDGrammar.resize$AASI(this.fEntityNotation, deref(this.fEntityNotation).length * 2);",
+   "to": "      void this.fEntityNotation;"
+  },
+  {
+   "name": "ensureNotationDeclCapacity: grown by one chunk",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      this.fNotationName = DTDGrammar.resize$AASI(this.fNotationName, this.fNotationName!.length * 2);",
+   "to": "      this.fNotationName = DTDGrammar.resize$AASI(this.fNotationName, this.fNotationName!.length + 1);"
+  },
+  {
+   "name": "ensureContentSpecCapacity: a chunk made again",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    } else if (at(this.fContentSpecType, n) !== null) {\n      return;\n    }",
+   "to": "    }"
+  },
+  {
+   "name": "resize (byte): the last chunk not copied",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    const src = deref(byArray);\n    for (let i = 0; i < src.length; i++)",
+   "to": "    const src = deref(byArray);\n    for (let i = 0; i < src.length - 1; i++)"
+  },
+  {
+   "name": "resize (int): the last chunk not copied",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    const src = deref(nArray);\n    for (let i = 0; i < src.length; i++)",
+   "to": "    const src = deref(nArray);\n    for (let i = 0; i < src.length - 1; i++)"
+  },
+  {
+   "name": "resize (QName): the first chunk not copied",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    const src = deref(qNameArray);\n    for (let i = 0; i < src.length; i++)",
+   "to": "    const src = deref(qNameArray);\n    for (let i = 1; i < src.length; i++)"
+  },
+  {
+   "name": "resize (Object): the size not doubled",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  private static resize$AAObjectI(objectArray: Chunks<unknown> | null, n: number): Chunks<unknown> {\n    const objectArray2 = newArray<unknown[] | null>(n, null);",
+   "to": "  private static resize$AAObjectI(objectArray: Chunks<unknown> | null, n: number): Chunks<unknown> {\n    const objectArray2 = newArray<unknown[] | null>(n - 1, null);"
+  },
+  {
+   "name": "QNameHashtable.put: a full bucket not grown",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (n5 === objectArray.length) {",
+   "to": "      if (n5 > objectArray.length) {"
+  },
+  {
+   "name": "QNameHashtable.put: grown by 3 entries",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        n3 = n4 + 4;",
+   "to": "        n3 = n4 + 3;"
+  },
+  {
+   "name": "QNameHashtable.put: an existing name not overwritten",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "          (objectArray[n6 + 1] as number[])[0] = n;\n          n3 = 1;",
+   "to": "          n3 = 1;"
+  },
+  {
+   "name": "QNameHashtable.put: the count not raised",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "        (objectArray[0] as number[])[0] = ++n4;",
+   "to": "        (objectArray[0] as number[])[0] = n4;"
+  },
+  {
+   "name": "QNameHashtable.put: a first bucket of 7 slots",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      objectArray = newArray<unknown>(9, null);",
+   "to": "      objectArray = newArray<unknown>(7, null);"
+  },
+  {
+   "name": "QNameHashtable.get: the second slot of each pair read",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    let n3 = 1;\n    for (let n4 = 0; n4 < n2; ++n4) {",
+   "to": "    let n3 = 2;\n    for (let n4 = 0; n4 < n2; ++n4) {"
+  },
+  {
+   "name": "QNameHashtable.get: the last entry not looked at",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    for (let n4 = 0; n4 < n2; ++n4) {\n      if ((objectArray[n3] as string | null) === string) {\n        return",
+   "to": "    for (let n4 = 0; n4 < n2 - 1; ++n4) {\n      if ((objectArray[n3] as string | null) === string) {\n        return"
+  },
+  {
+   "name": "QNameHashtable.hash: 31 for 37",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      n = (Math.imul(n, 37) + string.charCodeAt(n3)) | 0;",
+   "to": "      n = (Math.imul(n, 31) + string.charCodeAt(n3)) | 0;"
+  },
+  {
+   "name": "QNameHashtable.hash: 31 bits kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    return n & 0x7ffffff;",
+   "to": "    return n & 0x7fffffff;"
+  },
+  {
+   "name": "QNameHashtable.hash: null hashed to 1",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    if (string === null) {\n      return 0;\n    }\n    let n = 0;",
+   "to": "    if (string === null) {\n      return 1;\n    }\n    let n = 0;"
+  },
+  {
+   "name": "QNameHashtable.put: the bucket offset 1",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "  put(string: string | null, n: number): void {\n    const n2 = (this.hash(string) + 2) % 101;",
+   "to": "  put(string: string | null, n: number): void {\n    const n2 = (this.hash(string) + 1) % 101;"
+  },
+  {
+   "name": "ChildrenList: no slots at first",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    this.qname = newArray<QName | null>(2, null);\n    this.type = newArray<number>(2, 0);",
+   "to": "    this.qname = newArray<QName | null>(0, null);\n    this.type = newArray<number>(0, 0);"
+  },
+  {
+   "name": "DTDGrammarBucket.getGrammar: never found",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammarBucket.ts",
+   "from": "    return deref(this.fGrammars).get(xMLGrammarDescription as XMLDTDDescription);",
+   "to": "    return deref(this.fGrammars).get(xMLGrammarDescription as XMLDTDDescription) && null;"
+  },
+  {
+   "name": "DTDGrammarBucket.clear: the grammars kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammarBucket.ts",
+   "from": "    deref(this.fGrammars).clear();",
+   "to": "    deref(this.fGrammars);"
+  },
+  {
+   "name": "DTDGrammarBucket.clear: standalone kept",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammarBucket.ts",
+   "from": "    this.fActiveGrammar = null;\n    this.fIsStandalone = false;",
+   "to": "    this.fActiveGrammar = null;"
+  },
+  {
+   "name": "DTDGrammarBucket.setStandalone: ignored",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammarBucket.ts",
+   "from": "  setStandalone(bl: boolean): void {\n    this.fIsStandalone = bl;",
+   "to": "  setStandalone(bl: boolean): void {\n    void bl;"
+  },
+  {
+   "name": "DTDGrammarBucket.setActiveGrammar: ignored",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammarBucket.ts",
+   "from": "  setActiveGrammar(dTDGrammar: DTDGrammar | null): void {\n    this.fActiveGrammar = dTDGrammar;",
+   "to": "  setActiveGrammar(dTDGrammar: DTDGrammar | null): void {\n    void dTDGrammar;"
+  },
+  {
+   "name": "XMLDTDDescription.equals: another root accepted",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "      if (xMLDTDDescription.fRootName !== null && xMLDTDDescription.fRootName !== this.fRootName) {",
+   "to": "      if (xMLDTDDescription.fRootName !== null && xMLDTDDescription.fRootName === this.fRootName) {"
+  },
+  {
+   "name": "XMLDTDDescription.equals: the other's possible roots not read",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "      if (xMLDTDDescription.fPossibleRoots !== null && !xMLDTDDescription.fPossibleRoots.contains(this.fRootName)) {",
+   "to": "      if (xMLDTDDescription.fPossibleRoots !== null && xMLDTDDescription.fPossibleRoots === null) {"
+  },
+  {
+   "name": "XMLDTDDescription.equals: this one's possible roots not read for a root",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "        if (!this.fPossibleRoots.contains(xMLDTDDescription.fRootName)) {",
+   "to": "        if (this.fPossibleRoots.contains(xMLDTDDescription.fRootName)) {"
+  },
+  {
+   "name": "XMLDTDDescription.equals: no possible roots accepted",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "        if (xMLDTDDescription.fPossibleRoots === null) {\n          return false;",
+   "to": "        if (xMLDTDDescription.fPossibleRoots === null) {\n          return true;"
+  },
+  {
+   "name": "XMLDTDDescription.equals: the roots loop not stopped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "          if (bl) {\n            break;\n          }",
+   "to": "          void bl;"
+  },
+  {
+   "name": "XMLDTDDescription.equals: the expanded ids not compared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "      if (this.fExpandedSystemId !== xMLDTDDescription.fExpandedSystemId) {",
+   "to": "      if (this.fExpandedSystemId === null) {"
+  },
+  {
+   "name": "XMLDTDDescription.equals: an expanded id against none",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    } else if (xMLDTDDescription.fExpandedSystemId !== null) {\n      return false;",
+   "to": "    } else if (xMLDTDDescription.fExpandedSystemId !== null) {\n      return true;"
+  },
+  {
+   "name": "XMLDTDDescription.equals: the public ids not compared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "      if (this.fPublicId !== xMLDTDDescription.fPublicId) {",
+   "to": "      if (this.fPublicId === null) {"
+  },
+  {
+   "name": "XMLDTDDescription.equals: a public id against none",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    } else if (xMLDTDDescription.fPublicId !== null) {\n      return false;",
+   "to": "    } else if (xMLDTDDescription.fPublicId !== null) {\n      return true;"
+  },
+  {
+   "name": "XMLDTDDescription.equals: a non-description accepted",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    if (!(object instanceof XMLDTDDescription)) {\n      return false;",
+   "to": "    if (!(object instanceof XMLDTDDescription)) {\n      return object !== null;"
+  },
+  {
+   "name": "XMLDTDDescription.hashCode: the public id first",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    if (this.fExpandedSystemId !== null) {\n      return stringHashCode(this.fExpandedSystemId);\n    }",
+   "to": "    if (this.fPublicId !== null) {\n      return stringHashCode(this.fPublicId);\n    }"
+  },
+  {
+   "name": "XMLDTDDescription.hashCode: no ids hashed to 1",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    return this.fPublicId !== null ? stringHashCode(this.fPublicId) : 0;",
+   "to": "    return this.fPublicId !== null ? stringHashCode(this.fPublicId) : 1;"
+  },
+  {
+   "name": "XMLDTDDescription.getGrammarType: XML Schema's",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    return \"http://www.w3.org/TR/REC-xml\";",
+   "to": "    return \"http://www.w3.org/2001/XMLSchema\";"
+  },
+  {
+   "name": "XMLDTDDescription: the root name not kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDDescription.ts",
+   "from": "    this.fRootName = string5;",
+   "to": "    this.fRootName = null;"
+  },
+  {
+   "name": "XMLContentSpec.hashCode: the type shifted 8",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": "    return (this.type << 16) | (hashOf(this.value) << 8) | hashOf(this.otherValue);",
+   "to": "    return (this.type << 8) | (hashOf(this.value) << 8) | hashOf(this.otherValue);"
+  },
+  {
+   "name": "XMLContentSpec.hashCode: a null value hashed 0",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": "  if (o === null) throwJava(\"NullPointerException\");",
+   "to": "  if (o === null) return 0;"
+  },
+  {
+   "name": "XMLContentSpec.hashCode: an array hashed 0",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": "  if (Array.isArray(o)) return JAVA_IDENTITY_HASH;",
+   "to": "  if (Array.isArray(o)) return 0;"
+  },
+  {
+   "name": "XMLContentSpec.hashCode: another object hashed as an array",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": "  return javaObjectHashCode(o as object);",
+   "to": "  return 7;"
+  },
+  {
+   "name": "XMLContentSpec.equals: the types not compared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": "      return this.type === object.type && this.value === object.value",
+   "to": "      return this.value === object.value"
+  },
+  {
+   "name": "XMLContentSpec.equals: otherValue not compared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": " && this.otherValue === object.otherValue;",
+   "to": ";"
+  },
+  {
+   "name": "XMLContentSpec.clear: the type 0",
+   "file": "src/org/apache/xerces/impl/dtd/XMLContentSpec.ts",
+   "from": "  clear(): void {\n    this.type = -1;",
+   "to": "  clear(): void {\n    this.type = 0;"
+  },
+  {
+   "name": "XMLSimpleType.setValues: an empty enumeration kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLSimpleType.ts",
+   "from": "    if (stringArray !== null && stringArray.length > 0) {",
+   "to": "    if (stringArray !== null && stringArray.length >= 0) {"
+  },
+  {
+   "name": "XMLSimpleType.setValues: the enumeration shared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLSimpleType.ts",
+   "from": "      this.enumeration = newArray<string | null>(stringArray.length, null);\n      for (let i = 0; i < this.enumeration.length; i++) this.enumeration[i] = stringArray[i]; // System.arraycopy (header)",
+   "to": "      this.enumeration = stringArray as (string | null)[];"
+  },
+  {
+   "name": "XMLSimpleType.setValues(XMLSimpleType): the list not copied",
+   "file": "src/org/apache/xerces/impl/dtd/XMLSimpleType.ts",
+   "from": "    this.list = t.list;",
+   "to": "    this.list = false;"
+  },
+  {
+   "name": "XMLSimpleType.setValues(XMLSimpleType): the non-normalized value from the default",
+   "file": "src/org/apache/xerces/impl/dtd/XMLSimpleType.ts",
+   "from": "    this.nonNormalizedDefaultValue = t.nonNormalizedDefaultValue;",
+   "to": "    this.nonNormalizedDefaultValue = t.defaultValue;"
+  },
+  {
+   "name": "XMLSimpleType.clear: the default type 0",
+   "file": "src/org/apache/xerces/impl/dtd/XMLSimpleType.ts",
+   "from": "    this.list = false;\n    this.defaultType = -1;",
+   "to": "    this.list = false;\n    this.defaultType = 0;"
+  },
+  {
+   "name": "XMLAttributeDecl.setValues: optional ignored",
+   "file": "src/org/apache/xerces/impl/dtd/XMLAttributeDecl.ts",
+   "from": "    this.optional = bl;",
+   "to": "    this.optional = false;"
+  },
+  {
+   "name": "XMLAttributeDecl.setValues: the type not copied",
+   "file": "src/org/apache/xerces/impl/dtd/XMLAttributeDecl.ts",
+   "from": "    deref(this.simpleType).setValues$O(xMLSimpleType);",
+   "to": "    void xMLSimpleType;"
+  },
+  {
+   "name": "XMLElementDecl: the scope 0",
+   "file": "src/org/apache/xerces/impl/dtd/XMLElementDecl.ts",
+   "from": "    this.scope = -1;",
+   "to": "    this.scope = 0;"
+  },
+  {
+   "name": "XMLElementDecl: the type 0",
+   "file": "src/org/apache/xerces/impl/dtd/XMLElementDecl.ts",
+   "from": "    this.type = -1;",
+   "to": "    this.type = 0;"
+  },
+  {
+   "name": "setAttributeDecl: an attribute in the list appended again",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "      if (n8 === n2) break;",
+   "to": "      void n8;"
+  },
+  {
+   "name": "XMLNotationDecl.setValues: the public and system ids swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLNotationDecl.ts",
+   "from": "    this.publicId = string2;\n    this.systemId = string3;",
+   "to": "    this.publicId = string3;\n    this.systemId = string2;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "elementDecl: #PCDATA found at index 0 too (indexOf >= 0)",
+   "reason": "the test runs only on a model that starts with \"(\", so #PCDATA is never at index 0: > 0 and >= 0 agree for every model text that reaches it."
+  },
+  {
+   "name": "appendContentSpec, case 3: the parenthesis written after the child is read",
+   "reason": "getContentSpec only fills the spec, and the buffer is not touched between the two orders, so \"(\" then read and read then \"(\" give the same text."
+  }
+ ],
+ "hangs": [
+  {
+   "name": "contentSpecTree: a null value read as 0 rather than -1",
+   "file": "src/org/apache/xerces/impl/dtd/DTDGrammar.ts",
+   "from": "    const n2 = xMLContentSpec.value !== null ? at(ints(xMLContentSpec.value), 0) : -1;",
+   "to": "    const n2 = xMLContentSpec.value !== null ? at(ints(xMLContentSpec.value), 0) : 0;",
+   "observed": "not run as a plant: n2 is read only by types 1 to 5 (a leaf or wildcard returns first, any other type throws after reading n3), and for those the original's -1 makes getContentSpec(-1) leave the spec as it is, so contentSpecTree calls itself on the same node until Java throws StackOverflowError. The port cannot record that error (it would be a RangeError), so no scenario makes such a node; the scenarios' type-9 node with no value (noValue) throws with either value of n2."
+  }
+ ]
+}

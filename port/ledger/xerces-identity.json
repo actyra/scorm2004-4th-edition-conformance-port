@@ -64,6 +64,13 @@
    "kind": "interned",
    "reason": "A pseudo-attribute name from scanPseudoAttribute, which reads it with fEntityScanner.scanName() (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), against fVersionSymbol, fEncodingSymbol and fStandaloneSymbol, each \"...\".intern()."
   },
+  "org.apache.xerces.impl.dtd.DTDGrammar#getAttributeDeclIndex(ILjava/lang/String;)I": {
+   "sites": [
+    "eq@37"
+   ],
+   "kind": "interned",
+   "reason": "An attribute's stored raw name against the name asked for, and when they are not the same reference, string.equals(rawname) decides: a reference match is also an equals match, so the result does not depend on interning, but for two nulls, which == finds and equals would throw on. The port's === on content agrees for every pair, nulls included (replay xerces-dtd-grammar.test.ts: getAttributeDeclIndex with a name that is not the stored reference, and with null)."
+  },
   "org.apache.xerces.impl.dtd.DTDGrammar$QNameHashtable#get(Ljava/lang/String;)I": {
    "sites": [
     "ne@51"
@@ -77,6 +84,14 @@
    ],
    "kind": "interned",
    "reason": "As get: a stored key against the name being put, both symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns)."
+  },
+  "org.apache.xerces.impl.dtd.XMLContentSpec#equals(Ljava/lang/Object;)Z": {
+   "sites": [
+    "ne@35",
+    "ne@46"
+   ],
+   "kind": "interned",
+   "reason": "value against value and otherValue against otherValue. A content spec's values are a leaf's name and uri, symbols from the DTD scanner (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or null, or a child's int[1], which === compares by reference as Java does. No class of the jar calls this equals directly (javap); a Hashtable or Vector holding XMLContentSpecs would (scripts/sax-frontier.ts JDK_CALLBACKS, #119). Replay xerces-dtd-grammar.test.ts: specs filled from getContentSpec, the same and different nodes."
   },
   "org.apache.xerces.impl.dtd.XMLDTDValidator#addDTDDefaultAttrsAndValidate(ILorg/apache/xerces/xni/XMLAttributes;)V": {
    "sites": [

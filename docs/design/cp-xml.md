@@ -557,9 +557,24 @@ schema validation, comes last.
           DTDDVFactory.getInstance(String) names its class by a String, so `JavaClass.forName` now finds a
           translated class whose module is loaded (translation-conventions.md section 3). The Xerces gate tests' example
           gap moved from ListDatatypeValidator's StringTokenizer, shimmed here, to DoubleDV's Double.valueOf (step 6);
-       6. the DTD grammar (112, and XMLContentSpec's equals and hashCode and XMLDTDDescription's equals and
-          getGrammarType since #119): DTDGrammar (82) with its QNameHashtable and ChildrenList, the
-          declaration classes, XMLDTDDescription and DTDGrammarBucket;
+       6. #121: the DTD grammar, 116 methods in 10 classes, each whole (112, and XMLContentSpec's equals and
+          hashCode and XMLDTDDescription's equals and getGrammarType since #119): DTDGrammar (82) with its
+          QNameHashtable (4) and ChildrenList (2, one the synthetic constructor, inlined), DTDGrammarBucket
+          (8), XMLDTDDescription (6), XMLContentSpec (5), XMLSimpleType (4), XMLAttributeDecl,
+          XMLNotationDecl (2 each) and XMLElementDecl (1), and the four XNI interfaces they implement
+          (XMLDTDHandler, XMLDTDContentModelHandler, Grammar, XMLGrammarDescription). Twelve DTDGrammar
+          methods are outside the slice (the print methods among them). 14 scenarios (2176 steps) recorded on
+          Java 8. Kept as the original has them: a mixed element's content spec is its depth-1 node, so the
+          #PCDATA leaf elementDecl adds is left out of it (`(#PCDATA|em|b|i)*` reads back as `(em|b|i)`);
+          getElementContentModelValidator reads the stored type without the list flag's mask, which
+          getElementDecl applies, so an element stored with the flag throws; attributeDecl's unused Hashtable
+          throws NullPointerException for a NOTATION or ENUMERATION with no enumeration; buildSyntaxTree tests
+          type 2 twice; XMLDTDDescription.equals is not symmetric. Two methods add three identity sites
+          (getAttributeDeclIndex, XMLContentSpec.equals; QNameHashtable's two were classified at #119), and
+          three arms of getContentSpecAsString and appendContentSpec are dead in the original (a null value
+          with a null otherValue is taken by the first test), as is XMLDTDDescription.equals's grammar-type
+          test (the slice has no other XMLGrammarDescription, and nothing extends XMLDTDDescription). Cast
+          row C31;
        7. XMLDTDProcessor (43) and XMLDTDValidator (41), with the doubles for the XNI handlers they forward to;
        8. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
        9. XMLDocumentScannerImpl (15) and its five dispatchers;
