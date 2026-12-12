@@ -909,6 +909,26 @@ function run(c: JdkCase): unknown {
       }
       return units(sb.toString());
     }
+    case "stringBufferOps": {
+      const sb = JavaStringBuffer.new$();
+      return c.ops.map((op) => {
+        try {
+          let r: unknown;
+          switch (op[0]) {
+            case "s": sb.append(op[1]); r = null; break;
+            case "c": sb.appendChar(op[1]); r = null; break;
+            case "len": sb.setLength(op[1]); r = null; break;
+            case "at": r = sb.charAt(op[1]); break;
+            case "str": r = units(sb.toString()); break;
+          }
+          return { ret: r };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { thr: j.toString() };
+        }
+      });
+    }
     case "random": {
       const r = new JavaRandom(BigInt(c.seed));
       const scrambled = String((r as unknown as { seed: bigint }).seed);

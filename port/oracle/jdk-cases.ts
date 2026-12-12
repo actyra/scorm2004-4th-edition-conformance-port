@@ -212,6 +212,8 @@ export type JdkCase =
   | { fn: "throwable"; cls: string; msg: string | null }
   | { fn: "hashMap"; cap: number; ops: HashMapOp[] }
   | { fn: "stringBuffer"; init?: string | null; ops: (["s", string | null] | ["c", number])[] }
+  /** StringBuffer as XMLDTDValidator.normalizeAttrValue uses its fBuffer: each op logs its result or throw. */
+  | { fn: "stringBufferOps"; ops: (["s", string] | ["c", number] | ["len", number] | ["at", number] | ["str"])[] }
   /**
    * char and char[] as src/java/chars.ts gives them to Xerces: arrays are written as their text (null for a
    * null array) and recorded as the code units they hold afterwards.
@@ -642,6 +644,9 @@ function* cases(): Generator<JdkCase> {
   yield { fn: "stringBuffer", init: "Invalid format: ", ops: [["c", 34], ["s", "2005-13"], ["c", 34]] };
   // The null text throws in the constructor, before any append (the ops would otherwise see a null buffer).
   yield { fn: "stringBuffer", init: null, ops: [["s", "a"]] };
+  // setLength and charAt (XMLDTDValidator's fBuffer): setLength to 0, shorter, the same and longer (padded with
+  // U+0000) and negative; charAt at the first and last unit, at the length, at -1, and after the cut and the pad.
+  yield { fn: "stringBufferOps", ops: [["s", "ab c"], ["at", 0], ["at", 3], ["at", 4], ["at", -1], ["len", 2], ["str"], ["at", 1], ["at", 2], ["len", 2], ["str"], ["len", 4], ["str"], ["at", 3], ["len", -1], ["str"], ["len", 0], ["str"], ["at", 0], ["c", 32], ["c", 0xd801], ["at", 1], ["str"]] };
   // Object.hashCode() and System.identityHashCode of fresh objects, under the oracle's -XX:hashCode=2
   // (run-oracle.ts): every one is 1, the value runtime.JAVA_IDENTITY_HASH gives (Joda's
   // PreciseDurationField and ScaledDurationField add their type's identity hash).

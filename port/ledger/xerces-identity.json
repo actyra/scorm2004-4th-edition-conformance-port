@@ -93,6 +93,32 @@
    "kind": "interned",
    "reason": "value against value and otherValue against otherValue. A content spec's values are a leaf's name and uri, symbols from the DTD scanner (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns) or null, or a child's int[1], which === compares by reference as Java does. No class of the jar calls this equals directly (javap); a Hashtable or Vector holding XMLContentSpecs would (scripts/sax-frontier.ts JDK_CALLBACKS, #119). Replay xerces-dtd-grammar.test.ts: specs filled from getContentSpec, the same and different nodes."
   },
+  "org.apache.xerces.impl.dtd.XMLDTDProcessor#attributeDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V": {
+   "sites": [
+    "eq@4",
+    "ne@110",
+    "eq@136",
+    "eq@144",
+    "ne@242",
+    "ne@370",
+    "eq@384",
+    "eq@391",
+    "ne@398",
+    "ne@434",
+    "eq@455",
+    "ne@462",
+    "eq@494",
+    "eq@501",
+    "eq@508",
+    "ne@515",
+    "eq@536",
+    "ne@543",
+    "eq@561",
+    "ne@568"
+   ],
+   "kind": "interned",
+   "reason": "The attribute type and the default type against XMLSymbols' constants (fCDATASymbol, fIDSymbol, fIMPLIEDSymbol, fREQUIREDSymbol, fNOTATIONSymbol, fFIXEDSymbol, fNMTOKENSSymbol, fENTITIESSymbol, fIDREFSSymbol, fENTITYSymbol, fIDREFSymbol, fNMTOKENSymbol, fENUMERATIONSymbol; each \"...\".intern()): the DTD scanner passes those same constants, so === on content agrees. The call scenarios pass every type as {\"intern\": ...} (replay xerces-dtd-processor.test.ts)."
+  },
   "org.apache.xerces.impl.dtd.XMLDTDValidator#addDTDDefaultAttrsAndValidate(ILorg/apache/xerces/xni/XMLAttributes;)V": {
    "sites": [
     "ne@168",
@@ -102,6 +128,13 @@
    ],
    "kind": "interned",
    "reason": "Attribute type names, which getAttributeTypeName and the scanner take from XMLSymbols (fCDATASymbol, fIDSymbol, ...; each \"...\".intern()) or build with fSymbolTable.addSymbol (an enumeration), against fCDATASymbol; and attribute raw names from the grammar and the attributes, symbols (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), against each other."
+  },
+  "org.apache.xerces.impl.dtd.XMLDTDValidator#validateDTDattribute(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Lorg/apache/xerces/impl/dtd/XMLAttributeDecl;)V": {
+   "sites": [
+    "eq@152"
+   ],
+   "kind": "interned",
+   "reason": "An attribute value against each enumerated value, and when they are not the same reference, value.equals(enumerated) decides: a reference match is also an equals match, so the result does not depend on interning, but for a null value, which == matches to a null entry and equals would throw on. The port's === then deref and === agrees for every pair, nulls included (replay xerces-dtd-processor.test.ts)."
   },
   "org.apache.xerces.impl.dtd.models.DFAContentModel#buildDFA(Lorg/apache/xerces/impl/dtd/models/CMNode;)V": {
    "sites": [

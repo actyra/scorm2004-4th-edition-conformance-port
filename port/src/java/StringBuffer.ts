@@ -47,6 +47,23 @@ export class JavaStringBuffer {
     this.text += String.fromCharCode(c);
     return this;
   }
+  /**
+   * setLength(int): cuts the text to n units, or pads it with U+0000 to n; a negative n is
+   * StringIndexOutOfBoundsException "String index out of range: n", as Java 8's AbstractStringBuilder throws.
+   * Evidence: jdk-oracle case "stringBufferOps".
+   */
+  setLength(n: number): void {
+    if (n < 0) throwJava("StringIndexOutOfBoundsException", "String index out of range: " + n);
+    this.text = n <= this.text.length ? this.text.substring(0, n) : this.text + "\u0000".repeat(n - this.text.length);
+  }
+  /**
+   * charAt(int): the UTF-16 unit at i; an index outside the text is StringIndexOutOfBoundsException
+   * "String index out of range: i". Evidence: jdk-oracle case "stringBufferOps".
+   */
+  charAt(i: number): number {
+    if (i < 0 || i >= this.text.length) throwJava("StringIndexOutOfBoundsException", "String index out of range: " + i);
+    return this.text.charCodeAt(i);
+  }
   toString(): string {
     return this.text;
   }

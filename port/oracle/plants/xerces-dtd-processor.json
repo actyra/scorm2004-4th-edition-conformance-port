@@ -1,0 +1,1091 @@
+{
+ "plants": [
+  {
+   "name": "XMLDTDProcessor#reset: logical (XMLDTDProcessor.ts line 236)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (!isJava(e, \"XMLConfigurationException\") && !isJava(e, \"ClassCastException\")) throw e;",
+   "to": "      if (!isJava(e, \"XMLConfigurationException\") || !isJava(e, \"ClassCastException\")) throw e;"
+  },
+  {
+   "name": "XMLDTDProcessor#reset: equality (XMLDTDProcessor.ts line 239)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (this.fValidator !== null) {",
+   "to": "    if (this.fValidator === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startExternalSubset: equality (XMLDTDProcessor.ts line 283)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  startExternalSubset(xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  startExternalSubset(xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endExternalSubset: equality (XMLDTDProcessor.ts line 293)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endExternalSubset(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  endExternalSubset(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#checkStandaloneEntityRef: relational (XMLDTDProcessor.ts line 304)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (n > -1) {",
+   "to": "    if (n >= -1) {"
+  },
+  {
+   "name": "XMLDTDProcessor#checkStandaloneEntityRef: constant (XMLDTDProcessor.ts line 307)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        deref(xMLErrorReporter).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"MSG_REFERENCE_TO_EXTERNALLY_DECLARED_ENTITY_WHEN_STANDALONE\", [string], 1);",
+   "to": "        deref(xMLErrorReporter).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", \"MSG_REFERENCE_TO_EXTERNALLY_DECLARED_ENTITY_WHEN_STANDALONE\", [string], 1);"
+  },
+  {
+   "name": "XMLDTDProcessor#comment: equality (XMLDTDProcessor.ts line 314)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  comment(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  comment(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#processingInstruction: equality (XMLDTDProcessor.ts line 324)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  processingInstruction(string: string | null, xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  processingInstruction(string: string | null, xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startDTD: equality (XMLDTDProcessor.ts line 339)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      this.fDTDGrammar$$XMLDTDProcessor = this.fGrammarBucket$$XMLDTDProcessor!.getActiveGrammar();\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "      this.fDTDGrammar$$XMLDTDProcessor = this.fGrammarBucket$$XMLDTDProcessor!.getActiveGrammar();\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#ignoredCharacters: equality (XMLDTDProcessor.ts line 349)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  ignoredCharacters(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  ignoredCharacters(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#textDecl: equality (XMLDTDProcessor.ts line 359)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  textDecl$SSO(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  textDecl$SSO(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startParameterEntity: equality (XMLDTDProcessor.ts line 372)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (this.fPerformValidation$$XMLDTDProcessor && this.fDTDGrammar$$XMLDTDProcessor !== null && deref(this.fGrammarBucket$$XMLDTDProcessor).getStandalone()) { XMLDTDProcessor.checkStandaloneEntityRef(string, this.fDTDGrammar$$XMLDTDProcessor, this.fEntityDecl$$XMLDTDProcessor, this.fErrorReporter$$XMLDTDProcessor); }\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "    if (this.fPerformValidation$$XMLDTDProcessor && this.fDTDGrammar$$XMLDTDProcessor !== null && deref(this.fGrammarBucket$$XMLDTDProcessor).getStandalone()) { XMLDTDProcessor.checkStandaloneEntityRef(string, this.fDTDGrammar$$XMLDTDProcessor, this.fEntityDecl$$XMLDTDProcessor, this.fErrorReporter$$XMLDTDProcessor); }\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endParameterEntity: equality (XMLDTDProcessor.ts line 382)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endParameterEntity(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  endParameterEntity(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#elementDecl: constant (XMLDTDProcessor.ts line 394)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        deref(this.fErrorReporter$$XMLDTDProcessor).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"MSG_ELEMENT_ALREADY_DECLARED\", [string], 1);",
+   "to": "        deref(this.fErrorReporter$$XMLDTDProcessor).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", \"MSG_ELEMENT_ALREADY_DECLARED\", [string], 1);"
+  },
+  {
+   "name": "XMLDTDProcessor#elementDecl: equality (XMLDTDProcessor.ts line 399)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        this.fDTDElementDecls!.addElement(string);\n      }\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "        this.fDTDElementDecls!.addElement(string);\n      }\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startAttlist: equality (XMLDTDProcessor.ts line 409)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  startAttlist(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  startAttlist(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: equality (XMLDTDProcessor.ts line 428)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (string3 !== XMLSymbols.fCDATASymbol && xMLString !== null) {",
+   "to": "    if (string3 === XMLSymbols.fCDATASymbol && xMLString !== null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: constant (XMLDTDProcessor.ts line 435)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (dTDGrammar!.getAttributeDeclIndex(n, string2) !== -1) {",
+   "to": "      if (dTDGrammar!.getAttributeDeclIndex(n, string2) !== -2) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endAttlist: equality (XMLDTDProcessor.ts line 514)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endAttlist(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  endAttlist(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#internalEntityDecl: equality (XMLDTDProcessor.ts line 524)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, xMLString2: XMLString | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor !== null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();",
+   "to": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, xMLString2: XMLString | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor === null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();"
+  },
+  {
+   "name": "XMLDTDProcessor#internalEntityDecl: constant (XMLDTDProcessor.ts line 526)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, xMLString2: XMLString | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor !== null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();\n    const n = deref(dTDGrammar).getEntityDeclIndex(string);\n    if (n === -1) {",
+   "to": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, xMLString2: XMLString | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor !== null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();\n    const n = deref(dTDGrammar).getEntityDeclIndex(string);\n    if (n === -2) {"
+  },
+  {
+   "name": "XMLDTDProcessor#externalEntityDecl: equality (XMLDTDProcessor.ts line 538)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  externalEntityDecl(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor !== null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();",
+   "to": "  externalEntityDecl(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor === null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();"
+  },
+  {
+   "name": "XMLDTDProcessor#externalEntityDecl: constant (XMLDTDProcessor.ts line 540)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  externalEntityDecl(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor !== null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();\n    const n = deref(dTDGrammar).getEntityDeclIndex(string);\n    if (n === -1) {",
+   "to": "  externalEntityDecl(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    const dTDGrammar = this.fDTDGrammar$$XMLDTDProcessor !== null ? this.fDTDGrammar$$XMLDTDProcessor : deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar();\n    const n = deref(dTDGrammar).getEntityDeclIndex(string);\n    if (n === -2) {"
+  },
+  {
+   "name": "XMLDTDProcessor#unparsedEntityDecl: equality (XMLDTDProcessor.ts line 555)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      deref(this.fNDataDeclNotations).put(string!, string2!);\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "      deref(this.fNDataDeclNotations).put(string!, string2!);\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#notationDecl: equality (XMLDTDProcessor.ts line 565)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  notationDecl(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  notationDecl(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startConditional: equality (XMLDTDProcessor.ts line 575)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    this.fInDTDIgnore = s === 1;",
+   "to": "    this.fInDTDIgnore = s !== 1;"
+  },
+  {
+   "name": "XMLDTDProcessor#endConditional: equality (XMLDTDProcessor.ts line 587)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    this.fInDTDIgnore = false;\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "    this.fInDTDIgnore = false;\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: equality (XMLDTDProcessor.ts line 597)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endDTD(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  endDTD(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: constant (XMLDTDProcessor.ts line 609)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        if (deref(dTDGrammar).getNotationDeclIndex(string2) === -1) {",
+   "to": "        if (deref(dTDGrammar).getNotationDeclIndex(string2) === -2) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startContentModel: equality (XMLDTDProcessor.ts line 635)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      deref(this.fMixedElementTypes).removeAllElements();\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "      deref(this.fMixedElementTypes).removeAllElements();\n    }\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#any: equality (XMLDTDProcessor.ts line 645)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  any(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  any(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#empty: equality (XMLDTDProcessor.ts line 655)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  empty(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  empty(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#startGroup: equality (XMLDTDProcessor.ts line 666)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    this.fMixed$$XMLDTDProcessor = false;\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "    this.fMixed$$XMLDTDProcessor = false;\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#pcdata: equality (XMLDTDProcessor.ts line 677)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    this.fMixed$$XMLDTDProcessor = true;\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "    this.fMixed$$XMLDTDProcessor = true;\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#element: logical (XMLDTDProcessor.ts line 687)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (this.fMixed$$XMLDTDProcessor && this.fValidation$$XMLDTDProcessor) {",
+   "to": "    if (this.fMixed$$XMLDTDProcessor || this.fValidation$$XMLDTDProcessor) {"
+  },
+  {
+   "name": "XMLDTDProcessor#element: constant (XMLDTDProcessor.ts line 689)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        deref(this.fErrorReporter$$XMLDTDProcessor).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"DuplicateTypeInMixedContent\", [this.fDTDElementDeclName, string], 1);",
+   "to": "        deref(this.fErrorReporter$$XMLDTDProcessor).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", \"DuplicateTypeInMixedContent\", [this.fDTDElementDeclName, string], 1);"
+  },
+  {
+   "name": "XMLDTDProcessor#separator: equality (XMLDTDProcessor.ts line 704)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  separator(s: number, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  separator(s: number, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#occurrence: equality (XMLDTDProcessor.ts line 714)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  occurrence(s: number, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  occurrence(s: number, augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endGroup: equality (XMLDTDProcessor.ts line 724)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endGroup(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  endGroup(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endContentModel: equality (XMLDTDProcessor.ts line 734)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endContentModel$O(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor !== null) {",
+   "to": "  endContentModel$O(augmentations: Augmentations | null): void {\n    if (this.fDTDGrammar$$XMLDTDProcessor === null) {"
+  },
+  {
+   "name": "XMLDTDProcessor#normalizeDefaultAttrValue: relational (XMLDTDProcessor.ts line 747)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    for (let i = xMLString.offset; i < n3; i++) {",
+   "to": "    for (let i = xMLString.offset; i <= n3; i++) {"
+  },
+  {
+   "name": "XMLDTDProcessor#normalizeDefaultAttrValue: equality (XMLDTDProcessor.ts line 748)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (readChar(xMLString.ch, i) === 0x20) {",
+   "to": "      if (readChar(xMLString.ch, i) !== 0x20) {"
+  },
+  {
+   "name": "XMLDTDProcessor#init: equality (XMLDTDProcessor.ts line 774)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (this.fNotationEnumVals === null) {",
+   "to": "      if (this.fNotationEnumVals !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#<init>: constant (XMLDTDValidator.ts line 271)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.fCurrentElement$$XMLDTDValidator = QName.new$();\n    this.fCurrentElementIndex$$XMLDTDValidator = -1;",
+   "to": "    this.fCurrentElement$$XMLDTDValidator = QName.new$();\n    this.fCurrentElementIndex$$XMLDTDValidator = -2;"
+  },
+  {
+   "name": "XMLDTDValidator#<init>: relational (XMLDTDValidator.ts line 290)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    for (let i = 0; i < this.fElementQNamePartsStack.length; i++) {",
+   "to": "    for (let i = 0; i <= this.fElementQNamePartsStack.length; i++) {"
+  },
+  {
+   "name": "XMLDTDValidator#reset: constant (XMLDTDValidator.ts line 313)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.fInElementContent = false;\n    this.fCurrentElementIndex$$XMLDTDValidator = -1;",
+   "to": "    this.fInElementContent = false;\n    this.fCurrentElementIndex$$XMLDTDValidator = -2;"
+  },
+  {
+   "name": "XMLDTDValidator#startDocument: equality (XMLDTDValidator.ts line 393)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fGrammarPool$$XMLDTDValidator !== null) {",
+   "to": "    if (this.fGrammarPool$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#startDocument: relational (XMLDTDValidator.ts line 395)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      for (let i = 0; i < deref(grammarArray).length; i++) {",
+   "to": "      for (let i = 0; i <= deref(grammarArray).length; i++) {"
+  },
+  {
+   "name": "XMLDTDValidator#xmlDecl: equality (XMLDTDValidator.ts line 407)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(this.fGrammarBucket$$XMLDTDValidator).setStandalone(string3 !== null && string3 === \"yes\");",
+   "to": "    deref(this.fGrammarBucket$$XMLDTDValidator).setStandalone(string3 === null && string3 === \"yes\");"
+  },
+  {
+   "name": "XMLDTDValidator#doctypeDecl: equality (XMLDTDValidator.ts line 419)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fDTDGrammar$$XMLDTDValidator === null && this.fGrammarPool$$XMLDTDValidator !== null) {",
+   "to": "    if (this.fDTDGrammar$$XMLDTDValidator !== null && this.fGrammarPool$$XMLDTDValidator !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#startPrefixMapping: equality (XMLDTDValidator.ts line 435)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  startPrefixMapping(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  startPrefixMapping(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#startElement: equality (XMLDTDValidator.ts line 443)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.handleStartElement$OO(qName, xMLAttributes);\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "    this.handleStartElement$OO(qName, xMLAttributes);\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#emptyElement: equality (XMLDTDValidator.ts line 451)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    const bl = this.handleStartElement$OO(qName, xMLAttributes);\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "    const bl = this.handleStartElement$OO(qName, xMLAttributes);\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#characters: relational (XMLDTDValidator.ts line 463)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    for (let i = deref(xMLString).offset; i < xMLString!.offset + xMLString!.length; i++) {",
+   "to": "    for (let i = deref(xMLString).offset; i <= xMLString!.offset + xMLString!.length; i++) {"
+  },
+  {
+   "name": "XMLDTDValidator#characters: equality (XMLDTDValidator.ts line 469)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fInElementContent && bl2 && !this.fInCDATASection$$XMLDTDValidator && this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "    if (this.fInElementContent && bl2 && !this.fInCDATASection$$XMLDTDValidator && this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#ignorableWhitespace: equality (XMLDTDValidator.ts line 493)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  ignorableWhitespace(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  ignorableWhitespace(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#endPrefixMapping: equality (XMLDTDValidator.ts line 505)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  endPrefixMapping(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  endPrefixMapping(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#startCDATA: logical (XMLDTDValidator.ts line 512)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fPerformValidation$$XMLDTDValidator && this.fInElementContent) {",
+   "to": "    if (this.fPerformValidation$$XMLDTDValidator || this.fInElementContent) {"
+  },
+  {
+   "name": "XMLDTDValidator#startCDATA: equality (XMLDTDValidator.ts line 516)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.fInCDATASection$$XMLDTDValidator = true;\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "    this.fInCDATASection$$XMLDTDValidator = true;\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#endCDATA: equality (XMLDTDValidator.ts line 524)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.fInCDATASection$$XMLDTDValidator = false;\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "    this.fInCDATASection$$XMLDTDValidator = false;\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#endDocument: equality (XMLDTDValidator.ts line 531)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  endDocument(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  endDocument(augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#comment: equality (XMLDTDValidator.ts line 538)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  comment(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  comment(xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#processingInstruction: equality (XMLDTDValidator.ts line 545)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  processingInstruction(string: string | null, xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  processingInstruction(string: string | null, xMLString: XMLString | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#startGeneralEntity: equality (XMLDTDValidator.ts line 552)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fPerformValidation$$XMLDTDValidator && this.fDTDGrammar$$XMLDTDValidator !== null && deref(this.fGrammarBucket$$XMLDTDValidator).getStandalone()) {",
+   "to": "    if (this.fPerformValidation$$XMLDTDValidator && this.fDTDGrammar$$XMLDTDValidator === null && deref(this.fGrammarBucket$$XMLDTDValidator).getStandalone()) {"
+  },
+  {
+   "name": "XMLDTDValidator#endGeneralEntity: equality (XMLDTDValidator.ts line 562)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  endGeneralEntity(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  endGeneralEntity(string: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#textDecl: equality (XMLDTDValidator.ts line 569)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  textDecl$SSO(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "  textDecl$SSO(string: string | null, string2: string | null, augmentations: Augmentations | null): void {\n    if (this.fDocumentHandler$$XMLDTDValidator === null) {"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: equality (XMLDTDValidator.ts line 576)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (n !== -1 && this.fDTDGrammar$$XMLDTDValidator !== null) {",
+   "to": "    if (n === -1 && this.fDTDGrammar$$XMLDTDValidator !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: constant (XMLDTDValidator.ts line 579)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      for (let i = this.fDTDGrammar$$XMLDTDValidator.getFirstAttributeDeclIndex(n); i !== -1; i = this.fDTDGrammar$$XMLDTDValidator.getNextAttributeDeclIndex(i)) {",
+   "to": "      for (let i = this.fDTDGrammar$$XMLDTDValidator.getFirstAttributeDeclIndex(n); i !== -2; i = this.fDTDGrammar$$XMLDTDValidator.getNextAttributeDeclIndex(i)) {"
+  },
+  {
+   "name": "XMLDTDValidator#getExternalEntityRefInAttrValue: equality (XMLDTDValidator.ts line 687)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    for (let i = string!.indexOf(\"&\"); i !== -1; i = string!.indexOf(\"&\", i + 1)) {",
+   "to": "    for (let i = string!.indexOf(\"&\"); i === -1; i = string!.indexOf(\"&\", i + 1)) {"
+  },
+  {
+   "name": "XMLDTDValidator#getExternalEntityRefInAttrValue: relational (XMLDTDValidator.ts line 688)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (i + 1 < n && string!.charCodeAt(i + 1) !== 0x23) {",
+   "to": "      if (i + 1 <= n && string!.charCodeAt(i + 1) !== 0x23) {"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: constant (XMLDTDValidator.ts line 707)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      case 1: {",
+   "to": "      case 2: {"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: equality (XMLDTDValidator.ts line 725)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        if (stringArray === null) {",
+   "to": "        if (stringArray !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#normalizeAttrValue: constant (XMLDTDValidator.ts line 798)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    let n2 = 0;",
+   "to": "    let n2 = 1;"
+  },
+  {
+   "name": "XMLDTDValidator#normalizeAttrValue: relational (XMLDTDValidator.ts line 804)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    for (let i = 0; i < cArray.length; i++) {",
+   "to": "    for (let i = 0; i <= cArray.length; i++) {"
+  },
+  {
+   "name": "XMLDTDValidator#rootElementSpecified: equality (XMLDTDValidator.ts line 838)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (string === null || string !== string2) {",
+   "to": "      if (string !== null || string !== string2) {"
+  },
+  {
+   "name": "XMLDTDValidator#rootElementSpecified: constant (XMLDTDValidator.ts line 839)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        deref(this.fErrorReporter$$XMLDTDValidator).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"RootElementTypeMustMatchDoctypedecl\", [string, string2], 1);",
+   "to": "        deref(this.fErrorReporter$$XMLDTDValidator).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", \"RootElementTypeMustMatchDoctypedecl\", [string, string2], 1);"
+  },
+  {
+   "name": "XMLDTDValidator#checkContent: equality (XMLDTDValidator.ts line 848)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (n4 === 1) {",
+   "to": "    if (n4 !== 1) {"
+  },
+  {
+   "name": "XMLDTDValidator#checkContent: constant (XMLDTDValidator.ts line 849)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (n3 !== 0) {",
+   "to": "      if (n3 !== 1) {"
+  },
+  {
+   "name": "XMLDTDValidator#getContentSpecType: constant (XMLDTDValidator.ts line 863)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    let s = -1;",
+   "to": "    let s = -2;"
+  },
+  {
+   "name": "XMLDTDValidator#charDataInContent: relational (XMLDTDValidator.ts line 872)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  private charDataInContent(): void {\n    if (deref(this.fElementChildren).length <= this.fElementChildrenLength) {",
+   "to": "  private charDataInContent(): void {\n    if (deref(this.fElementChildren).length < this.fElementChildrenLength) {"
+  },
+  {
+   "name": "XMLDTDValidator#charDataInContent: constant (XMLDTDValidator.ts line 873)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      const qNameArray = newArray<QName | null>(this.fElementChildren!.length * 2, null);",
+   "to": "      const qNameArray = newArray<QName | null>(this.fElementChildren!.length * 3, null);"
+  },
+  {
+   "name": "XMLDTDValidator#getAttributeTypeName: constant (XMLDTDValidator.ts line 891)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  private getAttributeTypeName(xMLAttributeDecl: XMLAttributeDecl | null): string | null {\n    switch (deref(deref(xMLAttributeDecl).simpleType).type) {\n      case 1:",
+   "to": "  private getAttributeTypeName(xMLAttributeDecl: XMLAttributeDecl | null): string | null {\n    switch (deref(deref(xMLAttributeDecl).simpleType).type) {\n      case 2:"
+  },
+  {
+   "name": "XMLDTDValidator#getAttributeTypeName: relational (XMLDTDValidator.ts line 896)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        for (let i = 0; i < deref(xMLAttributeDecl!.simpleType!.enumeration).length; i++) {",
+   "to": "        for (let i = 0; i <= deref(xMLAttributeDecl!.simpleType!.enumeration).length; i++) {"
+  },
+  {
+   "name": "XMLDTDValidator#ensureStackCapacity: equality (XMLDTDValidator.ts line 938)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (n === deref(this.fElementQNamePartsStack).length) {",
+   "to": "    if (n !== deref(this.fElementQNamePartsStack).length) {"
+  },
+  {
+   "name": "XMLDTDValidator#ensureStackCapacity: constant (XMLDTDValidator.ts line 939)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      const qNameArray = newArray<QName | null>(n * 2, null);",
+   "to": "      const qNameArray = newArray<QName | null>(n * 3, null);"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: logical (XMLDTDValidator.ts line 959)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.fPerformValidation$$XMLDTDValidator = this.fValidation$$XMLDTDValidator && (!this.fDynamicValidation$$XMLDTDValidator || this.fSeenDoctypeDecl$$XMLDTDValidator) && (this.fDTDValidation$$XMLDTDValidator || this.fSeenDoctypeDecl$$XMLDTDValidator);",
+   "to": "    this.fPerformValidation$$XMLDTDValidator = this.fValidation$$XMLDTDValidator || (!this.fDynamicValidation$$XMLDTDValidator || this.fSeenDoctypeDecl$$XMLDTDValidator) && (this.fDTDValidation$$XMLDTDValidator || this.fSeenDoctypeDecl$$XMLDTDValidator);"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: equality (XMLDTDValidator.ts line 966)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      this.rootElementSpecified(qName);\n    }\n    if (this.fDTDGrammar$$XMLDTDValidator === null) {",
+   "to": "      this.rootElementSpecified(qName);\n    }\n    if (this.fDTDGrammar$$XMLDTDValidator !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: equality (XMLDTDValidator.ts line 1026)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (n !== -1 && this.fCurrentContentSpecType !== -1) {",
+   "to": "      if (n === -1 && this.fCurrentContentSpecType !== -1) {"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: constant (XMLDTDValidator.ts line 1028)",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        const n2 = at(this.fElementChildrenOffsetStack, this.fElementDepth$$XMLDTDValidator + 1) + 1;",
+   "to": "        const n2 = at(this.fElementChildrenOffsetStack, this.fElementDepth$$XMLDTDValidator + 2) + 1;"
+  },
+  {
+   "name": "XMLDTDProcessor#reset: validation's default when not recognized",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      this.fValidation$$XMLDTDProcessor = false;",
+   "to": "      this.fValidation$$XMLDTDProcessor = true;"
+  },
+  {
+   "name": "XMLDTDProcessor#reset: DTD validation's default when not recognized",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      this.fDTDValidation$$XMLDTDProcessor = true;",
+   "to": "      this.fDTDValidation$$XMLDTDProcessor = false;"
+  },
+  {
+   "name": "XMLDTDProcessor#reset: the validator's ClassCastException not caught",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (!isJava(e, \"XMLConfigurationException\") && !isJava(e, \"ClassCastException\")) throw e;",
+   "to": "      if (!isJava(e, \"XMLConfigurationException\")) throw e;"
+  },
+  {
+   "name": "XMLDTDProcessor#reset: the validator's catch widened to XNIException",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (!isJava(e, \"XMLConfigurationException\") && !isJava(e, \"ClassCastException\")) throw e;",
+   "to": "      if (!isJava(e, \"XMLConfigurationException\") && !isJava(e, \"ClassCastException\") && !isJava(e, \"XNIException\")) throw e;"
+  },
+  {
+   "name": "XMLDTDProcessor#reset(): the unparsed entities' notations not cleared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    deref(this.fNDataDeclNotations).clear();\n    this.init$$XMLDTDProcessor();",
+   "to": "    this.init$$XMLDTDProcessor();"
+  },
+  {
+   "name": "XMLDTDProcessor#getRecognizedFeatures: the array itself, not a copy",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    return XMLDTDProcessor.RECOGNIZED_FEATURES!.slice();",
+   "to": "    return XMLDTDProcessor.RECOGNIZED_FEATURES!;"
+  },
+  {
+   "name": "XMLDTDProcessor#startDTD: the declared element names not cleared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    deref(this.fDTDElementDecls).removeAllElements();\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#startDTD: an immutable grammar taken",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (!deref(deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar()).isImmutable()) {",
+   "to": "    if (deref(deref(this.fGrammarBucket$$XMLDTDProcessor).getActiveGrammar()).isImmutable() || true) {"
+  },
+  {
+   "name": "XMLDTDProcessor#elementDecl: an element declared twice a warning",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "\"MSG_ELEMENT_ALREADY_DECLARED\", [string], 1);",
+   "to": "\"MSG_ELEMENT_ALREADY_DECLARED\", [string], 0);"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: CDATA defaults normalized too",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    if (string3 !== XMLSymbols.fCDATASymbol && xMLString !== null) {\n      this.normalizeDefaultAttrValue(xMLString);",
+   "to": "    if (xMLString !== null) {\n      this.normalizeDefaultAttrValue(xMLString);"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: the duplicate an error",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "\"MSG_DUPLICATE_ATTRIBUTE_DEFINITION\", [string, string2], 0);",
+   "to": "\"MSG_DUPLICATE_ATTRIBUTE_DEFINITION\", [string, string2], 1);"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: an ID default with no default type allowed",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "(string4 === null || (string4 !== XMLSymbols.fIMPLIEDSymbol && string4 !== XMLSymbols.fREQUIREDSymbol))",
+   "to": "(string4 !== null && string4 !== XMLSymbols.fIMPLIEDSymbol && string4 !== XMLSymbols.fREQUIREDSymbol)"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: the two ID attributes' names swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "\"MSG_MORE_THAN_ONE_ID_ATTRIBUTE\", [string, string5, string2], 1);",
+   "to": "\"MSG_MORE_THAN_ONE_ID_ATTRIBUTE\", [string, string2, string5], 1);"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: a duplicate ID reported as a second",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "          this.fTableOfIDAttributeNames!.put(string!, string2!);\n        } else if (!bl) {",
+   "to": "          this.fTableOfIDAttributeNames!.put(string!, string2!);\n        } else {"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: NOTATION value and attribute name swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "          deref(this.fNotationEnumVals).put(stringArray![i]!, string2!);",
+   "to": "          deref(this.fNotationEnumVals).put(string2!, stringArray![i]!);"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: #REQUIRED defaults checked, not #FIXED",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "(string4 === null || (string4 !== null && string4 === XMLSymbols.fFIXEDSymbol))",
+   "to": "(string4 === null || (string4 !== null && string4 === XMLSymbols.fREQUIREDSymbol))"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: an enumerated default never in the list",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "              if (xMLString.equals$S(stringArray![i])) {",
+   "to": "              if (!xMLString.equals$S(stringArray![i])) {"
+  },
+  {
+   "name": "XMLDTDProcessor#attributeDecl: the invalid default's report dropped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "          deref(this.fErrorReporter$$XMLDTDProcessor).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"MSG_ATT_DEFAULT_INVALID\", [string2, string7], 1);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: the pool not told",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        this.fGrammarPool$$XMLDTDProcessor.cacheGrammars(\"http://www.w3.org/TR/REC-xml\", [this.fDTDGrammar$$XMLDTDProcessor as Grammar]);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: the unparsed entity and its notation swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "\"MSG_NOTATION_NOT_DECLARED_FOR_UNPARSED_ENTITYDECL\", [string, string2], 1);",
+   "to": "\"MSG_NOTATION_NOT_DECLARED_FOR_UNPARSED_ENTITYDECL\", [string2, string], 1);"
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: the unparsed entities checked by name, not notation",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        if (deref(dTDGrammar).getNotationDeclIndex(string2) === -1) {",
+   "to": "        if (deref(dTDGrammar).getNotationDeclIndex(string) === -1) {"
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: the ID table kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      this.fTableOfIDAttributeNames = null;\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#endDTD: the NOTATION table kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      this.fTableOfNOTATIONAttributeNames = null;\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#startContentModel: the mixed types not cleared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      deref(this.fMixedElementTypes).removeAllElements();\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#startGroup: a group taken as mixed",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    this.fMixed$$XMLDTDProcessor = false;",
+   "to": "    this.fMixed$$XMLDTDProcessor = true;"
+  },
+  {
+   "name": "XMLDTDProcessor#element: the type not remembered",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "        this.fMixedElementTypes!.addElement(string);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#normalizeDefaultAttrValue: a trailing space kept when trimmed",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (bl) {\n        n2--;\n      }",
+   "to": "      if (!bl) {\n        n2--;\n      }"
+  },
+  {
+   "name": "XMLDTDProcessor#normalizeDefaultAttrValue: leading spaces kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  private normalizeDefaultAttrValue(xMLString: XMLString): boolean {\n    let bl = true;",
+   "to": "  private normalizeDefaultAttrValue(xMLString: XMLString): boolean {\n    let bl = false;"
+  },
+  {
+   "name": "XMLDTDProcessor#normalizeDefaultAttrValue: the length not set",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      xMLString.length = n2 - xMLString.offset;\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#init: the NOTATION values not cleared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      this.fNotationEnumVals.clear();\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#startConditional: INCLUDE taken as IGNORE",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "    this.fInDTDIgnore = s === 1;",
+   "to": "    this.fInDTDIgnore = s === 0;"
+  },
+  {
+   "name": "XMLDTDProcessor#endConditional: still ignoring",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "  endConditional(augmentations: Augmentations | null): void {\n    this.fInDTDIgnore = false;",
+   "to": "  endConditional(augmentations: Augmentations | null): void {\n    this.fInDTDIgnore = true;"
+  },
+  {
+   "name": "XMLDTDProcessor#unparsedEntityDecl: not remembered",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      deref(this.fNDataDeclNotations).put(string!, string2!);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDProcessor#checkStandaloneEntityRef: an external entity not reported",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDProcessor.ts",
+   "from": "      if (deref(xMLEntityDecl).inExternal) {",
+   "to": "      if (!deref(xMLEntityDecl).inExternal) {"
+  },
+  {
+   "name": "XMLDTDValidator#reset: namespaces' default when not recognized",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      this.fNamespaces$$XMLDTDValidator = true;",
+   "to": "      this.fNamespaces$$XMLDTDValidator = false;"
+  },
+  {
+   "name": "XMLDTDValidator#reset: the bucket not cleared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(this.fGrammarBucket$$XMLDTDValidator).clear();\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#reset: the depth not reset",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    this.fElementDepth$$XMLDTDValidator = -1;\n    this.init$$XMLDTDValidator();",
+   "to": "    this.init$$XMLDTDValidator();"
+  },
+  {
+   "name": "XMLDTDValidator#reset: the root element not cleared",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(this.fRootElement).clear();\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#reset: the ID tables not reset",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(this.fValidationState$$XMLDTDValidator).resetIDTables();\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#startDocument: the pool's grammars not put in the bucket",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      for (let i = 0; i < deref(grammarArray).length; i++) {\n        deref(this.fGrammarBucket$$XMLDTDValidator).putGrammar(javaCheckCast(grammarArray![i], isDTDGrammar, \"org.apache.xerces.impl.dtd.DTDGrammar\"));\n      }",
+   "to": "      deref(grammarArray);"
+  },
+  {
+   "name": "XMLDTDValidator#xmlDecl: standalone read as \"no\"",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(this.fGrammarBucket$$XMLDTDValidator).setStandalone(string3 !== null && string3 === \"yes\");",
+   "to": "    deref(this.fGrammarBucket$$XMLDTDValidator).setStandalone(string3 !== null && string3 === \"no\");"
+  },
+  {
+   "name": "XMLDTDValidator#doctypeDecl: a found grammar not marked cached",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      deref(this.fValidationManager$$XMLDTDValidator).setCachedDTD(true);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#doctypeDecl: the pool asked first",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fDTDGrammar$$XMLDTDValidator === null && this.fGrammarPool$$XMLDTDValidator !== null) {",
+   "to": "    if (this.fGrammarPool$$XMLDTDValidator !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#characters: whitespace taken as text",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (!XMLChar.isSpace(readChar(xMLString!.ch, i))) {",
+   "to": "      if (XMLChar.isSpace(readChar(xMLString!.ch, i))) {"
+  },
+  {
+   "name": "XMLDTDValidator#characters: CDATA whitespace ignorable",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fInElementContent && bl2 && !this.fInCDATASection$$XMLDTDValidator && this.fDocumentHandler$$XMLDTDValidator !== null) {",
+   "to": "    if (this.fInElementContent && bl2 && this.fDocumentHandler$$XMLDTDValidator !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#characters: the standalone whitespace check dropped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "          deref(this.fErrorReporter$$XMLDTDValidator).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"MSG_WHITE_SPACE_IN_ELEMENT_CONTENT_WHEN_STANDALONE\", null, 1);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#characters: text in EMPTY content not counted",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (this.fCurrentContentSpecType === 1) {\n        this.charDataInContent();",
+   "to": "      if (this.fCurrentContentSpecType === 2) {\n        this.charDataInContent();"
+  },
+  {
+   "name": "XMLDTDValidator#startCDATA: not counted in element content",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fPerformValidation$$XMLDTDValidator && this.fInElementContent) {\n      this.charDataInContent();\n    }\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#startGeneralEntity: the standalone check dropped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      XMLDTDProcessor.checkStandaloneEntityRef(string, this.fDTDGrammar$$XMLDTDValidator, this.fEntityDecl$$XMLDTDValidator, this.fErrorReporter$$XMLDTDValidator);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: #FIXED taken as #REQUIRED",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        const bl2 = s === 2;",
+   "to": "        const bl2 = s === 1;"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: a specified attribute not found",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            if (xMLAttributes!.getQName(j) === string3) {",
+   "to": "            if (xMLAttributes!.getQName(j) !== string3) {"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: the name split without namespaces",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            if (this.fNamespaces$$XMLDTDValidator) {\n              const n3 = deref(string3).indexOf(\":\");",
+   "to": "            if (!this.fNamespaces$$XMLDTDValidator) {\n              const n3 = deref(string3).indexOf(\":\");"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: the prefix with its colon",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "                string = javaSubstring(string3!, 0, n3);",
+   "to": "                string = javaSubstring(string3!, 0, n3 + 1);"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: the local part with the colon",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "                string2 = javaSubstring(string3!, n3 + 1);",
+   "to": "                string2 = javaSubstring(string3!, n3);"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: the default not added",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            deref(xMLAttributes).addAttribute(this.fTempQName$$XMLDTDValidator, string4, string5);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: the undeclared attribute's names swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            const objectArray: unknown[] = [deref(qName).rawname, string6];",
+   "to": "            const objectArray: unknown[] = [string6, deref(qName).rawname];"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: the type not set",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "          xMLAttributes!.setType(k, string9);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: a #FIXED value never matching",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "              if (deref(string11) !== string12) {",
+   "to": "              if (deref(string11) === string12) {"
+  },
+  {
+   "name": "XMLDTDValidator#addDTDDefaultAttrsAndValidate: NOTATION values not validated",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            if (type === 1 || type === 2 || type === 3 || type === 4 || type === 5 || type === 6) {",
+   "to": "            if (type === 1 || type === 2 || type === 3 || type === 4 || type === 5) {"
+  },
+  {
+   "name": "XMLDTDValidator#getExternalEntityRefInAttrValue: character references followed",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (i + 1 < n && string!.charCodeAt(i + 1) !== 0x23) {",
+   "to": "      if (i + 1 < n && string!.charCodeAt(i + 1) === 0x23) {"
+  },
+  {
+   "name": "XMLDTDValidator#getExternalEntityRefInAttrValue: an \"&\" at the end read",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (i + 1 < n && string!.charCodeAt(i + 1) !== 0x23) {",
+   "to": "      if (i + 1 <= n && string!.charCodeAt(i + 1) !== 0x23) {"
+  },
+  {
+   "name": "XMLDTDValidator#getExternalEntityRefInAttrValue: no recursion into internal entities",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "          if (deref(this.fEntityDecl$$XMLDTDValidator).inExternal || (string2 = this.getExternalEntityRefInAttrValue(this.fEntityDecl$$XMLDTDValidator!.value)) !== null) {",
+   "to": "          if (deref(this.fEntityDecl$$XMLDTDValidator).inExternal) {"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: ENTITY and ENTITIES swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            deref(this.fValENTITIES).validate(string, this.fValidationState$$XMLDTDValidator);\n          } else {\n            deref(this.fValENTITY).validate(string, this.fValidationState$$XMLDTDValidator);",
+   "to": "            deref(this.fValENTITY).validate(string, this.fValidationState$$XMLDTDValidator);\n          } else {\n            deref(this.fValENTITIES).validate(string, this.fValidationState$$XMLDTDValidator);"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: the list's values without their spaces",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "              stringBuffer.append(String(stringArray[i]) + \" \");",
+   "to": "              stringBuffer.append(String(stringArray[i]));"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: the list as text, not the buffer",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "[deref(xMLAttributeDecl!.name).rawname, string, stringBuffer], 1);",
+   "to": "[deref(xMLAttributeDecl!.name).rawname, string, stringBuffer.toString().trim()], 1);"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: IDREFS' own key",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            string2 = \"IDREFSInvalid\";",
+   "to": "            string2 = \"IDREFInvalid\";"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: NMTOKENS' own key",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "\"NMTOKENSInvalid\", [string], 1);",
+   "to": "\"NMTOKENInvalid\", [string], 1);"
+  },
+  {
+   "name": "XMLDTDValidator#validateDTDattribute: an ID value not validated",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "          deref(this.fValID).validate(string, this.fValidationState$$XMLDTDValidator);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#normalizeAttrValue: the trailing space kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (n2 > 0 && this.fBuffer$$XMLDTDValidator!.charAt(n2 - 1) === 0x20) {",
+   "to": "    if (n2 > 0 && this.fBuffer$$XMLDTDValidator!.charAt(n2 - 1) === 0x21) {"
+  },
+  {
+   "name": "XMLDTDValidator#normalizeAttrValue: the buffer not emptied",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(this.fBuffer$$XMLDTDValidator).setLength(0);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#normalizeAttrValue: changed when it was not",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    return string !== string2;",
+   "to": "    return string === string2;"
+  },
+  {
+   "name": "XMLDTDValidator#normalizeAttrValue: inner runs kept",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        if (bl2 && !bl) {\n          bl2 = false;",
+   "to": "        if (!bl) {\n          bl2 = false;"
+  },
+  {
+   "name": "XMLDTDValidator#checkContent: EMPTY with children allowed",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (n3 !== 0) {\n        return 0;",
+   "to": "      if (n3 > 1) {\n        return 0;"
+  },
+  {
+   "name": "XMLDTDValidator#charDataInContent: the array not grown in time",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "  private charDataInContent(): void {\n    if (deref(this.fElementChildren).length <= this.fElementChildrenLength) {",
+   "to": "  private charDataInContent(): void {\n    if (deref(this.fElementChildren).length < this.fElementChildrenLength) {"
+  },
+  {
+   "name": "XMLDTDValidator#charDataInContent: not counted",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    deref(qName).clear();\n    this.fElementChildrenLength++;",
+   "to": "    deref(qName).clear();"
+  },
+  {
+   "name": "XMLDTDValidator#getAttributeTypeName: the enumeration's separator",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            stringBuffer += \"|\";",
+   "to": "            stringBuffer += \",\";"
+  },
+  {
+   "name": "XMLDTDValidator#init: no NOTATION validator",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        this.fValNOTATION = this.fDatatypeValidatorFactory$$XMLDTDValidator!.getBuiltInDV(XMLSymbols.fNOTATIONSymbol);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#ensureStackCapacity: the content types not grown",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      nArray = newArray<number>(n * 2, 0);\n      for (let i = 0; i < n; i++) nArray[i] = this.fContentSpecTypeStack![i]; // System.arraycopy (header)\n      this.fContentSpecTypeStack = nArray;\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: dynamic validation ignoring the doctype",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "(!this.fDynamicValidation$$XMLDTDValidator || this.fSeenDoctypeDecl$$XMLDTDValidator)",
+   "to": "(!this.fDynamicValidation$$XMLDTDValidator)"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: the schema feature ignoring the doctype",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "(this.fDTDValidation$$XMLDTDValidator || this.fSeenDoctypeDecl$$XMLDTDValidator)",
+   "to": "(this.fDTDValidation$$XMLDTDValidator)"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: the grammar not found reported each time",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        this.fSkipValidation = true;\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: the document source kept in the pipeline",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        this.fDocumentSource$$XMLDTDValidator.setDocumentHandler$XMLDocumentHandler(this.fDocumentHandler$$XMLDTDValidator);\n        return true;",
+   "to": "        this.fDocumentSource$$XMLDTDValidator.setDocumentHandler$XMLDocumentHandler(this.fDocumentHandler$$XMLDTDValidator);\n        return false;"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: the offset stack not grown in time",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      if (deref(this.fElementChildrenOffsetStack).length <= this.fElementDepth$$XMLDTDValidator) {",
+   "to": "      if (deref(this.fElementChildrenOffsetStack).length < this.fElementDepth$$XMLDTDValidator) {"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: the children array not doubled",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "        const qNameArray = newArray<QName | null>(this.fElementChildrenLength * 2, null);",
+   "to": "        const qNameArray = newArray<QName | null>(this.fElementChildrenLength + 1, null);"
+  },
+  {
+   "name": "XMLDTDValidator#handleStartElement: the element not counted as a child",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      deref(qName2).setValues$O(qName);\n      this.fElementChildrenLength++;",
+   "to": "      deref(qName2).setValues$O(qName);"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: invalid and incomplete swapped",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "            const string = n4 !== n3 ? \"MSG_CONTENT_INVALID\" : \"MSG_CONTENT_INCOMPLETE\";",
+   "to": "            const string = n4 === n3 ? \"MSG_CONTENT_INVALID\" : \"MSG_CONTENT_INCOMPLETE\";"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: an empty element's end passed on",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fDocumentHandler$$XMLDTDValidator !== null && !bl) {",
+   "to": "    if (this.fDocumentHandler$$XMLDTDValidator !== null) {"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: the underflow test one lower",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "    if (this.fElementDepth$$XMLDTDValidator < -1) {",
+   "to": "    if (this.fElementDepth$$XMLDTDValidator < -2) {"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: the IDREFs not checked",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "          deref(this.fErrorReporter$$XMLDTDValidator).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"MSG_ELEMENT_WITH_ID_REQUIRED\", [string], 1);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: the parent's element content not restored",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      this.fCurrentContentSpecType = at(this.fContentSpecTypeStack, this.fElementDepth$$XMLDTDValidator);\n      this.fInElementContent = this.fCurrentContentSpecType === 3;",
+   "to": "      this.fCurrentContentSpecType = at(this.fContentSpecTypeStack, this.fElementDepth$$XMLDTDValidator);"
+  },
+  {
+   "name": "XMLDTDValidator#handleEndElement: the children length not restored",
+   "file": "src/org/apache/xerces/impl/dtd/XMLDTDValidator.ts",
+   "from": "      this.fElementChildrenLength = at(this.fElementChildrenOffsetStack, this.fElementDepth$$XMLDTDValidator + 1) + 1;\n    }",
+   "to": "    }"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "XMLDTDValidator#getContentSpecType: n >= -1 for n > -1",
+   "reason": "getElementDecl returns false for a negative index (its first test, n < 0), so for n = -1 both forms give -1; the other indices agree. Run as a plant at #122: it survived every scenario."
+  }
+ ],
+ "hangs": []
+}

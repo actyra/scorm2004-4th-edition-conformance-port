@@ -106,6 +106,8 @@ export interface Step {
   properties?: unknown;
   /** The xmlEntityResolver double's answer: a ref or null. */
   resolves?: unknown;
+  initial?: unknown;
+  retrieves?: unknown;
   /** The inputStream double's close: "ioe" throws IOException "close". */
   closes?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
@@ -273,6 +275,9 @@ function convertArg(a: unknown, d: string | undefined): unknown {
     if (!a.every((u) => typeof u === "number" && Number.isInteger(u) && u >= 0 && u <= 65535)) throw new Error("replay: char[] argument must be code units");
     return Uint16Array.from(a as number[]);
   }
+  // An array of objects: each element converted for the component type, as the oracle's put recurses (so a
+  // String[] may hold {"intern": ...} elements, the symbols the DTD scanner passes in an enumeration).
+  if (d !== undefined && d.startsWith("[L") && Array.isArray(a)) return a.map((x) => convertArg(x, d.slice(1)));
   if (d === "C" && typeof a === "number" && !(Number.isInteger(a) && a >= 0 && a <= 65535)) throw new Error(`replay: char argument ${a} is not a code unit`);
   if (isLongParam && typeof a === "number") {
     if (!Number.isSafeInteger(a)) throw new Error(`replay: long argument ${a} is not a safe integer; use {"long": "..."}`);
