@@ -4,7 +4,10 @@
  * translated method is whole (translation-conventions.md section 2), with the fields those methods read or
  * write. A static or special call resolves to the class that declares the body; a virtual or interface call
  * resolves only in the classes the parse instantiates or that the required code creates (`new`), so an
- * interface with no such implementation is left to a call double. A class whose method runs, whose static
+ * interface with no such implementation is left to a call double. A call on a JDK owner is virtual too, so a
+ * Xerces override runs (UTF8Reader's read, through java.io.Reader), with what the JDK's body calls in turn
+ * (JDK_CALLBACKS: a Hashtable key's hashCode and equals) and through the JDK's superclasses (JDK_SUPERS), #119.
+ * A class whose method runs, whose static
  * member is used, or that is created brings its static initializer and its superclasses'. The held arm
  * (StandardParserConfiguration's configurePipeline building the schema validator, translation-conventions.md
  * "Held arms") is cut. Only members of the slice (ledger/xerces-slice.json) count.
@@ -30,6 +33,63 @@ function held(cls: string, sig: string, target: string): boolean {
   return cls === "org.apache.xerces.parsers.StandardParserConfiguration" && sig === "configurePipeline()V" && target.startsWith("org.apache.xerces.impl.xs.");
 }
 
+const OBJECT = "java.lang.Object";
+const HASH = "java.lang.Object#hashCode()I";
+const EQUALS = "java.lang.Object#equals(Ljava/lang/Object;)Z";
+const TO_STRING = "java.lang.Object#toString()Ljava/lang/String;";
+const LOCALIZED = "java.lang.Throwable#getLocalizedMessage()Ljava/lang/String;";
+const MESSAGE = "java.lang.Throwable#getMessage()Ljava/lang/String;";
+const ARRAY_CLONE = "java.lang.Object#clone()Ljava/lang/Object;";
+/**
+ * The JDK's own calls into methods a Xerces class may override (#119), "owner#signature" to the virtual calls
+ * the JDK's body makes, followed in turn. A Xerces call on a JDK owner is a virtual call like any other (an
+ * override in a class the parse instantiates or the required code creates runs); these are the calls the
+ * JDK then makes on its own. DFAContentModel.buildDFA keys a Hashtable with CMStateSet, so the Hashtable runs
+ * CMStateSet's hashCode and equals; a StringBuffer appending an object runs its toString, and Throwable's
+ * toString runs getLocalizedMessage, which runs getMessage (DatatypeException's). Java 8's bodies (the JDK
+ * oracle's), as far as the required code calls them.
+ */
+const JDK_CALLBACKS: Readonly<Record<string, readonly string[]>> = {
+  "java.util.Hashtable#get(Ljava/lang/Object;)Ljava/lang/Object;": [HASH, EQUALS],
+  "java.util.Hashtable#put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;": [HASH, EQUALS],
+  "java.util.Hashtable#containsKey(Ljava/lang/Object;)Z": [HASH, EQUALS],
+  "java.util.Hashtable#remove(Ljava/lang/Object;)Ljava/lang/Object;": [HASH, EQUALS],
+  "java.util.Vector#contains(Ljava/lang/Object;)Z": [EQUALS],
+  "java.util.Vector#indexOf(Ljava/lang/Object;)I": [EQUALS],
+  "java.util.Vector#removeElement(Ljava/lang/Object;)Z": [EQUALS],
+  "java.lang.StringBuffer#append(Ljava/lang/Object;)Ljava/lang/StringBuffer;": [TO_STRING],
+  "java.lang.String#valueOf(Ljava/lang/Object;)Ljava/lang/String;": [TO_STRING],
+  "java.io.PrintStream#println(Ljava/lang/Object;)V": [TO_STRING],
+  "java.io.PrintStream#print(Ljava/lang/Object;)V": [TO_STRING],
+  "java.io.PrintWriter#println(Ljava/lang/Object;)V": [TO_STRING],
+  "java.io.PrintWriter#print(Ljava/lang/Object;)V": [TO_STRING],
+  [TO_STRING]: [LOCALIZED],
+  "java.lang.Throwable#toString()Ljava/lang/String;": [LOCALIZED],
+  [LOCALIZED]: [MESSAGE],
+  "java.lang.Throwable#printStackTrace()V": [TO_STRING, "java.lang.Throwable#getCause()Ljava/lang/Throwable;"],
+  "java.lang.Throwable#printStackTrace(Ljava/io/PrintStream;)V": [TO_STRING, "java.lang.Throwable#getCause()Ljava/lang/Throwable;"],
+  "java.lang.Throwable#printStackTrace(Ljava/io/PrintWriter;)V": [TO_STRING, "java.lang.Throwable#getCause()Ljava/lang/Throwable;"],
+};
+/**
+ * The JDK superclasses and interfaces of the JDK classes that Xerces classes extend, as far as a call the
+ * required code makes is declared on them, so that a call on Throwable or on a SAX interface resolves in a
+ * Xerces subclass. Every chain ends at java.lang.Object without being listed (supers below).
+ */
+const JDK_SUPERS: Readonly<Record<string, readonly string[]>> = {
+  "java.lang.Exception": ["java.lang.Throwable"],
+  "java.lang.RuntimeException": ["java.lang.Exception"],
+  "java.lang.IllegalArgumentException": ["java.lang.RuntimeException"],
+  "java.lang.Error": ["java.lang.Throwable"],
+  "java.io.IOException": ["java.lang.Exception"],
+  "org.xml.sax.SAXException": ["java.lang.Exception"],
+  "org.xml.sax.SAXParseException": ["org.xml.sax.SAXException"],
+  "org.xml.sax.helpers.DefaultHandler": ["org.xml.sax.EntityResolver", "org.xml.sax.DTDHandler", "org.xml.sax.ContentHandler", "org.xml.sax.ErrorHandler"],
+  "org.xml.sax.helpers.XMLFilterImpl": ["org.xml.sax.XMLFilter", "org.xml.sax.XMLReader", "org.xml.sax.EntityResolver", "org.xml.sax.DTDHandler", "org.xml.sax.ContentHandler", "org.xml.sax.ErrorHandler"],
+  "org.xml.sax.XMLFilter": ["org.xml.sax.XMLReader"],
+  "org.xml.sax.helpers.LocatorImpl": ["org.xml.sax.Locator"],
+  "org.xml.sax.ext.Locator2": ["org.xml.sax.Locator"],
+};
+
 export interface SaxRequired {
   /** class -> member keys ("name(desc)ret" for methods, "name:desc" for fields), sorted; slice members only. */
   members: Map<string, string[]>;
@@ -51,11 +111,16 @@ export function saxRequired(): SaxRequired {
       if (!x || out.includes(x)) return;
       out.push(x);
       const ci = info.get(x);
-      if (!ci) return;
+      if (!ci) {
+        for (const s of JDK_SUPERS[x] ?? []) walk(s);
+        return;
+      }
       walk(ci.superName === null ? null : dots(ci.superName));
       for (const i of ci.interfaces) walk(dots(i));
     };
     walk(c);
+    // Every class is an Object, whichever JDK class ends its chain within the slice.
+    if (!out.includes(OBJECT)) out.push(OBJECT);
     ancestors.set(c, out);
     return out;
   };
@@ -99,6 +164,13 @@ export function saxRequired(): SaxRequired {
   }
   /** Virtual and interface calls, [declared owner, signature], resolved again whenever inst grows. */
   const virtual = new Map<string, [string, string]>();
+  /** A virtual call on a JDK owner, "owner#signature", and the calls the JDK's body makes in turn. */
+  const jdkCall = (k: string): void => {
+    if (virtual.has(k)) return;
+    const h = k.indexOf("#");
+    virtual.set(k, [k.slice(0, h), k.slice(h + 1)]);
+    for (const n of JDK_CALLBACKS[k] ?? []) jdkCall(n);
+  };
   for (;;) {
     while (work.length > 0) {
       const [c, sig] = work.pop()!;
@@ -120,6 +192,17 @@ export function saxRequired(): SaxRequired {
         const r = ci.pool.memberRef(ins.cp);
         if (!r) continue;
         const owner = dots(r.owner);
+        if (!info.has(owner) && r.kind !== "field") {
+          // A call on a JDK owner: an instance call is virtual, resolved in the Xerces classes that override it;
+          // and the JDK's body calls back (JDK_CALLBACKS), static calls too (String.valueOf).
+          const k = `${owner}#${r.name}${r.descriptor}`;
+          // Object.clone is protected: javac lets a class call it on another object only through the class's
+          // own type, which names that class as owner, so a virtual call on java.lang.Object is an array's
+          // (all 14 in the required code are a getstatic String[] then clone, #119).
+          if (k === ARRAY_CLONE) continue;
+          if (ins.op !== OP.invokestatic && ins.op !== OP.invokespecial) jdkCall(k);
+          else for (const n of JDK_CALLBACKS[k] ?? []) jdkCall(n);
+        }
         if (!info.has(owner) || held(c, sig, owner)) continue;
         if (r.kind === "field") {
           const d = resolveField(owner, `${r.name}:${r.descriptor}`);

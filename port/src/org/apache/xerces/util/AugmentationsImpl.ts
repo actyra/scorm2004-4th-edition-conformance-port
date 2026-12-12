@@ -61,9 +61,10 @@
 // not: iadd and istore with no i2b, so they are ints here).
 //
 // Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
-// them (test/xerces-split.test.ts). AugmentationsImpl: the constructor, clear() and getItem(String); putItem
-// and toString, which the slice also lists, wait for a later step. SmallContainer: its constructor, clear(),
-// getItem(Object) and its three fields; putItem, isFull, expand and toString wait too, and so does
+// them (test/xerces-split.test.ts). AugmentationsImpl: the constructor, clear(), getItem(String) and
+// toString() (which the JDK calls back, #119); putItem, which the slice also lists, waits for a later step.
+// SmallContainer: its constructor, clear(), getItem(Object), toString() and its three fields; putItem, isFull
+// and expand wait too, and so does
 // LargeContainer, which only expand() creates. The methods the slice does not list (removeItem, keys) are not
 // here. AugmentationsItemsContainer is whole: its constructor and
 // this$0; its abstract methods are declared here as far as SmallContainer implements them.
@@ -74,7 +75,7 @@
 // aset(); a key is compared with Java's equals (runtime.ts javaEquals) after deref, so a null slot below
 // fNumEntries throws NullPointerException as Java's does.
 import { registerClass } from "../../../../java/classes.ts";
-import { at, aset, deref, javaEquals } from "../../../../java/runtime.ts";
+import { at, aset, deref, javaEquals, javaStringValueOf } from "../../../../java/runtime.ts";
 import type { Augmentations } from "../xni/Augmentations.ts";
 
 export class AugmentationsImpl implements Augmentations {
@@ -102,6 +103,13 @@ export class AugmentationsImpl implements Augmentations {
   // @port java:org.apache.xerces.util.AugmentationsImpl#clear()V
   clear(): void {
     deref(this.fAugmentationsContainer).clear();
+  }
+
+  // invokevirtual java/lang/Object.toString on the container (javap -c): SmallContainer's own, the one
+  // container the constructor makes.
+  // @port java:org.apache.xerces.util.AugmentationsImpl#toString()Ljava/lang/String;
+  toString(): string {
+    return deref(this.fAugmentationsContainer).toString();
   }
 }
 
@@ -166,6 +174,26 @@ export class AugmentationsImpl$SmallContainer extends AugmentationsImpl$Augmenta
       aset(this.fAugmentations$$AugmentationsImpl$SmallContainer, n + 1, null);
     }
     this.fNumEntries = 0;
+  }
+
+  // All twenty slots, whatever fNumEntries says (bipush 20). Each slot through StringBuffer.append(Object),
+  // String.valueOf (runtime.javaStringValueOf): "null" for null, a String itself, otherwise the object's own
+  // toString, or its class name and hash.
+  // @port java:org.apache.xerces.util.AugmentationsImpl$SmallContainer#toString()Ljava/lang/String;
+  override toString(): string {
+    let stringBuffer = "";
+    stringBuffer += "SmallContainer - fNumEntries == " + this.fNumEntries;
+    for (let n = 0; n < 20; n += 2) {
+      stringBuffer += "\nfAugmentations[";
+      stringBuffer += n;
+      stringBuffer += "] == ";
+      stringBuffer += javaStringValueOf(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n));
+      stringBuffer += "; fAugmentations[";
+      stringBuffer += n + 1;
+      stringBuffer += "] == ";
+      stringBuffer += javaStringValueOf(at(this.fAugmentations$$AugmentationsImpl$SmallContainer, n + 1));
+    }
+    return stringBuffer;
   }
 }
 
