@@ -44,7 +44,10 @@ test("the list counts the classes whose code runs", () => {
   // 74 since #118: Boolean.TRUE and Boolean.FALSE, ParserConfigurationSettings'.
   // 73 since #120: StringTokenizer(String), ListDatatypeValidator's (XMLDTDProcessor references it too).
   // 70 since #122: StringBuffer.charAt and setLength and Throwable.printStackTrace(PrintStream), XMLDTDValidator's.
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 70]);
+  // 54 since #127: the org.xml.sax members ErrorHandlerWrapper and EntityResolverWrapper call (ErrorHandler's three
+  // reports, EntityResolver.resolveEntity, InputSource's five getters, SAXException's getMessage and getException,
+  // and SAXParseException's six-argument constructor and four getters).
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 54]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

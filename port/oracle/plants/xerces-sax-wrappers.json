@@ -1,0 +1,281 @@
+{
+  "plants": [
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: equality (EntityResolverWrapper.ts line 111)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "    if (string === null && string2 === null) {",
+      "to": "    if (string !== null && string2 === null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: logical (EntityResolverWrapper.ts line 115)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "    if (this.fEntityResolver$$EntityResolverWrapper !== null && xMLResourceIdentifier !== null) {",
+      "to": "    if (this.fEntityResolver$$EntityResolverWrapper !== null || xMLResourceIdentifier !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#warning: sent to error (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      deref(this.fErrorHandler).warning(sAXParseException);",
+      "to": "      deref(this.fErrorHandler).error(sAXParseException);"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#error: sent to fatalError (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      deref(this.fErrorHandler).error(sAXParseException);",
+      "to": "      deref(this.fErrorHandler).fatalError(sAXParseException);"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#fatalError: sent to warning (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      deref(this.fErrorHandler).fatalError(sAXParseException);",
+      "to": "      deref(this.fErrorHandler).warning(sAXParseException);"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#warning: a SAXParseException taken as a SAXException (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      deref(this.fErrorHandler).warning(sAXParseException);\n    } catch (e) {\n      if (isJava(e, \"SAXParseException\"))",
+      "to": "      deref(this.fErrorHandler).warning(sAXParseException);\n    } catch (e) {\n      if (isJava(e, \"SAXParseExceptionX\"))"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#error: anything caught (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "ErrorHandlerWrapper.createXMLParseException(e as JavaSAXParseException);\n      const sAXException = caught(e, \"SAXException\");\n      throw ErrorHandlerWrapper.createXNIException(sAXException as JavaSAXException);\n    }\n  }\n\n  // @port java:org.apache.xerces.util.ErrorHandlerWrapper#fatalError",
+      "to": "ErrorHandlerWrapper.createXMLParseException(e as JavaSAXParseException);\n      const sAXException = caught(e, \"Exception\");\n      throw ErrorHandlerWrapper.createXNIException(sAXException as JavaSAXException);\n    }\n  }\n\n  // @port java:org.apache.xerces.util.ErrorHandlerWrapper#fatalError"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#fatalError: a SAXException taken as a SAXParseException (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      deref(this.fErrorHandler).fatalError(sAXParseException);\n    } catch (e) {\n      if (isJava(e, \"SAXParseException\"))",
+      "to": "      deref(this.fErrorHandler).fatalError(sAXParseException);\n    } catch (e) {\n      if (isJava(e, \"SAXException\"))"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createSAXParseException: the public id for the system id (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      xMLParseException!.getExpandedSystemId(),\n      xMLParseException!.getLineNumber(),",
+      "to": "      xMLParseException!.getPublicId(),\n      xMLParseException!.getLineNumber(),"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createSAXParseException: line and column swapped (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      xMLParseException!.getLineNumber(),\n      xMLParseException!.getColumnNumber(),",
+      "to": "      xMLParseException!.getColumnNumber(),\n      xMLParseException!.getLineNumber(),"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createSAXParseException: no wrapped exception (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      xMLParseException!.getException(),\n    );",
+      "to": "      null,\n    );"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createSAXParseException: no message (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "      deref(xMLParseException).getMessage(),",
+      "to": "      (deref(xMLParseException), null),"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createXMLParseException: line and column passed in order (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "ErrorHandlerWrapper$1.new$SSII(string, string2, n2, n);",
+      "to": "ErrorHandlerWrapper$1.new$SSII(string, string2, n, n2);"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createXMLParseException: the public id for the system id (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "    const string2 = sAXParseException!.getSystemId();",
+      "to": "    const string2 = sAXParseException!.getPublicId();"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createXMLParseException: no wrapped exception (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "sAXParseException!.getMessage(), sAXParseException!.getException());",
+      "to": "sAXParseException!.getMessage(), null);"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createXNIException: no wrapped exception (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "XNIException.new$SO(deref(sAXException).getMessage(), sAXException!.getException());",
+      "to": "XNIException.new$SO(deref(sAXException).getMessage(), null);"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#createXNIException: no message (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "XNIException.new$SO(deref(sAXException).getMessage(), sAXException!.getException());",
+      "to": "XNIException.new$SO((deref(sAXException), null), sAXException!.getException());"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#$1: a base system id (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "  getBaseSystemId(): string | null {\n    return null;",
+      "to": "  getBaseSystemId(): string | null {\n    return this.val$fExpandedSystemId;"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#$1: a literal system id (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "  getLiteralSystemId(): string | null {\n    return null;",
+      "to": "  getLiteralSystemId(): string | null {\n    return this.val$fExpandedSystemId;"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#$1: the public id lost (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "    this.val$fPublicId = string;\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#$1: the column read as the line (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "  getColumnNumber(): number {\n    return this.val$fColumnNumber;",
+      "to": "  getColumnNumber(): number {\n    return this.val$fLineNumber;"
+    },
+    {
+      "name": "org.apache.xerces.util.ErrorHandlerWrapper#setErrorHandler: not kept (hand)",
+      "file": "src/org/apache/xerces/util/ErrorHandlerWrapper.ts",
+      "from": "    this.fErrorHandler = errorHandler;\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the literal system id asked (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "    const string2 = xMLResourceIdentifier!.getExpandedSystemId();",
+      "to": "    const string2 = xMLResourceIdentifier!.getLiteralSystemId();"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: null only with no expanded system id (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "    if (string === null && string2 === null) {",
+      "to": "    if (string2 === null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the ids passed swapped (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "this.fEntityResolver$$EntityResolverWrapper.resolveEntity(string, string2);",
+      "to": "this.fEntityResolver$$EntityResolverWrapper.resolveEntity(string2, string);"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the source's system id as the base (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          const string5 = xMLResourceIdentifier.getBaseSystemId();",
+      "to": "          const string5 = inputSource.getSystemId();"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the source's public id lost (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          const string3 = inputSource.getPublicId();",
+      "to": "          const string3 = null;"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the byte stream not set (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          xMLInputSource.setByteStream(inputStream);\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the character stream not set (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          xMLInputSource.setCharacterStream(reader);\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the encoding not set (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          xMLInputSource.setEncoding(string6);\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the answer dropped (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          return xMLInputSource;\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: the SAXException wrapped even with an exception of its own (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "        if (exception === null) {\n          exception = sAXException;",
+      "to": "        if (exception !== undefined) {\n          exception = sAXException;"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: no fallback to the SAXException itself (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "          exception = sAXException;\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#resolveEntity: anything caught (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "        const sAXException = caught(e, \"SAXException\") as JavaSAXException;",
+      "to": "        const sAXException = caught(e, \"Exception\") as JavaSAXException;"
+    },
+    {
+      "name": "org.apache.xerces.util.EntityResolverWrapper#setEntityResolver: not kept (hand)",
+      "file": "src/org/apache/xerces/util/EntityResolverWrapper.ts",
+      "from": "    this.fEntityResolver$$EntityResolverWrapper = entityResolver;\n",
+      "to": ""
+    },
+    {
+      "name": "java.sax#SAXException.getMessage: no fallback (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    return message === null && this.exception !== null ? this.exception.getMessage() : message;",
+      "to": "    return message;"
+    },
+    {
+      "name": "java.sax#SAXException.getMessage: an empty message falls back too (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    return message === null && this.exception !== null ? this.exception.getMessage() : message;",
+      "to": "    return (message === null || message === \"\") && this.exception !== null ? this.exception.getMessage() : message;"
+    },
+    {
+      "name": "java.sax#SAXException.toString: the wrapped exception left out (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    return this.exception !== null ? super.toString() + \"\\n\" + this.exception.toString() : super.toString();",
+      "to": "    return super.toString();"
+    },
+    {
+      "name": "java.sax#SAXException.toString: a space for the newline (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    return this.exception !== null ? super.toString() + \"\\n\" + this.exception.toString() : super.toString();",
+      "to": "    return this.exception !== null ? super.toString() + \" \" + this.exception.toString() : super.toString();"
+    },
+    {
+      "name": "java.sax#SAXParseException(six): the exception dropped (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    return new JavaSAXParseException(message, publicId, systemId, lineNumber, columnNumber, e);",
+      "to": "    return new JavaSAXParseException(message, publicId, systemId, lineNumber, columnNumber, null);"
+    },
+    {
+      "name": "java.sax#SAXParseException.getLineNumber: the column (hand)",
+      "file": "src/java/sax.ts",
+      "from": "  getLineNumber(): number {\n    return this.lineNumber;",
+      "to": "  getLineNumber(): number {\n    return this.columnNumber;"
+    },
+    {
+      "name": "java.sax#SAXParseException.getSystemId: the public id (hand)",
+      "file": "src/java/sax.ts",
+      "from": "  getSystemId(): string | null {\n    return this.systemId;\n  }\n  getLineNumber",
+      "to": "  getSystemId(): string | null {\n    return this.publicId;\n  }\n  getLineNumber"
+    },
+    {
+      "name": "java.sax#InputSource(String): the system id not set (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    o.setSystemId(systemId);\n",
+      "to": ""
+    },
+    {
+      "name": "java.sax#InputSource.setEncoding: not kept (hand)",
+      "file": "src/java/sax.ts",
+      "from": "    this.encoding = encoding;\n",
+      "to": ""
+    },
+    {
+      "name": "java.sax#InputSource.getCharacterStream: the byte stream (hand)",
+      "file": "src/java/sax.ts",
+      "from": "  getCharacterStream(): JavaReader | null {\n    return this.characterStream;",
+      "to": "  getCharacterStream(): JavaReader | null {\n    return this.byteStream as unknown as JavaReader | null;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "java.sax#SAXException(Exception): the exception's message as its own (hand)",
+      "reason": "Equivalent: with no message of its own, SAXException.getMessage gives the wrapped exception's getMessage at the call; the mutant takes that message at construction as its own, so the two differ only for a wrapped exception whose getMessage changes after it is made. A JavaException's own message is readonly, so only a subclass that overrides getMessage could differ. No translated code makes a SAXException(Exception) yet (grep of src); entry 13's SAX parser will, and this plant is to be run again against its scenarios. Measured: the replay passes with the plant in place, over a wrapped exception with a message, one without and none (2026-12-13)."
+    }
+  ],
+  "hangs": []
+}

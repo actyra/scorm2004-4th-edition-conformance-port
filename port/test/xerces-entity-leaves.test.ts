@@ -77,6 +77,16 @@ test("the replay refuses a double step's keys on the wrong double, and malformed
     ["xmlErrorHandler", { resolves: null }, /resolves and byId belong to the xmlEntityResolver double only/],
     ["xmlErrorHandler", { byId: {} }, /resolves and byId belong to the xmlEntityResolver double only/],
     ["xmlErrorHandler", { closes: "ioe" }, /avails and closes belong to the inputStream double only/],
+    ["saxErrorHandler", { throws: { other: { ref: "h" } } }, /throws must map warning, error and fatalError to a ref/],
+    ["saxErrorHandler", { throws: { warning: { ref: "missing" } } }, /throws must map warning, error and fatalError to a ref/],
+    ["saxErrorHandler", { throws: [] }, /throws must map warning, error and fatalError to a ref/],
+    ["saxErrorHandler", { source: null }, /source belongs to the saxEntityResolver double only/],
+    ["saxEntityResolver", {}, /give exactly one of source, a ref or null, and throws, a ref/],
+    ["saxEntityResolver", { source: null, throws: { ref: "h" } }, /give exactly one of source/],
+    ["saxEntityResolver", { source: { ref: "missing" } }, /give exactly one of source/],
+    ["saxEntityResolver", { throws: null }, /give exactly one of source/],
+    ["xmlErrorHandler", { throws: {} }, /throws belongs to the saxErrorHandler and saxEntityResolver doubles only/],
+    ["xmlErrorHandler", { source: null }, /source belongs to the saxEntityResolver double only/],
   ];
   for (const [name, step, msg] of refusals) assert.throws(() => makeDouble(name, step, refs), msg, `${name} ${JSON.stringify(step)}`);
   // The entity doubles refuse a null resource identifier, as the oracle's do.

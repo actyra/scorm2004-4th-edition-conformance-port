@@ -668,9 +668,24 @@ schema validation, comes last.
            endElement take the bare name, in the XNI handler family #122 cleared for XMLDTDValidator. No new
            cast row: reset's and setProperty's casts are checked with javaCheckCast (each recorded with a
            property of another class), and the others are the clones of the two recognized lists;
-       12. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
-           actions, ErrorHandlerWrapper, EntityResolverWrapper, and the class-by-name lookup ObjectFactory
-           needs in the port, with the SAX handler doubles;
+       12. the factories and wrappers, in two pull requests, since the halves share no code and differ in kind:
+           12a. #127: ErrorHandlerWrapper (with its anonymous XMLLocator, ErrorHandlerWrapper$1) and
+                EntityResolverWrapper, whole; each one's no-argument constructor and getter are outside the
+                slice. With them the org.xml.sax shims they call (src/java/sax.ts): SAXException as the
+                superclass of SAXParseException, its getMessage falling back to the wrapped exception's and
+                its toString adding the wrapped one's on a new line, as Java 8 has them; SAXParseException's
+                six-argument constructor and getters; InputSource; the ErrorHandler and EntityResolver
+                interfaces. And the saxErrorHandler and saxEntityResolver doubles, which print what they are
+                handed and return, answer or throw. 12 scenarios recorded on Java 8, the shims driven directly
+                as well as through the wrappers; what a wrapper throws back is kept and read. Kept as the
+                original has them: ErrorHandlerWrapper$1 has no literal or base system id; a null error
+                handler's NullPointerException is inside each report's try but is no SAXException, so it
+                passes through; EntityResolverWrapper reads the identifier before testing it for null, so
+                that test is dead (it leaves no uncovered range, so no exemption);
+           12b. ObjectFactory with ObjectFactory$ConfigurationError, SecuritySupport, and SecuritySupport12
+                with its four actions, and the class-by-name lookup ObjectFactory needs in the port, each
+                host fact (the system property, the properties file, the services entry) pinned per
+                scenario;
        13. the configurations and parsers (DefaultValidationErrorHandler's error too, since #119): BasicParserConfiguration, DTDConfiguration,
            StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
            AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and

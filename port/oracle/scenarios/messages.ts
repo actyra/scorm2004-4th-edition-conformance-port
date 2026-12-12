@@ -76,6 +76,10 @@ export interface Step {
   resolves?: { ref: string } | null;
   /** The xmlEntityResolver double's answers by literal system id, each a ref or null (oracle/call-oracle.js header). */
   byId?: Record<string, { ref: string } | null>;
+  /** The saxErrorHandler double's exceptions to throw, by method; the saxEntityResolver double's, a ref (oracle/call-oracle.js header). */
+  throws?: Partial<Record<"warning" | "error" | "fatalError", { ref: string }>> | { ref: string };
+  /** The saxEntityResolver double's answer: an InputSource ref, read at the call, or null (oracle/call-oracle.js header). */
+  source?: { ref: string } | null;
   /** The xmlDTDScanner double's answers, true, false or "eof" each (oracle/call-oracle.js header). */
   internal?: (boolean | "eof")[];
   external?: (boolean | "eof")[];

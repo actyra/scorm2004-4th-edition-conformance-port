@@ -189,8 +189,8 @@
     {
       "name": "Locator constructor: line 0",
       "file": "src/java/sax.ts",
-      "from": "return new JavaSAXParseException(message, null, null, -1, -1);",
-      "to": "return new JavaSAXParseException(message, null, null, 0, -1);"
+      "from": "return new JavaSAXParseException(message, null, null, -1, -1, null);",
+      "to": "return new JavaSAXParseException(message, null, null, 0, -1, null);"
     }
   ],
   "equivalent": [
