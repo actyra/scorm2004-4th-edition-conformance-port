@@ -15,11 +15,12 @@
  *
  * The plant file is JSON: { "plants": [{ "name", "file", "from", "to" }], "equivalent": [{ "name", "reason" }] },
  * where `from` must occur exactly once in
- * `file` (relative to port/). A plant file may also keep a "hangs" list, shaped as plants with an "observed"
- * note: mutants that make the test loop forever, which it does not read. A plant whose test runs longer than
- * PLANT_LIMIT_S seconds (600 unless set) is stopped and reported HUNG, which counts as not caught: move it to "hangs", saying what was
- * observed, or make it a plant the test catches. The report gives the first mismatch for each plant: read it, because a
- * plant that only breaks something incidental (an undefined read) also fails the test.
+ * `file` (relative to port/). A plant file may also keep a "hangs" list, shaped as plants with an "observed" note:
+ * mutants that make the test loop forever, which it does not read. A plant whose test runs longer than
+ * PLANT_LIMIT_S seconds (600 unless set) is stopped and reported HUNG, which counts as not caught: move it to
+ * "hangs", saying what was observed (scripts/measure-hangs.mjs runs each one alone and records how it ends), or
+ * make it a plant the test catches. The report gives the first mismatch for each plant: read it, because a plant
+ * that only breaks something incidental (an undefined read) also fails the test.
  * Exit status 0 only when every plant was caught.
  */
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";

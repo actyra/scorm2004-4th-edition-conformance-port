@@ -422,6 +422,10 @@ export function replay(scenario: Scenario): StepRecord[] {
   if (scenario.err !== undefined && scenario.err !== true) throw new Error(`replay: ${scenario.name}: err must be true when given`);
   // The oracle captures it through a PrintStream encoding UTF-8, whose encoder writes "?" for a surrogate with no
   // partner (an unpaired one cannot be encoded), so the replay does the same to what it captures.
+  // Each write is replaced alone. Java's encoder holds a high surrogate that ends a write for the next one, so the
+  // two differ only for a pair split across two writes, and no write ends in a high surrogate: PrintWriter encodes for
+  // itself, holding the surrogate as Java does; println, and the log handler's records (SimpleFormatter and
+  // ADLSimpleFormatter end each with the line separator), end in the separator; the thread header ends in a space.
   setSystemErr(scenario.err === true ? (t) => { err += t.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "?"); } : () => {});
   // Records by thread name, in the order each thread first logs, as the oracle groups them.
   let jul: Record<string, unknown[]> = {};
