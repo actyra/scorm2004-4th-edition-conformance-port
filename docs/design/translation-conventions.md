@@ -80,12 +80,37 @@ export class Messages {
   DefaultErrorHandler.fatalError rethrows one; toString()'s branch for a null message reads the exception
   that the constructors taking an Exception set, so those came too, and both exception classes are whole.
   A whole class has its unit-level tag, and its test holds the tags to the slice's members.
+  Part (d) of step 2 applies this rule at scale (#116): a method the parse ran is translated whole, so every
+  Xerces method its bytecode can call comes with it, and theirs in turn. `npm run sax-frontier`
+  (`scripts/sax-frontier.ts`) computes that fixpoint from `oracle/sax-touched.json`, resolving virtual and
+  interface calls only in the classes the parse instantiates or the added code creates, and is the work
+  list for part (d) (docs/design/cp-xml.md section 6).
 - A reached member is also held back when no object that runs it can be built yet: an inherited member
   whose every translated subclass overrides it. Batch B met three (`BaseDateTimeField.remainder`,
   `PreciseDurationDateTimeField.set` and `getMaximumValueForSet`): only chronology fields inherit them.
   Translating them early would leave lines no replay reaches. A coverage exemption is not the answer,
   because exemptions are for code dead *in the original* (section 6), and these members run there. So
   they come with the first subclass that inherits them, and until then their class is split.
+- **Held arms** (#116). An arm of a translated method may be held for a later step when the closure of what it
+  calls is measured to belong to that step's subsystem, so translating the method whole would pull the later
+  step in early. The first and only one so far: StandardParserConfiguration.configurePipeline's arm for the
+  schema validation feature, which builds XMLSchemaValidator and XSMessageFormatter. Their closure is 1107
+  members in 105 classes (the schema loader, the datatypes, the regular expressions: steps 6 and 7), and
+  only SchemaValidationDOMParser, a step 7 parse, sets the feature (ADLDOMParser sets it only in
+  parseForValidation, which nothing calls; CoreDocumentImpl sets it in normalizeDocument, which is not in
+  the slice). The rules:
+  - The hold is a plain `Error` thrown at the first statement that needs a later-step member, naming the
+    step that lifts it; the code before it in the arm, the feature test included, is translated as usual.
+  - Every hold is listed in a ledger file with its exact text, and a test checks that each hold under
+    `src/org/apache` is listed, that each listed hold occurs exactly once, and that a listed hold fails the
+    test once the class it waits for carries its unit-level tag, so the step that translates that class
+    must lift the hold and record the arm on Java 8.
+  - A unit test covers the hold by expecting the refusal, from the parse's entry point as well as from the
+    method, and checks that no translated catch or finally on that path takes or hides a plain Error.
+  - Plants: the feature test inverted (the refusal then fires on every parse, which the SAX scenarios and
+    goldens catch) and the refusal removed (the unit test catches it).
+  - A field whose declared type is a held class follows cp-xml.md section 4 item 4 (types named only in
+    descriptors).
 
 ## 3. Names, overloads, constructors
 

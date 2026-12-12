@@ -1,6 +1,6 @@
 {
   "name": "scorm2004-4th-edition-conformance",
-  "version": "0.130.0",
+  "version": "0.131.0",
   "private": true,
   "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
   "type": "module",
@@ -35,6 +35,7 @@
     "sax-loaded": "node --experimental-strip-types --no-warnings scripts/sax-loaded.ts",
     "sax-jdk": "node --experimental-strip-types --no-warnings scripts/sax-jdk.ts",
     "sax-touched": "node --experimental-strip-types --no-warnings scripts/sax-touched.ts",
+    "sax-frontier": "node --experimental-strip-types --no-warnings scripts/sax-frontier.ts",
     "build:web": "node --experimental-strip-types --no-warnings scripts/build-web.ts",
     "verify:web": "node --experimental-strip-types --no-warnings web/verify/site-e2e.ts",
     "verify:host-spike": "node --experimental-strip-types --no-warnings web/verify/host-spike-e2e.ts",
