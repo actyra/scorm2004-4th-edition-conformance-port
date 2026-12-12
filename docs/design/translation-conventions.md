@@ -72,8 +72,11 @@ export class Messages {
   translates only the members `oracle/sax-touched.json` records the SAX parse executing, with the fields
   they read, so every translated line is one a recorded Java 8 scenario can reach. The slice's other members
   wait for a method record of the whole CP test (schema validation, steps 3 to 8). The file has member tags
-  only, its header names the members still to come, and its test checks that the tags are exactly the
-  executed members and their fields (`test/xerces-xmlchar.test.ts` is the first).
+  only and its header names the members still to come. Since #117 one test holds every split Xerces class:
+  `test/xerces-split.test.ts` checks that its tags are exactly the members `saxRequired()`
+  (`scripts/sax-frontier.ts`, below) gives for it, the methods and the fields they use, so a split class is
+  never half of what step 2 needs of it. A class it cannot hold yet is listed there with its reason, and the
+  test fails once the listed class matches.
 - A Xerces member outside that record is translated early when a translated member or the harness cannot
   be checked without it, and then only members the slice reaches. The first case (#102):
   XMLParseException.toString(), because the call harness records a thrown exception by its toString() and
@@ -81,10 +84,11 @@ export class Messages {
   that the constructors taking an Exception set, so those came too, and both exception classes are whole.
   A whole class has its unit-level tag, and its test holds the tags to the slice's members.
   Part (d) of step 2 applies this rule at scale (#116): a method the parse ran is translated whole, so every
-  Xerces method its bytecode can call comes with it, and theirs in turn. `npm run sax-frontier`
-  (`scripts/sax-frontier.ts`) computes that fixpoint from `oracle/sax-touched.json`, resolving virtual and
-  interface calls only in the classes the parse instantiates or the added code creates, and is the work
-  list for part (d) (docs/design/cp-xml.md section 6).
+  Xerces method its bytecode can call comes with it, and theirs in turn. `scripts/sax-frontier.ts` computes
+  that fixpoint from `oracle/sax-touched.json` (`saxRequired()`), resolving virtual and interface calls only
+  in the classes the parse instantiates or the added code creates, with the fields the methods use and the
+  static initializers of the classes they reach. `npm run sax-frontier` prints what is still open, the work
+  list for part (d) (docs/design/cp-xml.md section 6); the split test above holds the tags to it.
 - A reached member is also held back when no object that runs it can be built yet: an inherited member
   whose every translated subclass overrides it. Batch B met three (`BaseDateTimeField.remainder`,
   `PreciseDurationDateTimeField.set` and `getMaximumValueForSet`): only chronology fields inherit them.

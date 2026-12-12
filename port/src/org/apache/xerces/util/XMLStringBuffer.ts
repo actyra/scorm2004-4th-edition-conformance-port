@@ -100,7 +100,7 @@ export class XMLStringBuffer extends XMLString {
   }
 
   // @port java:org.apache.xerces.util.XMLStringBuffer#clear()V
-  clear(): void {
+  override clear(): void {
     this.offset = 0;
     this.length = 0;
   }

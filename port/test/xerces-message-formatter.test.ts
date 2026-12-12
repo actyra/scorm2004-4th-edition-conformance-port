@@ -91,10 +91,3 @@ test("MessageFormat refuses what the port has no formatter for, past every Java 
   assert.equal(messageFormat("{1}", [1, "b"]), "b");
 });
 
-test("org.apache.xerces.impl.msg.XMLMessageFormatter: the tagged members are those the SAX parse runs, and the fields they read", () => {
-  const cls = "org.apache.xerces.impl.msg.XMLMessageFormatter";
-  const executed = (JSON.parse(readFileSync(new URL("../oracle/sax-touched.json", import.meta.url), "utf8")) as { executed: Record<string, string[]> }).executed;
-  const text = readFileSync(new URL("../src/org/apache/xerces/impl/msg/XMLMessageFormatter.ts", import.meta.url), "utf8");
-  const tagged = [...text.matchAll(/^\s*\/\/ @port java:org\.apache\.xerces\.impl\.msg\.XMLMessageFormatter(#\S+)?$/gm)].map((m) => m[1] ?? "(unit)");
-  assert.deepEqual(tagged.sort(), [...executed[cls], "fLocale:Ljava/util/Locale;", "fResourceBundle:Ljava/util/ResourceBundle;"].map((m) => "#" + m).sort());
-});

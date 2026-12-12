@@ -59,16 +59,17 @@
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/xni/XMLString.java (Vineflower's text is the
 // same).
 //
-// Split (translation-conventions.md section 2): the members the SAX parse runs (oracle/sax-touched.json),
-// XMLString(), both setValues and toString. Still to come, with a record of the whole CP test: the
-// XMLString(char[], int, int) and XMLString(XMLString) constructors, clear(), equals(char[], int, int) and
-// equals(String).
+// Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
+// them (test/xerces-split.test.ts): the members the SAX parse runs (oracle/sax-touched.json), XMLString(),
+// both setValues and toString, and clear() and equals(String), which methods it needs call (#117). Still to
+// come with a later step: the XMLString(char[], int, int) and XMLString(XMLString) constructors and
+// equals(char[], int, int).
 //
 // ch is a char[], a Uint16Array (src/java/chars.ts). setValues shares the caller's array, as Java does: an
 // XMLString is a window onto a scanner's buffer, not a copy of it.
 import { registerClass } from "../../../../java/classes.ts";
 import { deref } from "../../../../java/runtime.ts";
-import { stringFromChars } from "../../../../java/chars.ts";
+import { charCode, readChar, stringFromChars } from "../../../../java/chars.ts";
 
 export class XMLString {
   static readonly $javaName: string = "org.apache.xerces.xni.XMLString";
@@ -100,6 +101,31 @@ export class XMLString {
   // @port java:org.apache.xerces.xni.XMLString#setValues(Lorg/apache/xerces/xni/XMLString;)V
   setValues$O(xMLString: XMLString | null): void {
     this.setValues$ACII(deref(xMLString).ch, deref(xMLString).offset, deref(xMLString).length);
+  }
+
+  // @port java:org.apache.xerces.xni.XMLString#clear()V
+  clear(): void {
+    this.ch = null;
+    this.offset = 0;
+    this.length = -1;
+  }
+
+  // @port java:org.apache.xerces.xni.XMLString#equals(Ljava/lang/String;)Z
+  equals$S(string: string | null): boolean {
+    if (string === null) {
+      return false;
+    }
+    if (this.length !== string.length) {
+      return false;
+    }
+    let n = 0;
+    while (n < this.length) {
+      if (readChar(this.ch, this.offset + n) !== charCode(string, n)) {
+        return false;
+      }
+      ++n;
+    }
+    return true;
   }
 
   // @port java:org.apache.xerces.xni.XMLString#toString()Ljava/lang/String;

@@ -1,0 +1,70 @@
+{
+ "plants": [
+  {
+   "name": "a member step 2 needs left untagged",
+   "file": "src/org/apache/xerces/util/XMLChar.ts",
+   "from": "  // @port java:org.apache.xerces.util.XMLChar#isPubid(I)Z\n",
+   "to": ""
+  },
+  {
+   "name": "a member step 2 does not need tagged",
+   "file": "src/org/apache/xerces/util/XMLChar.ts",
+   "from": "  /** CHARS[n] as Java reads a byte[]",
+   "to": "  // @port java:org.apache.xerces.util.XMLChar#isNCName(I)Z\n  /** CHARS[n] as Java reads a byte[]"
+  },
+  {
+   "name": "the fixpoint without virtual and interface calls",
+   "file": "scripts/sax-frontier.ts",
+   "from": "        if (d) add(d, s);\n      }\n    }\n    if (work.length === 0) break;",
+   "to": "      }\n    }\n    if (work.length === 0) break;"
+  },
+  {
+   "name": "the fixpoint without the fields",
+   "file": "scripts/sax-frontier.ts",
+   "from": "          if (d) {\n            add(d, `${r.name}:${r.descriptor}`);",
+   "to": "          if (d) {\n            void `${r.name}:${r.descriptor}`;"
+  },
+  {
+   "name": "the fixpoint following only the first call of each method",
+   "file": "scripts/sax-frontier.ts",
+   "from": "        } else virtual.set(`${owner}#${s}`, [owner, s]);\n      }\n",
+   "to": "        } else virtual.set(`${owner}#${s}`, [owner, s]);\n        break;\n      }\n"
+  },
+  {
+   "name": "the listing of ValidationManager dropped",
+   "file": "test/xerces-split.test.ts",
+   "from": "  \"org.apache.xerces.impl.validation.ValidationManager\": \"test/xerces-entity-leaves.test.ts holds its tags until the utilities of part (d)\",\n",
+   "to": ""
+  },
+  {
+   "name": "XMLChar: a tag on a member step 2 does not need, with its body (from the XMLChar plants)",
+   "file": "src/org/apache/xerces/util/XMLChar.ts",
+   "from": "  // @port java:org.apache.xerces.util.XMLChar#isName(I)Z\n",
+   "to": "  // @port java:org.apache.xerces.util.XMLChar#isNCNameStart(I)Z\n  static isNCNameStart(n: number): boolean {\n    return n < 65536 && (XMLChar.chars(n) & 0x40) !== 0;\n  }\n\n  // @port java:org.apache.xerces.util.XMLChar#isName(I)Z\n"
+  },
+  {
+   "name": "XMLErrorReporter: a member untagged (from the error reporter plants)",
+   "file": "src/org/apache/xerces/impl/XMLErrorReporter.ts",
+   "from": "  // @port java:org.apache.xerces.impl.XMLErrorReporter#getRecognizedFeatures()[Ljava/lang/String;\n",
+   "to": ""
+  },
+  {
+   "name": "QName: a tag on a member step 2 does not need (from the strings plants)",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "  // @port java:org.apache.xerces.xni.QName#clear()V\n",
+   "to": "  // @port java:org.apache.xerces.xni.QName#hashCode()I\n  hashCode(): number {\n    return 0;\n  }\n\n  // @port java:org.apache.xerces.xni.QName#clear()V\n"
+  },
+  {
+   "name": "ValidationManager tagged as step 2 needs while still listed",
+   "file": "src/org/apache/xerces/impl/validation/ValidationManager.ts",
+   "from": "  // @port java:org.apache.xerces.impl.validation.ValidationManager#isGrammarFound()Z\n",
+   "to": "  // @port java:org.apache.xerces.impl.validation.ValidationManager#addValidationState(Lorg/apache/xerces/impl/validation/ValidationState;)V\n  // @port java:org.apache.xerces.impl.validation.ValidationManager#setEntityState(Lorg/apache/xerces/impl/validation/EntityState;)V\n"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "the fixpoint without static initializers",
+   "reason": "Today it changes the needs of no split class. Dropping the rule takes four initializers out of saxRequired(): DFAContentModel's and DefaultValidationErrorHandler's (no member of either is translated yet) and EncodingMap's and URI's (whole classes, which the ledger's R4 holds to every slice member, not this test). Measured by running saxRequired() with and without the rule. The first class of part (d) that brings DFAContentModel or DefaultValidationErrorHandler sees it red."
+  }
+ ]
+}

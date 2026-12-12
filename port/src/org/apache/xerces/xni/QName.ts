@@ -59,10 +59,11 @@
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/xni/QName.java (Vineflower's text is the
 // same).
 //
-// Split (translation-conventions.md section 2): the members the SAX parse runs (oracle/sax-touched.json),
-// QName(), clear() and both setValues. Still to come, with a record of the whole CP test: the
-// QName(String, String, String, String) and QName(QName) constructors, clone(), hashCode(), equals(Object)
-// and toString().
+// Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
+// them (test/xerces-split.test.ts): the members the SAX parse runs (oracle/sax-touched.json), QName(), clear()
+// and both setValues, and the QName(String, String, String, String) and QName(QName) constructors, which
+// methods it needs call (#117). Still to come with a later step: clone(), hashCode(), equals(Object) and
+// toString().
 import { registerClass } from "../../../../java/classes.ts";
 import { deref } from "../../../../java/runtime.ts";
 
@@ -86,6 +87,28 @@ export class QName {
   static new$(): QName {
     const o = new QName();
     o.init$();
+    return o;
+  }
+
+  // @port java:org.apache.xerces.xni.QName#<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  protected init$SSSS(string: string | null, string2: string | null, string3: string | null, string4: string | null): void {
+    // super(): java.lang.Object
+    this.setValues$SSSS(string, string2, string3, string4);
+  }
+  static new$SSSS(string: string | null, string2: string | null, string3: string | null, string4: string | null): QName {
+    const o = new QName();
+    o.init$SSSS(string, string2, string3, string4);
+    return o;
+  }
+
+  // @port java:org.apache.xerces.xni.QName#<init>(Lorg/apache/xerces/xni/QName;)V
+  protected init$O(qName: QName | null): void {
+    // super(): java.lang.Object
+    this.setValues$O(qName);
+  }
+  static new$O(qName: QName | null): QName {
+    const o = new QName();
+    o.init$O(qName);
     return o;
   }
 

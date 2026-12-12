@@ -1444,6 +1444,204 @@
   ]
  },
  {
+  "name": "XMLString: clear and equals(String)",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XMLString",
+    "desc": "()V",
+    "args": [],
+    "as": "x"
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      60,
+      105,
+      116,
+      101,
+      109,
+      47,
+      62
+     ],
+     1,
+     4
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "ite"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "items"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "jtem"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "itex"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "item"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     1,
+     0
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "b"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "x",
+    "field": "ch"
+   },
+   {
+    "get": "x",
+    "field": "offset"
+   },
+   {
+    "get": "x",
+    "field": "length"
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "x",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     null,
+     0,
+     1
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "a"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     1,
+     2
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "bc"
+    ]
+   },
+   {
+    "call": "x",
+    "method": "setValues",
+    "desc": "([CII)V",
+    "args": [
+     [
+      97,
+      98
+     ],
+     1,
+     2
+    ]
+   },
+   {
+    "call": "x",
+    "method": "equals",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "cd"
+    ]
+   }
+  ]
+ },
+ {
   "name": "XMLStringBuffer: append without and with growth, from each argument type",
   "steps": [
    {
@@ -2197,6 +2395,121 @@
    {
     "get": "r",
     "field": "uri"
+   }
+  ]
+ },
+ {
+  "name": "QName: the constructors from four strings and from a QName",
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "adlcp",
+     "location",
+     "adlcp:location",
+     "http://www.adlnet.org/xsd/adlcp_v1p3"
+    ],
+    "as": "q"
+   },
+   {
+    "get": "q",
+    "field": "prefix"
+   },
+   {
+    "get": "q",
+    "field": "localpart"
+   },
+   {
+    "get": "q",
+    "field": "rawname"
+   },
+   {
+    "get": "q",
+    "field": "uri"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "item",
+     "item",
+     null
+    ],
+    "as": "n"
+   },
+   {
+    "get": "n",
+    "field": "prefix"
+   },
+   {
+    "get": "n",
+    "field": "localpart"
+   },
+   {
+    "get": "n",
+    "field": "rawname"
+   },
+   {
+    "get": "n",
+    "field": "uri"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Lorg/apache/xerces/xni/QName;)V",
+    "args": [
+     {
+      "ref": "q"
+     }
+    ],
+    "as": "c"
+   },
+   {
+    "get": "c",
+    "field": "prefix"
+   },
+   {
+    "get": "c",
+    "field": "localpart"
+   },
+   {
+    "get": "c",
+    "field": "rawname"
+   },
+   {
+    "get": "c",
+    "field": "uri"
+   },
+   {
+    "call": "q",
+    "method": "clear",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "get": "c",
+    "field": "prefix"
+   },
+   {
+    "get": "c",
+    "field": "localpart"
+   },
+   {
+    "get": "c",
+    "field": "rawname"
+   },
+   {
+    "get": "c",
+    "field": "uri"
+   },
+   {
+    "new": "org.apache.xerces.xni.QName",
+    "desc": "(Lorg/apache/xerces/xni/QName;)V",
+    "args": [
+     null
+    ],
+    "as": "z"
    }
   ]
  }
