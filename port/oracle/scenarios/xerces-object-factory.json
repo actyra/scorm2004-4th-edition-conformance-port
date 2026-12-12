@@ -1,0 +1,1808 @@
+[
+ {
+  "name": "ConfigurationError: its message, toString and exception",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "inner"
+    ],
+    "as": "x"
+   },
+   {
+    "new": "org.apache.xerces.util.ObjectFactory$ConfigurationError",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "with",
+     {
+      "ref": "x"
+     }
+    ],
+    "as": "c1"
+   },
+   {
+    "call": "c1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "c1",
+    "field": "exception",
+    "as": "c1x"
+   },
+   {
+    "same": [
+     "c1x",
+     "x"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.util.ObjectFactory$ConfigurationError",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "c2"
+   },
+   {
+    "call": "c2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "c2",
+    "field": "exception"
+   },
+   {
+    "new": "org.apache.xerces.util.ObjectFactory$ConfigurationError",
+    "desc": "(Ljava/lang/String;Ljava/lang/Exception;)V",
+    "args": [
+     "",
+     null
+    ],
+    "as": "c3"
+   },
+   {
+    "call": "c3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "c3",
+    "field": "exception"
+   }
+  ]
+ },
+ {
+  "name": "createObject: the fallback, with the context loader the scenario's",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "new": "org.apache.xerces.util.ObjectFactory",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "jaxp.properties",
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     null,
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     null
+    ],
+    "thrownAs": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "exception"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "other.factory.Id",
+     null
+    ],
+    "thrownAs": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e2",
+    "field": "exception"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "absent.Fallback"
+    ],
+    "thrownAs": "e3"
+   },
+   {
+    "call": "e3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e3",
+    "field": "exception",
+    "as": "e3x"
+   },
+   {
+    "call": "e3x",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "findClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "createObject: a null id and an empty one",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null,
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null,
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "createObject: the system property names the class",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.util.SymbolTable"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "absent.Fallback"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "createObject: the system property names a class nothing defines, and the fallback is not tried",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "absent.FromProperty"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e"
+   },
+   {
+    "call": "e",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "exception",
+    "as": "ex"
+   },
+   {
+    "call": "ex",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "createObject: the properties file, propertiesFilename and not jaxp.properties",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "javaHome": "${FILES}",
+  "seed": {
+   "lib/propertiesFilename": "org.apache.xerces.xni.parser.XMLParserConfiguration=org.apache.xerces.util.SymbolTable\nsecond.Id=absent.FromFile\n",
+   "lib/jaxp.properties": "org.apache.xerces.xni.parser.XMLParserConfiguration=absent.FromJaxp\nthird.Id=absent.FromJaxp\n"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "jaxp.properties",
+     "absent.Fallback"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "second.Id",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e"
+   },
+   {
+    "call": "e",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "exception"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "third.Id",
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "createObject: a java.home with no lib folder",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "javaHome": "${FILES}",
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "createObject: no context loader, so ObjectFactory's own",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "contextLoader": null
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "findClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "absent.Fallback"
+    ],
+    "thrownAs": "e"
+   },
+   {
+    "call": "e",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "exception"
+   }
+  ]
+ },
+ {
+  "name": "createObject: a context loader with no services entry; the fallback through it",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "classLoader",
+    "resources": {},
+    "loadThrows": {},
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "findClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "absent.Fallback"
+    ],
+    "thrownAs": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "exception"
+   },
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "findClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "findClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "newInstance: the loader throws ClassNotFoundException, and the fallback loader is asked or not",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "absent.Any",
+     null,
+     true
+    ],
+    "thrownAs": "w"
+   },
+   {
+    "get": "w",
+    "field": "exception"
+   },
+   {
+    "get": "w",
+    "field": "exception",
+    "as": "cnfe"
+   },
+   {
+    "double": "classLoader",
+    "resources": {},
+    "loadThrows": {
+     "org.apache.xerces.util.SymbolTable": {
+      "ref": "cnfe"
+     }
+    },
+    "as": "cl"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.util.SymbolTable",
+     {
+      "ref": "cl"
+     },
+     true
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.util.SymbolTable",
+     {
+      "ref": "cl"
+     },
+     false
+    ],
+    "thrownAs": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "exception",
+    "as": "e1x"
+   },
+   {
+    "same": [
+     "e1x",
+     "cnfe"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl",
+     {
+      "ref": "cl"
+     },
+     false
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.util.SymbolTable",
+     null,
+     true
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl",
+     null,
+     false
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "absent.Other",
+     {
+      "ref": "cl"
+     },
+     true
+    ],
+    "thrownAs": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e2",
+    "field": "exception"
+   }
+  ]
+ },
+ {
+  "name": "newInstance: the loader throws something else, which could not be instantiated",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "new": "org.apache.xerces.xni.XNIException",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "refused"
+    ],
+    "as": "x"
+   },
+   {
+    "double": "classLoader",
+    "resources": {},
+    "loadThrows": {
+     "org.apache.xerces.util.SymbolTable": {
+      "ref": "x"
+     }
+    },
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "exception",
+    "as": "e1x"
+   },
+   {
+    "same": [
+     "e1x",
+     "x"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.util.SymbolTable",
+     {
+      "ref": "cl"
+     },
+     true
+    ],
+    "thrownAs": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e2",
+    "field": "exception"
+   }
+  ]
+ },
+ {
+  "name": "createObject: the system property's class, the context loader throwing ClassNotFoundException, so ObjectFactory's own",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.util.SymbolTable"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "absent.Any",
+     null,
+     true
+    ],
+    "thrownAs": "w"
+   },
+   {
+    "get": "w",
+    "field": "exception",
+    "as": "cnfe"
+   },
+   {
+    "double": "classLoader",
+    "resources": {},
+    "loadThrows": {
+     "org.apache.xerces.util.SymbolTable": {
+      "ref": "cnfe"
+     }
+    },
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "createObject: the properties file's class and the fallback, the context loader throwing ClassNotFoundException, so ObjectFactory's own",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "javaHome": "${FILES}",
+  "seed": {
+   "lib/propertiesFilename": "org.apache.xerces.xni.parser.XMLParserConfiguration=org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl\n"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "absent.Any",
+     null,
+     true
+    ],
+    "thrownAs": "w"
+   },
+   {
+    "get": "w",
+    "field": "exception",
+    "as": "cnfe"
+   },
+   {
+    "double": "classLoader",
+    "resources": {},
+    "loadThrows": {
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl": {
+      "ref": "cnfe"
+     },
+     "org.apache.xerces.util.SymbolTable": {
+      "ref": "cnfe"
+     }
+    },
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     null
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "third.Id",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: the context loader's entry names the class",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "6f72672e6170616368652e7865726365732e7574696c2e53796d626f6c5461626c650a",
+    "as": "in"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "absent.Fallback"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: the entry's class is loaded without the fallback loader",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "newInstance",
+    "desc": "(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;",
+    "args": [
+     "absent.Any",
+     null,
+     true
+    ],
+    "thrownAs": "w"
+   },
+   {
+    "get": "w",
+    "field": "exception",
+    "as": "cnfe"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "6f72672e6170616368652e7865726365732e7574696c2e53796d626f6c5461626c650d0a616273656e742e5365636f6e640a",
+    "as": "in"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in"
+     }
+    },
+    "loadThrows": {
+     "org.apache.xerces.util.SymbolTable": {
+      "ref": "cnfe"
+     }
+    },
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl"
+    ],
+    "thrownAs": "e"
+   },
+   {
+    "call": "e",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e",
+    "field": "exception",
+    "as": "ex"
+   },
+   {
+    "same": [
+     "ex",
+     "cnfe"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: an empty entry, an empty first line, a CR LF first line",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "",
+    "as": "in1"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in1"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl1"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl1"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "0a6f72672e6170616368652e7865726365732e696d706c2e64762e6474642e4454444456466163746f7279496d706c0a",
+    "as": "in2"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in2"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl2"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl2"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "0d0a6f72672e6170616368652e7865726365732e696d706c2e64762e6474642e4454444456466163746f7279496d706c",
+    "as": "in3"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in3"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl3"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl3"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "6f72672e6170616368652e7865726365732e696d706c2e64762e6474642e4454444456466163746f7279496d706c",
+    "as": "in4"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in4"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl4"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl4"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: a multi-byte name and a malformed one",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "616273656e742e436166c3a9e4b8ad0a",
+    "as": "in1"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in1"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl1"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl1"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "exception"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "616273656e742e426164ff78e2820a",
+    "as": "in2"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in2"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl2"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl2"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e2",
+    "field": "exception"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "616273656e742e437574f09f98",
+    "as": "in3"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in3"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl3"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl3"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e3"
+   },
+   {
+    "call": "e3",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e3",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e3",
+    "field": "exception"
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: an entry whose close throws IOException gives null, then the fallback",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "6f72672e6170616368652e7865726365732e696d706c2e64762e6474642e4454444456466163746f7279496d706c0a",
+    "as": "in",
+    "closes": "ioe"
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: an entry whose stream reads 0 bytes, an IOException, so null and then the fallback",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "6f72672e6170616368652e7865726365732e7574696c2e53796d626f6c5461626c650a6d6f7265",
+    "as": "in",
+    "reads": [
+     3,
+     0,
+     5,
+     1
+    ]
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "absent.Fallback"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "findJarServiceProvider: an entry read in pieces, multi-byte chars cut at each read, the stream ready or not",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": null
+  },
+  "steps": [
+   {
+    "double": "inputStream",
+    "bytes": "616273656e742e436166c3a9f09f9880580a",
+    "as": "in1",
+    "reads": [
+     3,
+     8,
+     1,
+     2,
+     3,
+     9
+    ]
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in1"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl1"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl1"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e1"
+   },
+   {
+    "call": "e1",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e1",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e1",
+    "field": "exception"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "616273656e742e436166c3a9f09f9880580a",
+    "as": "in2",
+    "reads": [
+     3,
+     8,
+     1,
+     2,
+     3,
+     9
+    ],
+    "avails": [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ]
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "META-INF/services/org.apache.xerces.xni.parser.XMLParserConfiguration": {
+      "ref": "in2"
+     }
+    },
+    "loadThrows": {},
+    "as": "cl2"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl2"
+    }
+   },
+   {
+    "static": "org.apache.xerces.util.ObjectFactory",
+    "method": "createObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration",
+     "org.apache.xerces.util.SymbolTable"
+    ],
+    "thrownAs": "e2"
+   },
+   {
+    "call": "e2",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "e2",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "get": "e2",
+    "field": "exception"
+   }
+  ]
+ },
+ {
+  "name": "SecuritySupport12, as getInstance gives it",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "pinned"
+  },
+  "steps": [
+   {
+    "static": "org.apache.xerces.util.SecuritySupport",
+    "method": "getInstance",
+    "desc": "()Lorg/apache/xerces/util/SecuritySupport;",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "call": "s",
+    "method": "getContextClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "contextLoader": null
+   },
+   {
+    "call": "s",
+    "method": "getContextClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "double": "classLoader",
+    "resources": {
+     "some/resource": null
+    },
+    "loadThrows": {},
+    "as": "cl"
+   },
+   {
+    "contextLoader": {
+     "ref": "cl"
+    }
+   },
+   {
+    "call": "s",
+    "method": "getContextClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getSystemProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getSystemProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getSystemProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "new": "java.io.File",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\missing.txt"
+    ],
+    "as": "f"
+   },
+   {
+    "call": "s",
+    "method": "getFileInputStream",
+    "desc": "(Ljava/io/File;)Ljava/io/FileInputStream;",
+    "args": [
+     {
+      "ref": "f"
+     }
+    ],
+    "thrownAs": "fnf"
+   },
+   {
+    "call": "fnf",
+    "method": "toString",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getFileInputStream",
+    "desc": "(Ljava/io/File;)Ljava/io/FileInputStream;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getResourceAsStream",
+    "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/io/InputStream;",
+    "args": [
+     {
+      "ref": "cl"
+     },
+     "some/resource"
+    ]
+   },
+   {
+    "static": "org.apache.xerces.util.SecuritySupport",
+    "method": "getInstance",
+    "desc": "()Lorg/apache/xerces/util/SecuritySupport;",
+    "args": [],
+    "as": "s2"
+   },
+   {
+    "same": [
+     "s",
+     "s2"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "SecuritySupport itself, which getInstance never gives",
+  "files": true,
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "pinned"
+  },
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SecuritySupport",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "getContextClassLoader",
+    "desc": "()Ljava/lang/ClassLoader;",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getSystemProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     "org.apache.xerces.xni.parser.XMLParserConfiguration"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getSystemProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getSystemProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/String;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "new": "java.io.File",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "${FILES}\\missing.txt"
+    ],
+    "as": "f"
+   },
+   {
+    "call": "s",
+    "method": "getFileInputStream",
+    "desc": "(Ljava/io/File;)Ljava/io/FileInputStream;",
+    "args": [
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFileInputStream",
+    "desc": "(Ljava/io/File;)Ljava/io/FileInputStream;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "double": "classLoader",
+    "resources": {},
+    "loadThrows": {},
+    "as": "cl"
+   },
+   {
+    "call": "s",
+    "method": "getResourceAsStream",
+    "desc": "(Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/io/InputStream;",
+    "args": [
+     {
+      "ref": "cl"
+     },
+     "x/y"
+    ]
+   }
+  ]
+ }
+]

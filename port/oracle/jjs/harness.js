@@ -372,6 +372,6 @@ var H = (function () {
     allocate: allocate, recordingWindow: recordingWindow, captureLogging: captureLogging, capture: capture_,
     captureLight: captureLight, adlThreads: adlThreads, isCapture: function (h) { return h === capture; },
     setHome: setHome, thrown: thrown, jstr: jstr, readJson: readJson, writeJson: writeJson, log: log,
-    JSObject: JSObject,
+    JSObject: JSObject, loader: function () { return loader; },
   };
 })();

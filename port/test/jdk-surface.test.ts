@@ -149,7 +149,7 @@ test("every translated Xerces exception class has the jar's superclass and packa
     assert.equal(new JavaException(superSimple).toString(), c.super, `${cls}: the superclass's package`);
     checked.push(cls);
   }
-  assert.deepEqual(checked.sort(), ["org.apache.xerces.impl.dv.DVFactoryException", "org.apache.xerces.impl.dv.DatatypeException", "org.apache.xerces.impl.dv.InvalidDatatypeValueException", "org.apache.xerces.util.URI$MalformedURIException", "org.apache.xerces.xni.XNIException", "org.apache.xerces.xni.parser.XMLConfigurationException", "org.apache.xerces.xni.parser.XMLParseException"]);
+  assert.deepEqual(checked.sort(), ["org.apache.xerces.impl.dv.DVFactoryException", "org.apache.xerces.impl.dv.DatatypeException", "org.apache.xerces.impl.dv.InvalidDatatypeValueException", "org.apache.xerces.util.ObjectFactory$ConfigurationError", "org.apache.xerces.util.URI$MalformedURIException", "org.apache.xerces.xni.XNIException", "org.apache.xerces.xni.parser.XMLConfigurationException", "org.apache.xerces.xni.parser.XMLParseException"]);
 });
 
 test("the Joda gate sees every class by its member tags, and no class of the slice is left split", () => {

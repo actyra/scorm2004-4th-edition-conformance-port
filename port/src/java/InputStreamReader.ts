@@ -118,6 +118,93 @@ class SingleByteDecoder implements Decoder {
   reset(): void {}
 }
 
+/**
+ * sun.nio.cs.UTF_8.Decoder's decodeArrayLoop, as Java 8 has it (#128: ObjectFactory reads a services entry
+ * through InputStreamReader(in, "UTF-8")). A sequence cut off by the end of the bytes read so far is left for
+ * the next read (underflow), unless what is there is already malformed; the lengths of malformed input are
+ * the decoder's own (malformedN). chario.ts javaUtf8Decode is the same decoder over a whole input.
+ */
+class Utf8Decoder implements Decoder {
+  decodeLoop(src: ByteBuf, dst: CharBuf): CoderResult {
+    const sa = src.array;
+    let sp = src.position;
+    const sl = src.limit;
+    const notCont = (b: number): boolean => (b & 0xc0) !== 0x80;
+    // xflow: underflow when the input ran out (or nb bytes are not all there), overflow when the output did.
+    const xflow = (nb: number): CoderResult => {
+      src.position = sp;
+      return nb === 0 || sl - sp < nb ? "underflow" : "overflow";
+    };
+    const malformedFor = (n: number): CoderResult => {
+      src.position = sp;
+      return n;
+    };
+    // malformedN: the length of the malformed sequence of nb bytes at sp.
+    const malformedN = (nb: number): CoderResult => {
+      src.position = sp;
+      if (nb === 3) {
+        const b1 = sa[sp];
+        const b2 = sa[sp + 1];
+        return (b1 === -32 && (b2 & 0xe0) === 0x80) || notCont(b2) ? 1 : 2;
+      }
+      if (nb === 4) {
+        const b1 = sa[sp] & 0xff;
+        const b2 = sa[sp + 1] & 0xff;
+        if (b1 > 0xf4 || (b1 === 0xf0 && (b2 < 0x90 || b2 > 0xbf)) || (b1 === 0xf4 && (b2 & 0xf0) !== 0x80) || notCont(b2)) return 1;
+        return notCont(sa[sp + 2]) ? 2 : 3;
+      }
+      return 1;
+    };
+    while (sp < sl) {
+      const b1 = sa[sp];
+      if (b1 >= 0) {
+        if (!dst.hasRemaining()) return xflow(1);
+        dst.put(b1);
+        sp++;
+      } else if (b1 >> 5 === -2 && (b1 & 0x1e) !== 0) {
+        if (sl - sp < 2 || !dst.hasRemaining()) return xflow(2);
+        const b2 = sa[sp + 1];
+        if (notCont(b2)) return malformedFor(1);
+        dst.put(((b1 & 0x1f) << 6) | (b2 & 0x3f));
+        sp += 2;
+      } else if (b1 >> 4 === -2) {
+        const left = sl - sp;
+        if (left < 3 || !dst.hasRemaining()) {
+          if (left > 1 && ((b1 === -32 && (sa[sp + 1] & 0xe0) === 0x80) || notCont(sa[sp + 1]))) return malformedFor(1);
+          return xflow(3);
+        }
+        const b2 = sa[sp + 1];
+        const b3 = sa[sp + 2];
+        if ((b1 === -32 && (b2 & 0xe0) === 0x80) || notCont(b2) || notCont(b3)) return malformedN(3);
+        const c = ((b1 & 0x0f) << 12) | ((b2 & 0x3f) << 6) | (b3 & 0x3f);
+        if (c >= 0xd800 && c <= 0xdfff) return malformedFor(3);
+        dst.put(c);
+        sp += 3;
+      } else if (b1 >> 3 === -2) {
+        const left = sl - sp;
+        if (left < 4 || dst.remaining() < 2) {
+          const u1 = b1 & 0xff;
+          if (u1 > 0xf4 || (left > 1 && ((u1 === 0xf0 && ((sa[sp + 1] & 0xff) < 0x90 || (sa[sp + 1] & 0xff) > 0xbf)) || (u1 === 0xf4 && (sa[sp + 1] & 0xf0) !== 0x80) || notCont(sa[sp + 1])))) return malformedFor(1);
+          if (left > 2 && notCont(sa[sp + 2])) return malformedFor(2);
+          return xflow(4);
+        }
+        const b2 = sa[sp + 1];
+        const b3 = sa[sp + 2];
+        const b4 = sa[sp + 3];
+        const uc = ((b1 & 0x07) << 18) | ((b2 & 0x3f) << 12) | ((b3 & 0x3f) << 6) | (b4 & 0x3f);
+        if (notCont(b2) || notCont(b3) || notCont(b4) || uc < 0x10000 || uc > 0x10ffff) return malformedN(4);
+        dst.put(0xd800 + ((uc - 0x10000) >> 10));
+        dst.put(0xdc00 + ((uc - 0x10000) & 0x3ff));
+        sp += 4;
+      } else {
+        return malformedN(1);
+      }
+    }
+    return xflow(0);
+  }
+  reset(): void {}
+}
+
 const NONE = 0;
 const BIG = 1;
 const LITTLE = 2;
@@ -226,10 +313,20 @@ export class JavaInputStreamReader extends JavaReader {
   static new$OS(input: JavaInputStream | null, charsetName: string | null): JavaInputStreamReader {
     if (input === null) throwJava("NullPointerException"); // Reader(Object lock)
     if (charsetName === null) throwJava("NullPointerException", "charsetName");
+    // ObjectFactory's services entry (#128): Java 8's UTF-8 decoder (Utf8Decoder above).
+    if (charsetName === "UTF-8") return new JavaInputStreamReader(input, new Utf8Decoder());
     const spec = CHARSETS.get(charsetName);
     if (spec === undefined || spec.kind === "other") throw new Error(`InputStreamReader charset ${charsetName} is not supported by the port`);
     if (spec.kind === "refused") throwJava(spec.exception, spec.message);
     return new JavaInputStreamReader(input, spec.kind === "single" ? new SingleByteDecoder(spec.table) : new UnicodeDecoder(spec.little ? LITTLE : BIG));
+  }
+
+  /**
+   * new InputStreamReader(InputStream): the default charset. Refused: ObjectFactory makes one only when
+   * "UTF-8" is unsupported, which in Java 8 it never is (#128).
+   */
+  static new$O(_input: JavaInputStream | null): never {
+    throw new Error("InputStreamReader(InputStream) is not supported by the port: the default charset");
   }
 
   /**

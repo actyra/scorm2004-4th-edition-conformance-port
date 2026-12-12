@@ -87,6 +87,15 @@ test("the replay refuses a double step's keys on the wrong double, and malformed
     ["saxEntityResolver", { throws: null }, /give exactly one of source/],
     ["xmlErrorHandler", { throws: {} }, /throws belongs to the saxErrorHandler and saxEntityResolver doubles only/],
     ["xmlErrorHandler", { source: null }, /source belongs to the saxEntityResolver double only/],
+    // #128: the classLoader double.
+    ["classLoader", { resources: { a: "h" } }, /resources must map names to a ref or null/],
+    ["classLoader", { resources: { a: { ref: "missing" } } }, /resources must map names to a ref or null/],
+    ["classLoader", { resources: [] }, /resources must map names to a ref or null/],
+    ["classLoader", { loadThrows: { a: null } }, /loadThrows must map class names to a ref/],
+    ["classLoader", { loadThrows: { a: { ref: "missing" } } }, /loadThrows must map class names to a ref/],
+    ["classLoader", { throws: { ref: "h" } }, /throws belongs to the saxErrorHandler and saxEntityResolver doubles only/],
+    ["xmlErrorHandler", { resources: {} }, /resources and loadThrows belong to the classLoader double only/],
+    ["inputStream", { bytes: "", loadThrows: {} }, /resources and loadThrows belong to the classLoader double only/],
   ];
   for (const [name, step, msg] of refusals) assert.throws(() => makeDouble(name, step, refs), msg, `${name} ${JSON.stringify(step)}`);
   // The entity doubles refuse a null resource identifier, as the oracle's do.
@@ -98,6 +107,16 @@ test("the replay refuses a userDir that is not a path, and ${FILES} in one witho
   assert.throws(() => replay({ name: "u", steps: [], userDir: "" }), /userDir must be a path/);
   assert.throws(() => replay({ name: "u", steps: [], userDir: 7 as unknown as string }), /userDir must be a path/);
   assert.throws(() => replay({ name: "u", steps: [], userDir: "${FILES}\\x" }), /\$\{FILES\} in a scenario without files: true/);
+});
+
+test("the replay refuses a javaHome that is not a path, and a contextLoader step that names no classLoader double (#128)", () => {
+  assert.throws(() => replay({ name: "j", steps: [], javaHome: "" }), /javaHome must be a path/);
+  assert.throws(() => replay({ name: "j", steps: [], javaHome: 7 as unknown as string }), /javaHome must be a path/);
+  assert.throws(() => replay({ name: "j", steps: [], javaHome: "${FILES}" }), /\$\{FILES\} in a scenario without files: true/);
+  for (const contextLoader of ["other", { ref: "missing" }, { ref: "in" }, { ref: "in", x: 1 }, 7]) {
+    const steps = [{ double: "inputStream", bytes: "", as: "in" }, { contextLoader }] as unknown as Scenario["steps"];
+    assert.throws(() => replay({ name: "c", steps }), /contextLoader step: give "scenario", null or a ref to a classLoader double/, JSON.stringify(contextLoader));
+  }
 });
 
 /** The members a translated file tags for cls. */

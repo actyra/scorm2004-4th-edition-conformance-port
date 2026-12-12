@@ -10,7 +10,7 @@
  * oracle's JVM, and records the same channels: ret / thr, System.out, java.util.logging records.
  */
 import { readFileSync } from "node:fs";
-import { type JavaException, JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
+import { JavaException, JavaVector, asJava, setJavaProfile, throwJava } from "../../src/java/runtime.ts";
 import { resetBundleCache } from "../../src/java/properties.ts";
 import { setSystemErr, setSystemOut, setSystemProperty } from "../../src/java/system.ts";
 import { JavaTimeZone, setHostZone } from "../../src/java/TimeZone.ts";
@@ -40,6 +40,8 @@ import { classForName, initClass, javaClassOf, reinitializeClasses } from "../..
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
 import { doubleNameOf, jsObjectLog, makeDouble } from "./doubles.ts";
+import { JavaClassLoader, type JavaClassLoaderObject } from "../../src/java/ClassLoader.ts";
+import { setContextClassLoader } from "../../src/java/Thread.ts";
 import type { LogStep } from "../../oracle/scenarios/messages.ts";
 
 /** A logRecord step's record: a standard level name, the message, and the setters to call. */
@@ -112,6 +114,11 @@ export interface Step {
   throws?: unknown;
   /** The saxEntityResolver double's answer: an InputSource ref or null. */
   source?: unknown;
+  /** The classLoader double's resources and exceptions (oracle/call-oracle.js header). */
+  resources?: unknown;
+  loadThrows?: unknown;
+  /** The thread's context class loader from this step on: "scenario", null or a classLoader double (oracle/call-oracle.js header). */
+  contextLoader?: unknown;
   initial?: unknown;
   retrieves?: unknown;
   /** The xmlDTDScanner double's answers: lists of true, false and "eof". */
@@ -169,6 +176,8 @@ export interface Scenario {
   err?: true;
   /** user.dir for this scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header); otherwise "${CWD}" in a files scenario and unset in any other. */
   userDir?: string;
+  /** java.home, "${FILES}" standing for the scenario's folder (oracle/call-oracle.js header). */
+  javaHome?: string;
 }
 export interface StepRecord {
   ret?: unknown;
@@ -320,7 +329,7 @@ class ReplayExit extends Error {
 let dialogLog: unknown[][] = [];
 
 /** The properties a scenario's props may pin (call-oracle.js PINNABLE_PROPS). */
-const PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf"];
+const PINNABLE_PROPS = ["java.version", "sun.os.patch.level", "swing.systemlaf", "org.apache.xerces.xni.parser.XMLParserConfiguration"];
 
 /** The save answers saveAnswer steps queued, oldest first (oracle/stubs/portoracle/Dialogs.java). */
 let saveAnswers: SaveDialogAnswer[] = [];
@@ -371,8 +380,12 @@ function record(v: unknown, retDesc: string): unknown {
   if (v instanceof JavaHashtable) return { hashtable: v.size() };
   // As the oracle does: a test double handed back is recorded by its name.
   const dbl = doubleNameOf(v as object);
+  // As the oracle does: the scenario's class loader by that name (the port's one loader, APP).
+  if (v === JavaClassLoader.APP) return { classLoader: "scenario" };
   if (dbl !== undefined) return { double: dbl };
   const name = javaClassOf(v as object);
+  // As the oracle does: a JDK exception (a JavaException of no translated class) by its class and toString (#128).
+  if (name === undefined && v instanceof JavaException) return { obj: v.className(), str: v.toString() };
   if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
   // As the oracle does: a Joda object is recorded without running its code.
   if (name.startsWith("org.joda.")) return { obj: name, str: "<joda>" };
@@ -474,6 +487,13 @@ export function replay(scenario: Scenario): StepRecord[] {
   // "${FILES}" in it needs files: true, as anywhere else (withFiles refuses it).
   if (scenario.userDir !== undefined && (typeof scenario.userDir !== "string" || scenario.userDir === "")) throw new Error(`replay: ${scenario.name}: userDir must be a path`);
   setSystemProperty("user.dir", scenario.userDir !== undefined ? withFiles(scenario.userDir) : fs === null ? null : CWD);
+  // java.home: the scenario's, as the oracle sets it, or none (the oracle's own is its JDK's, which no record
+  // shows: ObjectFactory only opens a file under it, and a missing file is swallowed).
+  if (scenario.javaHome !== undefined && (typeof scenario.javaHome !== "string" || scenario.javaHome === "")) throw new Error(`replay: ${scenario.name}: javaHome must be a path`);
+  setSystemProperty("java.home", scenario.javaHome !== undefined ? withFiles(scenario.javaHome) : null);
+  // The context class loader is unpinned until a contextLoader step pins it (call-oracle.js header): the
+  // oracle's own thread has its class path's loader, which is no loader the suite runs with.
+  setContextClassLoader(undefined);
   const seen = new Map<string, string>();
   const seenDirs = new Set<string>();
   if (scenario.seed !== undefined) {
@@ -772,6 +792,19 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (typeof s.value !== "string" && !isRef) throw new Error("replay: addTo step: the value must be a string or a ref");
           v = (l.add as (x: unknown) => boolean).call(l, arg(s.value));
           retDesc = "Z";
+        } else if (s.contextLoader !== undefined) {
+          // As the oracle does: the context class loader from this step on; recorded as ret null.
+          const want = s.contextLoader;
+          if (want === "scenario") setContextClassLoader(JavaClassLoader.APP);
+          else if (want === null) setContextClassLoader(null);
+          else {
+            const r = want !== null && typeof want === "object" && !Array.isArray(want) && Object.keys(want).join() === "ref" ? (want as { ref: unknown }).ref : undefined;
+            const l = typeof r === "string" && Object.hasOwn(refs, r) ? refs[r] : undefined;
+            if (l === undefined || l === null || doubleNameOf(l as object) !== "classLoader") throw new Error('replay: contextLoader step: give "scenario", null or a ref to a classLoader double');
+            setContextClassLoader(l as JavaClassLoaderObject);
+          }
+          retDesc = "V";
+          v = null;
         } else if (s.clock !== undefined) {
           // As the oracle does: the clock is pinned from this step on; recorded as ret null.
           setHostClock(pinnedClock(s.clock));
@@ -840,7 +873,8 @@ export function replay(scenario: Scenario): StepRecord[] {
           const target = refs[s.call] as Record<string, unknown>;
           // As the oracle does (call-oracle.js step()): a call on null is a NullPointerException without a message.
           if (target === null) throwJava("NullPointerException");
-          const javaClass = javaClassOf(target);
+          // A JDK exception a step kept (a JavaException of no translated class) answers by its Java class name (#128).
+          const javaClass = javaClassOf(target) ?? (target instanceof JavaException ? target.className() : undefined);
           if (javaClass === undefined) throw new Error(`replay: ref ${s.call} is not a translated object`);
           retDesc = retDescriptor(s.desc!);
           v = method(javaClass, `${s.method}${s.desc}`, target)(...args);
@@ -899,6 +933,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     setHostSleep(null);
     setHostFileSystem(null);
     setHostClock(null);
+    setContextClassLoader(JavaClassLoader.APP);
     setHostWindows(null);
     setJavaProfile("6");
   }

@@ -1,0 +1,315 @@
+{
+  "plants": [
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: equality (ObjectFactory.ts line 117)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      if (string4 !== null) {",
+      "to": "      if (string4 === null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findClassLoader: equality (ObjectFactory.ts line 158)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "    let classLoader = deref(securitySupport).getContextClassLoader();\n    if (classLoader === null) {",
+      "to": "    let classLoader = deref(securitySupport).getContextClassLoader();\n    if (classLoader !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: equality (ObjectFactory.ts line 168)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      if (classLoader === null) {",
+      "to": "      if (classLoader !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: equality (ObjectFactory.ts line 203)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "    if (classLoader !== null) {",
+      "to": "    if (classLoader === null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: constant (ObjectFactory.ts line 220)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      bufferedReader = new JavaReaderBufferedReader(JavaInputStreamReader.new$OS(object, \"UTF-8\"));",
+      "to": "      bufferedReader = new JavaReaderBufferedReader(JavaInputStreamReader.new$OS(object, \"UTF-9\"));"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject(String,String): no fallback (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "return ObjectFactory.createObject$SSS(string, null, string2);",
+      "to": "return ObjectFactory.createObject$SSS(string, null, null);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the system property's class without the fallback loader (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "return ObjectFactory.newInstance(string4, classLoader, true);",
+      "to": "return ObjectFactory.newInstance(string4, classLoader, false);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the properties file's class without the fallback loader (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "return ObjectFactory.newInstance(string7, classLoader, true);",
+      "to": "return ObjectFactory.newInstance(string7, classLoader, false);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the fallback without the fallback loader (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "return ObjectFactory.newInstance(string3, classLoader, true);",
+      "to": "return ObjectFactory.newInstance(string3, classLoader, false);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the system property not read (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "const string4 = deref(securitySupport).getSystemProperty(string);",
+      "to": "const string4 = (deref(securitySupport), null);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: jaxp.properties for propertiesFilename (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "\"lib\" + JavaFile.separator + \"propertiesFilename\"",
+      "to": "\"lib\" + JavaFile.separator + \"jaxp.properties\""
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the properties file beside lib (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "JavaFile.separator + \"lib\" + JavaFile.separator",
+      "to": "JavaFile.separator + \"lib2\" + JavaFile.separator"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the properties file's id not looked up (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "const string7 = properties.getProperty(string);",
+      "to": "const string7 = properties.getProperty(\"absent.Id\");"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the properties file's class ignored (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      if (string7 !== null) {",
+      "to": "      if (string7 === null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: only a RuntimeException from the properties file caught (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "    } catch (e) {\n      caught(e, \"Exception\");\n    }\n    const object = ObjectFactory.findJarServiceProvider(string);",
+      "to": "    } catch (e) {\n      caught(e, \"RuntimeException\");\n    }\n    const object = ObjectFactory.findJarServiceProvider(string);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the services entry's class ignored (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "    if (object !== null) {\n      return object;",
+      "to": "    if (object === null) {\n      return object;"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject: the cannot-be-found message (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "\"Provider for \" + String(string) + \" cannot be found\"",
+      "to": "\"Provider for \" + String(string) + \" was not found\""
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: the ClassNotFoundException always rethrown (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "          if (!bl) {\n            throw classNotFoundException;",
+      "to": "          if (bl || !bl) {\n            throw classNotFoundException;"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: the ClassNotFoundException never rethrown (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "          if (!bl) {\n            throw classNotFoundException;",
+      "to": "          if (bl && !bl) {\n            throw classNotFoundException;"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: not found taken as could not be instantiated (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      if (isJava(e, \"ClassNotFoundException\")) {",
+      "to": "      if (isJava(e, \"ClassNotFoundExceptionX\")) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: the not-found message (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "\"Provider \" + String(string) + \" not found\"",
+      "to": "\"Provider \" + String(string) + \" is not found\""
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: not found without its exception (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "\" not found\", e as JavaException);",
+      "to": "\" not found\", null);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: could not be instantiated with the message for toString (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "\" could not be instantiated: \" + exception.toString(), exception);",
+      "to": "\" could not be instantiated: \" + exception.getMessage(), exception);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: could not be instantiated without its exception (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "\" could not be instantiated: \" + exception.toString(), exception);",
+      "to": "\" could not be instantiated: \" + exception.toString(), null);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: the entry's name (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "const string2 = \"META-INF/services/\" + String(string);",
+      "to": "const string2 = \"META-INF/service/\" + String(string);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: an empty first line taken as a class (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "if (object2 !== null && !(\"\" === object2)) {",
+      "to": "if (object2 !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: the entry's class with the fallback loader (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "return ObjectFactory.newInstance(object2, classLoader, false);",
+      "to": "return ObjectFactory.newInstance(object2, classLoader, true);"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: the entry not closed (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      object2 = bufferedReader.readLine();\n      bufferedReader.close();",
+      "to": "      object2 = bufferedReader.readLine();"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#findJarServiceProvider: an IOException not caught (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      caught(e, \"IOException\");\n      return null;",
+      "to": "      caught(e, \"RuntimeException\");\n      return null;"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#class$: another class (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "      return JavaClass.forName(string);",
+      "to": "      return JavaClass.forName(\"java.security.AccessController\");"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#ConfigurationError: no exception kept (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "    this.exception = exception;",
+      "to": "    this.exception = null;"
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#ConfigurationError: no message (hand)",
+      "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+      "from": "    super(\"ObjectFactory$ConfigurationError\", message);",
+      "to": "    super(\"ObjectFactory$ConfigurationError\", null);"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#$clinit: the base class for SecuritySupport12 (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "      object = SecuritySupport12.new$();",
+      "to": "      object = SecuritySupport.new$();"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#getSystemProperty: null (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "  getSystemProperty(string: string | null): string | null {\n    return System.getProperty(string);",
+      "to": "  getSystemProperty(string: string | null): string | null {\n    return (System, null);"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#getFileInputStream: the file dropped (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "  getFileInputStream(file: JavaFile | null): JavaFileInputStream {\n    return JavaFileInputStream.new$File(file);",
+      "to": "  getFileInputStream(file: JavaFile | null): JavaFileInputStream {\n    return JavaFileInputStream.new$File(null);"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#getResourceAsStream: the loader not asked (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "      inputStream = classLoader.getResourceAsStream(string);",
+      "to": "      inputStream = (classLoader, null);"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#SecuritySupport12.getContextClassLoader: the base's (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "    return javaDoPrivileged(SecuritySupport12$1.new$O(this)) as JavaClassLoaderObject | null;",
+      "to": "    return super.getContextClassLoader();"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#SecuritySupport12.getSystemProperty: another property (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "    return javaDoPrivileged(SecuritySupport12$2.new$OS(this, string)) as string | null;",
+      "to": "    return javaDoPrivileged(SecuritySupport12$2.new$OS(this, \"java.home\")) as string | null;"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#SecuritySupport12.getFileInputStream: the PrivilegedActionException not unwrapped (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "      throw privilegedActionException.getException();",
+      "to": "      throw privilegedActionException;"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#SecuritySupport12.getResourceAsStream: another name (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "    return javaDoPrivileged(SecuritySupport12$4.new$OOS(this, classLoader, string)) as JavaInputStream | null;",
+      "to": "    return javaDoPrivileged(SecuritySupport12$4.new$OOS(this, classLoader, \"x\")) as JavaInputStream | null;"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#$1: no context loader (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "      classLoader = JavaThread.currentThread().getContextClassLoader();",
+      "to": "      classLoader = (JavaThread.currentThread(), null);"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#$2: another property (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "    return System.getProperty(this.val$propName);",
+      "to": "    return System.getProperty(\"java.home\");"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#$3: the file dropped (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "    return JavaFileInputStream.new$File(this.val$file);",
+      "to": "    return JavaFileInputStream.new$File(null);"
+    },
+    {
+      "name": "org.apache.xerces.util.SecuritySupport#$4: the loader not asked (hand)",
+      "file": "src/org/apache/xerces/util/SecuritySupport.ts",
+      "from": "      inputStream = this.val$cl.getResourceAsStream(deref(this.val$name));",
+      "to": "      inputStream = (this.val$cl, deref(this.val$name), null);"
+    },
+    {
+      "name": "java.BufferedReader#fill: a read of 0 taken as the end (hand)",
+      "file": "src/java/BufferedReader.ts",
+      "from": "    } while (n === 0);",
+      "to": "    } while (n === 0 && false);"
+    },
+    {
+      "name": "java.BufferedReader#readLine: a CR not followed by a skipped LF (hand)",
+      "file": "src/java/BufferedReader.ts",
+      "from": "        if (c === 0x0d) this.skipLF = true;",
+      "to": "        if (c === 0x0d) this.skipLF = false;"
+    },
+    {
+      "name": "java.InputStreamReader#new$OS: UTF-8 not given the UTF-8 decoder (hand)",
+      "file": "src/java/InputStreamReader.ts",
+      "from": "    if (charsetName === \"UTF-8\") return new JavaInputStreamReader(input, new Utf8Decoder());",
+      "to": "    if (charsetName === \"UTF8\") return new JavaInputStreamReader(input, new Utf8Decoder());"
+    },
+    {
+      "name": "java.InputStreamReader#Utf8Decoder: a malformed 3-byte sequence's length (hand)",
+      "file": "src/java/InputStreamReader.ts",
+      "from": "        return (b1 === -32 && (b2 & 0xe0) === 0x80) || notCont(b2) ? 1 : 2;",
+      "to": "        return (b1 === -32 && (b2 & 0xe0) === 0x80) || notCont(b2) ? 2 : 1;"
+    },
+    {
+      "name": "java.InputStreamReader#Utf8Decoder: a surrogate decoded (hand)",
+      "file": "src/java/InputStreamReader.ts",
+      "from": "        if (c >= 0xd800 && c <= 0xdfff) return malformedFor(3);",
+      "to": "        if (c >= 0xd800 && c < 0xd800) return malformedFor(3);"
+    },
+    {
+      "name": "java.InputStreamReader#Utf8Decoder: a cut-off 4-byte sequence taken as malformed (hand)",
+      "file": "src/java/InputStreamReader.ts",
+      "from": "          return xflow(4);",
+      "to": "          return malformedFor(1);"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#createObject(String,String): the fallback as the unused second argument (hand)",
+      "reason": "Equivalent: createObject(String,String,String) never reads its second parameter (the properties file it names is the literal propertiesFilename, javap ldc at offset 100), so what createObject(String,String) passes there cannot change anything. Kept as the original's bug (port v1 is bug-for-bug)."
+    },
+    {
+      "name": "org.apache.xerces.util.ObjectFactory#newInstance: the debug text's Class and ClassLoader (hand)",
+      "reason": "Equivalent: the original appends the Class and the ClassLoader to a string it hands to debugPrintln, whose body javac left empty (DEBUG is a constant false). Neither toString can throw (Class's names the class, a ClassLoader's is Object's), and the text is dropped, so the port leaves the appends out and no mutant of them can be seen."
+    }
+  ],
+  "hangs": []
+}

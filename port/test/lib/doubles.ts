@@ -13,6 +13,8 @@ import { deref, JavaException, throwJava } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
 import type { JavaEntityResolver, JavaErrorHandler, JavaInputSource, JavaSAXParseException } from "../../src/java/sax.ts";
 import type { JavaAvailableInputStream } from "../../src/java/InputStreamReader.ts";
+import { JavaClassLoader, type JavaClassLoaderObject, type JavaClassObject } from "../../src/java/ClassLoader.ts";
+import type { JavaInputStream } from "../../src/java/io.ts";
 import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
 import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
 import { XMLConfigurationException } from "../../src/org/apache/xerces/xni/parser/XMLConfigurationException.ts";
@@ -226,6 +228,30 @@ class SaxEntityResolverDouble implements JavaEntityResolver {
   resolveEntity(publicId: string | null, systemId: string | null): JavaInputSource | null {
     System.err.println(`resolveEntity ${publicId} ${systemId}`);
     return this.answer() as JavaInputSource | null;
+  }
+}
+
+/**
+ * classLoader: a java.lang.ClassLoader, as the oracle's (call-oracle.js classLoaderDouble): each call printed,
+ * getResourceAsStream answering the name's ref or null, loadClass throwing the name's ref or asking the
+ * scenario's loader, which in the port is JavaClassLoader.APP.
+ */
+class ClassLoaderDouble implements JavaClassLoaderObject {
+  private readonly resource: (name: string) => unknown;
+  private readonly throwing: (name: string) => unknown;
+  constructor(resource: (name: string) => unknown, throwing: (name: string) => unknown) {
+    this.resource = resource;
+    this.throwing = throwing;
+  }
+  loadClass(name: string | null): JavaClassObject {
+    System.err.println(`loadClass ${name}`);
+    const t = name === null ? undefined : this.throwing(name);
+    if (t !== undefined) throw t;
+    return JavaClassLoader.APP.loadClass(name);
+  }
+  getResourceAsStream(name: string): JavaInputStream | null {
+    System.err.println(`getResourceAsStream ${name}`);
+    return this.resource(name) as JavaInputStream | null;
   }
 }
 
@@ -632,7 +658,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; source?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -640,6 +666,8 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     return typeof r === "string" && Object.hasOwn(refs, r) ? r : undefined;
   };
   const isMap = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
+  // Before every double, as the oracle: the classLoader double's keys on any other double are refused (#128).
+  if (name !== "classLoader" && (step.resources !== undefined || step.loadThrows !== undefined)) throw new Error("replay: double step: resources and loadThrows belong to the classLoader double only");
   if (name === "inputStream") {
     const { bytes, reads = [], avails = [], closes } = step;
     if (typeof bytes !== "string" || !/^([0-9a-f]{2})*$/.test(bytes)) throw new Error("replay: inputStream double: bytes must be lowercase hex, two digits a byte");
@@ -692,6 +720,18 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
   }
   if (step.throws !== undefined) throw new Error("replay: double step: throws belongs to the saxErrorHandler and saxEntityResolver doubles only");
   if (step.source !== undefined) throw new Error("replay: double step: source belongs to the saxEntityResolver double only");
+  if (name === "classLoader") {
+    const res = step.resources === undefined ? {} : step.resources;
+    const lt = step.loadThrows === undefined ? {} : step.loadThrows;
+    if (!isMap(res) || !Object.keys(res).every((k) => res[k] === null || refOf(res[k]) !== undefined)) throw new Error("replay: classLoader double: resources must map names to a ref or null");
+    if (!isMap(lt) || !Object.keys(lt).every((k) => refOf(lt[k]) !== undefined)) throw new Error("replay: classLoader double: loadThrows must map class names to a ref");
+    const l = new ClassLoaderDouble(
+      (n) => (Object.hasOwn(res, n) && res[n] !== null ? refs[refOf(res[n])!] : null),
+      (n) => (Object.hasOwn(lt, n) ? refs[refOf(lt[n])!] : undefined),
+    );
+    madeDoubles.set(l, name);
+    return l;
+  }
   if (name === "xmlDTDScanner") {
     const ok = (l: unknown): l is (boolean | "eof")[] | undefined => l === undefined || (Array.isArray(l) && l.every((v) => v === true || v === false || v === "eof"));
     const { internal, external } = step;
