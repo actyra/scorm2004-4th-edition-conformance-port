@@ -75,8 +75,8 @@
   {
    "name": "an undeclared entity not ended for the handler",
    "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
-   "from": "        this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string2);\n        this.fEntityHandler.endEntity(string);",
-   "to": "        this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string2);"
+   "from": "        this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string2);\n        this.fEntityHandler.endEntity$S(string);",
+   "to": "        this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string2);"
   },
   {
    "name": "external general entities skipped when switched on",
@@ -111,8 +111,8 @@
   {
    "name": "a recursive reference not passed to the handler",
    "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
-   "from": "          this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string8);\n          this.fEntityHandler.endEntity(string);",
-   "to": "          this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string8);"
+   "from": "          this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string8);\n          this.fEntityHandler.endEntity$S(string);",
+   "to": "          this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string8);"
   },
   {
    "name": "the probe's bytes not given back",

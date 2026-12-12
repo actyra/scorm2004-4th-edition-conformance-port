@@ -14,7 +14,7 @@
   { "name": "printing to System.out", "file": "src/org/apache/xerces/util/DefaultErrorHandler.ts", "from": "JavaPrintWriter.new$OutputStream(System.err)", "to": "JavaPrintWriter.new$OutputStream(System.out)" },
   { "name": "replay: err not recorded", "file": "test/lib/call-replay.ts", "from": "      if (err !== \"\") rec.err = err;\n", "to": "" },
   { "name": "replay: err not reset per step", "file": "test/lib/call-replay.ts", "from": "      out = \"\";\n      err = \"\";\n", "to": "      out = \"\";\n" },
-  { "name": "replay: err captured without the flag", "file": "test/lib/call-replay.ts", "from": "setSystemErr(scenario.err === true ? (t) => { err += t; } : () => {});", "to": "setSystemErr((t) => { err += t; });" }
+  { "name": "replay: err captured without the flag", "file": "test/lib/call-replay.ts", "from": "setSystemErr(scenario.err === true ? (t) => {", "to": "setSystemErr(true ? (t) => {" }
  ],
  "equivalent": [
   { "name": "an id without a slash cut", "reason": "Equivalent: with no slash n is -1, and substring(n + 1) is substring(0), the whole string, so cutting anyway prints the same id (Java 8 String.substring(0) returns the string itself)." },

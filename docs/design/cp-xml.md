@@ -597,8 +597,34 @@ schema validation, comes last.
           so the scenario that reaches it does not record System.err; startElement and endElement keep their
           bare names (names.test.ts OUTSIDE_CONFLICTS: the conflicts are SAX1's and SAX2's in
           org.apache.xml.serialize, not this family's);
-       8. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
-       9. XMLDocumentScannerImpl (15) and its five dispatchers;
+       8. and 9. #123, one pull request (the fragment scanner is abstract in the slice, so only the document
+          scanner can run it): XMLScanner (20 methods), XMLDocumentFragmentScannerImpl (25, with ElementStack's 4
+          and FragmentContentDispatcher's 2), XMLDocumentScannerImpl (15) and its five dispatchers
+          (ContentDispatcher 5, DTDDispatcher, PrologDispatcher, TrailingMiscDispatcher and XMLDeclDispatcher 2
+          each), with the XNI interfaces XMLDocumentScanner and XMLDTDScanner. Only the slice's members are
+          translated: XMLScanner, XMLDocumentFragmentScannerImpl and FragmentContentDispatcher are
+          `"instantiated": false` in the slice, so they are abstract in TypeScript, their unreached members
+          declared abstract (translation-conventions.md, "Abstract methods of a partly reached class").
+          XMLEntityHandler's methods become startEntity$SOS and endEntity$S, the names the scanners' overloads
+          need. A double on both sides stands in for entry 10's DTD scanner (xmlDTDScanner: setInputSource
+          printed, scanDTDInternalSubset and scanDTDExternalSubset answering from lists, "eof" thrown as
+          java.io.EOFException). 23 scenarios (5673 steps) recorded on Java 8 through the parser's pipeline (a
+          real entity manager reset with external entities on, error reporter, symbol table and validation
+          manager, with continue-after-fatal-error on). Kept as the original has them: an empty or past-int
+          character reference and an end tag with no element open end in
+          ArrayIndexOutOfBoundsException -1; scanComment tests the character after a surrogate pair with a
+          second if, so a comment holding a supplementary character reports InvalidCharInComment and drops
+          the next character; ElementEntityMismatch names the last element started; PrologDispatcher's case 7
+          falls into case 8. Under continue-after-fatal-error a DOCTYPE in content, a "&" in the prolog and a
+          "<" before a character that is not a name start loop forever in Java too, so those documents are
+          scanned a step at a time. Eight arms are dead in the original and exempted, each with its reason:
+          the reports of an unterminated pseudo-attribute value, attribute value, system literal and XML
+          declaration (tested just after the entity scanner gave the closing character), PublicIDUnterminated
+          and TrailingMiscDispatcher's -1 (the entity scanner never gives -1), scanSurrogates' second report,
+          and PrologDispatcher's block after its loop; the call sites behind each were read across the jar
+          (`javap -c -p`, XMLScanner.ts header). The replay writes an unpaired surrogate in captured System.err
+          as "?", as the oracle's UTF-8 PrintStream does. No new cast row: every cast is checked with
+          javaCheckCast;
        10. XMLDTDScannerImpl (37);
        11. XMLNamespaceBinder (30);
        12. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four

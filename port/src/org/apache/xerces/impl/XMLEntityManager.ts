@@ -335,8 +335,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
       if (this.fEntityHandler !== null) {
         const string2: string | null = null;
         this.fResourceIdentifier$$XMLEntityManager!.clear();
-        this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string2);
-        this.fEntityHandler.endEntity(string);
+        this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string2);
+        this.fEntityHandler.endEntity$S(string);
       }
       return;
     }
@@ -354,8 +354,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
           const string5 = externalEntity.entityLocation$$XMLEntityManager$ExternalEntity !== null ? externalEntity.entityLocation$$XMLEntityManager$ExternalEntity.getBaseSystemId() : null;
           const string6 = XMLEntityManager.expandSystemId$SS(string4, string5);
           this.fResourceIdentifier$$XMLEntityManager!.setValues$SSSS(externalEntity.entityLocation$$XMLEntityManager$ExternalEntity !== null ? externalEntity.entityLocation$$XMLEntityManager$ExternalEntity.getPublicId() : null, string4, string5, string6);
-          this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string3);
-          this.fEntityHandler.endEntity(string);
+          this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string3);
+          this.fEntityHandler.endEntity$S(string);
         }
         return;
       }
@@ -385,8 +385,8 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
             const string11 = XMLEntityManager.expandSystemId$SS(string9, string10);
             this.fResourceIdentifier$$XMLEntityManager!.setValues$SSSS(externalEntity.entityLocation$$XMLEntityManager$ExternalEntity !== null ? externalEntity.entityLocation$$XMLEntityManager$ExternalEntity.getPublicId() : null, string9, string10, string11);
           }
-          this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string8);
-          this.fEntityHandler.endEntity(string);
+          this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string8);
+          this.fEntityHandler.endEntity$S(string);
         }
         return;
       }
@@ -470,7 +470,7 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
     this.fCurrentEntity = XMLEntityManager$ScannedEntity.new$OSOOOSZZZ(this, string, XMLResourceIdentifierImpl.new$SSSS(string2, string3, string4, string6), inputStream, reader, string5, bl, false, bl2);
     if (this.fEntityHandler !== null) {
       this.fResourceIdentifier$$XMLEntityManager!.setValues$SSSS(string2, string3, string4, string6);
-      this.fEntityHandler.startEntity(string, this.fResourceIdentifier$$XMLEntityManager, string5);
+      this.fEntityHandler.startEntity$SOS(string, this.fResourceIdentifier$$XMLEntityManager, string5);
     }
   }
 
@@ -663,7 +663,7 @@ export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   // Not protected in the port: the inner EntityScanner's load() calls it.
   endEntity$(): void {
     if (this.fEntityHandler !== null) {
-      this.fEntityHandler.endEntity(deref(this.fCurrentEntity).name);
+      this.fEntityHandler.endEntity$S(deref(this.fCurrentEntity).name);
     }
     this.fCurrentEntity = this.fEntityStack$$XMLEntityManager!.size() > 0 ? javaCheckCast(this.fEntityStack$$XMLEntityManager!.pop(), isScannedEntity, "org.apache.xerces.impl.XMLEntityManager$ScannedEntity") : null;
   }

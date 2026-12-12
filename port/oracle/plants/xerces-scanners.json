@@ -1,0 +1,781 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#setProperty: equality (XMLScanner.ts line 232)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      if (string2 === \"internal/symbol-table\") {",
+   "to": "      if (string2 !== \"internal/symbol-table\") {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#setFeature: equality (XMLScanner.ts line 244)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (\"http://xml.org/sax/features/validation\" === string) {",
+   "to": "    if (\"http://xml.org/sax/features/validation\" !== string) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanXMLDeclOrTextDecl: constant (XMLScanner.ts line 256)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    let n = 0;",
+   "to": "    let n = 1;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanXMLDeclOrTextDecl: equality (XMLScanner.ts line 258)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    for (let bl3 = deref(this.fEntityScanner$$XMLScanner).skipSpaces(); this.fEntityScanner$$XMLScanner!.peekChar() !== 63; bl3 = this.fEntityScanner$$XMLScanner!.skipSpaces()) {",
+   "to": "    for (let bl3 = deref(this.fEntityScanner$$XMLScanner).skipSpaces(); this.fEntityScanner$$XMLScanner!.peekChar() === 63; bl3 = this.fEntityScanner$$XMLScanner!.skipSpaces()) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPseudoAttribute: equality (XMLScanner.ts line 349)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "  scanPseudoAttribute(bl: boolean, xMLString: XMLString | null): string | null {\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string === null) {",
+   "to": "  scanPseudoAttribute(bl: boolean, xMLString: XMLString | null): string | null {\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPseudoAttribute: constant (XMLScanner.ts line 353)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (!this.fEntityScanner$$XMLScanner!.skipChar(61)) {",
+   "to": "    if (!this.fEntityScanner$$XMLScanner!.skipChar(62)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPI: equality (XMLScanner.ts line 395)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    this.fReportEntity = false;\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string === null) {",
+   "to": "    this.fReportEntity = false;\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPIData: equality (XMLScanner.ts line 404)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (deref(string).length === 3) {",
+   "to": "    if (deref(string).length !== 3) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPIData: constant (XMLScanner.ts line 405)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      const c = javaCharToLowerCase(string!.charCodeAt(0));",
+   "to": "      const c = javaCharToLowerCase(string!.charCodeAt(1));"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanComment: constant (XMLScanner.ts line 449)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "          this.reportFatalError(\"InvalidCharInComment\", [(n >>> 0).toString(16)]);",
+   "to": "          this.reportFatalError(\"InvalidCharInComment\", [(n >>> 1).toString(16)]);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanAttributeValue: equality (XMLScanner.ts line 463)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (n2 !== 39 && n2 !== 34) {",
+   "to": "    if (n2 === 39 && n2 !== 34) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanExternalID: logical (XMLScanner.ts line 588)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      if (!this.fEntityScanner$$XMLScanner!.skipSpaces() && !bl) {",
+   "to": "      if (!this.fEntityScanner$$XMLScanner!.skipSpaces() || !bl) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanExternalID: equality (XMLScanner.ts line 592)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (string2 !== null || this.fEntityScanner$$XMLScanner!.skipString(\"SYSTEM\")) {",
+   "to": "    if (string2 === null || this.fEntityScanner$$XMLScanner!.skipString(\"SYSTEM\")) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPubidLiteral: equality (XMLScanner.ts line 631)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    const n = deref(this.fEntityScanner$$XMLScanner).scanChar();\n    if (n !== 39 && n !== 34) {",
+   "to": "    const n = deref(this.fEntityScanner$$XMLScanner).scanChar();\n    if (n === 39 && n !== 34) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#normalizeWhitespace: relational (XMLScanner.ts line 671)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    for (let i = xMLString!.offset; i < n; i++) {",
+   "to": "    for (let i = xMLString!.offset; i <= n; i++) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#normalizeWhitespace: constant (XMLScanner.ts line 674)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "        writeChar(xMLString!.ch, i, 32);",
+   "to": "        writeChar(xMLString!.ch, i, 33);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanCharReferenceValue: constant (XMLScanner.ts line 692)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (deref(this.fEntityScanner$$XMLScanner).skipChar(120)) {",
+   "to": "    if (deref(this.fEntityScanner$$XMLScanner).skipChar(121)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanCharReferenceValue: equality (XMLScanner.ts line 693)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    if (deref(this.fEntityScanner$$XMLScanner).skipChar(120)) {\n      if (xMLStringBuffer2 !== null) {",
+   "to": "    if (deref(this.fEntityScanner$$XMLScanner).skipChar(120)) {\n      if (xMLStringBuffer2 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanSurrogates: constant (XMLScanner.ts line 760)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      this.reportFatalError(\"InvalidCharInContent\", [javaIntegerToString(n, 16)]);",
+   "to": "      this.reportFatalError(\"InvalidCharInContent\", [javaIntegerToString(n, 17)]);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanSurrogates: boolean return (XMLScanner.ts line 761)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      this.reportFatalError(\"InvalidCharInContent\", [javaIntegerToString(n, 16)]);\n      return false;",
+   "to": "      this.reportFatalError(\"InvalidCharInContent\", [javaIntegerToString(n, 16)]);\n      return true;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#reportFatalError: constant (XMLScanner.ts line 777)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    deref(this.fErrorReporter$$XMLScanner).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", string, objectArray, 2);",
+   "to": "    deref(this.fErrorReporter$$XMLScanner).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", string, objectArray, 2);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#init: constant (XMLScanner.ts line 783)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    this.fEntityDepth = 0;",
+   "to": "    this.fEntityDepth = 1;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanDocument: boolean return (XMLDocumentFragmentScannerImpl.ts line 231)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      if (!bl) {\n        return true;",
+   "to": "      if (!bl) {\n        return false;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#setFeature: equality (XMLDocumentFragmentScannerImpl.ts line 268)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      if (string2 === \"scanner/notify-builtin-refs\") {",
+   "to": "      if (string2 !== \"scanner/notify-builtin-refs\") {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#setProperty: equality (XMLDocumentFragmentScannerImpl.ts line 279)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      if (string2 === \"internal/entity-manager\") {",
+   "to": "      if (string2 !== \"internal/entity-manager\") {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#endEntity: equality (XMLDocumentFragmentScannerImpl.ts line 306)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (this.fInScanContent && deref(this.fStringBuffer$$XMLDocumentFragmentScannerImpl).length !== 0 && this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {",
+   "to": "    if (this.fInScanContent && deref(this.fStringBuffer$$XMLDocumentFragmentScannerImpl).length === 0 && this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#endEntity: constant (XMLDocumentFragmentScannerImpl.ts line 308)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      this.fStringBuffer$$XMLDocumentFragmentScannerImpl!.length = 0;",
+   "to": "      this.fStringBuffer$$XMLDocumentFragmentScannerImpl!.length = 1;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanXMLDeclOrTextDecl: constant (XMLDocumentFragmentScannerImpl.ts line 323)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    const string = at(this.fStrings$$XMLDocumentFragmentScannerImpl, 0);",
+   "to": "    const string = at(this.fStrings$$XMLDocumentFragmentScannerImpl, 1);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanXMLDeclOrTextDecl: equality (XMLDocumentFragmentScannerImpl.ts line 326)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.fStandalone$$XMLDocumentFragmentScannerImpl = string3 !== null && string3 === \"yes\";",
+   "to": "    this.fStandalone$$XMLDocumentFragmentScannerImpl = string3 === null && string3 === \"yes\";"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanPIData: equality (XMLDocumentFragmentScannerImpl.ts line 344)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    super.scanPIData(string, xMLString);\n    this.fMarkupDepth--;\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {",
+   "to": "    super.scanPIData(string, xMLString);\n    this.fMarkupDepth--;\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl === null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanComment: equality (XMLDocumentFragmentScannerImpl.ts line 353)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.scanComment$O(this.fStringBuffer$$XMLDocumentFragmentScannerImpl);\n    this.fMarkupDepth--;\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {",
+   "to": "    this.scanComment$O(this.fStringBuffer$$XMLDocumentFragmentScannerImpl);\n    this.fMarkupDepth--;\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl === null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanAttribute: constant (XMLDocumentFragmentScannerImpl.ts line 414)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (!this.fEntityScanner$$XMLScanner!.skipChar(61)) {",
+   "to": "    if (!this.fEntityScanner$$XMLScanner!.skipChar(62)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanAttribute: equality (XMLDocumentFragmentScannerImpl.ts line 420)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (n === xMLAttributes!.getLength()) {",
+   "to": "    if (n !== xMLAttributes!.getLength()) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanContent: relational (XMLDocumentFragmentScannerImpl.ts line 442)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && deref(xMLString).length > 0) {",
+   "to": "    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && deref(xMLString).length >= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanCDATASection: equality (XMLDocumentFragmentScannerImpl.ts line 469)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "  scanCDATASection(_bl: boolean): boolean {\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {",
+   "to": "  scanCDATASection(_bl: boolean): boolean {\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl === null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanCDATASection: logical (XMLDocumentFragmentScannerImpl.ts line 478)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "        const n = this.fEntityScanner$$XMLScanner!.peekChar();\n        if (n !== -1 && XMLChar.isInvalid(n)) {",
+   "to": "        const n = this.fEntityScanner$$XMLScanner!.peekChar();\n        if (n !== -1 || XMLChar.isInvalid(n)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanEndElement: constant (XMLDocumentFragmentScannerImpl.ts line 527)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.fEntityScanner$$XMLScanner!.skipSpaces();\n    if (!this.fEntityScanner$$XMLScanner!.skipChar(62)) {",
+   "to": "    this.fEntityScanner$$XMLScanner!.skipSpaces();\n    if (!this.fEntityScanner$$XMLScanner!.skipChar(63)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanEndElement: relational (XMLDocumentFragmentScannerImpl.ts line 532)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.fMarkupDepth--;\n    if (this.fMarkupDepth < at(this.fEntityStack$$XMLDocumentFragmentScannerImpl, this.fEntityDepth - 1)) {",
+   "to": "    this.fMarkupDepth--;\n    if (this.fMarkupDepth <= at(this.fEntityStack$$XMLDocumentFragmentScannerImpl, this.fEntityDepth - 1)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanCharReference: equality (XMLDocumentFragmentScannerImpl.ts line 546)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (n !== -1 && this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {",
+   "to": "    if (n === -1 && this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanEntityReference: equality (XMLDocumentFragmentScannerImpl.ts line 560)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (string === null) {",
+   "to": "    if (string !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanEntityReference: constant (XMLDocumentFragmentScannerImpl.ts line 563)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (!this.fEntityScanner$$XMLScanner!.skipChar(59)) {",
+   "to": "    if (!this.fEntityScanner$$XMLScanner!.skipChar(60)) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#handleCharacter: equality (XMLDocumentFragmentScannerImpl.ts line 593)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "  private handleCharacter(c: number, string: string | null): void {\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null) {",
+   "to": "  private handleCharacter(c: number, string: string | null): void {\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl === null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#handleCharacter: constant (XMLDocumentFragmentScannerImpl.ts line 597)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      writeChar(this.fSingleChar, 0, c);",
+   "to": "      writeChar(this.fSingleChar, 1, c);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#getScannerStateName: constant (XMLDocumentFragmentScannerImpl.ts line 619)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    switch (n) {\n      case 1:",
+   "to": "    switch (n) {\n      case 2:"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack#clear: constant (XMLDocumentFragmentScannerImpl.ts line 703)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.fSize = 0;",
+   "to": "    this.fSize = 1;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#<init>: constant (XMLDocumentScannerImpl.ts line 176)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    this.fStrings$$XMLDocumentScannerImpl = newArray<string | null>(3, null);",
+   "to": "    this.fStrings$$XMLDocumentScannerImpl = newArray<string | null>(4, null);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#reset: constant (XMLDocumentScannerImpl.ts line 214)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    this.setScannerState(0);",
+   "to": "    this.setScannerState(1);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#setFeature: equality (XMLDocumentScannerImpl.ts line 228)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      if (string2 === \"nonvalidating/load-external-dtd\") {",
+   "to": "      if (string2 !== \"nonvalidating/load-external-dtd\") {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#setProperty: equality (XMLDocumentScannerImpl.ts line 245)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      if (string2 === \"internal/dtd-scanner\") {",
+   "to": "      if (string2 !== \"internal/dtd-scanner\") {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#startEntity: equality (XMLDocumentScannerImpl.ts line 254)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    if (!(deref(string) === \"[xml]\") && deref(this.fEntityScanner$$XMLScanner).isExternal()) {",
+   "to": "    if (!(deref(string) !== \"[xml]\") && deref(this.fEntityScanner$$XMLScanner).isExternal()) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#endEntity: equality (XMLDocumentScannerImpl.ts line 265)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && deref(string) === \"[xml]\") {",
+   "to": "    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl === null && deref(string) === \"[xml]\") {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#scanDoctypeDecl: equality (XMLDocumentScannerImpl.ts line 281)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    if (this.fDoctypeName === null) {",
+   "to": "    if (this.fDoctypeName !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#scanDoctypeDecl: constant (XMLDocumentScannerImpl.ts line 286)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.fDoctypeSystemId = deref(this.fStrings$$XMLDocumentScannerImpl)[0];",
+   "to": "      this.fDoctypeSystemId = deref(this.fStrings$$XMLDocumentScannerImpl)[1];"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#getScannerStateName: constant (XMLDocumentScannerImpl.ts line 309)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      case 0:",
+   "to": "      case 1:"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#scanForDoctypeHook: constant (XMLDocumentScannerImpl.ts line 353)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.this$0!.setScannerState(4);",
+   "to": "      this.this$0!.setScannerState(5);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#scanForDoctypeHook: boolean return (XMLDocumentScannerImpl.ts line 354)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.this$0!.setScannerState(4);\n      return true;",
+   "to": "      this.this$0!.setScannerState(4);\n      return false;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#elementDepthIsZeroHook: boolean return (XMLDocumentScannerImpl.ts line 363)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    this.this$0!.setDispatcher(this.this$0!.fTrailingMiscDispatcher);\n    return true;",
+   "to": "    this.this$0!.setDispatcher(this.this$0!.fTrailingMiscDispatcher);\n    return false;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#scanRootElementHook: boolean return (XMLDocumentScannerImpl.ts line 371)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.this$0!.setDispatcher(this.this$0!.fTrailingMiscDispatcher);\n      return true;",
+   "to": "      this.this$0!.setDispatcher(this.this$0!.fTrailingMiscDispatcher);\n      return false;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$DTDDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 416)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "            case 17: {",
+   "to": "            case 18: {"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$DTDDispatcher#dispatch: logical (XMLDocumentScannerImpl.ts line 418)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "              const bl4 = deref(o.fDTDScanner$$XMLDocumentScannerImpl).scanDTDInternalSubset(bl3, o.fStandalone$$XMLDocumentFragmentScannerImpl, o.fHasExternalDTD && o.fLoadExternalDTD);",
+   "to": "              const bl4 = deref(o.fDTDScanner$$XMLDocumentScannerImpl).scanDTDInternalSubset(bl3, o.fStandalone$$XMLDocumentFragmentScannerImpl, o.fHasExternalDTD || o.fLoadExternalDTD);"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch: boolean return (XMLDocumentScannerImpl.ts line 524)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "                o.setDispatcher(o.fContentDispatcher);\n                return true;",
+   "to": "                o.setDispatcher(o.fContentDispatcher);\n                return false;"
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$XMLDeclDispatcher#dispatch: boolean return (XMLDocumentScannerImpl.ts line 731)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      deref(deref(o.fEntityManager$$XMLScanner).fCurrentEntity).mayReadChunks = true;\n      return true;",
+   "to": "      deref(deref(o.fEntityManager$$XMLScanner).fCurrentEntity).mayReadChunks = true;\n      return false;"
+  },
+  {
+   "name": "XMLScanner#scanPIData: the reserved target tested case-sensitively",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "const c = javaCharToLowerCase(string!.charCodeAt(0));",
+   "to": "const c = string!.charCodeAt(0);"
+  },
+  {
+   "name": "XMLScanner#scanPIData: ReservedPITarget not reported",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "        this.reportFatalError(\"ReservedPITarget\", null);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLScanner#scanComment: the invalid-character test made an else if (the quirk lost)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "          this.scanSurrogates(xMLStringBuffer);\n        }\n        if (XMLChar.isInvalid(n)) {\n          this.reportFatalError(\"InvalidCharInComment\"",
+   "to": "          this.scanSurrogates(xMLStringBuffer);\n        } else if (XMLChar.isInvalid(n)) {\n          this.reportFatalError(\"InvalidCharInComment\""
+  },
+  {
+   "name": "XMLScanner#scanComment: DashDashInComment not reported",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      this.reportFatalError(\"DashDashInComment\", null);",
+   "to": "      void 0;"
+  },
+  {
+   "name": "XMLScanner#scanAttributeValue: the value not normalized",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    this.fStringBuffer2$$XMLScanner!.append$O(xMLString);\n    this.normalizeWhitespace$O(xMLString);\n",
+   "to": "    this.fStringBuffer2$$XMLScanner!.append$O(xMLString);\n"
+  },
+  {
+   "name": "XMLScanner#scanExternalID: the public id alone not allowed",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "        if (string2 !== null && bl) {\n          aset(stringArray, 0, null);",
+   "to": "        if (string2 !== null && false) {\n          aset(stringArray, 0, null);"
+  },
+  {
+   "name": "XMLScanner#scanExternalID: no space required between the ids",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      if (!this.fEntityScanner$$XMLScanner!.skipSpaces() && !bl) {\n        this.reportFatalError(\"SpaceRequiredBetweenPublicAndSystem\", null);",
+   "to": "      if (!this.fEntityScanner$$XMLScanner!.skipSpaces() && false) {\n        this.reportFatalError(\"SpaceRequiredBetweenPublicAndSystem\", null);"
+  },
+  {
+   "name": "XMLScanner#scanPubidLiteral: a trailing space kept",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "            if (bl) {\n              this.fStringBuffer$$XMLScanner!.length--;\n            }\n",
+   "to": ""
+  },
+  {
+   "name": "XMLScanner#scanPubidLiteral: spaces not collapsed",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "        } else if (!bl) {\n          this.fStringBuffer$$XMLScanner!.append$C(32);\n          bl = true;\n        }",
+   "to": "        } else {\n          this.fStringBuffer$$XMLScanner!.append$C(32);\n          bl = true;\n        }"
+  },
+  {
+   "name": "XMLScanner#scanPubidLiteral: an invalid character not reported",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "            this.reportFatalError(\"InvalidCharInPublicID\", [(n2 >>> 0).toString(16)]);",
+   "to": "            void 0;"
+  },
+  {
+   "name": "XMLScanner#scanCharReferenceValue: a failed parse left as 0, not -1",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "    let n2 = -1;\n    try {",
+   "to": "    let n2 = 0;\n    try {"
+  },
+  {
+   "name": "XMLScanner#scanCharReferenceValue: hexadecimal read as decimal",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "parseJavaIntRadix(this.fStringBuffer3$$XMLScanner!.toString(), bl ? 16 : 10)",
+   "to": "parseJavaIntRadix(this.fStringBuffer3$$XMLScanner!.toString(), 10)"
+  },
+  {
+   "name": "XMLScanner#scanCharReferenceValue: the low surrogate not appended",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      xMLStringBuffer!.append$C(XMLChar.lowSurrogate(n2));\n",
+   "to": ""
+  },
+  {
+   "name": "XMLScanner#scanSurrogates: the pair's halves swapped",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "XMLChar.supplemental(n & 0xffff, n2 & 0xffff)",
+   "to": "XMLChar.supplemental(n2 & 0xffff, n & 0xffff)"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#startEntity: the entity stack not grown",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      this.fEntityStack$$XMLDocumentFragmentScannerImpl = nArray;\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#startEntity: [xml] passed to the handler",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && !this.fScanningAttribute && !(deref(string) === \"[xml]\")) {\n      this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.startGeneralEntity(",
+   "to": "    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && !this.fScanningAttribute) {\n      this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.startGeneralEntity("
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#endEntity: pending characters not flushed",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.characters(this.fStringBuffer$$XMLDocumentFragmentScannerImpl, null);\n      this.fStringBuffer$$XMLDocumentFragmentScannerImpl!.length = 0;\n    }\n    super.endEntity$S(string);",
+   "to": "    }\n    super.endEntity$S(string);"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#endEntity: MarkupEntityMismatch not reported",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      this.reportFatalError(\"MarkupEntityMismatch\", null);",
+   "to": "      void 0;"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanXMLDeclOrTextDecl: standalone read as yes always",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "this.fStandalone$$XMLDocumentFragmentScannerImpl = string3 !== null && string3 === \"yes\";",
+   "to": "this.fStandalone$$XMLDocumentFragmentScannerImpl = string3 !== null;"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanStartElement: an empty element not popped",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "        this.fElementStack!.popElement(this.fElementQName);\n      } else {",
+   "to": "      } else {"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanStartElement: an empty element reported as a start",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "        this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.emptyElement(this.fElementQName, this.fAttributes$$XMLDocumentFragmentScannerImpl, null);",
+   "to": "        this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.startElement(this.fElementQName, this.fAttributes$$XMLDocumentFragmentScannerImpl, null);"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanContent: CDEndInContent not reported",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "          this.reportFatalError(\"CDEndInContent\", null);",
+   "to": "          void 0;"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanEndElement: ETagRequired not reported",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      this.reportFatalError(\"ETagRequired\", [this.fElementQName!.rawname]);",
+   "to": "      void 0;"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanEntityReference: an undeclared entity under an external DTD reported as fatal",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "        if (!this.fHasExternalDTD || this.fStandalone$$XMLDocumentFragmentScannerImpl) {",
+   "to": "        if (true) {"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanEntityReference: &gt; given as <",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      this.handleCharacter(62, XMLScanner.fGtSymbol);",
+   "to": "      this.handleCharacter(60, XMLScanner.fGtSymbol);"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#handleCharacter: the built-in start not notified",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      if (this.fNotifyBuiltInRefs) {\n        this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.startGeneralEntity(string, null, null, null);\n      }\n      writeChar",
+   "to": "      writeChar"
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl$ElementStack#popElement: the stack not lowered",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    deref(qName).setValues$O(at(this.fElements, --this.fSize));",
+   "to": "    deref(qName).setValues$O(at(this.fElements, this.fSize - 1));"
+  },
+  {
+   "name": "XMLDocumentScannerImpl#startEntity: an external entity not moving the state to 16",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.setScannerState(16);\n    }\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && string === \"[xml]\") {",
+   "to": "    }\n    if (this.fDocumentHandler$$XMLDocumentFragmentScannerImpl !== null && string === \"[xml]\") {"
+  },
+  {
+   "name": "XMLDocumentScannerImpl#endEntity: endDocument not sent",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.fDocumentHandler$$XMLDocumentFragmentScannerImpl.endDocument(null);",
+   "to": "      void 0;"
+  },
+  {
+   "name": "XMLDocumentScannerImpl#scanDoctypeDecl: the public and system ids swapped",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.fDoctypeSystemId = deref(this.fStrings$$XMLDocumentScannerImpl)[0];\n      this.fDoctypePublicId = this.fStrings$$XMLDocumentScannerImpl![1];",
+   "to": "      this.fDoctypeSystemId = deref(this.fStrings$$XMLDocumentScannerImpl)[1];\n      this.fDoctypePublicId = this.fStrings$$XMLDocumentScannerImpl![0];"
+  },
+  {
+   "name": "XMLDocumentScannerImpl#scanDoctypeDecl: an external DTD not noted",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    this.fHasExternalDTD = this.fDoctypeSystemId !== null;",
+   "to": "    this.fHasExternalDTD = false;"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$ContentDispatcher#scanForDoctypeHook: a DOCTYPE in content not scanned",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.this$0!.setScannerState(4);\n      return true;",
+   "to": "      return false;"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$DTDDispatcher#dispatch: the internal subset told the external DTD is never loaded",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "o.fHasExternalDTD && o.fLoadExternalDTD);",
+   "to": "false);"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$DTDDispatcher#dispatch: the external subset loaded although not asked for",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "if (o.fDoctypeSystemId === null || (!o.fValidation$$XMLScanner && !o.fLoadExternalDTD) || (o.fValidationManager$$XMLDocumentScannerImpl !== null && o.fValidationManager$$XMLDocumentScannerImpl.isCachedDTD())) {",
+   "to": "if (o.fDoctypeSystemId === null || (o.fValidationManager$$XMLDocumentScannerImpl !== null && o.fValidationManager$$XMLDocumentScannerImpl.isCachedDTD())) {"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$DTDDispatcher#dispatch: the cached DTD ignored",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "if (o.fDoctypeSystemId === null || (!o.fValidation$$XMLScanner && !o.fLoadExternalDTD) || (o.fValidationManager$$XMLDocumentScannerImpl !== null && o.fValidationManager$$XMLDocumentScannerImpl.isCachedDTD())) {",
+   "to": "if (o.fDoctypeSystemId === null || (!o.fValidation$$XMLScanner && !o.fLoadExternalDTD)) {"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$DTDDispatcher#dispatch: the external subset's input source not set",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "              deref(o.fDTDScanner$$XMLDocumentScannerImpl).setInputSource(xMLInputSource);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLDocumentScannerImpl$PrologDispatcher#dispatch: case 7 not falling into case 8",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "            deref(o.fEntityScanner$$XMLScanner).scanChar();\n          // falls through: into case 8, as the original does (header)\n",
+   "to": "            deref(o.fEntityScanner$$XMLScanner).scanChar();\n            break;\n"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch: ContentIllegalInTrailingMisc not reported",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "            o.reportFatalError(\"ContentIllegalInTrailingMisc\", null);",
+   "to": "            void 0;"
+  },
+  {
+   "name": "XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch: MarkupNotRecognizedInMisc not reported",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "              o.reportFatalError(\"MarkupNotRecognizedInMisc\", null);",
+   "to": "              void 0;"
+  },
+  {
+   "name": "replay: an unpaired surrogate in captured err kept, not written as ?",
+   "file": "test/lib/call-replay.ts",
+   "from": "err += t.replace(/[\\ud800-\\udbff](?![\\udc00-\\udfff])|(?<![\\ud800-\\udbff])[\\udc00-\\udfff]/g, \"?\");",
+   "to": "err += t;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanPubidLiteral: boolean return (XMLScanner.ts line 633)",
+   "reason": "Equivalent: the return value is never read. The one call in the jar, in XMLScanner.scanExternalID, is invokevirtual scanPubidLiteral followed by pop (javap -c -p over the jar's 649 classes)."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#<init>: constant (XMLDocumentFragmentScannerImpl.ts line 206)",
+   "reason": "Equivalent: the entity stack's length is not observable. startEntity grows the stack before it writes past the end, and endEntity reads only indexes startEntity wrote (javap -c -p over the jar's 649 classes: only the class itself reads or writes the field, fEntityStack:[I)."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#startEntity: equality (XMLDocumentFragmentScannerImpl.ts line 292)",
+   "reason": "Equivalent: with !== the stack is copied into one twice as long at every start that does not fill it, so its length stays above the depth and every element written is kept. Only the number of copies changes, which nothing observes (javap -c -p over the jar's 649 classes: only the class itself reads or writes the field, fEntityStack:[I)."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#startEntity: constant (XMLDocumentFragmentScannerImpl.ts line 293)",
+   "reason": "Equivalent: a stack three times as long keeps every element the copy loop moves, and its length is not observable (javap -c -p over the jar's 649 classes: only the class itself reads or writes the field, fEntityStack:[I)."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack#<init>: constant (XMLDocumentFragmentScannerImpl.ts line 671)",
+   "reason": "Equivalent: the element stack's length is not observable. pushElement grows it before it writes past the end, and popElement reads only indexes pushElement wrote (javap -c -p over the jar's 649 classes: only the class itself reads or writes the field, ElementStack.fElements)."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack#pushElement: equality (XMLDocumentFragmentScannerImpl.ts line 684)",
+   "reason": "Equivalent: with !== the array is copied into one twice as long at every push that does not fill it, and the new slots get fresh QNames, so its length stays above fSize and every element pushed is kept. Only the number of copies changes, which nothing observes (javap -c -p over the jar's 649 classes: only the class itself reads or writes the field, ElementStack.fElements)."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack#pushElement: constant (XMLDocumentFragmentScannerImpl.ts line 685)",
+   "reason": "Equivalent: an array three times as long keeps every element the copy loop moves, and the loop that follows fills each new slot with a QName, so its length is not observable (javap -c -p over the jar's 649 classes: only the class itself reads or writes the field, ElementStack.fElements)."
+  }
+ ],
+ "hangs": [
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanComment: equality (XMLScanner.ts line 444)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "      const n = this.fEntityScanner$$XMLScanner!.peekChar();\n      if (n !== -1) {",
+   "to": "      const n = this.fEntityScanner$$XMLScanner!.peekChar();\n      if (n === -1) {",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLScanner#scanAttributeValue: constant (XMLScanner.ts line 477)",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "        if (n4 === 38) {",
+   "to": "        if (n4 === 39) {",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#reset: constant (XMLDocumentFragmentScannerImpl.ts line 254)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.fMarkupDepth = 0;",
+   "to": "    this.fMarkupDepth = 1;",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanStartElement: equality (XMLDocumentFragmentScannerImpl.ts line 373)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      if (n === 62) {",
+   "to": "      if (n !== 62) {",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanStartElement: constant (XMLDocumentFragmentScannerImpl.ts line 377)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "      if (n === 47) {",
+   "to": "      if (n === 48) {",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanContent: equality (XMLDocumentFragmentScannerImpl.ts line 434)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    if (n === 13) {",
+   "to": "    if (n !== 13) {",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher#dispatch: constant (XMLDocumentFragmentScannerImpl.ts line 732)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "          case 1:",
+   "to": "          case 2:",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher#dispatch: equality (XMLDocumentFragmentScannerImpl.ts line 751)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "              if (o.scanEndElement() === 0 && this.elementDepthIsZeroHook()) {",
+   "to": "              if (o.scanEndElement() !== 0 && this.elementDepthIsZeroHook()) {",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#startEntity: constant (XMLDocumentScannerImpl.ts line 255)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.setScannerState(16);",
+   "to": "      this.setScannerState(17);",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#elementDepthIsZeroHook: constant (XMLDocumentScannerImpl.ts line 361)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    deref(this.this$0).setScannerState(12);",
+   "to": "    deref(this.this$0).setScannerState(13);",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#scanRootElementHook: constant (XMLDocumentScannerImpl.ts line 369)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "      this.this$0!.setScannerState(12);",
+   "to": "      this.this$0!.setScannerState(13);",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 502)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 1:",
+   "to": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 2:",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 621)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 1:",
+   "to": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 2:",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch: boolean return (XMLDocumentScannerImpl.ts line 671)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "            return false;",
+   "to": "            return true;",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$XMLDeclDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 713)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    const o = deref(this.this$0);\n    o.setScannerState(5);",
+   "to": "    const o = deref(this.this$0);\n    o.setScannerState(6);",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "XMLScanner#scanComment: the invalid character not skipped",
+   "file": "src/org/apache/xerces/impl/XMLScanner.ts",
+   "from": "          this.reportFatalError(\"InvalidCharInComment\", [(n >>> 0).toString(16)]);\n          this.fEntityScanner$$XMLScanner!.scanChar();\n",
+   "to": "          this.reportFatalError(\"InvalidCharInComment\", [(n >>> 0).toString(16)]);\n",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "XMLDocumentFragmentScannerImpl#scanEndElement: the markup depth lowered once",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    this.fMarkupDepth--;\n    this.fMarkupDepth--;\n    if (this.fMarkupDepth < at(",
+   "to": "    this.fMarkupDepth--;\n    if (this.fMarkupDepth < at(",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "XMLDocumentScannerImpl$ContentDispatcher#elementDepthIsZeroHook: the trailing misc dispatcher not set",
+   "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
+   "from": "    deref(this.this$0).setScannerState(12);\n    this.this$0!.setDispatcher(this.this$0!.fTrailingMiscDispatcher);\n    return true;",
+   "to": "    deref(this.this$0).setScannerState(12);\n    return true;",
+   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+  },
+  {
+   "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack#<init>: relational (XMLDocumentFragmentScannerImpl.ts line 672)",
+   "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
+   "from": "    for (let i = 0; i < this.fElements.length; i++) {",
+   "to": "    for (let i = 0; i <= this.fElements.length; i++) {",
+   "observed": "2026-12-12: the replay ran out of heap after about 20 s (FATAL ERROR: Reached heap limit) and failed as a whole file, not at a step. The plain index assignment past the end grows the array, so the loop never ends; in Java the write throws ArrayIndexOutOfBoundsException. Not counted as caught."
+  }
+ ]
+}
