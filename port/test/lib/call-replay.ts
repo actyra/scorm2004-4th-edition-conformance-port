@@ -106,6 +106,8 @@ export interface Step {
   properties?: unknown;
   /** The xmlEntityResolver double's answer: a ref or null. */
   resolves?: unknown;
+  /** The xmlEntityResolver double's answers by literal system id. */
+  byId?: unknown;
   initial?: unknown;
   retrieves?: unknown;
   /** The xmlDTDScanner double's answers: lists of true, false and "eof". */

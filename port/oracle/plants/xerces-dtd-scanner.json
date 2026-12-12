@@ -1,0 +1,482 @@
+{
+  "plants": [
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startEntity: logical (XMLDTDScannerImpl.ts line 316)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      if (this.fDTDHandler$$XMLDTDScannerImpl !== null && !this.fStartDTDCalled) {",
+      "to": "      if (this.fDTDHandler$$XMLDTDScannerImpl !== null || !this.fStartDTDCalled) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#endEntity: constant (XMLDTDScannerImpl.ts line 343)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "            deref(this.fErrorReporter$$XMLScanner).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"ImproperDeclarationNesting\", [string], 1);",
+      "to": "            deref(this.fErrorReporter$$XMLScanner).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", \"ImproperDeclarationNesting\", [string], 1);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startPE: logical (XMLDTDScannerImpl.ts line 381)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (this.fValidation$$XMLScanner && !deref(this.fEntityManager$$XMLScanner).isDeclaredEntity(\"%\" + string)) {",
+      "to": "    if (this.fValidation$$XMLScanner || !deref(this.fEntityManager$$XMLScanner).isDeclaredEntity(\"%\" + string)) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startPE: constant (XMLDTDScannerImpl.ts line 382)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      deref(this.fErrorReporter$$XMLScanner).reportError$SSAOH(\"http://www.w3.org/TR/1998/REC-xml-19980210\", \"EntityNotDeclared\", [string], 1);",
+      "to": "      deref(this.fErrorReporter$$XMLScanner).reportError$SSAOH(\"http://www.w3.org/TR/1999/REC-xml-19980210\", \"EntityNotDeclared\", [string], 1);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanTextDecl: constant (XMLDTDScannerImpl.ts line 407)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        const string = at(this.fStrings$$XMLDTDScannerImpl, 0);",
+      "to": "        const string = at(this.fStrings$$XMLDTDScannerImpl, 1);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanTextDecl: equality (XMLDTDScannerImpl.ts line 410)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        this.fEntityScanner$$XMLScanner!.setEncoding(string2);\n        if (this.fDTDHandler$$XMLDTDScannerImpl !== null) {",
+      "to": "        this.fEntityScanner$$XMLScanner!.setEncoding(string2);\n        if (this.fDTDHandler$$XMLDTDScannerImpl === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanPIData: equality (XMLDTDScannerImpl.ts line 423)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    super.scanPIData(string, xMLString);\n    this.fMarkUpDepth--;\n    if (this.fDTDHandler$$XMLDTDScannerImpl !== null) {",
+      "to": "    super.scanPIData(string, xMLString);\n    this.fMarkUpDepth--;\n    if (this.fDTDHandler$$XMLDTDScannerImpl === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanComment: equality (XMLDTDScannerImpl.ts line 433)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.scanComment$O(this.fStringBuffer$$XMLDTDScannerImpl);\n    this.fMarkUpDepth--;\n    if (this.fDTDHandler$$XMLDTDScannerImpl !== null) {",
+      "to": "    this.scanComment$O(this.fStringBuffer$$XMLDTDScannerImpl);\n    this.fMarkUpDepth--;\n    if (this.fDTDHandler$$XMLDTDScannerImpl === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanElementDecl: equality (XMLDTDScannerImpl.ts line 446)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      this.reportFatalError(\"MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ELEMENTDECL\", null);\n    }\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string === null) {",
+      "to": "      this.reportFatalError(\"MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ELEMENTDECL\", null);\n    }\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanMixed: equality (XMLDTDScannerImpl.ts line 504)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    deref(this.fStringBuffer$$XMLDTDScannerImpl).append$S(\"#PCDATA\");\n    if (this.fDTDContentModelHandler$$XMLDTDScannerImpl !== null) {",
+      "to": "    deref(this.fStringBuffer$$XMLDTDScannerImpl).append$S(\"#PCDATA\");\n    if (this.fDTDContentModelHandler$$XMLDTDScannerImpl === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanChildren: constant (XMLDTDScannerImpl.ts line 545)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.fContentDepth = 0;",
+      "to": "    this.fContentDepth = 1;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanChildren: equality (XMLDTDScannerImpl.ts line 553)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "          deref(this.fStringBuffer$$XMLDTDScannerImpl).append$C(40);\n          if (this.fDTDContentModelHandler$$XMLDTDScannerImpl !== null) {",
+      "to": "          deref(this.fStringBuffer$$XMLDTDScannerImpl).append$C(40);\n          if (this.fDTDContentModelHandler$$XMLDTDScannerImpl === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttlistDecl: equality (XMLDTDScannerImpl.ts line 642)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      this.reportFatalError(\"MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ATTLISTDECL\", null);\n    }\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string === null) {",
+      "to": "      this.reportFatalError(\"MSG_SPACE_REQUIRED_BEFORE_ELEMENT_TYPE_IN_ATTLISTDECL\", null);\n    }\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttlistDecl: constant (XMLDTDScannerImpl.ts line 649)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      if (this.fEntityScanner$$XMLScanner!.skipChar(62)) {",
+      "to": "      if (this.fEntityScanner$$XMLScanner!.skipChar(63)) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttType: constant (XMLDTDScannerImpl.ts line 695)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.fEnumerationCount = 0;",
+      "to": "    this.fEnumerationCount = 1;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttType: equality (XMLDTDScannerImpl.ts line 718)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      }\n      let n = this.fEntityScanner$$XMLScanner!.scanChar();\n      if (n !== 40) {",
+      "to": "      }\n      let n = this.fEntityScanner$$XMLScanner!.scanChar();\n      if (n === 40) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttDefaultDecl: logical (XMLDTDScannerImpl.ts line 779)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      const bl = !this.fStandalone$$XMLDTDScannerImpl && (this.fSeenExternalDTD || this.fSeenExternalPE);",
+      "to": "      const bl = !this.fStandalone$$XMLDTDScannerImpl || (this.fSeenExternalDTD || this.fSeenExternalPE);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityDecl: constant (XMLDTDScannerImpl.ts line 791)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      if (!this.fEntityScanner$$XMLScanner!.skipChar(37)) {",
+      "to": "      if (!this.fEntityScanner$$XMLScanner!.skipChar(38)) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityDecl: logical (XMLDTDScannerImpl.ts line 805)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    } else if (this.scanningInternalSubset() || !this.fEntityScanner$$XMLScanner!.skipChar(37)) {",
+      "to": "    } else if (this.scanningInternalSubset() && !this.fEntityScanner$$XMLScanner!.skipChar(37)) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityValue: equality (XMLDTDScannerImpl.ts line 910)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (n !== 39 && n !== 34) {",
+      "to": "    if (n === 39 && n !== 34) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanNotationDecl: equality (XMLDTDScannerImpl.ts line 1001)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      this.reportFatalError(\"MSG_SPACE_REQUIRED_BEFORE_NOTATION_NAME_IN_NOTATIONDECL\", null);\n    }\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string === null) {",
+      "to": "      this.reportFatalError(\"MSG_SPACE_REQUIRED_BEFORE_NOTATION_NAME_IN_NOTATIONDECL\", null);\n    }\n    const string = deref(this.fEntityScanner$$XMLScanner).scanName();\n    if (string !== null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanNotationDecl: constant (XMLDTDScannerImpl.ts line 1008)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.scanExternalID(this.fStrings$$XMLDTDScannerImpl, true);\n    const string2 = at(this.fStrings$$XMLDTDScannerImpl, 0);",
+      "to": "    this.scanExternalID(this.fStrings$$XMLDTDScannerImpl, true);\n    const string2 = at(this.fStrings$$XMLDTDScannerImpl, 1);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanConditionalSect: equality (XMLDTDScannerImpl.ts line 1035)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        this.reportFatalError(\"MSG_MARKUP_NOT_RECOGNIZED_IN_DTD\", null);\n      }\n      if (this.fDTDHandler$$XMLDTDScannerImpl !== null) {",
+      "to": "        this.reportFatalError(\"MSG_MARKUP_NOT_RECOGNIZED_IN_DTD\", null);\n      }\n      if (this.fDTDHandler$$XMLDTDScannerImpl === null) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#skipSeparator: equality (XMLDTDScannerImpl.ts line 1173)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      return !bl || bl3 || n !== this.fPEDepth$$XMLDTDScannerImpl;",
+      "to": "      return !bl || bl3 || n === this.fPEDepth$$XMLDTDScannerImpl;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushContentStack: equality (XMLDTDScannerImpl.ts line 1190)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (deref(this.fContentStack).length === this.fContentDepth) {",
+      "to": "    if (deref(this.fContentStack).length !== this.fContentDepth) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushPEStack: equality (XMLDTDScannerImpl.ts line 1205)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (deref(this.fPEStack).length === this.fPEDepth$$XMLDTDScannerImpl) {",
+      "to": "    if (deref(this.fPEStack).length !== this.fPEDepth$$XMLDTDScannerImpl) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushPEStack: constant (XMLDTDScannerImpl.ts line 1206)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      const nArray = newArray<number>(this.fPEDepth$$XMLDTDScannerImpl * 2, 0);",
+      "to": "      const nArray = newArray<number>(this.fPEDepth$$XMLDTDScannerImpl * 3, 0);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#peekReportEntity: constant (XMLDTDScannerImpl.ts line 1224)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    return at(this.fPEReport, this.fPEDepth$$XMLDTDScannerImpl - 1);",
+      "to": "    return at(this.fPEReport, this.fPEDepth$$XMLDTDScannerImpl - 2);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#ensureEnumerationSize: equality (XMLDTDScannerImpl.ts line 1229)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (deref(this.fEnumeration).length === n) {",
+      "to": "    if (deref(this.fEnumeration).length !== n) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startEntity: startExternalSubset guarded as startDTD is (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      deref(this.fDTDHandler$$XMLDTDScannerImpl).startExternalSubset(this.fEntityScanner$$XMLScanner, null);",
+      "to": "      if (this.fDTDHandler$$XMLDTDScannerImpl !== null) this.fDTDHandler$$XMLDTDScannerImpl.startExternalSubset(this.fEntityScanner$$XMLScanner, null);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startEntity: a parameter entity's report flag not kept (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      this.pushPEStack(this.fMarkUpDepth, this.fReportEntity);",
+      "to": "      this.pushPEStack(this.fMarkUpDepth, true);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#endEntity: the nesting test inverted (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        if (n !== this.fMarkUpDepth) {",
+      "to": "        if (n === this.fMarkUpDepth) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#endEntity: endDTD not sent (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "          this.fDTDHandler$$XMLDTDScannerImpl.endExternalSubset(null);\n          this.fDTDHandler$$XMLDTDScannerImpl.endDTD(null);",
+      "to": "          this.fDTDHandler$$XMLDTDScannerImpl.endExternalSubset(null);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startPE: EntityNotDeclared as a fatal error (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "\"EntityNotDeclared\", [string], 1);",
+      "to": "\"EntityNotDeclared\", [string], 2);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startPE: no text declaration read for an external entity (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (n !== this.fPEDepth$$XMLDTDScannerImpl && deref(this.fEntityScanner$$XMLScanner).isExternal()) {",
+      "to": "    if (n !== this.fPEDepth$$XMLDTDScannerImpl && !deref(this.fEntityScanner$$XMLScanner).isExternal()) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanTextDecl: the encoding not set (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        this.fEntityScanner$$XMLScanner!.setEncoding(string2);\n",
+      "to": ""
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttlistDecl: the empty list's return restores fReportEntity (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        this.fMarkUpDepth--;\n        return;\n",
+      "to": "        this.fMarkUpDepth--;\n        this.fReportEntity = true;\n        return;\n"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttlistDecl: the enumeration not copied (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "          for (let i = 0; i < this.fEnumerationCount; i++) aset(stringArray, i, at(this.fEnumeration, i)); // System.arraycopy (header)",
+      "to": "          for (let i = 1; i < this.fEnumerationCount; i++) aset(stringArray, i, at(this.fEnumeration, i)); // System.arraycopy (header)"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttlistDecl: #IMPLIED's values sent (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        if (string4 === null || (string4 !== \"#REQUIRED\" && string4 !== \"#IMPLIED\")) {",
+      "to": "        if (string4 === null || string4 !== \"#REQUIRED\") {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttDefaultDecl: standalone ignored (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      const bl = !this.fStandalone$$XMLDTDScannerImpl && (this.fSeenExternalDTD || this.fSeenExternalPE);",
+      "to": "      const bl = this.fSeenExternalDTD || this.fSeenExternalPE;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityDecl: an external parameter entity not counted as seen (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (bl && string2 !== null) {\n      this.fSeenExternalPE = true;",
+      "to": "    if (bl && string2 === null) {\n      this.fSeenExternalPE = true;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityValue: PEReferenceWithinMarkup in the external subset too (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "              if (this.scanningInternalSubset()) {\n                this.reportFatalError(\"PEReferenceWithinMarkup\", [string]);",
+      "to": "              if (!this.scanningInternalSubset()) {\n                this.reportFatalError(\"PEReferenceWithinMarkup\", [string]);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanConditionalSect: the ignored characters keep the closing brackets (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "this.fIgnoreConditionalBuffer!.length - 2);",
+      "to": "this.fIgnoreConditionalBuffer!.length - 1);"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDecls: a conditional section allowed in the internal subset (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "this.fEntityScanner$$XMLScanner!.skipChar(91) && !this.scanningInternalSubset()) {",
+      "to": "this.fEntityScanner$$XMLScanner!.skipChar(91)) {"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#skipSeparator: no space counted when a parameter entity ended (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      return !bl || bl3 || n !== this.fPEDepth$$XMLDTDScannerImpl;",
+      "to": "      return !bl || bl3;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushPEStack: the copy reads one past the stack (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      for (let i = 0; i < this.fPEDepth$$XMLDTDScannerImpl; i++) aset(nArray, i, at(this.fPEStack, i)); // System.arraycopy (header)",
+      "to": "      for (let i = 0; i <= this.fPEDepth$$XMLDTDScannerImpl; i++) aset(nArray, i, at(this.fPEStack, i)); // System.arraycopy (header)"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushPEStack: the report flags not copied (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      for (let i = 0; i < this.fPEDepth$$XMLDTDScannerImpl; i++) aset(blArray, i, at(this.fPEReport, i)); // System.arraycopy (header)",
+      "to": "      for (let i = 0; i < 0; i++) aset(blArray, i, at(this.fPEReport, i)); // System.arraycopy (header)"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#ensureEnumerationSize: the copy skips the first (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      for (let i = 0; i < n; i++) aset(stringArray, i, at(this.fEnumeration, i)); // System.arraycopy (header)",
+      "to": "      for (let i = 1; i < n; i++) aset(stringArray, i, at(this.fEnumeration, i)); // System.arraycopy (header)"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#getRecognizedFeatures: the class's own array, not a copy (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    return XMLDTDScannerImpl.RECOGNIZED_FEATURES!.slice();",
+      "to": "    return XMLDTDScannerImpl.RECOGNIZED_FEATURES!;"
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#init: the standalone flag kept (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.fStandalone$$XMLDTDScannerImpl = false;\n    this.fSeenExternalDTD = false;",
+      "to": "    this.fSeenExternalDTD = false;"
+    }
+  ],
+  "equivalent": [
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#<init>: constant (XMLDTDScannerImpl.ts line 207)",
+      "reason": "Equivalent: the content stack's length is not observable. pushContentStack grows the array before it writes past the end, popContentStack reads only indexes pushContentStack wrote, and nothing else reads the field or its length (javap -c -p: the field is private, so only XMLDTDScannerImpl reads or writes it)."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanAttDefaultDecl: constant (XMLDTDScannerImpl.ts line 780)",
+      "reason": "Equivalent: XMLScanner.scanAttributeValue never reads its XMLAttributes and int parameters (javap -c -p of the method: no aload 4 and no iload 5; only local 6, the boolean, of the last three), and XMLDTDScannerImpl does not override it."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushContentStack: constant (XMLDTDScannerImpl.ts line 1191)",
+      "reason": "Equivalent: a stack grown to three times its depth rather than twice keeps every element written, and only the number of copies changes, which nothing observes (javap -c -p: the field is private, so only XMLDTDScannerImpl reads or writes it)."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#ensureEnumerationSize: constant (XMLDTDScannerImpl.ts line 1230)",
+      "reason": "Equivalent: an enumeration array grown to three times the count rather than twice keeps every name; scanAttlistDecl copies only the first fEnumerationCount names out of it (javap -c -p: the field is private, so only XMLDTDScannerImpl reads or writes it)."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#pushContentStack: the copy skips the bottom (hand)",
+      "reason": "Equivalent: index 0 of the content stack always holds the 0 scanChildren pushes first, and a new array's elements start as 0, so skipping it copies the same value. Measured: the replay passes with the plant in place (2026-12-12)."
+    }
+  ],
+  "hangs": [
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#setInputSource: equality (XMLDTDScannerImpl.ts line 227)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (xMLInputSource === null) {",
+      "to": "    if (xMLInputSource !== null) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDTDExternalSubset: equality (XMLDTDScannerImpl.ts line 241)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    deref(this.fEntityManager$$XMLScanner).setEntityHandler(this);\n    if (this.fScannerState$$XMLDTDScannerImpl === 1) {",
+      "to": "    deref(this.fEntityManager$$XMLScanner).setEntityHandler(this);\n    if (this.fScannerState$$XMLDTDScannerImpl !== 1) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDTDExternalSubset: constant (XMLDTDScannerImpl.ts line 246)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      if ((this.fScannerState$$XMLDTDScannerImpl as number) === 0) {",
+      "to": "      if ((this.fScannerState$$XMLDTDScannerImpl as number) === 1) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDTDInternalSubset: equality (XMLDTDScannerImpl.ts line 266)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.fStandalone$$XMLDTDScannerImpl = bl2;\n    if (this.fScannerState$$XMLDTDScannerImpl === 1) {",
+      "to": "    this.fStandalone$$XMLDTDScannerImpl = bl2;\n    if (this.fScannerState$$XMLDTDScannerImpl !== 1) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDTDInternalSubset: constant (XMLDTDScannerImpl.ts line 271)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        this.fStartDTDCalled = true;\n      }\n      this.setScannerState(2);",
+      "to": "        this.fStartDTDCalled = true;\n      }\n      this.setScannerState(3);",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startEntity: equality (XMLDTDScannerImpl.ts line 314)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    const bl = deref(string) === \"[dtd]\";",
+      "to": "    const bl = deref(string) !== \"[dtd]\";",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#endEntity: equality (XMLDTDScannerImpl.ts line 335)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (this.fScannerState$$XMLDTDScannerImpl !== 0) {",
+      "to": "    if (this.fScannerState$$XMLDTDScannerImpl === 0) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanningInternalSubset: equality (XMLDTDScannerImpl.ts line 375)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    return this.fExtEntityDepth === 0;",
+      "to": "    return this.fExtEntityDepth !== 0;",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanElementDecl: constant (XMLDTDScannerImpl.ts line 468)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      if (!this.fEntityScanner$$XMLScanner!.skipChar(40)) {",
+      "to": "      if (!this.fEntityScanner$$XMLScanner!.skipChar(41)) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanMixed: constant (XMLDTDScannerImpl.ts line 508)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    while (deref(this.fEntityScanner$$XMLScanner).skipChar(124)) {",
+      "to": "    while (deref(this.fEntityScanner$$XMLScanner).skipChar(125)) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityValue: constant (XMLDTDScannerImpl.ts line 922)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        if (this.fEntityScanner$$XMLScanner!.skipChar(38)) {",
+      "to": "        if (this.fEntityScanner$$XMLScanner!.skipChar(39)) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanConditionalSect: constant (XMLDTDScannerImpl.ts line 1032)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      this.skipSeparator(false, !this.scanningInternalSubset());\n      if (!this.fEntityScanner$$XMLScanner!.skipChar(91)) {",
+      "to": "      this.skipSeparator(false, !this.scanningInternalSubset());\n      if (!this.fEntityScanner$$XMLScanner!.skipChar(92)) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDecls: equality (XMLDTDScannerImpl.ts line 1115)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    while (bl2 && this.fScannerState$$XMLDTDScannerImpl === 2) {",
+      "to": "    while (bl2 && this.fScannerState$$XMLDTDScannerImpl !== 2) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDecls: constant (XMLDTDScannerImpl.ts line 1117)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      if (deref(this.fEntityScanner$$XMLScanner).skipChar(60)) {",
+      "to": "      if (deref(this.fEntityScanner$$XMLScanner).skipChar(61)) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#skipSeparator: logical (XMLDTDScannerImpl.ts line 1172)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (!bl2 || !this.fEntityScanner$$XMLScanner!.skipChar(37)) {",
+      "to": "    if (!bl2 && !this.fEntityScanner$$XMLScanner!.skipChar(37)) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#init: constant (XMLDTDScannerImpl.ts line 1239)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    this.fExtEntityDepth = 0;",
+      "to": "    this.fExtEntityDepth = 1;",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#startEntity: the external depth not counted (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "      this.fExtEntityDepth++;\n    } else if (javaCharAt(string!, 0) === \"%\") {",
+      "to": "    } else if (javaCharAt(string!, 0) === \"%\") {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#endEntity: the end of the external subset leaves the state (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        this.fScannerState$$XMLDTDScannerImpl = 0;\n",
+      "to": "        this.fScannerState$$XMLDTDScannerImpl = 2;\n",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityDecl: a parameter entity's name without its percent sign (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "    if (bl) {\n      string = \"%\" + string;\n    }",
+      "to": "    if (bl) {\n      string = \"\" + string;\n    }",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanEntityValue: the quote of an inner entity ends the value (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        if (n3 === n && n2 === this.fEntityDepth) continue;",
+      "to": "        if (n3 === n) continue;",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanConditionalSect: a nested section not counted (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "              deref(this.fIgnoreConditionalBuffer).append$S(\"![\");\n            }\n            this.fIncludeSectDepth++;",
+      "to": "              deref(this.fIgnoreConditionalBuffer).append$S(\"![\");\n            }",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    },
+    {
+      "name": "org.apache.xerces.impl.XMLDTDScannerImpl#scanDecls: the end of the internal subset not seen (hand)",
+      "file": "src/org/apache/xerces/impl/XMLDTDScannerImpl.ts",
+      "from": "        if (this.scanningInternalSubset() && this.fEntityScanner$$XMLScanner!.peekChar() === 93) {",
+      "to": "        if (this.scanningInternalSubset() && this.fEntityScanner$$XMLScanner!.peekChar() === 94) {",
+      "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 1.9 s), stopped."
+    }
+  ]
+}

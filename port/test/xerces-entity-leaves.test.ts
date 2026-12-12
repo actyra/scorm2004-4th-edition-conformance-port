@@ -71,7 +71,11 @@ test("the replay refuses a double step's keys on the wrong double, and malformed
     ["inputStream", { bytes: "", closes: "rte" }, /closes must be "ioe" when given/],
     ["xmlErrorHandler", { features: {} }, /features and properties belong to the xmlComponentManager double only/],
     ["xmlErrorHandler", { properties: {} }, /features and properties belong to the xmlComponentManager double only/],
-    ["xmlErrorHandler", { resolves: null }, /resolves belongs to the xmlEntityResolver double only/],
+    ["xmlEntityResolver", { byId: [] }, /byId must map system ids to a ref or null, without resolves/],
+    ["xmlEntityResolver", { byId: { a: { ref: "missing" } } }, /byId must map system ids/],
+    ["xmlEntityResolver", { byId: { a: null }, resolves: null }, /byId must map system ids/],
+    ["xmlErrorHandler", { resolves: null }, /resolves and byId belong to the xmlEntityResolver double only/],
+    ["xmlErrorHandler", { byId: {} }, /resolves and byId belong to the xmlEntityResolver double only/],
     ["xmlErrorHandler", { closes: "ioe" }, /avails and closes belong to the inputStream double only/],
   ];
   for (const [name, step, msg] of refusals) assert.throws(() => makeDouble(name, step, refs), msg, `${name} ${JSON.stringify(step)}`);

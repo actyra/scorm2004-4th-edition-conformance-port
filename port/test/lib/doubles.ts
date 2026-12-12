@@ -406,7 +406,7 @@ class EntityStateDouble implements EntityState {
   }
 }
 
-/** xmlEntityResolver: prints its four ids, then answers the step's ref, read at the call, or null (call-oracle.js entityResolverDouble). */
+/** xmlEntityResolver: prints its four ids, then answers the step's ref, read at the call, or null, or by the literal system id from byId (call-oracle.js entityResolverDouble). */
 class XMLEntityResolverDouble implements XMLEntityResolver {
   // A call step may call it as the oracle calls the adapter: the interface's name, and its method by descriptor.
   static readonly $javaName: string = "org.apache.xerces.xni.parser.XMLEntityResolver";
@@ -414,13 +414,13 @@ class XMLEntityResolverDouble implements XMLEntityResolver {
     "resolveEntity(Lorg/apache/xerces/xni/XMLResourceIdentifier;)Lorg/apache/xerces/xni/parser/XMLInputSource;": "resolveEntity",
   };
   readonly $xmlEntityResolver = true as const;
-  private readonly answer: () => unknown;
-  constructor(answer: () => unknown) {
+  private readonly answer: (id: XMLResourceIdentifier | null) => unknown;
+  constructor(answer: (id: XMLResourceIdentifier | null) => unknown) {
     this.answer = answer;
   }
   resolveEntity(id: XMLResourceIdentifier | null): XMLInputSource | null {
     System.err.println(`resolveEntity ${resourceIds(id)}`);
-    return this.answer() as XMLInputSource | null;
+    return this.answer(id) as XMLInputSource | null;
   }
 }
 
@@ -593,7 +593,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -612,14 +612,25 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     return d;
   }
   if (name === "xmlEntityResolver") {
-    const { resolves } = step;
+    const { resolves, byId } = step;
+    if (byId !== undefined) {
+      if (resolves !== undefined || !isMap(byId) || !Object.values(byId).every((v) => v === null || refOf(v) !== undefined)) throw new Error("replay: xmlEntityResolver double: byId must map system ids to a ref or null, without resolves");
+      const er = new XMLEntityResolverDouble((id) => {
+        const k = String(deref(id).getLiteralSystemId());
+        if (!Object.hasOwn(byId, k)) throw new Error(`replay: xmlEntityResolver double: no answer for the system id ${k}`);
+        const v = byId[k];
+        return v === null ? null : refs[refOf(v)!];
+      });
+      madeDoubles.set(er, name);
+      return er;
+    }
     const r = refOf(resolves);
     if (resolves !== null && r === undefined) throw new Error("replay: xmlEntityResolver double: resolves must be a ref or null");
     const er = new XMLEntityResolverDouble(() => (r === undefined ? null : refs[r]));
     madeDoubles.set(er, name);
     return er;
   }
-  if (step.resolves !== undefined) throw new Error("replay: double step: resolves belongs to the xmlEntityResolver double only");
+  if (step.resolves !== undefined || step.byId !== undefined) throw new Error("replay: double step: resolves and byId belong to the xmlEntityResolver double only");
   if (name === "xmlDTDScanner") {
     const ok = (l: unknown): l is (boolean | "eof")[] | undefined => l === undefined || (Array.isArray(l) && l.every((v) => v === true || v === false || v === "eof"));
     const { internal, external } = step;
