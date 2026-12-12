@@ -649,133 +649,133 @@
    "file": "src/org/apache/xerces/impl/XMLScanner.ts",
    "from": "      const n = this.fEntityScanner$$XMLScanner!.peekChar();\n      if (n !== -1) {",
    "to": "      const n = this.fEntityScanner$$XMLScanner!.peekChar();\n      if (n === -1) {",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLScanner#scanAttributeValue: constant (XMLScanner.ts line 477)",
    "file": "src/org/apache/xerces/impl/XMLScanner.ts",
    "from": "        if (n4 === 38) {",
    "to": "        if (n4 === 39) {",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#reset: constant (XMLDocumentFragmentScannerImpl.ts line 254)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "    this.fMarkupDepth = 0;",
    "to": "    this.fMarkupDepth = 1;",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanStartElement: equality (XMLDocumentFragmentScannerImpl.ts line 373)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "      if (n === 62) {",
    "to": "      if (n !== 62) {",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanStartElement: constant (XMLDocumentFragmentScannerImpl.ts line 377)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "      if (n === 47) {",
    "to": "      if (n === 48) {",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanContent: equality (XMLDocumentFragmentScannerImpl.ts line 434)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "    if (n === 13) {",
    "to": "    if (n !== 13) {",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher#dispatch: constant (XMLDocumentFragmentScannerImpl.ts line 732)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "          case 1:",
    "to": "          case 2:",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher#dispatch: equality (XMLDocumentFragmentScannerImpl.ts line 751)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "              if (o.scanEndElement() === 0 && this.elementDepthIsZeroHook()) {",
    "to": "              if (o.scanEndElement() !== 0 && this.elementDepthIsZeroHook()) {",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl#startEntity: constant (XMLDocumentScannerImpl.ts line 255)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "      this.setScannerState(16);",
    "to": "      this.setScannerState(17);",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#elementDepthIsZeroHook: constant (XMLDocumentScannerImpl.ts line 361)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "    deref(this.this$0).setScannerState(12);",
    "to": "    deref(this.this$0).setScannerState(13);",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher#scanRootElementHook: constant (XMLDocumentScannerImpl.ts line 369)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "      this.this$0!.setScannerState(12);",
    "to": "      this.this$0!.setScannerState(13);",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 502)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 1:",
    "to": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 2:",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 621)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 1:",
    "to": "  // @port java:org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch(Z)Z\n  dispatch(bl: boolean): boolean {\n    const o = deref(this.this$0);\n    try {\n      let bl2: boolean;\n      do {\n        bl2 = false;\n        switch (o.fScannerState$$XMLDocumentFragmentScannerImpl) {\n          case 2:",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher#dispatch: boolean return (XMLDocumentScannerImpl.ts line 671)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "            return false;",
    "to": "            return true;",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentScannerImpl$XMLDeclDispatcher#dispatch: constant (XMLDocumentScannerImpl.ts line 713)",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "    const o = deref(this.this$0);\n    o.setScannerState(5);",
    "to": "    const o = deref(this.this$0);\n    o.setScannerState(6);",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "XMLScanner#scanComment: the invalid character not skipped",
    "file": "src/org/apache/xerces/impl/XMLScanner.ts",
    "from": "          this.reportFatalError(\"InvalidCharInComment\", [(n >>> 0).toString(16)]);\n          this.fEntityScanner$$XMLScanner!.scanChar();\n",
    "to": "          this.reportFatalError(\"InvalidCharInComment\", [(n >>> 0).toString(16)]);\n",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: RangeError: Invalid string length after 92 s, in the error handler double. The same InvalidCharInComment is reported again and again, so the captured text grows without end; the test fails in the harness, not at a step. Not counted as caught."
   },
   {
    "name": "XMLDocumentFragmentScannerImpl#scanEndElement: the markup depth lowered once",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "    this.fMarkupDepth--;\n    this.fMarkupDepth--;\n    if (this.fMarkupDepth < at(",
    "to": "    this.fMarkupDepth--;\n    if (this.fMarkupDepth < at(",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "XMLDocumentScannerImpl$ContentDispatcher#elementDepthIsZeroHook: the trailing misc dispatcher not set",
    "file": "src/org/apache/xerces/impl/XMLDocumentScannerImpl.ts",
    "from": "    deref(this.this$0).setScannerState(12);\n    this.this$0!.setDispatcher(this.this$0!.fTrailingMiscDispatcher);\n    return true;",
    "to": "    deref(this.this$0).setScannerState(12);\n    return true;",
-   "observed": "2026-12-12: the replay ran past 60 s (a clean run takes 2.3 s) and was stopped; a scanning loop that no longer advances, or no longer returns after a step, as the original does on the documents scanned a step at a time."
+   "observed": "2026-12-12, measured alone: still running at the 120 s limit (a clean run takes 2.3 s), stopped."
   },
   {
    "name": "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack#<init>: relational (XMLDocumentFragmentScannerImpl.ts line 672)",
    "file": "src/org/apache/xerces/impl/XMLDocumentFragmentScannerImpl.ts",
    "from": "    for (let i = 0; i < this.fElements.length; i++) {",
    "to": "    for (let i = 0; i <= this.fElements.length; i++) {",
-   "observed": "2026-12-12: the replay ran out of heap after about 20 s (FATAL ERROR: Reached heap limit) and failed as a whole file, not at a step. The plain index assignment past the end grows the array, so the loop never ends; in Java the write throws ArrayIndexOutOfBoundsException. Not counted as caught."
+   "observed": "2026-12-12, measured alone: out of heap after 22 s (FATAL ERROR: Reached heap limit), the whole file failing, not a step. The plain index assignment past the end grows the array, so the loop never ends; in Java the write throws ArrayIndexOutOfBoundsException. Not counted as caught."
   }
  ]
 }
