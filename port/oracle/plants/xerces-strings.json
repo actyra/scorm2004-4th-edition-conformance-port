@@ -175,10 +175,58 @@
    "to": "          v = list[s.index!];"
   },
   {
-   "name": "a tag on a member the SAX parse does not run",
+   "name": "XMLString.clear leaving a length of 0",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "    this.offset = 0;\n    this.length = -1;",
+   "to": "    this.offset = 0;\n    this.length = 0;"
+  },
+  {
+   "name": "XMLString.clear keeping the array",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "  clear(): void {\n    this.ch = null;\n",
+   "to": "  clear(): void {\n"
+  },
+  {
+   "name": "equals(String): null read for its length",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "    if (string === null) {\n      return false;\n    }\n",
+   "to": ""
+  },
+  {
+   "name": "equals(String): no length check",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "    if (this.length !== string.length) {\n      return false;\n    }\n",
+   "to": ""
+  },
+  {
+   "name": "equals(String): the offset left out",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "readChar(this.ch, this.offset + n)",
+   "to": "readChar(this.ch, n)"
+  },
+  {
+   "name": "equals(String): the array read without Java's checks",
+   "file": "src/org/apache/xerces/xni/XMLString.ts",
+   "from": "readChar(this.ch, this.offset + n)",
+   "to": "this.ch![this.offset + n]"
+  },
+  {
+   "name": "QName(String x4): prefix and localpart swapped",
    "file": "src/org/apache/xerces/xni/QName.ts",
-   "from": "  // @port java:org.apache.xerces.xni.QName#clear()V\n",
-   "to": "  // @port java:org.apache.xerces.xni.QName#hashCode()I\n  hashCode(): number {\n    return 0;\n  }\n\n  // @port java:org.apache.xerces.xni.QName#clear()V\n"
+   "from": "this.setValues$SSSS(string, string2, string3, string4);",
+   "to": "this.setValues$SSSS(string2, string, string3, string4);"
+  },
+  {
+   "name": "QName(QName): nothing copied",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    // super(): java.lang.Object\n    this.setValues$O(qName);\n",
+   "to": "    // super(): java.lang.Object\n"
+  },
+  {
+   "name": "QName(QName): a null QName taken as empty",
+   "file": "src/org/apache/xerces/xni/QName.ts",
+   "from": "    this.setValues$O(qName);\n  }\n  static new$O",
+   "to": "    if (qName !== null) this.setValues$O(qName);\n  }\n  static new$O"
   }
  ],
  "equivalent": [

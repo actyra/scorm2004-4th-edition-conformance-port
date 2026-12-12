@@ -59,12 +59,12 @@
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/util/XMLChar.java (Vineflower's text is the
 // same).
 //
-// Split (translation-conventions.md section 2): only the members the SAX parse runs are here, as
-// oracle/sax-touched.json records them (#93): the static initializer, the CHARS table it builds, and seven
-// predicates; and the two encoding-name tests, which methods it runs have branches to (#109,
-// scripts/xerces-open-calls.ts). The slice's other 12 (isSupplemental, supplemental, highSurrogate, lowSurrogate,
-// isLowSurrogate, isMarkup, isNCNameStart, isNCName, isPubid, isValidName, isValidNCName, isValidNmtoken) wait for a method record of the whole CP test (schema validation, steps 3 to 8 of
-// docs/design/cp-xml.md); until then the file has member tags only.
+// Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
+// them (test/xerces-split.test.ts): the methods the SAX parse runs (oracle/sax-touched.json, #93) and what
+// translated methods call, the encoding-name tests (#109) and the surrogate, markup, public id and name tests
+// (#117); the static initializer and the CHARS table it builds. The slice's other three (isNCNameStart,
+// isNCName, isValidNCName) wait for the schema validation of steps 6 and 7; until then the file has member
+// tags only.
 //
 // CHARS is a Java byte[]: an Int8Array keeps the bytes signed, as (byte) casts them (MASK_NCNAME is the sign
 // bit), and a read goes through at(), so a negative code point throws ArrayIndexOutOfBoundsException as the
@@ -72,7 +72,7 @@
 // values, as the bytecode does.
 import { registerClass } from "../../../../java/classes.ts";
 import { charCode } from "../../../../java/chars.ts";
-import { at } from "../../../../java/runtime.ts";
+import { at, deref } from "../../../../java/runtime.ts";
 
 /** Valid characters: ranges, flagged MASK_VALID | MASK_CONTENT (nArray in CFR's text). */
 const VALID: readonly number[] = [
@@ -213,9 +213,36 @@ export class XMLChar {
     return at(XMLChar.CHARS as unknown as readonly number[] | null, n);
   }
 
+  // @port java:org.apache.xerces.util.XMLChar#isSupplemental(I)Z
+  static isSupplemental(n: number): boolean {
+    return n >= 65536 && n <= 1114111;
+  }
+
+  // Two chars, 0 to 65535 each, so the int arithmetic cannot overflow.
+  // @port java:org.apache.xerces.util.XMLChar#supplemental(CC)I
+  static supplemental(c: number, c2: number): number {
+    return (c - 55296) * 1024 + (c2 - 56320) + 65536;
+  }
+
+  // The int subtraction wraps as Java's does: >> takes its operand to 32 bits; (char) is & 0xffff.
+  // @port java:org.apache.xerces.util.XMLChar#highSurrogate(I)C
+  static highSurrogate(n: number): number {
+    return ((n - 65536 >> 10) + 55296) & 0xffff;
+  }
+
+  // @port java:org.apache.xerces.util.XMLChar#lowSurrogate(I)C
+  static lowSurrogate(n: number): number {
+    return ((n - 65536 & 1023) + 56320) & 0xffff;
+  }
+
   // @port java:org.apache.xerces.util.XMLChar#isHighSurrogate(I)Z
   static isHighSurrogate(n: number): boolean {
     return 55296 <= n && n <= 56319;
+  }
+
+  // @port java:org.apache.xerces.util.XMLChar#isLowSurrogate(I)Z
+  static isLowSurrogate(n: number): boolean {
+    return 56320 <= n && n <= 57343;
   }
 
   // @port java:org.apache.xerces.util.XMLChar#isValid(I)Z
@@ -233,6 +260,11 @@ export class XMLChar {
     return (n < 65536 && (XMLChar.chars(n) & 0x20) !== 0) || (65536 <= n && n <= 0x10ffff);
   }
 
+  // @port java:org.apache.xerces.util.XMLChar#isMarkup(I)Z
+  static isMarkup(n: number): boolean {
+    return n === 60 /* < */ || n === 38 /* & */ || n === 37 /* % */;
+  }
+
   // @port java:org.apache.xerces.util.XMLChar#isSpace(I)Z
   static isSpace(n: number): boolean {
     return n < 65536 && (XMLChar.chars(n) & 2) !== 0;
@@ -246,6 +278,47 @@ export class XMLChar {
   // @port java:org.apache.xerces.util.XMLChar#isName(I)Z
   static isName(n: number): boolean {
     return n < 65536 && (XMLChar.chars(n) & 8) !== 0;
+  }
+
+  // @port java:org.apache.xerces.util.XMLChar#isPubid(I)Z
+  static isPubid(n: number): boolean {
+    return n < 65536 && (XMLChar.chars(n) & 16) !== 0;
+  }
+
+  // @port java:org.apache.xerces.util.XMLChar#isValidName(Ljava/lang/String;)Z
+  static isValidName(string: string | null): boolean {
+    if (deref(string).length === 0) {
+      return false;
+    }
+    let c = charCode(string!, 0);
+    if (!XMLChar.isNameStart(c)) {
+      return false;
+    }
+    let n = 1;
+    while (n < string!.length) {
+      c = charCode(string!, n);
+      if (!XMLChar.isName(c)) {
+        return false;
+      }
+      ++n;
+    }
+    return true;
+  }
+
+  // @port java:org.apache.xerces.util.XMLChar#isValidNmtoken(Ljava/lang/String;)Z
+  static isValidNmtoken(string: string | null): boolean {
+    if (deref(string).length === 0) {
+      return false;
+    }
+    let n = 0;
+    while (n < string!.length) {
+      const c = charCode(string!, n);
+      if (!XMLChar.isName(c)) {
+        return false;
+      }
+      ++n;
+    }
+    return true;
   }
 
   // @port java:org.apache.xerces.util.XMLChar#isValidIANAEncoding(Ljava/lang/String;)Z

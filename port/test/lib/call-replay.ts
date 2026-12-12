@@ -313,6 +313,13 @@ function record(v: unknown, retDesc: string): unknown {
     dv.setFloat64(0, v as number);
     return { double: dv.getBigInt64(0).toString() };
   }
+  // A char return is a Character to the oracle, recorded as its one-character string; a Xerces char is a
+  // number in the port (src/java/chars.ts), one code unit. One outside 0 to 65535 is a translation that left
+  // out Java's (char) narrowing, which String.fromCharCode would otherwise hide by narrowing it here.
+  if (retDesc === "C" && typeof v === "number") {
+    if (!Number.isInteger(v) || v < 0 || v > 65535) throw new Error(`replay: a char value ${v} outside 0 to 65535`);
+    return String.fromCharCode(v);
+  }
   if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return v;
   // As the oracle does: an array by its length; its elements are read with element steps. A byte[] or
   // char[] is a typed array in the port (src/java/chars.ts, XMLChar.CHARS).

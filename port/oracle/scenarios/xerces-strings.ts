@@ -20,7 +20,12 @@
  * - XMLStringBuffer: append without and with growth (32 more than needed), from each argument type; growth
  *   from a zero-length buffer; clear, which keeps the array; fOneCharBuffer, the one-char array append(char)
  *   goes through.
- * - QName: the four fields after each setter and clear, and a copy from another QName.
+ * - XMLString (#117): clear, which leaves a length of -1; equals(String) for null, a different length, a
+ *   difference at the first and at a later char, a match at an offset, the empty string against a length of 0
+ *   and of -1, a null array (NullPointerException) and a window past the array's end
+ *   (ArrayIndexOutOfBoundsException).
+ * - QName: the four fields after each setter and clear, and a copy from another QName; the two constructors
+ *   #117 adds, from four strings (nulls among them) and from a QName, and from a null QName.
  */
 import type { Scenario, Step } from "./messages.ts";
 
@@ -176,6 +181,36 @@ scenarios.push({
   ],
 });
 
+const eq = (x: string, s: string | null): Step => ({ call: x, method: "equals", desc: `(${S})Z`, args: [s] });
+scenarios.push({
+  name: "XMLString: clear and equals(String)",
+  steps: [
+    { new: XS, desc: "()V", args: [], as: "x" },
+    { call: "x", method: "setValues", desc: "([CII)V", args: [codes("<item/>"), 1, 4] },
+    eq("x", null),
+    eq("x", "ite"),
+    eq("x", "items"),
+    eq("x", "jtem"),
+    eq("x", "itex"),
+    eq("x", "item"),
+    { call: "x", method: "setValues", desc: "([CII)V", args: [codes("ab"), 1, 0] },
+    eq("x", ""),
+    eq("x", "b"),
+    { call: "x", method: "clear", desc: "()V", args: [] },
+    { get: "x", field: "ch" },
+    { get: "x", field: "offset" },
+    { get: "x", field: "length" },
+    eq("x", ""),
+    { call: "x", method: "toString", desc: `()${S}`, args: [] },
+    { call: "x", method: "setValues", desc: "([CII)V", args: [null, 0, 1] },
+    eq("x", "a"),
+    { call: "x", method: "setValues", desc: "([CII)V", args: [codes("ab"), 1, 2] },
+    eq("x", "bc"),
+    { call: "x", method: "setValues", desc: "([CII)V", args: [codes("ab"), 1, 2] },
+    eq("x", "cd"),
+  ],
+});
+
 const app = (b: string, desc: string, args: unknown[]): Step => ({ call: b, method: "append", desc, args });
 const text = (b: string): Step => ({ call: b, method: "toString", desc: `()${S}`, args: [] });
 const len = (b: string, as?: string): Step => (as === undefined ? { get: b, field: "ch" } : { get: b, field: "ch", as });
@@ -285,6 +320,21 @@ scenarios.push({
     ...fields("r"),
     { call: "r", method: "setValues", desc: "(Lorg/apache/xerces/xni/QName;)V", args: [null] },
     ...fields("r"),
+  ],
+});
+
+scenarios.push({
+  name: "QName: the constructors from four strings and from a QName",
+  steps: [
+    { new: QN, desc: `(${S}${S}${S}${S})V`, args: ["adlcp", "location", "adlcp:location", "http://www.adlnet.org/xsd/adlcp_v1p3"], as: "q" },
+    ...fields("q"),
+    { new: QN, desc: `(${S}${S}${S}${S})V`, args: [null, "item", "item", null], as: "n" },
+    ...fields("n"),
+    { new: QN, desc: "(Lorg/apache/xerces/xni/QName;)V", args: [{ ref: "q" }], as: "c" },
+    ...fields("c"),
+    { call: "q", method: "clear", desc: "()V", args: [] },
+    ...fields("c"),
+    { new: QN, desc: "(Lorg/apache/xerces/xni/QName;)V", args: [null], as: "z" },
   ],
 });
 

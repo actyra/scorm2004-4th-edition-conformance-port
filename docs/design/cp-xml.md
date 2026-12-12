@@ -505,8 +505,9 @@ schema validation, comes last.
      golden's errors for all 215 inputs. Measured in #116:
      - **What it translates.** 348 of the 476 methods the SAX parse ran are open, in 62 classes. Each is
        translated whole, so what their bytecode can call comes too (translation-conventions.md section 2):
-       `npm run sax-frontier` takes that to a fixpoint, 629 methods in 83 classes, with their fields and the
-       interface declarations they call through. The touched record already covers all 215 inputs
+       `npm run sax-frontier` takes that to a fixpoint, 649 methods in 83 classes at #117, with their fields and the
+       interface declarations they call through. (#116 counted 629: it did not yet follow the calls of members
+       already translated, nor initialize the classes they reach.) The touched record already covers all 215 inputs
        (`scripts/sax-touched.ts` writes the same corpus as the goldens). The slice's own RTA from the
        touched methods is no measure: it follows every branch, and reaches 4064 of the 4097 open members.
      - **One held arm.** The only crossing into a later step is StandardParserConfiguration.configurePipeline's
@@ -523,27 +524,31 @@ schema validation, comes last.
        configures JAXP's SAXParser as WellformednessSaxParser does and records the same calls, compared with
        both goldens for all 215 inputs. The DOM records are step 3's, the schema records step 7's.
      - **The PRs**, each closed by call scenarios recorded on Java 8, at 100% coverage, with plants (method
-       counts from `npm run sax-frontier` at #116):
+       counts from `npm run sax-frontier` at #117). The harness has no pull request of its own: a call double
+       comes with the first class pull request whose methods call through its interface, so a recorded
+       scenario drives it from the start (#117; the utilities call no document, DTD, content model or SAX
+       handler, by their bytecode).
        1. #116: this plan, the held-arm convention, `scripts/sax-frontier.ts`, and the parity PDF made again
           whenever the page changes;
-       2. the harness: call doubles for the XNI document, DTD and DTD content model handlers and for the SAX
-          handlers, each printing what it is given, and any argument or record forms XMLAttributes needs;
-       3. the utilities (about 80): XMLAttributesImpl, NamespaceSupport and its Context, AugmentationsImpl and
-          its containers, XMLSymbols, ValidationState, ValidationManager's rest, ParserConfigurationSettings,
-          and the XMLChar, XMLString, QName and NamespaceContext members the others call;
-       4. the DTD datatypes and content models (about 80): DTDDVFactory and its implementation, the seven DTD
+       2. #117: `test/xerces-split.test.ts`, which holds every split Xerces class to `saxRequired()`, and what
+          that adds to classes already split: XMLChar's surrogate, markup, public id and name tests, QName's
+          two constructors, and XMLString's clear and equals(String); the replay records a char return;
+       3. the utilities (68): XMLAttributesImpl, NamespaceSupport and its Context, AugmentationsImpl and
+          its containers, XMLSymbols, ValidationState, ValidationManager's two others (which makes it whole),
+          ParserConfigurationSettings, and the XNI interfaces they implement;
+       4. the DTD datatypes and content models (73): DTDDVFactory and its implementation, the seven DTD
           datatype validators and their exceptions, the CM nodes, CMStateSet, DFAContentModel,
           MixedContentModel and SimpleContentModel;
-       5. the DTD grammar (about 108): DTDGrammar (78) with its QNameHashtable and ChildrenList, the
+       5. the DTD grammar (112): DTDGrammar (82) with its QNameHashtable and ChildrenList, the
           declaration classes, XMLDTDDescription and DTDGrammarBucket;
-       6. XMLDTDProcessor (39) and XMLDTDValidator (41);
+       6. XMLDTDProcessor (43) and XMLDTDValidator (41), with the doubles for the XNI handlers they forward to;
        7. XMLScanner (20) and XMLDocumentFragmentScannerImpl (25) with its ElementStack and dispatcher;
        8. XMLDocumentScannerImpl (15) and its five dispatchers;
-       9. XMLDTDScannerImpl (32);
+       9. XMLDTDScannerImpl (37);
        10. XMLNamespaceBinder (30);
        11. the factories and wrappers: ObjectFactory, SecuritySupport and SecuritySupport12 with its four
            actions, ErrorHandlerWrapper, EntityResolverWrapper, and the class-by-name lookup ObjectFactory
-           needs in the port;
+           needs in the port, with the SAX handler doubles;
        12. the configurations and parsers: BasicParserConfiguration, DTDConfiguration,
            StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
            AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and
