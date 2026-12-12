@@ -126,6 +126,8 @@ export interface Step {
   desc?: string;
   args?: unknown[];
   as?: string;
+  /** The ref a thrown exception is kept under; a step that returns leaves it unset (oracle/call-oracle.js header). */
+  thrownAs?: string;
 }
 export interface Scenario {
   name: string;
@@ -825,12 +827,15 @@ export function replay(scenario: Scenario): StepRecord[] {
         if (s.canon === "bytes") rec.ret = bytesHex(v);
         if (s.canon === "chars") rec.ret = charsHex(v);
         if (s.canon === "entries") rec.ret = hashtableEntries(v);
+        if (s.thrownAs !== undefined) unset.add(s.thrownAs);
       } catch (e) {
         const j = asJava(e);
         if (e instanceof ReplayExit) rec.thr = "portoracle.Exit";
         else if (j === null) throw e;
         else rec.thr = j.toString();
         if (s.as !== undefined) unset.add(s.as);
+        // As the oracle does (call-oracle.js header): the throwable kept for later steps.
+        if (s.thrownAs !== undefined && j !== null) refs[s.thrownAs] = j;
       }
       settle();
       // The threads in name order, as the oracle records them (call-oracle.js byThreadName).

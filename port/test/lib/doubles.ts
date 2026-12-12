@@ -19,6 +19,7 @@ import type { XMLEntityResolver } from "../../src/org/apache/xerces/xni/parser/X
 import type { XMLInputSource } from "../../src/org/apache/xerces/xni/parser/XMLInputSource.ts";
 import type { XMLResourceIdentifier } from "../../src/org/apache/xerces/xni/XMLResourceIdentifier.ts";
 import type { XMLEntityHandler } from "../../src/org/apache/xerces/impl/XMLEntityHandler.ts";
+import type { EntityState } from "../../src/org/apache/xerces/impl/validation/EntityState.ts";
 import type { XMLErrorHandler } from "../../src/org/apache/xerces/xni/parser/XMLErrorHandler.ts";
 import type { XMLParseException } from "../../src/org/apache/xerces/xni/parser/XMLParseException.ts";
 import type { LmsLoggerInterface } from "../../src/org/adl/logging/LmsLoggerInterface.ts";
@@ -378,6 +379,20 @@ class XMLEntityHandlerDouble implements XMLEntityHandler {
   }
 }
 
+/**
+ * entityState: an EntityState printing each name isEntityUnparsed is asked about to System.err and answering
+ * true for "logo" and "chart", false otherwise, as the oracle's (call-oracle.js DOUBLES).
+ */
+class EntityStateDouble implements EntityState {
+  // A call step may call it as the oracle calls the adapter: the interface's name, and its method by descriptor.
+  static readonly $javaName: string = "org.apache.xerces.impl.validation.EntityState";
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "isEntityUnparsed(Ljava/lang/String;)Z": "isEntityUnparsed" };
+  isEntityUnparsed(name: string | null): boolean {
+    System.err.println(`isEntityUnparsed ${name}`);
+    return name === "logo" || name === "chart";
+  }
+}
+
 /** xmlEntityResolver: prints its four ids, then answers the step's ref, read at the call, or null (call-oracle.js entityResolverDouble). */
 class XMLEntityResolverDouble implements XMLEntityResolver {
   // A call step may call it as the oracle calls the adapter: the interface's name, and its method by descriptor.
@@ -476,6 +491,11 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     const h = new XMLErrorHandlerDouble();
     madeDoubles.set(h, name);
     return h;
+  }
+  if (name === "entityState") {
+    const es = new EntityStateDouble();
+    madeDoubles.set(es, name);
+    return es;
   }
   if (name === "xmlEntityHandler") {
     const eh = new XMLEntityHandlerDouble();

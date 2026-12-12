@@ -151,6 +151,9 @@
  * Java's bytes, -128 to 127.
  * Each step records { ret | thr, jul, out } where ret is a string/number/boolean/null or {"obj": "<class>",
  * "str": toString()} for objects, and thr is Throwable.toString(). jul/out as in sco-oracle.js.
+ * A step with "thrownAs": "<ref>" keeps what it throws under that ref, so later steps can read the
+ * throwable's state (XMLConfigurationException.getType, which its toString leaves out); a step that
+ * returns leaves the ref unset, so the steps that use it are recorded as noRef.
  * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
  * whose toString (DateTime's ISO printer) is mostly outside the slice the port translates
  * (docs/design/joda-slice.md); a scenario reads a Joda object's state with call or get steps instead.
@@ -726,6 +729,15 @@ var DOUBLES = {
       warning: function (domain, key, e) { System.err.println("warning " + domain + " " + key + " " + e.toString()); },
       error: function (domain, key, e) { System.err.println("error " + domain + " " + key + " " + e.toString()); },
       fatalError: function (domain, key, e) { System.err.println("fatalError " + domain + " " + key + " " + e.toString()); },
+    },
+  },
+  // A Xerces EntityState (org.apache.xerces.impl.validation) standing for the DTD grammar the parse gives
+  // ValidationState: isEntityUnparsed prints the name it is asked about to System.err, where a scenario with
+  // "err": true records it, and answers true for "logo" and "chart", false for any other name and for null.
+  entityState: {
+    cls: "org.apache.xerces.impl.validation.EntityState",
+    methods: {
+      isEntityUnparsed: function (name) { System.err.println("isEntityUnparsed " + name); return name !== null && (String(name) === "logo" || String(name) === "chart"); },
     },
   },
   // A Xerces XMLEntityHandler that prints each call to System.err (header), where a scenario with "err": true
@@ -1317,11 +1329,13 @@ for (var i = 0; i < scenarios.length; i++) {
       if (s.canon === "bytes") rec.ret = bytesHex(v);
       if (s.canon === "chars") rec.ret = charsHex(v);
       if (s.canon === "entries") rec.ret = hashtableEntries(v);
+      if (s.thrownAs !== undefined) unset[s.thrownAs] = true;
     } catch (e) {
       var t = e instanceof InvocationTargetException ? e.getCause() : e;
       if (!(t instanceof Java.type("java.lang.Throwable"))) throw e;
       rec.thr = String(t.toString());
       if (s.as !== undefined) unset[s.as] = true;
+      if (s.thrownAs !== undefined) refs[s.thrownAs] = t;
     }
     timerPass();
     if (Dialogs.unanswered()) throw new Error(sc.name + ": step " + j + " showed a dialog the stubs do not model, or a save or confirm dialog with no answer queued (saveAnswer, confirmAnswer)");

@@ -4,7 +4,9 @@
   { "name": "the scanner skips inner classes", "file": "scripts/xerces-identity.ts", "from": "      if (m.code === null) continue;", "to": "      if (m.code === null || cls.includes(\"$\")) continue;" },
   { "name": "a site missing from the classification", "file": "ledger/xerces-identity.json", "from": "    \"ne@59\",\n", "to": "" },
   { "name": "the Locale comparison classified as strings", "file": "ledger/xerces-identity.json", "from": "   \"kind\": \"object\",", "to": "   \"kind\": \"interned\"," },
-  { "name": "the intern shim without the Xerces evidence", "file": "ledger/jdk-shims.json", "from": "; test/xerces-identity.test.ts (the 44 reference-comparison sites, held to ledger/xerces-identity.json).", "to": "." }
+  { "name": "the intern shim without the Xerces evidence", "file": "ledger/jdk-shims.json", "from": "; test/xerces-identity.test.ts (the 44 reference-comparison sites, held to ledger/xerces-identity.json).", "to": "." },
+  { "name": "the scan without the translated methods (the parse's alone)", "file": "test/xerces-identity.test.ts", "from": "const scanned = identitySites(scope());", "to": "const scanned = identitySites();" },
+  { "name": "the scope without the inner classes' methods", "file": "test/xerces-identity.test.ts", "from": "    if (u.library !== XERCES_LIBRARY || u.kind !== \"java-class\") continue;", "to": "    if (u.library !== XERCES_LIBRARY || u.kind !== \"java-class\" || u.id.includes(\"$\")) continue;" }
  ],
  "equivalent": []
 }

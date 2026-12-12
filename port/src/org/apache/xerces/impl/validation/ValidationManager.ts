@@ -59,20 +59,27 @@
 // Translated from port/decompiled/cfr/xercesImpl/org/apache/xerces/impl/validation/ValidationManager.java (Vineflower's text is
 // the same but for its locals).
 //
-// The members the slice reaches (ledger/xerces-slice.json) but addValidationState and setEntityState, which take
-// a ValidationState: that class comes with the validators of part (d), and so do they. Until then the file has
-// no unit tag, only member tags, so the ledger does not count the class as started (ledger/check.ts R4), as
-// XMLErrorReporter's has none while getErrorHandler is still to come. The SAX parse runs the
+// @port java:org.apache.xerces.impl.validation.ValidationManager
+//
+// Whole: every member the slice reaches (ledger/xerces-slice.json). #113 translated all but addValidationState
+// and setEntityState, which take a ValidationState; they came with it (#118). The SAX parse runs the
 // constructor, reset() and setGrammarFound (oracle/sax-touched.json); XMLEntityManager.startEntity reads
-// isCachedDTD() on a branch for an external entity, which setCachedDTD decides.
+// isCachedDTD() on a branch for an external entity, which setCachedDTD decides. isGrammarFound has no caller
+// in the parse (only XMLSchemaValidator calls it), so the split test's fixpoint does not require it, and the
+// class is held whole (ledger/check.ts R4) rather than split.
+//
+// fVSs holds what addValidationState adds, so setEntityState's cast to ValidationState cannot fail but for
+// null, which addElement keeps and the call through it then throws on (NullPointerException).
 import { registerClass } from "../../../../../java/classes.ts";
-import { JavaVector } from "../../../../../java/runtime.ts";
+import { deref, JavaVector } from "../../../../../java/runtime.ts";
+import type { EntityState } from "./EntityState.ts";
+import type { ValidationState } from "./ValidationState.ts";
 
 export class ValidationManager {
   static readonly $javaName: string = "org.apache.xerces.impl.validation.ValidationManager";
 
   // @port java:org.apache.xerces.impl.validation.ValidationManager#fVSs:Ljava/util/Vector;
-  protected fVSs: JavaVector<unknown> | null = null;
+  protected fVSs: JavaVector<ValidationState | null> | null = null;
   // @port java:org.apache.xerces.impl.validation.ValidationManager#fGrammarFound:Z
   protected fGrammarFound: boolean = false;
   // @port java:org.apache.xerces.impl.validation.ValidationManager#fCachedDTD:Z
@@ -81,7 +88,7 @@ export class ValidationManager {
   // @port java:org.apache.xerces.impl.validation.ValidationManager#<init>()V
   protected init$(): void {
     // super(): java.lang.Object
-    this.fVSs = JavaVector.new$();
+    this.fVSs = JavaVector.new$() as JavaVector<ValidationState | null>;
     this.fGrammarFound = false;
     this.fCachedDTD = false;
   }
@@ -89,6 +96,18 @@ export class ValidationManager {
     const o = new ValidationManager();
     o.init$();
     return o;
+  }
+
+  // @port java:org.apache.xerces.impl.validation.ValidationManager#addValidationState(Lorg/apache/xerces/impl/validation/ValidationState;)V
+  addValidationState(validationState: ValidationState | null): void {
+    this.fVSs!.addElement(validationState);
+  }
+
+  // @port java:org.apache.xerces.impl.validation.ValidationManager#setEntityState(Lorg/apache/xerces/impl/validation/EntityState;)V
+  setEntityState(entityState: EntityState | null): void {
+    for (let n = this.fVSs!.size() - 1; n >= 0; n--) {
+      deref(this.fVSs!.elementAt(n)).setEntityState(entityState); // (ValidationState): header
+    }
   }
 
   // @port java:org.apache.xerces.impl.validation.ValidationManager#setGrammarFound(Z)V
