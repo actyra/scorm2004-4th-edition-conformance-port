@@ -76,8 +76,8 @@ test("the replay refuses a double step's keys on the wrong double, and malformed
   ];
   for (const [name, step, msg] of refusals) assert.throws(() => makeDouble(name, step, refs), msg, `${name} ${JSON.stringify(step)}`);
   // The entity doubles refuse a null resource identifier, as the oracle's do.
-  const h = makeDouble("xmlEntityHandler") as { startEntity(n: null, id: null, e: null): void };
-  assert.throws(() => h.startEntity(null, null, null), /a null resource identifier/);
+  const h = makeDouble("xmlEntityHandler") as { startEntity$SOS(n: null, id: null, e: null): void };
+  assert.throws(() => h.startEntity$SOS(null, null, null), /a null resource identifier/);
 });
 
 test("the replay refuses a userDir that is not a path, and ${FILES} in one without files", () => {

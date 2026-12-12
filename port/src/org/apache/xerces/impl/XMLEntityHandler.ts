@@ -63,10 +63,11 @@
 // A Java interface (javap: two public abstract methods), so a TypeScript interface with no run-time form. The
 // slice lists no member of its own (ledger/xerces-slice.json): the unit tag accounts for the unit, and the
 // signatures type its implementers, the scanners of part (d). XMLEntityManager.setEntityHandler takes one, with
-// no cast.
+// no cast. The method names are ledger/ts-names.json's (startEntity$SOS, endEntity$S): the scanners that implement
+// it share a family with XMLEntityManager's own startEntity and endEntity overloads.
 import type { XMLResourceIdentifier } from "../xni/XMLResourceIdentifier.ts";
 
 export interface XMLEntityHandler {
-  startEntity(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, string2: string | null): void;
-  endEntity(string: string | null): void;
+  startEntity$SOS(string: string | null, xMLResourceIdentifier: XMLResourceIdentifier | null, string2: string | null): void;
+  endEntity$S(string: string | null): void;
 }

@@ -16,6 +16,7 @@ import { XNIException } from "../../src/org/apache/xerces/xni/XNIException.ts";
 import type { XMLComponentManager } from "../../src/org/apache/xerces/xni/parser/XMLComponentManager.ts";
 import { XMLConfigurationException } from "../../src/org/apache/xerces/xni/parser/XMLConfigurationException.ts";
 import type { XMLEntityResolver } from "../../src/org/apache/xerces/xni/parser/XMLEntityResolver.ts";
+import type { XMLDTDScanner } from "../../src/org/apache/xerces/xni/parser/XMLDTDScanner.ts";
 import type { XMLInputSource } from "../../src/org/apache/xerces/xni/parser/XMLInputSource.ts";
 import type { XMLResourceIdentifier } from "../../src/org/apache/xerces/xni/XMLResourceIdentifier.ts";
 import type { XMLEntityHandler } from "../../src/org/apache/xerces/impl/XMLEntityHandler.ts";
@@ -380,13 +381,13 @@ class XMLEntityHandlerDouble implements XMLEntityHandler {
   // A call step may call it as the oracle calls the adapter: the interface's name, and its methods by descriptor.
   static readonly $javaName: string = "org.apache.xerces.impl.XMLEntityHandler";
   static readonly $jdkMethods: Readonly<Record<string, string>> = {
-    "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V": "startEntity",
-    "endEntity(Ljava/lang/String;)V": "endEntity",
+    "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V": "startEntity$SOS",
+    "endEntity(Ljava/lang/String;)V": "endEntity$S",
   };
-  startEntity(name: string | null, id: XMLResourceIdentifier | null, encoding: string | null): void {
+  startEntity$SOS(name: string | null, id: XMLResourceIdentifier | null, encoding: string | null): void {
     System.err.println(`startEntity ${name} ${resourceIds(id)} ${encoding}`);
   }
-  endEntity(name: string | null): void {
+  endEntity$S(name: string | null): void {
     System.err.println(`endEntity ${name}`);
   }
 }
@@ -420,6 +421,46 @@ class XMLEntityResolverDouble implements XMLEntityResolver {
   resolveEntity(id: XMLResourceIdentifier | null): XMLInputSource | null {
     System.err.println(`resolveEntity ${resourceIds(id)}`);
     return this.answer() as XMLInputSource | null;
+  }
+}
+
+/** xmlDTDScanner: prints each call and answers from the step's lists, as the oracle's (call-oracle.js dtdScannerDouble). */
+class XMLDTDScannerDouble implements XMLDTDScanner {
+  // A call step may call it as the oracle calls the adapter: the interface's name, and its methods by descriptor.
+  static readonly $javaName: string = "org.apache.xerces.xni.parser.XMLDTDScanner";
+  static readonly $jdkMethods: Readonly<Record<string, string>> = {
+    "setInputSource(Lorg/apache/xerces/xni/parser/XMLInputSource;)V": "setInputSource",
+    "scanDTDInternalSubset(ZZZ)Z": "scanDTDInternalSubset",
+    "scanDTDExternalSubset(Z)Z": "scanDTDExternalSubset",
+  };
+  readonly $xmlDTDScanner = true as const;
+  private readonly internal: (boolean | "eof")[];
+  private readonly external: (boolean | "eof")[];
+  constructor(internal: (boolean | "eof")[], external: (boolean | "eof")[]) {
+    this.internal = internal;
+    this.external = external;
+  }
+  private static answer(l: (boolean | "eof")[]): boolean {
+    const v = l.length === 0 ? false : l.shift()!;
+    if (v === "eof") throwJava("EOFException");
+    return v;
+  }
+  setInputSource(i: XMLInputSource | null): void {
+    System.err.println("setInputSource " + (i === null ? "null" : `${i.getPublicId()} ${i.getSystemId()} ${i.getBaseSystemId()}`));
+  }
+  scanDTDInternalSubset(c: boolean, sa: boolean, ext: boolean): boolean {
+    System.err.println(`scanDTDInternalSubset ${c} ${sa} ${ext}`);
+    return XMLDTDScannerDouble.answer(this.internal);
+  }
+  scanDTDExternalSubset(c: boolean): boolean {
+    System.err.println(`scanDTDExternalSubset ${c}`);
+    return XMLDTDScannerDouble.answer(this.external);
+  }
+  setDTDHandler$XMLDTDHandler(): void {
+    throw new Error("replay: xmlDTDScanner double: setDTDHandler is not answered");
+  }
+  setDTDContentModelHandler(): void {
+    throw new Error("replay: xmlDTDScanner double: setDTDContentModelHandler is not answered");
   }
 }
 
@@ -552,7 +593,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -579,6 +620,15 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     return er;
   }
   if (step.resolves !== undefined) throw new Error("replay: double step: resolves belongs to the xmlEntityResolver double only");
+  if (name === "xmlDTDScanner") {
+    const ok = (l: unknown): l is (boolean | "eof")[] | undefined => l === undefined || (Array.isArray(l) && l.every((v) => v === true || v === false || v === "eof"));
+    const { internal, external } = step;
+    if (!ok(internal) || !ok(external)) throw new Error('replay: xmlDTDScanner double: internal and external must be lists of true, false and "eof"');
+    const ds = new XMLDTDScannerDouble(internal === undefined ? [] : internal.slice(), external === undefined ? [] : external.slice());
+    madeDoubles.set(ds, name);
+    return ds;
+  }
+  if (step.internal !== undefined || step.external !== undefined) throw new Error("replay: double step: internal and external belong to the xmlDTDScanner double only");
   if (name === "xmlGrammarPool") {
     const { initial, retrieves } = step;
     if (initial !== null && !(Array.isArray(initial) && initial.every((v) => v === null || refOf(v) !== undefined))) throw new Error("replay: xmlGrammarPool double: initial must be a list of refs and nulls, or null");

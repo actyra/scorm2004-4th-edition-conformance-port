@@ -108,6 +108,9 @@ export interface Step {
   resolves?: unknown;
   initial?: unknown;
   retrieves?: unknown;
+  /** The xmlDTDScanner double's answers: lists of true, false and "eof". */
+  internal?: unknown;
+  external?: unknown;
   /** The inputStream double's close: "ioe" throws IOException "close". */
   closes?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
@@ -417,7 +420,9 @@ export function replay(scenario: Scenario): StepRecord[] {
   // System.err, captured only for a scenario that asks (the oracle's err flag); otherwise it goes nowhere.
   let err = "";
   if (scenario.err !== undefined && scenario.err !== true) throw new Error(`replay: ${scenario.name}: err must be true when given`);
-  setSystemErr(scenario.err === true ? (t) => { err += t; } : () => {});
+  // The oracle captures it through a PrintStream encoding UTF-8, whose encoder writes "?" for a surrogate with no
+  // partner (an unpaired one cannot be encoded), so the replay does the same to what it captures.
+  setSystemErr(scenario.err === true ? (t) => { err += t.replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "?"); } : () => {});
   // Records by thread name, in the order each thread first logs, as the oracle groups them.
   let jul: Record<string, unknown[]> = {};
   setSystemOut((t) => {

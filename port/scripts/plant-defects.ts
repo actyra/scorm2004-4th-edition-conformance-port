@@ -16,8 +16,9 @@
  * The plant file is JSON: { "plants": [{ "name", "file", "from", "to" }], "equivalent": [{ "name", "reason" }] },
  * where `from` must occur exactly once in
  * `file` (relative to port/). A plant file may also keep a "hangs" list, shaped as plants with an "observed"
- * note: mutants that make the test loop forever, which this runner would wait on without end (it has no
- * timeout), so it does not read them. The report gives the first mismatch for each plant: read it, because a
+ * note: mutants that make the test loop forever, which it does not read. A plant whose test runs longer than
+ * PLANT_LIMIT_S seconds (600 unless set) is stopped and reported HUNG, which counts as not caught: move it to "hangs", saying what was
+ * observed, or make it a plant the test catches. The report gives the first mismatch for each plant: read it, because a
  * plant that only breaks something incidental (an undefined read) also fails the test.
  * Exit status 0 only when every plant was caught.
  */
@@ -49,6 +50,11 @@ if (!testFile || !plantsFile) {
   process.exit(2);
 }
 const IN_PROGRESS = join(PORT, ".tools", "plant-in-progress.json");
+/**
+ * The longest one plant's test may run, in seconds from PLANT_LIMIT_S (default 600): a mutant that loops, or grows its
+ * output until the heap runs out, is stopped.
+ */
+const PLANT_LIMIT_MS = 1000 * (Number(process.env.PLANT_LIMIT_S) || 600);
 if (existsSync(IN_PROGRESS)) {
   const left = JSON.parse(readFileSync(IN_PROGRESS, "utf8")) as { file: string; orig: string; name: string };
   writeFileSync(join(PORT, left.file), left.orig);
@@ -80,12 +86,18 @@ for (const p of plants) {
   try {
     writeFileSync(IN_PROGRESS, JSON.stringify({ file: p.file, orig, name: p.name }));
     writeFileSync(f, planted);
-    r = spawnSync(process.execPath, testArgs, { cwd: PORT, encoding: "utf8" });
+    r = spawnSync(process.execPath, testArgs, { cwd: PORT, encoding: "utf8", timeout: PLANT_LIMIT_MS, killSignal: "SIGKILL" });
   } finally {
     writeFileSync(f, orig);
   }
   rmSync(IN_PROGRESS);
   if (readFileSync(f, "utf8") !== orig) throw new Error(`${p.name}: restore failed`);
+  if ((r.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT") {
+    caughtAll = false;
+    console.log(`HUNG    ${p.name}
+        stopped after ${PLANT_LIMIT_MS / 1000} s`);
+    continue;
+  }
   const out = String(r.stdout);
   const failed = r.status !== 0;
   caughtAll &&= failed;

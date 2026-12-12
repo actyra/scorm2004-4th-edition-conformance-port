@@ -109,6 +109,11 @@
  *   { double: "xmlEntityHandler", as: "h" }   a Xerces XMLEntityHandler (org.apache.xerces.impl) printing each
  *        call to System.err: "startEntity <name> <public> <literal> <base> <expanded> <encoding>" and
  *        "endEntity <name>". A null resource identifier is a harness error on both sides
+ *   { double: "xmlDTDScanner", internal: [true | false | "eof", ...], external: [...], as: "d" }   a Xerces
+ *        XMLDTDScanner (dtdScannerDouble below) printing each call to System.err: setInputSource its public,
+ *        system and base ids (or null), scanDTDInternalSubset and scanDTDExternalSubset their arguments, each
+ *        answering the next of internal or external, "eof" throwing java.io.EOFException, and false once the
+ *        list is used up. setDTDHandler and setDTDContentModelHandler are a harness error
  *   { double: "xmlGrammarPool", initial: [{ref} | null, ...] | null, retrieves: {ref} | null, as: "p" }   a Xerces
  *        XMLGrammarPool (grammarPoolDouble below) printing each call to System.err: retrieveInitialGrammarSet
  *        answers a Grammar[] of the initial refs (null: no array), retrieveGrammar the retrieves ref or null,
@@ -967,6 +972,30 @@ function entityResolverDouble(s, refs) {
 }
 
 /**
+ * The xmlDTDScanner double (header): a Xerces XMLDTDScanner standing for the DTD scanner (part (d) entry 10) that
+ * XMLDocumentScannerImpl hands its subsets to, answering from the step's two lists.
+ */
+function dtdScannerDouble(s) {
+  var ok = function (l) { return l === undefined || (Array.isArray(l) && l.every(function (v) { return v === true || v === false || v === "eof"; })); };
+  if (!ok(s.internal) || !ok(s.external)) throw new Error("xmlDTDScanner double: internal and external must be lists of true, false and \"eof\"");
+  var internal = s.internal === undefined ? [] : s.internal.slice();
+  var external = s.external === undefined ? [] : s.external.slice();
+  var answer = function (l) {
+    var v = l.length === 0 ? false : l.shift();
+    if (v === "eof") Box.raise(new (Java.type("java.io.EOFException"))());
+    return v;
+  };
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.parser.XMLDTDScanner")));
+  return new Adapter({
+    setInputSource: function (i) { System.err.println("setInputSource " + (i === null ? "null" : i.getPublicId() + " " + i.getSystemId() + " " + i.getBaseSystemId())); },
+    scanDTDInternalSubset: function (c, sa, ext) { System.err.println("scanDTDInternalSubset " + c + " " + sa + " " + ext); return answer(internal); },
+    scanDTDExternalSubset: function (c) { System.err.println("scanDTDExternalSubset " + c); return answer(external); },
+    setDTDHandler: function () { throw new Error("xmlDTDScanner double: setDTDHandler is not answered"); },
+    setDTDContentModelHandler: function () { throw new Error("xmlDTDScanner double: setDTDContentModelHandler is not answered"); },
+  });
+}
+
+/**
  * The inputStream double (header): a java.io.InputStream over the step's bytes, each read(byte[], int, int) given
  * at most the next number of the step's reads, every call printed to System.err.
  */
@@ -1240,6 +1269,12 @@ function step(s, refs) {
     MADE_DOUBLES.push([resolver, s.double]);
     return resolver;
   }
+  if (s.double === "xmlDTDScanner") {
+    var dtdScanner = dtdScannerDouble(s);
+    MADE_DOUBLES.push([dtdScanner, s.double]);
+    return dtdScanner;
+  }
+  if (s.internal !== undefined || s.external !== undefined) throw new Error("double step: internal and external belong to the xmlDTDScanner double only");
   if (s.double === "xmlGrammarPool") {
     var pool = grammarPoolDouble(s, refs);
     MADE_DOUBLES.push([pool, s.double]);
