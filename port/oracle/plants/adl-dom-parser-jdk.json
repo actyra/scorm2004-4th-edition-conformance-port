@@ -1,0 +1,343 @@
+{
+ "plants": [
+  {
+   "name": "PushbackInputStream#constructor: statement dropped (PushbackInputStream.ts line 26)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.in = input;",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#constructor: statement dropped (PushbackInputStream.ts line 27)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.buf = new Int8Array(size);",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#constructor: statement dropped (PushbackInputStream.ts line 28)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.pos = size;",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#new$OI: condition negated (PushbackInputStream.ts line 32)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (size <= 0) throwJava(\"IllegalArgumentException\", \"size <= 0\");",
+   "to": "    if (!(size <= 0)) throwJava(\"IllegalArgumentException\", \"size <= 0\");"
+  },
+  {
+   "name": "PushbackInputStream#new$OI: number 0 (PushbackInputStream.ts line 32)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (size <= 0) throwJava(\"IllegalArgumentException\", \"size <= 0\");",
+   "to": "    if (size <= 1) throwJava(\"IllegalArgumentException\", \"size <= 0\");"
+  },
+  {
+   "name": "PushbackInputStream#new$OI: text \"IllegalArgumentException\" (PushbackInputStream.ts line 32)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (size <= 0) throwJava(\"IllegalArgumentException\", \"size <= 0\");",
+   "to": "    if (size <= 0) throwJava(\"IllegalArgumentExceptionQ\", \"size <= 0\");"
+  },
+  {
+   "name": "PushbackInputStream#new$OI: text \"size <= 0\" (PushbackInputStream.ts line 32)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (size <= 0) throwJava(\"IllegalArgumentException\", \"size <= 0\");",
+   "to": "    if (size <= 0) throwJava(\"IllegalArgumentException\", \"size <= 0Q\");"
+  },
+  {
+   "name": "PushbackInputStream#ensureOpen: condition negated (PushbackInputStream.ts line 36)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (this.in === null) throwJava(\"IOException\", \"Stream closed\");",
+   "to": "    if (!(this.in === null)) throwJava(\"IOException\", \"Stream closed\");"
+  },
+  {
+   "name": "PushbackInputStream#ensureOpen: text \"IOException\" (PushbackInputStream.ts line 36)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (this.in === null) throwJava(\"IOException\", \"Stream closed\");",
+   "to": "    if (this.in === null) throwJava(\"IOExceptionQ\", \"Stream closed\");"
+  },
+  {
+   "name": "PushbackInputStream#ensureOpen: text \"Stream closed\" (PushbackInputStream.ts line 36)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (this.in === null) throwJava(\"IOException\", \"Stream closed\");",
+   "to": "    if (this.in === null) throwJava(\"IOException\", \"Stream closedQ\");"
+  },
+  {
+   "name": "PushbackInputStream#read: condition negated (PushbackInputStream.ts line 42)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (this.pos < this.buf.length) return this.buf[this.pos++] & 0xff;",
+   "to": "    if (!(this.pos < this.buf.length)) return this.buf[this.pos++] & 0xff;"
+  },
+  {
+   "name": "PushbackInputStream#read: operator < (PushbackInputStream.ts line 42)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (this.pos < this.buf.length) return this.buf[this.pos++] & 0xff;",
+   "to": "    if (this.pos <= this.buf.length) return this.buf[this.pos++] & 0xff;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: condition negated (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (!(off < 0 || len < 0 || len > b.length - off)) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator || (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 && len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator || (PushbackInputStream.ts line 47) [2]",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 || len < 0 && len > b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator > (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 || len < 0 || len >= b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator < (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off <= 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator < (PushbackInputStream.ts line 47) [2]",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 || len <= 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator - (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 || len < 0 || len > b.length + off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: number 0 (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 1 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: number 0 (PushbackInputStream.ts line 47) [2]",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 || len < 1 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: text \"IndexOutOfBoundsException\" (PushbackInputStream.ts line 47)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsException\");",
+   "to": "    if (off < 0 || len < 0 || len > b.length - off) throwJava(\"IndexOutOfBoundsExceptionQ\");"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: condition negated (PushbackInputStream.ts line 48)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len === 0) return 0;",
+   "to": "    if (!(len === 0)) return 0;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: number 0 (PushbackInputStream.ts line 48)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len === 0) return 0;",
+   "to": "    if (len === 1) return 0;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: number 0 (PushbackInputStream.ts line 48) [2]",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len === 0) return 0;",
+   "to": "    if (len === 0) return 1;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator - (PushbackInputStream.ts line 49)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    const avail = Math.min(this.buf.length - this.pos, len);",
+   "to": "    const avail = Math.min(this.buf.length + this.pos, len);"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: condition negated (PushbackInputStream.ts line 50)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (avail > 0) {",
+   "to": "    if (!(avail > 0)) {"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: number 0 (PushbackInputStream.ts line 50)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (avail > 0) {",
+   "to": "    if (avail > 1) {"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: statement dropped (PushbackInputStream.ts line 51)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "      arraycopyBytes(this.buf, this.pos, b, off, avail);",
+   "to": "      ;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: statement dropped (PushbackInputStream.ts line 52)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "      this.pos += avail;",
+   "to": "      ;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: condition negated (PushbackInputStream.ts line 54)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len === avail) return avail;",
+   "to": "    if (!(len === avail)) return avail;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator - (PushbackInputStream.ts line 55)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    const n = input.read$BII(b, off + avail, len - avail);",
+   "to": "    const n = input.read$BII(b, off + avail, len + avail);"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: condition negated (PushbackInputStream.ts line 56)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (n === -1) return avail === 0 ? -1 : avail;",
+   "to": "    if (!(n === -1)) return avail === 0 ? -1 : avail;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator === (PushbackInputStream.ts line 56)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (n === -1) return avail === 0 ? -1 : avail;",
+   "to": "    if (n !== -1) return avail === 0 ? -1 : avail;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: operator === (PushbackInputStream.ts line 56) [2]",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (n === -1) return avail === 0 ? -1 : avail;",
+   "to": "    if (n === -1) return avail !== 0 ? -1 : avail;"
+  },
+  {
+   "name": "PushbackInputStream#read$BII: number 0 (PushbackInputStream.ts line 56)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (n === -1) return avail === 0 ? -1 : avail;",
+   "to": "    if (n === -1) return avail === 1 ? -1 : avail;"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: statement dropped (PushbackInputStream.ts line 60)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.ensureOpen();",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: condition negated (PushbackInputStream.ts line 61)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len > this.pos) throwJava(\"IOException\", \"Push back buffer is full\");",
+   "to": "    if (!(len > this.pos)) throwJava(\"IOException\", \"Push back buffer is full\");"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: operator > (PushbackInputStream.ts line 61)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len > this.pos) throwJava(\"IOException\", \"Push back buffer is full\");",
+   "to": "    if (len >= this.pos) throwJava(\"IOException\", \"Push back buffer is full\");"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: text \"IOException\" (PushbackInputStream.ts line 61)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len > this.pos) throwJava(\"IOException\", \"Push back buffer is full\");",
+   "to": "    if (len > this.pos) throwJava(\"IOExceptionQ\", \"Push back buffer is full\");"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: text \"Push back buffer is full\" (PushbackInputStream.ts line 61)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (len > this.pos) throwJava(\"IOException\", \"Push back buffer is full\");",
+   "to": "    if (len > this.pos) throwJava(\"IOException\", \"Push back buffer is fullQ\");"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: statement dropped (PushbackInputStream.ts line 62)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.pos -= len;",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#unread$BII: statement dropped (PushbackInputStream.ts line 63)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    arraycopyBytes(b, off, this.buf, this.pos, len);",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#available: operator - (PushbackInputStream.ts line 67)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    return this.buf.length - this.pos + javaInputStreamAvailable(input);",
+   "to": "    return this.buf.length + this.pos + javaInputStreamAvailable(input);"
+  },
+  {
+   "name": "PushbackInputStream#close: operator === (PushbackInputStream.ts line 70)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (this.in === null) return;",
+   "to": "    if (this.in !== null) return;"
+  },
+  {
+   "name": "PushbackInputStream#close: statement dropped (PushbackInputStream.ts line 71)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.in.close();",
+   "to": "    ;"
+  },
+  {
+   "name": "PushbackInputStream#close: statement dropped (PushbackInputStream.ts line 72)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    this.in = null;",
+   "to": "    ;"
+  },
+  {
+   "name": "UTF-16BE: a mark decides the order",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "if (charsetName === \"UTF-16BE\") return new JavaInputStreamReader(input, new UnicodeDecoder(BIG, BIG));",
+   "to": "if (charsetName === \"UTF-16BE\") return new JavaInputStreamReader(input, new UnicodeDecoder(BIG));"
+  },
+  {
+   "name": "UTF-16LE: a mark decides the order",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "new UnicodeDecoder(LITTLE, LITTLE)",
+   "to": "new UnicodeDecoder(LITTLE)"
+  },
+  {
+   "name": "UTF-16BE read little-endian",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "new UnicodeDecoder(BIG, BIG)",
+   "to": "new UnicodeDecoder(LITTLE, LITTLE)"
+  },
+  {
+   "name": "a fixed order not set at the start",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "this.expectedByteOrder = this.currentByteOrder = expectedByteOrder;",
+   "to": "this.expectedByteOrder = expectedByteOrder;\n    this.currentByteOrder = NONE;"
+  },
+  {
+   "name": "the default charset not asked for",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "JavaInputStreamReader.new$OS(input, defaultCharset())",
+   "to": "JavaInputStreamReader.new$OS(input, \"ISO8859_1\")"
+  },
+  {
+   "name": "isFile: a folder is one",
+   "file": "src/java/io.ts",
+   "from": "return fileSystem(\"File.isFile\").attributes(this.path) === \"file\";",
+   "to": "return fileSystem(\"File.isFile\").attributes(this.path) !== null;"
+  },
+  {
+   "name": "isFile: never",
+   "file": "src/java/io.ts",
+   "from": "return fileSystem(\"File.isFile\").attributes(this.path) === \"file\";",
+   "to": "return false;"
+  },
+  {
+   "name": "length: always one",
+   "file": "src/java/io.ts",
+   "from": "return BigInt(fileSystem(\"File.length\").size(this.path));",
+   "to": "return 1n;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "PushbackInputStream#read$BII: operator > (PushbackInputStream.ts line 50)",
+   "file": "src/java/PushbackInputStream.ts",
+   "from": "    if (avail > 0) {",
+   "to": "    if (avail >= 0) {",
+   "reason": "a copy of no bytes"
+  }
+ ]
+}

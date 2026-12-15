@@ -140,6 +140,7 @@ export interface Step {
   as?: string;
   /** The ref a thrown exception is kept under; a step that returns leaves it unset (oracle/call-oracle.js header). */
   thrownAs?: string;
+  locked?: string;
 }
 export interface Scenario {
   name: string;

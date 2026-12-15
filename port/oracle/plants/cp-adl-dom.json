@@ -1,0 +1,40 @@
+{
+ "plants": [
+  {
+   "name": "a file with no mark read as UTF-8",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "JavaInputStreamReader.new$OS(input, defaultCharset())",
+   "to": "JavaInputStreamReader.new$OS(input, \"UTF-8\")"
+  },
+  {
+   "name": "the lines of a marked file joined with a line end",
+   "file": "src/org/adl/parsers/dom/ADLDOMParser.ts",
+   "from": "              stringBuffer.append(string3);",
+   "to": "              stringBuffer.append(string3 + \"\\n\");"
+  },
+  {
+   "name": "comments kept",
+   "file": "src/org/adl/parsers/dom/ADLDOMParser.ts",
+   "from": "if (deref(nodeList.item(i)).getNodeType() !== 8) continue;",
+   "to": "if (deref(nodeList.item(i)).getNodeType() !== 88) continue;"
+  },
+  {
+   "name": "the schema location not collected",
+   "file": "src/org/adl/parsers/dom/ADLDOMParser.ts",
+   "from": "        this.checkForSchemaLocations(node, string);\n",
+   "to": ""
+  },
+  {
+   "name": "a fatal error not logged",
+   "file": "src/org/adl/parsers/dom/ADLDOMParser.ts",
+   "from": "    this.mLogger.info(\"FAILED: \" + string, at(\"fatalError\"));\n    DetailedLogMessageCollection.getInstance().addMessage(LogMessage.new$IS(3, string));",
+   "to": "    this.mLogger.info(\"FAILED: \" + string, at(\"fatalError\"));"
+  },
+  {
+   "name": "a schema location that is no file URL",
+   "file": "src/org/adl/parsers/dom/ADLDOMParser.ts",
+   "from": "\"file:///\" + file.getParent()",
+   "to": "\"\" + file.getParent()"
+  }
+ ]
+}

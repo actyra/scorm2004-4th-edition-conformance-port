@@ -61,6 +61,9 @@ export interface W3CAttr extends W3CNode {
   getValue(): string | null;
   setValue(value: string | null): void;
   getOwnerElement(): W3CElement | null;
+  getValue(): string | null;
+  setValue(value: string | null): void;
+  getOwnerElement(): W3CElement | null;
 }
 
 export interface W3CCharacterData extends W3CNode {

@@ -1,5 +1,6 @@
 /**
- * The Documents Xerces's DOMParser builds of the Content Package corpus under settings ADL does not use: runs
+ * The Documents Xerces's DOMParser builds of the Content Package corpus under settings ADL does not use, and what ADL's
+ * own parser gives of each manifest besides its Document (the Document is in oracle/cp-content.golden.json): runs
  * oracle/cp-dom.js on Java 8 over the corpus of scripts/cp-parse-corpus.ts (the 188 LMS test packages and the
  * mutations), twice, and writes oracle/cp-dom.golden.json. oracle/cp-content.golden.json's "raw" is the parser as ADL
  * sets it up, whose nodes are deferred; the code that builds the nodes at once, and the code the other features turn
@@ -48,16 +49,24 @@ export interface CpDomParse {
   events: [string, string | null, number, number][];
   tree: string | null;
 }
+/** What ADLDOMParser gives of a manifest besides its Document, its errors and its results. */
+export interface CpAdl {
+  schemaLocExists: boolean;
+  schemaLocation: string | null;
+  extensionsFound: boolean;
+  namespaces: (string | null)[];
+  messages: [number, string | null][];
+}
 export interface CpDomGolden {
   format: 1;
   generator: string;
   jvm: string;
   flags: string[];
   settings: CpDomSetting[];
-  inputs: { id: string; parses: Record<string, CpDomParse> }[];
+  inputs: { id: string; adl: CpAdl; parses: Record<string, CpDomParse> }[];
 }
 
-type Line = { id: string; parses: Record<string, { thrown: string | null; events: CpDomParse["events"]; tree: DomNode | null }> };
+type Line = { id: string; adl: CpAdl; parses: Record<string, { thrown: string | null; events: CpDomParse["events"]; tree: DomNode | null }> };
 /** The oracle's lines, run `times` times; runs that differ are an error. */
 async function record(times: number, only: string[] = []): Promise<Line[]> {
   const work = mkdtempSync(join(tmpdir(), "cp-parse-"));
@@ -86,7 +95,7 @@ export async function buildDomGolden(): Promise<CpDomGolden> {
     jvm: jvmVersion(),
     flags: FLAGS,
     settings: [...SETTINGS],
-    inputs: lines.map((l) => ({ id: l.id, parses: Object.fromEntries(Object.entries(l.parses).map(([k, p]) => [k, { ...p, tree: p.tree === null ? null : treeDigest(p.tree) }])) })),
+    inputs: lines.map((l) => ({ id: l.id, adl: l.adl, parses: Object.fromEntries(Object.entries(l.parses).map(([k, p]) => [k, { ...p, tree: p.tree === null ? null : treeDigest(p.tree) }])) })),
   };
 }
 

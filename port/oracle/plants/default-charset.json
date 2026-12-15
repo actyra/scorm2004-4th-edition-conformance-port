@@ -1,0 +1,40 @@
+{
+ "plants": [
+  {
+   "name": "the default charset cannot be set",
+   "file": "src/java/defaultCharset.ts",
+   "from": "  current = name;\n",
+   "to": ""
+  },
+  {
+   "name": "another default charset to start with",
+   "file": "src/java/defaultCharset.ts",
+   "from": "let current = \"UTF-8\";",
+   "to": "let current = \"Cp1252\";"
+  },
+  {
+   "name": "the check of chario.ts never refuses",
+   "file": "src/java/defaultCharset.ts",
+   "from": "  if (current !== \"UTF-8\") throw",
+   "to": "  if (current === \"\") throw"
+  },
+  {
+   "name": "FileWriter opens under any default",
+   "file": "src/java/chario.ts",
+   "from": "    requireUtf8Default(\"FileWriter\");\n",
+   "to": ""
+  },
+  {
+   "name": "FileReader opens under any default",
+   "file": "src/java/chario.ts",
+   "from": "    requireUtf8Default(\"FileReader (chario.ts)\");\n",
+   "to": ""
+  },
+  {
+   "name": "a FileReader reads UTF-8 whatever the default",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "JavaInputStreamReader.new$OS(input, defaultCharset())",
+   "to": "JavaInputStreamReader.new$OS(input, \"UTF-8\")"
+  }
+ ]
+}

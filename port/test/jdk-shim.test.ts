@@ -73,6 +73,8 @@ import type { CharIoOp, LongOp, PrintWriterOp } from "../oracle/jdk-cases.ts";
 import { JavaBufferedWriter, JavaFileReader, JavaFileWriter, javaUtf8Decode } from "../src/java/chario.ts";
 import { JavaPrintWriter } from "../src/java/PrintWriter.ts";
 import { JavaBufferedReader, JavaRuntime, setHostExec } from "../src/java/process.ts";
+import { JavaInputStreamReader } from "../src/java/InputStreamReader.ts";
+import { JavaPushbackInputStream } from "../src/java/PushbackInputStream.ts";
 import { arraycopyChars, charCode, getChars, newChars, stringFromChars, stringOfChars } from "../src/java/chars.ts";
 
 type Result = { ret: unknown } | { thr: string };
@@ -420,6 +422,67 @@ function charIoCase(ops: CharIoOp[]): Result[] {
   }
 }
 
+/** A file holding the bytes, on a MemoryFileSystem installed for f. */
+function withFile<T>(bytes: readonly number[], f: (file: JavaFile) => T): T {
+  setHostFileSystem(new MemoryFileSystem(["${T}"]));
+  try {
+    const file = new JavaFile("${T}\\in.bin");
+    const w = JavaFileOutputStream.new$File(file);
+    w.write$BII(Uint8Array.from(bytes), 0, bytes.length);
+    w.close();
+    return f(file);
+  } finally {
+    setHostFileSystem(null);
+  }
+}
+/** jdk-oracle case pushback (oracle/jdk-oracle.js). */
+function pushbackCase(c: { bytes: number[]; size: number; ops: (string | number)[][] }): unknown {
+  return withFile(c.bytes, (file) => {
+    const fis = JavaFileInputStream.new$File(file);
+    let made: JavaPushbackInputStream | null = null;
+    let last = { b: new Int8Array(0), n: 0 };
+    return c.ops.map((op) => {
+      try {
+        made ??= JavaPushbackInputStream.new$OI(fis, c.size);
+        switch (op[0]) {
+          case "read": {
+            const b = new Int8Array(op[1] as number);
+            last = { b, n: made.read$BII(b, op[2] as number, op[3] as number) };
+            return { ret: [last.n, [...b]] };
+          }
+          case "byte": return { ret: made.read() };
+          case "under": return { ret: fis.read() };
+          case "available": return { ret: made.available() };
+          case "unread": made.unread$BII(Uint8Array.from(op[1] as string, (ch) => ch.charCodeAt(0)), op[2] as number, op[3] as number); return { ret: "unread" };
+          case "unreadAfter": {
+            const left = last.n - (op[1] as number);
+            if (left > 0) made.unread$BII(last.b, op[1] as number, left);
+            return { ret: left };
+          }
+          case "close": made.close(); return { ret: "closed" };
+          default: throw new Error("bad pushback op " + op[0]);
+        }
+      } catch (e) {
+        const j = asJava(e);
+        if (j === null) throw e;
+        return { thr: j.toString() };
+      }
+    });
+  });
+}
+/** jdk-oracle case fileReader (oracle/jdk-oracle.js). */
+function fileReaderCase(c: { bytes: number[]; charset: string | null; reads: number[] }): unknown {
+  return withFile(c.bytes, (file) => {
+    const r = c.charset === null ? JavaInputStreamReader.newFileReader$File(file) : JavaInputStreamReader.new$OS(JavaFileInputStream.new$File(file), c.charset);
+    const out = c.reads.map((n) => {
+      const cb = new Uint16Array(n);
+      const got = r.read$CII(cb, 0, n);
+      return got < 0 ? got : [...cb.subarray(0, got)].map((u) => u.toString(16).padStart(4, "0")).join(" ");
+    });
+    r.close();
+    return out;
+  });
+}
 /** One op of jdk-oracle case fsOps (oracle/jdk-oracle.js fsOps), on the installed MemoryFileSystem. */
 function fsOp([op, path, arg]: [string, string, ...(string | number)[]]): Result {
   const ascii = (t: string): Uint8Array => Uint8Array.from(t, (ch) => ch.charCodeAt(0));
@@ -428,6 +491,8 @@ function fsOp([op, path, arg]: [string, string, ...(string | number)[]]): Result
     switch (op) {
       case "exists": return { ret: f.exists() };
       case "isDirectory": return { ret: f.isDirectory() };
+      case "isFile": return { ret: f.isFile() };
+      case "length": return { ret: String(f.length()) };
       case "mkdir": return { ret: f.mkdir() };
       case "mkdirs": return { ret: f.mkdirs() };
       case "list": return { ret: f.list() };
@@ -738,6 +803,8 @@ function run(c: JdkCase): unknown {
       const pf = f.getParentFile();
       return [f.getParent(), pf === null ? null : pf.getPath(), pf === null ? null : pf.getParent()];
     }
+    case "pushback": return pushbackCase(c);
+    case "fileReader": return fileReaderCase(c);
     case "logging": return loggingCase(c.ops);
     case "charIo": return charIoCase(c.ops);
     case "printWriter": return printWriterCase(c.ops);

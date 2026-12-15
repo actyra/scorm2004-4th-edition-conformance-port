@@ -5,7 +5,7 @@
  *
  * Both use the default charset, UTF-8: the oracle's JVM runs with file.encoding=UTF-8 (oracle/run-oracle.ts),
  * as for java.util.logging's FileHandler (logging.ts); an applet's JVM on Windows would use windows-1252,
- * which differs only outside ASCII.
+ * which differs only outside ASCII. With another default charset set (defaultCharset.ts) they refuse to open.
  *
  * Writing goes through two buffers, as in Java, so a writer that is never closed leaves in the file only what
  * the buffers had passed on (jdk-oracle case "charIo" reads the file's bytes between operations):
@@ -22,6 +22,7 @@
  * WHATWG decoder's rule (jdk-oracle case "utf8Decode").
  */
 import { JavaFile, JavaFileInputStream, JavaFileOutputStream } from "./io.ts";
+import { requireUtf8Default } from "./defaultCharset.ts";
 import { System } from "./system.ts";
 import { deref, throwJava } from "./runtime.ts";
 
@@ -47,6 +48,7 @@ export class JavaFileWriter {
 
   /** new FileWriter(File): the FileOutputStream's open (truncating), with its exceptions. */
   static new$File(file: JavaFile | null): JavaFileWriter {
+    requireUtf8Default("FileWriter");
     return new JavaFileWriter(JavaFileOutputStream.new$File(file));
   }
 
@@ -206,6 +208,7 @@ export class JavaFileReader {
 
   /** new FileReader(File): the FileInputStream's open, with its exceptions; the text decoded (header). */
   static new$File(file: JavaFile | null): JavaFileReader {
+    requireUtf8Default("FileReader (chario.ts)");
     const input = JavaFileInputStream.new$File(file);
     const bytes: number[] = [];
     const buf = new Uint8Array(8192);

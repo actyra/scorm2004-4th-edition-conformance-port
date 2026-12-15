@@ -19,15 +19,19 @@
  *   "~") that names a File, and FileURLConnection opens it as new BufferedInputStream(new
  *   FileInputStream(file.toString())), so a missing file is FileInputStream's FileNotFoundException.
  *
+ * - openStream() for an http: or https: URL with no host ("http:a", "http:///a") never reaches the network: the proxy
+ *   lookup before it (sun.net.spi.DefaultProxySelector.select) throws IllegalArgumentException "protocol = http host =
+ *   null".
+ *
  * Refused with a plain Error, which no Java catch takes: an authority with an IPv6 host ("[" ...), which needs
  * Java's IPAddressUtil; the jar: and mailto: protocols, whose handlers parse on their own; openStream for any
- * protocol but file: (the network); a file: URL with a host (a UNC share, then FTP), or with none whose path
+ * other protocol or host but file: (the network); a file: URL with a host (a UNC share, then FTP), or with none whose path
  * names a share ("file:////server/share", Java's FileInputStream then reads the network); one whose path is not
  * absolute (Java opens it in the process's working folder, which only the machine knows); and a folder, for
  * which Java gives a listing of its names.
  *
  * Evidence: jdk-oracle cases "url" and "parseDecode"; oracle/scenarios/jdk-url-stream.ts, recorded on Java 8 and
- * replayed by test/jdk-url-stream.test.ts.
+ * replayed by test/jdk-url-stream.test.ts; http: with no host in oracle/scenarios/adl-dom-parser.ts.
  */
 import { registerClass } from "./classes.ts";
 import { javaEqualsIgnoreCase, javaGetType, javaRegionMatches, javaToLowerCase } from "./casing.ts";
@@ -272,6 +276,9 @@ export class JavaURL {
 
   /** openStream(): openConnection().getInputStream(), for file: only (header). */
   openStream(): JavaBufferedInputStream {
+    if ((this.protocol === "http" || this.protocol === "https") && (this.authority === null || this.authority === "")) {
+      throwJava("IllegalArgumentException", `protocol = ${this.protocol} host = null`);
+    }
     if (this.protocol !== "file") throw new Error(`URL.openStream: the ${this.protocol}: protocol is not supported by the port`);
     const host = this.host;
     let path = javaParseUtilDecode(this.file as string);

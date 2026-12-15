@@ -802,6 +802,23 @@ schema validation, comes last.
        14f. ADLDOMParser and DOMTreeUtility, against the pruned trees ("dom" in both goldens). ADLDOMParser's
             validating parse is held for step 7.
 
+   **What step 3 gives.** `test/cp-adl-dom.test.ts` runs ADL's own class over the 215 inputs as ContentPackageTester
+   calls it, on a file: the errors, the results, the exception out of it, the pruned tree, the schema locations, the
+   namespaces and the messages for the user are the original's for every one. No input has a byte order mark of UTF-8,
+   LOM metadata or anything outside the SCORM profile, so `oracle/scenarios/adl-dom-parser.ts` records those, and the
+   rest that the corpus does not reach, with every log record.
+
+   **The default charset** is a host input of the port (src/java/defaultCharset.ts), UTF-8 unless a host sets it. The
+   corpus test sets Cp1252, as its recordings ran; read as UTF-8, inputs of the corpus end otherwise, WF-26 among them.
+   What the Content Package pages set is decided with them, in step 8.
+
+   **An endless loop in the original.** ADLDOMParser.pruneTree removes an attribute that is not of the SCORM profile and
+   looks at the same place again. When a DTD gives that attribute a default value, Xerces puts the default back at each
+   removal, so the loop never ends (`oracle/adl-dom-loop.js` on Java 8: still running after 5 seconds, where the same
+   manifest without the default ends at once). The port keeps it. Once the Content Package pages run this code (step 8),
+   a manifest made for it can hang the tab of the person who tests it: whether a later version ends the loop is open for
+   the user.
+
    **What never runs.** No code of the slice adds an event listener: DocumentImpl.setEventListeners, the one method
    that sets mutationEvents to true, is outside it, and the required code only stores false there or puts back what
    it read. And fDOMFilter stays null: only DOMBuilderImpl sets it, which is outside the slice.
@@ -823,7 +840,9 @@ Steps 2 and 6 to 7 are each likely several PRs.
   the DOM Level 3 Load and Save draft, which xercesImpl.jar carries. They are W3C's, not Apache's: their
   license is to be checked before either is translated. No step needs one: step 3's code names DOMBuilderFilter
   only behind AbstractDOMParser.fDOMFilter, which is always null (section 6, step 3), and DocumentLS only as an
-  interface CoreDocumentImpl implements, through which nothing calls it. So neither is translated.
+  interface CoreDocumentImpl implements, through which nothing calls it. So neither is translated: the port declares
+  DOMBuilderFilter's three methods as a TypeScript interface (src/java/dom.ts), for the arms that would call them, and
+  leaves DocumentLS out.
 
 - **Size.** Option A is the largest piece of the port. The slice holds 409 Xerces classes, 72 of them type
   only, with 120,706 instructions. Of these, 292 classes load in the original's run with the verifier off.

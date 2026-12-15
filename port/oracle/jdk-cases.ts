@@ -147,6 +147,10 @@ export type JdkCase =
   | { fn: "fileParent"; path: string }
   /** File and stream operations in order on a fresh temporary folder, written "${T}" (oracle/jdk-oracle.js case fsOps). */
   | { fn: "fsOps"; ops: (string | number)[][] }
+  /** A PushbackInputStream of `size` over a FileInputStream of a file holding `bytes` (oracle/jdk-oracle.js case pushback). */
+  | { fn: "pushback"; bytes: number[]; size: number; ops: (string | number)[][] }
+  /** What a Reader gives of a file holding `bytes`: FileReader(File) for charset null, else InputStreamReader over it (case fileReader). */
+  | { fn: "fileReader"; bytes: number[]; charset: string | null; reads: number[] }
   /** java.util.logging, Properties and System properties, as ops on a fresh temporary folder (oracle/jdk-oracle.js case logging). */
   | { fn: "logging"; ops: LogOp[] }
   /** String.toLowerCase() / toUpperCase() (default locale, pinned to en_US); the result as UTF-16 units. */
@@ -1229,6 +1233,29 @@ function* logFileGeneratorCases(): Generator<JdkCase> {
   yield { fn: "fileSeparatorChar" };
 }
 
+/** The streams and readers ADLDOMParser and FileHandler put over a manifest (src/java/PushbackInputStream.ts, InputStreamReader.ts). */
+function* manifestReaderCases(): Generator<JdkCase> {
+  const b = (s: string): number[] => [...Buffer.from(s, "latin1")];
+  // ADL's use: up to four bytes read, those past a mark pushed back, then everything read; files shorter than four bytes.
+  for (const bytes of [b("\u00ef\u00bb\u00bfabcdef"), b("\u00ef\u00bb\u00bf"), b("\u00ef\u00bb"), b("ab"), b("a"), []]) {
+    for (const mark of [0, 2, 3]) yield { fn: "pushback", bytes, size: 4, ops: [["available"], ["read", 4, 0, 4], ["available"], ["unreadAfter", mark], ["available"], ["read", 8, 0, 3], ["read", 8, 1, 7], ["read", 8, 0, 8], ["available"], ["close"], ["close"], ["read", 4, 0, 4]] };
+  }
+  yield { fn: "pushback", bytes: b("abcdef"), size: 2, ops: [["unread", "xyz", 0, 3], ["unread", "xyz", 1, 2], ["unread", "x", 0, 1], ["byte"], ["unread", "q", 0, 1], ["read", 4, 0, 0], ["read", 4, 1, 2], ["byte"], ["byte"], ["read", 4, 3, 2], ["read", 4, -1, 2], ["read", 4, 0, -1], ["read", 4, 0, 4], ["byte"], ["byte"], ["byte"], ["unread", "\u00ff\u0080", 0, 2], ["byte"], ["read", 2, 0, 2], ["read", 2, 0, 2], ["close"], ["available"], ["byte"], ["unread", "x", 0, 1]] };
+  // One byte of room, reads of one byte, and the stream under it after close.
+  yield { fn: "pushback", bytes: b("abcd"), size: 1, ops: [["read", 2, 0, 1], ["unread", "z", 0, 1], ["unread", "y", 0, 1], ["read", 2, 1, 1], ["under"], ["read", 2, 0, 1], ["close"], ["under"]] };
+  for (const size of [0, -1]) yield { fn: "pushback", bytes: b("ab"), size, ops: [["available"]] };
+  // The readers: the default charset (the oracle's is UTF-8), and the two UTF-16 orders, which look for no mark.
+  const be = (...units: number[]): number[] => units.flatMap((u) => [u >> 8, u & 0xff]);
+  const swap = (x: number[]): number[] => x.map((_, i) => x[i ^ 1] ?? x[i]);
+  const utf16 = [be(0x61, 0xe9, 0x20ac), be(0xfeff, 0x61), be(0x61, 0xfffe, 0x62), be(0xfffe, 0x61), be(0xd83d, 0xde00, 0x61), be(0xd83d, 0x61), be(0xde00, 0x61), be(0x61, 0xd83d), [...be(0x61), 0x00], [0x00], []];
+  for (const x of utf16) for (const [charset, bytes] of [["UTF-16BE", x], ["UTF-16LE", swap(x)]] as [string, number[]][]) for (const reads of [[8, 8, 8], [1, 1, 1, 1, 1]]) yield { fn: "fileReader", bytes, charset, reads };
+  for (const bytes of [b("abc"), [0xc3, 0xa9, 0x78], [0xc3], [0xef, 0xbb, 0xbf, 0x61], []]) yield { fn: "fileReader", bytes, charset: null, reads: [8, 8] };
+  // Past StreamDecoder's 8192-byte buffer: the second read starts a new buffer, with a character across the two.
+  const long = [...b("x".repeat(8191)), 0xc3, 0xa9, ...b("y".repeat(20))];
+  yield { fn: "fileReader", bytes: long, charset: null, reads: [8192, 8192, 8192, 8192] };
+  yield { fn: "fileReader", bytes: long, charset: "Cp1252", reads: [8192, 8192, 8192, 8192] };
+}
+
 /** The host file system behind LogFileGenerator (src/java/io.ts JavaFile, JavaFileInputStream; test/lib/memory-fs.ts). */
 function* fileCases(): Generator<JdkCase> {
   const S = "\\";
@@ -1243,6 +1270,9 @@ function* fileCases(): Generator<JdkCase> {
   yield { fn: "fsOps", ops: [["exists", T], ["isDirectory", T], ["mkdir", p("a")], ["mkdir", p("a")], ["exists", p("A")], ["isDirectory", p("a")], ["mkdir", p("b", "c")], ["mkdirs", p("b", "c", "d")], ["mkdirs", p("b", "c", "d")], ["list", p("b")], ["mkdirs", p("x", "..", "y", "z")], ["list", T], ["exists", p("x")], ["mkdirs", p("m", "n", "o", "..")], ["list", p("m")], ["list", p("m", "n")], ["exists", ""], ["isDirectory", ""], ["list", p("nothere")], ["listFiles", p("nothere")], ["exists", "a\u0000b"], ["isDirectory", "a\u0000b"], ["mkdir", p("n\u0000")], ["mkdirs", p("n\u0000")], ["list", p("n\u0000")]] };
   // A file: written from an offset, read in pieces, read with an empty array, read after close, not a folder.
   yield { fn: "fsOps", ops: [["write", p("f.txt"), "hello"], ["exists", p("f.txt")], ["isDirectory", p("f.txt")], ["mkdir", p("f.txt")], ["mkdirs", p("f.txt", "sub")], ["list", p("f.txt")], ["listFiles", p("f.txt")], ["read", p("f.txt"), 2], ["read", p("f.txt"), 1024], ["read", p("f.txt"), 0], ["readClosed", p("f.txt")], ["read", p("missing.txt"), 4], ["read", T, 4], ["read", p("nodir", "x.txt"), 4], ["write", p("nodir", "x.txt"), "x"], ["write", p("f.txt"), ""], ["read", p("f.txt"), 4], ["writeClosed", p("g.txt")]] };
+  // What ADL's readers ask of a manifest's file: is it a file, and how long is it.
+  yield { fn: "fsOps", ops: [["isFile", p("f.xml")], ["length", p("f.xml")], ["write", p("f.xml"), "hello"], ["isFile", p("f.xml")], ["length", p("f.xml")], ["isFile", p("F.XML")], ["length", p("F.XML")], ["write", p("e.xml"), ""], ["isFile", p("e.xml")], ["length", p("e.xml")], ["mkdir", p("d")], ["isFile", p("d")], ["isFile", p("a\u0000b")], ["length", p("a\u0000b")], ["isFile", p("d", "none.xml")], ["length", p("d", "none.xml")]] };
+  yield* manifestReaderCases();
   // Order of a listing, and names found in another case.
   yield { fn: "fsOps", ops: [["mkdir", p("b")], ["write", p("A.txt"), ""], ["write", p("c.TXT"), "x"], ["mkdir", p("_u")], ["write", p("10.txt"), "y"], ["write", p("9.txt"), "z"], ["mkdir", p("a b")], ["list", T], ["listFiles", T], ["read", p("A.txt"), 8], ["mkdirs", p("B", "n")], ["list", p("b")], ["read", p("C.txt"), 8]] };
   // The canonical spelling mkdirs builds on: an existing folder in another case.
