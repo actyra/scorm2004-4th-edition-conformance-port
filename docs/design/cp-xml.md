@@ -795,7 +795,8 @@ schema validation, comes last.
        14c. DocumentImpl, DOMImplementationImpl, LCount and the events (7 classes, 35 methods), translated with the
             core: only a DocumentImpl reaches the core's mutation event code.
        14d. The deferred DOM (16 classes, 120 methods).
-       14e. AbstractDOMParser and DOMParser (53 methods): then the unpruned
+       14e. AbstractDOMParser and DOMParser (53 methods), with the three PSVI node classes startDocument asks about:
+            then the unpruned
             tree and the errors of every input against `cp-content.golden.json`'s "raw", with the deferred DOM and
             without it.
        14f. ADLDOMParser and DOMTreeUtility, against the pruned trees ("dom" in both goldens). ADLDOMParser's

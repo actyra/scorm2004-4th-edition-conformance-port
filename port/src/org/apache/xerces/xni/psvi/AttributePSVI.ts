@@ -62,8 +62,11 @@
 // @port java:org.apache.xerces.xni.psvi.AttributePSVI
 //
 // A Java interface extending ItemPSVI, so a TypeScript interface with no run-time form. The slice lists no member of
-// its own (ledger/xerces-slice.json): the unit tag accounts for the unit. Its own methods come with its implementer,
-// AttributePSVImpl (step 7): the schema validator puts one among an attribute's augmentations.
+// its own (ledger/xerces-slice.json): the unit tag accounts for the unit. The schema validator puts
+// one among an attribute's augmentations (step 7).
+import type { XSAttributeDeclaration } from "../../impl/xs/psvi/XSAttributeDeclaration.ts";
 import type { ItemPSVI } from "./ItemPSVI.ts";
 
-export type AttributePSVI = ItemPSVI;
+export interface AttributePSVI extends ItemPSVI {
+  getAttributeDeclaration(): XSAttributeDeclaration | null;
+}

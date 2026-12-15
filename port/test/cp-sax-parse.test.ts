@@ -14,13 +14,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { JavaInputStreamReader } from "../src/java/InputStreamReader.ts";
-import { JavaByteInputStream } from "../src/java/io.ts";
 import { JavaSAXParserFactory } from "../src/java/jaxp.ts";
 import { JavaException } from "../src/java/runtime.ts";
-import { DefaultHandler, JavaInputSource } from "../src/java/sax.ts";
-import type { JavaDeclHandler, JavaLexicalHandler, JavaSAXParseException, JavaSaxAttributes, JavaSaxLocator } from "../src/java/sax.ts";
-import { JavaStringReader } from "../src/java/StringReader.ts";
+import { DefaultHandler } from "../src/java/sax.ts";
+import type { JavaDeclHandler, JavaLexicalHandler, JavaSAXParseException, JavaSaxAttributes, JavaSaxLocator, JavaInputSource } from "../src/java/sax.ts";
 import { setSystemErr, setSystemProperty } from "../src/java/system.ts";
 import "../src/org/apache/xerces/jaxp/SAXParserFactoryImpl.ts";
 import type { SAXParserImpl } from "../src/org/apache/xerces/jaxp/SAXParserImpl.ts";
@@ -29,6 +26,7 @@ import { CP_CONTENT_GOLDEN_PATH, type CpContentGolden } from "../scripts/cp-cont
 import { CP_PARSE_GOLDEN_PATH, type CpParseGolden } from "../scripts/cp-parse-golden.ts";
 import { createJvm } from "../web/host/jvm.ts";
 import { corpusManifests } from "./lib/cp-corpus.ts";
+import { inputSource } from "./lib/cp-source.ts";
 
 const content = JSON.parse(readFileSync(CP_CONTENT_GOLDEN_PATH, "utf8")) as CpContentGolden;
 const parse = JSON.parse(readFileSync(CP_PARSE_GOLDEN_PATH, "utf8")) as CpParseGolden;
@@ -96,42 +94,6 @@ class Recorder extends DefaultHandler implements JavaLexicalHandler, JavaDeclHan
   attributeDecl(e: Str, a: Str, t: Str, m: Str, v: Str): void { this.at("attributeDecl", e, a, t, m, v); }
   internalEntityDecl(n: Str, v: Str): void { this.at("internalEntityDecl", n, v); }
   externalEntityDecl(n: Str, p: Str, s: Str): void { this.at("externalEntityDecl", n, p, s); }
-}
-
-/** A FileInputStream over the file's bytes, with available() as Java's: the bytes left, which decide a Reader's chunks. */
-class FileBytes extends JavaByteInputStream {
-  private left: number;
-  constructor(bytes: Uint8Array) {
-    super(bytes);
-    this.left = bytes.length;
-  }
-  override read$BII(b: Uint8Array | Int8Array, off: number, len: number): number {
-    const n = super.read$BII(b, off, len);
-    if (n > 0) this.left -= n;
-    return n;
-  }
-  available(): number {
-    return this.left;
-  }
-}
-
-const BOMS: readonly [number[], string][] = [[[0xef, 0xbb, 0xbf], "UTF-8"], [[0xfe, 0xff], "UTF-16BE"], [[0xff, 0xfe], "UTF-16LE"]];
-/**
- * ADL's FileHandler.setupFileSource: null for a file of one byte or none; with a byte order mark, the decoded text
- * with its lines run together (readLine, append); else a FileReader, in the recording JVM's charset (Cp1252).
- */
-function inputSource(bytes: Buffer): JavaInputSource | null {
-  if (bytes.length <= 1) return null;
-  const source = JavaInputSource.new$();
-  const bom = BOMS.find(([mark]) => mark.every((b, i) => bytes[i] === b));
-  if (bom === undefined) {
-    source.setCharacterStream(JavaInputStreamReader.new$OS(new FileBytes(bytes), "Cp1252"));
-  } else {
-    const decoded = new TextDecoder(bom[1].toLowerCase()).decode(bytes.subarray(bom[0].length));
-    source.setCharacterStream(JavaStringReader.new$S(decoded.replace(/\r\n|\r|\n/g, "")));
-    source.setEncoding(bom[1]);
-  }
-  return source;
 }
 
 /** ValidatorSaxParser's configureParser and performParse, with the recorder as ADL's handler. */

@@ -22,6 +22,8 @@ export interface TranslatedClass {
   readonly $javaName: string;
   $clinit?: () => void;
   readonly $lazyInit?: boolean;
+  /** The interfaces this class itself implements that Class.isAssignableFrom is asked about (src/java/ClassLoader.ts). */
+  readonly $interfaces?: readonly string[];
 }
 
 const registry = new Map<string, TranslatedClass>();

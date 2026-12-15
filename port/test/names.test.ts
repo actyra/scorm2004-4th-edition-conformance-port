@@ -88,6 +88,8 @@ const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "parse", "setCols", "se
  * AttrImpl's setValue (step 3): org.w3c.dom.Attr declares the one list, (String), and neither AttrImpl's superclass
  * NodeImpl nor its four subclasses declare another (every class under NodeImpl in xercesImpl.jar, by
  * scripts/xerces-slice.ts); the conflict is the (int) of HTMLLIElementImpl, which is an element.
+ * AbstractDOMParser's startElement and endElement and DOMParser's parse(InputSource) (step 3): the families of
+ * AbstractSAXParser's above, which they share.
  */
 const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.dom.AttrImpl#setValue(Ljava/lang/String;)V": null,
@@ -104,6 +106,9 @@ const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.parsers.AbstractSAXParser#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
   "java:org.apache.xerces.parsers.XMLParser#parse(Lorg/apache/xerces/xni/parser/XMLInputSource;)V": "parse$XMLInputSource",
   "java:org.apache.xerces.parsers.AbstractSAXParser#parse(Lorg/xml/sax/InputSource;)V": null,
+  "java:org.apache.xerces.parsers.AbstractDOMParser#startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V": null,
+  "java:org.apache.xerces.parsers.AbstractDOMParser#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
+  "java:org.apache.xerces.parsers.DOMParser#parse(Lorg/xml/sax/InputSource;)V": null,
 };
 
 test("the JDK-overload conflicts are the 9 Xerces ones left, and none is translated yet", () => {

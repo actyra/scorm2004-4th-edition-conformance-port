@@ -13,7 +13,16 @@ import { deref, JavaException, throwJava } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
 import type { JavaAttributeList, JavaContentHandler, JavaDeclHandler, JavaDocumentHandler, JavaDTDHandler, JavaEntityResolver, JavaErrorHandler, JavaInputSource, JavaLexicalHandler, JavaSaxAttributes, JavaSaxLocator, JavaSAXParseException } from "../../src/java/sax.ts";
 import { stringFromChars } from "../../src/java/chars.ts";
-import type { ItemPSVI } from "../../src/org/apache/xerces/xni/psvi/ItemPSVI.ts";
+import type { AttributePSVI } from "../../src/org/apache/xerces/xni/psvi/AttributePSVI.ts";
+import type { ElementPSVI } from "../../src/org/apache/xerces/xni/psvi/ElementPSVI.ts";
+import type { XSSimpleType } from "../../src/org/apache/xerces/impl/dv/XSSimpleType.ts";
+import type { StringList } from "../../src/org/apache/xerces/impl/xs/psvi/StringList.ts";
+import type { XSAttributeDeclaration } from "../../src/org/apache/xerces/impl/xs/psvi/XSAttributeDeclaration.ts";
+import type { XSElementDeclaration } from "../../src/org/apache/xerces/impl/xs/psvi/XSElementDeclaration.ts";
+import type { XSModel } from "../../src/org/apache/xerces/impl/xs/psvi/XSModel.ts";
+import type { XSNotationDeclaration } from "../../src/org/apache/xerces/impl/xs/psvi/XSNotationDeclaration.ts";
+import type { XSSimpleTypeDefinition } from "../../src/org/apache/xerces/impl/xs/psvi/XSSimpleTypeDefinition.ts";
+import type { XSTypeDefinition } from "../../src/org/apache/xerces/impl/xs/psvi/XSTypeDefinition.ts";
 import type { JavaAvailableInputStream } from "../../src/java/InputStreamReader.ts";
 import { JavaClassLoader, type JavaClassLoaderObject, type JavaClassObject } from "../../src/java/ClassLoader.ts";
 import type { JavaInputStream } from "../../src/java/io.ts";
@@ -34,7 +43,7 @@ import { DateTimeField } from "../../src/org/joda/time/DateTimeField.ts";
 import type { DateTimeFieldType } from "../../src/org/joda/time/DateTimeFieldType.ts";
 import { DurationField } from "../../src/org/joda/time/DurationField.ts";
 import type { DurationFieldType } from "../../src/org/joda/time/DurationFieldType.ts";
-import type { W3CEvent, W3CEventListener, W3CNode } from "../../src/java/dom.ts";
+import type { W3CDOMBuilderFilter, W3CElement, W3CEvent, W3CEventListener, W3CNode } from "../../src/java/dom.ts";
 import { CoreDocumentImpl$UserDataRecord } from "../../src/org/apache/xerces/dom/CoreDocumentImpl.ts";
 import { DocumentImpl$LEntry } from "../../src/org/apache/xerces/dom/DocumentImpl.ts";
 import type { EventImpl } from "../../src/org/apache/xerces/dom/events/EventImpl.ts";
@@ -331,15 +340,69 @@ const SAX_HANDLERS: Readonly<Record<string, { make: typeof SaxHandlerDouble; met
 };
 
 /** psvi: a Xerces ElementPSVI or AttributePSVI, as the oracle's (call-oracle.js psviDouble). */
-class PSVIDouble implements ItemPSVI {
+const PSVI_GETTERS: Readonly<Record<string, readonly string[]>> = {
+  element: ["getValidationContext", "getValidity", "getErrorCodes", "getTypeDefinition", "getMemberTypeDefinition", "getIsSchemaSpecified", "getElementDeclaration", "getNotation", "getSchemaInformation"],
+  attribute: ["getValidationContext", "getValidity", "getErrorCodes", "getTypeDefinition", "getMemberTypeDefinition", "getIsSchemaSpecified", "getAttributeDeclaration"],
+};
+class PSVIDouble implements ElementPSVI, AttributePSVI {
   private readonly attempted: number;
   private readonly normalized: string | null;
-  constructor(attempted: number, normalized: string | null) {
+  /** What returns gives for a getter, or undefined. */
+  private readonly returned: (getter: string) => unknown;
+  constructor(attempted: number, normalized: string | null, returned: (getter: string) => unknown) {
     this.attempted = attempted;
     this.normalized = normalized;
+    this.returned = returned;
   }
+  private object<T>(getter: string): T | null {
+    return (this.returned(getter) ?? null) as T | null;
+  }
+  getValidationContext(): string | null { return this.object("getValidationContext"); }
+  getValidity(): number { return (this.returned("getValidity") ?? 0) as number; }
+  getErrorCodes(): StringList | null { return this.object("getErrorCodes"); }
+  getTypeDefinition(): XSTypeDefinition | null { return this.object("getTypeDefinition"); }
+  getMemberTypeDefinition(): XSSimpleTypeDefinition | null { return this.object("getMemberTypeDefinition"); }
+  getIsSchemaSpecified(): boolean { return (this.returned("getIsSchemaSpecified") ?? false) as boolean; }
+  getElementDeclaration(): XSElementDeclaration | null { return this.object("getElementDeclaration"); }
+  getNotation(): XSNotationDeclaration | null { return this.object("getNotation"); }
+  getSchemaInformation(): XSModel | null { return this.object("getSchemaInformation"); }
+  getAttributeDeclaration(): XSAttributeDeclaration | null { return this.object("getAttributeDeclaration"); }
   getValidationAttempted(): number { return this.attempted; }
   getSchemaNormalizedValue(): string | null { return this.normalized; }
+}
+
+/** xsItem: an object of a schema interface, as the oracle's (call-oracle.js xsItemDouble). */
+const XS_ITEMS: readonly string[] = ["XSAttributeDeclaration", "XSElementDeclaration", "XSNotationDeclaration", "XSModel", "StringList", "XSTypeDefinition", "XSSimpleTypeDefinition", "XSSimpleType"];
+class XSItemDouble implements XSAttributeDeclaration, XSSimpleType {
+  private readonly id: boolean;
+  private readonly of: () => XSSimpleTypeDefinition | null;
+  constructor(id: boolean, of: () => XSSimpleTypeDefinition | null) {
+    this.id = id;
+    this.of = of;
+  }
+  isIDType(): boolean { return this.id; }
+  getTypeDefinition(): XSSimpleTypeDefinition | null { return this.of(); }
+}
+
+/** domBuilderFilter: prints each node it is asked about and answers by its name, as the oracle's (call-oracle.js builderFilterDouble). */
+class BuilderFilterDouble implements W3CDOMBuilderFilter {
+  private readonly show: number;
+  private readonly starts: Readonly<Record<string, number>>;
+  private readonly accepts: Readonly<Record<string, number>>;
+  constructor(show: number, starts: Readonly<Record<string, number>>, accepts: Readonly<Record<string, number>>) {
+    this.show = show;
+    this.starts = starts;
+    this.accepts = accepts;
+  }
+  private answer(kind: string, map: Readonly<Record<string, number>>, node: W3CNode | null): number {
+    const n = deref(node);
+    System.err.println(`${kind} ${n.getNodeType()} ${n.getNodeName()} ${n.getNodeValue()}`);
+    const name = String(n.getNodeName());
+    return Object.hasOwn(map, name) ? map[name] : 1;
+  }
+  getWhatToShow(): number { return this.show; }
+  startElement(n: W3CElement | null): number { return this.answer("startElement", this.starts, n); }
+  acceptNode(n: W3CNode | null): number { return this.answer("acceptNode", this.accepts, n); }
 }
 
 /**
@@ -811,7 +874,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; kind?: unknown; item?: unknown; attempted?: unknown; normalized?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown; document?: unknown; type?: unknown; capture?: unknown; does?: unknown; clears?: unknown; data?: unknown; handles?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; kind?: unknown; item?: unknown; attempted?: unknown; normalized?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown; document?: unknown; type?: unknown; capture?: unknown; does?: unknown; clears?: unknown; data?: unknown; handles?: unknown; returns?: unknown; is?: unknown; id?: unknown; of?: unknown; show?: unknown; starts?: unknown; accepts?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -911,11 +974,35 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     if (item !== "element" && item !== "attribute") throw new Error("replay: psvi double: item must be element or attribute");
     if (!Number.isInteger(attempted)) throw new Error("replay: psvi double: attempted must be an int");
     if (normalized !== null && typeof normalized !== "string") throw new Error("replay: psvi double: normalized must be a string or null");
-    const p = new PSVIDouble(attempted as number, normalized);
+    const returns = step.returns === undefined ? {} : step.returns;
+    if (!isMap(returns) || !Object.keys(returns).every((k) => PSVI_GETTERS[item].includes(k))) throw new Error("replay: psvi double: returns must map the item's getters to values");
+    const p = new PSVIDouble(attempted as number, normalized, (k) => {
+      const v = Object.hasOwn(returns, k) ? returns[k] : undefined;
+      return isMap(v) ? refs[refOf(v)!] : v;
+    });
     madeDoubles.set(p, name);
     return p;
   }
   if (step.item !== undefined || step.attempted !== undefined || step.normalized !== undefined) throw new Error("replay: double step: item, attempted and normalized belong to the psvi double only");
+  if (step.returns !== undefined) throw new Error("replay: double step: returns belongs to the psvi double only");
+  if (name === "xsItem") {
+    const { is, id, of } = step;
+    if (typeof is !== "string" || !XS_ITEMS.includes(is)) throw new Error("replay: xsItem double: is must name a schema interface");
+    if ((id !== undefined) !== (is === "XSSimpleType") || (id !== undefined && typeof id !== "boolean")) throw new Error("replay: xsItem double: id is a boolean, for an XSSimpleType alone");
+    if ((of !== undefined) !== (is === "XSAttributeDeclaration") || (of !== undefined && of !== null && refOf(of) === undefined)) throw new Error("replay: xsItem double: of is a ref or null, for an XSAttributeDeclaration alone");
+    const x = new XSItemDouble(id === true, () => (of === null ? null : (refs[refOf(of)!] as XSSimpleTypeDefinition)));
+    madeDoubles.set(x, name);
+    return x;
+  }
+  if (step.is !== undefined || step.id !== undefined || step.of !== undefined) throw new Error("replay: double step: is, id and of belong to the xsItem double only");
+  if (name === "domBuilderFilter") {
+    const { show, starts = {}, accepts = {} } = step;
+    if (!Number.isInteger(show) || !isMap(starts) || !isMap(accepts)) throw new Error("replay: domBuilderFilter double: show must be an int, starts and accepts maps");
+    const f = new BuilderFilterDouble(show as number, starts as Record<string, number>, accepts as Record<string, number>);
+    madeDoubles.set(f, name);
+    return f;
+  }
+  if (step.show !== undefined || step.starts !== undefined || step.accepts !== undefined) throw new Error("replay: double step: show, starts and accepts belong to the domBuilderFilter double only");
   if (step.source !== undefined) throw new Error("replay: double step: source belongs to the saxEntityResolver double only");
   if (name === "classLoader") {
     const res = step.resources === undefined ? {} : step.resources;

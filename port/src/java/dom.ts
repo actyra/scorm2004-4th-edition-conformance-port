@@ -138,6 +138,16 @@ export interface W3CDocument extends W3CNode {
 }
 
 /**
+ * org.w3c.dom.ls.DOMBuilderFilter: what AbstractDOMParser calls on the filter of a DOM Level 3 builder. Nothing in the
+ * suite sets one, so the field that would hold it stays null.
+ */
+export interface W3CDOMBuilderFilter {
+  startElement(elt: W3CElement | null): number;
+  acceptNode(enode: W3CNode | null): number;
+  getWhatToShow(): number;
+}
+
+/**
  * org.w3c.dom.events. Every event is Xerces's EventImpl or MutationEventImpl, whose fields the reached code uses; a
  * target is a node.
  */

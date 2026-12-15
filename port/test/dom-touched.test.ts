@@ -72,5 +72,5 @@ test("the list of JDK members step 3 needs is what its inputs give", () => {
   const text = readFileSync(DOM_JDK_TODO_PATH, "utf8");
   assert.equal(text, serializeSaxJdkTodo(buildDomJdkTodo()));
   const todo = JSON.parse(text) as { classes: number; referenced: number; missing: Record<string, string[]> };
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [155, 248, 23]);
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [155, 248, 0]);
 });

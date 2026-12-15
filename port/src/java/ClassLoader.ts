@@ -23,10 +23,12 @@ import { classForName, initClass, type TranslatedClass } from "./classes.ts";
 import { JavaByteInputStream, type JavaInputStream } from "./io.ts";
 import { throwJava } from "./runtime.ts";
 
-/** java.lang.Class, as the port's class objects have it: newInstance and getClassLoader. */
+/** java.lang.Class, as the port's class objects have it: newInstance, getClassLoader and isAssignableFrom. */
 export interface JavaClassObject {
   newInstance(): unknown;
   getClassLoader(): JavaClassLoaderObject | null;
+  /** Whether the class given is this class, extends it, or (this being an interface) implements it. */
+  isAssignableFrom(cls: JavaClassObject): boolean;
 }
 
 /** java.lang.ClassLoader, the two methods ObjectFactory and SecuritySupport12 call on a loader they are given. */
@@ -105,9 +107,38 @@ const ACCESS_CONTROLLER: JavaClassObject = {
   getClassLoader(): null {
     return null;
   },
+  isAssignableFrom(): never {
+    throw new Error("Class.isAssignableFrom on java.security.AccessController is not supported by the port");
+  },
 };
 
 const classObjects = new WeakMap<TranslatedClass, JavaClassObject>();
+/** The translated class of a class object made below. */
+const translatedOf = new WeakMap<JavaClassObject, TranslatedClass>();
+
+/** Whether the class object is of a translated class for which the test holds, or one of its superclasses has it. */
+function someSuperclass(cls: JavaClassObject, is: (c: TranslatedClass) => boolean): boolean {
+  for (let c = translatedOf.get(cls) as unknown; typeof c === "function"; c = Object.getPrototypeOf(c) as unknown) {
+    if (is(c as unknown as TranslatedClass)) return true;
+  }
+  return false;
+}
+
+/**
+ * The class object of org.w3c.dom.Document, an interface, which AbstractDOMParser asks whether the document class it
+ * is given implements it. A translated class says so by its own static $interfaces (CoreDocumentImpl).
+ */
+const W3C_DOCUMENT: JavaClassObject = {
+  newInstance(): never {
+    throw new Error("Class.newInstance on org.w3c.dom.Document is not supported by the port");
+  },
+  getClassLoader(): JavaClassLoader {
+    return JavaClassLoader.APP;
+  },
+  isAssignableFrom(cls: JavaClassObject): boolean {
+    return cls === W3C_DOCUMENT || someSuperclass(cls, (c) => Object.prototype.hasOwnProperty.call(c, "$interfaces") && c.$interfaces!.includes("org.w3c.dom.Document"));
+  },
+};
 
 /** The class object of a translated class, one per class (Java's Class is unique per loader and name). */
 export function javaClassObjectOf(c: TranslatedClass): JavaClassObject {
@@ -117,7 +148,9 @@ export function javaClassObjectOf(c: TranslatedClass): JavaClassObject {
       newInstance(): unknown {
         // Class.newInstance initializes the class before it constructs.
         initClass(c);
-        const make = (c as unknown as { new$?: () => unknown }).new$;
+        // The class's own factory: a JavaScript class inherits its parent's statics, and Java's constructors are not
+        // inherited.
+        const make = Object.prototype.hasOwnProperty.call(c, "new$") ? (c as unknown as { new$?: () => unknown }).new$ : undefined;
         if (typeof make !== "function") {
           throw new Error(`Class.newInstance on ${c.$javaName} is not supported by the port: the class has no no-argument factory`);
         }
@@ -126,8 +159,12 @@ export function javaClassObjectOf(c: TranslatedClass): JavaClassObject {
       getClassLoader(): JavaClassLoader {
         return JavaClassLoader.APP;
       },
+      isAssignableFrom(cls: JavaClassObject): boolean {
+        return someSuperclass(cls, (s) => s === c);
+      },
     };
     classObjects.set(c, made);
+    translatedOf.set(made, c);
     o = made;
   }
   return o;
@@ -135,7 +172,7 @@ export function javaClassObjectOf(c: TranslatedClass): JavaClassObject {
 
 /**
  * The class a name gives (header): a translated class whose module is loaded, initialized when init is set
- * (Class.forName(String)) and not otherwise (ClassLoader.loadClass); java.security.AccessController; or
+ * (Class.forName(String)) and not otherwise (ClassLoader.loadClass); java.security.AccessController; org.w3c.dom.Document; or
  * ClassNotFoundException with the name as its message, for a name nothing defines. Anything else is refused.
  */
 export function javaClassByName(name: string, init: boolean): JavaClassObject {
@@ -145,6 +182,7 @@ export function javaClassByName(name: string, init: boolean): JavaClassObject {
     return javaClassObjectOf(c);
   }
   if (name === "java.security.AccessController") return ACCESS_CONTROLLER;
+  if (name === "org.w3c.dom.Document") return W3C_DOCUMENT;
   if (absent(name)) throwJava("ClassNotFoundException", name);
   throw new Error(`Class lookup of ${name} is not supported by the port: only a translated class whose module is loaded is found`);
 }

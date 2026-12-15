@@ -126,7 +126,15 @@
  *        DTDHandler, or an org.xml.sax.ext LexicalHandler or DeclHandler, printing "<kind>.<method>" and the
  *        arguments to System.err at the call, then throwing the method's throws ref, or returning
  *   { double: "psvi", item: "element" | "attribute", attempted: n, normalized: "<text>" | null, as: "v" }   a Xerces
- *        ElementPSVI or AttributePSVI whose getValidationAttempted gives n and getSchemaNormalizedValue the text
+ *        ElementPSVI or AttributePSVI whose getValidationAttempted gives n and getSchemaNormalizedValue the text.
+ *        With returns: { "<getter>": value | {ref} }, its other getters the DOM's nodes copy (PSVI_GETTERS below)
+ *        give those, each ref read at the call; one left out gives null, 0 or false
+ *   { double: "xsItem", is: "<interface>", id?: true | false, of?: {ref} | null, as: "x" }   an object of one of the
+ *        schema interfaces a PSVI item hands out (XS_ITEMS below): an XSAttributeDeclaration's getTypeDefinition gives
+ *        the of ref or null, an XSSimpleType's isIDType gives id
+ *   { double: "domBuilderFilter", show: n, starts?: { "<node name>": n }, accepts?: { "<node name>": n }, as: "f" }   an
+ *        org.w3c.dom.ls.DOMBuilderFilter whose getWhatToShow gives show; startElement and acceptNode print their
+ *        node's type, name and value to System.err, then answer by its name, 1 for a name left out
  *   { double: "classLoader", resources: { "<name>": {ref} | null }, loadThrows: { "<class name>": {ref} }, as: "l" }
  *        a java.lang.ClassLoader (classLoaderDouble below) printing each call to System.err: "getResourceAsStream
  *        <name>", answering the name's ref (an inputStream double, read at the call) or null, and null for a
@@ -163,6 +171,8 @@
  *        for "rte", and 0 once avails is used up, as java.io.InputStream's own does. With "closes": "ioe", close()
  *        throws IOException "close" after printing. Each call prints to System.err ("read", "read <off> <len>",
  *        "available", "close"), so a scenario that makes one needs "err": true.
+ *   { tree: "d" }   the whole tree under the Xerces DOM node the ref holds (or null), as JSON text: domTree below;
+ *        test/lib/dom-tree.ts says what it holds
  *   { calls: "js" }   the calls and member reads that jsobject double logged since the last calls step, as
  *        JSON text: ["call", method, [args]] (args copied when called), ["get", name] and ["eval", script].
  *   { dialogCalls: true }   the message dialogs and exits ADL's classes made since the last dialogCalls step
@@ -593,6 +603,7 @@ function stepDescriptor(s, refs) {
   if (s.handlers !== undefined) return "V";
   if (s.text !== undefined) return "Ljava/lang/String;";
   if (s.calls !== undefined) return "Ljava/lang/String;";
+  if (s.tree !== undefined) return "Ljava/lang/String;";
   if (s.dialogCalls !== undefined) return "Ljava/lang/String;";
   if (s.saveAnswer !== undefined) return "V";
   if (s.confirmAnswer !== undefined) return "V";
@@ -740,6 +751,41 @@ function nodeName(v) {
     for (var k in NODE_REFS) if (NODE_REFS[k] === v) return "<xerces " + k + ">";
   }
   return "<xerces>";
+}
+
+/** The tree step's fields by node type (test/lib/dom-tree.ts). */
+var TREE_FIELDS = {
+  5: ["baseURI"], 6: ["publicId", "systemId", "encoding", "actualEncoding", "version", "notationName", "baseURI"], 7: ["baseURI"],
+  9: ["encoding", "actualEncoding", "version", "standalone", "fDocumentURI", "errorChecking", "identifiers"],
+  10: ["publicID", "systemID", "internalSubset", "entities", "notations", "elements"], 12: ["publicId", "systemId", "baseURI"],
+};
+/** The tree step: a Xerces DOM tree as JSON text, read in the order of test/lib/dom-tree.ts. */
+function domTree(root) {
+  var plain = function (v) { return v === null || v === undefined ? null : typeof v === "boolean" || typeof v === "number" ? v : String(v); };
+  var nodesOf = function (map) {
+    if (map === null) return null;
+    var out = [];
+    for (var i = 0; i < map.getLength(); i++) out.push(dump(map.item(i)));
+    return out;
+  };
+  var dump = function (n) {
+    var type = Number(n.getNodeType());
+    var head = [type, plain(n.getNodeName()), plain(n.getNodeValue()), plain(n.getNamespaceURI()), plain(n.getLocalName())];
+    var attributes = nodesOf(n.getAttributes());
+    var kids = [];
+    for (var c = n.getFirstChild(); c !== null; c = c.getNextSibling()) kids.push(dump(c));
+    // After the children: a deferred document type sorts its own into its maps when they are first asked for.
+    var fields = (TREE_FIELDS[type] || []).map(function (name) {
+      var v = findField(n.getClass(), name).get(n);
+      if (name === "entities" || name === "notations" || name === "elements") return nodesOf(v);
+      if (name !== "identifiers" || v === null) return plain(v);
+      var ids = [];
+      for (var e = v.keys(); e.hasMoreElements(); ) { var k = e.nextElement(); ids.push([String(k), plain(v.get(k).getNodeName())]); }
+      return ids.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    });
+    return head.concat([Number(findField(n.getClass(), "flags").get(n)), fields, attributes, kids]);
+  };
+  return JSON.stringify(root === null ? null : dump(root));
 }
 
 function findField(c, name) {
@@ -1192,15 +1238,53 @@ function saxHandlerDouble(s, refs) {
 }
 
 /** The psvi double (header). */
-function psviDouble(s) {
+function psviDouble(s, refs) {
   if (s.item !== "element" && s.item !== "attribute") throw new Error("psvi double: item must be element or attribute");
   if (typeof s.attempted !== "number" || s.attempted !== (s.attempted | 0)) throw new Error("psvi double: attempted must be an int");
   if (s.normalized !== null && typeof s.normalized !== "string") throw new Error("psvi double: normalized must be a string or null");
   var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.psvi." + (s.item === "element" ? "ElementPSVI" : "AttributePSVI"))));
-  return new Adapter({
+  var returns = s.returns === undefined ? {} : s.returns;
+  Object.keys(returns).forEach(function (k) { if (PSVI_GETTERS[s.item].indexOf(k) < 0) throw new Error("psvi double: returns names no getter of the item: " + k); });
+  var methods = {
     getValidationAttempted: function () { return s.attempted; },
     getSchemaNormalizedValue: function () { return s.normalized; },
+  };
+  PSVI_GETTERS[s.item].forEach(function (k) {
+    methods[k] = function () {
+      if (!Object.prototype.hasOwnProperty.call(returns, k)) return k === "getValidity" ? 0 : k === "getIsSchemaSpecified" ? false : null;
+      var v = returns[k];
+      return v !== null && typeof v === "object" ? refs[v.ref] : v;
+    };
   });
+  return new Adapter(methods);
+}
+
+/** The getters a psvi double's returns may answer, by item. */
+var PSVI_GETTERS = {"element":["getValidationContext","getValidity","getErrorCodes","getTypeDefinition","getMemberTypeDefinition","getIsSchemaSpecified","getElementDeclaration","getNotation","getSchemaInformation"],"attribute":["getValidationContext","getValidity","getErrorCodes","getTypeDefinition","getMemberTypeDefinition","getIsSchemaSpecified","getAttributeDeclaration"]};
+/** The interfaces an xsItem double may be. */
+var XS_ITEMS = { XSAttributeDeclaration: "impl.xs.psvi.", XSElementDeclaration: "impl.xs.psvi.", XSNotationDeclaration: "impl.xs.psvi.", XSModel: "impl.xs.psvi.", StringList: "impl.xs.psvi.", XSTypeDefinition: "impl.xs.psvi.", XSSimpleTypeDefinition: "impl.xs.psvi.", XSSimpleType: "impl.dv." };
+function adapterOf(name) { return Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls(name))); }
+/** The xsItem double (header). */
+function xsItemDouble(s, refs) {
+  if (!Object.prototype.hasOwnProperty.call(XS_ITEMS, s.is)) throw new Error("xsItem double: is must be one of " + Object.keys(XS_ITEMS).join());
+  if ((s.id !== undefined) !== (s.is === "XSSimpleType") || (s.id !== undefined && typeof s.id !== "boolean")) throw new Error("xsItem double: id is a boolean, for an XSSimpleType alone");
+  if ((s.of !== undefined) !== (s.is === "XSAttributeDeclaration")) throw new Error("xsItem double: of is for an XSAttributeDeclaration alone");
+  var methods = {};
+  if (s.id !== undefined) methods.isIDType = function () { return s.id; };
+  if (s.of !== undefined) methods.getTypeDefinition = function () { return s.of === null ? null : refs[s.of.ref]; };
+  return new (adapterOf("org.apache.xerces." + XS_ITEMS[s.is] + s.is))(methods);
+}
+/** The domBuilderFilter double (header). */
+function builderFilterDouble(s) {
+  if (typeof s.show !== "number" || s.show !== (s.show | 0)) throw new Error("domBuilderFilter double: show must be an int");
+  var answer = function (kind, map) {
+    return function (n) {
+      System.err.println(kind + " " + n.getNodeType() + " " + n.getNodeName() + " " + n.getNodeValue());
+      var name = String(n.getNodeName());
+      return map !== undefined && Object.prototype.hasOwnProperty.call(map, name) ? map[name] : 1;
+    };
+  };
+  return new (adapterOf("org.w3c.dom.ls.DOMBuilderFilter"))({ getWhatToShow: function () { return s.show; }, startElement: answer("startElement", s.starts), acceptNode: answer("acceptNode", s.accepts) });
 }
 
 /** The classLoader double (header): prints each call, then answers a resource's ref or null, or throws a class's ref or asks the scenario's loader. */
@@ -1565,11 +1649,24 @@ function step(s, refs) {
   if (s.kind !== undefined) throw new Error("double step: kind belongs to the saxHandler double only");
   if (s.throws !== undefined) throw new Error("double step: throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only");
   if (s.double === "psvi") {
-    var psvi = psviDouble(s);
+    var psvi = psviDouble(s, refs);
     MADE_DOUBLES.push([psvi, s.double]);
     return psvi;
   }
   if (s.item !== undefined || s.attempted !== undefined || s.normalized !== undefined) throw new Error("double step: item, attempted and normalized belong to the psvi double only");
+  if (s.returns !== undefined) throw new Error("double step: returns belongs to the psvi double only");
+  if (s.double === "xsItem") {
+    var xsItem = xsItemDouble(s, refs);
+    MADE_DOUBLES.push([xsItem, s.double]);
+    return xsItem;
+  }
+  if (s.is !== undefined || s.id !== undefined || s.of !== undefined) throw new Error("double step: is, id and of belong to the xsItem double only");
+  if (s.double === "domBuilderFilter") {
+    var filter = builderFilterDouble(s);
+    MADE_DOUBLES.push([filter, s.double]);
+    return filter;
+  }
+  if (s.show !== undefined || s.starts !== undefined || s.accepts !== undefined) throw new Error("double step: show, starts and accepts belong to the domBuilderFilter double only");
   if (s.source !== undefined) throw new Error("double step: source belongs to the saxEntityResolver double only");
   if (s.double === "classLoader") {
     var classLoader = classLoaderDouble(s, refs);
@@ -1625,6 +1722,7 @@ function step(s, refs) {
     });
     return JSON.stringify(taken);
   }
+  if (s.tree !== undefined) return domTree(refs[s.tree]);
   if (s.calls !== undefined) {
     var pageRef = refs[s.calls];
     for (var pi = 0; pi < JS_PAGES.length; pi++) {
@@ -1685,7 +1783,7 @@ function step(s, refs) {
 
 /** Whether a step names a ref left unset by a step that threw (see the header). */
 function usesUnset(s, unset) {
-  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.iterate, s.calls, s.window === null ? undefined : s.window, s.page].concat(s.same || []);
+  var names = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.addTo, s.iterate, s.calls, s.tree, s.window === null ? undefined : s.window, s.page].concat(s.same || []);
   var hvals = (s.hashtable || []).map(function (kv) { return kv[1]; });
   (s.args || []).concat(s.vector || [], hvals, s.value !== undefined ? [s.value] : []).forEach(function (a) {
     if (a !== null && typeof a === "object" && a.ref !== undefined) names.push(a.ref);

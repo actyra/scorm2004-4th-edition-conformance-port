@@ -1,0 +1,22 @@
+{
+ "plants": [
+  {
+   "name": "StringBuffer.length: one less (hand)",
+   "file": "src/java/StringBuffer.ts",
+   "from": "  length(): number {\n    return this.text.length;",
+   "to": "  length(): number {\n    return this.text.length - 1;"
+  },
+  {
+   "name": "Stack.peek: the first element (hand)",
+   "file": "src/java/runtime.ts",
+   "from": "    if (n === 0) throwJava(\"EmptyStackException\");\n    return this.elementAt(n - 1);",
+   "to": "    if (n === 0) throwJava(\"EmptyStackException\");\n    return this.elementAt(0);"
+  },
+  {
+   "name": "Stack.peek: an empty stack gives null (hand)",
+   "file": "src/java/runtime.ts",
+   "from": "    if (n === 0) throwJava(\"EmptyStackException\");",
+   "to": "    if (n === 0) return null as T;"
+  }
+ ]
+}

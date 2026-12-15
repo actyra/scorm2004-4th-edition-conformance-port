@@ -60,6 +60,8 @@ export interface Step {
   clock?: string;
   element?: string;
   index?: number;
+  /** The whole DOM tree under the ref, as JSON text (oracle/call-oracle.js header; test/lib/dom-tree.ts). */
+  tree?: string;
   /** A test double by name (oracle/call-oracle.js header, DOUBLES; test/lib/doubles.ts). */
   double?: string;
   /** The jsobject double's answers: [method, args, value], args and value strings or null. */
@@ -84,6 +86,16 @@ export interface Step {
   item?: "element" | "attribute";
   attempted?: number;
   normalized?: string | null;
+  /** The psvi double's other getters' answers, a value or a ref (oracle/call-oracle.js header). */
+  returns?: Record<string, string | number | boolean | null | { ref: string }>;
+  /** The xsItem double's interface and its answers (oracle/call-oracle.js header). */
+  is?: string;
+  id?: boolean;
+  of?: { ref: string } | null;
+  /** The domBuilderFilter double's answers (oracle/call-oracle.js header). */
+  show?: number;
+  starts?: Record<string, number>;
+  accepts?: Record<string, number>;
   /** The saxEntityResolver double's answer: an InputSource ref, read at the call, or null (oracle/call-oracle.js header). */
   source?: { ref: string } | null;
   /** The classLoader double's resources by name, a ref or null (oracle/call-oracle.js header). */

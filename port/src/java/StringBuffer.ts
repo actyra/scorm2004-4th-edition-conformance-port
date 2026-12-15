@@ -47,6 +47,10 @@ export class JavaStringBuffer {
     this.text += String.fromCharCode(c);
     return this;
   }
+  /** length(): the text's UTF-16 units. Evidence: jdk-oracle case "stringBufferOps". */
+  length(): number {
+    return this.text.length;
+  }
   /**
    * setLength(int): cuts the text to n units, or pads it with U+0000 to n; a negative n is
    * StringIndexOutOfBoundsException "String index out of range: n", as Java 8's AbstractStringBuilder throws.

@@ -1,0 +1,40 @@
+{
+ "plants": [
+  {
+   "name": "isAssignableFrom: the class itself only",
+   "file": "src/java/ClassLoader.ts",
+   "from": "return someSuperclass(cls, (s) => s === c);",
+   "to": "return cls === made;"
+  },
+  {
+   "name": "isAssignableFrom: the other way round",
+   "file": "src/java/ClassLoader.ts",
+   "from": "return someSuperclass(cls, (s) => s === c);",
+   "to": "return someSuperclass(made, (s) => s === translatedOf.get(cls));"
+  },
+  {
+   "name": "org.w3c.dom.Document: only the class that says so, not those that extend it",
+   "file": "src/java/ClassLoader.ts",
+   "from": "someSuperclass(cls, (c) => Object.prototype.hasOwnProperty.call(c, \"$interfaces\") && c.$interfaces!.includes(\"org.w3c.dom.Document\"))",
+   "to": "translatedOf.get(cls)?.$javaName === \"org.apache.xerces.dom.CoreDocumentImpl\""
+  },
+  {
+   "name": "org.w3c.dom.Document: not from itself",
+   "file": "src/java/ClassLoader.ts",
+   "from": "return cls === W3C_DOCUMENT || someSuperclass",
+   "to": "return someSuperclass"
+  },
+  {
+   "name": "org.w3c.dom.Document: from every class",
+   "file": "src/java/ClassLoader.ts",
+   "from": "c.$interfaces!.includes(\"org.w3c.dom.Document\")",
+   "to": "true || c.$interfaces!.includes(\"org.w3c.dom.Document\")"
+  },
+  {
+   "name": "newInstance: a constructor inherited",
+   "file": "src/java/ClassLoader.ts",
+   "from": "const make = Object.prototype.hasOwnProperty.call(c, \"new$\") ? (c as unknown as { new$?: () => unknown }).new$ : undefined;",
+   "to": "const make = (c as unknown as { new$?: () => unknown }).new$;"
+  }
+ ]
+}
