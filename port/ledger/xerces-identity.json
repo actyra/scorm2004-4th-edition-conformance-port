@@ -38,6 +38,13 @@
    "kind": "object",
    "reason": "Documents and elements, not strings: the attribute's document against the owner's, its owner element against the map's; and null against the nodes Vector. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the maps and errors scenarios)."
   },
+  "org.apache.xerces.dom.DeferredDocumentImpl#lookupElementDefinition(Ljava/lang/String;)I": {
+   "sites": [
+    "ne@162"
+   ],
+   "kind": "interned",
+   "reason": "The name of a definition in the tables against the name looked for. The one caller, AbstractDOMParser.attributeDecl, gives the same parameter to lookupElementDefinition and to createDeferredElementDefinition: the element name XMLDTDScannerImpl.scanAttlistDecl took from fEntityScanner.scanName(), a symbol (what SymbolTable.addSymbol returns, which SymbolTable$Entry interns), passed on unchanged by XMLDTDProcessor. An entry freed by then is null. The scenarios pass interned names (replay xerces-deferred.test.ts, the definitions scenario)."
+  },
   "org.apache.xerces.dom.ElementImpl#setAttributeNode(Lorg/w3c/dom/Attr;)Lorg/w3c/dom/Attr;": {
    "sites": [
     "eq@58"

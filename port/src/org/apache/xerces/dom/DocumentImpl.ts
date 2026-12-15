@@ -88,7 +88,8 @@ export class DocumentImpl extends CoreDocumentImpl {
   // @port java:org.apache.xerces.dom.DocumentImpl#eventListeners:Ljava/util/Hashtable;
   protected eventListeners: JavaHashtable<unknown, unknown> | null = null;
   // @port java:org.apache.xerces.dom.DocumentImpl#mutationEvents:Z
-  protected mutationEvents: boolean = false;
+  // Protected in Java, whose package access lets the deferred classes use it; TypeScript has none.
+  mutationEvents: boolean = false;
   // @port java:org.apache.xerces.dom.DocumentImpl#savedEnclosingAttr:Lorg/apache/xerces/dom/DocumentImpl$EnclosingAttr;
   savedEnclosingAttr: DocumentImpl$EnclosingAttr | null = null;
 

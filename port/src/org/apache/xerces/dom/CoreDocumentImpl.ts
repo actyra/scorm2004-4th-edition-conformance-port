@@ -143,7 +143,8 @@ export class CoreDocumentImpl extends ParentNode implements W3CDocument {
   // @port java:org.apache.xerces.dom.CoreDocumentImpl#changes:I
   protected changes$$CoreDocumentImpl: number = 0;
   // @port java:org.apache.xerces.dom.CoreDocumentImpl#allowGrammarAccess:Z
-  protected allowGrammarAccess: boolean = false;
+  // Protected in Java, whose package access lets the deferred classes use it; TypeScript has none.
+  allowGrammarAccess: boolean = false;
   // @port java:org.apache.xerces.dom.CoreDocumentImpl#errorChecking:Z
   errorChecking: boolean = false;
 

@@ -1,0 +1,46 @@
+{
+ "plants": [
+  {
+   "name": "arraycopy takes a null array as nothing to do",
+   "file": "src/java/runtime.ts",
+   "from": "  if (src === null || dst === null) throwJava(\"NullPointerException\");\n  if (srcPos < 0",
+   "to": "  if (src === null || dst === null) return;\n  if (srcPos < 0"
+  },
+  {
+   "name": "arraycopy copies past the source's end",
+   "file": "src/java/runtime.ts",
+   "from": "srcPos + length > src.length || dstPos + length > dst.length) throwJava",
+   "to": "dstPos + length > dst.length) throwJava"
+  },
+  {
+   "name": "arraycopy grows the target",
+   "file": "src/java/runtime.ts",
+   "from": "srcPos + length > src.length || dstPos + length > dst.length) throwJava",
+   "to": "srcPos + length > src.length) throwJava"
+  },
+  {
+   "name": "arraycopy within one array reads what it wrote",
+   "file": "src/java/runtime.ts",
+   "from": "  const run = src.slice(srcPos, srcPos + length);\n  for (let i = 0; i < length; i++) dst[dstPos + i] = run[i];",
+   "to": "  for (let i = 0; i < length; i++) dst[dstPos + i] = src[srcPos + i];"
+  },
+  {
+   "name": "setSize fills up with nothing",
+   "file": "src/java/runtime.ts",
+   "from": "    while (this.items.length < newSize) this.items.push(null as T);\n",
+   "to": ""
+  },
+  {
+   "name": "setSize cuts before it refuses a negative size",
+   "file": "src/java/runtime.ts",
+   "from": "    if (newSize < 0) {\n      throwJava(\"ArrayIndexOutOfBoundsException\", String(newSize));",
+   "to": "    if (newSize < 0) {\n      this.items = [];\n      throwJava(\"ArrayIndexOutOfBoundsException\", String(newSize));"
+  },
+  {
+   "name": "setSize's refusal has no message",
+   "file": "src/java/runtime.ts",
+   "from": "      throwJava(\"ArrayIndexOutOfBoundsException\", String(newSize));",
+   "to": "      throwJava(\"ArrayIndexOutOfBoundsException\");"
+  }
+ ]
+}

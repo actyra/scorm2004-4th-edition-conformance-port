@@ -848,6 +848,14 @@ export class JavaVector<T> {
   removeAllElements(): void {
     this.items = [];
   }
+  /** setSize(int): cut, or filled up with nulls; a negative size fails at elementData[-1] before anything is cut. */
+  setSize(newSize: number): void {
+    if (newSize < 0) {
+      throwJava("ArrayIndexOutOfBoundsException", String(newSize));
+    }
+    while (this.items.length < newSize) this.items.push(null as T);
+    this.items.length = newSize;
+  }
   clear(): void {
     this.items = [];
   }
@@ -908,6 +916,18 @@ export function javaValueOf(s: string | null): string {
 export function javaConcat(s: string, t: string | null): string {
   if (t === null) throwJava("NullPointerException");
   return s + t;
+}
+
+/**
+ * System.arraycopy between arrays the port keeps as plain ones (int[], Object[]); char[]s have arraycopyChars (chars.ts),
+ * with the same checks: NullPointerException for a null array, ArrayIndexOutOfBoundsException without a message for a
+ * range outside either array or a negative length. A copy within one array is made as through a temporary array.
+ */
+export function arraycopy<T>(src: readonly T[] | null, srcPos: number, dst: T[] | null, dstPos: number, length: number): void {
+  if (src === null || dst === null) throwJava("NullPointerException");
+  if (srcPos < 0 || dstPos < 0 || length < 0 || srcPos + length > src.length || dstPos + length > dst.length) throwJava("ArrayIndexOutOfBoundsException");
+  const run = src.slice(srcPos, srcPos + length);
+  for (let i = 0; i < length; i++) dst[dstPos + i] = run[i];
 }
 
 /** String.compareTo(String): the difference of the first UTF-16 units that differ, otherwise of the lengths. */

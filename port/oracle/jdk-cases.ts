@@ -971,6 +971,7 @@ function* charIoCases(): Generator<JdkCase> {
   // sees; and clone, a Vector of its own with the same elements (cloneThenAdd changes the first one after copying).
   yield { fn: "vector", ops: [["newCap2", 5, 10], ["size"], ["add", "a"], ["get", 0], ["newCap2", 0, 0], ["add", "b"], ["size"], ["newCap2", 1, -3], ["add", "c"], ["add", "d"], ["size"], ["newCap2", -1, 10], ["size"]] };
   yield { fn: "vector", ops: [["ensureCapacity", 50], ["size"], ["add", "a"], ["ensureCapacity", 0], ["ensureCapacity", -1], ["size"], ["get", 0], ["get", 1]] };
+  yield { fn: "vector", ops: [["setSize", 2], ["size"], ["get", 1], ["set", 0, "a"], ["setSize", 1], ["size"], ["get", 0], ["setSize", 0], ["size"], ["setSize", -1], ["add", "b"], ["add", "c"], ["setSize", -2], ["size"], ["get", 0], ["setSize", -1], ["size"]] };
   yield { fn: "vector", ops: [["cloneThenAdd", "x"], ["size"], ["add", "a"], ["addElement", null], ["cloneThenAdd", "x"], ["size"], ["get", 0], ["get", 1], ["contains", "x"], ["newStack"], ["push", "s"], ["cloneThenAdd", "x"], ["size"], ["pop"], ["pop"]] };
   const T = "${T}";
   const p = (...names: string[]): string => T + "\\" + names.join("\\");

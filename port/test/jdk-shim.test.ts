@@ -11,7 +11,7 @@ import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
 import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
-import { JavaStack, JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaStringCompare, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaStack, JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, arraycopy, javaStringCompare, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/java/Random.ts";
@@ -160,6 +160,7 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
         case "copyNull": v = JavaVector.new$Collection<string | null>(null); r = v.size(); break;
         case "newCap": v = JavaVector.new$I(a as number) as JavaVector<string | null>; r = v.size(); break;
         case "newCap2": v = JavaVector.new$II(a as number, b as number) as JavaVector<string | null>; r = v.size(); break;
+        case "setSize": v.setSize(a as number); r = null; break;
         case "ensureCapacity": v.ensureCapacity(a as number); r = null; break;
         case "cloneThenAdd": { const first = v; v = v.clone(); first.add(a as string); r = v.size(); break; }
         case "size": r = v.size(); break;
@@ -811,7 +812,23 @@ function run(c: JdkCase): unknown {
         case "arraycopy": {
           const src = fromText(c.src);
           const to = c.dst === "same" ? src : fromText(c.dst);
-          arraycopyChars(src, c.sp, to, c.dp, c.n);
+          // The plain arrays' shim on the same case: int[] and Object[] copy as char[] does.
+          const plain = (a: Uint16Array | null): number[] | null => (a === null ? null : [...a]);
+          const [srcP, dstP] = [plain(src), plain(to)];
+          const toP = to === src ? srcP : dstP;
+          let failed: string | null = null;
+          try {
+            arraycopy(srcP, c.sp, toP, c.dp, c.n);
+          } catch (e) {
+            failed = asJava(e)?.toString() ?? String(e);
+          }
+          try {
+            arraycopyChars(src, c.sp, to, c.dp, c.n);
+          } catch (e) {
+            assert.equal(failed, asJava(e)?.toString());
+            throw e;
+          }
+          assert.deepEqual([failed, toP], [null, plain(to)]);
           return [...to!];
         }
         case "newString": return units(c.off === undefined ? stringOfChars(fromText(c.a)) : stringFromChars(fromText(c.a), c.off, c.n!));
