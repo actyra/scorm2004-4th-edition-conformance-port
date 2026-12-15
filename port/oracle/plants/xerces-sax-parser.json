@@ -1,0 +1,800 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser$AttributesProxy#getURI: equality (AbstractSAXParser.ts line 162)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    return string !== null ? string : \"\";",
+   "to": "    return string === null ? string : \"\";"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#<init>: constant (AbstractSAXParser.ts line 263)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fCharBuffer$$AbstractSAXParser = new Uint16Array(20);",
+   "to": "    this.fCharBuffer$$AbstractSAXParser = new Uint16Array(21);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#startDocument: equality (AbstractSAXParser.ts line 271)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  startDocument(xMLLocator: XMLLocator | null, _string: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser !== null) {",
+   "to": "  startDocument(xMLLocator: XMLLocator | null, _string: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#doctypeDecl: equality (AbstractSAXParser.ts line 292)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fInDTD$$AbstractXMLDocumentParser = true;\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "    this.fInDTD$$AbstractXMLDocumentParser = true;\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#startPrefixMapping: equality (AbstractSAXParser.ts line 313)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  startPrefixMapping(string: string | null, string2: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fContentHandler !== null) {",
+   "to": "  startPrefixMapping(string: string | null, string2: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fContentHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#startElement: equality (AbstractSAXParser.ts line 324)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  startElement(qName: QName | null, xMLAttributes: XMLAttributes | null, augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser !== null) {",
+   "to": "  startElement(qName: QName | null, xMLAttributes: XMLAttributes | null, augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#startElement: relational (AbstractSAXParser.ts line 332)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        for (let n2 = n - 1; n2 >= 0; n2--) {",
+   "to": "        for (let n2 = n - 1; n2 > 0; n2--) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#characters: equality (AbstractSAXParser.ts line 364)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    if (deref(xMLString).length === 0) {",
+   "to": "    if (deref(xMLString).length !== 0) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#characters: logical (AbstractSAXParser.ts line 373)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (this.fNormalizeData$$AbstractSAXParser && augmentations !== null) {",
+   "to": "        if (this.fNormalizeData$$AbstractSAXParser || augmentations !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#ignorableWhitespace: equality (AbstractSAXParser.ts line 401)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  ignorableWhitespace(xMLString: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser !== null) {",
+   "to": "  ignorableWhitespace(xMLString: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#endElement: equality (AbstractSAXParser.ts line 415)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  endElement(qName: QName | null, augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser !== null) {",
+   "to": "  endElement(qName: QName | null, augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#endPrefixMapping: equality (AbstractSAXParser.ts line 432)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  endPrefixMapping(string: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fContentHandler !== null) {",
+   "to": "  endPrefixMapping(string: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fContentHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#startCDATA: equality (AbstractSAXParser.ts line 443)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  startCDATA(_augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "  startCDATA(_augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#endCDATA: equality (AbstractSAXParser.ts line 454)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  endCDATA(_augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "  endCDATA(_augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#comment: equality (AbstractSAXParser.ts line 465)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  comment(xMLString: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "  comment(xMLString: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#comment: constant (AbstractSAXParser.ts line 466)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        this.fLexicalHandler.comment(deref(xMLString).ch, 0, xMLString!.length);",
+   "to": "        this.fLexicalHandler.comment(deref(xMLString).ch, 1, xMLString!.length);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#processingInstruction: equality (AbstractSAXParser.ts line 476)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  processingInstruction(string: string | null, xMLString: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser !== null) {",
+   "to": "  processingInstruction(string: string | null, xMLString: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#endDocument: equality (AbstractSAXParser.ts line 490)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  endDocument(_augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser !== null) {",
+   "to": "  endDocument(_augmentations: Augmentations | null): void {\n    try {\n      if (this.fDocumentHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#startParameterEntity: equality (AbstractSAXParser.ts line 514)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  startParameterEntity(string: string | null, _xMLResourceIdentifier: XMLResourceIdentifier | null, _string2: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "  startParameterEntity(string: string | null, _xMLResourceIdentifier: XMLResourceIdentifier | null, _string2: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#endParameterEntity: equality (AbstractSAXParser.ts line 525)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  endParameterEntity(string: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "  endParameterEntity(string: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#elementDecl: equality (AbstractSAXParser.ts line 536)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  elementDecl(string: string | null, string2: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDeclHandler !== null) {",
+   "to": "  elementDecl(string: string | null, string2: string | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDeclHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#attributeDecl: equality (AbstractSAXParser.ts line 556)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  ): void {\n    try {\n      if (this.fDeclHandler !== null) {",
+   "to": "  ): void {\n    try {\n      if (this.fDeclHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#attributeDecl: logical (AbstractSAXParser.ts line 557)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (deref(string3) === \"NOTATION\" || string3 === \"ENUMERATION\") {",
+   "to": "        if (deref(string3) === \"NOTATION\" && string3 === \"ENUMERATION\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#internalEntityDecl: equality (AbstractSAXParser.ts line 585)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, _xMLString2: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDeclHandler !== null) {",
+   "to": "  internalEntityDecl(string: string | null, xMLString: XMLString | null, _xMLString2: XMLString | null, _augmentations: Augmentations | null): void {\n    try {\n      if (this.fDeclHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#externalEntityDecl: equality (AbstractSAXParser.ts line 598)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    const string3 = xMLResourceIdentifier!.getLiteralSystemId();\n    try {\n      if (this.fDeclHandler !== null) {",
+   "to": "    const string3 = xMLResourceIdentifier!.getLiteralSystemId();\n    try {\n      if (this.fDeclHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#unparsedEntityDecl: equality (AbstractSAXParser.ts line 611)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    const string4 = xMLResourceIdentifier!.getExpandedSystemId();\n    try {\n      if (this.fDTDHandler$$AbstractSAXParser !== null) {",
+   "to": "    const string4 = xMLResourceIdentifier!.getExpandedSystemId();\n    try {\n      if (this.fDTDHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#notationDecl: equality (AbstractSAXParser.ts line 624)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    const string3 = xMLResourceIdentifier!.getExpandedSystemId();\n    try {\n      if (this.fDTDHandler$$AbstractSAXParser !== null) {",
+   "to": "    const string3 = xMLResourceIdentifier!.getExpandedSystemId();\n    try {\n      if (this.fDTDHandler$$AbstractSAXParser === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#endDTD: equality (AbstractSAXParser.ts line 636)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fInDTD$$AbstractXMLDocumentParser = false;\n    try {\n      if (this.fLexicalHandler !== null) {",
+   "to": "    this.fInDTD$$AbstractXMLDocumentParser = false;\n    try {\n      if (this.fLexicalHandler === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#parse: equality (AbstractSAXParser.ts line 656)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (exception === null) {",
+   "to": "        if (exception !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#setDTDHandler: equality (AbstractSAXParser.ts line 707)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    if (dTDHandler === null) {",
+   "to": "    if (dTDHandler !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#setFeature: equality (AbstractSAXParser.ts line 723)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (string2 === \"namespaces\") {",
+   "to": "        if (string2 !== \"namespaces\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#setFeature: constant (AbstractSAXParser.ts line 744)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      this.fConfiguration!.setFeature(string, bl);\n    } catch ($e) {\n      const xMLConfigurationException = caught($e, \"XMLConfigurationException\") as XMLConfigurationException;\n      const string3 = xMLConfigurationException.getMessage();\n      if (xMLConfigurationException.getType() === 0) {",
+   "to": "      this.fConfiguration!.setFeature(string, bl);\n    } catch ($e) {\n      const xMLConfigurationException = caught($e, \"XMLConfigurationException\") as XMLConfigurationException;\n      const string3 = xMLConfigurationException.getMessage();\n      if (xMLConfigurationException.getType() === 1) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#getFeature: equality (AbstractSAXParser.ts line 756)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        const string2 = javaSubstring(string!, \"http://xml.org/sax/features/\".length);\n        if (string2 === \"namespace-prefixes\") {",
+   "to": "        const string2 = javaSubstring(string!, \"http://xml.org/sax/features/\".length);\n        if (string2 !== \"namespace-prefixes\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#getFeature: boolean return (AbstractSAXParser.ts line 761)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          return true;",
+   "to": "          return false;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#setProperty: equality (AbstractSAXParser.ts line 780)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (string2 === \"lexical-handler\") {",
+   "to": "        if (string2 !== \"lexical-handler\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractSAXParser#setProperty: constant (AbstractSAXParser.ts line 806)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      this.fConfiguration!.setProperty(string, object);\n    } catch ($e) {\n      const xMLConfigurationException = caught($e, \"XMLConfigurationException\") as XMLConfigurationException;\n      const string3 = xMLConfigurationException.getMessage();\n      if (xMLConfigurationException.getType() === 0) {",
+   "to": "      this.fConfiguration!.setProperty(string, object);\n    } catch ($e) {\n      const xMLConfigurationException = caught($e, \"XMLConfigurationException\") as XMLConfigurationException;\n      const string3 = xMLConfigurationException.getMessage();\n      if (xMLConfigurationException.getType() === 1) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.SAXParser#<init>: equality (SAXParser.ts line 109)",
+   "file": "src/org/apache/xerces/parsers/SAXParser.ts",
+   "from": "    if (symbolTable !== null) {",
+   "to": "    if (symbolTable === null) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#<init>: constant (XMLAttributesImpl.ts line 106)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    this.fAttributes$$XMLAttributesImpl = new Array<XMLAttributesImpl$Attribute>(4);",
+   "to": "    this.fAttributes$$XMLAttributesImpl = new Array<XMLAttributesImpl$Attribute>(5);"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#<init>: relational (XMLAttributesImpl.ts line 108)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    for (let n = 0; n < this.fAttributes$$XMLAttributesImpl.length; n++) {",
+   "to": "    for (let n = 0; n <= this.fAttributes$$XMLAttributesImpl.length; n++) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#addAttribute: equality (XMLAttributesImpl.ts line 127)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    let n = q.uri !== null && q.uri !== \"\" ? this.getIndex$SS(q.uri, q.localpart) : this.getIndex$S(q.rawname);",
+   "to": "    let n = q.uri === null && q.uri !== \"\" ? this.getIndex$SS(q.uri, q.localpart) : this.getIndex$S(q.rawname);"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#addAttribute: constant (XMLAttributesImpl.ts line 128)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    if (n === -1) {",
+   "to": "    if (n === -2) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#removeAllAttributes: constant (XMLAttributesImpl.ts line 155)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    this.fLength = 0;",
+   "to": "    this.fLength = 1;"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#removeAttributeAt: relational (XMLAttributesImpl.ts line 160)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    if (n < this.fLength - 1) {",
+   "to": "    if (n <= this.fLength - 1) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#removeAttributeAt: constant (XMLAttributesImpl.ts line 163)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      for (let i = 0; i < this.fLength - n - 1; i++) this.fAttributes$$XMLAttributesImpl![n + i] = this.fAttributes$$XMLAttributesImpl![n + 1 + i]; // System.arraycopy (header)",
+   "to": "      for (let i = 1; i < this.fLength - n - 1; i++) this.fAttributes$$XMLAttributesImpl![n + i] = this.fAttributes$$XMLAttributesImpl![n + 1 + i]; // System.arraycopy (header)"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#setNonNormalizedValue: equality (XMLAttributesImpl.ts line 195)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    if (string === null) {",
+   "to": "    if (string !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getType: relational (XMLAttributesImpl.ts line 224)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getType$I(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getType$I(n: number): string | null {\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getType: equality (XMLAttributesImpl.ts line 228)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    if (string.indexOf(\"(\") === 0 && string.lastIndexOf(\")\") === string.length - 1) {",
+   "to": "    if (string.indexOf(\"(\") !== 0 && string.lastIndexOf(\")\") === string.length - 1) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getValue: equality (XMLAttributesImpl.ts line 237)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    return n !== -1 ? at(this.fAttributes$$XMLAttributesImpl, n).value : null;",
+   "to": "    return n === -1 ? at(this.fAttributes$$XMLAttributesImpl, n).value : null;"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getValue: equality (XMLAttributesImpl.ts line 243)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    return n !== -1 ? this.getValue$I(n) : null;",
+   "to": "    return n === -1 ? this.getValue$I(n) : null;"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getValue: relational (XMLAttributesImpl.ts line 248)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getValue$I(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getValue$I(n: number): string | null {\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getIndex: relational (XMLAttributesImpl.ts line 256)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getIndex$S(string: string | null): number {\n    for (let n = 0; n < this.fLength; n++) {",
+   "to": "  getIndex$S(string: string | null): number {\n    for (let n = 0; n <= this.fLength; n++) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getIndex: equality (XMLAttributesImpl.ts line 259)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      if (rawname !== null && rawname === string) {",
+   "to": "      if (rawname === null && rawname === string) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getIndex: relational (XMLAttributesImpl.ts line 268)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getIndex$SS(string: string | null, string2: string | null): number {\n    for (let n = 0; n < this.fLength; n++) {",
+   "to": "  getIndex$SS(string: string | null, string2: string | null): number {\n    for (let n = 0; n <= this.fLength; n++) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getIndex: equality (XMLAttributesImpl.ts line 270)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      if (name.localpart !== null && name.localpart === string2 && (string === name.uri || (string !== null && name.uri !== null && name.uri === string))) {",
+   "to": "      if (name.localpart === null && name.localpart === string2 && (string === name.uri || (string !== null && name.uri !== null && name.uri === string))) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getLocalName: relational (XMLAttributesImpl.ts line 282)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    }\n    if (n < 0 || n >= this.fLength) {",
+   "to": "    }\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getQName: relational (XMLAttributesImpl.ts line 290)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getQName(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getQName(n: number): string | null {\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getQName: equality (XMLAttributesImpl.ts line 294)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).rawname;\n    return string !== null ? string : \"\";",
+   "to": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).rawname;\n    return string === null ? string : \"\";"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getPrefix: relational (XMLAttributesImpl.ts line 299)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getPrefix(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getPrefix(n: number): string | null {\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getPrefix: equality (XMLAttributesImpl.ts line 303)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).prefix;\n    return string !== null ? string : \"\";",
+   "to": "    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).name).prefix;\n    return string === null ? string : \"\";"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getURI: relational (XMLAttributesImpl.ts line 308)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getURI(n: number): string | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getURI(n: number): string | null {\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "org.apache.xerces.util.XMLAttributesImpl#getAugmentations: relational (XMLAttributesImpl.ts line 317)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "  getAugmentations$I(n: number): Augmentations | null {\n    if (n < 0 || n >= this.fLength) {",
+   "to": "  getAugmentations$I(n: number): Augmentations | null {\n    if (n <= 0 || n >= this.fLength) {"
+  },
+  {
+   "name": "AbstractSAXParser#comment: the text's own offset, the fix of the original's bug (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "comment(deref(xMLString).ch, 0, xMLString!.length)",
+   "to": "comment(deref(xMLString).ch, xMLString!.offset, xMLString!.length)"
+  },
+  {
+   "name": "AbstractSAXParser#setDTDHandler: takes null (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      throwJava(\"NullPointerException\");\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#startElement: the attributes from the first (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "for (let n2 = n - 1; n2 >= 0; n2--) {",
+   "to": "for (let n2 = 0; n2 < n; n2++) {"
+  },
+  {
+   "name": "AbstractSAXParser#startElement: the document handler's attributes not set (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        this.fAttributesProxy!.setAttributes(xMLAttributes);\n        this.fDocumentHandler$$AbstractSAXParser.startElement",
+   "to": "        this.fDocumentHandler$$AbstractSAXParser.startElement"
+  },
+  {
+   "name": "AbstractSAXParser#startElement: the content handler's attributes not set (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        this.fAttributesProxy!.setAttributes(xMLAttributes);\n        this.fContentHandler.startElement",
+   "to": "        this.fContentHandler.startElement"
+  },
+  {
+   "name": "AbstractSAXParser#startElement: the augmentations not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        this.fAugmentations$$AbstractSAXParser = augmentations;\n        const fQName",
+   "to": "        const fQName"
+  },
+  {
+   "name": "AbstractSAXParser#endElement: the augmentations not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        this.fAugmentations$$AbstractSAXParser = augmentations;\n        const string = deref(qName).uri !== null ? qName!.uri : \"\";\n        const string2 = this.fNamespaces$$AbstractSAXParser ? qName!.localpart : \"\";\n        this.fContentHandler.endElement",
+   "to": "        const string = deref(qName).uri !== null ? qName!.uri : \"\";\n        const string2 = this.fNamespaces$$AbstractSAXParser ? qName!.localpart : \"\";\n        this.fContentHandler.endElement"
+  },
+  {
+   "name": "AbstractSAXParser#startElement: an xmlns attribute keeps its prefix (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "              fQName.prefix = \"\";\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#startElement: an xmlns attribute keeps its uri (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "              fQName.uri = \"\";\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#startElement: an xmlns attribute keeps its localpart (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "              fQName.localpart = \"\";\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#startElement: an xmlns attribute's name not put back (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "              xMLAttributes!.setName(n2, fQName);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#startElement: the normalized value not set (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "xMLAttributes!.setValue(n2, attributePSVI.getSchemaNormalizedValue());",
+   "to": "attributePSVI.getSchemaNormalizedValue();"
+  },
+  {
+   "name": "AbstractSAXParser#characters: the buffer of the text's own length (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "new Uint16Array(n * 2)",
+   "to": "new Uint16Array(n)"
+  },
+  {
+   "name": "AbstractSAXParser#characters: the buffer not used (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          getChars(string, 0, n, this.fCharBuffer$$AbstractSAXParser, 0);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#doctypeDecl: fInDTD not set (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fInDTD$$AbstractXMLDocumentParser = true;\n    try {",
+   "to": "    try {"
+  },
+  {
+   "name": "AbstractSAXParser#endDTD: fInDTD not cleared (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fInDTD$$AbstractXMLDocumentParser = false;\n    try {",
+   "to": "    try {"
+  },
+  {
+   "name": "AbstractSAXParser#startGeneralEntity: not reported (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.startParameterEntity(string, xMLResourceIdentifier, string2, augmentations);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#endGeneralEntity: not reported (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.endParameterEntity(string, augmentations);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#startExternalSubset: another name (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "this.startParameterEntity(\"[dtd]\",",
+   "to": "this.startParameterEntity(\"dtd\","
+  },
+  {
+   "name": "AbstractSAXParser#endExternalSubset: another name (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "this.endParameterEntity(\"[dtd]\",",
+   "to": "this.endParameterEntity(\"dtd\","
+  },
+  {
+   "name": "AbstractSAXParser#attributeDecl: the non-normalized default value (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "xMLString === null ? null : xMLString.toString()",
+   "to": "_xMLString2 === null ? null : _xMLString2.toString()"
+  },
+  {
+   "name": "AbstractSAXParser#internalEntityDecl: the non-normalized value (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "internalEntityDecl(string, deref(xMLString).toString())",
+   "to": "internalEntityDecl(string, deref(_xMLString2).toString())"
+  },
+  {
+   "name": "AbstractSAXParser#externalEntityDecl: the expanded system id (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "const string3 = xMLResourceIdentifier!.getLiteralSystemId();",
+   "to": "const string3 = xMLResourceIdentifier!.getExpandedSystemId();"
+  },
+  {
+   "name": "AbstractSAXParser#unparsedEntityDecl: the literal system id (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "const string4 = xMLResourceIdentifier!.getExpandedSystemId();",
+   "to": "const string4 = xMLResourceIdentifier!.getLiteralSystemId();"
+  },
+  {
+   "name": "AbstractSAXParser#notationDecl: the literal system id (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "const string3 = xMLResourceIdentifier!.getExpandedSystemId();",
+   "to": "const string3 = xMLResourceIdentifier!.getLiteralSystemId();"
+  },
+  {
+   "name": "AbstractSAXParser#externalEntityDecl: a null identifier read only with a handler (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "const string2 = deref(xMLResourceIdentifier).getPublicId();\n    const string3 = xMLResourceIdentifier!.getLiteralSystemId();\n    try {\n      if (this.fDeclHandler !== null) {",
+   "to": "try {\n      if (this.fDeclHandler !== null) {\n        const string2 = deref(xMLResourceIdentifier).getPublicId();\n        const string3 = xMLResourceIdentifier!.getLiteralSystemId();"
+  },
+  {
+   "name": "AbstractSAXParser#parse: setByteStream left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      xMLInputSource.setByteStream(inputSource!.getByteStream());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: setCharacterStream left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      xMLInputSource.setCharacterStream(inputSource!.getCharacterStream());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: setEncoding left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      xMLInputSource.setEncoding(inputSource!.getEncoding());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: the public id left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "XMLInputSource.new$SSS(deref(inputSource).getPublicId(), inputSource!.getSystemId(), null)",
+   "to": "XMLInputSource.new$SSS(null, deref(inputSource).getSystemId(), null)"
+  },
+  {
+   "name": "AbstractSAXParser#parse: the locator without setPublicId (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          locatorImpl.setPublicId(xMLParseException.getPublicId());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: the locator without setSystemId (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          locatorImpl.setSystemId(xMLParseException.getExpandedSystemId());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: the locator without setLineNumber (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          locatorImpl.setLineNumber(xMLParseException.getLineNumber());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: the locator without setColumnNumber (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          locatorImpl.setColumnNumber(xMLParseException.getColumnNumber());\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: an XMLParseException's SAXException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (exception.isA(\"SAXException\")) {\n          throw exception;\n        }\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: an XMLParseException's IOException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (exception.isA(\"IOException\")) {\n          throw exception;\n        }\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#parse: an XNIException's SAXException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      if (exception.isA(\"SAXException\")) {\n        throw exception;\n      }\n      if",
+   "to": "      if"
+  },
+  {
+   "name": "AbstractSAXParser#parse: an XNIException's IOException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      if (exception.isA(\"IOException\")) {\n        throw exception;\n      }\n      throw",
+   "to": "      throw"
+  },
+  {
+   "name": "AbstractSAXParser#setEntityResolver: the resolver not given (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "this.fConfiguration!.setProperty(\"http://apache.org/xml/properties/internal/entity-resolver\", EntityResolverWrapper.new$O(entityResolver));",
+   "to": "EntityResolverWrapper.new$O(entityResolver);"
+  },
+  {
+   "name": "AbstractSAXParser#setErrorHandler: the handler not given (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "this.fConfiguration!.setProperty(\"http://apache.org/xml/properties/internal/error-handler\", ErrorHandlerWrapper.new$O(errorHandler));",
+   "to": "ErrorHandlerWrapper.new$O(errorHandler);"
+  },
+  {
+   "name": "AbstractSAXParser#setFeature: namespaces not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          this.fNamespaces$$AbstractSAXParser = bl;\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#setFeature: namespace-prefixes not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "          this.fNamespacePrefixes = bl;\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#setFeature: string-interning goes to the configuration (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        if (string2 === \"string-interning\") {\n          if (!bl) {",
+   "to": "        if (string2 === \"string-interning\" && !bl) {\n          if (!bl) {"
+  },
+  {
+   "name": "AbstractSAXParser#setProperty: a null handler refused (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "this.setLexicalHandler(javaCheckCast(object, isLexicalHandler, \"org.xml.sax.ext.LexicalHandler\"));",
+   "to": "this.setLexicalHandler(javaCheckCast(object === null ? \"\" : object, isLexicalHandler, \"org.xml.sax.ext.LexicalHandler\"));"
+  },
+  {
+   "name": "AbstractSAXParser#setProperty: a declaration handler goes to the configuration too (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "\"\\tDeclHandler\");\n          }\n          return;\n",
+   "to": "\"\\tDeclHandler\");\n          }\n"
+  },
+  {
+   "name": "AbstractSAXParser#reset: namespaces not read (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fNamespaces$$AbstractSAXParser = this.fConfiguration!.getFeature(\"http://xml.org/sax/features/namespaces\");\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#reset: namespace-prefixes not read (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fNamespacePrefixes = this.fConfiguration!.getFeature(\"http://xml.org/sax/features/namespace-prefixes\");\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#reset: normalized-value not read (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      this.fNormalizeData$$AbstractSAXParser = this.fConfiguration!.getFeature(\"http://apache.org/xml/features/validation/schema/normalized-value\");\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#reset: the augmentations kept (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fAugmentations$$AbstractSAXParser = null;\n    try {",
+   "to": "    try {"
+  },
+  {
+   "name": "AbstractSAXParser#<clinit>: string-interning not recognized (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      \"http://xml.org/sax/features/string-interning\",\n    ];",
+   "to": "    ];"
+  },
+  {
+   "name": "AbstractSAXParser#<clinit>: dom-node not recognized (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "      \"http://xml.org/sax/properties/dom-node\",\n    ];",
+   "to": "    ];"
+  },
+  {
+   "name": "AbstractSAXParser#<init>: the features not recognized (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    xMLParserConfiguration!.addRecognizedFeatures(AbstractSAXParser.RECOGNIZED_FEATURES);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractSAXParser#<init>: fNormalizeData off (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "    this.fNamespacePrefixes = false;\n    this.fNormalizeData$$AbstractSAXParser = true;",
+   "to": "    this.fNamespacePrefixes = false;\n    this.fNormalizeData$$AbstractSAXParser = false;"
+  },
+  {
+   "name": "AbstractSAXParser$LocatorProxy#getSystemId: the literal one (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "deref(this.fLocator).getExpandedSystemId()",
+   "to": "deref(this.fLocator).getLiteralSystemId()"
+  },
+  {
+   "name": "AbstractXMLDocumentParser#emptyElement: no end (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractXMLDocumentParser.ts",
+   "from": "    this.endElement(qName, augmentations);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractXMLDocumentParser#startDTD: fInDTD not set (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractXMLDocumentParser.ts",
+   "from": "    this.fInDTD$$AbstractXMLDocumentParser = true;\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractXMLDocumentParser#<init>: setDocumentHandler left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractXMLDocumentParser.ts",
+   "from": "    xMLParserConfiguration!.setDocumentHandler(this);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractXMLDocumentParser#<init>: setDTDHandler left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractXMLDocumentParser.ts",
+   "from": "    xMLParserConfiguration!.setDTDHandler(this);\n",
+   "to": ""
+  },
+  {
+   "name": "AbstractXMLDocumentParser#<init>: setDTDContentModelHandler left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractXMLDocumentParser.ts",
+   "from": "    xMLParserConfiguration!.setDTDContentModelHandler(this);\n",
+   "to": ""
+  },
+  {
+   "name": "XMLParser#parse: no reset (hand)",
+   "file": "src/org/apache/xerces/parsers/XMLParser.ts",
+   "from": "    this.reset$();\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParser#<init>: notify-builtin-refs left off (hand)",
+   "file": "src/org/apache/xerces/parsers/SAXParser.ts",
+   "from": "setFeature(\"http://apache.org/xml/features/scanner/notify-builtin-refs\", true)",
+   "to": "setFeature(\"http://apache.org/xml/features/scanner/notify-builtin-refs\", false)"
+  },
+  {
+   "name": "SAXParser#<init>: the cast not checked (hand)",
+   "file": "src/org/apache/xerces/parsers/SAXParser.ts",
+   "from": "javaCheckCast(object, isXMLParserConfiguration, \"org.apache.xerces.xni.parser.XMLParserConfiguration\")",
+   "to": "object as never"
+  },
+  {
+   "name": "XMLAttributesImpl#getType: the list itself (hand)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "      return \"NMTOKEN\";\n",
+   "to": ""
+  },
+  {
+   "name": "XMLAttributesImpl#getValue(String, String): by the local name alone (hand)",
+   "file": "src/org/apache/xerces/util/XMLAttributesImpl.ts",
+   "from": "const n = this.getIndex$SS(string, string2);\n    return",
+   "to": "const n = this.getIndex$S(string2);\n    return"
+  },
+  {
+   "name": "java.sax#LocatorImpl: line -1 at first (hand)",
+   "file": "src/java/sax.ts",
+   "from": "  private lineNumber = 0;\n  private columnNumber = 0;",
+   "to": "  private lineNumber = -1;\n  private columnNumber = 0;"
+  },
+  {
+   "name": "java.sax#LocatorImpl: column -1 at first (hand)",
+   "file": "src/java/sax.ts",
+   "from": "  private lineNumber = 0;\n  private columnNumber = 0;",
+   "to": "  private lineNumber = 0;\n  private columnNumber = -1;"
+  },
+  {
+   "name": "java.sax#SAXParseException(String, Locator): a null Locator's line 0 (hand)",
+   "file": "src/java/sax.ts",
+   "from": "if (locator === null) return new JavaSAXParseException(message, null, null, -1, -1, null);",
+   "to": "if (locator === null) return new JavaSAXParseException(message, null, null, 0, -1, null);"
+  },
+  {
+   "name": "java.sax#SAXParseException(String, Locator): no public id (hand)",
+   "file": "src/java/sax.ts",
+   "from": "new JavaSAXParseException(message, locator.getPublicId(),",
+   "to": "new JavaSAXParseException(message, null,"
+  },
+  {
+   "name": "java.sax#SAXNotRecognizedException: made as the other class (hand)",
+   "file": "src/java/sax.ts",
+   "from": "new JavaSAXNotRecognizedException(\"SAXNotRecognizedException\",",
+   "to": "new JavaSAXNotRecognizedException(\"SAXNotSupportedException\","
+  },
+  {
+   "name": "java.sax#SAXNotSupportedException: made as the other class (hand)",
+   "file": "src/java/sax.ts",
+   "from": "new JavaSAXNotSupportedException(\"SAXNotSupportedException\",",
+   "to": "new JavaSAXNotSupportedException(\"SAXNotRecognizedException\","
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "XMLParser#<init>: the properties not recognized (hand)",
+   "reason": "Equivalent: entity-resolver and error-handler are in the list BasicParserConfiguration's constructor recognizes, and every configuration in the jar extends that class (grep over decompiled/cfr/xercesImpl: Basic, DTD, NonValidating, Standard, XML11 and XMLGrammarCaching). addRecognizedProperties adds only a name that is not there, so the list is the same without the call. Measured: the replay passes with the plant in place (2026-12-15). Another implementation of XMLParserConfiguration could tell; the suite has none."
+  },
+  {
+   "name": "SAXParser#<init>: the features not recognized (hand)",
+   "reason": "Equivalent: notify-builtin-refs is in the list each configuration's own constructor recognizes (DTDConfiguration, which Standard, XML11 and XMLGrammarCaching extend, and NonValidatingConfiguration), and addRecognizedFeatures adds only a name that is not there. SAXParser makes its configuration inside its constructor, so nothing can change the list first. Measured: the replay passes with the plant in place (2026-12-15)."
+  }
+ ]
+}

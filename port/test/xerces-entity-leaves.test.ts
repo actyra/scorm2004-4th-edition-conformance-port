@@ -85,7 +85,7 @@ test("the replay refuses a double step's keys on the wrong double, and malformed
     ["saxEntityResolver", { source: null, throws: { ref: "h" } }, /give exactly one of source/],
     ["saxEntityResolver", { source: { ref: "missing" } }, /give exactly one of source/],
     ["saxEntityResolver", { throws: null }, /give exactly one of source/],
-    ["xmlErrorHandler", { throws: {} }, /throws belongs to the saxErrorHandler and saxEntityResolver doubles only/],
+    ["xmlErrorHandler", { throws: {} }, /throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only/],
     ["xmlErrorHandler", { source: null }, /source belongs to the saxEntityResolver double only/],
     // #128: the classLoader double.
     ["classLoader", { resources: { a: "h" } }, /resources must map names to a ref or null/],
@@ -93,7 +93,7 @@ test("the replay refuses a double step's keys on the wrong double, and malformed
     ["classLoader", { resources: [] }, /resources must map names to a ref or null/],
     ["classLoader", { loadThrows: { a: null } }, /loadThrows must map class names to a ref/],
     ["classLoader", { loadThrows: { a: { ref: "missing" } } }, /loadThrows must map class names to a ref/],
-    ["classLoader", { throws: { ref: "h" } }, /throws belongs to the saxErrorHandler and saxEntityResolver doubles only/],
+    ["classLoader", { throws: { ref: "h" } }, /throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only/],
     ["xmlErrorHandler", { resources: {} }, /resources and loadThrows belong to the classLoader double only/],
     ["inputStream", { bytes: "", loadThrows: {} }, /resources and loadThrows belong to the classLoader double only/],
   ];

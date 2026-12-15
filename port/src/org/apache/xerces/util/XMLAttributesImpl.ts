@@ -60,10 +60,12 @@
 // is the same but for addAttribute, where CFR reuses one local for the new Attribute[] and then an Attribute, a
 // decompiler's type confusion the bytecode does not have).
 //
-// Split (translation-conventions.md section 2): the members step 2 needs, as scripts/sax-frontier.ts computes
-// them (test/xerces-split.test.ts). Not here: getType(int), getValue(String) and getValue(String, String), which
-// the slice lists and a later step needs; the class's other methods are outside the slice. Attribute, a static
-// nested class, is whole.
+// @port java:org.apache.xerces.util.XMLAttributesImpl
+//
+// Whole: every member the slice reaches (ledger/xerces-slice.json); the class's other methods are outside it.
+// Attribute, a static nested class, is whole too.
+//
+// getType(int) gives NMTOKEN for an enumeration, whose type the scanner keeps as its list in parentheses.
 //
 // fAttributes and fAugmentations are Java arrays: JavaScript arrays read and written through at() and aset(),
 // so an index outside one throws ArrayIndexOutOfBoundsException with the index, as the JVM's did. The two
@@ -215,6 +217,30 @@ export class XMLAttributesImpl implements XMLAttributes {
   // @port java:org.apache.xerces.util.XMLAttributesImpl#getLength()I
   getLength(): number {
     return this.fLength;
+  }
+
+  // @port java:org.apache.xerces.util.XMLAttributesImpl#getType(I)Ljava/lang/String;
+  getType$I(n: number): string | null {
+    if (n < 0 || n >= this.fLength) {
+      return null;
+    }
+    const string = deref(at(this.fAttributes$$XMLAttributesImpl, n).type);
+    if (string.indexOf("(") === 0 && string.lastIndexOf(")") === string.length - 1) {
+      return "NMTOKEN";
+    }
+    return string;
+  }
+
+  // @port java:org.apache.xerces.util.XMLAttributesImpl#getValue(Ljava/lang/String;)Ljava/lang/String;
+  getValue$S(string: string | null): string | null {
+    const n = this.getIndex$S(string);
+    return n !== -1 ? at(this.fAttributes$$XMLAttributesImpl, n).value : null;
+  }
+
+  // @port java:org.apache.xerces.util.XMLAttributesImpl#getValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  getValue$SS(string: string | null, string2: string | null): string | null {
+    const n = this.getIndex$SS(string, string2);
+    return n !== -1 ? this.getValue$I(n) : null;
   }
 
   // @port java:org.apache.xerces.util.XMLAttributesImpl#getValue(I)Ljava/lang/String;

@@ -1,0 +1,28 @@
+{
+ "plants": [
+  {
+   "name": "FileInputStream: a missing file as an Error that is no Java exception (hand)",
+   "file": "src/java/io.ts",
+   "from": "if (\"reason\" in r) throwJava(\"FileNotFoundException\", path + \" (\" + r.reason + \")\");",
+   "to": "if (\"reason\" in r) throw new Error(path + \" (\" + r.reason + \")\");"
+  },
+  {
+   "name": "FileInputStream: no host file system as a file that is not there (hand)",
+   "file": "src/java/io.ts",
+   "from": "if (hostFileSystem === null) throw new Error(`${what} is not supported by the port without a host file system (setHostFileSystem)`);",
+   "to": "if (hostFileSystem === null) throwJava(\"FileNotFoundException\", what);"
+  },
+  {
+   "name": "SAXParser#<init>: another fallback class (hand)",
+   "file": "src/org/apache/xerces/parsers/SAXParser.ts",
+   "from": "\"org.apache.xerces.parsers.StandardParserConfiguration\"",
+   "to": "\"org.apache.xerces.parsers.DTDConfiguration\""
+  },
+  {
+   "name": "ObjectFactory#createObject: the properties file its template meant (hand)",
+   "file": "src/org/apache/xerces/util/ObjectFactory.ts",
+   "from": "\"lib\" + JavaFile.separator + \"propertiesFilename\"",
+   "to": "\"lib\" + JavaFile.separator + \"jaxp.properties\""
+  }
+ ]
+}

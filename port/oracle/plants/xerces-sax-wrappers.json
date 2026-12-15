@@ -243,8 +243,8 @@
     {
       "name": "java.sax#SAXParseException.getLineNumber: the column (hand)",
       "file": "src/java/sax.ts",
-      "from": "  getLineNumber(): number {\n    return this.lineNumber;",
-      "to": "  getLineNumber(): number {\n    return this.columnNumber;"
+      "from": "  getLineNumber(): number {\n    return this.lineNumber;\n  }\n  getColumnNumber",
+      "to": "  getLineNumber(): number {\n    return this.columnNumber;\n  }\n  getColumnNumber"
     },
     {
       "name": "java.sax#SAXParseException.getSystemId: the public id (hand)",
@@ -274,7 +274,7 @@
   "equivalent": [
     {
       "name": "java.sax#SAXException(Exception): the exception's message as its own (hand)",
-      "reason": "Equivalent: with no message of its own, SAXException.getMessage gives the wrapped exception's getMessage at the call; the mutant takes that message at construction as its own, so the two differ only for a wrapped exception whose getMessage changes after it is made. A JavaException's own message is readonly, so only a subclass that overrides getMessage could differ. No translated code makes a SAXException(Exception) yet (grep of src); entry 13's SAX parser will, and this plant is to be run again against its scenarios. Measured: the replay passes with the plant in place, over a wrapped exception with a message, one without and none (2026-12-13)."
+      "reason": "Equivalent: with no message of its own, SAXException.getMessage gives the wrapped exception's getMessage at the call; the mutant takes that message at construction as its own, so the two differ only for a wrapped exception whose getMessage changes after it is made. A JavaException's own message is readonly, so only a subclass that overrides getMessage could differ. AbstractSAXParser.parse is the one translated caller (#130). Measured: the replay passes with the plant in place, over a wrapped exception with a message, one without and none (2026-12-13); and that of xerces-sax-parser.test.ts, where the parser wraps an XNIException and a NullPointerException (2026-12-15)."
     }
   ],
   "hangs": []

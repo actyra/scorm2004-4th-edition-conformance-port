@@ -11,7 +11,9 @@
  */
 import { deref, JavaException, throwJava } from "../../src/java/runtime.ts";
 import { System } from "../../src/java/system.ts";
-import type { JavaEntityResolver, JavaErrorHandler, JavaInputSource, JavaSAXParseException } from "../../src/java/sax.ts";
+import type { JavaAttributeList, JavaContentHandler, JavaDeclHandler, JavaDocumentHandler, JavaDTDHandler, JavaEntityResolver, JavaErrorHandler, JavaInputSource, JavaLexicalHandler, JavaSaxAttributes, JavaSaxLocator, JavaSAXParseException } from "../../src/java/sax.ts";
+import { stringFromChars } from "../../src/java/chars.ts";
+import type { ItemPSVI } from "../../src/org/apache/xerces/xni/psvi/ItemPSVI.ts";
 import type { JavaAvailableInputStream } from "../../src/java/InputStreamReader.ts";
 import { JavaClassLoader, type JavaClassLoaderObject, type JavaClassObject } from "../../src/java/ClassLoader.ts";
 import type { JavaInputStream } from "../../src/java/io.ts";
@@ -229,6 +231,109 @@ class SaxEntityResolverDouble implements JavaEntityResolver {
     System.err.println(`resolveEntity ${publicId} ${systemId}`);
     return this.answer() as JavaInputSource | null;
   }
+}
+
+/** The text of a saxHandler double's arguments, as the oracle's (call-oracle.js saxHandlerDouble). */
+const quoted = (v: string | null): string => (v === null ? "null" : `[${v}]`);
+const charRange = (ch: Uint16Array | null, start: number, length: number): string => `${start} ${length} ${quoted(stringFromChars(ch, start, length))}`;
+
+/** saxHandler: a SAX handler of one kind, as the oracle's: each call printed, then the method's exception thrown or a return. */
+class SaxHandlerDouble {
+  private readonly kind: string;
+  private readonly throwing: (method: string) => unknown;
+  constructor(kind: string, throwing: (method: string) => unknown) {
+    this.kind = kind;
+    this.throwing = throwing;
+  }
+  protected say(method: string, ...parts: string[]): void {
+    System.err.println([`${this.kind}.${method}`, ...parts].join(" "));
+    const t = this.throwing(method);
+    if (t !== undefined) throw t;
+  }
+}
+
+class SaxDocumentEventsDouble extends SaxHandlerDouble {
+  private locator: JavaSaxLocator | null = null;
+  protected where(): string {
+    return "@" + (this.locator === null ? "none" : quoted(this.locator.getSystemId()));
+  }
+  setDocumentLocator(l: JavaSaxLocator | null): void {
+    this.locator = l;
+    this.say("setDocumentLocator", this.where());
+  }
+  startDocument(): void { this.say("startDocument"); }
+  endDocument(): void { this.say("endDocument"); }
+  characters(ch: Uint16Array | null, start: number, length: number): void { this.say("characters", charRange(ch, start, length)); }
+  ignorableWhitespace(ch: Uint16Array | null, start: number, length: number): void { this.say("ignorableWhitespace", charRange(ch, start, length)); }
+  processingInstruction(target: string | null, data: string | null): void { this.say("processingInstruction", quoted(target), quoted(data)); }
+}
+
+class SaxContentDouble extends SaxDocumentEventsDouble implements JavaContentHandler {
+  startPrefixMapping(prefix: string | null, uri: string | null): void { this.say("startPrefixMapping", quoted(prefix), quoted(uri)); }
+  endPrefixMapping(prefix: string | null): void { this.say("endPrefixMapping", quoted(prefix)); }
+  startElement(uri: string | null, local: string | null, qName: string | null, atts: JavaSaxAttributes | null): void {
+    const a = deref(atts);
+    const n = a.getLength();
+    const each: string[] = [];
+    for (let i = 0; i < n; i++) each.push([a.getURI(i), a.getLocalName(i), a.getQName(i), a.getType(i), a.getValue(i), a.getValue$S(a.getQName(i))].map(quoted).join(""));
+    this.say("startElement", quoted(uri), quoted(local), quoted(qName), String(n), ...each, this.where());
+  }
+  endElement(uri: string | null, local: string | null, qName: string | null): void { this.say("endElement", quoted(uri), quoted(local), quoted(qName)); }
+}
+
+class SaxDocumentDouble extends SaxDocumentEventsDouble implements JavaDocumentHandler {
+  startElement(name: string | null, atts: JavaAttributeList | null): void {
+    const a = deref(atts);
+    const n = a.getLength();
+    const each: string[] = [];
+    for (let i = 0; i < n; i++) each.push([a.getType(i), a.getValue(i)].map(quoted).join(""));
+    this.say("startElement", quoted(name), String(n), ...each, this.where());
+  }
+  endElement(name: string | null): void { this.say("endElement", quoted(name)); }
+}
+
+class SaxDTDDouble extends SaxHandlerDouble implements JavaDTDHandler {
+  notationDecl(name: string | null, publicId: string | null, systemId: string | null): void { this.say("notationDecl", ...[name, publicId, systemId].map(quoted)); }
+  unparsedEntityDecl(name: string | null, publicId: string | null, systemId: string | null, notation: string | null): void { this.say("unparsedEntityDecl", ...[name, publicId, systemId, notation].map(quoted)); }
+}
+
+class SaxLexicalDouble extends SaxHandlerDouble implements JavaLexicalHandler {
+  readonly $lexicalHandler = true as const;
+  startDTD(name: string | null, publicId: string | null, systemId: string | null): void { this.say("startDTD", ...[name, publicId, systemId].map(quoted)); }
+  endDTD(): void { this.say("endDTD"); }
+  startEntity(name: string | null): void { this.say("startEntity", quoted(name)); }
+  endEntity(name: string | null): void { this.say("endEntity", quoted(name)); }
+  startCDATA(): void { this.say("startCDATA"); }
+  endCDATA(): void { this.say("endCDATA"); }
+  comment(ch: Uint16Array | null, start: number, length: number): void { this.say("comment", charRange(ch, start, length)); }
+}
+
+class SaxDeclDouble extends SaxHandlerDouble implements JavaDeclHandler {
+  readonly $declHandler = true as const;
+  elementDecl(name: string | null, model: string | null): void { this.say("elementDecl", ...[name, model].map(quoted)); }
+  attributeDecl(eName: string | null, aName: string | null, type: string | null, mode: string | null, value: string | null): void { this.say("attributeDecl", ...[eName, aName, type, mode, value].map(quoted)); }
+  internalEntityDecl(name: string | null, value: string | null): void { this.say("internalEntityDecl", ...[name, value].map(quoted)); }
+  externalEntityDecl(name: string | null, publicId: string | null, systemId: string | null): void { this.say("externalEntityDecl", ...[name, publicId, systemId].map(quoted)); }
+}
+
+const SAX_HANDLERS: Readonly<Record<string, { make: typeof SaxHandlerDouble; methods: readonly string[] }>> = {
+  content: { make: SaxContentDouble, methods: ["setDocumentLocator", "startDocument", "endDocument", "startPrefixMapping", "endPrefixMapping", "startElement", "endElement", "characters", "ignorableWhitespace", "processingInstruction"] },
+  document: { make: SaxDocumentDouble, methods: ["setDocumentLocator", "startDocument", "endDocument", "startElement", "endElement", "characters", "ignorableWhitespace", "processingInstruction"] },
+  dtd: { make: SaxDTDDouble, methods: ["notationDecl", "unparsedEntityDecl"] },
+  lexical: { make: SaxLexicalDouble, methods: ["startDTD", "endDTD", "startEntity", "endEntity", "startCDATA", "endCDATA", "comment"] },
+  decl: { make: SaxDeclDouble, methods: ["elementDecl", "attributeDecl", "internalEntityDecl", "externalEntityDecl"] },
+};
+
+/** psvi: a Xerces ElementPSVI or AttributePSVI, as the oracle's (call-oracle.js psviDouble). */
+class PSVIDouble implements ItemPSVI {
+  private readonly attempted: number;
+  private readonly normalized: string | null;
+  constructor(attempted: number, normalized: string | null) {
+    this.attempted = attempted;
+    this.normalized = normalized;
+  }
+  getValidationAttempted(): number { return this.attempted; }
+  getSchemaNormalizedValue(): string | null { return this.normalized; }
 }
 
 /**
@@ -658,7 +763,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; kind?: unknown; item?: unknown; attempted?: unknown; normalized?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -718,7 +823,29 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     madeDoubles.set(r, name);
     return r;
   }
-  if (step.throws !== undefined) throw new Error("replay: double step: throws belongs to the saxErrorHandler and saxEntityResolver doubles only");
+  if (name === "saxHandler") {
+    const { kind, source } = step;
+    const k = typeof kind === "string" && Object.hasOwn(SAX_HANDLERS, kind) ? SAX_HANDLERS[kind] : undefined;
+    if (k === undefined) throw new Error("replay: saxHandler double: kind must be content, document, dtd, lexical or decl");
+    const t = step.throws === undefined ? {} : step.throws;
+    if (!isMap(t) || !Object.entries(t).every(([m, v]) => k.methods.includes(m) && refOf(v) !== undefined)) throw new Error("replay: saxHandler double: throws must map the kind's methods to a ref");
+    if (source !== undefined) throw new Error("replay: double step: source belongs to the saxEntityResolver double only");
+    const h = new k.make(kind as string, (method) => (Object.hasOwn(t, method) ? refs[refOf(t[method])!] : undefined));
+    madeDoubles.set(h, name);
+    return h;
+  }
+  if (step.kind !== undefined) throw new Error("replay: double step: kind belongs to the saxHandler double only");
+  if (step.throws !== undefined) throw new Error("replay: double step: throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only");
+  if (name === "psvi") {
+    const { item, attempted, normalized } = step;
+    if (item !== "element" && item !== "attribute") throw new Error("replay: psvi double: item must be element or attribute");
+    if (!Number.isInteger(attempted)) throw new Error("replay: psvi double: attempted must be an int");
+    if (normalized !== null && typeof normalized !== "string") throw new Error("replay: psvi double: normalized must be a string or null");
+    const p = new PSVIDouble(attempted as number, normalized);
+    madeDoubles.set(p, name);
+    return p;
+  }
+  if (step.item !== undefined || step.attempted !== undefined || step.normalized !== undefined) throw new Error("replay: double step: item, attempted and normalized belong to the psvi double only");
   if (step.source !== undefined) throw new Error("replay: double step: source belongs to the saxEntityResolver double only");
   if (name === "classLoader") {
     const res = step.resources === undefined ? {} : step.resources;

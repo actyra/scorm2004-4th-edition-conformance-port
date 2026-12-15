@@ -83,7 +83,10 @@ export interface XMLAttributes {
   getQName(n: number): string | null;
   setType(n: number, string: string | null): void;
   setValue(n: number, string: string | null): void;
+  getType$I(n: number): string | null;
   getValue$I(n: number): string | null;
+  getValue$S(string: string | null): string | null;
+  getValue$SS(string: string | null, string2: string | null): string | null;
   setNonNormalizedValue(n: number, string: string | null): void;
   getNonNormalizedValue(n: number): string | null;
   setSpecified(n: number, bl: boolean): void;

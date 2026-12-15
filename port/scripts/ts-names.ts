@@ -190,6 +190,13 @@ const conflicts: string[] = [];
 const JDK_OVERLOADS: Record<string, Record<string, string>> = {
   // java.io.InputStream's and java.io.Reader's (#109).
   read: { "()": "", "([B)": "B", "([BII)": "BII", "([C)": "C", "([CII)": "CII", "(Ljava/nio/CharBuffer;)": "CharBuffer" },
+  // org.xml.sax.Attributes's and AttributeList's, which AbstractSAXParser$AttributesProxy implements: by index the
+  // bare name, as the JavaAttributes shim has it (src/java/sax.ts) and ADL's handlers call it.
+  getValue: { "(I)": "", "(Ljava/lang/String;)": "S", "(Ljava/lang/String;Ljava/lang/String;)": "SS" },
+  getType: { "(I)": "", "(Ljava/lang/String;)": "S", "(Ljava/lang/String;Ljava/lang/String;)": "SS" },
+  // org.xml.sax.XMLReader's and Parser's, which AbstractSAXParser implements. DocumentBuilderImpl's family declares
+  // 13 lists more, so it stays a conflict.
+  parse: { "(Lorg/xml/sax/InputSource;)": "", "(Ljava/lang/String;)": "S" },
 };
 
 for (const fam of families.values()) {

@@ -1,8 +1,8 @@
 /**
- * org.xml.sax, as far as ADL's SAX content handlers and Xerces's SAX wrappers use the types (no parser is
- * modeled here): DefaultHandler as a superclass, Attributes (read by index), SAXException and
- * SAXParseException (handed to the error callbacks, printed by them, thrown back through the wrappers),
- * InputSource (an entity resolver's answer), and the ErrorHandler and EntityResolver interfaces.
+ * org.xml.sax, as far as ADL's SAX content handlers, Xerces's SAX wrappers and Xerces's SAX parser use the types
+ * (the parser is the translated one): DefaultHandler as a superclass, Attributes (read by index), SAXException and
+ * its three subclasses, InputSource, LocatorImpl, and the interfaces a parser reports through: ErrorHandler,
+ * EntityResolver, ContentHandler, DocumentHandler, DTDHandler, LexicalHandler and DeclHandler.
  */
 import { registerClass } from "./classes.ts";
 import type { JavaInputStream, JavaReader } from "./io.ts";
@@ -15,6 +15,28 @@ import { JavaException } from "./runtime.ts";
  */
 export class DefaultHandler {
   static readonly $javaName: string = "org.xml.sax.helpers.DefaultHandler";
+}
+
+/**
+ * org.xml.sax.Attributes, the methods translated code calls or implements: the names scripts/ts-names.ts gives the
+ * JDK's overloads (by index the bare name, by qualified name $S). AbstractSAXParser$AttributesProxy has them all.
+ */
+export interface JavaSaxAttributes {
+  getLength(): number;
+  getURI(index: number): string | null;
+  getLocalName(index: number): string | null;
+  getQName(index: number): string | null;
+  getType(index: number): string | null;
+  getValue(index: number): string | null;
+  getValue$S(qName: string | null): string | null;
+}
+
+/** org.xml.sax.AttributeList (SAX1), the methods AbstractSAXParser$AttributesProxy has translated: not getName. */
+export interface JavaAttributeList {
+  getLength(): number;
+  getType(index: number): string | null;
+  getValue(index: number): string | null;
+  getValue$S(name: string | null): string | null;
 }
 
 /**
@@ -89,9 +111,87 @@ export class JavaSAXException extends JavaException {
   }
 }
 
+/** org.xml.sax.SAXNotRecognizedException, from its (String) constructor: a SAXException with no wrapped exception. */
+export class JavaSAXNotRecognizedException extends JavaSAXException {
+  static override readonly $javaName: string = "org.xml.sax.SAXNotRecognizedException";
+  static override readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/lang/String;)V": "new$S" };
+  static override new$S(message: string | null): JavaSAXNotRecognizedException {
+    return new JavaSAXNotRecognizedException("SAXNotRecognizedException", message, null);
+  }
+}
+
+/** org.xml.sax.SAXNotSupportedException, from its (String) constructor: a SAXException with no wrapped exception. */
+export class JavaSAXNotSupportedException extends JavaSAXException {
+  static override readonly $javaName: string = "org.xml.sax.SAXNotSupportedException";
+  static override readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/lang/String;)V": "new$S" };
+  static override new$S(message: string | null): JavaSAXNotSupportedException {
+    return new JavaSAXNotSupportedException("SAXNotSupportedException", message, null);
+  }
+}
+
 /**
- * org.xml.sax.SAXParseException, a SAXException, from its (String, Locator) constructor with a null Locator (no public or
- * system id, line and column -1), its (String, String, String, int, int) constructor and the same with a wrapped
+ * org.xml.sax.Locator. LocatorProxy has translated only getSystemId, the one method reached code calls on it, so the
+ * parser hands its handlers a JavaSaxLocator; SAXParseException reads all four, of a LocatorImpl.
+ */
+export interface JavaSaxLocator {
+  getSystemId(): string | null;
+}
+export interface JavaFullSaxLocator extends JavaSaxLocator {
+  getPublicId(): string | null;
+  getLineNumber(): number;
+  getColumnNumber(): number;
+}
+
+/** org.xml.sax.helpers.LocatorImpl: a bean of the two ids (null) and the line and column (0), as Java 8 has it. */
+export class JavaLocatorImpl implements JavaFullSaxLocator {
+  static readonly $javaName: string = "org.xml.sax.helpers.LocatorImpl";
+  static readonly $jdkFactories: Readonly<Record<string, string>> = { "()V": "new$" };
+  static readonly $jdkMethods: Readonly<Record<string, string>> = {
+    "setPublicId(Ljava/lang/String;)V": "setPublicId",
+    "getPublicId()Ljava/lang/String;": "getPublicId",
+    "setSystemId(Ljava/lang/String;)V": "setSystemId",
+    "getSystemId()Ljava/lang/String;": "getSystemId",
+    "setLineNumber(I)V": "setLineNumber",
+    "getLineNumber()I": "getLineNumber",
+    "setColumnNumber(I)V": "setColumnNumber",
+    "getColumnNumber()I": "getColumnNumber",
+  };
+  private publicId: string | null = null;
+  private systemId: string | null = null;
+  private lineNumber = 0;
+  private columnNumber = 0;
+  static new$(): JavaLocatorImpl {
+    return new JavaLocatorImpl();
+  }
+  setPublicId(publicId: string | null): void {
+    this.publicId = publicId;
+  }
+  getPublicId(): string | null {
+    return this.publicId;
+  }
+  setSystemId(systemId: string | null): void {
+    this.systemId = systemId;
+  }
+  getSystemId(): string | null {
+    return this.systemId;
+  }
+  setLineNumber(lineNumber: number): void {
+    this.lineNumber = lineNumber;
+  }
+  getLineNumber(): number {
+    return this.lineNumber;
+  }
+  setColumnNumber(columnNumber: number): void {
+    this.columnNumber = columnNumber;
+  }
+  getColumnNumber(): number {
+    return this.columnNumber;
+  }
+}
+
+/**
+ * org.xml.sax.SAXParseException, a SAXException, from its (String, Locator) constructor (the Locator's ids, line and
+ * column; for a null Locator no ids and line and column -1), its (String, String, String, int, int) constructor and the same with a wrapped
  * Exception, which Xerces's ErrorHandlerWrapper makes. getMessage() is SAXException's. toString() is Java
  * 8's (SAXParseException overrides it since Java 7): the class name, then "publicId: " and the id when there
  * is one (with no separator before it), "; systemId: ", "; lineNumber: " and "; columnNumber: " for those
@@ -101,7 +201,7 @@ export class JavaSAXException extends JavaException {
 export class JavaSAXParseException extends JavaSAXException {
   static override readonly $javaName: string = "org.xml.sax.SAXParseException";
   static override readonly $jdkFactories: Readonly<Record<string, string>> = {
-    "(Ljava/lang/String;Lorg/xml/sax/Locator;)V": "new$SO",
+    "(Ljava/lang/String;Lorg/xml/sax/Locator;)V": "new$SLocator",
     "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V": "new$SSSII",
     "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Exception;)V": "new$SSSIIO",
   };
@@ -123,10 +223,10 @@ export class JavaSAXParseException extends JavaSAXException {
     this.lineNumber = lineNumber;
     this.columnNumber = columnNumber;
   }
-  /** SAXParseException(String, Locator), for a null Locator only: no ids, line and column -1. */
-  static override new$SO(message: string | null, locator: null): JavaSAXParseException {
-    if (locator !== null) throw new Error("SAXParseException(String, Locator) with a Locator is not supported by the port");
-    return new JavaSAXParseException(message, null, null, -1, -1, null);
+  /** SAXParseException(String, Locator): the Locator's ids and position, or no ids and -1 for a null one. */
+  static new$SLocator(message: string | null, locator: JavaFullSaxLocator | null): JavaSAXParseException {
+    if (locator === null) return new JavaSAXParseException(message, null, null, -1, -1, null);
+    return new JavaSAXParseException(message, locator.getPublicId(), locator.getSystemId(), locator.getLineNumber(), locator.getColumnNumber(), null);
   }
   /** SAXParseException(String message, String publicId, String systemId, int lineNumber, int columnNumber). */
   static new$SSSII(message: string | null, publicId: string | null, systemId: string | null, lineNumber: number, columnNumber: number): JavaSAXParseException {
@@ -236,7 +336,68 @@ export interface JavaEntityResolver {
   resolveEntity(publicId: string | null, systemId: string | null): JavaInputSource | null;
 }
 
+/** org.xml.sax.ContentHandler, the callbacks AbstractSAXParser makes (all but skippedEntity); each may throw a SAXException. */
+export interface JavaContentHandler {
+  setDocumentLocator(locator: JavaSaxLocator | null): void;
+  startDocument(): void;
+  endDocument(): void;
+  startPrefixMapping(prefix: string | null, uri: string | null): void;
+  endPrefixMapping(prefix: string | null): void;
+  startElement(uri: string | null, localName: string | null, qName: string | null, atts: JavaSaxAttributes | null): void;
+  endElement(uri: string | null, localName: string | null, qName: string | null): void;
+  characters(ch: Uint16Array | null, start: number, length: number): void;
+  ignorableWhitespace(ch: Uint16Array | null, start: number, length: number): void;
+  processingInstruction(target: string | null, data: string | null): void;
+}
+
+/** org.xml.sax.DocumentHandler (SAX1). */
+export interface JavaDocumentHandler {
+  setDocumentLocator(locator: JavaSaxLocator | null): void;
+  startDocument(): void;
+  endDocument(): void;
+  startElement(name: string | null, atts: JavaAttributeList | null): void;
+  endElement(name: string | null): void;
+  characters(ch: Uint16Array | null, start: number, length: number): void;
+  ignorableWhitespace(ch: Uint16Array | null, start: number, length: number): void;
+  processingInstruction(target: string | null, data: string | null): void;
+}
+
+/** org.xml.sax.DTDHandler. */
+export interface JavaDTDHandler {
+  notationDecl(name: string | null, publicId: string | null, systemId: string | null): void;
+  unparsedEntityDecl(name: string | null, publicId: string | null, systemId: string | null, notationName: string | null): void;
+}
+
+/**
+ * org.xml.sax.ext.LexicalHandler. Its mark stands for the type at run time, where Java casts to it
+ * (AbstractSAXParser.setProperty); DeclHandler's the same.
+ */
+export interface JavaLexicalHandler {
+  readonly $lexicalHandler: true;
+  startDTD(name: string | null, publicId: string | null, systemId: string | null): void;
+  endDTD(): void;
+  startEntity(name: string | null): void;
+  endEntity(name: string | null): void;
+  startCDATA(): void;
+  endCDATA(): void;
+  comment(ch: Uint16Array | null, start: number, length: number): void;
+}
+export const isLexicalHandler = (o: unknown): o is JavaLexicalHandler => typeof o === "object" && o !== null && (o as Partial<JavaLexicalHandler>).$lexicalHandler === true;
+
+/** org.xml.sax.ext.DeclHandler. */
+export interface JavaDeclHandler {
+  readonly $declHandler: true;
+  elementDecl(name: string | null, model: string | null): void;
+  attributeDecl(eName: string | null, aName: string | null, type: string | null, mode: string | null, value: string | null): void;
+  internalEntityDecl(name: string | null, value: string | null): void;
+  externalEntityDecl(name: string | null, publicId: string | null, systemId: string | null): void;
+}
+export const isDeclHandler = (o: unknown): o is JavaDeclHandler => typeof o === "object" && o !== null && (o as Partial<JavaDeclHandler>).$declHandler === true;
+
 registerClass(JavaSAXException);
+registerClass(JavaSAXNotRecognizedException);
+registerClass(JavaSAXNotSupportedException);
+registerClass(JavaLocatorImpl);
 registerClass(JavaSAXParseException);
 registerClass(JavaInputSource);
 registerClass(JavaAttributes);

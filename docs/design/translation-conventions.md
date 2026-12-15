@@ -163,7 +163,9 @@ export class Messages {
   each is decided with the shim its family implements, in the pull request that translates it.
   `test/names.test.ts` pins those left and refuses a tag on a Xerces member with one of those names until then.
   Decided: `read` (#109), as the shims name it: `read()` the bare name, `read$B`, `read$BII`, `read$C`, `read$CII`
-  and `read$CharBuffer` (`scripts/ts-names.ts` `JDK_OVERLOADS`); 12 remain. A member with one of those names
+  and `read$CharBuffer` (`scripts/ts-names.ts` `JDK_OVERLOADS`). The SAX `Attributes`' `getValue` and `getType` and the
+  SAX parsers' `parse` (#130): by index, and from an `InputSource`, the bare name, as the shim and ADL's handlers have
+  them; `$S` and `$SS` for the rest. 9 remain, `parse` among them for `DocumentBuilderImpl`. A member with one of those names
   in a family that has no conflict takes the table's name, and the test lists it with that name:
   XMLConfigurationException.getType() (#113), and XMLAttributesImpl's getIndex$S, getIndex$SS, getValue$I and
   setValue (#118), whose family (the XNI XMLAttributes, XMLAttributesImpl and DOMNormalizer$XMLAttributesProxy)
@@ -451,11 +453,17 @@ the first one is met.
 | C30 | `DTDDVFactoryImpl.getBuiltInDV`: `(DatatypeValidator) fBuiltInTypes.get(string)` | `fBuiltInTypes` is package-private and static; no other class of the jar's 649 reads or writes it (`javap -c -p` over all of them; `SchemaDVFactoryImpl` has a field of its own by that name), and its only writer, `createBuiltInTypes`, puts only the seven validators and their two list validators. |
 | C31 | `DTDGrammar`: `(XMLElementDecl) fElementDeclTab.get(...)` in `elementDecl` and `startContentModel`, and `QNameHashtable`'s `(int[])` and `(String)` casts of its bucket slots; `DTDGrammarBucket`: `(XMLDTDDescription) dTDGrammar.getGrammarDescription()` and `(DTDGrammar) fGrammars.get(...)`; `XMLDTDDescription.equals`: `(XMLDTDDescription) object` and `(String) fPossibleRoots.elementAt(n)` | `fElementDeclTab` is package-private; no class of the jar's 649 but `DTDGrammar` reads or writes it (`javap -c -p` over all of them), and its two writers, `elementDecl` and `attributeDecl`, put only new `XMLElementDecl`s. A bucket is a private `Object[]` that `put` alone writes: an `int[1]` count at 0, then a name and an `int[1]` index in turn, and both loops stay inside the count. `getGrammarDescription` returns `DTDGrammar.fGrammarDescription`, an `XMLDTDDescription` field that only `DTDGrammar` writes, and no class extends `DTDGrammar` or `DTDGrammarBucket`; `fGrammars` is protected and only `DTDGrammarBucket` touches it (its constructor, `putGrammar`, `getGrammar`, `clear`), so it holds only `DTDGrammar`s. `equals` casts after an `instanceof XMLGrammarDescription` test that the port writes as `instanceof XMLDTDDescription`: `XMLDTDDescription` is the only translated implementer (`XSDDescription` is not in the slice). The possible roots come from `setPossibleRoots`, whose one caller in the jar is `DTDGrammar.endDTD`, with a Vector of its elements' rawnames. The casts of a content spec's `value` and `otherValue` in `DTDGrammar` are not here: the protected methods that make specs take any `Object`, so they go through `javaCheckCast` (recorded: a `String` where an `int[]` is cast throws `ClassCastException`). |
 | C32 | `XMLDTDProcessor`: `(String)` of `fTableOfIDAttributeNames.get(...)` and `fTableOfNOTATIONAttributeNames.get(...)` in `attributeDecl`, and of the keys and values of `fNDataDeclNotations` and `fNotationEnumVals` in `endDTD` (six `checkcast`s, `javap -c -p`) | The four Hashtables are private, and the class has no inner classes and no synthetic accessors (the jar holds one `XMLDTDProcessor` class file; `javap -p` lists no `access$` method), so only its own methods touch them. Its four `put`s pass `String` parameters only: `attributeDecl`'s element and attribute names, each element of its `String[]` enumeration with the attribute name, and `unparsedEntityDecl`'s entity and notation names (`aload_1`/`aload_2`, `aaload`/`aload_2`, `aload_1`/`aload_2`, `aload_1`/`aload_3`). |
+| C33 | `AbstractSAXParser`: `(AttributePSVI)` of an attribute's `ATTRIBUTE_PSVI` item in `startElement`, `(ElementPSVI)` of the `ELEMENT_PSVI` item in `characters` | In xercesImpl.jar only `XMLSchemaValidator` puts an item under either name (grep over `decompiled/cfr/xercesImpl`: its eight `putItem` calls; `AbstractDOMParser` and `AbstractSAXParser` only read them), an `ElementPSVImpl` or an `AttributePSVImpl`, which implement the two interfaces. |
 
 Xerces's one cast that can fail (C27): `XMLErrorReporter.reset` and `setProperty` cast what a component manager or a
 caller gives to `XMLErrorHandler`, an interface, so `javaCheckCast` asks for the marker the port's
 `XMLErrorHandler` carries, not its methods, which a SAX ErrorHandler also has. `oracle/golden/xerces-error-reporter.json`
-records the ClassCastException for a String, a StringBuffer and ADL's SchematronResultContentHandler.
+records the ClassCastException for a String, a StringBuffer and ADL's SchematronResultContentHandler. The SAX
+parser's casts to an interface can fail too and ask for a marker the same way (#130, recorded in
+`oracle/golden/xerces-sax-parser.json`): `SAXParser`'s of what `ObjectFactory` made to `XMLParserConfiguration`, since
+the system property can name any class, and `AbstractSAXParser.setProperty`'s to `LexicalHandler` and `DeclHandler`
+(`src/java/sax.ts`), whose ClassCastException the original catches. A translated class that implements one of those
+two must carry its marker.
 
 Joda's casts (joda-time-1.1, the reached slice only). Two can fail, because the method is public and takes
 any Object, and a call scenario passes something else; they keep their exception through the checking

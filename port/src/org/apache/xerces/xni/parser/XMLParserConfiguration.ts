@@ -65,7 +65,8 @@
 // lists no member of its own (ledger/xerces-slice.json): the unit tag accounts for the unit, and the signatures
 // type its implementer, BasicParserConfiguration. Left out, since the implementer's copies are outside the slice
 // and nothing would implement them: getDocumentHandler, getDTDHandler, getDTDContentModelHandler, getLocale, and
-// the get and set methods of the entity resolver and the error handler.
+// the get and set methods of the entity resolver and the error handler. $xmlParserConfiguration marks an implementer,
+// for SAXParser's cast of what ObjectFactory made: an interface has no run-time form to test.
 import type { JavaLocale } from "../../../../../java/Locale.ts";
 import type { XMLDocumentHandler } from "../XMLDocumentHandler.ts";
 import type { XMLDTDContentModelHandler } from "../XMLDTDContentModelHandler.ts";
@@ -74,6 +75,7 @@ import type { XMLComponentManager } from "./XMLComponentManager.ts";
 import type { XMLInputSource } from "./XMLInputSource.ts";
 
 export interface XMLParserConfiguration extends XMLComponentManager {
+  readonly $xmlParserConfiguration: true;
   parse$O(xMLInputSource: XMLInputSource | null): void;
   addRecognizedFeatures(stringArray: (string | null)[] | null): void;
   setFeature(string: string | null, bl: boolean): void;
@@ -84,3 +86,5 @@ export interface XMLParserConfiguration extends XMLComponentManager {
   setDTDContentModelHandler(xMLDTDContentModelHandler: XMLDTDContentModelHandler | null): void;
   setLocale(locale: JavaLocale | null): void;
 }
+
+export const isXMLParserConfiguration = (o: unknown): o is XMLParserConfiguration => typeof o === "object" && o !== null && (o as Partial<XMLParserConfiguration>).$xmlParserConfiguration === true;
