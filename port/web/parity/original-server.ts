@@ -67,10 +67,12 @@ export class Original {
   private readonly server: Server;
   private readonly java: ChildProcessWithoutNullStreams;
   private readonly installed: Set<string>;
+  private readonly state: { stopping: boolean };
   /** What ADL's classes and Java itself printed, for a run that fails. */
   static readonly log = join(port, ".tools", "parity-original.log");
 
-  private constructor(origin: string, server: Server, java: ChildProcessWithoutNullStreams) {
+  private constructor(origin: string, server: Server, java: ChildProcessWithoutNullStreams, state: { stopping: boolean }) {
+    this.state = state;
     this.origin = origin;
     this.server = server;
     this.java = java;
@@ -101,6 +103,12 @@ export class Original {
     );
     const log = createWriteStream(Original.log);
     java.stderr.pipe(log);
+    // A page being left still sends its last message while stop() ends Java: that one is dropped. Java gone at any
+    // other time fails the run.
+    const state = { stopping: false };
+    java.stdin.on("error", (e) => {
+      if (!state.stopping) throw new Error(`the original's Java has ended during the run (${e.message}); see ${basename(Original.log)}`);
+    });
 
     // The page's one waiting call, the request left open for calls outside any, and what neither has taken yet.
     let call: { id: string; res: ServerResponse; seen: Set<string> } | null = null;
@@ -164,6 +172,7 @@ export class Original {
       if (!/^[CSXMAE]\t[\t\x20-\x7e]*$/.test(line ?? "") || (f[0] === "C" && !Object.hasOwn(APPLET_METHODS, f[3]))) return void res.writeHead(400, { "content-type": "text/plain" }).end("not a call");
       if (f[0] === "A" || f[0] === "E") asked.delete(f[1]);
       else if (id === "") unwaited.add(f[1]);
+      if (state.stopping) return void res.writeHead(503).end();
       java.stdin.write(line + "\n");
       if (id === "") reply(res, "");
       else call = { id, res, seen: new Set((seen ?? "").split(",")) };
@@ -221,7 +230,7 @@ export class Original {
     });
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
     await started;
-    return new Original(`http://127.0.0.1:${(server.address() as AddressInfo).port}`, server, java);
+    return new Original(`http://127.0.0.1:${(server.address() as AddressInfo).port}`, server, java, state);
   }
 
   /** The files ADL's classes wrote since the start: path under the machine's disk, and bytes. */
@@ -232,6 +241,8 @@ export class Original {
   }
 
   async stop(): Promise<void> {
+    if (this.java.exitCode !== null || this.java.signalCode !== null) throw new Error(`the original's Java had ended before the run did; see ${basename(Original.log)}`);
+    this.state.stopping = true;
     this.java.removeAllListeners("exit");
     const gone = new Promise((r) => this.java.once("exit", r));
     this.java.kill();

@@ -704,7 +704,24 @@ schema validation, comes last.
        13. the configurations and parsers (DefaultValidationErrorHandler's error too, since #119): BasicParserConfiguration, DTDConfiguration,
            StandardParserConfiguration (with the held arm), XMLParser, AbstractXMLDocumentParser,
            AbstractSAXParser and its proxies, SAXParser, and JAXP's SAXParserImpl, SAXParserFactoryImpl and
-           DefaultValidationErrorHandler; then the SAX parse against both goldens. DTDConfiguration's
+           DefaultValidationErrorHandler; then the SAX parse against both goldens. In three pull requests:
+           13a. (#129) BasicParserConfiguration, DTDConfiguration and StandardParserConfiguration, each
+                whole (17, 31 and 6 members, every one required), but for the schema arm of
+                StandardParserConfiguration.configurePipeline, held for step 7 and listed in
+                ledger/held-arms.json. With them the unit tags of the XMLParserConfiguration and
+                XMLPullParserConfiguration interfaces, and a marker on XMLComponent for DTDConfiguration's
+                instanceof tests. 33 scenarios (970 steps) recorded on Java 8, whole documents parsed
+                through the parts the constructor makes, with no double between the configuration and its
+                handlers. Both harnesses record a Vector that holds Xerces objects by its elements. The
+                arms only a subclass overriding a create method could reach are exempted: no class in the
+                slice overrides one (the jar's XML11Configuration does, and is outside the slice). Kept as
+                the original has them: a first try that throws leaves fInputSource set, so the next
+                parse(boolean) starts on it again; and parse(boolean) with no input source scans with a
+                scanner never reset, a NullPointerException;
+           13b. XMLParser, AbstractXMLDocumentParser, AbstractSAXParser with its proxies, and SAXParser;
+           13c. SAXParserImpl, SAXParserFactoryImpl and DefaultValidationErrorHandler, and the SAX parse
+                over every input against both goldens.
+           DTDConfiguration's
            constructor calls `DTDDVFactory.getInstance()` (javap: it and NonValidatingConfiguration are the
            jar's only callers), which finds DTDDVFactoryImpl by name, so DTDConfiguration.ts must import
            DTDDVFactoryImpl.ts: DTDDVFactory.ts cannot, since the implementation extends it and the cycle
@@ -731,7 +748,9 @@ schema validation, comes last.
 5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
 6. Datatypes: `impl/dv` and the schema regular expressions.
 7. Schema loading (XMLSchemaLoader, XSDHandler, the traversers) and validation (XMLSchemaValidator, the
-   content models); then SchemaValidationDOMParser.
+   content models); then SchemaValidationDOMParser. Also NonValidatingConfiguration, the third configuration in
+   the slice: only impl.xs.dom.DOMParser, the schema loader's own parser, names it. This step lifts the held
+   arm of StandardParserConfiguration.configurePipeline (ledger/held-arms.json).
 8. ContentPackageDriver and ContentPackageTester, and the CP pages (D2), on the page host.
 
 Steps 2 and 6 to 7 are each likely several PRs.

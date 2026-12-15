@@ -96,13 +96,16 @@ export class Chrome {
     });
   }
 
+  private static launches = 0;
+
   /**
    * Starts Chrome with a fresh profile in web/verify/out. Chrome writes its DevTools port to DevToolsActivePort
    * there; on Windows the process started can hand over to another and exit at once, so its stderr and exit say
-   * nothing. It is closed through the protocol (close()), not by killing the process started.
+   * nothing. It is closed through the protocol (close()), not by killing the process started. Each launch has a
+   * profile of its own: close() leaves one Chrome still holds, and deleting that one here would throw.
    */
   static async launch(name: string): Promise<Chrome> {
-    const profile = join(port, "web", "verify", "out", `chrome-profile-${name}-${process.pid}`);
+    const profile = join(port, "web", "verify", "out", `chrome-profile-${name}-${process.pid}-${++Chrome.launches}`);
     rmSync(profile, { recursive: true, force: true });
     mkdirSync(profile, { recursive: true });
     spawn(findChrome(name), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--disable-extensions", "about:blank"], { stdio: "ignore", detached: true }).unref();

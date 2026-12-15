@@ -125,6 +125,7 @@ const isXMLEntityManager = (o: unknown): o is XMLEntityManager => o instanceof X
 
 export abstract class XMLScanner implements XMLComponent {
   static readonly $javaName: string = "org.apache.xerces.impl.XMLScanner";
+  readonly $xmlComponent = true as const;
 
   protected static readonly VALIDATION: string = "http://xml.org/sax/features/validation";
   protected static readonly NOTIFY_CHAR_REFS: string = "http://apache.org/xml/features/scanner/notify-char-refs";

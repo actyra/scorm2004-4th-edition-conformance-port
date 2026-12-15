@@ -121,6 +121,7 @@ const isInteger = (o: unknown): o is number => typeof o === "number";
 
 export class XMLEntityManager implements XMLComponent, XMLEntityResolver {
   static readonly $javaName: string = "org.apache.xerces.impl.XMLEntityManager";
+  readonly $xmlComponent = true as const;
   readonly $xmlEntityResolver = true as const;
 
   // @port java:org.apache.xerces.impl.XMLEntityManager#RECOGNIZED_FEATURES:[Ljava/lang/String;

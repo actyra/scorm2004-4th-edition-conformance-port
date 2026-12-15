@@ -19,6 +19,12 @@ const PIN = `(() => { const R = Date, T = ${CLOCK}; function D(...a) { return ne
 /** Every frame of a window: its page, what it shows, its fields. (BASE is taken off: both sides serve under it.) */
 const SEE = `(() => { const out = []; const walk = (w, at) => { let d; try { d = w.document; } catch { out.push({ at, page: "(another site)" }); return; } out.push({ at, page: d.location.pathname.replace(${JSON.stringify(BASE)}, "").replace(/^\\/__original\\//, ""), title: d.title, text: d.body && d.body.tagName !== "FRAMESET" ? d.body.innerText : "", fields: [...d.querySelectorAll("input, select, textarea, button")].map((e) => [e.id || e.name || e.value, e.type === "file" ? (e.files.length ? e.files[0].name : "") : e.value, e.disabled]) }); for (let i = 0; i < w.frames.length; i++) walk(w.frames[i], at + "/" + i); }; walk(window, "window"); return out; })()`;
 
+/**
+ * Whether every frame of a window has loaded, and every image in it: a page still loading can look the same for
+ * seconds, and empty; and the log's icons are put on a page that has loaded, and come after their text.
+ */
+const LOADED = `(() => { const walk = (w) => { let s; try { s = w.document.readyState; } catch { return true; } if (s !== "complete" || [...w.document.images].some((i) => !i.complete)) return false; for (let i = 0; i < w.frames.length; i++) if (!walk(w.frames[i])) return false; return true; }; return walk(window); })()`;
+
 const BLUR = `(() => { const walk = (w) => { try { w.document.activeElement && w.document.activeElement.blur(); } catch {} for (let i = 0; i < w.frames.length; i++) walk(w.frames[i]); }; walk(window); })()`;
 
 const WIDTH = 1280;
@@ -138,26 +144,30 @@ class Driver {
     throw new Error(`timed out waiting for ${what}`);
   }
 
-  /** What every window shows, once it has stopped changing. */
+  /** What every window shows, once it has loaded and stopped changing. */
   private async settled(): Promise<unknown[]> {
     let last = "";
     let same = 0;
     let now: unknown[] = [];
     for (const end = Date.now() + 30000; Date.now() < end; ) {
       await sleep(500);
+      let loaded = true;
       try {
         now = [];
-        for (const w of this.windows) now.push(await this.evaluate(SEE, w.session));
+        for (const w of this.windows) {
+          if ((await this.evaluate(LOADED, w.session)) !== true) loaded = false;
+          now.push(await this.evaluate(SEE, w.session));
+        }
       } catch {
         same = 0; // a window is between pages, or closing
         continue;
       }
       const text = JSON.stringify([now, this.dialogs]);
-      same = text === last ? same + 1 : 0;
+      same = loaded && text === last ? same + 1 : 0;
       last = text;
       if (same === 3) return now;
     }
-    return now;
+    throw new Error(`a page had not loaded and stopped changing after 30 s: ${last.slice(0, 300)}`);
   }
 
   async step(id: string, title: string, action: string): Promise<void> {

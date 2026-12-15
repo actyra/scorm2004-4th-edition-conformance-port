@@ -190,6 +190,8 @@
  * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
  * whose toString (DateTime's ISO printer) is mostly outside the slice the port translates
  * (docs/design/joda-slice.md); a scenario reads a Joda object's state with call or get steps instead.
+ * A java.util.Vector holding an org.apache.xerces object is recorded as {"vector": [items]}, each item recorded
+ * like any value; any other Vector by its toString.
  * An org.apache.xerces object is recorded as {"obj": "<class>", "str": "<xerces>"} for the same reason: a
  * Xerces class is translated member by member (QName's toString is not among the members the SAX parse runs).
  * A scenario with "zone": "<tz id>" runs with that default zone: user.timezone and the JDK's default
@@ -684,6 +686,18 @@ function ret(v) {
   // A Hashtable by its size, as the hashtable step records one: its toString prints its entries, whose own
   // toString is often an identity hash (XMLEntityManager's entities); a scenario reads them with get.
   if (v instanceof java.util.Hashtable) return { hashtable: v.size() };
+  // A Vector holding a Xerces object (a parser configuration's components) by its elements, each recorded like
+  // any value: its toString prints their identity hashes. Any other Vector is recorded by its toString, below.
+  if (n === "java.util.Vector") {
+    var vs = v.toArray();
+    var xer = false;
+    for (var vi = 0; vi < vs.length; vi++) if (vs[vi] !== null && String(vs[vi].getClass().getName()).indexOf("org.apache.xerces.") === 0) xer = true;
+    if (xer) {
+      var vr = [];
+      for (var vj = 0; vj < vs.length; vj++) vr.push(ret(vs[vj]));
+      return { vector: vr };
+    }
+  }
   // Joda objects: recording runs none of their code (header).
   if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
   // Xerces objects likewise (header): a class is translated member by member, and its toString may not be.

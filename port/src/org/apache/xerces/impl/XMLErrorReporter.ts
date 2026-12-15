@@ -86,6 +86,7 @@ const isXMLErrorHandler = (o: unknown): o is XMLErrorHandler => (o as Partial<XM
 
 export class XMLErrorReporter implements XMLComponent {
   static readonly $javaName: string = "org.apache.xerces.impl.XMLErrorReporter";
+  readonly $xmlComponent = true as const;
 
   // Compile-time constants: other classes inline them, so they are not members the slice reaches.
   static readonly SEVERITY_WARNING: number = 0;

@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "about": "Arms of translated methods held for a later step (docs/design/translation-conventions.md section 2, Held arms). Each is a plain Error thrown where the arm first needs a class that step translates. test/held-arms.test.ts checks the list against src/org/apache, and fails once a class an arm waits for is translated.",
+ "holds": [
+  {
+   "method": "java:org.apache.xerces.parsers.StandardParserConfiguration#configurePipeline()V",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "text": "held for step 7 (cp-xml.md section 6): StandardParserConfiguration.configurePipeline's schema validation arm needs XMLSchemaValidator and XSMessageFormatter",
+   "step": 7,
+   "waitsFor": [
+    "org.apache.xerces.impl.xs.XMLSchemaValidator",
+    "org.apache.xerces.impl.xs.XSMessageFormatter"
+   ],
+   "reason": "Only SchemaValidationDOMParser, a step 7 parse, sets the schema validation feature. The two classes' closure is 1107 members in 105 classes (the schema loader, the datatypes, the regular expressions)."
+  }
+ ]
+}

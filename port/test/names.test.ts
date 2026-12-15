@@ -76,7 +76,11 @@ const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", 
  * AbstractXMLDocumentParser line), whose JDK supertypes (SAX's Parser and XMLReader) declare neither name;
  * the conflicts are SAX1's and SAX2's handlers in org.apache.xml.serialize. XMLNamespaceBinder's startElement
  * and endElement (#126): the same family (javap: it implements XMLComponent and XMLDocumentFilter, and no class
- * extends it), so the bare name.
+ * extends it), so the bare name. DTDConfiguration's two parse methods (#129): their family is the parser
+ * configurations (the XMLParserConfiguration and XMLPullParserConfiguration interfaces, and the seven classes in
+ * xercesImpl.jar that implement them or extend one that does, by javap), under ParserConfigurationSettings and
+ * Object, with no JDK supertype that declares parse; the conflicts are DocumentBuilderImpl's and DOMASBuilder's.
+ * Its own two overloads take the family's suffixes.
  */
 const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.xni.parser.XMLConfigurationException#getType()S": null,
@@ -88,6 +92,8 @@ const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.impl.dtd.XMLDTDValidator#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
   "java:org.apache.xerces.impl.XMLNamespaceBinder#startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V": null,
   "java:org.apache.xerces.impl.XMLNamespaceBinder#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
+  "java:org.apache.xerces.parsers.DTDConfiguration#parse(Z)Z": "parse$Z",
+  "java:org.apache.xerces.parsers.DTDConfiguration#parse(Lorg/apache/xerces/xni/parser/XMLInputSource;)V": "parse$O",
 };
 
 test("the JDK-overload conflicts are the 12 Xerces ones left, and none is translated yet", () => {

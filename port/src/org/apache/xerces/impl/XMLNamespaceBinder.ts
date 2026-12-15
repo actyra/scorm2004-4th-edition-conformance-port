@@ -116,6 +116,7 @@ const isXMLErrorReporter = (o: unknown): o is XMLErrorReporter => o instanceof X
 
 export class XMLNamespaceBinder implements XMLComponent, XMLDocumentFilter {
   static readonly $javaName: string = "org.apache.xerces.impl.XMLNamespaceBinder";
+  readonly $xmlComponent = true as const;
 
   protected static readonly NAMESPACES: string = "http://xml.org/sax/features/namespaces";
   protected static readonly SYMBOL_TABLE: string = "http://apache.org/xml/properties/internal/symbol-table";
