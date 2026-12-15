@@ -25,6 +25,30 @@
    "to": "[\"core\", /^dom\\.Deferred/]"
   },
   {
+   "name": "clone() on this taken for an array's",
+   "file": "scripts/sax-frontier.ts",
+   "from": "virtual.set(`${c}#clone`, [c, r.name + r.descriptor]);",
+   "to": ""
+  },
+  {
+   "name": "a class in no layer passed over",
+   "file": "scripts/dom-layers.ts",
+   "from": "if (layer === undefined) throw new Error(`${cls} is in no layer of scripts/dom-layers.ts`);",
+   "to": "if (layer === undefined) return \"step 2\";"
+  },
+  {
+   "name": "DOMErrorHandlerWrapper in no layer",
+   "file": "scripts/dom-layers.ts",
+   "from": "|util\\.DOMErrorHandlerWrapper$",
+   "to": ""
+  },
+  {
+   "name": "what a held arm refers to counted as a reference",
+   "file": "scripts/dom-layers.ts",
+   "from": "|| waits.includes(target)) continue;",
+   "to": ") continue;"
+  },
+  {
    "name": "step 3 measured from step 2's trace",
    "file": "scripts/sax-frontier.ts",
    "from": "required(\"dom-touched.json\")",
@@ -35,6 +59,12 @@
    "file": "ledger/xerces-slice.json",
    "from": ";)V\",\n    \"setMutationEvents(Z)V\"\n",
    "to": ";)V\",\n    \"setMutationEvents(Z)V\", \"addEventListener()V\"\n"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "a clone() on a receiver not known passed over",
+   "reason": "the required code has no such call: each receiver is read from an array field or is this, so the error in scripts/sax-frontier.ts cannot fire on this jar; it is there for a method added to the slice later"
   }
  ]
 }

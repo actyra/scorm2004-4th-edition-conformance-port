@@ -73,9 +73,9 @@
    "to": ""
   },
   {
-   "name": "a virtual Object.clone taken for a call that may run an override",
+   "name": "an array's clone taken for a call that may run an override",
    "file": "scripts/sax-frontier.ts",
-   "from": "          if (k === ARRAY_CLONE) continue;\n",
+   "from": "            if (field?.kind === \"field\" && field.descriptor.startsWith(\"[\")) continue;\n",
    "to": ""
   },
   {

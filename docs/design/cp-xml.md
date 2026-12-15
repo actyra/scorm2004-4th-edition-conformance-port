@@ -773,20 +773,29 @@ schema validation, comes last.
    driver of its own, `oracle/DomParseDriver.java`. Over the 215 inputs it runs ADLDOMParser's non-validating parse,
    then the same parse without ADL's pruning, and on both Documents calls each of the 30 DOM and Xerces members
    that ADL's classes refer to (`ledger/jdk-surface.json`; the six classes are all the CP test's). 671 members run, in
-   108 classes. The same fixpoint as step 2's (`sax-frontier -- --dom`) then asks for 532 methods in 52 classes that
+   108 classes. The same fixpoint as step 2's (`sax-frontier -- --dom`) then asks for 533 methods in 52 classes that
    are not translated, most of them outside what the corpus runs: the evidence for those is scenarios recorded on
    Java 8. `ledger/dom-jdk-todo.json` lists the 73 JDK members without a shim, the org.w3c.dom interfaces' and
    DOMException's most of all.
 
    **The layers.** `scripts/dom-layers.ts` reads the references between them from the bytecode: no layer refers to a
-   later one, so each is translated, and tested, without those after it.
+   later one, so each is translated, and tested, without those after it. Two corrections to the first measurement,
+   both found while translating: a class with no layer was passed over, and util.DOMErrorHandlerWrapper, which
+   CoreDocumentImpl's constructor creates, was one (it now fails); and NodeImpl.cloneNode's `clone()` on itself was
+   taken for an array's, so CoreDocumentImpl.clone, its override, was missing.
+
+   **The draft.** `npm run draft-ts` (scripts/draft-ts.ts) writes a first TypeScript text of chosen classes from their
+   decompiled Java, with javac's syntax trees and types, and checks that each method refers to what its bytecode
+   refers to, as many times. The draft is not the translation: it is read against the Java, and the scenarios
+   recorded on Java 8 are what shows it right.
+
        14a. This measurement and plan.
-       14b. The core DOM: CoreDocumentImpl, the node classes and the maps (28 classes, 318 methods), and
-            DOMException; scenarios make Documents through CoreDocumentImpl's create methods. Likely more than one
-            pull request.
-       14c. DocumentImpl, DOMImplementationImpl, LCount and the events (7 classes, 35 methods).
+       14b. The draft tool and the corrections above; then the core DOM: CoreDocumentImpl, the node classes and the
+            maps, with util.DOMErrorHandlerWrapper (29 classes, 325 methods), and DOMException.
+       14c. DocumentImpl, DOMImplementationImpl, LCount and the events (7 classes, 35 methods), translated with the
+            core: only a DocumentImpl reaches the core's mutation event code.
        14d. The deferred DOM (16 classes, 120 methods).
-       14e. AbstractDOMParser and DOMParser (53 methods), with util.DOMErrorHandlerWrapper (6): then the unpruned
+       14e. AbstractDOMParser and DOMParser (53 methods): then the unpruned
             tree and the errors of every input against `cp-content.golden.json`'s "raw", with the deferred DOM and
             without it.
        14f. ADLDOMParser and DOMTreeUtility, against the pruned trees ("dom" in both goldens). ADLDOMParser's
