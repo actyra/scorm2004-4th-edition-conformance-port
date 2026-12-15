@@ -21,9 +21,11 @@ const SEE = `(() => { const out = []; const walk = (w, at) => { let d; try { d =
 
 /**
  * Whether every frame of a window has loaded, and every image in it: a page still loading can look the same for
- * seconds, and empty; and the log's icons are put on a page that has loaded, and come after their text.
+ * seconds, and empty; and the log's icons are put on a page that has loaded, and come after their text. Such an
+ * icon is a file:/// image, which Chrome refuses at once ("complete", with no pixels); what is seen is the site's
+ * copy, through a style rule (web/host/page.ts, D11), so that copy is what must have loaded.
  */
-const LOADED = `(() => { const walk = (w) => { let s; try { s = w.document.readyState; } catch { return true; } if (s !== "complete" || [...w.document.images].some((i) => !i.complete)) return false; for (let i = 0; i < w.frames.length; i++) if (!walk(w.frames[i])) return false; return true; }; return walk(window); })()`;
+const LOADED = `(() => { const shown = (w, i) => { if (!i.src.startsWith("file:")) return true; const m = /^url\\("(.*)"\\)$/.exec(w.getComputedStyle(i).content); if (m === null) return false; const c = new w.Image(); c.src = m[1]; return c.complete && c.naturalWidth > 0; }; const walk = (w) => { let s; try { s = w.document.readyState; } catch { return true; } if (s !== "complete" || [...w.document.images].some((i) => !i.complete || !shown(w, i))) return false; for (let i = 0; i < w.frames.length; i++) if (!walk(w.frames[i])) return false; return true; }; return walk(window); })()`;
 
 const BLUR = `(() => { const walk = (w) => { try { w.document.activeElement && w.document.activeElement.blur(); } catch {} for (let i = 0; i < w.frames.length; i++) walk(w.frames[i]); }; walk(window); })()`;
 
@@ -141,7 +143,8 @@ class Driver {
     for (const end = Date.now() + ms; Date.now() < end; await sleep(200)) {
       if ((await this.evaluate(`(() => { try { return !!(${expr}); } catch { return false; } })()`).catch(() => false)) === true) return;
     }
-    throw new Error(`timed out waiting for ${what}`);
+    const at = await this.evaluate(`JSON.stringify([location.href, document.readyState, navigator.serviceWorker.controller !== null])`).catch((e) => String(e));
+    throw new Error(`timed out waiting for ${what}, at ${String(at)}`);
   }
 
   /** What every window shows, once it has loaded and stopped changing. */

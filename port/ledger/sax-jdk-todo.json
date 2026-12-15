@@ -3,30 +3,5 @@
  "generator": "scripts/sax-jdk.ts (oracle/sax-loaded.json, ledger/xerces-slice.json, ledger/jdk-shims.json)",
  "classes": 115,
  "referenced": 178,
- "missing": {
-  "javax/xml/parsers/ParserConfigurationException.<init>:(Ljava/lang/String;)V": [
-   "org.apache.xerces.jaxp.SAXParserFactoryImpl"
-  ],
-  "javax/xml/parsers/SAXParser.<init>:()V": [
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "javax/xml/parsers/SAXParserFactory.<init>:()V": [
-   "org.apache.xerces.jaxp.SAXParserFactoryImpl"
-  ],
-  "javax/xml/parsers/SAXParserFactory.isNamespaceAware:()Z": [
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "javax/xml/parsers/SAXParserFactory.isValidating:()Z": [
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "org/xml/sax/XMLReader.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V": [
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "org/xml/sax/XMLReader.setFeature:(Ljava/lang/String;Z)V": [
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "org/xml/sax/XMLReader.setProperty:(Ljava/lang/String;Ljava/lang/Object;)V": [
-   "org.apache.xerces.jaxp.SAXParserImpl"
-  ]
- }
+ "missing": {}
 }

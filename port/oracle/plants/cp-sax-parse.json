@@ -1,0 +1,52 @@
+{
+ "plants": [
+  {
+   "name": "SAXParserFactory.newInstance: the system property not looked at (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "if (System.getProperty(\"javax.xml.parsers.SAXParserFactory\") !== null) {",
+   "to": "if (false) {"
+  },
+  {
+   "name": "SAXParserFactory.newInstance: another class (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "const SERVICE = \"org.apache.xerces.jaxp.SAXParserFactoryImpl\";",
+   "to": "const SERVICE = \"org.apache.xerces.jaxp.SAXParserImpl\";"
+  },
+  {
+   "name": "SAXParser.parse: the ErrorHandler not set (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "      reader.setErrorHandler(dh);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#<init>: namespaces not set (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "features/namespaces\", sAXParserFactory!.isNamespaceAware()",
+   "to": "features/namespaces\", !sAXParserFactory!.isNamespaceAware()"
+  },
+  {
+   "name": "SAXParserImpl#<init>: namespace-prefixes as the factory's namespaces (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "namespace-prefixes\", !sAXParserFactory",
+   "to": "namespace-prefixes\", sAXParserFactory"
+  },
+  {
+   "name": "XMLEntityScanner#scanContent: the column one short (hand)",
+   "file": "src/org/apache/xerces/impl/XMLEntityManager.ts",
+   "from": "    cur(this).columnNumber += n5 - n3;\n",
+   "to": "    cur(this).columnNumber += n5 - n3 - 1;\n"
+  },
+  {
+   "name": "AbstractSAXParser#startElement: the attributes' set left out (hand)",
+   "file": "src/org/apache/xerces/parsers/AbstractSAXParser.ts",
+   "from": "        this.fAttributesProxy!.setAttributes(xMLAttributes);\n        this.fContentHandler.startElement",
+   "to": "        this.fContentHandler.startElement"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "AbstractSAXParser#comment: the text's own offset (hand)",
+   "reason": "Equivalent over any document: the one caller, XMLDocumentFragmentScannerImpl.scanComment, passes its XMLStringBuffer, whose offset is always 0. xerces-sax-parser.json has the same plant and catches it, by calling comment with an offset."
+  }
+ ]
+}
