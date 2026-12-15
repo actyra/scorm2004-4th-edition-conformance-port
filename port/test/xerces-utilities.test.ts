@@ -6,9 +6,9 @@
  * translation, must equal oracle/golden/xerces-utilities.json (recorded from xercesImpl.jar on Java 8 by
  * oracle/call-oracle.js).
  *
- * XMLAttributesImpl, AugmentationsImpl, its SmallContainer and ValidationState are split
- * (translation-conventions.md section 2): test/xerces-split.test.ts holds their tags to the members step 2
- * needs (scripts/sax-frontier.ts). The rest are whole.
+ * AugmentationsImpl, its SmallContainer and ValidationState are split (translation-conventions.md section 2):
+ * test/xerces-split.test.ts holds their tags to the members step 2 needs (scripts/sax-frontier.ts). The rest are
+ * whole.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";

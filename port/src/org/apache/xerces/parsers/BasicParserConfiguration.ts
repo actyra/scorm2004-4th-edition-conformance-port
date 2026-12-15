@@ -98,6 +98,7 @@ import type { XMLParserConfiguration } from "../xni/parser/XMLParserConfiguratio
 
 export abstract class BasicParserConfiguration extends ParserConfigurationSettings implements XMLParserConfiguration {
   static override readonly $javaName: string = "org.apache.xerces.parsers.BasicParserConfiguration";
+  readonly $xmlParserConfiguration = true as const;
 
   protected static readonly VALIDATION: string = "http://xml.org/sax/features/validation";
   protected static readonly NAMESPACES: string = "http://xml.org/sax/features/namespaces";

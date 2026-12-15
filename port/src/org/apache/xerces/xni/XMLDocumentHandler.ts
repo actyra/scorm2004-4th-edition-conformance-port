@@ -65,14 +65,14 @@
 // The slice lists no member of its own (ledger/xerces-slice.json): the unit tag accounts for the unit, and the
 // signatures type its implementers and callers. getDocumentSource() is left out: no reached code calls it, and
 // its implementers' copies are outside the slice (XMLDTDValidator's among them), so nothing would implement
-// it. textDecl is textDecl$SSO, as in XMLDTDHandler (ledger/ts-names.json), so one class can implement both.
+// it. setDocumentSource is left out too: the configurations call it only on the validators and the namespace
+// binder, through those classes' types, and AbstractXMLDocumentParser's copy is outside the slice. textDecl is textDecl$SSO, as in XMLDTDHandler (ledger/ts-names.json), so one class can implement both.
 import type { Augmentations } from "./Augmentations.ts";
 import type { QName } from "./QName.ts";
 import type { XMLAttributes } from "./XMLAttributes.ts";
 import type { XMLLocator } from "./XMLLocator.ts";
 import type { XMLResourceIdentifier } from "./XMLResourceIdentifier.ts";
 import type { XMLString } from "./XMLString.ts";
-import type { XMLDocumentSource } from "./parser/XMLDocumentSource.ts";
 
 export interface XMLDocumentHandler {
   startDocument(xMLLocator: XMLLocator | null, string: string | null, augmentations: Augmentations | null): void;
@@ -93,5 +93,4 @@ export interface XMLDocumentHandler {
   startCDATA(augmentations: Augmentations | null): void;
   endCDATA(augmentations: Augmentations | null): void;
   endDocument(augmentations: Augmentations | null): void;
-  setDocumentSource(xMLDocumentSource: XMLDocumentSource | null): void;
 }

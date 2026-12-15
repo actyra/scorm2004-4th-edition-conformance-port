@@ -88,6 +88,8 @@ const HIERARCHY: Record<string, string> = {
   // org.xml.sax (src/java/sax.ts).
   SAXException: "Exception",
   SAXParseException: "SAXException",
+  SAXNotRecognizedException: "SAXException",
+  SAXNotSupportedException: "SAXException",
   ObjectFactory$ConfigurationError: "Error",
 };
 
@@ -126,6 +128,8 @@ const PACKAGE: Record<string, string> = {
   MalformedURLException: "java.net",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",
+  SAXNotRecognizedException: "org.xml.sax",
+  SAXNotSupportedException: "org.xml.sax",
   PrivilegedActionException: "java.security",
   ObjectFactory$ConfigurationError: "org.apache.xerces.util",
 };

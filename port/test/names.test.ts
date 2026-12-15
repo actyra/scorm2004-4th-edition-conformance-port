@@ -60,14 +60,15 @@ test("translated members use the names from ledger/ts-names.json", () => {
  * parse(...). scripts/ts-names.ts gives every JDK-declared list the bare name, so these collide, and the JDK
  * shims already suffix such overloads (src/java/io.ts: read$B, read$BII). The naming of each is decided with
  * the shim it implements, in the pull request that translates the family; until then no Xerces member with
- * one of these names may carry a tag. read is decided (#109, scripts/ts-names.ts JDK_OVERLOADS).
+ * one of these names may carry a tag. Decided in scripts/ts-names.ts JDK_OVERLOADS: read (#109), and getType,
+ * getValue and the SAX parser's parse (#130). parse stays here for DocumentBuilderImpl's fifteen lists.
  */
-const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", "parse", "setCols", "setRows", "setSize", "setValue", "setWidth", "startElement"];
+const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "parse", "setCols", "setRows", "setSize", "setValue", "setWidth", "startElement"];
 /**
  * Members with one of those names in a family with no conflict (no JDK supertype declares the name), with the
  * name the table gives them (null: the bare name). XMLConfigurationException.getType() (#113), in the family
  * of XNIException, whose JDK supertypes (RuntimeException up to Object) declare no getType. XMLAttributesImpl's
- * getIndex, getValue and setValue (#118): its family is the XNI XMLAttributes interface, XMLAttributesImpl and
+ * getIndex and setValue (#118): its family is the XNI XMLAttributes interface, XMLAttributesImpl and
  * DOMNormalizer$XMLAttributesProxy (every class in xercesImpl.jar that implements or extends either, by javap),
  * none with a JDK supertype; the SAX Attributes overloads are AbstractSAXParser$AttributesProxy's, which holds
  * an XMLAttributes by composition, and setValue's conflict is the HTML DOM's. Its own overloads take the
@@ -79,13 +80,14 @@ const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "getType", "getValue", 
  * extends it), so the bare name. DTDConfiguration's two parse methods (#129): their family is the parser
  * configurations (the XMLParserConfiguration and XMLPullParserConfiguration interfaces, and the seven classes in
  * xercesImpl.jar that implement them or extend one that does, by javap), under ParserConfigurationSettings and
- * Object, with no JDK supertype that declares parse; the conflicts are DocumentBuilderImpl's and DOMASBuilder's.
- * Its own two overloads take the family's suffixes.
+ * Object, with no JDK supertype that declares parse; the conflict is DocumentBuilderImpl's. Its own two overloads
+ * take the family's suffixes. AbstractSAXParser's startElement and endElement (#130): the same family of XNI
+ * document handlers, and its JDK supertypes, SAX's Parser and XMLReader, declare neither name. XMLParser's
+ * parse(XMLInputSource) and AbstractSAXParser's parse(InputSource) (#130): the family of the parsers, where the JDK
+ * (Parser and XMLReader) declares two lists, decided as the bare name and $S; DocumentBuilderImpl is in another.
  */
 const OUTSIDE_CONFLICTS: Record<string, string | null> = {
-  "java:org.apache.xerces.xni.parser.XMLConfigurationException#getType()S": null,
   "java:org.apache.xerces.util.XMLAttributesImpl#setValue(ILjava/lang/String;)V": null,
-  "java:org.apache.xerces.util.XMLAttributesImpl#getValue(I)Ljava/lang/String;": "getValue$I",
   "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;)I": "getIndex$S",
   "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;Ljava/lang/String;)I": "getIndex$SS",
   "java:org.apache.xerces.impl.dtd.XMLDTDValidator#startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V": null,
@@ -94,12 +96,16 @@ const OUTSIDE_CONFLICTS: Record<string, string | null> = {
   "java:org.apache.xerces.impl.XMLNamespaceBinder#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
   "java:org.apache.xerces.parsers.DTDConfiguration#parse(Z)Z": "parse$Z",
   "java:org.apache.xerces.parsers.DTDConfiguration#parse(Lorg/apache/xerces/xni/parser/XMLInputSource;)V": "parse$O",
+  "java:org.apache.xerces.parsers.AbstractSAXParser#startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V": null,
+  "java:org.apache.xerces.parsers.AbstractSAXParser#endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V": null,
+  "java:org.apache.xerces.parsers.XMLParser#parse(Lorg/apache/xerces/xni/parser/XMLInputSource;)V": "parse$XMLInputSource",
+  "java:org.apache.xerces.parsers.AbstractSAXParser#parse(Lorg/xml/sax/InputSource;)V": null,
 };
 
-test("the JDK-overload conflicts are the 12 Xerces ones left, and none is translated yet", () => {
+test("the JDK-overload conflicts are the 9 Xerces ones left, and none is translated yet", () => {
   const table = JSON.parse(readFileSync(new URL("../ledger/ts-names.json", import.meta.url), "utf8")) as { conflicts: string[]; names: Record<string, string> };
   for (const [k, name] of Object.entries(OUTSIDE_CONFLICTS)) assert.equal(table.names[k], name ?? undefined, `${k} takes ${name ?? "the bare name"}`);
-  assert.equal(table.conflicts.length, 12);
+  assert.equal(table.conflicts.length, 9);
   assert.deepEqual([...new Set(table.conflicts.map((c) => c.slice(0, c.indexOf(":"))))].sort(), XERCES_CONFLICT_NAMES);
   for (const c of table.conflicts) assert.match(c, / in the family of org\.apache\.(xerces|html|xml)\./);
   const tagged: string[] = [];
@@ -123,4 +129,18 @@ test("read's overloads take the shims' names, as scripts/ts-names.ts JDK_OVERLOA
   const ris = "java:org.apache.xerces.impl.XMLEntityManager$RewindableInputStream";
   assert.equal(names[`${ris}#read([BII)I`], "read$BII");
   assert.equal(names[`${ris}#read()I`], undefined);
+});
+
+test("the SAX parser's parse, getType and getValue take the names JDK_OVERLOADS decides (#130)", () => {
+  const names = (JSON.parse(readFileSync(new URL("../ledger/ts-names.json", import.meta.url), "utf8")) as { names: Record<string, string> }).names;
+  const S = "Ljava/lang/String;";
+  const proxy = "java:org.apache.xerces.parsers.AbstractSAXParser$AttributesProxy";
+  for (const m of ["getType", "getValue"]) {
+    assert.equal(names[`${proxy}#${m}(I)${S}`], undefined, m);
+    assert.equal(names[`${proxy}#${m}(${S})${S}`], `${m}$S`);
+    assert.equal(names[`${proxy}#${m}(${S}${S})${S}`], `${m}$SS`);
+  }
+  const sax = "java:org.apache.xerces.parsers.AbstractSAXParser";
+  assert.equal(names[`${sax}#parse(Lorg/xml/sax/InputSource;)V`], undefined);
+  assert.equal(names[`${sax}#parse(${S})V`], "parse$S");
 });

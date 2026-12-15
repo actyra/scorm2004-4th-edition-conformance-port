@@ -212,8 +212,8 @@ const attrs = (as: string, list: Att[]): Step[] => {
 };
 /**
  * The first n attributes of an XMLAttributes after the validator has had it: the count, then each one's prefix,
- * local part and uri (getName into a QName) and its type (the Attribute's field: the port's XMLAttributesImpl
- * translates no getType).
+ * local part and uri (getName into a QName) and its type (the Attribute's field, since getType(int) gives a list
+ * as NMTOKEN).
  */
 const inspect = (a: string, n: number): Step[] => [
   call(a, "getLength", "()I"),

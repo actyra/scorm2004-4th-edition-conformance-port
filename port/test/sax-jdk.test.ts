@@ -50,7 +50,9 @@ test("the list counts the classes whose code runs", () => {
   // 49 since #128: ClassLoader.loadClass, NoClassDefFoundError(String), Thread.getContextClassLoader,
   // doPrivileged(PrivilegedExceptionAction) and PrivilegedActionException.getException, ObjectFactory's and
   // SecuritySupport12's.
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 49]);
+  // 8 since #130: the SAX handlers', the two configuration exceptions' and LocatorImpl's members the SAX parser
+  // calls. Those left are the JAXP classes' (SAXParserImpl and SAXParserFactoryImpl).
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 8]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

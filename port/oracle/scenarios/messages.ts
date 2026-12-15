@@ -77,7 +77,13 @@ export interface Step {
   /** The xmlEntityResolver double's answers by literal system id, each a ref or null (oracle/call-oracle.js header). */
   byId?: Record<string, { ref: string } | null>;
   /** The saxErrorHandler double's exceptions to throw, by method; the saxEntityResolver double's, a ref (oracle/call-oracle.js header). */
-  throws?: Partial<Record<"warning" | "error" | "fatalError", { ref: string }>> | { ref: string };
+  throws?: Record<string, { ref: string }> | { ref: string };
+  /** The saxHandler double's kind: content, document, dtd, lexical or decl (oracle/call-oracle.js header). */
+  kind?: "content" | "document" | "dtd" | "lexical" | "decl";
+  /** The psvi double's kind and its two answers (oracle/call-oracle.js header). */
+  item?: "element" | "attribute";
+  attempted?: number;
+  normalized?: string | null;
   /** The saxEntityResolver double's answer: an InputSource ref, read at the call, or null (oracle/call-oracle.js header). */
   source?: { ref: string } | null;
   /** The classLoader double's resources by name, a ref or null (oracle/call-oracle.js header). */

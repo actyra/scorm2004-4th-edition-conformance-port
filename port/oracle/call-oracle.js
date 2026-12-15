@@ -121,6 +121,12 @@
  *        (saxEntityResolverDouble below) printing "resolveEntity <publicId> <systemId>" to System.err, then
  *        throwing the throws ref's exception, or answering the source ref (an InputSource) or null; exactly
  *        one of source and throws
+ *   { double: "saxHandler", kind: "content" | "document" | "dtd" | "lexical" | "decl", throws: { <method>: {ref} }, as: "c" }
+ *        a SAX handler of that kind (saxHandlerDouble below): an org.xml.sax ContentHandler, DocumentHandler or
+ *        DTDHandler, or an org.xml.sax.ext LexicalHandler or DeclHandler, printing "<kind>.<method>" and the
+ *        arguments to System.err at the call, then throwing the method's throws ref, or returning
+ *   { double: "psvi", item: "element" | "attribute", attempted: n, normalized: "<text>" | null, as: "v" }   a Xerces
+ *        ElementPSVI or AttributePSVI whose getValidationAttempted gives n and getSchemaNormalizedValue the text
  *   { double: "classLoader", resources: { "<name>": {ref} | null }, loadThrows: { "<class name>": {ref} }, as: "l" }
  *        a java.lang.ClassLoader (classLoaderDouble below) printing each call to System.err: "getResourceAsStream
  *        <name>", answering the name's ref (an inputStream double, read at the call) or null, and null for a
@@ -1064,6 +1070,81 @@ function saxEntityResolverDouble(s, refs) {
   });
 }
 
+/** The methods of each kind of saxHandler double. */
+var SAX_HANDLERS = {
+  content: { cls: "org.xml.sax.ContentHandler", methods: ["setDocumentLocator", "startDocument", "endDocument", "startPrefixMapping", "endPrefixMapping", "startElement", "endElement", "characters", "ignorableWhitespace", "processingInstruction"] },
+  document: { cls: "org.xml.sax.DocumentHandler", methods: ["setDocumentLocator", "startDocument", "endDocument", "startElement", "endElement", "characters", "ignorableWhitespace", "processingInstruction"] },
+  dtd: { cls: "org.xml.sax.DTDHandler", methods: ["notationDecl", "unparsedEntityDecl"] },
+  lexical: { cls: "org.xml.sax.ext.LexicalHandler", methods: ["startDTD", "endDTD", "startEntity", "endEntity", "startCDATA", "endCDATA", "comment"] },
+  decl: { cls: "org.xml.sax.ext.DeclHandler", methods: ["elementDecl", "attributeDecl", "internalEntityDecl", "externalEntityDecl"] },
+};
+
+/**
+ * The saxHandler double (header). Everything is printed at the call, since the parser reuses its attributes
+ * object and its buffers, and its locator is live: a string in brackets (null bare); characters, whitespace and a
+ * comment as the offset, the length and the text in that range of the array; attributes as their count and, of a
+ * ContentHandler, each one's uri, local name, qualified name, type, value and value by its name, of a
+ * DocumentHandler each one's type and value (AttributeList.getName is outside the slice); a locator as its system
+ * id, printed again at each startElement.
+ */
+function saxHandlerDouble(s, refs) {
+  var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var isRef = function (v) { return v !== null && typeof v === "object" && !Array.isArray(v) && Object.keys(v).join() === "ref" && own(refs, v.ref); };
+  if (typeof s.kind !== "string" || !own(SAX_HANDLERS, s.kind)) throw new Error("saxHandler double: kind must be content, document, dtd, lexical or decl");
+  var k = SAX_HANDLERS[s.kind];
+  var t = s.throws === undefined ? {} : s.throws;
+  if (t === null || typeof t !== "object" || Array.isArray(t) || !Object.keys(t).every(function (m) { return k.methods.indexOf(m) >= 0 && isRef(t[m]); })) throw new Error("saxHandler double: throws must map the kind's methods to a ref");
+  if (s.source !== undefined) throw new Error("double step: source belongs to the saxEntityResolver double only");
+  var q = function (v) { return v === null ? "null" : "[" + v + "]"; };
+  var range = function (ch, start, length) { return start + " " + length + " " + q(new JString(ch, start, length)); };
+  var locator = null;
+  var say = function (method, parts) {
+    System.err.println([s.kind + "." + method].concat(parts).join(" "));
+    if (own(t, method)) Box.raise(refs[t[method].ref]);
+  };
+  var strings = function (method) { return function () { say(method, Array.prototype.slice.call(arguments).map(q)); }; };
+  var chars = function (method) { return function (ch, start, length) { say(method, [range(ch, start, length)]); }; };
+  var where = function () { return "@" + (locator === null ? "none" : q(locator.getSystemId())); };
+  var impl = {};
+  k.methods.forEach(function (m) { impl[m] = strings(m); });
+  if (s.kind === "lexical") impl.comment = chars("comment");
+  if (s.kind === "content" || s.kind === "document") {
+    impl.setDocumentLocator = function (l) { locator = l; say("setDocumentLocator", [where()]); };
+    impl.characters = chars("characters");
+    impl.ignorableWhitespace = chars("ignorableWhitespace");
+  }
+  if (s.kind === "content") {
+    impl.startElement = function (uri, local, qName, atts) {
+      var n = atts.getLength();
+      var each = [];
+      for (var i = 0; i < n; i++) each.push([atts.getURI(i), atts.getLocalName(i), atts.getQName(i), atts.getType(i), atts.getValue(i), atts.getValue(atts.getQName(i))].map(q).join(""));
+      say("startElement", [q(uri), q(local), q(qName), n].concat(each, [where()]));
+    };
+  }
+  if (s.kind === "document") {
+    impl.startElement = function (name, atts) {
+      var n = atts.getLength();
+      var each = [];
+      for (var i = 0; i < n; i++) each.push([atts.getType(i), atts.getValue(i)].map(q).join(""));
+      say("startElement", [q(name), n].concat(each, [where()]));
+    };
+  }
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls(k.cls)));
+  return new Adapter(impl);
+}
+
+/** The psvi double (header). */
+function psviDouble(s) {
+  if (s.item !== "element" && s.item !== "attribute") throw new Error("psvi double: item must be element or attribute");
+  if (typeof s.attempted !== "number" || s.attempted !== (s.attempted | 0)) throw new Error("psvi double: attempted must be an int");
+  if (s.normalized !== null && typeof s.normalized !== "string") throw new Error("psvi double: normalized must be a string or null");
+  var Adapter = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.xni.psvi." + (s.item === "element" ? "ElementPSVI" : "AttributePSVI"))));
+  return new Adapter({
+    getValidationAttempted: function () { return s.attempted; },
+    getSchemaNormalizedValue: function () { return s.normalized; },
+  });
+}
+
 /** The classLoader double (header): prints each call, then answers a resource's ref or null, or throws a class's ref or asks the scenario's loader. */
 function classLoaderDouble(s, refs) {
   var own = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
@@ -1408,7 +1489,19 @@ function step(s, refs) {
     MADE_DOUBLES.push([saxResolver, s.double]);
     return saxResolver;
   }
-  if (s.throws !== undefined) throw new Error("double step: throws belongs to the saxErrorHandler and saxEntityResolver doubles only");
+  if (s.double === "saxHandler") {
+    var saxSink = saxHandlerDouble(s, refs);
+    MADE_DOUBLES.push([saxSink, s.double]);
+    return saxSink;
+  }
+  if (s.kind !== undefined) throw new Error("double step: kind belongs to the saxHandler double only");
+  if (s.throws !== undefined) throw new Error("double step: throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only");
+  if (s.double === "psvi") {
+    var psvi = psviDouble(s);
+    MADE_DOUBLES.push([psvi, s.double]);
+    return psvi;
+  }
+  if (s.item !== undefined || s.attempted !== undefined || s.normalized !== undefined) throw new Error("double step: item, attempted and normalized belong to the psvi double only");
   if (s.source !== undefined) throw new Error("double step: source belongs to the saxEntityResolver double only");
   if (s.double === "classLoader") {
     var classLoader = classLoaderDouble(s, refs);

@@ -19,82 +19,6 @@
   "javax/xml/parsers/SAXParserFactory.isValidating:()Z": [
    "org.apache.xerces.jaxp.SAXParserImpl"
   ],
-  "org/xml/sax/ContentHandler.characters:([CII)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.endDocument:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.endElement:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.endPrefixMapping:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.ignorableWhitespace:([CII)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.processingInstruction:(Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.setDocumentLocator:(Lorg/xml/sax/Locator;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.startDocument:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.startElement:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ContentHandler.startPrefixMapping:(Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DTDHandler.notationDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DTDHandler.unparsedEntityDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.characters:([CII)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.endDocument:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.endElement:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.ignorableWhitespace:([CII)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.processingInstruction:(Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.setDocumentLocator:(Lorg/xml/sax/Locator;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.startDocument:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/DocumentHandler.startElement:(Ljava/lang/String;Lorg/xml/sax/AttributeList;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXException.<init>:(Ljava/lang/Exception;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXException.<init>:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXNotRecognizedException.<init>:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXNotSupportedException.<init>:(Ljava/lang/String;)V": [
-   "org.apache.xerces.jaxp.SAXParserImpl",
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/SAXParseException.<init>:(Ljava/lang/String;Lorg/xml/sax/Locator;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
   "org/xml/sax/XMLReader.setErrorHandler:(Lorg/xml/sax/ErrorHandler;)V": [
    "org.apache.xerces.jaxp.SAXParserImpl"
   ],
@@ -103,54 +27,6 @@
   ],
   "org/xml/sax/XMLReader.setProperty:(Ljava/lang/String;Ljava/lang/Object;)V": [
    "org.apache.xerces.jaxp.SAXParserImpl"
-  ],
-  "org/xml/sax/ext/DeclHandler.attributeDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/DeclHandler.elementDecl:(Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/DeclHandler.externalEntityDecl:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/DeclHandler.internalEntityDecl:(Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.comment:([CII)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.endCDATA:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.endDTD:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.endEntity:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.startCDATA:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.startDTD:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/ext/LexicalHandler.startEntity:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/helpers/LocatorImpl.<init>:()V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/helpers/LocatorImpl.setColumnNumber:(I)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/helpers/LocatorImpl.setLineNumber:(I)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/helpers/LocatorImpl.setPublicId:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
-  ],
-  "org/xml/sax/helpers/LocatorImpl.setSystemId:(Ljava/lang/String;)V": [
-   "org.apache.xerces.parsers.AbstractSAXParser"
   ]
  }
 }

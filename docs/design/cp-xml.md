@@ -718,7 +718,18 @@ schema validation, comes last.
                 the original has them: a first try that throws leaves fInputSource set, so the next
                 parse(boolean) starts on it again; and parse(boolean) with no input source scans with a
                 scanner never reset, a NullPointerException;
-           13b. XMLParser, AbstractXMLDocumentParser, AbstractSAXParser with its proxies, and SAXParser;
+           13b. (#130) XMLParser (6 members), AbstractXMLDocumentParser (22), AbstractSAXParser (54) with
+                AttributesProxy (10) and LocatorProxy (3), and SAXParser (5): every member the slice lists.
+                XMLAttributesImpl becomes whole with them (getType(int) and getValue by name), and the PSVI
+                interfaces get their unit tags. 60 scenarios (2391 steps) recorded on Java 8: whole
+                documents with all five SAX handlers, a SAXException and a RuntimeException out of every
+                callback, and each of the eight ways parse(InputSource) turns what it catches into what it
+                throws. No arm is held: the schema-normalized values only a schema validator gives come from
+                doubles of the PSVI interfaces, and the SAX1 DocumentHandler, whose setter is outside the
+                slice, from setting the field. AbstractXMLDocumentParser's callbacks that AbstractSAXParser
+                overrides are abstract in the port, since their empty bodies are outside the slice. Kept as
+                the original has them: comment passes offset 0, not the text's own (javap: iconst_0), and
+                fParseInProgress is never set, so PAR011 is reached only by setting the field;
            13c. SAXParserImpl, SAXParserFactoryImpl and DefaultValidationErrorHandler, and the SAX parse
                 over every input against both goldens.
            DTDConfiguration's
@@ -726,15 +737,15 @@ schema validation, comes last.
            jar's only callers), which finds DTDDVFactoryImpl by name, so DTDConfiguration.ts must import
            DTDDVFactoryImpl.ts: DTDDVFactory.ts cannot, since the implementation extends it and the cycle
            would leave the superclass undefined when the subclass's module runs (#120).
-           From #127 and #128, entry 13 also: runs #127's equivalent plant (SAXException(Exception)
-           taking the wrapped exception's message as its own) again against its scenarios, since the SAX
-           parser makes that exception; records parses where the SAX ErrorHandler and EntityResolver
-           throw; and settles ObjectFactory's production path. In production java.home is unset, so
-           createObject opens "null\lib\propertiesFilename", and without a host file system the
-           port's FileInputStream refuses with a plain Error, which escapes createObject's
-           catch (Exception) where the plug-in's JRE gives FileNotFoundException (the file is not in a
-           JRE) and goes on. Entry 13 must give that open the plug-in's answer, or pin java.home and the
-           file system, before a parse reaches createObject outside a scenario.
+           From #127 and #128, settled in 13b: #127's equivalent plant (SAXException(Exception) taking the
+           wrapped exception's message as its own) is still equivalent against the SAX parser's scenarios,
+           which make that exception; parses where the SAX ErrorHandler and EntityResolver throw are
+           recorded; and ObjectFactory's production path works as it is. The page's JVM sets no java.home,
+           so createObject opens "null\lib\propertiesFilename"; the page gives a file system
+           (web/host/jvm.ts), where that open is a FileNotFoundException, as in the plug-in's JRE, which
+           has no such file, and createObject goes on to StandardParserConfiguration
+           (test/xerces-sax-parser-host.test.ts). Without a host file system the open still refuses with a
+           plain Error.
 
        A class the fixpoint reaches mostly whole is translated whole, and its PR says so.
 
