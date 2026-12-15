@@ -110,7 +110,7 @@ class Driver {
     await c.send("Target.setAutoAttach", { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
     // The site's root registers the worker and goes on to main.htm.
     await this.go("");
-    await this.until("the suite's first page under the worker", `location.pathname.endsWith("/TestSuite/main.htm") && document.readyState === "complete" && navigator.serviceWorker.controller !== null`);
+    await this.until("the suite's first page under the worker", `(document.getElementById("launch-suite") && !document.getElementById("launch-suite").disabled ? (document.getElementById("launch-suite").click(), false) : location.pathname.endsWith("/TestSuite/main.htm") && document.readyState === "complete" && navigator.serviceWorker.controller !== null)`);
   }
 
   private async prepare(session: string): Promise<void> {

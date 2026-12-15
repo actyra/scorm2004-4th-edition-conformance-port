@@ -12,8 +12,8 @@
  *                                    each reference that names a carried file in another case gets an identical
  *                                    copy at that spelling, and a folder spelled otherwise is mirrored whole
  *                                    (all listed in site/case-copies.txt)
- *   site/index.html                  the site's root, which only sends the browser to TestSuite/main.htm, the
- *                                    page the installer's shortcut opened; it carries the port's version
+ *   site/index.html                  Actyra's launch and disclaimer page; opens the original front page on request
+ *   site/disclaimer.html             the port's independence, licensing and liability notice
  *   site/sco-folders.html            the port's own SCO folders page (docs/design/page-host.md D9), not one of
  *                                    ADL's: it puts a SCO's folder on the page host's disk; with its script,
  *                                    site/port/sco-folders.js
@@ -39,6 +39,11 @@ const port = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(port, "..", "legacy", "extracted", "PrimaryVolumePath", "ADL", "SCORM_2004_4th_Ed_TS_V1.0_ST");
 const site = join(port, "site");
 const version: string = JSON.parse(readFileSync(join(port, "package.json"), "utf8")).version;
+// Keep Actyra's notice separate from the original ADL pages.
+const disclaimer = readFileSync(join(port, "..", "DISCLAIMER.md"), "utf8");
+const escapeNotice = (text: string): string => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const disclaimerBody = disclaimer.trim().split(/\r?\n\r?\n/).slice(1).map(p => "<p>" + escapeNotice(p) + "</p>").join("\n");
+const disclaimerPage = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Independence, licensing and disclaimer</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem}a{color:inherit}</style></head><body><main><h1>Independence, licensing and disclaimer</h1>${disclaimerBody}<p><a href="NOTICE.txt">Notices and licenses</a> · <a href="./">Test suite home</a></p></main></body></html>`;
 const WEB_FOLDERS = ["TestSuite", "css", "images"];
 
 /** References the original makes to files its installer does not have: left dead, as in the original. */
@@ -206,16 +211,26 @@ writeFileSync(
 <html lang="en" data-version="${version}">
 <head>
 <meta charset="utf-8">
-<title>ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)</title>
+<title>SCORM 2004 4th Edition Test Suite | Actyra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.7rem 1.2rem;cursor:pointer}a{color:inherit}</style>
 </head>
 <body>
-<p><a href="TestSuite/main.htm">TestSuite/main.htm</a></p>
-<p>v${version}</p>
+<main><h1>SCORM 2004 4th Edition Test Suite</h1>
+<h2>Independence, licensing and disclaimer</h2>
+${disclaimerBody}
+<p><a href="NOTICE.txt">Notices and licenses</a> · <a href="disclaimer.html">Full disclaimer</a> · <a href="sco-folders.html">SCO folders utility</a></p>
+<p><button type="button" id="launch-suite">Open test suite</button></p>
+<p id="launch-status" role="status"></p>
+<noscript>JavaScript is required to initialize the browser-based test suite.</noscript>
+<p>v${version}</p></main>
 <script>
 // The page host's service worker (docs/design/page-host.md, D3) must control the suite's pages before they
 // load, so it is registered here first; then the browser goes on to the page the installer's shortcut opened.
 // Without service workers, or if the worker does not take control in 10 s, the pages show as without Java.
-(function () {
+document.getElementById("launch-suite").addEventListener("click", function () {
+  this.disabled = true;
+  document.getElementById("launch-status").textContent = "Initializing the test suite…";
   var gone = false;
   function go() { if (!gone) { gone = true; location.replace("TestSuite/main.htm"); } }
   if (!("serviceWorker" in navigator)) { go(); return; }
@@ -223,7 +238,7 @@ writeFileSync(
   if (navigator.serviceWorker.controller) { go(); return; }
   navigator.serviceWorker.addEventListener("controllerchange", go);
   navigator.serviceWorker.register("sw.js").catch(go);
-})();
+});
 </script>
 </body>
 </html>
@@ -255,12 +270,14 @@ test serves it from its folder on the disk, so its scripts, styles and pictures 
 <h2>On the disk</h2>
 <ul id="folders"></ul>
 <p><a id="suite" href="./">On to the Test Suite</a> (through the site's root, which starts the page host)</p>
+<p>Independent self-test, provided as is, without warranties. Use at your own risk. <a href="disclaimer.html">Full disclaimer and licensing</a>.</p>
 <p>v${version} &middot; <a href="NOTICE.txt">Notices and licenses</a></p>
 <script src="port/sco-folders.js"></script>
 </body>
 </html>
 `,
 );
+writeFileSync(join(site, "disclaimer.html"), disclaimerPage);
 // The page host (docs/design/page-host.md): the port's classes as one script, each page's host script, the worker.
 const bundle = buildPortBundle(site);
 // The notices and licenses (NOTICE, section 3): the site serves ADL's jars, and port/jvm.js holds the port's
@@ -283,7 +300,7 @@ writeFileSync(join(site, "case-copies.txt"), copies.map(([p, f]) => `${p} <- ${f
 writeFileSync(join(site, ".nojekyll"), "");
 // Every served path in exact case (what the Pages artifact holds on Linux), for web/verify/site-e2e.ts: on a
 // case-blind disk two spellings are one directory entry, so the listing cannot be read back from the disk.
-const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "port/sco-folders.js", "port/log-view.js", ...NOTICES.map(([to]) => to)].sort();
+const served = [...plan.keys(), "index.html", "version.txt", "case-copies.txt", ".nojekyll", "files.txt", "sw.js", "port/jvm.js", "port/host.js", "sco-folders.html", "disclaimer.html", "port/sco-folders.js", "port/log-view.js", ...NOTICES.map(([to]) => to)].sort();
 writeFileSync(join(site, "files.txt"), served.join("\n") + "\n");
 
 if (problems.length) {

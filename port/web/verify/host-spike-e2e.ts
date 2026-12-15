@@ -74,7 +74,7 @@ async function run(label: string, userAgent: string | null, wantNetscape: boolea
   };
 
   await send("Page.navigate", { url: origin + BASE });
-  if (!(await waitFor("the root to reach main.htm under the worker", `location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null`))) return;
+  if (!(await waitFor("the root to reach main.htm under the worker", `(document.getElementById("launch-suite") && !document.getElementById("launch-suite").disabled ? (document.getElementById("launch-suite").click(), false) : location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null)`))) return;
   const mainHead = (await evaluate(`[...document.head.children].slice(0, 2).map(e => e.tagName + " " + (e.getAttribute("src") ?? ""))`)) as string[];
   const wantTop = [`SCRIPT ${BASE}port/jvm.js`, `SCRIPT ${BASE}port/host.js`];
   if (JSON.stringify(mainHead) !== JSON.stringify(wantTop)) problems.push(`${label}: main.htm's <head> starts ${JSON.stringify(mainHead)}, not ${JSON.stringify(wantTop)}`);

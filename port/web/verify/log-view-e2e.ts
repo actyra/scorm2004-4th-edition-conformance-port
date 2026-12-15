@@ -130,7 +130,7 @@ let session = false;
   const tab = await openTab(label);
   step("opening the site and SCORTEMain.htm");
   await tab.send("Page.navigate", { url: origin + BASE });
-  if (await tab.waitFor("the root to reach main.htm under the worker", `location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null`)) {
+  if (await tab.waitFor("the root to reach main.htm under the worker", `(document.getElementById("launch-suite") && !document.getElementById("launch-suite").disabled ? (document.getElementById("launch-suite").click(), false) : location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null)`)) {
     await tab.send("Page.navigate", { url: origin + BASE + "TestSuite/scoRTE/SCORTEMain.htm" });
     if (await tab.waitFor("the instructions page and its JVM", `top.frames[1].document.getElementById("continue1").disabled === false && top.__scorm2004Jvm !== undefined`)) {
       step("putting a log folder on the disk");

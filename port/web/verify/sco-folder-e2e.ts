@@ -116,7 +116,7 @@ await (async (): Promise<void> => {
   const session = await openTab("session");
   step("session: opening the site and SCORTEMain.htm");
   await session.send("Page.navigate", { url: origin + BASE });
-  if (!(await session.waitFor("the root to reach main.htm under the worker", `location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null`))) return;
+  if (!(await session.waitFor("the root to reach main.htm under the worker", `(document.getElementById("launch-suite") && !document.getElementById("launch-suite").disabled ? (document.getElementById("launch-suite").click(), false) : location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null)`))) return;
   await session.send("Page.navigate", { url: origin + BASE + "TestSuite/scoRTE/SCORTEMain.htm" });
   if (!(await session.waitFor("the Continue button of step 1 and the JVM", `${instr}.document.getElementById("continue1").disabled === false && top.__scorm2004Jvm !== undefined`))) return;
   await session.evaluate(`top.__scorm2004Jvm.restored`);
@@ -149,7 +149,7 @@ await (async (): Promise<void> => {
   await first.send("DOM.setFileInputFiles", { files: [folder], objectId: await first.objectId(`document.getElementById("folder")`) });
   if (!(await first.waitFor("the folder to be kept", `document.getElementById("status").dataset.state === "done"`))) return;
   await first.evaluate(`document.getElementById("suite").click()`, true);
-  if (!(await first.waitFor("the link to reach main.htm under the worker", `location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null`))) return;
+  if (!(await first.waitFor("the link to reach main.htm under the worker", `(document.getElementById("launch-suite") && !document.getElementById("launch-suite").disabled ? (document.getElementById("launch-suite").click(), false) : location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null)`))) return;
   await first.send("Page.navigate", { url: origin + BASE + "TestSuite/scoRTE/SCORTEMain.htm" });
   if (!(await first.waitFor("the Continue button of step 1 and the JVM", `${instr}.document.getElementById("continue1").disabled === false && top.__scorm2004Jvm !== undefined`))) return;
   await first.evaluate(`top.__scorm2004Jvm.restored`);

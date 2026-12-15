@@ -88,8 +88,12 @@ async function evaluate(expr: string): Promise<unknown> {
   return r.result.value;
 }
 
-// 1. The root sends the browser to the front page.
+// 1. The root presents Actyra's notice before opening the original front page.
 await open("");
+if (!(await evaluate('document.body.innerText.includes("without warranties") && !!document.getElementById("launch-suite")'))) problems.push("the Actyra launch page does not show the disclaimer and launch button");
+await evaluate('document.getElementById("launch-suite").click()');
+for (let i = 0; i < 60 && !(await evaluate('location.pathname === '+JSON.stringify(BASE+"TestSuite/main.htm")+' && document.readyState === "complete"')); i++) await new Promise(r => setTimeout(r, 250));
+await new Promise(r => setTimeout(r, 1500));
 const front = await evaluate("location.pathname");
 if (front !== BASE + "TestSuite/main.htm") problems.push(`the site root ends at ${String(front)}, not ${BASE}TestSuite/main.htm`);
 // 2. The front page is ADL's, with what About.js writes.

@@ -157,7 +157,7 @@ async function readyToBegin(label: string): Promise<Tab | null> {
   const tab = await openTab(label);
   step(`${label}: opening the site`);
   await tab.send("Page.navigate", { url: origin + BASE });
-  if (!(await tab.waitFor("the root to reach main.htm under the worker", `location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null`))) return null;
+  if (!(await tab.waitFor("the root to reach main.htm under the worker", `(document.getElementById("launch-suite") && !document.getElementById("launch-suite").disabled ? (document.getElementById("launch-suite").click(), false) : location.pathname === ${JSON.stringify(BASE + "TestSuite/main.htm")} && document.readyState === "complete" && navigator.serviceWorker.controller !== null)`))) return null;
   step(`${label}: opening SCORTEMain.htm`);
   await tab.send("Page.navigate", { url: origin + BASE + "TestSuite/scoRTE/SCORTEMain.htm" });
   if (!(await tab.waitFor("the Continue button of step 1", `${instr}.document.getElementById("continue1").disabled === false`))) return null;
