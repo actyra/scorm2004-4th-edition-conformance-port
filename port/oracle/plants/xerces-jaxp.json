@@ -1,0 +1,202 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.jaxp.SAXParserImpl#setFeatures: equality (SAXParserImpl.ts line 108)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "    if (hashtable !== null) {",
+   "to": "    if (hashtable === null) {"
+  },
+  {
+   "name": "org.apache.xerces.jaxp.SAXParserImpl#setProperty: equality (SAXParserImpl.ts line 125)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "    if (string === \"http://java.sun.com/xml/jaxp/properties/schemaLanguage\") {",
+   "to": "    if (string !== \"http://java.sun.com/xml/jaxp/properties/schemaLanguage\") {"
+  },
+  {
+   "name": "org.apache.xerces.jaxp.SAXParserImpl#setProperty: constant (SAXParserImpl.ts line 126)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "      if (object === \"http://www.w3.org/2001/XMLSchema\") {",
+   "to": "      if (object === \"http://www.w3.org/2002/XMLSchema\") {"
+  },
+  {
+   "name": "org.apache.xerces.jaxp.DefaultValidationErrorHandler#<init>: constant (DefaultValidationErrorHandler.ts line 83)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "    this.errorCount = 0;",
+   "to": "    this.errorCount = 1;"
+  },
+  {
+   "name": "org.apache.xerces.jaxp.DefaultValidationErrorHandler#error: relational (DefaultValidationErrorHandler.ts line 93)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "    if (this.errorCount >= DefaultValidationErrorHandler.ERROR_COUNT_LIMIT) {",
+   "to": "    if (this.errorCount > DefaultValidationErrorHandler.ERROR_COUNT_LIMIT) {"
+  },
+  {
+   "name": "org.apache.xerces.jaxp.DefaultValidationErrorHandler#error: equality (DefaultValidationErrorHandler.ts line 96)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "    if (this.errorCount === 0) {",
+   "to": "    if (this.errorCount !== 0) {"
+  },
+  {
+   "name": "org.apache.xerces.jaxp.DefaultValidationErrorHandler#<clinit>: constant (DefaultValidationErrorHandler.ts line 113)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "    DefaultValidationErrorHandler.ERROR_COUNT_LIMIT = 10;",
+   "to": "    DefaultValidationErrorHandler.ERROR_COUNT_LIMIT = 11;"
+  },
+  {
+   "name": "SAXParserImpl#<init>: the features left out (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "    this.setFeatures(hashtable);\n  }\n  static",
+   "to": "  }\n  static"
+  },
+  {
+   "name": "SAXParserImpl#<init>: namespace-prefixes as the factory's namespaces (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "namespace-prefixes\", !sAXParserFactory",
+   "to": "namespace-prefixes\", sAXParserFactory"
+  },
+  {
+   "name": "SAXParserImpl#<init>: validation not set (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "    this.xmlReader.setFeature(\"http://xml.org/sax/features/validation\", sAXParserFactory!.isValidating());\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#<init>: namespaces not set (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "    this.xmlReader.setFeature(\"http://xml.org/sax/features/namespaces\", sAXParserFactory!.isNamespaceAware());\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#setProperty: the schema language not kept (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "        this.schemaLanguage = \"http://www.w3.org/2001/XMLSchema\";\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#setProperty: the schema language not cleared (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "        this.schemaLanguage = null;\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#setProperty: the schema feature not set (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "        this.xmlReader!.setFeature(\"http://apache.org/xml/features/validation/schema\", true);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#setProperty: the schema feature not cleared (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "        this.xmlReader!.setFeature(\"http://apache.org/xml/features/validation/schema\", false);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#setProperty: another schema language accepted (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "        throw JavaSAXNotSupportedException.new$S(\"Unsupported schema language\");\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserImpl#setProperty: other names dropped (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserImpl.ts",
+   "from": "      this.xmlReader!.setProperty(string, object);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParserFactoryImpl#newSAXParser: the features left out (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserFactoryImpl.ts",
+   "from": "SAXParserImpl.new$OO(this, this.features)",
+   "to": "SAXParserImpl.new$OO(this, null)"
+  },
+  {
+   "name": "SAXParserFactoryImpl#newSAXParser: no message (hand)",
+   "file": "src/org/apache/xerces/jaxp/SAXParserFactoryImpl.ts",
+   "from": "new$S(sAXException.getMessage())",
+   "to": "new$S(null)"
+  },
+  {
+   "name": "DefaultValidationErrorHandler#error: the count kept at 0 (hand)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "    ++this.errorCount;\n",
+   "to": ""
+  },
+  {
+   "name": "DefaultValidationErrorHandler#<clinit>: a limit of 9 (hand)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "ERROR_COUNT_LIMIT = 10;",
+   "to": "ERROR_COUNT_LIMIT = 9;"
+  },
+  {
+   "name": "DefaultValidationErrorHandler#error: a null system id as empty (hand)",
+   "file": "src/org/apache/xerces/jaxp/DefaultValidationErrorHandler.ts",
+   "from": "string = \"null\";",
+   "to": "string = \"\";"
+  },
+  {
+   "name": "SAXParser.parse: a null source not refused (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "    if (is === null) throwJava(\"IllegalArgumentException\", \"InputSource cannot be null\");\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParser.parse: the ContentHandler not set (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "      reader.setContentHandler(dh);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParser.parse: the EntityResolver not set (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "      reader.setEntityResolver(dh);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParser.parse: the ErrorHandler not set (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "      reader.setErrorHandler(dh);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParser.parse: the DTDHandler not set (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "      reader.setDTDHandler(dh);\n",
+   "to": ""
+  },
+  {
+   "name": "SAXParser.parse: a null handler set (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "    if (dh !== null) {\n      reader.setContentHandler(dh);",
+   "to": "    {\n      reader.setContentHandler(dh);"
+  },
+  {
+   "name": "SAXParserFactory: validating at first (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "private validating = false;",
+   "to": "private validating = true;"
+  },
+  {
+   "name": "SAXParserFactory: namespace-aware at first (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "private namespaceAware = false;",
+   "to": "private namespaceAware = true;"
+  },
+  {
+   "name": "SAXParserFactory.setValidating: sets the other flag (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "    this.validating = validating;",
+   "to": "    this.namespaceAware = validating;"
+  },
+  {
+   "name": "ParserConfigurationException: another class (hand)",
+   "file": "src/java/jaxp.ts",
+   "from": "new JavaParserConfigurationException(\"ParserConfigurationException\"",
+   "to": "new JavaParserConfigurationException(\"SAXException\""
+  },
+  {
+   "name": "DefaultHandler.fatalError: returns (hand)",
+   "file": "src/java/sax.ts",
+   "from": "    throw deref(e);\n",
+   "to": ""
+  }
+ ]
+}

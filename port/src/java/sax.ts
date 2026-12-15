@@ -1,21 +1,12 @@
 /**
  * org.xml.sax, as far as ADL's SAX content handlers, Xerces's SAX wrappers and Xerces's SAX parser use the types
- * (the parser is the translated one): DefaultHandler as a superclass, Attributes (read by index), SAXException and
+ * (the parser is the translated one): DefaultHandler, Attributes (read by index), SAXException and
  * its three subclasses, InputSource, LocatorImpl, and the interfaces a parser reports through: ErrorHandler,
- * EntityResolver, ContentHandler, DocumentHandler, DTDHandler, LexicalHandler and DeclHandler.
+ * EntityResolver, ContentHandler, DocumentHandler, DTDHandler, LexicalHandler and DeclHandler; and XMLReader.
  */
 import { registerClass } from "./classes.ts";
 import type { JavaInputStream, JavaReader } from "./io.ts";
-import { JavaException } from "./runtime.ts";
-
-/**
- * org.xml.sax.helpers.DefaultHandler, as a superclass: its constructor does nothing, and the callbacks a
- * subclass does not override are no-ops in the JDK. Only the callbacks ADL's handlers override are called
- * here, so none of the no-ops is ported.
- */
-export class DefaultHandler {
-  static readonly $javaName: string = "org.xml.sax.helpers.DefaultHandler";
-}
+import { JavaException, deref } from "./runtime.ts";
 
 /**
  * org.xml.sax.Attributes, the methods translated code calls or implements: the names scripts/ts-names.ts gives the
@@ -401,3 +392,54 @@ registerClass(JavaLocatorImpl);
 registerClass(JavaSAXParseException);
 registerClass(JavaInputSource);
 registerClass(JavaAttributes);
+
+/** org.xml.sax.XMLReader, the methods the JAXP classes call on the parser. */
+export interface JavaXMLReader {
+  setFeature(name: string | null, value: boolean): void;
+  setProperty(name: string | null, value: unknown): void;
+  setEntityResolver(resolver: JavaEntityResolver | null): void;
+  setDTDHandler(handler: JavaDTDHandler | null): void;
+  setContentHandler(handler: JavaContentHandler | null): void;
+  setErrorHandler(handler: JavaErrorHandler | null): void;
+  parse(input: JavaInputSource | null): void;
+}
+
+/**
+ * org.xml.sax.helpers.DefaultHandler: every callback of EntityResolver, DTDHandler, ContentHandler and ErrorHandler a
+ * no-op, but that resolveEntity gives null and fatalError throws its argument (a null one: NullPointerException, as
+ * athrow). skippedEntity is left out, since the translated parser never calls it.
+ */
+export class DefaultHandler implements JavaEntityResolver, JavaDTDHandler, JavaContentHandler, JavaErrorHandler {
+  static readonly $javaName: string = "org.xml.sax.helpers.DefaultHandler";
+  static readonly $jdkMethods: Readonly<Record<string, string>> = {
+    "warning(Lorg/xml/sax/SAXParseException;)V": "warning",
+    "error(Lorg/xml/sax/SAXParseException;)V": "error",
+    "fatalError(Lorg/xml/sax/SAXParseException;)V": "fatalError",
+    "resolveEntity(Ljava/lang/String;Ljava/lang/String;)Lorg/xml/sax/InputSource;": "resolveEntity",
+  };
+  static new$(): DefaultHandler {
+    return new DefaultHandler();
+  }
+  resolveEntity(_publicId: string | null, _systemId: string | null): JavaInputSource | null {
+    return null;
+  }
+  notationDecl(_name: string | null, _publicId: string | null, _systemId: string | null): void {}
+  unparsedEntityDecl(_name: string | null, _publicId: string | null, _systemId: string | null, _notationName: string | null): void {}
+  setDocumentLocator(_locator: JavaSaxLocator | null): void {}
+  startDocument(): void {}
+  endDocument(): void {}
+  startPrefixMapping(_prefix: string | null, _uri: string | null): void {}
+  endPrefixMapping(_prefix: string | null): void {}
+  startElement(_uri: string | null, _localName: string | null, _qName: string | null, _atts: JavaSaxAttributes | null): void {}
+  endElement(_uri: string | null, _localName: string | null, _qName: string | null): void {}
+  characters(_ch: Uint16Array | null, _start: number, _length: number): void {}
+  ignorableWhitespace(_ch: Uint16Array | null, _start: number, _length: number): void {}
+  processingInstruction(_target: string | null, _data: string | null): void {}
+  warning(_e: JavaSAXParseException | null): void {}
+  error(_e: JavaSAXParseException | null): void {}
+  fatalError(e: JavaSAXParseException | null): void {
+    throw deref(e);
+  }
+}
+
+registerClass(DefaultHandler);

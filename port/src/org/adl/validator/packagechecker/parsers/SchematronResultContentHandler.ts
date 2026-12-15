@@ -23,7 +23,7 @@ import { JavaArrayList } from "../../../../../java/collections.ts";
 import { javaSplit } from "../../../../../java/regex.ts";
 import { at, deref } from "../../../../../java/runtime.ts";
 import { DefaultHandler } from "../../../../../java/sax.ts";
-import type { JavaAttributes, JavaSAXParseException } from "../../../../../java/sax.ts";
+import type { JavaSAXParseException, JavaSaxAttributes } from "../../../../../java/sax.ts";
 import { ValidatorMessage } from "../../util/ValidatorMessage.ts";
 
 export class SchematronResultContentHandler extends DefaultHandler {
@@ -37,14 +37,14 @@ export class SchematronResultContentHandler extends DefaultHandler {
     // super(): org.xml.sax.helpers.DefaultHandler
     this.mMessageList = JavaArrayList.new$<ValidatorMessage>();
   }
-  static new$(): SchematronResultContentHandler {
+  static override new$(): SchematronResultContentHandler {
     const o = new SchematronResultContentHandler();
     o.init$();
     return o;
   }
 
   // @port java:org.adl.validator.packagechecker.parsers.SchematronResultContentHandler#startElement(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/xml/sax/Attributes;)V
-  startElement(_string: string | null, _string2: string | null, string3: string | null, attributes: JavaAttributes | null): void {
+  override startElement(_string: string | null, _string2: string | null, string3: string | null, attributes: JavaSaxAttributes | null): void {
     if (deref(string3) === "svrl:successful-assert" && attributes !== null) {
       const n = attributes.getLength();
       for (let i = 0; i < n; i++) {
@@ -61,17 +61,17 @@ export class SchematronResultContentHandler extends DefaultHandler {
   }
 
   // @port java:org.adl.validator.packagechecker.parsers.SchematronResultContentHandler#warning(Lorg/xml/sax/SAXParseException;)V
-  warning(sAXParseException: JavaSAXParseException | null): void {
+  override warning(sAXParseException: JavaSAXParseException | null): void {
     deref(sAXParseException).printStackTrace();
   }
 
   // @port java:org.adl.validator.packagechecker.parsers.SchematronResultContentHandler#error(Lorg/xml/sax/SAXParseException;)V
-  error(sAXParseException: JavaSAXParseException | null): void {
+  override error(sAXParseException: JavaSAXParseException | null): void {
     deref(sAXParseException).printStackTrace();
   }
 
   // @port java:org.adl.validator.packagechecker.parsers.SchematronResultContentHandler#fatalError(Lorg/xml/sax/SAXParseException;)V
-  fatalError(sAXParseException: JavaSAXParseException | null): void {
+  override fatalError(sAXParseException: JavaSAXParseException | null): void {
     deref(sAXParseException).printStackTrace();
   }
 }

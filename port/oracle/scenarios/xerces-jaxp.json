@@ -1,0 +1,1941 @@
+[
+ {
+  "name": "newInstance: the class the service entry names, and its flags",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "get": "f",
+    "field": "features"
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "isNamespaceAware",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "isNamespaceAware",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "f",
+    "method": "isNamespaceAware",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserFactoryImpl",
+    "desc": "()V",
+    "args": [],
+    "as": "g"
+   },
+   {
+    "call": "g",
+    "method": "isNamespaceAware",
+    "desc": "()Z",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "newSAXParser: validating false, namespace-aware false",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "get": "pr",
+    "field": "fConfiguration",
+    "as": "cfg"
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ],
+    "as": "eh"
+   }
+  ]
+ },
+ {
+  "name": "newSAXParser: validating false, namespace-aware true",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "get": "pr",
+    "field": "fConfiguration",
+    "as": "cfg"
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ],
+    "as": "eh"
+   }
+  ]
+ },
+ {
+  "name": "newSAXParser: validating true, namespace-aware false",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "get": "pr",
+    "field": "fConfiguration",
+    "as": "cfg"
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ],
+    "as": "eh"
+   }
+  ]
+ },
+ {
+  "name": "newSAXParser: validating true, namespace-aware true",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "get": "pr",
+    "field": "fConfiguration",
+    "as": "cfg"
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ],
+    "as": "eh"
+   }
+  ]
+ },
+ {
+  "name": "SAXParserImpl's constructor: its features",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": [],
+    "as": "no"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": [],
+    "as": "yes"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "hashtable": [],
+    "as": "none"
+   },
+   {
+    "hashtable": [
+     [
+      "http://apache.org/xml/features/continue-after-fatal-error",
+      {
+       "ref": "yes"
+      }
+     ]
+    ],
+    "as": "known"
+   },
+   {
+    "hashtable": [
+     [
+      "http://xml.org/sax/features/validation",
+      {
+       "ref": "yes"
+      }
+     ],
+     [
+      "http://apache.org/xml/features/continue-after-fatal-error",
+      {
+       "ref": "no"
+      }
+     ]
+    ],
+    "as": "two"
+   },
+   {
+    "hashtable": [
+     [
+      "urn:other",
+      {
+       "ref": "yes"
+      }
+     ]
+    ],
+    "as": "unknown"
+   },
+   {
+    "hashtable": [
+     [
+      "http://xml.org/sax/features/string-interning",
+      {
+       "ref": "no"
+      }
+     ]
+    ],
+    "as": "refused"
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserImpl",
+    "desc": "(Ljavax/xml/parsers/SAXParserFactory;Ljava/util/Hashtable;)V",
+    "args": [
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "none"
+     }
+    ],
+    "as": "pnone"
+   },
+   {
+    "call": "pnone",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "rnone"
+   },
+   {
+    "call": "rnone",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "rnone",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserImpl",
+    "desc": "(Ljavax/xml/parsers/SAXParserFactory;Ljava/util/Hashtable;)V",
+    "args": [
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "known"
+     }
+    ],
+    "as": "pknown"
+   },
+   {
+    "call": "pknown",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "rknown"
+   },
+   {
+    "call": "rknown",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "rknown",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserImpl",
+    "desc": "(Ljavax/xml/parsers/SAXParserFactory;Ljava/util/Hashtable;)V",
+    "args": [
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "two"
+     }
+    ],
+    "as": "ptwo"
+   },
+   {
+    "call": "ptwo",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "rtwo"
+   },
+   {
+    "call": "rtwo",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "rtwo",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserImpl",
+    "desc": "(Ljavax/xml/parsers/SAXParserFactory;Ljava/util/Hashtable;)V",
+    "args": [
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "unknown"
+     }
+    ],
+    "as": "punknown"
+   },
+   {
+    "call": "punknown",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "runknown"
+   },
+   {
+    "call": "runknown",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "runknown",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserImpl",
+    "desc": "(Ljavax/xml/parsers/SAXParserFactory;Ljava/util/Hashtable;)V",
+    "args": [
+     {
+      "ref": "f"
+     },
+     {
+      "ref": "refused"
+     }
+    ],
+    "as": "prefused"
+   },
+   {
+    "call": "prefused",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "rrefused"
+   },
+   {
+    "call": "rrefused",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "rrefused",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "new": "org.apache.xerces.jaxp.SAXParserImpl",
+    "desc": "(Ljavax/xml/parsers/SAXParserFactory;Ljava/util/Hashtable;)V",
+    "args": [
+     null,
+     null
+    ],
+    "as": "q"
+   }
+  ]
+ },
+ {
+  "name": "newSAXParser: what the constructor throws as a ParserConfigurationException",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": [],
+    "as": "no"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "isValidating",
+    "desc": "()Z",
+    "args": [],
+    "as": "yes"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "hashtable": [
+     [
+      "urn:other",
+      {
+       "ref": "yes"
+      }
+     ]
+    ],
+    "as": "unknown"
+   },
+   {
+    "set": "f",
+    "field": "features",
+    "value": {
+     "ref": "unknown"
+    }
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p",
+    "thrownAs": "e"
+   },
+   {
+    "call": "e",
+    "method": "getMessage",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "hashtable": [
+     [
+      "http://xml.org/sax/features/string-interning",
+      {
+       "ref": "no"
+      }
+     ]
+    ],
+    "as": "refused"
+   },
+   {
+    "set": "f",
+    "field": "features",
+    "value": {
+     "ref": "refused"
+    }
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p2"
+   },
+   {
+    "set": "f",
+    "field": "features",
+    "value": null
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p3"
+   }
+  ]
+ },
+ {
+  "name": "setProperty: the schema language, and other names",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage",
+     "http://www.w3.org/2001/XMLSchema"
+    ]
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage",
+     "http://relaxng.org/ns/structure/1.0"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage",
+     {
+      "ref": "f"
+     }
+    ]
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage",
+     null
+    ]
+   },
+   {
+    "get": "p",
+    "field": "schemaLanguage"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/lexical-handler",
+     "a String"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/lexical-handler",
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "urn:other",
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     "http://www.w3.org/2001/XMLSchema"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "parse: a null source, no handler, and a DefaultHandler",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "new": "org.xml.sax.helpers.DefaultHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     null,
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     null,
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a><b c='1'/>t</a>"
+    ],
+    "as": "rda"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "ina"
+   },
+   {
+    "call": "ina",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rda"
+     }
+    ]
+   },
+   {
+    "call": "ina",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/a/a.xml"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "ina"
+     },
+     null
+    ]
+   },
+   {
+    "get": "pr",
+    "field": "fContentHandler"
+   },
+   {
+    "get": "pr",
+    "field": "fDTDHandler"
+   },
+   {
+    "get": "pr",
+    "field": "fConfiguration",
+    "as": "cfg"
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ]
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver"
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u' NDATA n><!ELEMENT a (b)><!ELEMENT b EMPTY>]><?pi d?><x:a xmlns:x='urn:x'> <b/> t</x:a>"
+    ],
+    "as": "rdb"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "inb"
+   },
+   {
+    "call": "inb",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rdb"
+     }
+    ]
+   },
+   {
+    "call": "inb",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/a/b.xml"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "inb"
+     },
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "pr",
+    "field": "fContentHandler",
+    "as": "ch"
+   },
+   {
+    "get": "pr",
+    "field": "fDTDHandler",
+    "as": "dh"
+   },
+   {
+    "same": [
+     "h",
+     "ch"
+    ]
+   },
+   {
+    "same": [
+     "h",
+     "dh"
+    ]
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ]
+   },
+   {
+    "call": "cfg",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver"
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a>"
+    ],
+    "as": "rdc"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "inc"
+   },
+   {
+    "call": "inc",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rdc"
+     }
+    ]
+   },
+   {
+    "call": "inc",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/a/c.xml"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "inc"
+     },
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a></b>"
+    ],
+    "as": "rdd"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "ind"
+   },
+   {
+    "call": "ind",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rdd"
+     }
+    ]
+   },
+   {
+    "call": "ind",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/a/d.xml"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "ind"
+     },
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "parse: a validating parser's own handler prints ten errors",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "javax.xml.parsers.SAXParserFactory",
+    "method": "newInstance",
+    "desc": "()Ljavax/xml/parsers/SAXParserFactory;",
+    "args": [],
+    "as": "f"
+   },
+   {
+    "call": "f",
+    "method": "setValidating",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "setNamespaceAware",
+    "desc": "(Z)V",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "f",
+    "method": "newSAXParser",
+    "desc": "()Ljavax/xml/parsers/SAXParser;",
+    "args": [],
+    "as": "p"
+   },
+   {
+    "call": "p",
+    "method": "getXMLReader",
+    "desc": "()Lorg/xml/sax/XMLReader;",
+    "args": [],
+    "as": "pr"
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "pr",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespace-prefixes"
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE r [<!ELEMENT r EMPTY>]><r><x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n<x/>\n</r>"
+    ],
+    "as": "rdv"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "inv"
+   },
+   {
+    "call": "inv",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rdv"
+     }
+    ]
+   },
+   {
+    "call": "inv",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/a/v.xml"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "inv"
+     },
+     null
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<r/>"
+    ],
+    "as": "rdw"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "inw"
+   },
+   {
+    "call": "inw",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rdw"
+     }
+    ]
+   },
+   {
+    "call": "inw",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "inw"
+     },
+     null
+    ]
+   },
+   {
+    "new": "org.xml.sax.helpers.DefaultHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<r/>"
+    ],
+    "as": "rdz"
+   },
+   {
+    "new": "org.xml.sax.InputSource",
+    "desc": "()V",
+    "args": [],
+    "as": "inz"
+   },
+   {
+    "call": "inz",
+    "method": "setCharacterStream",
+    "desc": "(Ljava/io/Reader;)V",
+    "args": [
+     {
+      "ref": "rdz"
+     }
+    ]
+   },
+   {
+    "call": "inz",
+    "method": "setSystemId",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "http://h/a/z.xml"
+    ]
+   },
+   {
+    "call": "p",
+    "method": "parse",
+    "desc": "(Lorg/xml/sax/InputSource;Lorg/xml/sax/helpers/DefaultHandler;)V",
+    "args": [
+     {
+      "ref": "inz"
+     },
+     {
+      "ref": "h"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DefaultValidationErrorHandler: the notice, the limit, and nulls",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "new": "org.apache.xerces.jaxp.DefaultValidationErrorHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "get": "org.apache.xerces.jaxp.DefaultValidationErrorHandler",
+    "field": "ERROR_COUNT_LIMIT"
+   },
+   {
+    "get": "h",
+    "field": "errorCount"
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "h",
+    "field": "errorCount"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V",
+    "args": [
+     "said",
+     "pub",
+     "http://h/s.xml",
+     3,
+     7
+    ],
+    "as": "e"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V",
+    "args": [
+     null,
+     "pub",
+     null,
+     -1,
+     7
+    ],
+    "as": "n"
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "h",
+    "field": "errorCount"
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "n"
+     }
+    ]
+   },
+   {
+    "get": "h",
+    "field": "errorCount"
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "get": "h",
+    "field": "errorCount"
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DefaultHandler: the error callbacks and resolveEntity",
+  "err": true,
+  "props": {
+   "org.apache.xerces.xni.parser.XMLParserConfiguration": "org.apache.xerces.parsers.StandardParserConfiguration"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "new": "org.xml.sax.helpers.DefaultHandler",
+    "desc": "()V",
+    "args": [],
+    "as": "h"
+   },
+   {
+    "new": "org.xml.sax.SAXParseException",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V",
+    "args": [
+     "said",
+     "pub",
+     "http://h/s.xml",
+     3,
+     7
+    ],
+    "as": "e"
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "warning",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "error",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     {
+      "ref": "e"
+     }
+    ]
+   },
+   {
+    "call": "h",
+    "method": "fatalError",
+    "desc": "(Lorg/xml/sax/SAXParseException;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "h",
+    "method": "resolveEntity",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)Lorg/xml/sax/InputSource;",
+    "args": [
+     "pub",
+     "sys"
+    ]
+   }
+  ]
+ }
+]

@@ -128,6 +128,10 @@ const goldens = readdirSync(join(port, "oracle", "golden")).map((f) => {
   const plants = existsSync(plantFile) ? (JSON.parse(readFileSync(plantFile, "utf8")) as { plants: unknown[] }).plants.length : null;
   return { name: f.replace(/\.json$/, ""), recorded: (j.scenarios ?? j.cases ?? []).length, plants };
 });
+/** The manifests parsed whole (test/cp-sax-parse.test.ts), and the faults planted in that check. */
+const corpus = (JSON.parse(readFileSync(join(port, "oracle", "cp-content.golden.json"), "utf8")) as { inputs: { sax: { events: unknown[] } }[] }).inputs;
+const corpusEvents = corpus.reduce((n, i) => n + i.sax.events.length, 0);
+const corpusPlants = (JSON.parse(readFileSync(join(port, "oracle", "plants", "cp-sax-parse.json"), "utf8")) as { plants: unknown[] }).plants.length;
 const jdk = JSON.parse(readFileSync(join(port, "oracle", "jdk-golden.json"), "utf8")) as unknown[] | { results: unknown[] };
 const jdkCases = (Array.isArray(jdk) ? jdk : jdk.results).length;
 
@@ -235,6 +239,9 @@ ${files(r)}${r.answers.total > 0 ? `\n<p>The SCO's calls are listed in <a href="
 <ul class="cols">
 ${goldens.map((g) => `<li>${esc(g.name)}: ${num(g.recorded)}${g.plants === null ? "" : `, ${num(g.plants)} faults`}</li>`).join("\n")}
 </ul>
+
+<h3>Reading the manifests</h3>
+<p>The Content Package test starts by reading the package's <code>imsmanifest.xml</code> with the XML parser the suite ships. The original's parser and the port's each read ${num(corpus.length)} manifests: those of the 188 LMS test packages, and copies changed on purpose, most of them broken. The port's parser must report the same ${num(corpusEvents)} events in the same order, with the same text, line and column, and the same errors. ${num(corpusPlants)} faults have been put into the port to show that this check fails. The Content Package test itself is not ported yet.</p>
 
 <h2>To make this document again</h2>
 <p>On Windows, with Chrome, Java 8 and a JDK, in <code>port/</code>:</p>

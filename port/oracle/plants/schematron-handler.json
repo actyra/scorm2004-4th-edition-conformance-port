@@ -123,26 +123,26 @@
     {
       "name": "warning: null tolerated",
       "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
-      "from": "  warning(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
-      "to": "  warning(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
+      "from": "  override warning(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  override warning(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
     },
     {
       "name": "error: null tolerated",
       "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
-      "from": "  error(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
-      "to": "  error(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
+      "from": "  override error(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  override error(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
     },
     {
       "name": "fatalError: null tolerated",
       "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
-      "from": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
-      "to": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
+      "from": "  override fatalError(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  override fatalError(sAXParseException: JavaSAXParseException | null): void {\n    sAXParseException?.printStackTrace();"
     },
     {
       "name": "fatalError: rethrown",
       "file": "src/org/adl/validator/packagechecker/parsers/SchematronResultContentHandler.ts",
-      "from": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
-      "to": "  fatalError(sAXParseException: JavaSAXParseException | null): void {\n    throw deref(sAXParseException);"
+      "from": "  override fatalError(sAXParseException: JavaSAXParseException | null): void {\n    deref(sAXParseException).printStackTrace();",
+      "to": "  override fatalError(sAXParseException: JavaSAXParseException | null): void {\n    throw deref(sAXParseException);"
     },
     {
       "name": "Attributes: count one fewer",

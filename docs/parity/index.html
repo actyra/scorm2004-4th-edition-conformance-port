@@ -21,7 +21,7 @@ tr { break-inside: avoid; } h2, h3, h4 { break-after: avoid; } @media print { h2
 </head>
 <body>
 <h1>The original and the port, side by side</h1>
-<p>ADL SCORM 2004 4th Edition Test Suite, Version 1.0 (Self Test). Port version 0.145.0. December 15, 2026. The PDF of this page is made again when anything on it but this line changes, so it can name an earlier version and date.</p>
+<p>ADL SCORM 2004 4th Edition Test Suite, Version 1.0 (Self Test). Port version 0.146.0. December 15, 2026. The PDF of this page is made again when anything on it but this line changes, so it can name an earlier version and date.</p>
 
 <h2>Result</h2>
 <p><b>Every part ported so far matches the original in everything compared.</b> 37 screens, 511 SCORM calls made by a running SCO and 50 files the suite wrote were compared. The content package test, the LMS test and the manifest utility are not ported yet, so the port cannot run them.</p>
@@ -39,7 +39,7 @@ tr { break-inside: avoid; } h2, h3, h4 { break-after: avoid; } @media print { h2
 </table>
 
 <h2>How it was compared</h2>
-<p>The original is ADL's own Java, unmodified, running in Java 1.8.0_491. The port is the TypeScript that replaces it. Both sides show ADL's own pages in the same browser (Chrome 158.0.8127.108), and a program takes both through the same clicks and typing. The pages are served as ADL wrote them, with one addition: the script tags that stand in for the Java plug-in. So any difference on a screen comes from the one thing that differs: the Java, or the port of it.</p>
+<p>The original is ADL's own Java, unmodified, running in Java 1.8.0_491. The port is the TypeScript that replaces it. Both sides show ADL's own pages in the same browser (Chrome 159.0.8154.59), and a program takes both through the same clicks and typing. The pages are served as ADL wrote them, with one addition: the script tags that stand in for the Java plug-in. So any difference on a screen comes from the one thing that differs: the Java, or the port of it.</p>
 <p>At each step the program compares:</p>
 <ul>
 <li>the screenshot, pixel by pixel;</li>
@@ -340,7 +340,7 @@ tr { break-inside: avoid; } h2, h3, h4 { break-after: avoid; } @media print { h2
 <section class="step"><h4>The test's first screen</h4>
 <p class="did">Opened TestSuite/LMSRTE/LMSRTEMain.htm.</p>
 <div class="pair"><figure><figcaption>Original</figcaption><img class="shot" src="images/lms/original/start.png" alt="The original: The test's first screen"></figure><figure><figcaption>Port</figcaption><img class="shot" src="images/lms/port/start.png" alt="The port: The test's first screen"></figure></div>
-<p class="found"><span class="diff">Different</span> 21,697 of 1,152,000 pixels differ; text or fields differ; messages the same.</p>
+<p class="found"><span class="diff">Different</span> 37,407 of 1,152,000 pixels differ; text or fields differ; messages the same.</p>
 <div class="said">Messages shown on both sides:<ul><li>Browser not tested.</li></ul></div>
 </section>
 
@@ -437,6 +437,7 @@ tr { break-inside: avoid; } h2, h3, h4 { break-after: avoid; } @media print { h2
 <li>xerces-entity-scanner: 14, 90 faults</li>
 <li>xerces-error-reporter: 9, 48 faults</li>
 <li>xerces-exceptions: 4, 28 faults</li>
+<li>xerces-jaxp: 12, 33 faults</li>
 <li>xerces-message-formatter: 4, 14 faults</li>
 <li>xerces-namespace-binder: 22, 56 faults</li>
 <li>xerces-object-factory: 22, 50 faults</li>
@@ -451,6 +452,9 @@ tr { break-inside: avoid; } h2, h3, h4 { break-after: avoid; } @media print { h2
 <li>xerces-utilities: 11, 78 faults</li>
 <li>xerces-xmlchar: 15, 20 faults</li>
 </ul>
+
+<h3>Reading the manifests</h3>
+<p>The Content Package test starts by reading the package's <code>imsmanifest.xml</code> with the XML parser the suite ships. The original's parser and the port's each read 215 manifests: those of the 188 LMS test packages, and copies changed on purpose, most of them broken. The port's parser must report the same 63,796 events in the same order, with the same text, line and column, and the same errors. 7 faults have been put into the port to show that this check fails. The Content Package test itself is not ported yet.</p>
 
 <h2>To make this document again</h2>
 <p>On Windows, with Chrome, Java 8 and a JDK, in <code>port/</code>:</p>

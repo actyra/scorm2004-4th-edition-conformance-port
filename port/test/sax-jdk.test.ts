@@ -52,7 +52,8 @@ test("the list counts the classes whose code runs", () => {
   // SecuritySupport12's.
   // 8 since #130: the SAX handlers', the two configuration exceptions' and LocatorImpl's members the SAX parser
   // calls. Those left are the JAXP classes' (SAXParserImpl and SAXParserFactoryImpl).
-  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 8]);
+  // 0 since #131: the JAXP classes'.
+  assert.deepEqual([todo.classes, todo.referenced, Object.keys(todo.missing).length], [115, 178, 0]);
   assert.ok(!("java/text/MessageFormat.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;" in todo.missing));
   assert.ok(!("java/util/MissingResourceException.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" in todo.missing));
   // XMLMessageFormatter needs nothing more.

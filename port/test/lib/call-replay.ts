@@ -433,7 +433,8 @@ function method(javaClass: string, key: string, receiver: Record<string, unknown
     // A JDK shim class (no ledger unit) answers only the methods its $jdkMethods lists (descriptor key to
     // TypeScript name), as its $jdkFactories lists its constructors. So does a test double a call step calls
     // (test/lib/doubles.ts: the entity handler and resolver), under the name of the interface it implements.
-    const jdk = ((receiver.constructor as unknown as Record<string, unknown>).$jdkMethods ?? {}) as Record<string, string>;
+    // A static call's receiver is the shim class itself, and $jdkStatics lists its static methods.
+    const jdk = ((typeof receiver === "function" ? (receiver as Record<string, unknown>).$jdkStatics : (receiver.constructor as unknown as Record<string, unknown>).$jdkMethods) ?? {}) as Record<string, string>;
     const f = Object.prototype.hasOwnProperty.call(jdk, key) ? receiver[jdk[key]] : undefined;
     if (typeof f === "function") return (f as (...a: unknown[]) => unknown).bind(receiver);
     throw new Error(`replay: ${javaClass} has no ADL member ${key}`);

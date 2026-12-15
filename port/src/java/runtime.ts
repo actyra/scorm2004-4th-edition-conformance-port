@@ -86,6 +86,7 @@ const HIERARCHY: Record<string, string> = {
   URI$MalformedURIException: "IOException",
   MalformedURLException: "IOException",
   // org.xml.sax (src/java/sax.ts).
+  ParserConfigurationException: "Exception",
   SAXException: "Exception",
   SAXParseException: "SAXException",
   SAXNotRecognizedException: "SAXException",
@@ -126,6 +127,7 @@ const PACKAGE: Record<string, string> = {
   InvalidDatatypeValueException: "org.apache.xerces.impl.dv",
   URI$MalformedURIException: "org.apache.xerces.util",
   MalformedURLException: "java.net",
+  ParserConfigurationException: "javax.xml.parsers",
   SAXException: "org.xml.sax",
   SAXParseException: "org.xml.sax",
   SAXNotRecognizedException: "org.xml.sax",

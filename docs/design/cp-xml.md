@@ -730,8 +730,21 @@ schema validation, comes last.
                 overrides are abstract in the port, since their empty bodies are outside the slice. Kept as
                 the original has them: comment passes offset 0, not the text's own (javap: iconst_0), and
                 fParseInProgress is never set, so PAR011 is reached only by setting the field;
-           13c. SAXParserImpl, SAXParserFactoryImpl and DefaultValidationErrorHandler, and the SAX parse
-                over every input against both goldens.
+           13c. (#131) SAXParserImpl (6 members), SAXParserFactoryImpl (3) and DefaultValidationErrorHandler
+                (whole, 5), the last of step 2: scripts/sax-frontier.ts has no method left to translate and
+                ledger/sax-jdk-todo.json no member left without a shim. 12 scenarios (239 steps) recorded
+                on Java 8. src/java/jaxp.ts has the JDK's side: SAXParser.parse(InputSource, DefaultHandler),
+                the factory's flags, and SAXParserFactory.newInstance(), which in the suite finds
+                xercesImpl.jar's service entry, so the port makes SAXParserFactoryImpl by name; it refuses a
+                value in the javax.xml.parsers.SAXParserFactory system property, which nothing in the suite
+                sets, and does not look for the jaxp.properties the JRE does not have. DefaultHandler's
+                callbacks are ported, since a parser now calls them.
+                Then the SAX parse over every input: test/cp-sax-parse.test.ts makes the parser as ADL's
+                ValidatorSaxParser does, on the page's JVM, and parses the 215 manifests of the corpus in
+                memory. All 63796 events of cp-content.golden.json's SAX streams come out the same, with
+                their arguments, lines and columns, and so do cp-parse.golden.json's SAX errors, results
+                and exceptions. ADL's three classes over the parser (FileHandler, ValidatorSaxParser and
+                WellformednessSaxParser) are stood in for by the test until their step translates them.
            DTDConfiguration's
            constructor calls `DTDDVFactory.getInstance()` (javap: it and NonValidatingConfiguration are the
            jar's only callers), which finds DTDDVFactoryImpl by name, so DTDConfiguration.ts must import
