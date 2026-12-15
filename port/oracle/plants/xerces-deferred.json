@@ -1,0 +1,1268 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.dom.DeferredAttrImpl#synchronizeData: equality (DeferredAttrImpl.ts line 102)",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    this.isSpecified$Z((var2 & 32) !== 0);",
+   "to": "    this.isSpecified$Z((var2 & 32) === 0);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredAttrNSImpl#synchronizeData: relational (DeferredAttrNSImpl.ts line 103)",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    if (var2 < 0) {",
+   "to": "    if (var2 <= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredAttrNSImpl#synchronizeData: constant (DeferredAttrNSImpl.ts line 107)",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "      var3 = javaSubstring(this.name$$AttrImpl!, 0, var2);",
+   "to": "      var3 = javaSubstring(this.name$$AttrImpl!, 1, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#<init>: constant (DeferredDocumentImpl.ts line 143)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    this.fNodeCount = 0;",
+   "to": "    this.fNodeCount = 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredDocument: constant (DeferredDocumentImpl.ts line 159)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    return this.createNode(9);",
+   "to": "    return this.createNode(10);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredDocumentType: constant (DeferredDocumentImpl.ts line 164)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var4 = this.createNode(10);",
+   "to": "    const var4 = this.createNode(11);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setInternalSubset: constant (DeferredDocumentImpl.ts line 179)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  setInternalSubset$IS(var1: number, var2: string | null): void {\n    const var3 = var1 >> 11;",
+   "to": "  setInternalSubset$IS(var1: number, var2: string | null): void {\n    const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredNotation: constant (DeferredDocumentImpl.ts line 189)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var5 = this.createNode(12);",
+   "to": "    const var5 = this.createNode(13);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredEntity: constant (DeferredDocumentImpl.ts line 205)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var6 = this.createNode(6);",
+   "to": "    const var6 = this.createNode(7);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getDeferredEntityBaseURI: equality (DeferredDocumentImpl.ts line 228)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (var1 !== -1) {",
+   "to": "    if (var1 === -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setEntityInfo: equality (DeferredDocumentImpl.ts line 240)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var4 = this.getNodeExtra$IZ(var1, false);\n    if (var4 !== -1) {",
+   "to": "    const var4 = this.getNodeExtra$IZ(var1, false);\n    if (var4 === -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setEntityInfo: constant (DeferredDocumentImpl.ts line 241)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      const var5 = var4 >> 11;",
+   "to": "      const var5 = var4 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setActualEncoding: constant (DeferredDocumentImpl.ts line 252)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var4 = this.getNodeExtra$IZ(var3, false);\n    const var5 = var4 >> 11;",
+   "to": "    const var4 = this.getNodeExtra$IZ(var3, false);\n    const var5 = var4 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredEntityReference: constant (DeferredDocumentImpl.ts line 259)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var3 = this.createNode(5);",
+   "to": "    const var3 = this.createNode(6);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredElement: constant (DeferredDocumentImpl.ts line 269)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var3 = this.createNode(1);",
+   "to": "    const var3 = this.createNode(2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setDeferredAttribute: constant (DeferredDocumentImpl.ts line 280)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var6 = this.createDeferredAttribute$SSSZ(var2, var3, var4, var5);\n    const var7 = var6 >> 11;",
+   "to": "    const var6 = this.createDeferredAttribute$SSSZ(var2, var3, var4, var5);\n    const var7 = var6 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setDeferredAttribute: equality (DeferredDocumentImpl.ts line 286)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (var11 !== 0) {",
+   "to": "    if (var11 === 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredAttribute: constant (DeferredDocumentImpl.ts line 302)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var5 = this.createNode(2);",
+   "to": "    const var5 = this.createNode(3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredElementDefinition: constant (DeferredDocumentImpl.ts line 315)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var2 = this.createNode(-1);",
+   "to": "    const var2 = this.createNode(-2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredTextNode: constant (DeferredDocumentImpl.ts line 324)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var3 = this.createNode(3);",
+   "to": "    const var3 = this.createNode(4);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredCDATASection: constant (DeferredDocumentImpl.ts line 334)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var2 = this.createNode(4);",
+   "to": "    const var2 = this.createNode(5);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredProcessingInstruction: constant (DeferredDocumentImpl.ts line 343)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var3 = this.createNode(7);",
+   "to": "    const var3 = this.createNode(8);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setDeferredPIBaseURI: constant (DeferredDocumentImpl.ts line 353)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  setDeferredPIBaseURI(var1: number, var2: string | null): number {\n    const var3 = var1 >> 11;",
+   "to": "  setDeferredPIBaseURI(var1: number, var2: string | null): number {\n    const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#cloneNode: constant (DeferredDocumentImpl.ts line 370)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  cloneNode$IZ(var1: number, var2: boolean): number {\n    const var3 = var1 >> 11;",
+   "to": "  cloneNode$IZ(var1: number, var2: boolean): number {\n    const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#cloneNode: equality (DeferredDocumentImpl.ts line 380)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (var9 !== -1) {",
+   "to": "    if (var9 === -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#appendChild: constant (DeferredDocumentImpl.ts line 399)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  appendChild$II(var1: number, var2: number): void {\n    const var3 = var1 >> 11;",
+   "to": "  appendChild$II(var1: number, var2: number): void {\n    const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setIdAttributeNode: constant (DeferredDocumentImpl.ts line 411)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  setIdAttributeNode$II(var1: number, var2: number): void {\n    const var3 = var2 >> 11;",
+   "to": "  setIdAttributeNode$II(var1: number, var2: number): void {\n    const var3 = var2 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setIdAttribute: constant (DeferredDocumentImpl.ts line 422)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  setIdAttribute$I(var1: number): void {\n    const var2 = var1 >> 11;",
+   "to": "  setIdAttribute$I(var1: number): void {\n    const var2 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#insertBefore: equality (DeferredDocumentImpl.ts line 431)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (var3 === -1) {",
+   "to": "    if (var3 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#insertBefore: constant (DeferredDocumentImpl.ts line 435)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      const var4 = var2 >> 11;",
+   "to": "      const var4 = var2 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setAsLastChild: constant (DeferredDocumentImpl.ts line 448)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  setAsLastChild(var1: number, var2: number): void {\n    const var3 = var1 >> 11;",
+   "to": "  setAsLastChild(var1: number, var2: number): void {\n    const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getParentNode: equality (DeferredDocumentImpl.ts line 457)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getParentNode$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {",
+   "to": "  getParentNode$IZ(var1: number, var2: boolean): number {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getParentNode: constant (DeferredDocumentImpl.ts line 458)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getParentNode$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -1;",
+   "to": "  getParentNode$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getLastChild: equality (DeferredDocumentImpl.ts line 473)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getLastChild$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {",
+   "to": "  getLastChild$IZ(var1: number, var2: boolean): number {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getLastChild: constant (DeferredDocumentImpl.ts line 474)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getLastChild$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -1;",
+   "to": "  getLastChild$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getPrevSibling: equality (DeferredDocumentImpl.ts line 489)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {",
+   "to": "  getPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getPrevSibling: constant (DeferredDocumentImpl.ts line 490)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -1;",
+   "to": "  getPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getRealPrevSibling: equality (DeferredDocumentImpl.ts line 519)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getRealPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {",
+   "to": "  getRealPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getRealPrevSibling: constant (DeferredDocumentImpl.ts line 520)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getRealPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -1;",
+   "to": "  getRealPrevSibling$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#lookupElementDefinition: constant (DeferredDocumentImpl.ts line 531)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      let var2: number = -1;",
+   "to": "      let var2: number = -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeObject: equality (DeferredDocumentImpl.ts line 564)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeObject(var1: number): DeferredNode | null {\n    if (var1 === -1) {",
+   "to": "  getNodeObject(var1: number): DeferredNode | null {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeObject: constant (DeferredDocumentImpl.ts line 567)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      const var2 = var1 >> 11;",
+   "to": "      const var2 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeName: equality (DeferredDocumentImpl.ts line 657)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeName$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {",
+   "to": "  getNodeName$IZ(var1: number, var2: boolean): string | null {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeName: constant (DeferredDocumentImpl.ts line 660)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeName$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {\n      return null;\n    } else {\n      const var3 = var1 >> 11;",
+   "to": "  getNodeName$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {\n      return null;\n    } else {\n      const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeValueString: equality (DeferredDocumentImpl.ts line 673)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeValueString$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {",
+   "to": "  getNodeValueString$IZ(var1: number, var2: boolean): string | null {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeValueString: constant (DeferredDocumentImpl.ts line 676)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      return null;\n    } else {\n      let var3: number = var1 >> 11;",
+   "to": "      return null;\n    } else {\n      let var3: number = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeValue: equality (DeferredDocumentImpl.ts line 735)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeValue$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {",
+   "to": "  getNodeValue$IZ(var1: number, var2: boolean): string | null {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeValue: constant (DeferredDocumentImpl.ts line 738)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeValue$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {\n      return null;\n    } else {\n      const var3 = var1 >> 11;",
+   "to": "  getNodeValue$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {\n      return null;\n    } else {\n      const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeExtra: equality (DeferredDocumentImpl.ts line 751)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeExtra$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {",
+   "to": "  getNodeExtra$IZ(var1: number, var2: boolean): number {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeExtra: constant (DeferredDocumentImpl.ts line 752)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeExtra$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -1;",
+   "to": "  getNodeExtra$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeType: equality (DeferredDocumentImpl.ts line 767)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeType$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {",
+   "to": "  getNodeType$IZ(var1: number, var2: boolean): number {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeType: constant (DeferredDocumentImpl.ts line 768)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeType$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -1;",
+   "to": "  getNodeType$IZ(var1: number, var2: boolean): number {\n    if (var1 === -1) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeURI: equality (DeferredDocumentImpl.ts line 783)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeURI$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {",
+   "to": "  getNodeURI$IZ(var1: number, var2: boolean): string | null {\n    if (var1 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeURI: constant (DeferredDocumentImpl.ts line 786)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  getNodeURI$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {\n      return null;\n    } else {\n      const var3 = var1 >> 11;",
+   "to": "  getNodeURI$IZ(var1: number, var2: boolean): string | null {\n    if (var1 === -1) {\n      return null;\n    } else {\n      const var3 = var1 >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#putIdentifier: equality (DeferredDocumentImpl.ts line 794)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (this.fIdName === null) {",
+   "to": "    if (this.fIdName !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#putIdentifier: constant (DeferredDocumentImpl.ts line 795)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      this.fIdName = newArray<string | null>(64, null);",
+   "to": "      this.fIdName = newArray<string | null>(65, null);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getNodeIndex: constant (DeferredDocumentImpl.ts line 813)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    return 0;",
+   "to": "    return 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeData: equality (DeferredDocumentImpl.ts line 819)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    this.needsSyncData$Z(false);\n    if (this.fIdElement !== null) {",
+   "to": "    this.needsSyncData$Z(false);\n    if (this.fIdElement === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeData: relational (DeferredDocumentImpl.ts line 821)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      for (let var2: number = 0; var2 < this.fIdCount; var2++) {",
+   "to": "      for (let var2: number = 0; var2 <= this.fIdCount; var2++) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeChildren: constant (DeferredDocumentImpl.ts line 871)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    this.getNodeType$I(0);",
+   "to": "    this.getNodeType$I(1);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeChildren: equality (DeferredDocumentImpl.ts line 874)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    for (let var4: number = this.getLastChild$I(0); var4 !== -1; var4 = this.getPrevSibling$I(var4)) {",
+   "to": "    for (let var4: number = this.getLastChild$I(0); var4 === -1; var4 = this.getPrevSibling$I(var4)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeChildren: equality (DeferredDocumentImpl.ts line 907)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var5 = this.getPrevSibling$I(var4);\n    if (var5 === -1) {",
+   "to": "    const var5 = this.getPrevSibling$I(var4);\n    if (var5 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeChildren: constant (DeferredDocumentImpl.ts line 913)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      for (let var8: number = var4; var8 !== -1; var8 = this.getPrevSibling$I(var8)) {",
+   "to": "      for (let var8: number = var4; var8 !== -2; var8 = this.getPrevSibling$I(var8)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#synchronizeChildren: equality (DeferredDocumentImpl.ts line 942)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    for (let var6: number = this.getLastChild$I(var2); var6 !== -1; var6 = this.getPrevSibling$I(var6)) {",
+   "to": "    for (let var6: number = this.getLastChild$I(var2); var6 === -1; var6 = this.getPrevSibling$I(var6)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#ensureCapacity: equality (DeferredDocumentImpl.ts line 964)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (this.fNodeType === null) {",
+   "to": "    if (this.fNodeType !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#ensureCapacity: constant (DeferredDocumentImpl.ts line 965)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      this.fNodeType = newArray<number[] | null>(32, null);",
+   "to": "      this.fNodeType = newArray<number[] | null>(33, null);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createNode: constant (DeferredDocumentImpl.ts line 1014)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var2 = this.fNodeCount >> 11;",
+   "to": "    const var2 = this.fNodeCount >> 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#binarySearch: relational (DeferredDocumentImpl.ts line 1023)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    while (var1 <= var2) {",
+   "to": "    while (var1 < var2) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createChunk: relational (DeferredDocumentImpl.ts line 1044)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    for (let var3: number = 0; var3 < 2048; var3++) {",
+   "to": "    for (let var3: number = 0; var3 <= 2048; var3++) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setChunkIndex: equality (DeferredDocumentImpl.ts line 1057)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "  private setChunkIndex(var1: (number[] | null)[] | null, var2: number, var3: number, var4: number): number {\n    if (var2 === -1) {",
+   "to": "  private setChunkIndex(var1: (number[] | null)[] | null, var2: number, var3: number, var4: number): number {\n    if (var2 !== -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setChunkIndex: constant (DeferredDocumentImpl.ts line 1061)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      if (var5 === -1) {",
+   "to": "      if (var5 === -2) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setChunkValue: equality (DeferredDocumentImpl.ts line 1071)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (var2 === null) {",
+   "to": "    if (var2 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#setChunkValue: constant (DeferredDocumentImpl.ts line 1076)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "        const var6 = javaCheckCast(at(at(var1, var3), 2048), isDeferredDocumentImpl$RefCount, \"org.apache.xerces.dom.DeferredDocumentImpl$RefCount\");",
+   "to": "        const var6 = javaCheckCast(at(at(var1, var3), 2049), isDeferredDocumentImpl$RefCount, \"org.apache.xerces.dom.DeferredDocumentImpl$RefCount\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getChunkIndex: equality (DeferredDocumentImpl.ts line 1086)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    return at(var1, var2) !== null ? at(at(var1, var2), var3) : -1;",
+   "to": "    return at(var1, var2) === null ? at(at(var1, var2), var3) : -1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#getChunkValue: equality (DeferredDocumentImpl.ts line 1091)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    return at(var1, var2) !== null ? javaCheckCast(at(at(var1, var2), var3), isString, \"java.lang.String\") : null;",
+   "to": "    return at(var1, var2) === null ? javaCheckCast(at(at(var1, var2), var3), isString, \"java.lang.String\") : null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#clearChunkIndex: equality (DeferredDocumentImpl.ts line 1096)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var4 = at(var1, var2) !== null ? at(at(var1, var2), var3) : -1;",
+   "to": "    const var4 = at(var1, var2) === null ? at(at(var1, var2), var3) : -1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#clearChunkIndex: constant (DeferredDocumentImpl.ts line 1097)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var4 = at(var1, var2) !== null ? at(at(var1, var2), var3) : -1;\n    if (var4 !== -1) {",
+   "to": "    const var4 = at(var1, var2) !== null ? at(at(var1, var2), var3) : -1;\n    if (var4 !== -2) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#clearChunkValue: equality (DeferredDocumentImpl.ts line 1109)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var4 = at(var1, var2) !== null ? javaCheckCast(at(at(var1, var2), var3), isString, \"java.lang.String\") : null;",
+   "to": "    const var4 = at(var1, var2) === null ? javaCheckCast(at(at(var1, var2), var3), isString, \"java.lang.String\") : null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#clearChunkValue: constant (DeferredDocumentImpl.ts line 1112)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      const var5 = javaCheckCast(at(at(var1, var2), 2048), isDeferredDocumentImpl$RefCount, \"org.apache.xerces.dom.DeferredDocumentImpl$RefCount\");",
+   "to": "      const var5 = javaCheckCast(at(at(var1, var2), 2049), isDeferredDocumentImpl$RefCount, \"org.apache.xerces.dom.DeferredDocumentImpl$RefCount\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#putIdentifier0: equality (DeferredDocumentImpl.ts line 1123)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (this.identifiers === null) {",
+   "to": "    if (this.identifiers !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl$IntVector#removeAllElements: constant (DeferredDocumentImpl.ts line 1167)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    this.size$$DeferredDocumentImpl$IntVector = 0;",
+   "to": "    this.size$$DeferredDocumentImpl$IntVector = 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl$IntVector#ensureCapacity: equality (DeferredDocumentImpl.ts line 1172)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (this.data === null) {",
+   "to": "    if (this.data !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentTypeImpl#synchronizeChildren: equality (DeferredDocumentTypeImpl.ts line 121)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    for (let var4: number = var2!.getLastChild$I(this.fNodeIndex$$DeferredDocumentTypeImpl); var4 !== -1; var4 = var2!.getPrevSibling$I(var4)) {",
+   "to": "    for (let var4: number = var2!.getLastChild$I(this.fNodeIndex$$DeferredDocumentTypeImpl); var4 === -1; var4 = var2!.getPrevSibling$I(var4)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentTypeImpl#synchronizeChildren: constant (DeferredDocumentTypeImpl.ts line 125)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "        case -1:",
+   "to": "        case -2:"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredElementDefinitionImpl#synchronizeChildren: equality (DeferredElementDefinitionImpl.ts line 111)",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    for (let var3: number = var2!.getLastChild$I(this.fNodeIndex$$DeferredElementDefinitionImpl); var3 !== -1; var3 = var2!.getPrevSibling$I(var3)) {",
+   "to": "    for (let var3: number = var2!.getLastChild$I(this.fNodeIndex$$DeferredElementDefinitionImpl); var3 === -1; var3 = var2!.getPrevSibling$I(var3)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredElementImpl#synchronizeData: equality (DeferredElementImpl.ts line 106)",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    if (var3 !== -1) {",
+   "to": "    if (var3 === -1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredElementImpl#synchronizeData: constant (DeferredElementImpl.ts line 112)",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "      } while (var3 !== -1);",
+   "to": "      } while (var3 !== -2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredElementNSImpl#synchronizeData: relational (DeferredElementNSImpl.ts line 105)",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    if (var3 < 0) {",
+   "to": "    if (var3 <= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredElementNSImpl#synchronizeData: constant (DeferredElementNSImpl.ts line 108)",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "      this.localName$$ElementNSImpl = javaSubstring(this.name$$ElementImpl!, var3 + 1);",
+   "to": "      this.localName$$ElementNSImpl = javaSubstring(this.name$$ElementImpl!, var3 + 2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredTextImpl#synchronizeData: equality (DeferredTextImpl.ts line 100)",
+   "file": "src/org/apache/xerces/dom/DeferredTextImpl.ts",
+   "from": "    this.isIgnorableWhitespace$Z(var1!.getNodeExtra$I(this.fNodeIndex$$DeferredTextImpl) === 1);",
+   "to": "    this.isIgnorableWhitespace$Z(var1!.getNodeExtra$I(this.fNodeIndex$$DeferredTextImpl) !== 1);"
+  },
+  {
+   "name": "DeferredAttrImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredAttrImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredAttrImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredAttrImpl;",
+   "to": "    return this.fNodeIndex$$DeferredAttrImpl + 1;"
+  },
+  {
+   "name": "DeferredAttrImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredAttrImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    this.name$$AttrImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredAttrImpl);",
+   "to": "    this.name$$AttrImpl = null;"
+  },
+  {
+   "name": "DeferredAttrNSImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredAttrNSImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredAttrNSImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredAttrNSImpl;",
+   "to": "    return this.fNodeIndex$$DeferredAttrNSImpl + 1;"
+  },
+  {
+   "name": "DeferredAttrNSImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredAttrNSImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    this.name$$AttrImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredAttrNSImpl);",
+   "to": "    this.name$$AttrImpl = null;"
+  },
+  {
+   "name": "DeferredAttrNSImpl: namespaceURI left out",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    this.namespaceURI$$AttrNSImpl = var1!.getNodeURI$I(this.fNodeIndex$$DeferredAttrNSImpl);",
+   "to": "    this.namespaceURI$$AttrNSImpl = null;"
+  },
+  {
+   "name": "DeferredCDATASectionImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredCDATASectionImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredCDATASectionImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredCDATASectionImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredCDATASectionImpl;",
+   "to": "    return this.fNodeIndex$$DeferredCDATASectionImpl + 1;"
+  },
+  {
+   "name": "DeferredCDATASectionImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredCDATASectionImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredCDATASectionImpl: data left out",
+   "file": "src/org/apache/xerces/dom/DeferredCDATASectionImpl.ts",
+   "from": "    this.data = var1!.getNodeValueString$I(this.fNodeIndex$$DeferredCDATASectionImpl);",
+   "to": "    this.data = null;"
+  },
+  {
+   "name": "DeferredCommentImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredCommentImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredCommentImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredCommentImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredCommentImpl;",
+   "to": "    return this.fNodeIndex$$DeferredCommentImpl + 1;"
+  },
+  {
+   "name": "DeferredCommentImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredCommentImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredCommentImpl: data left out",
+   "file": "src/org/apache/xerces/dom/DeferredCommentImpl.ts",
+   "from": "    this.data = var1!.getNodeValueString$I(this.fNodeIndex$$DeferredCommentImpl);",
+   "to": "    this.data = null;"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredDocumentTypeImpl;",
+   "to": "    return this.fNodeIndex$$DeferredDocumentTypeImpl + 1;"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.name$$DocumentTypeImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredDocumentTypeImpl);",
+   "to": "    this.name$$DocumentTypeImpl = null;"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: publicID left out",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.publicID = var1!.getNodeValue$I(this.fNodeIndex$$DeferredDocumentTypeImpl);",
+   "to": "    this.publicID = null;"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: systemID left out",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.systemID = var1!.getNodeURI$I(this.fNodeIndex$$DeferredDocumentTypeImpl);",
+   "to": "    this.systemID = null;"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: internalSubset left out",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.internalSubset = var1!.getNodeValue$I(var2);",
+   "to": "    this.internalSubset = null;"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: the flag needsSyncChildren kept",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.needsSyncChildren$Z(false);",
+   "to": "    this.needsSyncChildren$Z(true);"
+  },
+  {
+   "name": "DeferredDocumentTypeImpl: not made read-only",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.setReadOnly$ZZ(true, false);",
+   "to": "    this.setReadOnly$ZZ(false, false);"
+  },
+  {
+   "name": "DeferredElementDefinitionImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredElementDefinitionImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredElementDefinitionImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredElementDefinitionImpl;",
+   "to": "    return this.fNodeIndex$$DeferredElementDefinitionImpl + 1;"
+  },
+  {
+   "name": "DeferredElementDefinitionImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredElementDefinitionImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    this.name$$ElementDefinitionImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredElementDefinitionImpl);",
+   "to": "    this.name$$ElementDefinitionImpl = null;"
+  },
+  {
+   "name": "DeferredElementDefinitionImpl: the flag needsSyncChildren kept",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    this.needsSyncChildren$Z(false);",
+   "to": "    this.needsSyncChildren$Z(true);"
+  },
+  {
+   "name": "DeferredElementImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredElementImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredElementImpl;",
+   "to": "    return this.fNodeIndex$$DeferredElementImpl + 1;"
+  },
+  {
+   "name": "DeferredElementImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredElementImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    this.name$$ElementImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredElementImpl);",
+   "to": "    this.name$$ElementImpl = null;"
+  },
+  {
+   "name": "DeferredElementNSImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredElementNSImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredElementNSImpl;",
+   "to": "    return this.fNodeIndex$$DeferredElementNSImpl + 1;"
+  },
+  {
+   "name": "DeferredElementNSImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredElementNSImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    this.name$$ElementImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredElementNSImpl);",
+   "to": "    this.name$$ElementImpl = null;"
+  },
+  {
+   "name": "DeferredElementNSImpl: namespaceURI left out",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    this.namespaceURI$$ElementNSImpl = var1!.getNodeURI$I(this.fNodeIndex$$DeferredElementNSImpl);",
+   "to": "    this.namespaceURI$$ElementNSImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredEntityImpl: the flag needsSyncChildren",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.needsSyncChildren$Z(true);",
+   "to": "    this.needsSyncChildren$Z(false);"
+  },
+  {
+   "name": "DeferredEntityImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredEntityImpl;",
+   "to": "    return this.fNodeIndex$$DeferredEntityImpl + 1;"
+  },
+  {
+   "name": "DeferredEntityImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredEntityImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.name$$EntityImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredEntityImpl);",
+   "to": "    this.name$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: publicId left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.publicId$$EntityImpl = var1!.getNodeValue$I(this.fNodeIndex$$DeferredEntityImpl);",
+   "to": "    this.publicId$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: systemId left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.systemId$$EntityImpl = var1!.getNodeURI$I(this.fNodeIndex$$DeferredEntityImpl);",
+   "to": "    this.systemId$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: notationName left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.notationName = var1!.getNodeName$I(var2);",
+   "to": "    this.notationName = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: version left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.version$$EntityImpl = var1!.getNodeValue$I(var2);",
+   "to": "    this.version$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: encoding left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.encoding$$EntityImpl = var1!.getNodeURI$I(var2);",
+   "to": "    this.encoding$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: baseURI left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.baseURI$$EntityImpl = var1!.getNodeName$I(var3);",
+   "to": "    this.baseURI$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: actualEncoding left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.actualEncoding$$EntityImpl = var1!.getNodeValue$I(var3);",
+   "to": "    this.actualEncoding$$EntityImpl = null;"
+  },
+  {
+   "name": "DeferredEntityImpl: not made read-only",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.setReadOnly$ZZ(true, true);",
+   "to": "    this.setReadOnly$ZZ(false, true);"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredEntityReferenceImpl;",
+   "to": "    return this.fNodeIndex$$DeferredEntityReferenceImpl + 1;"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.name$$EntityReferenceImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredEntityReferenceImpl);",
+   "to": "    this.name$$EntityReferenceImpl = null;"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: baseURI left out",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.baseURI$$EntityReferenceImpl = var1!.getNodeValue$I(this.fNodeIndex$$DeferredEntityReferenceImpl);",
+   "to": "    this.baseURI$$EntityReferenceImpl = null;"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: not made read-only",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.setReadOnly$ZZ(true, true);",
+   "to": "    this.setReadOnly$ZZ(false, true);"
+  },
+  {
+   "name": "DeferredNotationImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredNotationImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredNotationImpl;",
+   "to": "    return this.fNodeIndex$$DeferredNotationImpl + 1;"
+  },
+  {
+   "name": "DeferredNotationImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredNotationImpl: name left out",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    this.name$$NotationImpl = var1!.getNodeName$I(this.fNodeIndex$$DeferredNotationImpl);",
+   "to": "    this.name$$NotationImpl = null;"
+  },
+  {
+   "name": "DeferredNotationImpl: publicId left out",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    this.publicId$$NotationImpl = var1!.getNodeValue$I(this.fNodeIndex$$DeferredNotationImpl);",
+   "to": "    this.publicId$$NotationImpl = null;"
+  },
+  {
+   "name": "DeferredNotationImpl: systemId left out",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    this.systemId$$NotationImpl = var1!.getNodeURI$I(this.fNodeIndex$$DeferredNotationImpl);",
+   "to": "    this.systemId$$NotationImpl = null;"
+  },
+  {
+   "name": "DeferredNotationImpl: baseURI left out",
+   "file": "src/org/apache/xerces/dom/DeferredNotationImpl.ts",
+   "from": "    this.baseURI$$NotationImpl = var1!.getNodeName$I(var2);",
+   "to": "    this.baseURI$$NotationImpl = null;"
+  },
+  {
+   "name": "DeferredProcessingInstructionImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredProcessingInstructionImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredProcessingInstructionImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredProcessingInstructionImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredProcessingInstructionImpl;",
+   "to": "    return this.fNodeIndex$$DeferredProcessingInstructionImpl + 1;"
+  },
+  {
+   "name": "DeferredProcessingInstructionImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredProcessingInstructionImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredProcessingInstructionImpl: target left out",
+   "file": "src/org/apache/xerces/dom/DeferredProcessingInstructionImpl.ts",
+   "from": "    this.target = var1!.getNodeName$I(this.fNodeIndex$$DeferredProcessingInstructionImpl);",
+   "to": "    this.target = null;"
+  },
+  {
+   "name": "DeferredProcessingInstructionImpl: data left out",
+   "file": "src/org/apache/xerces/dom/DeferredProcessingInstructionImpl.ts",
+   "from": "    this.data = var1!.getNodeValueString$I(this.fNodeIndex$$DeferredProcessingInstructionImpl);",
+   "to": "    this.data = null;"
+  },
+  {
+   "name": "DeferredProcessingInstructionImpl: baseURI left out",
+   "file": "src/org/apache/xerces/dom/DeferredProcessingInstructionImpl.ts",
+   "from": "    this.baseURI$$ProcessingInstructionImpl = var1!.getNodeURI$I(this.fNodeIndex$$DeferredProcessingInstructionImpl);",
+   "to": "    this.baseURI$$ProcessingInstructionImpl = null;"
+  },
+  {
+   "name": "DeferredTextImpl: the flag needsSyncData$Z(t",
+   "file": "src/org/apache/xerces/dom/DeferredTextImpl.ts",
+   "from": "    this.needsSyncData$Z(true);",
+   "to": "    this.needsSyncData$Z(false);"
+  },
+  {
+   "name": "DeferredTextImpl: the index",
+   "file": "src/org/apache/xerces/dom/DeferredTextImpl.ts",
+   "from": "    return this.fNodeIndex$$DeferredTextImpl;",
+   "to": "    return this.fNodeIndex$$DeferredTextImpl + 1;"
+  },
+  {
+   "name": "DeferredTextImpl: the flag needsSyncData$Z(f kept",
+   "file": "src/org/apache/xerces/dom/DeferredTextImpl.ts",
+   "from": "    this.needsSyncData$Z(false);",
+   "to": "    this.needsSyncData$Z(true);"
+  },
+  {
+   "name": "DeferredTextImpl: data left out",
+   "file": "src/org/apache/xerces/dom/DeferredTextImpl.ts",
+   "from": "    this.data = var1!.getNodeValueString$I(this.fNodeIndex$$DeferredTextImpl);",
+   "to": "    this.data = null;"
+  },
+  {
+   "name": "getNodeObject frees a text's type",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      if (var4 !== 3 && var4 !== 4) {",
+   "to": "      if (var4 !== 4) {"
+  },
+  {
+   "name": "getNodeObject frees a CDATA section's type",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      if (var4 !== 3 && var4 !== 4) {",
+   "to": "      if (var4 !== 3) {"
+  },
+  {
+   "name": "any node counts as a deferred one",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "              if (isDeferredNode(var8)) {",
+   "to": "              if (isDeferredNode(var8) || true) {"
+  },
+  {
+   "name": "a Java cast to DeferredNode that any object fails",
+   "file": "src/org/apache/xerces/dom/DeferredNode.ts",
+   "from": ".$deferredNode === true;",
+   "to": ".$deferredNode === false;"
+  },
+  {
+   "name": "the pieces of a text are joined in table order",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "            for (let var9: number = var8 - 1; var9 >= 0; var9--) {",
+   "to": "            for (let var9: number = 0; var9 < var8; var9++) {"
+  },
+  {
+   "name": "the buffer is not emptied after a CDATA section",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "            this.fStrChunks!.setSize(0);\n            this.fBufferStr!.setLength(0);",
+   "to": "            this.fStrChunks!.setSize(0);"
+  },
+  {
+   "name": "the pieces are not emptied after a CDATA section",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "            this.fStrChunks!.setSize(0);\n",
+   "to": ""
+  },
+  {
+   "name": "the pieces are not emptied after a text",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "            this.fStrChunks!.removeAllElements();\n",
+   "to": ""
+  },
+  {
+   "name": "getLastChild(int) does not free",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    return this.getLastChild$IZ(var1, true);",
+   "to": "    return this.getLastChild$IZ(var1, false);"
+  },
+  {
+   "name": "getNodeName(int) does not free",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    return this.getNodeName$IZ(var1, true);",
+   "to": "    return this.getNodeName$IZ(var1, false);"
+  },
+  {
+   "name": "a missing child's identifier goes to none",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "          let var12: W3CNode | null = this;",
+   "to": "          let var12: W3CNode | null = this.getLastChild();"
+  },
+  {
+   "name": "the document's mutation flag stays off",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    this.mutationEvents = var1;",
+   "to": ""
+  },
+  {
+   "name": "an attribute's children leave the mutation flag off",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      var1!.hasStringValue$Z(false);\n    }\n    this.setMutationEvents(var3);",
+   "to": "      var1!.hasStringValue$Z(false);\n    }"
+  },
+  {
+   "name": "a parent's children leave the mutation flag off",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      var1!.lastChild$O(var5);\n    }\n    this.setMutationEvents(var3);",
+   "to": "      var1!.lastChild$O(var5);\n    }"
+  },
+  {
+   "name": "a new chunk of objects has no count",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    aset(at(var1, var2), 2048, DeferredDocumentImpl$RefCount.new$O(this));\n",
+   "to": ""
+  },
+  {
+   "name": "System.out names the node's type wrongly",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "+ \", class = \" +",
+   "to": "+ \", type = \" +"
+  },
+  {
+   "name": "an element in a document type goes last to first",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "            this.insertBefore(var5, var3);",
+   "to": "            this.insertBefore(var5, null);"
+  },
+  {
+   "name": "the document type leaves the mutation flag off",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentTypeImpl.ts",
+   "from": "    this.ownerDocument()!.setMutationEvents(var1);",
+   "to": ""
+  },
+  {
+   "name": "DeferredElementImpl: the mutation flag stays off",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    var1!.mutationEvents = var2;",
+   "to": ""
+  },
+  {
+   "name": "DeferredElementImpl: no default attributes",
+   "file": "src/org/apache/xerces/dom/DeferredElementImpl.ts",
+   "from": "    this.setupDefaultAttributes();\n",
+   "to": ""
+  },
+  {
+   "name": "DeferredElementNSImpl: the mutation flag stays off",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    var1!.mutationEvents = var2;",
+   "to": ""
+  },
+  {
+   "name": "DeferredElementNSImpl: no default attributes",
+   "file": "src/org/apache/xerces/dom/DeferredElementNSImpl.ts",
+   "from": "    this.setupDefaultAttributes();\n",
+   "to": ""
+  },
+  {
+   "name": "an attribute's own uri is dropped for the xmlns one",
+   "file": "src/org/apache/xerces/dom/DeferredAttrNSImpl.ts",
+   "from": "    if (this.namespaceURI$$AttrNSImpl === null) {",
+   "to": "    if (true) {"
+  },
+  {
+   "name": "an element definition leaves the mutation flag off",
+   "file": "src/org/apache/xerces/dom/DeferredElementDefinitionImpl.ts",
+   "from": "    var2!.setMutationEvents(var1);",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredComment: a processing instruction's type",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var2 = this.createNode(8);",
+   "to": "    const var2 = this.createNode(7);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#binarySearch: the half below the middle loses its last entry",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "        var2 = var4 - 1;",
+   "to": "        var2 = var4 - 2;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "org.apache.xerces.dom.DeferredAttrImpl#synchronizeData: constant (DeferredAttrImpl.ts line 103)",
+   "file": "src/org/apache/xerces/dom/DeferredAttrImpl.ts",
+   "from": "    this.isIdAttribute$Z((var2 & 512) !== 0);",
+   "to": "    this.isIdAttribute$Z((var2 & 513) !== 0);",
+   "reason": "513 for 512: an attribute's extra entry holds only 32 (specified) and 512 (an ID), the two values createDeferredAttribute and setIdAttribute put there, so bit 1 is never set"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#lookupElementDefinition: relational (DeferredDocumentImpl.ts line 530)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    if (this.fNodeCount > 1) {",
+   "to": "    if (this.fNodeCount >= 1) {",
+   "reason": "fNodeCount >= 1: with one node, the first has no last child, so the search of its children ends at once with -1, what the method returns without it"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createChunk: constant (DeferredDocumentImpl.ts line 1043)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    aset(var1, var2, newArray<number>(2049, 0));",
+   "to": "    aset(var1, var2, newArray<number>(2050, 0));",
+   "reason": "A chunk one entry longer: the last index used is 2,048, the count's, and nothing reads a chunk's length"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createChunk: constant (DeferredDocumentImpl.ts line 1051)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    aset(var1, var2, newArray<unknown>(2049, null));",
+   "to": "    aset(var1, var2, newArray<unknown>(2050, null));",
+   "reason": "A chunk one entry longer: the last index used is 2,048, the count's, and nothing reads a chunk's length"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl$IntVector#addElement: constant (DeferredDocumentImpl.ts line 1161)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    this.ensureCapacity(this.size$$DeferredDocumentImpl$IntVector + 1);",
+   "to": "    this.ensureCapacity(this.size$$DeferredDocumentImpl$IntVector + 2);",
+   "reason": "Room for one more than is needed: the vector grows earlier, and nothing reads the array's length or an entry past its size"
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl$IntVector#ensureCapacity: constant (DeferredDocumentImpl.ts line 1173)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      this.data = newArray<number>(var1 + 15, 0);",
+   "to": "      this.data = newArray<number>(var1 + 16, 0);",
+   "reason": "Room for 16 more and not 15: nothing reads the array's length or an entry past its size"
+  },
+  {
+   "name": "DeferredEntityImpl: the flag needsSyncChildren kept",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.needsSyncChildren$Z(false);",
+   "to": "    this.needsSyncChildren$Z(true);",
+   "reason": "DeferredDocumentImpl.synchronizeChildren, called next, clears the same flag before it makes a node"
+  },
+  {
+   "name": "DeferredEntityImpl: read-only while its children come",
+   "file": "src/org/apache/xerces/dom/DeferredEntityImpl.ts",
+   "from": "    this.isReadOnly$Z(false);",
+   "to": "    this.isReadOnly$Z(true);",
+   "reason": "DeferredDocumentImpl.synchronizeChildren links the children through their fields and asks no node whether it is read-only, and setReadOnly(true, true) follows"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: the flag needsSyncChildren kept",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.needsSyncChildren$Z(false);",
+   "to": "    this.needsSyncChildren$Z(true);",
+   "reason": "DeferredDocumentImpl.synchronizeChildren, called next, clears the same flag before it makes a node"
+  },
+  {
+   "name": "DeferredEntityReferenceImpl: read-only while its children come",
+   "file": "src/org/apache/xerces/dom/DeferredEntityReferenceImpl.ts",
+   "from": "    this.isReadOnly$Z(false);",
+   "to": "    this.isReadOnly$Z(true);",
+   "reason": "DeferredDocumentImpl.synchronizeChildren links the children through their fields and asks no node whether it is read-only, and setReadOnly(true, true) follows"
+  }
+ ],
+ "hangs": [
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#createDeferredComment: constant (DeferredDocumentImpl.ts line 361)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "    const var2 = this.createNode(8);",
+   "to": "    const var2 = this.createNode(9);",
+   "observed": "Still running at 120 s, stopped (scripts/measure-hangs.mjs, 2026-12-16). A processor profile of the stuck run has it in ParentNode.internalInsertBefore, in the walk up from the parent (the casts to NodeImpl): a comment with a document's type makes getNodeObject give the document itself, which becomes a child in its own tree, so the walk up comes round again."
+  },
+  {
+   "name": "org.apache.xerces.dom.DeferredDocumentImpl#binarySearch: constant (DeferredDocumentImpl.ts line 1024)",
+   "file": "src/org/apache/xerces/dom/DeferredDocumentImpl.ts",
+   "from": "      let var4: number = (var1 + var2) / 2 | 0;",
+   "to": "      let var4: number = (var1 + var2) / 3 | 0;",
+   "observed": "Still running at 120 s, stopped (scripts/measure-hangs.mjs, 2026-12-16). A processor profile of the stuck run has it in binarySearch, called by getNodeObject: a third of the sum is below the lower end, so the lower end is set to the same place again and again."
+  }
+ ]
+}

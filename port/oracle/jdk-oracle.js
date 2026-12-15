@@ -1241,6 +1241,7 @@ function run(c) {
             case "copyNull": v = new (Java.type("java.util.Vector")["(java.util.Collection)"])(null); r = v.size(); break;
             case "newCap": v = new (Java.type("java.util.Vector")["(int)"])(op[1]); r = v.size(); break;
             case "newCap2": v = new (Java.type("java.util.Vector")["(int,int)"])(op[1], op[2]); r = v.size(); break;
+            case "setSize": v.setSize(op[1]); r = null; break;
             case "ensureCapacity": v.ensureCapacity(op[1]); r = null; break;
             case "cloneThenAdd": var first = v; v = v.clone(); first.add(new JString(op[1])); r = v.size(); break;
             case "size": r = v.size(); break;

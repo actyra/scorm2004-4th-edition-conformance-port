@@ -81,7 +81,8 @@ export abstract class ParentNode extends ChildNode {
   // @port java:org.apache.xerces.dom.ParentNode#ownerDocument:Lorg/apache/xerces/dom/CoreDocumentImpl;
   ownerDocument$$ParentNode: CoreDocumentImpl | null = null;
   // @port java:org.apache.xerces.dom.ParentNode#firstChild:Lorg/apache/xerces/dom/ChildNode;
-  protected firstChild: ChildNode | null = null;
+  // Protected in Java, whose package access lets the deferred classes use it; TypeScript has none.
+  firstChild: ChildNode | null = null;
   // @port java:org.apache.xerces.dom.ParentNode#fNodeListCache:Lorg/apache/xerces/dom/NodeListCache;
   fNodeListCache: NodeListCache | null = null;
 

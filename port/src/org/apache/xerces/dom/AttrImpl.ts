@@ -83,7 +83,8 @@ export class AttrImpl extends NodeImpl implements W3CAttr {
   readonly $w3cAttr = true as const;
 
   // @port java:org.apache.xerces.dom.AttrImpl#value:Ljava/lang/Object;
-  protected value: unknown = null;
+  // Protected in Java, whose package access lets the deferred classes use it; TypeScript has none.
+  value: unknown = null;
   // @port java:org.apache.xerces.dom.AttrImpl#name:Ljava/lang/String;
   protected name$$AttrImpl: string | null = null;
   // @port java:org.apache.xerces.dom.AttrImpl#textNode:Lorg/apache/xerces/dom/TextImpl;
