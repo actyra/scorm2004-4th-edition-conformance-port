@@ -1,0 +1,893 @@
+{
+ "format": 1,
+ "generator": "scripts/dom-touched.ts (oracle/DomParseDriver.java on Java 8 under oracle/XercesTouched.java)",
+ "executed": {
+  "org.apache.xerces.dom.AttrImpl": [
+   "<clinit>()V",
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S",
+   "getNodeValue()Ljava/lang/String;",
+   "getOwnerElement()Lorg/w3c/dom/Element;",
+   "getValue()Ljava/lang/String;",
+   "setValue(Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.dom.AttrNSImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getLocalName()Ljava/lang/String;",
+   "getNamespaceURI()Ljava/lang/String;"
+  ],
+  "org.apache.xerces.dom.AttributeMap": [
+   "<init>(Lorg/apache/xerces/dom/ElementImpl;Lorg/apache/xerces/dom/NamedNodeMapImpl;)V",
+   "internalRemoveNamedItem(Ljava/lang/String;Z)Lorg/w3c/dom/Node;",
+   "internalRemoveNamedItemNS(Ljava/lang/String;Ljava/lang/String;Z)Lorg/w3c/dom/Node;",
+   "remove(Lorg/apache/xerces/dom/AttrImpl;IZ)Lorg/w3c/dom/Node;",
+   "removeNamedItem(Ljava/lang/String;)Lorg/w3c/dom/Node;",
+   "removeNamedItemNS(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/Node;",
+   "setNamedItem(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;"
+  ],
+  "org.apache.xerces.dom.CharacterDataImpl": [
+   "<clinit>()V",
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getChildNodes()Lorg/w3c/dom/NodeList;",
+   "getNodeValue()Ljava/lang/String;"
+  ],
+  "org.apache.xerces.dom.CharacterDataImpl$1": [
+   "<init>()V",
+   "getLength()I"
+  ],
+  "org.apache.xerces.dom.ChildNode": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;)V",
+   "getParentNode()Lorg/w3c/dom/Node;",
+   "previousSibling()Lorg/apache/xerces/dom/ChildNode;"
+  ],
+  "org.apache.xerces.dom.CommentImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S"
+  ],
+  "org.apache.xerces.dom.CoreDocumentImpl": [
+   "<clinit>()V",
+   "<init>(Z)V",
+   "changed()V",
+   "freeNodeListCache(Lorg/apache/xerces/dom/NodeListCache;)V",
+   "getDoctype()Lorg/w3c/dom/DocumentType;",
+   "getDocumentElement()Lorg/w3c/dom/Element;",
+   "getNodeListCache(Lorg/apache/xerces/dom/ParentNode;)Lorg/apache/xerces/dom/NodeListCache;",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S",
+   "setActualEncoding(Ljava/lang/String;)V",
+   "setDocumentURI(Ljava/lang/String;)V",
+   "setEncoding(Ljava/lang/String;)V",
+   "setStandalone(Z)V",
+   "setVersion(Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.dom.DOMErrorImpl": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.dom.DOMLocatorImpl": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.dom.DeferredAttrNSImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeChildren()V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredCommentImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredDocumentImpl": [
+   "<init>(Z)V",
+   "<init>(ZZ)V",
+   "appendChild(II)V",
+   "clearChunkIndex([[III)I",
+   "clearChunkValue([[Ljava/lang/Object;II)Ljava/lang/String;",
+   "cloneNode(IZ)I",
+   "createChunk([[II)V",
+   "createChunk([[Ljava/lang/Object;I)V",
+   "createDeferredAttribute(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)I",
+   "createDeferredCDATASection(Ljava/lang/String;)I",
+   "createDeferredComment(Ljava/lang/String;)I",
+   "createDeferredDocument()I",
+   "createDeferredDocumentType(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+   "createDeferredElement(Ljava/lang/String;Ljava/lang/String;)I",
+   "createDeferredEntity(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+   "createDeferredEntityReference(Ljava/lang/String;Ljava/lang/String;)I",
+   "createDeferredTextNode(Ljava/lang/String;Z)I",
+   "createNode(S)I",
+   "ensureCapacity(I)V",
+   "getChunkIndex([[III)I",
+   "getChunkValue([[Ljava/lang/Object;II)Ljava/lang/String;",
+   "getLastChild(I)I",
+   "getLastChild(IZ)I",
+   "getNodeExtra(I)I",
+   "getNodeExtra(IZ)I",
+   "getNodeName(I)Ljava/lang/String;",
+   "getNodeName(IZ)Ljava/lang/String;",
+   "getNodeObject(I)Lorg/apache/xerces/dom/DeferredNode;",
+   "getNodeType(I)S",
+   "getNodeType(IZ)S",
+   "getNodeURI(I)Ljava/lang/String;",
+   "getNodeURI(IZ)Ljava/lang/String;",
+   "getNodeValue(I)Ljava/lang/String;",
+   "getNodeValue(IZ)Ljava/lang/String;",
+   "getNodeValueString(I)Ljava/lang/String;",
+   "getNodeValueString(IZ)Ljava/lang/String;",
+   "getParentNode(IZ)I",
+   "getPrevSibling(I)I",
+   "getPrevSibling(IZ)I",
+   "getRealPrevSibling(I)I",
+   "getRealPrevSibling(IZ)I",
+   "insertBefore(III)I",
+   "setActualEncoding(ILjava/lang/String;)V",
+   "setChunkIndex([[IIII)I",
+   "setChunkValue([[Ljava/lang/Object;Ljava/lang/Object;II)Ljava/lang/String;",
+   "setDeferredAttribute(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)I",
+   "setInternalSubset(ILjava/lang/String;)V",
+   "synchronizeChildren()V",
+   "synchronizeChildren(Lorg/apache/xerces/dom/AttrImpl;I)V",
+   "synchronizeChildren(Lorg/apache/xerces/dom/ParentNode;I)V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredDocumentImpl$RefCount": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;)V"
+  ],
+  "org.apache.xerces.dom.DeferredDocumentTypeImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeChildren()V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredElementNSImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeChildren()V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredEntityImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeChildren()V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredEntityReferenceImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeChildren()V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DeferredTextImpl": [
+   "<init>(Lorg/apache/xerces/dom/DeferredDocumentImpl;I)V",
+   "synchronizeData()V"
+  ],
+  "org.apache.xerces.dom.DocumentImpl": [
+   "<init>(Z)V",
+   "getMutationEvents()Z",
+   "removedAttrNode(Lorg/apache/xerces/dom/AttrImpl;Lorg/apache/xerces/dom/NodeImpl;Ljava/lang/String;)V",
+   "removedNode(Lorg/apache/xerces/dom/NodeImpl;Z)V",
+   "removingNode(Lorg/apache/xerces/dom/NodeImpl;Lorg/apache/xerces/dom/NodeImpl;Z)V",
+   "setAttrNode(Lorg/apache/xerces/dom/AttrImpl;Lorg/apache/xerces/dom/AttrImpl;)V",
+   "setMutationEvents(Z)V"
+  ],
+  "org.apache.xerces.dom.DocumentTypeImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getElements()Lorg/w3c/dom/NamedNodeMap;",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S",
+   "setReadOnly(ZZ)V"
+  ],
+  "org.apache.xerces.dom.ElementImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getAttributes()Lorg/w3c/dom/NamedNodeMap;",
+   "getDefaultAttributes()Lorg/apache/xerces/dom/NamedNodeMapImpl;",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S",
+   "setupDefaultAttributes()V"
+  ],
+  "org.apache.xerces.dom.ElementNSImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getLocalName()Ljava/lang/String;",
+   "getNamespaceURI()Ljava/lang/String;"
+  ],
+  "org.apache.xerces.dom.EntityImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S"
+  ],
+  "org.apache.xerces.dom.EntityReferenceImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S",
+   "setReadOnly(ZZ)V"
+  ],
+  "org.apache.xerces.dom.NamedNodeMapImpl": [
+   "<init>(Lorg/apache/xerces/dom/NodeImpl;)V",
+   "findNamePoint(Ljava/lang/String;I)I",
+   "findNamePoint(Ljava/lang/String;Ljava/lang/String;)I",
+   "getLength()I",
+   "getNamedItem(Ljava/lang/String;)Lorg/w3c/dom/Node;",
+   "hasDefaults()Z",
+   "isReadOnly()Z",
+   "isReadOnly(Z)V",
+   "item(I)Lorg/w3c/dom/Node;",
+   "setNamedItem(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;",
+   "setReadOnly(ZZ)V"
+  ],
+  "org.apache.xerces.dom.NodeImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;)V",
+   "changed()V",
+   "getAttributes()Lorg/w3c/dom/NamedNodeMap;",
+   "getLocalName()Ljava/lang/String;",
+   "getNamespaceURI()Ljava/lang/String;",
+   "getNodeValue()Ljava/lang/String;",
+   "getOwnerDocument()Lorg/w3c/dom/Document;",
+   "hasStringValue()Z",
+   "hasStringValue(Z)V",
+   "internalIsIgnorableWhitespace()Z",
+   "isFirstChild()Z",
+   "isFirstChild(Z)V",
+   "isIdAttribute()Z",
+   "isIdAttribute(Z)V",
+   "isIgnorableWhitespace(Z)V",
+   "isNormalized()Z",
+   "isOwned()Z",
+   "isOwned(Z)V",
+   "isReadOnly()Z",
+   "isReadOnly(Z)V",
+   "isSpecified(Z)V",
+   "needsSyncChildren()Z",
+   "needsSyncChildren(Z)V",
+   "needsSyncData()Z",
+   "needsSyncData(Z)V",
+   "ownerDocument()Lorg/apache/xerces/dom/CoreDocumentImpl;",
+   "setReadOnly(ZZ)V",
+   "toString()Ljava/lang/String;"
+  ],
+  "org.apache.xerces.dom.NodeListCache": [
+   "<init>(Lorg/apache/xerces/dom/ParentNode;)V"
+  ],
+  "org.apache.xerces.dom.ParentNode": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;)V",
+   "checkNormalizationAfterRemove(Lorg/apache/xerces/dom/ChildNode;)V",
+   "getChildNodes()Lorg/w3c/dom/NodeList;",
+   "getLength()I",
+   "getOwnerDocument()Lorg/w3c/dom/Document;",
+   "internalRemoveChild(Lorg/w3c/dom/Node;Z)Lorg/w3c/dom/Node;",
+   "item(I)Lorg/w3c/dom/Node;",
+   "lastChild()Lorg/apache/xerces/dom/ChildNode;",
+   "lastChild(Lorg/apache/xerces/dom/ChildNode;)V",
+   "nodeListGetLength()I",
+   "nodeListItem(I)Lorg/w3c/dom/Node;",
+   "ownerDocument()Lorg/apache/xerces/dom/CoreDocumentImpl;",
+   "removeChild(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;",
+   "setReadOnly(ZZ)V"
+  ],
+  "org.apache.xerces.dom.TextImpl": [
+   "<init>(Lorg/apache/xerces/dom/CoreDocumentImpl;Ljava/lang/String;)V",
+   "getNodeName()Ljava/lang/String;",
+   "getNodeType()S",
+   "isIgnorableWhitespace()Z"
+  ],
+  "org.apache.xerces.impl.XMLDTDScannerImpl": [
+   "<clinit>()V",
+   "<init>()V",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "init()V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "scanDTDInternalSubset(ZZZ)Z",
+   "scanDecls(Z)Z",
+   "scanEntityDecl()V",
+   "scanEntityValue(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;)V",
+   "scanningInternalSubset()Z",
+   "setDTDContentModelHandler(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+   "setDTDHandler(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+   "setScannerState(I)V",
+   "skipSeparator(ZZ)Z"
+  ],
+  "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl": [
+   "<clinit>()V",
+   "<init>()V",
+   "endEntity(Ljava/lang/String;)V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "scanAttribute(Lorg/apache/xerces/xni/XMLAttributes;)V",
+   "scanCDATASection(Z)Z",
+   "scanCharReference()V",
+   "scanComment()V",
+   "scanContent()I",
+   "scanDocument(Z)Z",
+   "scanEndElement()I",
+   "scanEntityReference()V",
+   "scanPIData(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;)V",
+   "scanStartElement()Z",
+   "scanXMLDeclOrTextDecl(Z)V",
+   "setDispatcher(Lorg/apache/xerces/impl/XMLDocumentFragmentScannerImpl$Dispatcher;)V",
+   "setDocumentHandler(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "setScannerState(I)V",
+   "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$ElementStack": [
+   "<init>()V",
+   "clear()V",
+   "popElement(Lorg/apache/xerces/xni/QName;)V",
+   "pushElement(Lorg/apache/xerces/xni/QName;)Lorg/apache/xerces/xni/QName;"
+  ],
+  "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl$FragmentContentDispatcher": [
+   "<init>(Lorg/apache/xerces/impl/XMLDocumentFragmentScannerImpl;)V",
+   "dispatch(Z)Z"
+  ],
+  "org.apache.xerces.impl.XMLDocumentScannerImpl": [
+   "<clinit>()V",
+   "<init>()V",
+   "createContentDispatcher()Lorg/apache/xerces/impl/XMLDocumentFragmentScannerImpl$Dispatcher;",
+   "endEntity(Ljava/lang/String;)V",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "scanDoctypeDecl()Z",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setInputSource(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.impl.XMLDocumentScannerImpl$ContentDispatcher": [
+   "<init>(Lorg/apache/xerces/impl/XMLDocumentScannerImpl;)V",
+   "elementDepthIsZeroHook()Z",
+   "scanRootElementHook()Z"
+  ],
+  "org.apache.xerces.impl.XMLDocumentScannerImpl$DTDDispatcher": [
+   "<init>(Lorg/apache/xerces/impl/XMLDocumentScannerImpl;)V",
+   "dispatch(Z)Z"
+  ],
+  "org.apache.xerces.impl.XMLDocumentScannerImpl$PrologDispatcher": [
+   "<init>(Lorg/apache/xerces/impl/XMLDocumentScannerImpl;)V",
+   "dispatch(Z)Z"
+  ],
+  "org.apache.xerces.impl.XMLDocumentScannerImpl$TrailingMiscDispatcher": [
+   "<init>(Lorg/apache/xerces/impl/XMLDocumentScannerImpl;)V",
+   "dispatch(Z)Z"
+  ],
+  "org.apache.xerces.impl.XMLDocumentScannerImpl$XMLDeclDispatcher": [
+   "<init>(Lorg/apache/xerces/impl/XMLDocumentScannerImpl;)V",
+   "dispatch(Z)Z"
+  ],
+  "org.apache.xerces.impl.XMLEntityManager": [
+   "<clinit>()V",
+   "<init>()V",
+   "<init>(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+   "addInternalEntity(Ljava/lang/String;Ljava/lang/String;)V",
+   "closeReaders()V",
+   "createEntityScanner()Lorg/apache/xerces/impl/XMLEntityScanner;",
+   "endEntity()V",
+   "expandSystemId(Ljava/lang/String;)Ljava/lang/String;",
+   "expandSystemId(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+   "getEntityScanner()Lorg/apache/xerces/impl/XMLEntityScanner;",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "isDeclaredEntity(Ljava/lang/String;)Z",
+   "isUnparsedEntity(Ljava/lang/String;)Z",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "setEntityHandler(Lorg/apache/xerces/impl/XMLEntityHandler;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "setStandalone(Z)V",
+   "startDocumentEntity(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+   "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLInputSource;ZZ)V",
+   "startEntity(Ljava/lang/String;Z)V"
+  ],
+  "org.apache.xerces.impl.XMLEntityManager$Entity": [
+   "<init>()V",
+   "<init>(Ljava/lang/String;)V",
+   "clear()V"
+  ],
+  "org.apache.xerces.impl.XMLEntityManager$EntityScanner": [
+   "<init>(Lorg/apache/xerces/impl/XMLEntityManager;)V",
+   "getBaseSystemId()Ljava/lang/String;",
+   "getColumnNumber()I",
+   "getExpandedSystemId()Ljava/lang/String;",
+   "getLineNumber()I",
+   "getLiteralSystemId()Ljava/lang/String;",
+   "getPublicId()Ljava/lang/String;",
+   "isExternal()Z",
+   "load(IZ)Z",
+   "peekChar()I",
+   "scanChar()I",
+   "scanContent(Lorg/apache/xerces/xni/XMLString;)I",
+   "scanData(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;)Z",
+   "scanLiteral(ILorg/apache/xerces/xni/XMLString;)I",
+   "scanName()Ljava/lang/String;",
+   "scanQName(Lorg/apache/xerces/xni/QName;)Z",
+   "setEncoding(Ljava/lang/String;)V",
+   "skipChar(I)Z",
+   "skipSpaces()Z",
+   "skipString(Ljava/lang/String;)Z"
+  ],
+  "org.apache.xerces.impl.XMLEntityManager$ExternalEntity": [
+   "<init>()V",
+   "clear()V"
+  ],
+  "org.apache.xerces.impl.XMLEntityManager$InternalEntity": [
+   "<init>(Ljava/lang/String;Ljava/lang/String;)V",
+   "isExternal()Z",
+   "isUnparsed()Z"
+  ],
+  "org.apache.xerces.impl.XMLEntityManager$ScannedEntity": [
+   "<init>(Lorg/apache/xerces/impl/XMLEntityManager;Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/io/InputStream;Ljava/io/Reader;Ljava/lang/String;ZZZ)V",
+   "isExternal()Z"
+  ],
+  "org.apache.xerces.impl.XMLEntityScanner": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.XMLErrorReporter": [
+   "<clinit>()V",
+   "<init>()V",
+   "getMessageFormatter(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "putMessageFormatter(Ljava/lang/String;Lorg/apache/xerces/util/MessageFormatter;)V",
+   "reportError(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+   "reportError(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;S)V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "setDocumentLocator(Lorg/apache/xerces/xni/XMLLocator;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setLocale(Ljava/util/Locale;)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V"
+  ],
+  "org.apache.xerces.impl.XMLNamespaceBinder": [
+   "<clinit>()V",
+   "<init>()V",
+   "<init>(Lorg/apache/xerces/xni/NamespaceContext;)V",
+   "characters(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "comment(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "doctypeDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "emptyElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endDocument(Lorg/apache/xerces/xni/Augmentations;)V",
+   "endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endGeneralEntity(Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "handleEndElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;Z)V",
+   "handleStartElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;Z)V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "setDocumentHandler(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+   "setDocumentSource(Lorg/apache/xerces/xni/parser/XMLDocumentSource;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "startCDATA(Lorg/apache/xerces/xni/Augmentations;)V",
+   "startDocument(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startGeneralEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "xmlDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V"
+  ],
+  "org.apache.xerces.impl.XMLScanner": [
+   "<clinit>()V",
+   "<init>()V",
+   "endEntity(Ljava/lang/String;)V",
+   "init()V",
+   "normalizeWhitespace(Lorg/apache/xerces/xni/XMLString;)V",
+   "reportFatalError(Ljava/lang/String;[Ljava/lang/Object;)V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "scanAttributeValue(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;Ljava/lang/String;Lorg/apache/xerces/xni/XMLAttributes;IZ)V",
+   "scanCharReferenceValue(Lorg/apache/xerces/util/XMLStringBuffer;Lorg/apache/xerces/util/XMLStringBuffer;)I",
+   "scanComment(Lorg/apache/xerces/util/XMLStringBuffer;)V",
+   "scanExternalID([Ljava/lang/String;Z)V",
+   "scanPI()V",
+   "scanPIData(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;)V",
+   "scanPseudoAttribute(ZLorg/apache/xerces/xni/XMLString;)Ljava/lang/String;",
+   "scanXMLDeclOrTextDecl(Z[Ljava/lang/String;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "startEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.impl.dtd.DTDGrammar": [
+   "<init>(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/impl/dtd/XMLDTDDescription;)V",
+   "createEntityDecl()I",
+   "endDTD(Lorg/apache/xerces/xni/Augmentations;)V",
+   "ensureEntityDeclCapacity(I)V",
+   "getElementDeclIndex(Ljava/lang/String;)I",
+   "getElementDeclIndex(Lorg/apache/xerces/xni/QName;)I",
+   "getEntityDeclIndex(Ljava/lang/String;)I",
+   "internalEntityDecl(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "isImmutable()Z",
+   "setEntityDecl(ILorg/apache/xerces/impl/dtd/XMLEntityDecl;)V",
+   "startDTD(Lorg/apache/xerces/xni/XMLLocator;Lorg/apache/xerces/xni/Augmentations;)V"
+  ],
+  "org.apache.xerces.impl.dtd.DTDGrammar$QNameHashtable": [
+   "<init>()V",
+   "get(Ljava/lang/String;)I",
+   "hash(Ljava/lang/String;)I",
+   "put(Ljava/lang/String;I)V"
+  ],
+  "org.apache.xerces.impl.dtd.DTDGrammarBucket": [
+   "<init>()V",
+   "clear()V",
+   "getActiveGrammar()Lorg/apache/xerces/impl/dtd/DTDGrammar;",
+   "getGrammar(Lorg/apache/xerces/xni/grammars/XMLGrammarDescription;)Lorg/apache/xerces/impl/dtd/DTDGrammar;",
+   "setActiveGrammar(Lorg/apache/xerces/impl/dtd/DTDGrammar;)V",
+   "setStandalone(Z)V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLAttributeDecl": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLContentSpec": [
+   "<init>()V",
+   "clear()V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLDTDDescription": [
+   "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+   "getRootName()Ljava/lang/String;",
+   "hashCode()I"
+  ],
+  "org.apache.xerces.impl.dtd.XMLDTDProcessor": [
+   "<clinit>()V",
+   "<init>()V",
+   "endDTD(Lorg/apache/xerces/xni/Augmentations;)V",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "init()V",
+   "internalEntityDecl(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "reset()V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "setDTDContentModelHandler(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+   "setDTDHandler(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "startDTD(Lorg/apache/xerces/xni/XMLLocator;Lorg/apache/xerces/xni/Augmentations;)V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLDTDValidator": [
+   "<clinit>()V",
+   "<init>()V",
+   "addDTDDefaultAttrsAndValidate(ILorg/apache/xerces/xni/XMLAttributes;)V",
+   "characters(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "doctypeDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "emptyElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endDocument(Lorg/apache/xerces/xni/Augmentations;)V",
+   "endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endGeneralEntity(Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "ensureStackCapacity(I)V",
+   "getContentSpecType(I)I",
+   "getGrammarBucket()Lorg/apache/xerces/impl/dtd/DTDGrammarBucket;",
+   "getRecognizedFeatures()[Ljava/lang/String;",
+   "getRecognizedProperties()[Ljava/lang/String;",
+   "handleEndElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;Z)V",
+   "handleStartElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;)Z",
+   "init()V",
+   "reset(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "rootElementSpecified(Lorg/apache/xerces/xni/QName;)V",
+   "setDocumentHandler(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+   "setDocumentSource(Lorg/apache/xerces/xni/parser/XMLDocumentSource;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V",
+   "startDocument(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startGeneralEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "xmlDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLElementDecl": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLEntityDecl": [
+   "<init>()V",
+   "setValues(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V"
+  ],
+  "org.apache.xerces.impl.dtd.XMLSimpleType": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dv.DTDDVFactory": [
+   "<init>()V",
+   "getInstance()Lorg/apache/xerces/impl/dv/DTDDVFactory;",
+   "getInstance(Ljava/lang/String;)Lorg/apache/xerces/impl/dv/DTDDVFactory;"
+  ],
+  "org.apache.xerces.impl.dv.dtd.DTDDVFactoryImpl": [
+   "<clinit>()V",
+   "<init>()V",
+   "createBuiltInTypes()V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.ENTITYDatatypeValidator": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.IDDatatypeValidator": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.IDREFDatatypeValidator": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.ListDatatypeValidator": [
+   "<init>(Lorg/apache/xerces/impl/dv/DatatypeValidator;)V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.NMTOKENDatatypeValidator": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.NOTATIONDatatypeValidator": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.dv.dtd.StringDatatypeValidator": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.impl.msg.XMLMessageFormatter": [
+   "<init>()V",
+   "formatMessage(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+  ],
+  "org.apache.xerces.impl.validation.ValidationManager": [
+   "<init>()V",
+   "addValidationState(Lorg/apache/xerces/impl/validation/ValidationState;)V",
+   "reset()V",
+   "setEntityState(Lorg/apache/xerces/impl/validation/EntityState;)V",
+   "setGrammarFound(Z)V"
+  ],
+  "org.apache.xerces.impl.validation.ValidationState": [
+   "<clinit>()V",
+   "<init>()V",
+   "resetIDTables()V",
+   "setEntityState(Lorg/apache/xerces/impl/validation/EntityState;)V"
+  ],
+  "org.apache.xerces.parsers.AbstractDOMParser": [
+   "<clinit>()V",
+   "<init>(Lorg/apache/xerces/xni/parser/XMLParserConfiguration;)V",
+   "characters(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "class$(Ljava/lang/String;)Ljava/lang/Class;",
+   "comment(Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "doctypeDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "emptyElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endDTD(Lorg/apache/xerces/xni/Augmentations;)V",
+   "endDocument(Lorg/apache/xerces/xni/Augmentations;)V",
+   "endElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endGeneralEntity(Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "endPrefixMapping(Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "getDocument()Lorg/w3c/dom/Document;",
+   "internalEntityDecl(Ljava/lang/String;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/XMLString;Lorg/apache/xerces/xni/Augmentations;)V",
+   "reset()V",
+   "setDocumentClassName(Ljava/lang/String;)V",
+   "startCDATA(Lorg/apache/xerces/xni/Augmentations;)V",
+   "startDTD(Lorg/apache/xerces/xni/XMLLocator;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startDocument(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startElement(Lorg/apache/xerces/xni/QName;Lorg/apache/xerces/xni/XMLAttributes;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startGeneralEntity(Ljava/lang/String;Lorg/apache/xerces/xni/XMLResourceIdentifier;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "startPrefixMapping(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V",
+   "xmlDecl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/Augmentations;)V"
+  ],
+  "org.apache.xerces.parsers.AbstractXMLDocumentParser": [
+   "<init>(Lorg/apache/xerces/xni/parser/XMLParserConfiguration;)V",
+   "reset()V"
+  ],
+  "org.apache.xerces.parsers.BasicParserConfiguration": [
+   "<init>(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "addComponent(Lorg/apache/xerces/xni/parser/XMLComponent;)V",
+   "checkProperty(Ljava/lang/String;)V",
+   "reset()V",
+   "setDTDContentModelHandler(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+   "setDTDHandler(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+   "setDocumentHandler(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setLocale(Ljava/util/Locale;)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V"
+  ],
+  "org.apache.xerces.parsers.DOMParser": [
+   "<clinit>()V",
+   "<init>()V",
+   "<init>(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;)V",
+   "parse(Lorg/xml/sax/InputSource;)V",
+   "setErrorHandler(Lorg/xml/sax/ErrorHandler;)V",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V"
+  ],
+  "org.apache.xerces.parsers.DTDConfiguration": [
+   "<init>(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "checkFeature(Ljava/lang/String;)V",
+   "checkProperty(Ljava/lang/String;)V",
+   "cleanup()V",
+   "configurePipeline()V",
+   "createDTDProcessor()Lorg/apache/xerces/impl/dtd/XMLDTDProcessor;",
+   "createDTDScanner()Lorg/apache/xerces/xni/parser/XMLDTDScanner;",
+   "createDTDValidator()Lorg/apache/xerces/impl/dtd/XMLDTDValidator;",
+   "createDatatypeValidatorFactory()Lorg/apache/xerces/impl/dv/DTDDVFactory;",
+   "createDocumentScanner()Lorg/apache/xerces/xni/parser/XMLDocumentScanner;",
+   "createEntityManager()Lorg/apache/xerces/impl/XMLEntityManager;",
+   "createErrorReporter()Lorg/apache/xerces/impl/XMLErrorReporter;",
+   "createNamespaceBinder()Lorg/apache/xerces/impl/XMLNamespaceBinder;",
+   "createValidationManager()Lorg/apache/xerces/impl/validation/ValidationManager;",
+   "parse(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+   "parse(Z)Z",
+   "reset()V",
+   "setInputSource(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+   "setLocale(Ljava/util/Locale;)V"
+  ],
+  "org.apache.xerces.parsers.StandardParserConfiguration": [
+   "<init>()V",
+   "<init>(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "checkFeature(Ljava/lang/String;)V",
+   "checkProperty(Ljava/lang/String;)V",
+   "configurePipeline()V"
+  ],
+  "org.apache.xerces.parsers.XMLParser": [
+   "<clinit>()V",
+   "<init>(Lorg/apache/xerces/xni/parser/XMLParserConfiguration;)V",
+   "parse(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+   "reset()V"
+  ],
+  "org.apache.xerces.util.AugmentationsImpl": [
+   "<init>()V",
+   "clear()V",
+   "getItem(Ljava/lang/String;)Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.AugmentationsImpl$AugmentationsItemsContainer": [
+   "<init>(Lorg/apache/xerces/util/AugmentationsImpl;)V"
+  ],
+  "org.apache.xerces.util.AugmentationsImpl$SmallContainer": [
+   "<init>(Lorg/apache/xerces/util/AugmentationsImpl;)V",
+   "clear()V",
+   "getItem(Ljava/lang/Object;)Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.DOMErrorHandlerWrapper": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.util.ErrorHandlerWrapper": [
+   "<init>(Lorg/xml/sax/ErrorHandler;)V",
+   "createSAXParseException(Lorg/apache/xerces/xni/parser/XMLParseException;)Lorg/xml/sax/SAXParseException;",
+   "fatalError(Ljava/lang/String;Ljava/lang/String;Lorg/apache/xerces/xni/parser/XMLParseException;)V",
+   "setErrorHandler(Lorg/xml/sax/ErrorHandler;)V"
+  ],
+  "org.apache.xerces.util.NamespaceSupport": [
+   "<init>()V",
+   "declarePrefix(Ljava/lang/String;Ljava/lang/String;)Z",
+   "getDeclaredPrefixAt(I)Ljava/lang/String;",
+   "getDeclaredPrefixCount()I",
+   "getURI(Ljava/lang/String;)Ljava/lang/String;",
+   "popContext()V",
+   "pushContext()V",
+   "reset()V"
+  ],
+  "org.apache.xerces.util.ObjectFactory": [
+   "class$(Ljava/lang/String;)Ljava/lang/Class;",
+   "createObject(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+   "createObject(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;",
+   "debugPrintln(Ljava/lang/String;)V",
+   "findClassLoader()Ljava/lang/ClassLoader;",
+   "findJarServiceProvider(Ljava/lang/String;)Ljava/lang/Object;",
+   "newInstance(Ljava/lang/String;Ljava/lang/ClassLoader;Z)Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.ParserConfigurationSettings": [
+   "<init>(Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+   "addRecognizedFeatures([Ljava/lang/String;)V",
+   "addRecognizedProperties([Ljava/lang/String;)V",
+   "checkFeature(Ljava/lang/String;)V",
+   "checkProperty(Ljava/lang/String;)V",
+   "getFeature(Ljava/lang/String;)Z",
+   "getProperty(Ljava/lang/String;)Ljava/lang/Object;",
+   "setFeature(Ljava/lang/String;Z)V",
+   "setProperty(Ljava/lang/String;Ljava/lang/Object;)V"
+  ],
+  "org.apache.xerces.util.SecuritySupport": [
+   "<clinit>()V",
+   "<init>()V",
+   "getInstance()Lorg/apache/xerces/util/SecuritySupport;"
+  ],
+  "org.apache.xerces.util.SecuritySupport12": [
+   "<init>()V",
+   "getContextClassLoader()Ljava/lang/ClassLoader;",
+   "getFileInputStream(Ljava/io/File;)Ljava/io/FileInputStream;",
+   "getResourceAsStream(Ljava/lang/ClassLoader;Ljava/lang/String;)Ljava/io/InputStream;",
+   "getSystemProperty(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "org.apache.xerces.util.SecuritySupport12$1": [
+   "<init>(Lorg/apache/xerces/util/SecuritySupport12;)V",
+   "run()Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.SecuritySupport12$2": [
+   "<init>(Lorg/apache/xerces/util/SecuritySupport12;Ljava/lang/String;)V",
+   "run()Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.SecuritySupport12$3": [
+   "<init>(Lorg/apache/xerces/util/SecuritySupport12;Ljava/io/File;)V",
+   "run()Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.SecuritySupport12$4": [
+   "<init>(Lorg/apache/xerces/util/SecuritySupport12;Ljava/lang/ClassLoader;Ljava/lang/String;)V",
+   "run()Ljava/lang/Object;"
+  ],
+  "org.apache.xerces.util.SymbolTable": [
+   "<init>()V",
+   "<init>(I)V",
+   "addSymbol(Ljava/lang/String;)Ljava/lang/String;",
+   "addSymbol([CII)Ljava/lang/String;",
+   "hash(Ljava/lang/String;)I",
+   "hash([CII)I"
+  ],
+  "org.apache.xerces.util.SymbolTable$Entry": [
+   "<init>(Ljava/lang/String;Lorg/apache/xerces/util/SymbolTable$Entry;)V",
+   "<init>([CIILorg/apache/xerces/util/SymbolTable$Entry;)V"
+  ],
+  "org.apache.xerces.util.XMLAttributesImpl": [
+   "<init>()V",
+   "addAttribute(Lorg/apache/xerces/xni/QName;Ljava/lang/String;Ljava/lang/String;)I",
+   "getAugmentations(I)Lorg/apache/xerces/xni/Augmentations;",
+   "getIndex(Ljava/lang/String;)I",
+   "getLength()I",
+   "getLocalName(I)Ljava/lang/String;",
+   "getName(ILorg/apache/xerces/xni/QName;)V",
+   "getPrefix(I)Ljava/lang/String;",
+   "getQName(I)Ljava/lang/String;",
+   "getType(I)Ljava/lang/String;",
+   "getURI(I)Ljava/lang/String;",
+   "getValue(I)Ljava/lang/String;",
+   "isSpecified(I)Z",
+   "removeAllAttributes()V",
+   "setName(ILorg/apache/xerces/xni/QName;)V",
+   "setNamespaces(Z)V",
+   "setNonNormalizedValue(ILjava/lang/String;)V",
+   "setSpecified(IZ)V",
+   "setValue(ILjava/lang/String;)V"
+  ],
+  "org.apache.xerces.util.XMLAttributesImpl$Attribute": [
+   "<init>()V"
+  ],
+  "org.apache.xerces.util.XMLChar": [
+   "<clinit>()V",
+   "isContent(I)Z",
+   "isHighSurrogate(I)Z",
+   "isInvalid(I)Z",
+   "isName(I)Z",
+   "isNameStart(I)Z",
+   "isSpace(I)Z",
+   "isValid(I)Z"
+  ],
+  "org.apache.xerces.util.XMLResourceIdentifierImpl": [
+   "<init>()V",
+   "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+   "clear()V",
+   "getExpandedSystemId()Ljava/lang/String;",
+   "getLiteralSystemId()Ljava/lang/String;",
+   "getPublicId()Ljava/lang/String;",
+   "setValues(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.util.XMLStringBuffer": [
+   "<init>()V",
+   "<init>(I)V",
+   "append(C)V",
+   "append(Ljava/lang/String;)V",
+   "append(Lorg/apache/xerces/xni/XMLString;)V",
+   "append([CII)V",
+   "clear()V"
+  ],
+  "org.apache.xerces.util.XMLSymbols": [
+   "<clinit>()V"
+  ],
+  "org.apache.xerces.xni.NamespaceContext": [
+   "<clinit>()V"
+  ],
+  "org.apache.xerces.xni.QName": [
+   "<init>()V",
+   "clear()V",
+   "setValues(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+   "setValues(Lorg/apache/xerces/xni/QName;)V"
+  ],
+  "org.apache.xerces.xni.XMLString": [
+   "<init>()V",
+   "setValues(Lorg/apache/xerces/xni/XMLString;)V",
+   "setValues([CII)V",
+   "toString()Ljava/lang/String;"
+  ],
+  "org.apache.xerces.xni.XNIException": [
+   "<init>(Ljava/lang/String;)V",
+   "getException()Ljava/lang/Exception;"
+  ],
+  "org.apache.xerces.xni.parser.XMLInputSource": [
+   "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+   "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+   "getBaseSystemId()Ljava/lang/String;",
+   "getCharacterStream()Ljava/io/Reader;",
+   "getEncoding()Ljava/lang/String;",
+   "getPublicId()Ljava/lang/String;",
+   "getSystemId()Ljava/lang/String;",
+   "setByteStream(Ljava/io/InputStream;)V",
+   "setCharacterStream(Ljava/io/Reader;)V",
+   "setEncoding(Ljava/lang/String;)V"
+  ],
+  "org.apache.xerces.xni.parser.XMLParseException": [
+   "<init>(Lorg/apache/xerces/xni/XMLLocator;Ljava/lang/String;)V",
+   "getColumnNumber()I",
+   "getExpandedSystemId()Ljava/lang/String;",
+   "getLineNumber()I",
+   "getPublicId()Ljava/lang/String;"
+  ]
+ }
+}

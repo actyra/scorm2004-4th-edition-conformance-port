@@ -1,0 +1,40 @@
+{
+ "plants": [
+  {
+   "name": "the driver does not call removeNamedItemNS",
+   "file": "oracle/DomParseDriver.java",
+   "from": "as.removeNamedItemNS(a.getNamespaceURI(), a.getLocalName());",
+   "to": "as.removeNamedItem(a.getNodeName());"
+  },
+  {
+   "name": "the driver does not call isIgnorableWhitespace",
+   "file": "oracle/DomParseDriver.java",
+   "from": "textImpl.getMethod(\"isIgnorableWhitespace\")",
+   "to": "textImpl.getMethod(\"getWholeText\")"
+  },
+  {
+   "name": "the trace names a member the slice does not reach",
+   "file": "oracle/dom-touched.json",
+   "from": "\"isIgnorableWhitespace()Z\"",
+   "to": "\"isIgnorableWhitespaces()Z\""
+  },
+  {
+   "name": "the deferred classes taken for the core's",
+   "file": "scripts/dom-layers.ts",
+   "from": "[\"deferred\", /^dom\\.Deferred/]",
+   "to": "[\"core\", /^dom\\.Deferred/]"
+  },
+  {
+   "name": "step 3 measured from step 2's trace",
+   "file": "scripts/sax-frontier.ts",
+   "from": "required(\"dom-touched.json\")",
+   "to": "required(\"sax-touched.json\")"
+  },
+  {
+   "name": "the slice reaches addEventListener",
+   "file": "ledger/xerces-slice.json",
+   "from": ";)V\",\n    \"setMutationEvents(Z)V\"\n",
+   "to": ";)V\",\n    \"setMutationEvents(Z)V\", \"addEventListener()V\"\n"
+  }
+ ]
+}

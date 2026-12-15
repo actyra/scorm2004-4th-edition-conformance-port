@@ -768,6 +768,34 @@ schema validation, comes last.
    listed with its reason, as `scripts/joda-deferral-reasons.ts` lists Joda's.
 3. The DOM built by DOMParser (AbstractDOMParser, the deferred DOM) and the W3C DOM members ADL reads; then
    ADLDOMParser and DOMTreeUtility, which are ADL units.
+
+   **What it needs, measured (14a).** `oracle/dom-touched.json` (`scripts/dom-touched.ts`) is step 2's trace with a
+   driver of its own, `oracle/DomParseDriver.java`. Over the 215 inputs it runs ADLDOMParser's non-validating parse,
+   then the same parse without ADL's pruning, and on both Documents calls each of the 30 DOM and Xerces members
+   that ADL's classes refer to (`ledger/jdk-surface.json`; the six classes are all the CP test's). 671 members run, in
+   108 classes. The same fixpoint as step 2's (`sax-frontier -- --dom`) then asks for 532 methods in 52 classes that
+   are not translated, most of them outside what the corpus runs: the evidence for those is scenarios recorded on
+   Java 8. `ledger/dom-jdk-todo.json` lists the 73 JDK members without a shim, the org.w3c.dom interfaces' and
+   DOMException's most of all.
+
+   **The layers.** `scripts/dom-layers.ts` reads the references between them from the bytecode: no layer refers to a
+   later one, so each is translated, and tested, without those after it.
+       14a. This measurement and plan.
+       14b. The core DOM: CoreDocumentImpl, the node classes and the maps (28 classes, 318 methods), and
+            DOMException; scenarios make Documents through CoreDocumentImpl's create methods. Likely more than one
+            pull request.
+       14c. DocumentImpl, DOMImplementationImpl, LCount and the events (7 classes, 35 methods).
+       14d. The deferred DOM (16 classes, 120 methods).
+       14e. AbstractDOMParser and DOMParser (53 methods), with util.DOMErrorHandlerWrapper (6): then the unpruned
+            tree and the errors of every input against `cp-content.golden.json`'s "raw", with the deferred DOM and
+            without it.
+       14f. ADLDOMParser and DOMTreeUtility, against the pruned trees ("dom" in both goldens). ADLDOMParser's
+            validating parse is held for step 7.
+
+   **What never runs.** No code of the slice adds an event listener: DocumentImpl.setEventListeners, the one method
+   that sets mutationEvents to true, is outside it, and the required code only stores false there or puts back what
+   it read. And fDOMFilter stays null: only DOMBuilderImpl sets it, which is outside the slice.
+   `test/dom-touched.test.ts` holds these facts, the layers and the driver's list.
 4. JAXP SAX and JDOM shims; then the SAX checkers.
 5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
 6. Datatypes: `impl/dv` and the schema regular expressions.
@@ -783,7 +811,9 @@ Steps 2 and 6 to 7 are each likely several PRs.
 
 - **Two W3C interfaces in xercesImpl.jar.** The slice holds org.w3c.dom.ls.DOMBuilderFilter and DocumentLS,
   the DOM Level 3 Load and Save draft, which xercesImpl.jar carries. They are W3C's, not Apache's: their
-  license is to be checked before either is translated. Step 2 needs neither.
+  license is to be checked before either is translated. No step needs one: step 3's code names DOMBuilderFilter
+  only behind AbstractDOMParser.fDOMFilter, which is always null (section 6, step 3), and DocumentLS only as an
+  interface CoreDocumentImpl implements, through which nothing calls it. So neither is translated.
 
 - **Size.** Option A is the largest piece of the port. The slice holds 409 Xerces classes, 72 of them type
   only, with 120,706 instructions. Of these, 292 classes load in the original's run with the verifier off.

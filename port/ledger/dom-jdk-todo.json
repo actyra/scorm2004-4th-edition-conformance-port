@@ -1,0 +1,294 @@
+{
+ "format": 1,
+ "generator": "scripts/sax-jdk.ts (oracle/dom-touched.json, ledger/xerces-slice.json, ledger/jdk-shims.json)",
+ "classes": 155,
+ "referenced": 248,
+ "missing": {
+  "java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "java/lang/String.compareTo:(Ljava/lang/String;)I": [
+   "org.apache.xerces.dom.NamedNodeMapImpl"
+  ],
+  "java/lang/StringBuffer.length:()I": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "java/util/Hashtable.isEmpty:()Z": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "java/util/Stack.peek:()Ljava/lang/Object;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "java/util/Vector.<init>:(II)V": [
+   "org.apache.xerces.dom.AttributeMap",
+   "org.apache.xerces.dom.DocumentImpl",
+   "org.apache.xerces.dom.NamedNodeMapImpl"
+  ],
+  "java/util/Vector.clone:()Ljava/lang/Object;": [
+   "org.apache.xerces.dom.DocumentImpl"
+  ],
+  "java/util/Vector.ensureCapacity:(I)V": [
+   "org.apache.xerces.dom.AttributeMap"
+  ],
+  "java/util/Vector.setSize:(I)V": [
+   "org.apache.xerces.dom.DeferredDocumentImpl"
+  ],
+  "org/w3c/dom/Attr.getOwnerElement:()Lorg/w3c/dom/Element;": [
+   "org.apache.xerces.dom.ElementImpl"
+  ],
+  "org/w3c/dom/Attr.getSpecified:()Z": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Attr.getValue:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.ElementImpl"
+  ],
+  "org/w3c/dom/Attr.setValue:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/CharacterData.appendData:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/CharacterData.getData:()Ljava/lang/String;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/CharacterData.setData:(Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/DOMException.<init>:(SLjava/lang/String;)V": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.AttrNSImpl",
+   "org.apache.xerces.dom.AttributeMap",
+   "org.apache.xerces.dom.CharacterDataImpl",
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.ElementImpl",
+   "org.apache.xerces.dom.ElementNSImpl",
+   "org.apache.xerces.dom.NamedNodeMapImpl",
+   "org.apache.xerces.dom.NodeImpl",
+   "org.apache.xerces.dom.NotationImpl",
+   "org.apache.xerces.dom.ParentNode"
+  ],
+  "org/w3c/dom/DOMImplementation.hasFeature:(Ljava/lang/String;Ljava/lang/String;)Z": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Document.createAttribute:(Ljava/lang/String;)Lorg/w3c/dom/Attr;": [
+   "org.apache.xerces.dom.ElementImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createAttributeNS:(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/Attr;": [
+   "org.apache.xerces.dom.ElementImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createCDATASection:(Ljava/lang/String;)Lorg/w3c/dom/CDATASection;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createComment:(Ljava/lang/String;)Lorg/w3c/dom/Comment;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createElement:(Ljava/lang/String;)Lorg/w3c/dom/Element;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createElementNS:(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/Element;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createEntityReference:(Ljava/lang/String;)Lorg/w3c/dom/EntityReference;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createProcessingInstruction:(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/ProcessingInstruction;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.createTextNode:(Ljava/lang/String;)Lorg/w3c/dom/Text;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Document.getDoctype:()Lorg/w3c/dom/DocumentType;": [
+   "org.apache.xerces.dom.EntityReferenceImpl"
+  ],
+  "org/w3c/dom/Document.getImplementation:()Lorg/w3c/dom/DOMImplementation;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/DocumentType.getEntities:()Lorg/w3c/dom/NamedNodeMap;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.EntityReferenceImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/DocumentType.getNotations:()Lorg/w3c/dom/NamedNodeMap;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/DocumentType.getPublicId:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/DocumentType.getSystemId:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Element.getAttributeNode:(Ljava/lang/String;)Lorg/w3c/dom/Attr;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Element.getAttributeNodeNS:(Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/Attr;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Element.setAttribute:(Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Element.setAttributeNS:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Element.setAttributeNode:(Lorg/w3c/dom/Attr;)Lorg/w3c/dom/Attr;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Element.setAttributeNodeNS:(Lorg/w3c/dom/Attr;)Lorg/w3c/dom/Attr;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Entity.getNotationName:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Entity.getPublicId:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Entity.getSystemId:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/NamedNodeMap.getLength:()I": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DocumentImpl"
+  ],
+  "org/w3c/dom/NamedNodeMap.getNamedItem:(Ljava/lang/String;)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.ElementImpl",
+   "org.apache.xerces.dom.EntityReferenceImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/NamedNodeMap.item:(I)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DocumentImpl"
+  ],
+  "org/w3c/dom/NamedNodeMap.setNamedItem:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DeferredElementImpl",
+   "org.apache.xerces.dom.DeferredElementNSImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/NamedNodeMap.setNamedItemNS:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.appendChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.cloneNode:(Z)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.AttributeMap",
+   "org.apache.xerces.dom.EntityReferenceImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getAttributes:()Lorg/w3c/dom/NamedNodeMap;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DocumentImpl"
+  ],
+  "org/w3c/dom/Node.getChildNodes:()Lorg/w3c/dom/NodeList;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getFirstChild:()Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DocumentImpl",
+   "org.apache.xerces.dom.ParentNode",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getLastChild:()Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.DeferredDocumentImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getLocalName:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.NamedNodeMapImpl"
+  ],
+  "org/w3c/dom/Node.getNamespaceURI:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.NamedNodeMapImpl"
+  ],
+  "org/w3c/dom/Node.getNextSibling:()Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DocumentImpl",
+   "org.apache.xerces.dom.EntityReferenceImpl",
+   "org.apache.xerces.dom.ParentNode",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getNodeName:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.AttributeMap",
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.NamedNodeMapImpl",
+   "org.apache.xerces.util.DOMErrorHandlerWrapper"
+  ],
+  "org/w3c/dom/Node.getNodeType:()S": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.AttributeMap",
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.DeferredDocumentTypeImpl",
+   "org.apache.xerces.dom.DocumentImpl",
+   "org.apache.xerces.dom.ParentNode",
+   "org.apache.xerces.parsers.AbstractDOMParser",
+   "org.apache.xerces.parsers.DOMParser"
+  ],
+  "org/w3c/dom/Node.getNodeValue:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getOwnerDocument:()Lorg/w3c/dom/Document;": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.AttributeMap",
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.ElementImpl",
+   "org.apache.xerces.dom.NamedNodeMapImpl",
+   "org.apache.xerces.dom.ParentNode"
+  ],
+  "org/w3c/dom/Node.getParentNode:()Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.DocumentImpl",
+   "org.apache.xerces.dom.ParentNode",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.getPreviousSibling:()Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.DeferredDocumentImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.hasChildNodes:()Z": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.ParentNode"
+  ],
+  "org/w3c/dom/Node.insertBefore:(Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.removeChild:(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.dom.AttrImpl",
+   "org.apache.xerces.dom.ParentNode",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Node.setNodeValue:(Ljava/lang/String;)V": [
+   "org.apache.xerces.dom.CoreDocumentImpl",
+   "org.apache.xerces.dom.ElementImpl",
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/NodeList.getLength:()I": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/NodeList.item:(I)Lorg/w3c/dom/Node;": [
+   "org.apache.xerces.parsers.AbstractDOMParser"
+  ],
+  "org/w3c/dom/Notation.getPublicId:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/Notation.getSystemId:()Ljava/lang/String;": [
+   "org.apache.xerces.dom.CoreDocumentImpl"
+  ],
+  "org/w3c/dom/events/EventException.<init>:(SLjava/lang/String;)V": [
+   "org.apache.xerces.dom.DocumentImpl"
+  ],
+  "org/w3c/dom/events/EventListener.handleEvent:(Lorg/w3c/dom/events/Event;)V": [
+   "org.apache.xerces.dom.DocumentImpl"
+  ],
+  "org/w3c/dom/events/MutationEvent.initMutationEvent:(Ljava/lang/String;ZZLorg/w3c/dom/Node;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;S)V": [
+   "org.apache.xerces.dom.DocumentImpl"
+  ]
+ }
+}
