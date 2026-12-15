@@ -63,10 +63,19 @@
 //
 // A Java interface, so a TypeScript interface with no run-time form. The slice lists no member of its own
 // (ledger/xerces-slice.json): the unit tag accounts for the unit. What schema validation found for an element or
-// attribute. The signatures declared are the two AbstractSAXParser calls; the rest come with their implementers,
-// ElementPSVImpl and AttributePSVImpl (step 7).
+// attribute. The signatures declared are those AbstractSAXParser, AbstractDOMParser and the PSVI nodes of the DOM call;
+// getSchemaDefault is not in the slice.
+import type { StringList } from "../../impl/xs/psvi/StringList.ts";
+import type { XSSimpleTypeDefinition } from "../../impl/xs/psvi/XSSimpleTypeDefinition.ts";
+import type { XSTypeDefinition } from "../../impl/xs/psvi/XSTypeDefinition.ts";
 
 export interface ItemPSVI {
+  getValidationContext(): string | null;
+  getValidity(): number;
   getValidationAttempted(): number;
+  getErrorCodes(): StringList | null;
   getSchemaNormalizedValue(): string | null;
+  getTypeDefinition(): XSTypeDefinition | null;
+  getMemberTypeDefinition(): XSSimpleTypeDefinition | null;
+  getIsSchemaSpecified(): boolean;
 }

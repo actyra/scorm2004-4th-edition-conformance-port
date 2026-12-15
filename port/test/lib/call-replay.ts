@@ -39,6 +39,8 @@ import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
+import type { W3CNode } from "../../src/java/dom.ts";
+import { domTree } from "./dom-tree.ts";
 import { doubleNameOf, jsObjectLog, makeDouble, nodeName, setNodeRefs } from "./doubles.ts";
 import { JavaClassLoader, type JavaClassLoaderObject } from "../../src/java/ClassLoader.ts";
 import { setContextClassLoader } from "../../src/java/Thread.ts";
@@ -142,6 +144,8 @@ export interface Step {
   handles?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
+  /** The whole DOM tree under the ref, as JSON text (oracle/call-oracle.js header; dom-tree.ts). */
+  tree?: string;
   /** The message dialogs and exits since the last dialogCalls step, as JSON text (oracle/call-oracle.js header). */
   dialogCalls?: true;
   /** The answer to the next save dialog: [0, folder, name], [1] or [-1] (oracle/call-oracle.js header). */
@@ -607,7 +611,7 @@ export function replay(scenario: Scenario): StepRecord[] {
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
       const names: (string | undefined)[] = [s.call, s.get, s.set, s.element, s.text, s.closeWriter, s.writeTo, s.calls, ...(s.same ?? [])];
-      names.push(s.addTo, s.iterate, s.window ?? undefined, s.page);
+      names.push(s.addTo, s.iterate, s.window ?? undefined, s.page, s.tree);
       // As the oracle's usesUnset: top-level arguments only. A ref inside an array argument is resolved by put,
       // which reports an unset one as unknown on both sides.
       for (const a of [...(s.args ?? []), ...(s.vector ?? []), ...(s.hashtable ?? []).map((kv) => kv[1]), ...(s.value !== undefined ? [s.value] : [])]) {
@@ -683,6 +687,10 @@ export function replay(scenario: Scenario): StepRecord[] {
           if (s.dialogCalls !== true) throw new Error("replay: dialogCalls step: dialogCalls must be true");
           v = JSON.stringify(dialogLog);
           dialogLog = [];
+          retDesc = "Ljava/lang/String;";
+        } else if (s.tree !== undefined) {
+          // As the oracle does: the whole tree as JSON text.
+          v = domTree(refs[s.tree] as W3CNode | null);
           retDesc = "Ljava/lang/String;";
         } else if (s.calls !== undefined) {
           // As the oracle does: the double's log as JSON text, emptied.

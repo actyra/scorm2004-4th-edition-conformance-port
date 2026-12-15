@@ -157,6 +157,7 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
         case "newStack": v = JavaStack.new$() as JavaStack<string | null>; r = v.size(); break;
         case "push": r = (v as JavaStack<string | null>).push(a as string | null); break;
         case "pop": r = (v as JavaStack<string | null>).pop(); break;
+        case "peek": r = (v as JavaStack<string | null>).peek(); break;
         case "copyNull": v = JavaVector.new$Collection<string | null>(null); r = v.size(); break;
         case "newCap": v = JavaVector.new$I(a as number) as JavaVector<string | null>; r = v.size(); break;
         case "newCap2": v = JavaVector.new$II(a as number, b as number) as JavaVector<string | null>; r = v.size(); break;
@@ -939,6 +940,7 @@ function run(c: JdkCase): unknown {
             case "c": sb.appendChar(op[1]); r = null; break;
             case "len": sb.setLength(op[1]); r = null; break;
             case "at": r = sb.charAt(op[1]); break;
+            case "length": r = sb.length(); break;
             case "str": r = units(sb.toString()); break;
           }
           return { ret: r };

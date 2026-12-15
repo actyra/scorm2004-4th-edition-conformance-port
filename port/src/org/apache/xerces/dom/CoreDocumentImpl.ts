@@ -103,6 +103,8 @@ const isString = (o: unknown): o is string => typeof o === "string";
 export class CoreDocumentImpl extends ParentNode implements W3CDocument {
   static override readonly $javaName: string = "org.apache.xerces.dom.CoreDocumentImpl";
   readonly $w3cDocument = true as const;
+  /** What Class.isAssignableFrom reads (src/java/ClassLoader.ts). */
+  static readonly $interfaces: readonly string[] = ["org.w3c.dom.Document"];
 
   // @port java:org.apache.xerces.dom.CoreDocumentImpl#docType:Lorg/apache/xerces/dom/DocumentTypeImpl;
   protected docType: DocumentTypeImpl | null = null;

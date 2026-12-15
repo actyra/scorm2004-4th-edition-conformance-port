@@ -62,8 +62,15 @@
 // @port java:org.apache.xerces.xni.psvi.ElementPSVI
 //
 // A Java interface extending ItemPSVI, so a TypeScript interface with no run-time form. The slice lists no member of
-// its own (ledger/xerces-slice.json): the unit tag accounts for the unit. Its own methods come with its implementer,
-// ElementPSVImpl (step 7): the schema validator puts one among an element's augmentations.
+// its own (ledger/xerces-slice.json): the unit tag accounts for the unit. The schema validator puts
+// one among an element's augmentations (step 7). Its getIsNil is not in the slice.
+import type { XSElementDeclaration } from "../../impl/xs/psvi/XSElementDeclaration.ts";
+import type { XSModel } from "../../impl/xs/psvi/XSModel.ts";
+import type { XSNotationDeclaration } from "../../impl/xs/psvi/XSNotationDeclaration.ts";
 import type { ItemPSVI } from "./ItemPSVI.ts";
 
-export type ElementPSVI = ItemPSVI;
+export interface ElementPSVI extends ItemPSVI {
+  getElementDeclaration(): XSElementDeclaration | null;
+  getNotation(): XSNotationDeclaration | null;
+  getSchemaInformation(): XSModel | null;
+}

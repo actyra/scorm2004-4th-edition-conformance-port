@@ -1,0 +1,82 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#reset: assignment dropped (AbstractDOMParser.ts line 285)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "    this.fCreateEntityRefNodes = this.fConfiguration!.getFeature(\"http://apache.org/xml/features/dom/create-entity-ref-nodes\");",
+   "to": "    ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DOMParser#parse: equality (DOMParser.ts line 135)",
+   "file": "src/org/apache/xerces/parsers/DOMParser.ts",
+   "from": "        if (var3 === null) {",
+   "to": "        if (var3 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#characters: call dropped (AbstractDOMParser.ts line 602)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "          this.fCurrentNode!.appendChild(this.fCurrentCDATASection);",
+   "to": "          ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#startElement: call dropped (AbstractDOMParser.ts line 528)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "        var2!.getName$IO(var6, this.fAttrQName);",
+   "to": "        ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#startElement: call dropped (AbstractDOMParser.ts line 550)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "        }\n      }\n      this.setCharacterData(false);",
+   "to": "        }\n      }\n      ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#emptyElement: call dropped (AbstractDOMParser.ts line 589)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "    this.startElement(var1, var2, var3);",
+   "to": "    ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#emptyElement: call dropped (AbstractDOMParser.ts line 590)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "    this.endElement(var1, var3);",
+   "to": "    ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#characters: equality (AbstractDOMParser.ts line 600)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "        if (this.fCurrentCDATASection === null) {",
+   "to": "        if (this.fCurrentCDATASection !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#startDocument: call dropped (AbstractDOMParser.ts line 445)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "        this.fDocumentImpl$$AbstractDOMParser = javaCheckCast(this.fDocument, isCoreDocumentImpl, \"org.apache.xerces.dom.CoreDocumentImpl\");\n        this.fDocumentImpl$$AbstractDOMParser!.setStrictErrorChecking(false);",
+   "to": "        this.fDocumentImpl$$AbstractDOMParser = javaCheckCast(this.fDocument, isCoreDocumentImpl, \"org.apache.xerces.dom.CoreDocumentImpl\");\n        ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#setCharacterData: equality (AbstractDOMParser.ts line 1359)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "    const var2 = this.fCurrentNode!.getLastChild();\n    if (var2 !== null) {",
+   "to": "    const var2 = this.fCurrentNode!.getLastChild();\n    if (var2 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#setCharacterData: call dropped (AbstractDOMParser.ts line 1368)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "        this.fStringBuffer$$AbstractDOMParser!.setLength(0);",
+   "to": "        ;"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DOMParser#<init>: equality (DOMParser.ts line 110)",
+   "file": "src/org/apache/xerces/parsers/DOMParser.ts",
+   "from": "    if (var1 !== null) {",
+   "to": "    if (var1 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.AbstractDOMParser#<init>: call dropped (AbstractDOMParser.ts line 237)",
+   "file": "src/org/apache/xerces/parsers/AbstractDOMParser.ts",
+   "from": "    this.fConfiguration!.setFeature(\"http://apache.org/xml/features/include-comments\", true);",
+   "to": "    ;"
+  }
+ ]
+}

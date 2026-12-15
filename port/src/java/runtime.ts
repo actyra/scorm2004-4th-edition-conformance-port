@@ -883,6 +883,8 @@ export const isJavaVector = (o: unknown): o is JavaVector<unknown> => o instance
  */
 export class JavaStack<T> extends JavaVector<T> {
   static override readonly $javaName: string = "java.util.Stack";
+  /** The methods a replayed call may use (test/lib/call-replay.ts): a parser's stack seen from outside. */
+  static override readonly $jdkMethods: Readonly<Record<string, string>> = { ...JavaVector.$jdkMethods, "size()I": "size" };
   static override new$(): JavaStack<unknown> {
     return new JavaStack<unknown>();
   }
@@ -950,3 +952,4 @@ export function javaSubstring(s: string, begin: number, end: number = s.length):
 }
 
 registerClass(JavaVector);
+registerClass(JavaStack);
