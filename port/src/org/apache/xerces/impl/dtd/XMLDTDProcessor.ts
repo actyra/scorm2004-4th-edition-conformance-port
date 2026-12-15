@@ -123,6 +123,7 @@ const isXMLDTDValidator = (o: unknown): o is XMLDTDValidator => o instanceof XML
 
 export class XMLDTDProcessor implements XMLComponent, XMLDTDFilter, XMLDTDContentModelFilter {
   static readonly $javaName: string = "org.apache.xerces.impl.dtd.XMLDTDProcessor";
+  readonly $xmlComponent = true as const;
 
   protected static readonly VALIDATION: string = "http://xml.org/sax/features/validation";
   protected static readonly NOTIFY_CHAR_REFS: string = "http://apache.org/xml/features/scanner/notify-char-refs";

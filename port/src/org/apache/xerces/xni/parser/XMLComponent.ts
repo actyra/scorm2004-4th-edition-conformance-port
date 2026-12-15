@@ -62,13 +62,18 @@
 //
 // A Java interface (javap: five public abstract methods), so a TypeScript interface with no run-time form. The
 // slice lists no member of its own (ledger/xerces-slice.json): the unit tag accounts for the unit, and the
-// signatures type its implementers, XMLErrorReporter first.
+// signatures type its implementers, XMLErrorReporter first. $xmlComponent marks an implementer, for
+// DTDConfiguration's instanceof tests on the parts it makes (part (d) entry 13): an interface has no run-time
+// form to test.
 import type { XMLComponentManager } from "./XMLComponentManager.ts";
 
 export interface XMLComponent {
+  readonly $xmlComponent: true;
   reset$O(xMLComponentManager: XMLComponentManager | null): void;
   getRecognizedFeatures(): string[] | null;
   setFeature(string: string | null, bl: boolean): void;
   getRecognizedProperties(): string[] | null;
   setProperty(string: string | null, object: unknown): void;
 }
+
+export const isXMLComponent = (o: unknown): o is XMLComponent => typeof o === "object" && o !== null && (o as Partial<XMLComponent>).$xmlComponent === true;

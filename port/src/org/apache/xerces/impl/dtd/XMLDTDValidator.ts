@@ -148,6 +148,7 @@ const isDTDGrammar = (o: unknown): o is DTDGrammar => o instanceof DTDGrammar;
 
 export class XMLDTDValidator implements XMLComponent, XMLDocumentFilter {
   static readonly $javaName: string = "org.apache.xerces.impl.dtd.XMLDTDValidator";
+  readonly $xmlComponent = true as const;
 
   protected static readonly NAMESPACES: string = "http://xml.org/sax/features/namespaces";
   protected static readonly VALIDATION: string = "http://xml.org/sax/features/validation";

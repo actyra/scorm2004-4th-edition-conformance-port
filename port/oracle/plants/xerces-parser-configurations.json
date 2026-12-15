@@ -1,0 +1,583 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#<init>: equality (BasicParserConfiguration.ts line 153)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    if (symbolTable === null) {",
+   "to": "    if (symbolTable !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setDocumentHandler: equality (BasicParserConfiguration.ts line 176)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    if (this.fLastComponent !== null) {",
+   "to": "    if (this.fLastComponent === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setFeature: relational (BasicParserConfiguration.ts line 194)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "  override setFeature(string: string | null, bl: boolean): void {\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 < n; n2++) {",
+   "to": "  override setFeature(string: string | null, bl: boolean): void {\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 <= n; n2++) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setProperty: relational (BasicParserConfiguration.ts line 204)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "  override setProperty(string: string | null, object: unknown): void {\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 < n; n2++) {",
+   "to": "  override setProperty(string: string | null, object: unknown): void {\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 <= n; n2++) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#reset: relational (BasicParserConfiguration.ts line 219)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "  protected reset(): void {\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 < n; n2++) {",
+   "to": "  protected reset(): void {\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 <= n; n2++) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#checkProperty: equality (BasicParserConfiguration.ts line 229)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      if (string2 === \"xml-string\") {",
+   "to": "      if (string2 !== \"xml-string\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#checkProperty: constant (BasicParserConfiguration.ts line 230)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "        throw XMLConfigurationException.new$HS(1, string);",
+   "to": "        throw XMLConfigurationException.new$HS(2, string);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: equality (DTDConfiguration.ts line 209)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    if (this.fGrammarPool$$DTDConfiguration !== null) {",
+   "to": "    if (this.fGrammarPool$$DTDConfiguration === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse: equality (DTDConfiguration.ts line 276)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    if (this.fInputSource$$DTDConfiguration !== null) {",
+   "to": "    if (this.fInputSource$$DTDConfiguration === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: equality (DTDConfiguration.ts line 335)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "  protected configurePipeline(): void {\n    if (this.fDTDValidator !== null) {",
+   "to": "  protected configurePipeline(): void {\n    if (this.fDTDValidator === null) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: equality (DTDConfiguration.ts line 363)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"validation/dynamic\") {",
+   "to": "      if (string2 !== \"validation/dynamic\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: constant (DTDConfiguration.ts line 367)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"validation/default-attribute-values\") {\n        throw XMLConfigurationException.new$HS(1, string);",
+   "to": "      if (string2 === \"validation/default-attribute-values\") {\n        throw XMLConfigurationException.new$HS(2, string);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkProperty: equality (DTDConfiguration.ts line 389)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"internal/dtd-scanner\") {",
+   "to": "      if (string2 !== \"internal/dtd-scanner\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#configurePipeline: constant (StandardParserConfiguration.ts line 135)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      throw new Error(\"held for step 7 (cp-xml.md section 6): StandardParserConfiguration.configurePipeline's schema validation arm needs XMLSchemaValidator and XSMessageFormatter\");",
+   "to": "      throw new Error(\"held for step 8 (cp-xml.md section 6): StandardParserConfiguration.configurePipeline's schema validation arm needs XMLSchemaValidator and XSMessageFormatter\");"
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkFeature: equality (StandardParserConfiguration.ts line 143)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      if (string2 === \"validation/schema\") {",
+   "to": "      if (string2 !== \"validation/schema\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkProperty: equality (StandardParserConfiguration.ts line 163)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      if (string2 === \"schema/external-schemaLocation\") {",
+   "to": "      if (string2 !== \"schema/external-schemaLocation\") {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#<init>: validation the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "this.setFeature(\"http://xml.org/sax/features/validation\", false);",
+   "to": "this.setFeature(\"http://xml.org/sax/features/validation\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#<init>: namespaces the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "this.setFeature(\"http://xml.org/sax/features/namespaces\", true);",
+   "to": "this.setFeature(\"http://xml.org/sax/features/namespaces\", false);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#<init>: external-general-entities the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "this.setFeature(\"http://xml.org/sax/features/external-general-entities\", true);",
+   "to": "this.setFeature(\"http://xml.org/sax/features/external-general-entities\", false);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#<init>: external-parameter-entities the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "this.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", true);",
+   "to": "this.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", false);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#<init>: the symbol table not set as a property (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    this.setProperty(\"http://apache.org/xml/properties/internal/symbol-table\", this.fSymbolTable$$BasicParserConfiguration);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#addComponent: one already there added again (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "if (!this.fComponents$$BasicParserConfiguration!.contains(xMLComponent)) {",
+   "to": "if (true) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#addComponent: the component's features not recognized (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      this.addRecognizedFeatures(stringArray);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#addComponent: the null component refused before it is added (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      this.fComponents$$BasicParserConfiguration!.addElement(xMLComponent!);\n      const stringArray = deref(xMLComponent).getRecognizedFeatures();",
+   "to": "      const stringArray = deref(xMLComponent).getRecognizedFeatures();\n      this.fComponents$$BasicParserConfiguration!.addElement(xMLComponent!);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setDocumentHandler: the last component not told (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      this.fLastComponent.setDocumentHandler$XMLDocumentHandler(this.fDocumentHandler$$BasicParserConfiguration);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setDTDHandler: not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    this.fDTDHandler = xMLDTDHandler;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setDTDContentModelHandler: not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    this.fDTDContentModelHandler = xMLDTDContentModelHandler;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setFeature: the components not told (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      xMLComponent.setFeature(string, bl);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setProperty: the components not told (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      xMLComponent.setProperty(string, object);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setProperty: the settings before the components (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 < n; n2++) {\n      const xMLComponent = this.fComponents$$BasicParserConfiguration!.elementAt(n2);\n      xMLComponent.setProperty(string, object);\n    }\n    super.setProperty(string, object);\n",
+   "to": "    super.setProperty(string, object);\n    const n = this.fComponents$$BasicParserConfiguration!.size();\n    for (let n2 = 0; n2 < n; n2++) {\n      const xMLComponent = this.fComponents$$BasicParserConfiguration!.elementAt(n2);\n      xMLComponent.setProperty(string, object);\n    }\n"
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#setLocale: not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    this.fLocale$$BasicParserConfiguration = locale;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#reset: the components not reset (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "      xMLComponent.reset$O(this);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.BasicParserConfiguration#checkProperty: the settings not asked (hand)",
+   "file": "src/org/apache/xerces/parsers/BasicParserConfiguration.ts",
+   "from": "    super.checkProperty(string);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: validation/warn-on-duplicate-attdef the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/validation/warn-on-duplicate-attdef\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/validation/warn-on-duplicate-attdef\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: warn-on-duplicate-entitydef the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/warn-on-duplicate-entitydef\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/warn-on-duplicate-entitydef\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: validation/warn-on-undeclared-elemdef the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/validation/warn-on-undeclared-elemdef\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/validation/warn-on-undeclared-elemdef\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: allow-java-encodings the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/allow-java-encodings\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/allow-java-encodings\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: continue-after-fatal-error the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/continue-after-fatal-error\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/continue-after-fatal-error\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: nonvalidating/load-external-dtd the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", true);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", false);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: scanner/notify-builtin-refs the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/scanner/notify-builtin-refs\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/scanner/notify-builtin-refs\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: scanner/notify-char-refs the other way (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/scanner/notify-char-refs\", false);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/scanner/notify-char-refs\", true);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: the entity scanner not the error reporter's locator (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    this.fErrorReporter$$DTDConfiguration!.setDocumentLocator(this.fEntityManager$$DTDConfiguration!.getEntityScanner());\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: the DTD scanner not a component (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "if (isXMLComponent(this.fDTDScanner$$DTDConfiguration)) { this.addComponent(this.fDTDScanner$$DTDConfiguration); }",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: the DTD processor not a component (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "if (isXMLComponent(this.fDTDProcessor)) { this.addComponent(this.fDTDProcessor); }",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: the document scanner not a component (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "{ this.addComponent(this.fScanner$$DTDConfiguration); }",
+   "to": "{ }"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: the validator not a component (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": " this.addComponent(this.fDTDValidator); }",
+   "to": " }"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: the binder not a component (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": " this.addComponent(this.fNamespaceBinder$$DTDConfiguration); }",
+   "to": " }"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: no formatter for the namespaces domain (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": " this.fErrorReporter$$DTDConfiguration!.putMessageFormatter(\"http://www.w3.org/TR/1999/REC-xml-names-19990114\", xMLMessageFormatter);",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#<init>: no default locale (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.setLocale(JavaLocale.getDefault());\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#setLocale: the error reporter not told (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    this.fErrorReporter$$DTDConfiguration!.setLocale(locale);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#setLocale: the configuration's own not kept (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    super.setLocale(locale);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): no reset (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.reset();\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the input source kept (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fInputSource$$DTDConfiguration = null;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the input source cleared before the scanner takes it (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.reset();\n        this.fScanner$$DTDConfiguration!.setInputSource(this.fInputSource$$DTDConfiguration);\n        this.fInputSource$$DTDConfiguration = null;\n",
+   "to": "        const $i = this.fInputSource$$DTDConfiguration;\n        this.fInputSource$$DTDConfiguration = null;\n        this.reset();\n        this.fScanner$$DTDConfiguration!.setInputSource($i);\n"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): always complete (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "scanDocument(bl)",
+   "to": "scanDocument(true)"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the first try's IOException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fInputSource$$DTDConfiguration = null;\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));",
+   "to": "        this.fInputSource$$DTDConfiguration = null;\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the first try's RuntimeException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fInputSource$$DTDConfiguration = null;\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));",
+   "to": "        this.fInputSource$$DTDConfiguration = null;\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\")) throw XNIException.new$O(caught($e, \"Exception\"));"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the second try's IOException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      return this.fScanner$$DTDConfiguration!.scanDocument(bl);\n    } catch ($e) {\n      // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n      // Dead in the original: the wrap of any other Exception (see the head).\n      /* node:coverage ignore next */\n      if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));",
+   "to": "      return this.fScanner$$DTDConfiguration!.scanDocument(bl);\n    } catch ($e) {\n      // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n      // Dead in the original: the wrap of any other Exception (see the head).\n      /* node:coverage ignore next */\n      if (!isJava($e, \"XNIException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the second try's RuntimeException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      return this.fScanner$$DTDConfiguration!.scanDocument(bl);\n    } catch ($e) {\n      // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n      // Dead in the original: the wrap of any other Exception (see the head).\n      /* node:coverage ignore next */\n      if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));",
+   "to": "      return this.fScanner$$DTDConfiguration!.scanDocument(bl);\n    } catch ($e) {\n      // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n      // Dead in the original: the wrap of any other Exception (see the head).\n      /* node:coverage ignore next */\n      if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\")) throw XNIException.new$O(caught($e, \"Exception\"));"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): the try's IOException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.parse$Z(true);\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));",
+   "to": "        this.parse$Z(true);\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): the try's RuntimeException wrapped (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.parse$Z(true);\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\") && !isJava($e, \"RuntimeException\")) throw XNIException.new$O(caught($e, \"Exception\"));",
+   "to": "        this.parse$Z(true);\n      } catch ($e) {\n        // XNIException, IOException and RuntimeException: rethrown as they are (javap: one handler each).\n        // Dead in the original: the wrap of any other Exception (see the head).\n        /* node:coverage ignore next */\n        if (!isJava($e, \"XNIException\") && !isJava($e, \"IOException\")) throw XNIException.new$O(caught($e, \"Exception\"));"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): the flag never set (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.fParseInProgress$$DTDConfiguration = true;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): the flag never cleared (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fParseInProgress$$DTDConfiguration = false;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): no cleanup (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.cleanup();\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): a second parse not refused (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "if (this.fParseInProgress$$DTDConfiguration) {",
+   "to": "if (false) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#cleanup: the readers not closed (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    this.fEntityManager$$DTDConfiguration!.closeReaders();\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#reset: the components before the pipeline (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    this.configurePipeline();\n    super.reset();\n",
+   "to": "    super.reset();\n    this.configurePipeline();\n"
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the scanner not given the validator (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.fScanner$$DTDConfiguration!.setDocumentHandler$XMLDocumentHandler(this.fDTDValidator);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the validator not given the binder (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.fDTDValidator.setDocumentHandler$XMLDocumentHandler(this.fNamespaceBinder$$DTDConfiguration);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the validator not given its source (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.fDTDValidator.setDocumentSource(this.fScanner$$DTDConfiguration);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the binder not given the document handler (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.fNamespaceBinder$$DTDConfiguration!.setDocumentHandler$XMLDocumentHandler(this.fDocumentHandler$$BasicParserConfiguration);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the binder not given its source (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      this.fNamespaceBinder$$DTDConfiguration!.setDocumentSource(this.fDTDValidator);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: no last component (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    this.fLastComponent = this.fNamespaceBinder$$DTDConfiguration;\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the DTD scanner not given the processor (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fDTDScanner$$DTDConfiguration.setDTDHandler$XMLDTDHandler(this.fDTDProcessor);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the processor not given the DTD handler (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fDTDProcessor.setDTDHandler$XMLDTDHandler(this.fDTDHandler);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the DTD scanner not given the processor for content models (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fDTDScanner$$DTDConfiguration.setDTDContentModelHandler(this.fDTDProcessor);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#configurePipeline: the processor not given the content model handler (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "        this.fDTDProcessor.setDTDContentModelHandler(this.fDTDContentModelHandler);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: default-attribute-values not refused as not supported (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"validation/default-attribute-values\") {\n        throw XMLConfigurationException.new$HS(1, string);\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: validate-content-models not refused as not supported (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"validation/validate-content-models\") {\n        throw XMLConfigurationException.new$HS(1, string);\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: validate-datatypes not refused as not supported (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"validation/validate-datatypes\") {\n        throw XMLConfigurationException.new$HS(1, string);\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: load-dtd-grammar not known (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "      if (string2 === \"nonvalidating/load-dtd-grammar\") {\n        return;\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: the settings not asked (hand)",
+   "file": "src/org/apache/xerces/parsers/DTDConfiguration.ts",
+   "from": "    super.checkFeature(string);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#configurePipeline: the feature test inverted (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "if (this.getFeature(\"http://apache.org/xml/features/validation/schema\")) {",
+   "to": "if (!this.getFeature(\"http://apache.org/xml/features/validation/schema\")) {"
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#configurePipeline: the refusal removed (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      throw new Error(\"held for step 7 (cp-xml.md section 6): StandardParserConfiguration.configurePipeline's schema validation arm needs XMLSchemaValidator and XSMessageFormatter\");\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#configurePipeline: the DTD pipeline not joined (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "    super.configurePipeline();\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#<init>: element-default off (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/validation/schema/element-default\", true);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/validation/schema/element-default\", false);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#<init>: normalized-value off (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "this.setFeature(\"http://apache.org/xml/features/validation/schema/normalized-value\", true);",
+   "to": "this.setFeature(\"http://apache.org/xml/features/validation/schema/normalized-value\", false);"
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkFeature: schema-full-checking not known (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      if (string2 === \"validation/schema-full-checking\") {\n        return;\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkProperty: external-noNamespaceSchemaLocation not known (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      if (string2 === \"schema/external-noNamespaceSchemaLocation\") {\n        return;\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkProperty: schemaSource not known (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "      if (string3 === \"schemaSource\") {\n        return;\n      }\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkProperty: DTDConfiguration not asked (hand)",
+   "file": "src/org/apache/xerces/parsers/StandardParserConfiguration.ts",
+   "from": "    super.checkProperty(string);\n",
+   "to": ""
+  },
+  {
+   "name": "org.apache.xerces.xni.parser.XMLComponent: no object an XMLComponent (hand)",
+   "file": "src/org/apache/xerces/xni/parser/XMLComponent.ts",
+   "from": "(o as Partial<XMLComponent>).$xmlComponent === true",
+   "to": "(o as Partial<XMLComponent>).$xmlComponent !== true"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the first try's XNIException handler left out (hand)",
+   "reason": "Equivalent: XNIException is a RuntimeException, and both handlers rethrow what they catch, so with the first gone the second does the same. The class file has both (handlers.test.ts compares them)."
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(Z): the second try's XNIException handler left out (hand)",
+   "reason": "Equivalent: XNIException is a RuntimeException, and both handlers rethrow what they catch, so with the first gone the second does the same. The class file has both (handlers.test.ts compares them)."
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#parse(XMLInputSource): the try's XNIException handler left out (hand)",
+   "reason": "Equivalent: XNIException is a RuntimeException, and both handlers rethrow what they catch, so with the first gone the second does the same. The class file has both (handlers.test.ts compares them)."
+  },
+  {
+   "name": "org.apache.xerces.parsers.DTDConfiguration#checkFeature: load-external-dtd's early return left out (hand)",
+   "reason": "Equivalent: the constructor adds load-external-dtd to the recognized features, so the settings accept it too."
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkFeature: normalized-value's early return left out (hand)",
+   "reason": "Equivalent: the constructor adds normalized-value to the recognized features, so the settings accept it too."
+  },
+  {
+   "name": "org.apache.xerces.parsers.StandardParserConfiguration#checkFeature: element-default's early return left out (hand)",
+   "reason": "Equivalent: the constructor adds element-default to the recognized features, so the settings accept it too."
+  }
+ ],
+ "hangs": []
+}

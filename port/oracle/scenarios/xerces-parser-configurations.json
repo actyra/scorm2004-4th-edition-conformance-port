@@ -1,0 +1,7744 @@
+[
+ {
+  "name": "StandardParserConfiguration(): the parts, the settings and the recognized names in order",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "get": "s",
+    "field": "fSymbolTable"
+   },
+   {
+    "get": "s",
+    "field": "fLocale"
+   },
+   {
+    "get": "s",
+    "field": "fDocumentHandler"
+   },
+   {
+    "get": "s",
+    "field": "fDTDHandler"
+   },
+   {
+    "get": "s",
+    "field": "fDTDContentModelHandler"
+   },
+   {
+    "get": "s",
+    "field": "fLastComponent"
+   },
+   {
+    "get": "s",
+    "field": "fGrammarPool"
+   },
+   {
+    "get": "s",
+    "field": "fDatatypeValidatorFactory"
+   },
+   {
+    "get": "s",
+    "field": "fErrorReporter"
+   },
+   {
+    "get": "s",
+    "field": "fEntityManager"
+   },
+   {
+    "get": "s",
+    "field": "fScanner"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "get": "s",
+    "field": "fDTDScanner"
+   },
+   {
+    "get": "s",
+    "field": "fDTDProcessor"
+   },
+   {
+    "get": "s",
+    "field": "fDTDValidator"
+   },
+   {
+    "get": "s",
+    "field": "fNamespaceBinder"
+   },
+   {
+    "get": "s",
+    "field": "fValidationManager"
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fComponents"
+   },
+   {
+    "get": "s",
+    "field": "fRecognizedFeatures"
+   },
+   {
+    "get": "s",
+    "field": "fRecognizedProperties"
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-manager"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/document-scanner"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-processor"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validator/dtd"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/namespace-binder"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/grammar-pool"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/datatype-validator-factory"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validation-manager"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fSchemaValidator"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validator/schema"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DTDConfiguration(null, null, null): the parts, the settings and the recognized names in order",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null,
+     null,
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "fSymbolTable"
+   },
+   {
+    "get": "d",
+    "field": "fLocale"
+   },
+   {
+    "get": "d",
+    "field": "fDocumentHandler"
+   },
+   {
+    "get": "d",
+    "field": "fDTDHandler"
+   },
+   {
+    "get": "d",
+    "field": "fDTDContentModelHandler"
+   },
+   {
+    "get": "d",
+    "field": "fLastComponent"
+   },
+   {
+    "get": "d",
+    "field": "fGrammarPool"
+   },
+   {
+    "get": "d",
+    "field": "fDatatypeValidatorFactory"
+   },
+   {
+    "get": "d",
+    "field": "fErrorReporter"
+   },
+   {
+    "get": "d",
+    "field": "fEntityManager"
+   },
+   {
+    "get": "d",
+    "field": "fScanner"
+   },
+   {
+    "get": "d",
+    "field": "fInputSource"
+   },
+   {
+    "get": "d",
+    "field": "fDTDScanner"
+   },
+   {
+    "get": "d",
+    "field": "fDTDProcessor"
+   },
+   {
+    "get": "d",
+    "field": "fDTDValidator"
+   },
+   {
+    "get": "d",
+    "field": "fNamespaceBinder"
+   },
+   {
+    "get": "d",
+    "field": "fValidationManager"
+   },
+   {
+    "get": "d",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "d",
+    "field": "fComponents"
+   },
+   {
+    "get": "d",
+    "field": "fRecognizedFeatures"
+   },
+   {
+    "get": "d",
+    "field": "fRecognizedProperties"
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-manager"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/document-scanner"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-processor"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validator/dtd"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/namespace-binder"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/grammar-pool"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/datatype-validator-factory"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validation-manager"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "the settings hold the parts themselves, the error reporter the entity scanner and one formatter for two domains",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "get": "s",
+    "field": "fSymbolTable",
+    "as": "f0"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table"
+    ],
+    "as": "p0"
+   },
+   {
+    "same": [
+     "f0",
+     "p0"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fErrorReporter",
+    "as": "f1"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-reporter"
+    ],
+    "as": "p1"
+   },
+   {
+    "same": [
+     "f1",
+     "p1"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fEntityManager",
+    "as": "f2"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-manager"
+    ],
+    "as": "p2"
+   },
+   {
+    "same": [
+     "f2",
+     "p2"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fScanner",
+    "as": "f3"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/document-scanner"
+    ],
+    "as": "p3"
+   },
+   {
+    "same": [
+     "f3",
+     "p3"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fDTDScanner",
+    "as": "f4"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ],
+    "as": "p4"
+   },
+   {
+    "same": [
+     "f4",
+     "p4"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fDTDProcessor",
+    "as": "f5"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-processor"
+    ],
+    "as": "p5"
+   },
+   {
+    "same": [
+     "f5",
+     "p5"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fDTDValidator",
+    "as": "f6"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validator/dtd"
+    ],
+    "as": "p6"
+   },
+   {
+    "same": [
+     "f6",
+     "p6"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fNamespaceBinder",
+    "as": "f7"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/namespace-binder"
+    ],
+    "as": "p7"
+   },
+   {
+    "same": [
+     "f7",
+     "p7"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fDatatypeValidatorFactory",
+    "as": "f8"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/datatype-validator-factory"
+    ],
+    "as": "p8"
+   },
+   {
+    "same": [
+     "f8",
+     "p8"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fValidationManager",
+    "as": "f9"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/validation-manager"
+    ],
+    "as": "p9"
+   },
+   {
+    "same": [
+     "f9",
+     "p9"
+    ]
+   },
+   {
+    "call": "f2",
+    "method": "getEntityScanner",
+    "desc": "()Lorg/apache/xerces/impl/XMLEntityScanner;",
+    "args": [],
+    "as": "es"
+   },
+   {
+    "get": "f1",
+    "field": "fLocator",
+    "as": "lo"
+   },
+   {
+    "same": [
+     "es",
+     "lo"
+    ]
+   },
+   {
+    "call": "f1",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1998/REC-xml-19980210"
+    ],
+    "as": "m1"
+   },
+   {
+    "call": "f1",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/1999/REC-xml-names-19990114"
+    ],
+    "as": "m2"
+   },
+   {
+    "same": [
+     "m1",
+     "m2"
+    ]
+   },
+   {
+    "call": "f1",
+    "method": "getMessageFormatter",
+    "desc": "(Ljava/lang/String;)Lorg/apache/xerces/util/MessageFormatter;",
+    "args": [
+     "http://www.w3.org/TR/xml-schema-1"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DTDConfiguration with a symbol table, a grammar pool and a parent manager",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "st"
+   },
+   {
+    "double": "xmlGrammarPool",
+    "initial": null,
+    "retrieves": null,
+    "as": "gp"
+   },
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "urn:known": true,
+     "urn:refused": "xce"
+    },
+    "properties": {
+     "urn:p": {
+      "ref": "st"
+     },
+     "urn:refused": "xce"
+    },
+    "as": "cm"
+   },
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "st"
+     },
+     {
+      "ref": "gp"
+     },
+     {
+      "ref": "cm"
+     }
+    ],
+    "as": "d"
+   },
+   {
+    "get": "d",
+    "field": "fSymbolTable",
+    "as": "st2"
+   },
+   {
+    "same": [
+     "st",
+     "st2"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table"
+    ],
+    "as": "st3"
+   },
+   {
+    "same": [
+     "st",
+     "st3"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "fGrammarPool",
+    "as": "gp2"
+   },
+   {
+    "same": [
+     "gp",
+     "gp2"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/grammar-pool"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:known"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "urn:known",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:known"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:refused"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "urn:refused",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:p"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "urn:p",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:p"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:refused"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "urn:refused",
+     "v"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "StandardParserConfiguration with a symbol table, a grammar pool and a parent manager",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "st"
+   },
+   {
+    "double": "xmlGrammarPool",
+    "initial": null,
+    "retrieves": null,
+    "as": "gp"
+   },
+   {
+    "double": "xmlComponentManager",
+    "features": {
+     "urn:known": true
+    },
+    "properties": {},
+    "as": "cm"
+   },
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     {
+      "ref": "st"
+     },
+     {
+      "ref": "gp"
+     },
+     {
+      "ref": "cm"
+     }
+    ],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table"
+    ],
+    "as": "st2"
+   },
+   {
+    "same": [
+     "st",
+     "st2"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/grammar-pool"
+    ],
+    "as": "gp2"
+   },
+   {
+    "same": [
+     "gp",
+     "gp2"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:known"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fRecognizedFeatures"
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "StandardParserConfiguration: every feature name, set on, read, set off, read",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/namespaces",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/namespaces",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/other",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/other",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/other",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/other",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "urn:other",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "urn:other",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "StandardParserConfiguration: every property name, read, set, read",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/xml-string"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/xml-string",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/xml-string"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/other",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner",
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/other",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-schemaLocation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-schemaLocation",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-schemaLocation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaSource"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaSource",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaSource"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "urn:other",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "",
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     "v"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DTDConfiguration: every feature name, set on, read, set off, read",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null,
+     null,
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/validation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/namespaces",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/namespaces",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/namespaces"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-general-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/external-parameter-entities"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-duplicate-attdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/warn-on-undeclared-elemdef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/allow-java-encodings"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-builtin-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/warn-on-duplicate-entitydef"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/dynamic"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-dtd-grammar"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema-full-checking"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/normalized-value"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/schema/element-default"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/other",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/other",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/other",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/other",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://xml.org/sax/features/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "urn:other",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "urn:other",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "",
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "",
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     true
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     null,
+     false
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "DTDConfiguration: every property name, read, set, read",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null,
+     null,
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "new": "org.apache.xerces.impl.validation.ValidationManager",
+    "desc": "()V",
+    "args": [],
+    "as": "v"
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/xml-string"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/xml-string",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/xml-string"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/other",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner",
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/dtd-scanner"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/other",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-schemaLocation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-schemaLocation",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-schemaLocation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/schema/external-noNamespaceSchemaLocation"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaSource"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaSource",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaSource"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://java.sun.com/xml/jaxp/properties/schemaLanguage"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "urn:other",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "urn:other"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "",
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     null,
+     "v"
+    ]
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     null
+    ]
+   }
+  ]
+ },
+ {
+  "name": "the type of each refusal: not supported, not recognized",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null,
+     null,
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ],
+    "thrownAs": "xfs0"
+   },
+   {
+    "call": "xfs0",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ],
+    "thrownAs": "xfs1"
+   },
+   {
+    "call": "xfs1",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ],
+    "thrownAs": "xfs2"
+   },
+   {
+    "call": "xfs2",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/other"
+    ],
+    "thrownAs": "xfs3"
+   },
+   {
+    "call": "xfs3",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/xml-string",
+     "v"
+    ],
+    "thrownAs": "xps"
+   },
+   {
+    "call": "xps",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/other"
+    ],
+    "thrownAs": "xos"
+   },
+   {
+    "call": "xos",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/default-attribute-values"
+    ],
+    "thrownAs": "xfd0"
+   },
+   {
+    "call": "xfd0",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-content-models"
+    ],
+    "thrownAs": "xfd1"
+   },
+   {
+    "call": "xfd1",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/validate-datatypes"
+    ],
+    "thrownAs": "xfd2"
+   },
+   {
+    "call": "xfd2",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getFeature",
+    "desc": "(Ljava/lang/String;)Z",
+    "args": [
+     "http://apache.org/xml/features/validation/other"
+    ],
+    "thrownAs": "xfd3"
+   },
+   {
+    "call": "xfd3",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://xml.org/sax/properties/xml-string",
+     "v"
+    ],
+    "thrownAs": "xpd"
+   },
+   {
+    "call": "xpd",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   },
+   {
+    "call": "d",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://xml.org/sax/properties/other"
+    ],
+    "thrownAs": "xod"
+   },
+   {
+    "call": "xod",
+    "method": "getType",
+    "desc": "()S",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a refused name reaches the components first; a set feature and property reach them all",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "get": "s",
+    "field": "fErrorReporter",
+    "as": "er"
+   },
+   {
+    "get": "s",
+    "field": "fScanner",
+    "as": "sc"
+   },
+   {
+    "get": "s",
+    "field": "fDTDScanner",
+    "as": "ds"
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "get": "er",
+    "field": "fContinueAfterFatalError"
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/scanner/notify-char-refs",
+     true
+    ]
+   },
+   {
+    "get": "sc",
+    "field": "fNotifyCharRefs"
+   },
+   {
+    "get": "ds",
+    "field": "fNotifyCharRefs"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "h"
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "h"
+     }
+    ]
+   },
+   {
+    "get": "er",
+    "field": "fErrorHandler"
+   },
+   {
+    "new": "org.apache.xerces.util.SymbolTable",
+    "desc": "()V",
+    "args": [],
+    "as": "st"
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table",
+     {
+      "ref": "st"
+     }
+    ]
+   },
+   {
+    "get": "sc",
+    "field": "fSymbolTable",
+    "as": "st2"
+   },
+   {
+    "same": [
+     "st",
+     "st2"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fSymbolTable",
+    "as": "st3"
+   },
+   {
+    "same": [
+     "st",
+     "st3"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table",
+     "not a symbol table"
+    ]
+   },
+   {
+    "call": "s",
+    "method": "getProperty",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "http://apache.org/xml/properties/internal/symbol-table"
+    ],
+    "as": "st4"
+   },
+   {
+    "same": [
+     "st",
+     "st4"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "addComponent: one already there adds nothing, null",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "get": "s",
+    "field": "fErrorReporter",
+    "as": "er"
+   },
+   {
+    "call": "s",
+    "method": "addComponent",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponent;)V",
+    "args": [
+     {
+      "ref": "er"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fComponents"
+   },
+   {
+    "get": "s",
+    "field": "fRecognizedFeatures"
+   },
+   {
+    "new": "org.apache.xerces.impl.XMLErrorReporter",
+    "desc": "()V",
+    "args": [],
+    "as": "er2"
+   },
+   {
+    "call": "s",
+    "method": "addComponent",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponent;)V",
+    "args": [
+     {
+      "ref": "er2"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fComponents"
+   },
+   {
+    "get": "s",
+    "field": "fRecognizedFeatures"
+   },
+   {
+    "call": "s",
+    "method": "addComponent",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLComponent;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fComponents"
+   }
+  ]
+ },
+ {
+  "name": "setLocale goes to the error reporter",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "get": "s",
+    "field": "fErrorReporter",
+    "as": "er"
+   },
+   {
+    "get": "er",
+    "field": "fLocale"
+   },
+   {
+    "new": "java.util.Locale",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     "fr",
+     "FR"
+    ],
+    "as": "fr"
+   },
+   {
+    "call": "s",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     {
+      "ref": "fr"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fLocale"
+   },
+   {
+    "get": "er",
+    "field": "fLocale"
+   },
+   {
+    "call": "s",
+    "method": "setLocale",
+    "desc": "(Ljava/util/Locale;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fLocale"
+   },
+   {
+    "get": "er",
+    "field": "fLocale"
+   }
+  ]
+ },
+ {
+  "name": "StandardParserConfiguration: a document with namespaces and no DTD, the pipeline joined, then a second parse",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<?xml version='1.0'?><?pi data?><m:a xmlns:m='urn:m' xmlns='urn:d' id=\"1\" m:b='&lt;x&#65;'><!--c--><e/>text &amp; more<![CDATA[<cd>]]><f xmlns=''>t</f></m:a><!--end-->"
+    ],
+    "as": "rdone"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/one.xml",
+     "http://h/a/",
+     {
+      "ref": "rdone"
+     },
+     null
+    ],
+    "as": "inone"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inone"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "get": "s",
+    "field": "fScanner",
+    "as": "sc"
+   },
+   {
+    "get": "s",
+    "field": "fDTDValidator",
+    "as": "va"
+   },
+   {
+    "get": "s",
+    "field": "fNamespaceBinder",
+    "as": "nb"
+   },
+   {
+    "get": "s",
+    "field": "fLastComponent",
+    "as": "lc"
+   },
+   {
+    "same": [
+     "nb",
+     "lc"
+    ]
+   },
+   {
+    "get": "sc",
+    "field": "fDocumentHandler",
+    "as": "h1"
+   },
+   {
+    "same": [
+     "h1",
+     "va"
+    ]
+   },
+   {
+    "get": "va",
+    "field": "fDocumentHandler",
+    "as": "h2"
+   },
+   {
+    "same": [
+     "h2",
+     "nb"
+    ]
+   },
+   {
+    "get": "nb",
+    "field": "fDocumentHandler"
+   },
+   {
+    "get": "va",
+    "field": "fDocumentSource",
+    "as": "s1"
+   },
+   {
+    "same": [
+     "s1",
+     "sc"
+    ]
+   },
+   {
+    "get": "nb",
+    "field": "fDocumentSource",
+    "as": "s2"
+   },
+   {
+    "same": [
+     "s2",
+     "va"
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fDTDScanner",
+    "as": "ds"
+   },
+   {
+    "get": "s",
+    "field": "fDTDProcessor",
+    "as": "dp"
+   },
+   {
+    "get": "ds",
+    "field": "fDTDHandler",
+    "as": "h3"
+   },
+   {
+    "same": [
+     "h3",
+     "dp"
+    ]
+   },
+   {
+    "get": "ds",
+    "field": "fDTDContentModelHandler",
+    "as": "h4"
+   },
+   {
+    "same": [
+     "h4",
+     "dp"
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a><b/></a>"
+    ],
+    "as": "rdtwo"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/two.xml",
+     "http://h/a/",
+     {
+      "ref": "rdtwo"
+     },
+     null
+    ],
+    "as": "intwo"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "intwo"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "DTDConfiguration: a document with namespaces and no DTD, the pipeline joined, then a second parse",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null,
+     null,
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "double": "xniSink",
+    "as": "kd"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hd"
+   },
+   {
+    "call": "d",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "kd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "kd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "kd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hd"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<?xml version='1.0'?><?pi data?><m:a xmlns:m='urn:m' xmlns='urn:d' id=\"1\" m:b='&lt;x&#65;'><!--c--><e/>text &amp; more<![CDATA[<cd>]]><f xmlns=''>t</f></m:a><!--end-->"
+    ],
+    "as": "rdone"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/one.xml",
+     "http://h/a/",
+     {
+      "ref": "rdone"
+     },
+     null
+    ],
+    "as": "inone"
+   },
+   {
+    "call": "d",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inone"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "d",
+    "field": "fInputSource"
+   },
+   {
+    "get": "d",
+    "field": "fScanner",
+    "as": "sc"
+   },
+   {
+    "get": "d",
+    "field": "fDTDValidator",
+    "as": "va"
+   },
+   {
+    "get": "d",
+    "field": "fNamespaceBinder",
+    "as": "nb"
+   },
+   {
+    "get": "d",
+    "field": "fLastComponent",
+    "as": "lc"
+   },
+   {
+    "same": [
+     "nb",
+     "lc"
+    ]
+   },
+   {
+    "get": "sc",
+    "field": "fDocumentHandler",
+    "as": "h1"
+   },
+   {
+    "same": [
+     "h1",
+     "va"
+    ]
+   },
+   {
+    "get": "va",
+    "field": "fDocumentHandler",
+    "as": "h2"
+   },
+   {
+    "same": [
+     "h2",
+     "nb"
+    ]
+   },
+   {
+    "get": "nb",
+    "field": "fDocumentHandler"
+   },
+   {
+    "get": "va",
+    "field": "fDocumentSource",
+    "as": "s1"
+   },
+   {
+    "same": [
+     "s1",
+     "sc"
+    ]
+   },
+   {
+    "get": "nb",
+    "field": "fDocumentSource",
+    "as": "s2"
+   },
+   {
+    "same": [
+     "s2",
+     "va"
+    ]
+   },
+   {
+    "get": "d",
+    "field": "fDTDScanner",
+    "as": "ds"
+   },
+   {
+    "get": "d",
+    "field": "fDTDProcessor",
+    "as": "dp"
+   },
+   {
+    "get": "ds",
+    "field": "fDTDHandler",
+    "as": "h3"
+   },
+   {
+    "same": [
+     "h3",
+     "dp"
+    ]
+   },
+   {
+    "get": "ds",
+    "field": "fDTDContentModelHandler",
+    "as": "h4"
+   },
+   {
+    "same": [
+     "h4",
+     "dp"
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a><b/></a>"
+    ],
+    "as": "rdtwo"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/two.xml",
+     "http://h/a/",
+     {
+      "ref": "rdtwo"
+     },
+     null
+    ],
+    "as": "intwo"
+   },
+   {
+    "call": "d",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "intwo"
+     }
+    ]
+   },
+   {
+    "get": "d",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "d",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "namespaces off: no prefix mappings, no URIs",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/namespaces",
+     false
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<?xml version='1.0'?><?pi data?><m:a xmlns:m='urn:m' xmlns='urn:d' id=\"1\" m:b='&lt;x&#65;'><!--c--><e/>text &amp; more<![CDATA[<cd>]]><f xmlns=''>t</f></m:a><!--end-->"
+    ],
+    "as": "rdn"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/n.xml",
+     "http://h/a/",
+     {
+      "ref": "rdn"
+     },
+     null
+    ],
+    "as": "inn"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inn"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "an internal subset, not validating: declarations, default attributes, entities",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b i='q'>t</b>&e;</a>"
+    ],
+    "as": "rdi"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/i.xml",
+     "http://h/a/",
+     {
+      "ref": "rdi"
+     },
+     null
+    ],
+    "as": "ini"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ini"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "an internal subset, validating: a valid document, then one with validity errors",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b k='y' i='q'>t</b><c/></a>"
+    ],
+    "as": "rdv"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/v.xml",
+     "http://h/a/",
+     {
+      "ref": "rdv"
+     },
+     null
+    ],
+    "as": "inv"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inv"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><c/><b k='z'/><d/></a>"
+    ],
+    "as": "rdw"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/w.xml",
+     "http://h/a/",
+     {
+      "ref": "rdw"
+     },
+     null
+    ],
+    "as": "inw"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inw"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "validating with no DTD",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a><b/></a>"
+    ],
+    "as": "rdv"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/v.xml",
+     "http://h/a/",
+     {
+      "ref": "rdv"
+     },
+     null
+    ],
+    "as": "inv"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inv"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "an external subset and an external entity from the resolver",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!ELEMENT a (b)*><!ELEMENT b EMPTY><!ATTLIST b z NMTOKEN 'q'><!ENTITY % p '<!ENTITY g \"from p\">'>%p;"
+    ],
+    "as": "rdse0"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "a.dtd",
+     "http://h/a/",
+     {
+      "ref": "rdse0"
+     },
+     null
+    ],
+    "as": "inse0"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<?xml encoding='UTF-8'?><b z='r'/>"
+    ],
+    "as": "rdse1"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "x.ent",
+     "http://h/a/",
+     {
+      "ref": "rdse1"
+     },
+     null
+    ],
+    "as": "inse1"
+   },
+   {
+    "double": "xmlEntityResolver",
+    "byId": {
+     "a.dtd": {
+      "ref": "inse0"
+     },
+     "x.ent": {
+      "ref": "inse1"
+     }
+    },
+    "as": "ress"
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "ress"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a SYSTEM 'a.dtd' [<!ENTITY x SYSTEM 'x.ent'>]><a><b/>&x;&g;</a>"
+    ],
+    "as": "rdx"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/x.xml",
+     "http://h/a/",
+     {
+      "ref": "rdx"
+     },
+     null
+    ],
+    "as": "inx"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inx"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "an external subset validating, and with load-external-dtd off",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!ELEMENT a (b)*><!ELEMENT b EMPTY><!ATTLIST b z NMTOKEN 'q'><!ENTITY % p '<!ENTITY g \"from p\">'>%p;"
+    ],
+    "as": "rdse0"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "a.dtd",
+     "http://h/a/",
+     {
+      "ref": "rdse0"
+     },
+     null
+    ],
+    "as": "inse0"
+   },
+   {
+    "double": "xmlEntityResolver",
+    "byId": {
+     "a.dtd": {
+      "ref": "inse0"
+     }
+    },
+    "as": "ress"
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/entity-resolver",
+     {
+      "ref": "ress"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a SYSTEM 'a.dtd'><a><b/><b z='1 2'/></a>"
+    ],
+    "as": "rdx"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/x.xml",
+     "http://h/a/",
+     {
+      "ref": "rdx"
+     },
+     null
+    ],
+    "as": "inx"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inx"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/nonvalidating/load-external-dtd",
+     false
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a SYSTEM 'a.dtd'><a><b/></a>"
+    ],
+    "as": "rdy"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/y.xml",
+     "http://h/a/",
+     {
+      "ref": "rdy"
+     },
+     null
+    ],
+    "as": "iny"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "iny"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a grammar pool: asked at the reset, given the grammar at the end",
+  "err": true,
+  "steps": [
+   {
+    "double": "xmlGrammarPool",
+    "initial": [],
+    "retrieves": null,
+    "as": "gp"
+   },
+   {
+    "new": "org.apache.xerces.parsers.DTDConfiguration",
+    "desc": "(Lorg/apache/xerces/util/SymbolTable;Lorg/apache/xerces/xni/grammars/XMLGrammarPool;Lorg/apache/xerces/xni/parser/XMLComponentManager;)V",
+    "args": [
+     null,
+     {
+      "ref": "gp"
+     },
+     null
+    ],
+    "as": "d"
+   },
+   {
+    "double": "xniSink",
+    "as": "kd"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hd"
+   },
+   {
+    "call": "d",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "kd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "kd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "kd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hd"
+     }
+    ]
+   },
+   {
+    "call": "d",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://xml.org/sax/features/validation",
+     true
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b/></a>"
+    ],
+    "as": "rdv"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/v.xml",
+     "http://h/a/",
+     {
+      "ref": "rdv"
+     },
+     null
+    ],
+    "as": "inv"
+   },
+   {
+    "call": "d",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inv"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "no handler at all, and the document handler only",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b/></a>"
+    ],
+    "as": "rda"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/a.xml",
+     "http://h/a/",
+     {
+      "ref": "rda"
+     },
+     null
+    ],
+    "as": "ina"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "double": "xniSink",
+    "as": "k"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "k"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b/></a>"
+    ],
+    "as": "rdb"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/b.xml",
+     "http://h/a/",
+     {
+      "ref": "rdb"
+     },
+     null
+    ],
+    "as": "inb"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inb"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "k"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b/></a>"
+    ],
+    "as": "rdc"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/c.xml",
+     "http://h/a/",
+     {
+      "ref": "rdc"
+     },
+     null
+    ],
+    "as": "inc"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inc"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "k"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<!DOCTYPE a [<!ELEMENT a (b,c?)><!ELEMENT b (#PCDATA)*><!ELEMENT c EMPTY><!ATTLIST b k (x|y) 'x' i ID #IMPLIED><!ENTITY e 'ent &#38;amp; <c/>'><!NOTATION n SYSTEM 'n'><!ENTITY u SYSTEM 'u.gif' NDATA n>]><a><b/></a>"
+    ],
+    "as": "rdd"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/d.xml",
+     "http://h/a/",
+     {
+      "ref": "rdd"
+     },
+     null
+    ],
+    "as": "ind"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ind"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "a pull parse: one step at a time, the document handler changed and taken away on the way, cleanup",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "double": "xniSink",
+    "as": "k2"
+   },
+   {
+    "get": "s",
+    "field": "fLastComponent"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a><b>one</b><c>two</c><d/></a>"
+    ],
+    "as": "rdp"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/p.xml",
+     "http://h/a/",
+     {
+      "ref": "rdp"
+     },
+     null
+    ],
+    "as": "inp"
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inp"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "k2"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "cleanup",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<z/>"
+    ],
+    "as": "rdq"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/q.xml",
+     "http://h/a/",
+     {
+      "ref": "rdq"
+     },
+     null
+    ],
+    "as": "inq"
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inq"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     true
+    ]
+   },
+   {
+    "call": "s",
+    "method": "cleanup",
+    "desc": "()V",
+    "args": []
+   }
+  ]
+ },
+ {
+  "name": "a well-formedness error ends the parse; the next parse starts anew",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a><b></a>"
+    ],
+    "as": "rdb"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/b.xml",
+     "http://h/a/",
+     {
+      "ref": "rdb"
+     },
+     null
+    ],
+    "as": "inb"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inb"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a/>"
+    ],
+    "as": "rdg"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/g.xml",
+     "http://h/a/",
+     {
+      "ref": "rdg"
+     },
+     null
+    ],
+    "as": "ing"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ing"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "a well-formedness error with continue-after-fatal-error on, and with no error handler",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setFeature",
+    "desc": "(Ljava/lang/String;Z)V",
+    "args": [
+     "http://apache.org/xml/features/continue-after-fatal-error",
+     true
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a x='1' x='2'><p:b/></a>"
+    ],
+    "as": "rdb"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/b.xml",
+     "http://h/a/",
+     {
+      "ref": "rdb"
+     },
+     null
+    ],
+    "as": "inb"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inb"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "t"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a x='1' x='2'/>"
+    ],
+    "as": "rdc"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/c.xml",
+     "http://h/a/",
+     {
+      "ref": "rdc"
+     },
+     null
+    ],
+    "as": "inc"
+   },
+   {
+    "call": "t",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inc"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "XNIException from the first try: the entity manager's fatal error",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "double": "inputStream",
+    "bytes": "00003c0000006100",
+    "as": "sta"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/a.xml",
+     "http://h/a/",
+     {
+      "ref": "sta"
+     },
+     null
+    ],
+    "as": "ina"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "double": "inputStream",
+    "bytes": "00003c0000006100",
+    "as": "stb"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/b.xml",
+     "http://h/a/",
+     {
+      "ref": "stb"
+     },
+     null
+    ],
+    "as": "inb"
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inb"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "IOException from the first try: a file that is not there",
+  "err": true,
+  "files": true,
+  "userDir": "${FILES}",
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "absent.xml",
+     null
+    ],
+    "as": "in"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "in"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "in"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "RuntimeException from the first try: a grammar pool of another class, cast at the validator's reset",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/grammar-pool",
+     "pool"
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a/>"
+    ],
+    "as": "rda"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/a.xml",
+     "http://h/a/",
+     {
+      "ref": "rda"
+     },
+     null
+    ],
+    "as": "ina"
+   },
+   {
+    "get": "s",
+    "field": "fLastComponent"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fLastComponent"
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "IOException from the second try: the reader closed under the scanner",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a/>"
+    ],
+    "as": "rda"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/a.xml",
+     "http://h/a/",
+     {
+      "ref": "rda"
+     },
+     null
+    ],
+    "as": "ina"
+   },
+   {
+    "call": "rda",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a/>"
+    ],
+    "as": "rdb"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/b.xml",
+     "http://h/a/",
+     {
+      "ref": "rdb"
+     },
+     null
+    ],
+    "as": "inb"
+   },
+   {
+    "call": "rdb",
+    "method": "close",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "inb"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "RuntimeException from the second try: no input source, the scanner never reset",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     null
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "XNIException from the second try, a step at a time",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a></b>"
+    ],
+    "as": "rda"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/a.xml",
+     "http://h/a/",
+     {
+      "ref": "rda"
+     },
+     null
+    ],
+    "as": "ina"
+   },
+   {
+    "call": "s",
+    "method": "setInputSource",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Z)Z",
+    "args": [
+     false
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ },
+ {
+  "name": "FWK005: a parse while one runs, refused before the try, so the flag stays",
+  "err": true,
+  "steps": [
+   {
+    "new": "org.apache.xerces.parsers.StandardParserConfiguration",
+    "desc": "()V",
+    "args": [],
+    "as": "s"
+   },
+   {
+    "double": "xniSink",
+    "as": "ks"
+   },
+   {
+    "double": "xmlErrorHandler",
+    "as": "hs"
+   },
+   {
+    "call": "s",
+    "method": "setDocumentHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDocumentHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setDTDContentModelHandler",
+    "desc": "(Lorg/apache/xerces/xni/XMLDTDContentModelHandler;)V",
+    "args": [
+     {
+      "ref": "ks"
+     }
+    ]
+   },
+   {
+    "call": "s",
+    "method": "setProperty",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)V",
+    "args": [
+     "http://apache.org/xml/properties/internal/error-handler",
+     {
+      "ref": "hs"
+     }
+    ]
+   },
+   {
+    "set": "s",
+    "field": "fParseInProgress",
+    "value": true
+   },
+   {
+    "new": "java.io.StringReader",
+    "desc": "(Ljava/lang/String;)V",
+    "args": [
+     "<a/>"
+    ],
+    "as": "rda"
+   },
+   {
+    "new": "org.apache.xerces.xni.parser.XMLInputSource",
+    "desc": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/io/Reader;Ljava/lang/String;)V",
+    "args": [
+     null,
+     "http://h/a/a.xml",
+     "http://h/a/",
+     {
+      "ref": "rda"
+     },
+     null
+    ],
+    "as": "ina"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "set": "s",
+    "field": "fParseInProgress",
+    "value": false
+   },
+   {
+    "call": "s",
+    "method": "parse",
+    "desc": "(Lorg/apache/xerces/xni/parser/XMLInputSource;)V",
+    "args": [
+     {
+      "ref": "ina"
+     }
+    ]
+   },
+   {
+    "get": "s",
+    "field": "fParseInProgress"
+   },
+   {
+    "get": "s",
+    "field": "fInputSource"
+   }
+  ]
+ }
+]

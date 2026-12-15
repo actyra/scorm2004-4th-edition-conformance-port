@@ -126,7 +126,7 @@ export class Messages {
   the slice). The rules:
   - The hold is a plain `Error` thrown at the first statement that needs a later-step member, naming the
     step that lifts it; the code before it in the arm, the feature test included, is translated as usual.
-  - Every hold is listed in a ledger file with its exact text, and a test checks that each hold under
+  - Every hold is listed in port/ledger/held-arms.json with its exact text, and test/held-arms.test.ts checks that each hold under
     `src/org/apache` is listed, that each listed hold occurs exactly once, and that a listed hold fails the
     test once the class it waits for carries its unit-level tag, so the step that translates that class
     must lift the hold and record the arm on Java 8.

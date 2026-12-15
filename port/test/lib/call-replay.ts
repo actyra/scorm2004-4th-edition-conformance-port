@@ -378,6 +378,11 @@ function record(v: unknown, retDesc: string): unknown {
   // As the oracle does: a Hashtable by its size (its toString prints its entries' identity hashes); its values
   // are read with call steps (get).
   if (v instanceof JavaHashtable) return { hashtable: v.size() };
+  // As the oracle does: a Vector holding a Xerces object by its elements.
+  if (v instanceof JavaVector) {
+    const items = v.toArray() as unknown[];
+    if (items.some((x) => typeof x === "object" && x !== null && javaClassOf(x)?.startsWith("org.apache.xerces."))) return { vector: items.map((x) => record(x, "L")) };
+  }
   // As the oracle does: a test double handed back is recorded by its name.
   const dbl = doubleNameOf(v as object);
   // As the oracle does: the scenario's class loader by that name (the port's one loader, APP).
