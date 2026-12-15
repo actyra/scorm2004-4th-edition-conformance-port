@@ -212,6 +212,9 @@
  * A step with "thrownAs": "<ref>" keeps what it throws under that ref, so later steps can read the
  * throwable's state (XMLConfigurationException.getType, which its toString leaves out); a step that
  * returns leaves the ref unset, so the steps that use it are recorded as noRef.
+ * A step with "locked": "<path>" runs while another handle holds that file open and shares no reading (Java's
+ * ExtendedOpenOption.NOSHARE_READ), as a program that has a file to itself does: the file is there and has its length,
+ * but opening it is FileInputStream's FileNotFoundException. Let go before the step's files are recorded.
  * An org.joda object is recorded as {"obj": "<class>", "str": "<joda>"}: recording never runs Joda code,
  * whose toString (DateTime's ISO printer) is mostly outside the slice the port translates
  * (docs/design/joda-slice.md); a scenario reads a Joda object's state with call or get steps instead.
@@ -1432,6 +1435,13 @@ function jsObjectDouble(s) {
   return { made: made, state: state };
 }
 
+function withLocked(path, f) {
+  var options = new (Java.type("java.util.HashSet"))();
+  options.add(Java.type("java.nio.file.StandardOpenOption").READ);
+  options.add(Java.type("com.sun.nio.file.ExtendedOpenOption").NOSHARE_READ);
+  var held = Java.type("java.nio.channels.FileChannel").open(Paths.get(path), options);
+  try { return f(); } finally { held.close(); }
+}
 function step(s, refs) {
   if (s.new !== undefined) {
     var ctor = H.cls(s.new).getDeclaredConstructor(Java.to(paramTypes(s.desc), "java.lang.Class[]"));
@@ -1920,7 +1930,7 @@ for (var i = 0; i < scenarios.length; i++) {
     }
     try {
       var desc = stepDescriptor(s, refs);
-      var v = step(s, refs);
+      var v = s.locked === undefined ? step(s, refs) : withLocked(withFiles(s.locked), function () { return step(s, refs); });
       if (s.as !== undefined) refs[s.as] = v;
       if (s.new !== undefined && s.as !== undefined && v instanceof java.awt.Component) MADE_COMPONENTS.push([v, s.as]);
       rec.ret =s.double !== undefined ? { double: s.double } : s.vector !== undefined ? { vector: v.size() } : s.hashtable !== undefined ? { hashtable: v.size() } : s.stringBuffer !== undefined ? { stringBuffer: String(v.toString()) } : s.outputStreamWriter !== undefined ? { outputStreamWriter: true } : s.iterate !== undefined ? { iterate: true } : s.logRecord !== undefined ? { logRecord: true } : s.attributes !== undefined ? { attributes: v.getLength() } : s.window !== undefined ? { window: true } : s.log !== undefined ? { log: true } : s.handlers !== undefined ? { handlers: v } : retTyped(v, desc);

@@ -1,0 +1,46 @@
+{
+ "plants": [
+  {
+   "name": "a hostless http: URL goes on to the network",
+   "file": "src/java/URL.ts",
+   "from": "(this.protocol === \"http\" || this.protocol === \"https\") && (this.authority === null || this.authority === \"\")",
+   "to": "false"
+  },
+  {
+   "name": "a hostless https: URL is refused, not answered",
+   "file": "src/java/URL.ts",
+   "from": "(this.protocol === \"http\" || this.protocol === \"https\")",
+   "to": "(this.protocol === \"http\")"
+  },
+  {
+   "name": "the hostless URL's message",
+   "file": "src/java/URL.ts",
+   "from": "`protocol = ${this.protocol} host = null`",
+   "to": "`protocol = ${this.protocol} host = `"
+  },
+  {
+   "name": "InputSource(InputStream): no stream",
+   "file": "src/java/sax.ts",
+   "from": "    o.setByteStream(byteStream);\n",
+   "to": ""
+  },
+  {
+   "name": "InputSource(Reader): no reader",
+   "file": "src/java/sax.ts",
+   "from": "    o.setCharacterStream(characterStream);\n",
+   "to": ""
+  },
+  {
+   "name": "a held file opens",
+   "file": "test/lib/memory-fs.ts",
+   "from": "    if (key === this.locked) return { reason: \"The process cannot access the file because it is being used by another process\" };\n",
+   "to": ""
+  },
+  {
+   "name": "a held file stays held",
+   "file": "test/lib/memory-fs.ts",
+   "from": "this.locked = path === null ? null : MemoryFileSystem.key(this.abs(path));",
+   "to": "if (path !== null) this.locked = MemoryFileSystem.key(this.abs(path));"
+  }
+ ]
+}

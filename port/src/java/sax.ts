@@ -257,7 +257,7 @@ export class JavaSAXParseException extends JavaSAXException {
  */
 export class JavaInputSource {
   static readonly $javaName: string = "org.xml.sax.InputSource";
-  static readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/lang/String;)V": "new$S" };
+  static readonly $jdkFactories: Readonly<Record<string, string>> = { "(Ljava/lang/String;)V": "new$S", "(Ljava/io/InputStream;)V": "new$InputStream", "(Ljava/io/Reader;)V": "new$Reader" };
   static readonly $jdkMethods: Readonly<Record<string, string>> = {
     "setPublicId(Ljava/lang/String;)V": "setPublicId",
     "getPublicId()Ljava/lang/String;": "getPublicId",
@@ -281,6 +281,16 @@ export class JavaInputSource {
   static new$S(systemId: string | null): JavaInputSource {
     const o = new JavaInputSource();
     o.setSystemId(systemId);
+    return o;
+  }
+  static new$InputStream(byteStream: JavaInputStream | null): JavaInputSource {
+    const o = new JavaInputSource();
+    o.setByteStream(byteStream);
+    return o;
+  }
+  static new$Reader(characterStream: JavaReader | null): JavaInputSource {
+    const o = new JavaInputSource();
+    o.setCharacterStream(characterStream);
     return o;
   }
   setPublicId(publicId: string | null): void {

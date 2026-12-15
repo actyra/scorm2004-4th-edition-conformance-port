@@ -126,6 +126,18 @@ export class JavaFile {
     return fileSystem("File.isDirectory").attributes(this.path) === "directory";
   }
 
+  /** isFile(): false for an invalid path, else whether the host names a file that is no folder. */
+  isFile(): boolean {
+    if (this.isInvalid()) return false;
+    return fileSystem("File.isFile").attributes(this.path) === "file";
+  }
+
+  /** length(): 0 for an invalid path, else the size the host gives, a long (0 for a folder or when nothing is there). */
+  length(): bigint {
+    if (this.isInvalid()) return 0n;
+    return BigInt(fileSystem("File.length").size(this.path));
+  }
+
   /** mkdir(): false for an invalid path, else whether the host made the folder. */
   mkdir(): boolean {
     if (this.isInvalid()) return false;
@@ -340,6 +352,8 @@ export interface HostFileSystem {
    * The empty path is the working folder, as WinNTFileSystem passes the current directory for it.
    */
   attributes(path: string): "file" | "directory" | null;
+  /** The file's size in bytes (GetFileAttributesEx); 0 for a folder, or when nothing the host can see is there. */
+  size(path: string): number;
   /** CreateDirectory: whether the folder was made (false: it exists, its parent does not, the name is bad). */
   createDirectory(path: string): boolean;
   /** The folder's entry names, in the order the host lists them; null when the path is not a folder it can list. */
@@ -438,6 +452,12 @@ export class JavaFileInputStream implements JavaFileReadStream {
     return new JavaFileInputStream(fs, handle);
   }
 
+  /** read(): the next byte as 0..255, -1 at the end. */
+  read(): number {
+    const one = new Uint8Array(1);
+    return this.read$B(one) === -1 ? -1 : one[0];
+  }
+
   /** read(byte[]): the count read into b from its start, -1 at the end. */
   read$B(b: Uint8Array): number {
     if (b.length === 0) return 0;
@@ -449,11 +469,12 @@ export class JavaFileInputStream implements JavaFileReadStream {
   }
 
   /**
-   * read(byte[], int, int), as BufferedInputStream calls it: up to len bytes at off, -1 at the end. Its only
-   * caller checked the bounds and a count above 0 and never reads after close, so Java's checks for those are
-   * not reached here.
+   * read(byte[], int, int), as BufferedInputStream, PushbackInputStream and StreamDecoder call it: up to len bytes at
+   * off, -1 at the end. Each has checked the bounds and a count above 0, so Java's checks for those are not reached
+   * here; a closed stream is IOException "Stream Closed".
    */
   read$BII(b: Uint8Array | Int8Array, off: number, len: number): number {
+    if (this.closed) throwJava("IOException", "Stream Closed");
     const got = this.fs.read(this.handle, len);
     if (got.length === 0) return -1;
     b.set(got, off);

@@ -58,6 +58,8 @@ function fsOps(ops) {
       switch (op[0]) {
         case "exists": return { ret: f.exists() };
         case "isDirectory": return { ret: f.isDirectory() };
+        case "isFile": return { ret: f.isFile() };
+        case "length": return { ret: String(f.length()) };
         case "mkdir": return { ret: f.mkdir() };
         case "mkdirs": return { ret: f.mkdirs() };
         case "list": { var l = f.list(); return { ret: l === null ? null : Java.from(l).map(String) }; }
@@ -155,6 +157,58 @@ function printWriterOps(ops) {
   });
 }
 
+/**
+ * Case pushback: a file holding the bytes, new PushbackInputStream(new FileInputStream(file), size), then each op: read n
+ * off len (a new byte[n], read(b, off, len)): [count, bytes]; byte: read(); available; unread text off len (the text's
+ * chars as bytes); unreadAfter k: the bytes the last read gave from k on, as ADL pushes back what follows a mark of k
+ * bytes (nothing when there are none); under: read() of the FileInputStream itself; close. { ret } or { thr } each.
+ */
+function withFile(bytes, f) {
+  var tmp = Files.createTempFile("port-in", ".bin");
+  var signed = Java.to(bytes.map(function (b) { return b > 127 ? b - 256 : b; }), "byte[]");
+  Files.write(tmp, signed);
+  try { return f(tmp.toFile()); } finally { Files.delete(tmp); }
+}
+function pushback(c) {
+  return withFile(c.bytes, function (file) {
+    var fis = new (Java.type("java.io.FileInputStream")["(java.io.File)"])(file);
+    var made = null;
+    var last = null;
+    var out = c.ops.map(function (op) {
+      try {
+        if (made === null) made = new (Java.type("java.io.PushbackInputStream"))(fis, c.size | 0);
+        switch (op[0]) {
+          case "read": { var b = new (Java.type("byte[]"))(op[1]); var n = made.read(b, op[2] | 0, op[3] | 0); last = { b: b, n: n }; return { ret: [n, Java.from(b)] }; }
+          case "byte": return { ret: made.read() };
+          case "under": return { ret: fis.read() };
+          case "available": return { ret: made.available() };
+          case "unread": { var u = Java.to(op[1].split("").map(function (ch) { var k = ch.charCodeAt(0); return k > 127 ? k - 256 : k; }), "byte[]"); made.unread(u, op[2] | 0, op[3] | 0); return { ret: "unread" }; }
+          case "unreadAfter": { var left = last.n - op[1]; if (left > 0) made.unread(last.b, op[1] | 0, left | 0); return { ret: left }; }
+          case "close": made.close(); return { ret: "closed" };
+          default: throw new Error("bad pushback op " + op[0]);
+        }
+      } catch (e) {
+        if (!(e instanceof Throwable)) throw e;
+        return { thr: String(e.toString()) };
+      }
+    });
+    fis.close();
+    return out;
+  });
+}
+/** Case fileReader: a file holding the bytes, read by new FileReader(File) (charset null) or new InputStreamReader(new FileInputStream(file), charset), a char[] of each size in turn: the chars each read gives, or -1. */
+function fileReader(c) {
+  return withFile(c.bytes, function (file) {
+    var r = c.charset === null ? new (Java.type("java.io.FileReader")["(java.io.File)"])(file) : new (Java.type("java.io.InputStreamReader")["(java.io.InputStream,java.lang.String)"])(new (Java.type("java.io.FileInputStream")["(java.io.File)"])(file), str(c.charset));
+    var out = c.reads.map(function (n) {
+      var cb = new (Java.type("char[]"))(n);
+      var got = r.read(cb, 0, n);
+      return got < 0 ? got : Java.from(cb).slice(0, got).map(function (ch) { return ("000" + (typeof ch === "number" ? ch : String(ch).charCodeAt(0)).toString(16)).slice(-4); }).join(" ");
+    });
+    r.close();
+    return out;
+  });
+}
 /**
  * Case charIo: ops on a fresh temporary folder T, written "${T}" as in fsOps, over objects named by id (see
  * oracle/jdk-cases.ts CharIoOp). The default charset must be UTF-8, as the port assumes (src/java/chario.ts).
@@ -844,6 +898,8 @@ function run(c) {
       return [fp.getParent() === null ? null : String(fp.getParent()), pf === null ? null : String(pf.getPath()), pf === null || pf.getParent() === null ? null : String(pf.getParent())];
     }
     case "fsOps": return fsOps(c.ops);
+    case "pushback": return pushback(c);
+    case "fileReader": return fileReader(c);
     case "charIo": return charIo(c.ops);
     case "printWriter": return printWriterOps(c.ops);
     case "utf8Decode": return utf8Decode(c.seqs);

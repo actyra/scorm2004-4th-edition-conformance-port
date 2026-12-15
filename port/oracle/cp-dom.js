@@ -1,7 +1,10 @@
-// The Document Xerces's DOMParser builds under settings ADL does not use (docs/design/cp-xml.md section 5), run by
+// The Document Xerces's DOMParser builds under settings ADL does not use, and what ADL's own ADLDOMParser gives besides
+// its Document (docs/design/cp-xml.md section 5), run by
 // scripts/cp-dom-golden.ts:
 //   jjs oracle/cp-dom.js -- <suite lib/> <corpus folder> <settings file> [<input id> <setting id>]
-// One JSON line per package folder (sorted by name): { id, parses: { <setting id>: { thrown, events, tree } } }. The
+// One JSON line per package folder (sorted by name): { id, adl, parses: { <setting id>: { thrown, events, tree } } }.
+// adl: new ADLDOMParser().parseForWellformedness(path, true, false), as ContentPackageTester.getDocument calls it, then
+// { schemaLocExists, schemaLocation, extensionsFound, namespaces, messages }, the messages those it logged. The
 // parser is set up as oracle/cp-content.js's "raw", then given the setting's features; the walk is the same. The
 // settings file holds [{ id, features: { <feature>: true | false } }, ...]. With an input and a setting named, only
 // that parse runs.
@@ -18,6 +21,8 @@ function load(n) { return java.lang.Class.forName(n, true, loader); }
 var DOMParser = load("org.apache.xerces.parsers.DOMParser").static;
 var FileHandler = load("org.adl.validator.util.processor.FileHandler").static;
 var ErrorHandler = load("org.xml.sax.ErrorHandler").static;
+var ADLDOMParser = load("org.adl.parsers.dom.ADLDOMParser").static;
+var Messages = load("org.adl.logging.DetailedLogMessageCollection").static;
 
 function str(s) { return s === null || s === undefined ? null : String(s); }
 // One JSON line in ASCII, as cp-parse.js: every character above U+007E as a JSON escape.
@@ -85,12 +90,22 @@ function parse(given, features) {
   var doc = parser.getDocument();
   return { thrown: r.thrown || null, events: events, tree: doc === null ? null : walk(doc) };
 }
+function adl(given) {
+  var log = Messages.getInstance();
+  while (log.getSize() > 0) log.getMessage();
+  var parser = new ADLDOMParser();
+  // An exception out of it is in cp-parse.golden.json ("dom"); what it had gathered by then is still read.
+  step(function () { parser["parseForWellformedness(java.lang.String,boolean,boolean)"](given, true, false); return true; });
+  var messages = [];
+  while (log.getSize() > 0) { var m = log.getMessage(); messages.push([m.getMessageType(), str(m.getMessageText())]); }
+  return { schemaLocExists: parser.getSchemaLocExists(), schemaLocation: str(parser.getSchemaLocation()), extensionsFound: parser.isExtensionsFound(), namespaces: Java.from(parser.getDeclaredNamespaces()).map(str), messages: messages };
+}
 var dirs = root.listFiles();
 java.util.Arrays.sort(dirs);
 for (var i = 0; i < dirs.length; i++) {
   if (!dirs[i].isDirectory() || (onlyInput !== null && String(dirs[i].getName()) !== onlyInput)) continue;
   var given = dirs[i].getAbsolutePath() + java.io.File.separator + "imsmanifest.xml";
-  var out = { id: String(dirs[i].getName()), parses: {} };
+  var out = { id: String(dirs[i].getName()), adl: adl(given), parses: {} };
   settings.forEach(function (s) { if (onlySetting === null || s.id === onlySetting) out.parses[s.id] = parse(given, s.features); });
   emit(out);
 }

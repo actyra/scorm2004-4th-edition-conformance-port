@@ -2,7 +2,7 @@
  * The held arms (docs/design/translation-conventions.md section 2, "Held arms"): an arm of a translated method may
  * wait for a later step by throwing a plain Error, and ledger/held-arms.json lists every one with its exact text.
  *
- * Checked here: each hold under src/org/apache is listed; each listed hold occurs exactly once, in its file and
+ * Checked here: each hold under src/org is listed; each listed hold occurs exactly once, in its file and
  * its method; each class it waits for is in the slice and not yet translated, so the step that translates one
  * must lift the hold (and record the arm on Java 8). The checks are functions of the sources, so the last test
  * can show each of them fail. What a hold does at run time is checked by the test of its class.
@@ -26,7 +26,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const holds = (JSON.parse(readFileSync(join(ROOT, "ledger/held-arms.json"), "utf8")) as { holds: Hold[] }).holds;
 const slice = (JSON.parse(readFileSync(join(ROOT, "ledger/xerces-slice.json"), "utf8")) as { classes: Record<string, unknown> }).classes;
 
-/** Every .ts file under src/org/apache: its path from port/, with forward slashes, to its text. */
+/** Every .ts file under src/org: its path from port/, with forward slashes, to its text. */
 function sources(): Map<string, string> {
   const out = new Map<string, string>();
   const walk = (dir: string): void => {
@@ -36,7 +36,7 @@ function sources(): Map<string, string> {
       else if (n.endsWith(".ts")) out.set(relative(ROOT, p).replaceAll("\\", "/"), readFileSync(p, "utf8"));
     }
   };
-  walk(join(ROOT, "src/org/apache"));
+  walk(join(ROOT, "src/org"));
   return out;
 }
 

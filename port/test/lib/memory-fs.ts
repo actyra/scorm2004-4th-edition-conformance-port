@@ -58,6 +58,7 @@ export class MemoryFileSystem implements HostFileSystem {
   private readonly handles = new Map<number, { key: string; pos: number }>();
   private readonly cwd: string;
   private nextHandle = 1;
+  private locked: string | null = null;
 
   /**
    * dirs: the folders that exist (each with its parents), as normalized paths; cwd: the working folder that
@@ -102,6 +103,12 @@ export class MemoryFileSystem implements HostFileSystem {
     const a = this.abs(path);
     if (a.names.length === 0 && this.isDriveRoot(a.root)) return "directory";
     return this.entries.get(MemoryFileSystem.key(a))?.kind ?? null;
+  }
+
+  size(path: string): number {
+    if (this.attributes(path) !== "file") return 0;
+    const e = this.entries.get(MemoryFileSystem.key(this.abs(path)));
+    return e?.kind === "file" ? e.bytes.length : 0;
   }
 
   createDirectory(path: string): boolean {
@@ -222,7 +229,14 @@ export class MemoryFileSystem implements HostFileSystem {
     if (parent === null) return { reason: "The system cannot find the path specified" };
     if (parent.kind !== "directory") throw new Error(`MemoryFileSystem: a file used as a folder is not a recorded shape: ${path}`);
     if (e === undefined) return { reason: "The system cannot find the file specified" };
+    if (key === this.locked) return { reason: "The process cannot access the file because it is being used by another process" };
     return { handle: this.newHandle(key) };
+  }
+
+  /** The file another program holds open, sharing no reading (oracle/call-oracle.js "locked"), or null for none. */
+  lockReads(path: string | null): void {
+    this.locked = path === null ? null : MemoryFileSystem.key(this.abs(path));
+    if (this.locked !== null && this.entries.get(this.locked)?.kind !== "file") throw new Error(`MemoryFileSystem: no file to lock at ${path}`);
   }
 
   read(handle: number, max: number): Uint8Array {

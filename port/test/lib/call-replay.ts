@@ -164,6 +164,7 @@ export interface Step {
   as?: string;
   /** The ref a thrown exception is kept under; a step that returns leaves it unset (oracle/call-oracle.js header). */
   thrownAs?: string;
+  locked?: string;
 }
 export interface Scenario {
   name: string;
@@ -645,6 +646,8 @@ export function replay(scenario: Scenario): StepRecord[] {
         let retDesc = "L";
         const pds = s.desc !== undefined ? paramDescriptors(s.desc) : [];
         const args = (s.args ?? []).map((a, i) => put(convertArg(a, pds[i])));
+        // As the oracle does (call-oracle.js header): another program has the file to itself during this step.
+        if (s.locked !== undefined) fs!.lockReads(withFiles(s.locked));
         if (s.new !== undefined) {
           const c = cls(s.new);
           // An ADL class's factory name comes from the table. A JDK shim class (no ledger unit) is
@@ -941,6 +944,7 @@ export function replay(scenario: Scenario): StepRecord[] {
         // As the oracle does (call-oracle.js header): the throwable kept for later steps.
         if (s.thrownAs !== undefined && j !== null) refs[s.thrownAs] = j;
       }
+      fs?.lockReads(null);
       settle();
       // The threads in name order, as the oracle records them (call-oracle.js byThreadName).
       if (Object.keys(jul).length > 0) rec.jul = Object.fromEntries(Object.keys(jul).sort().map((t) => [t, jul[t]]));

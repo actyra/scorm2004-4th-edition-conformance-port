@@ -23,7 +23,8 @@
  */
 import { registerClass } from "./classes.ts";
 import { CHARSETS } from "./Charsets.ts";
-import { JavaReader, javaInputStreamAvailable, type JavaInputStream } from "./io.ts";
+import { defaultCharset } from "./defaultCharset.ts";
+import { JavaFileInputStream, JavaReader, javaInputStreamAvailable, type JavaFile, type JavaInputStream } from "./io.ts";
 import { isJava, throwJava } from "./runtime.ts";
 
 /** An InputStream that a caller asks available() of: StreamDecoder does, before it reads again. */
@@ -214,12 +215,16 @@ const LITTLE = 2;
  * little-endian) make it: a byte order mark at the start of the input, FE FF or FF FE, decides the order and
  * is not decoded; any later one is a character. U+FFFE, a lone surrogate and a high surrogate not followed by
  * a low one are malformed. The bytes the loop looked at past the last character it wrote are given back.
+ * UTF_16BE and UTF_16LE make it with the order given, so no mark is looked for and U+FEFF is a character.
  */
 class UnicodeDecoder implements Decoder {
-  private currentByteOrder = NONE;
+  private currentByteOrder: number;
   private readonly defaultByteOrder: number;
-  constructor(defaultByteOrder: number) {
+  /** The order Java's constructor is given: NONE when a mark decides, else the one order the charset has. */
+  private readonly expectedByteOrder: number;
+  constructor(defaultByteOrder: number, expectedByteOrder: number = NONE) {
     this.defaultByteOrder = defaultByteOrder;
+    this.expectedByteOrder = this.currentByteOrder = expectedByteOrder;
   }
   private decode(b1: number, b2: number): number {
     return this.currentByteOrder === BIG ? ((b1 << 8) | b2) : ((b2 << 8) | b1);
@@ -269,7 +274,7 @@ class UnicodeDecoder implements Decoder {
     }
   }
   reset(): void {
-    this.currentByteOrder = NONE;
+    this.currentByteOrder = this.expectedByteOrder;
   }
 }
 
@@ -315,18 +320,26 @@ export class JavaInputStreamReader extends JavaReader {
     if (charsetName === null) throwJava("NullPointerException", "charsetName");
     // ObjectFactory's services entry (#128): Java 8's UTF-8 decoder (Utf8Decoder above).
     if (charsetName === "UTF-8") return new JavaInputStreamReader(input, new Utf8Decoder());
+    // ADL's readers of a manifest with a byte order mark, which they have taken off.
+    if (charsetName === "UTF-16BE") return new JavaInputStreamReader(input, new UnicodeDecoder(BIG, BIG));
+    if (charsetName === "UTF-16LE") return new JavaInputStreamReader(input, new UnicodeDecoder(LITTLE, LITTLE));
     const spec = CHARSETS.get(charsetName);
     if (spec === undefined || spec.kind === "other") throw new Error(`InputStreamReader charset ${charsetName} is not supported by the port`);
     if (spec.kind === "refused") throwJava(spec.exception, spec.message);
     return new JavaInputStreamReader(input, spec.kind === "single" ? new SingleByteDecoder(spec.table) : new UnicodeDecoder(spec.little ? LITTLE : BIG));
   }
 
+  /** new InputStreamReader(InputStream): the default charset (defaultCharset.ts). */
+  static new$O(input: JavaInputStream | null): JavaInputStreamReader {
+    return JavaInputStreamReader.new$OS(input, defaultCharset());
+  }
+
   /**
-   * new InputStreamReader(InputStream): the default charset. Refused: ObjectFactory makes one only when
-   * "UTF-8" is unsupported, which in Java 8 it never is (#128).
+   * new FileReader(File): Java's is this reader in the default charset over a new FileInputStream of the file, with
+   * that stream's exceptions. (chario.ts's JavaFileReader is the SCO test's, read whole as a text.)
    */
-  static new$O(_input: JavaInputStream | null): never {
-    throw new Error("InputStreamReader(InputStream) is not supported by the port: the default charset");
+  static newFileReader$File(file: JavaFile | null): JavaInputStreamReader {
+    return JavaInputStreamReader.new$O(JavaFileInputStream.new$File(file));
   }
 
   /**
