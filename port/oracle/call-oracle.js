@@ -146,6 +146,15 @@
  *        both read at the call; cacheGrammars prints each grammar's root name
  *   { double: "xniSink", as: "k" }   an XMLDocumentHandler, XMLDTDHandler and XMLDTDContentModelHandler in one,
  *        printing each call and its arguments to System.err (DOUBLES, xniPrint below)
+ *   { double: "domListenerEntry", document: {ref}, type: "<event type>", capture: true | false, does?: "stop" | "prevent",
+ *        clears?: {ref}, throws?: {ref}, as: "l" }   a DocumentImpl$LEntry of that document, type and flag, as
+ *        DocumentImpl.addEventListener makes (the method is outside the slice), for a Vector of the document's
+ *        eventListeners. Its org.w3c.dom.events.EventListener prints each call to System.err: the event's type, phase,
+ *        target and current target, and a MutationEventImpl's five fields; then it empties the clears ref (a Vector),
+ *        calls the event's stopPropagation() or preventDefault(), and throws the throws ref
+ *   { double: "userDataRecord", document: {ref}, data: "<text>", handles: true | false, as: "u" }   a
+ *        CoreDocumentImpl$UserDataRecord of that document with the data and, when handles is true, a UserDataHandler
+ *        that prints each call to System.err: "handle <operation> <key> <data> <source> <destination>"
  *   { double: "inputStream", bytes: "<hex>", reads: [n, ...], avails: [n | "ioe" | "rte", ...], as: "in" }
  *        java.io.InputStream over those bytes (inputStreamDouble below): read() gives the next byte or -1;
  *        read(byte[], int, int) gives -1 once the bytes are all read, otherwise at most the next number in reads
@@ -200,6 +209,9 @@
  * like any value; any other Vector by its toString.
  * An org.apache.xerces object is recorded as {"obj": "<class>", "str": "<xerces>"} for the same reason: a
  * Xerces class is translated member by member (QName's toString is not among the members the SAX parse runs).
+ * In a scenario with "nodes": true, a Xerces object is recorded with the first ref that names it, "<xerces d>", or
+ * "<xerces>" when none does, so a step shows which node of a DOM tree it gives; and a call or get step on a ref that
+ * holds null is recorded as noRef, as one on an unset ref is, so a walk over a tree need not know its shape.
  * A scenario with "zone": "<tz id>" runs with that default zone: user.timezone and the JDK's default
  * TimeZone are set before the scenario's class loader is made (so Joda's DateTimeZone initializer reads
  * them) and restored after it. The id must be one Java 8's TimeZone.setDefaultZone can keep as the default
@@ -707,7 +719,7 @@ function ret(v) {
   // Joda objects: recording runs none of their code (header).
   if (n.indexOf("org.joda.") === 0) return { obj: n, str: "<joda>" };
   // Xerces objects likewise (header): a class is translated member by member, and its toString may not be.
-  if (n.indexOf("org.apache.xerces.") === 0) return { obj: n, str: "<xerces>" };
+  if (n.indexOf("org.apache.xerces.") === 0) return { obj: n, str: nodeName(v) };
   // An AWT component (an Applet is a Panel): its toString names it with a counter per JVM ("panel0"), so
   // it is recorded as <component>, or <component a1> when a new step made it as "a1" (header).
   if (v instanceof java.awt.Component) {
@@ -719,6 +731,15 @@ function ret(v) {
   // Object.toString() is "Class@<identity hash>", different on every run: recorded as <identity>.
   var own = c.getMethod("toString").getDeclaringClass() !== java.lang.Object.class;
   return { obj: n, str: own ? String(v.toString()) : "<identity>" };
+}
+
+/** The refs of a scenario with "nodes": true (header), or null. */
+var NODE_REFS = null;
+function nodeName(v) {
+  if (NODE_REFS !== null) {
+    for (var k in NODE_REFS) if (NODE_REFS[k] === v) return "<xerces " + k + ">";
+  }
+  return "<xerces>";
 }
 
 function findField(c, name) {
@@ -950,6 +971,43 @@ function grammarPoolDouble(s, refs) {
       xniPrint("cacheGrammars", [type, gs === null ? null : "[" + Java.from(gs).map(function (g) { return g === null ? "null" : String(g.getGrammarDescription().getRootName()); }).join(",") + "]"]);
     },
   });
+}
+
+/** The domListenerEntry double (header). */
+function listenerEntryDouble(s, refs) {
+  if (typeof s.type !== "string" || typeof s.capture !== "boolean") throw new Error("domListenerEntry double: type must be a string and capture a boolean");
+  if (s.does !== undefined && s.does !== "stop" && s.does !== "prevent") throw new Error("domListenerEntry double: does must be stop or prevent");
+  var name = function (n) { return n === null ? null : nodeName(n); };
+  var Listener = Java.extend(Java.type("org.w3c.dom.events.EventListener"));
+  var listener = new Listener({
+    handleEvent: function (e) {
+      var f = function (k) { var x = findField(e.getClass(), k); return x.get(e); };
+      var parts = [f("type"), f("eventPhase"), name(f("target")), name(f("currentTarget"))];
+      if (String(e.getClass().getName()) === "org.apache.xerces.dom.events.MutationEventImpl") parts.push(name(f("relatedNode")), f("prevValue"), f("newValue"), f("attrName"), f("attrChange"));
+      xniPrint("handleEvent", parts);
+      if (s.clears !== undefined) refs[s.clears.ref].removeAllElements();
+      if (s.does === "stop") e.stopPropagation();
+      if (s.does === "prevent") e.preventDefault();
+      if (s.throws !== undefined) H.rethrow(refs[s.throws.ref]);
+    },
+  });
+  var k = H.cls("org.apache.xerces.dom.DocumentImpl$LEntry").getDeclaredConstructors()[0];
+  k.setAccessible(true);
+  return k.newInstance(refs[s.document.ref], new JString(s.type), listener, java.lang.Boolean.valueOf(s.capture));
+}
+
+/** The userDataRecord double (header). */
+function userDataRecordDouble(s, refs) {
+  if (typeof s.data !== "string" || typeof s.handles !== "boolean") throw new Error("userDataRecord double: data must be a string and handles a boolean");
+  var handler = null;
+  if (s.handles) {
+    var Handler = Java.extend(Packages.jdk.internal.dynalink.beans.StaticClass.forClass(H.cls("org.apache.xerces.dom3.UserDataHandler")));
+    handler = new Handler({ handle: function (op, key, data, src, dst) { xniPrint("handle", [op, key, data, nodeName(src), nodeName(dst)]); } });
+  }
+  var k = null;
+  Java.from(H.cls("org.apache.xerces.dom.CoreDocumentImpl$UserDataRecord").getDeclaredConstructors()).forEach(function (c) { if (c.getParameterCount() === 3) k = c; });
+  k.setAccessible(true);
+  return k.newInstance(refs[s.document.ref], new JString(s.data), handler);
 }
 
 /** A Xerces XMLResourceIdentifier's four ids, as the entity doubles print them (header); null is refused. */
@@ -1494,6 +1552,16 @@ function step(s, refs) {
     MADE_DOUBLES.push([saxSink, s.double]);
     return saxSink;
   }
+  if (s.double === "domListenerEntry") {
+    var entry = listenerEntryDouble(s, refs);
+    MADE_DOUBLES.push([entry, s.double]);
+    return entry;
+  }
+  if (s.double === "userDataRecord") {
+    var udr = userDataRecordDouble(s, refs);
+    MADE_DOUBLES.push([udr, s.double]);
+    return udr;
+  }
   if (s.kind !== undefined) throw new Error("double step: kind belongs to the saxHandler double only");
   if (s.throws !== undefined) throw new Error("double step: throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only");
   if (s.double === "psvi") {
@@ -1741,11 +1809,13 @@ for (var i = 0; i < scenarios.length; i++) {
   cap();
   var refs = {};
   var unset = {};
+  if (sc.nodes !== undefined && sc.nodes !== true) throw new Error(sc.name + ": nodes must be true when given");
+  NODE_REFS = sc.nodes === true ? refs : null;
   var results = [];
   for (var j = 0; j < sc.steps.length; j++) {
     var s = sc.steps[j];
     var rec = {};
-    if (usesUnset(s, unset)) {
+    if (usesUnset(s, unset) || (NODE_REFS !== null && (refs[s.call] === null || refs[s.get] === null))) {
       if (s.as !== undefined) unset[s.as] = true;
       results.push({ noRef: true });
       continue;

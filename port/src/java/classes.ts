@@ -73,6 +73,21 @@ export function reinitializeClasses(): void {
   }
 }
 
+/**
+ * The test a cast to, or an instanceof of, a translated class makes, by the class's Java name: the object's class or
+ * one of its superclasses has it. For a module that must not import the class it names: Xerces's NodeImpl casts to
+ * ElementImpl, which extends it, and an import would let ElementImpl's module run before its superclass's.
+ */
+export function instanceTest<T>(javaName: string): (o: unknown) => o is T {
+  return (o: unknown): o is T => {
+    if (typeof o !== "object" || o === null) return false;
+    for (let c = o.constructor as unknown; typeof c === "function"; c = Object.getPrototypeOf(c) as unknown) {
+      if (Object.prototype.hasOwnProperty.call(c, "$javaName") && (c as unknown as TranslatedClass).$javaName === javaName) return true;
+    }
+    return false;
+  };
+}
+
 /** The translated class for a Java binary name, or undefined. */
 export function classForName(javaName: string): TranslatedClass | undefined {
   return registry.get(javaName);

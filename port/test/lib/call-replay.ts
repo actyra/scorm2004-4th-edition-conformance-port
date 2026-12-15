@@ -39,7 +39,7 @@ import { JavaStringBuffer } from "../../src/java/StringBuffer.ts";
 import { classForName, initClass, javaClassOf, reinitializeClasses } from "../../src/java/classes.ts";
 import { loadLedger } from "../../ledger/check.ts";
 import { declaringUnit, tsFactory, tsName } from "../../ledger/ts-names.ts";
-import { doubleNameOf, jsObjectLog, makeDouble } from "./doubles.ts";
+import { doubleNameOf, jsObjectLog, makeDouble, nodeName, setNodeRefs } from "./doubles.ts";
 import { JavaClassLoader, type JavaClassLoaderObject } from "../../src/java/ClassLoader.ts";
 import { setContextClassLoader } from "../../src/java/Thread.ts";
 import type { LogStep } from "../../oracle/scenarios/messages.ts";
@@ -132,6 +132,14 @@ export interface Step {
   external?: unknown;
   /** The inputStream double's close: "ioe" throws IOException "close". */
   closes?: unknown;
+  /** The domListenerEntry and userDataRecord doubles' settings (oracle/call-oracle.js header). */
+  document?: unknown;
+  type?: unknown;
+  capture?: unknown;
+  does?: unknown;
+  clears?: unknown;
+  data?: unknown;
+  handles?: unknown;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits since the last dialogCalls step, as JSON text (oracle/call-oracle.js header). */
@@ -180,6 +188,8 @@ export interface Scenario {
   props?: Record<string, string | null>;
   /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */
   err?: true;
+  /** A Xerces object is recorded with the first ref that names it (oracle/call-oracle.js header). */
+  nodes?: true;
   /** user.dir for this scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header); otherwise "${CWD}" in a files scenario and unset in any other. */
   userDir?: string;
   /** java.home, "${FILES}" standing for the scenario's folder (oracle/call-oracle.js header). */
@@ -400,7 +410,7 @@ function record(v: unknown, retDesc: string): unknown {
   if (name === undefined) throw new Error("replay: returned object is not an instance of a translated class");
   // As the oracle does: a Joda object is recorded without running its code.
   if (name.startsWith("org.joda.")) return { obj: name, str: "<joda>" };
-  if (name.startsWith("org.apache.xerces.")) return { obj: name, str: "<xerces>" };
+  if (name.startsWith("org.apache.xerces.")) return { obj: name, str: nodeName(v) };
   // As the oracle does: an AWT component (the port models only java.applet.Applet) is recorded as <component>.
   if (v instanceof JavaComponent) {
     const made = madeComponents.get(v);
@@ -591,6 +601,8 @@ export function replay(scenario: Scenario): StepRecord[] {
       l.setUseParentHandlers(false);
     }
     const refs: Record<string, unknown> = {};
+    if (scenario.nodes !== undefined && scenario.nodes !== true) throw new Error(`replay: ${scenario.name}: nodes must be true when given`);
+    setNodeRefs(scenario.nodes === true ? refs : null);
     // Refs left unset because the step that would have set them threw (oracle/call-oracle.js header).
     const unset = new Set<string>();
     const usesUnset = (s: Step): boolean => {
@@ -620,7 +632,7 @@ export function replay(scenario: Scenario): StepRecord[] {
       err = "";
       jul = {};
       const rec: StepRecord = {};
-      if (usesUnset(s)) {
+      if (usesUnset(s) || (scenario.nodes === true && (refs[s.call ?? ""] === null || refs[s.get ?? ""] === null))) {
         if (s.as !== undefined) unset.add(s.as);
         return { noRef: true };
       }
@@ -869,6 +881,13 @@ export function replay(scenario: Scenario): StepRecord[] {
             const m = unit?.members.find((x) => x.kind === "field" && x.key.startsWith(s.field + ":"));
             if (unit && m) owner = { id: unit.id, key: m.key };
             name = unit?.superName;
+          }
+          // A JDK shim class has no ledger unit: a scenario reads only the fields its $jdkFields lists.
+          const jdkField = (holder.constructor as unknown as { $jdkFields?: Record<string, string> } | undefined)?.$jdkFields?.[s.field!];
+          if (owner === null && jdkField !== undefined && s.get !== undefined) {
+            const value = holder[s.field!];
+            if (s.as !== undefined) refs[s.as] = value;
+            return { ret: record(value, jdkField) };
           }
           if (owner === null) throw new Error(`replay: no field ${s.field} on ${javaClass} or its superclasses`);
           if (s.set !== undefined) {

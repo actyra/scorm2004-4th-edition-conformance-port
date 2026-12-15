@@ -6,7 +6,8 @@
  * last to the first, and the enumerator walks the buckets from the last to the first.
  *
  * Keys are strings (String.hashCode) or numbers standing for java.lang.Integer (hashCode = value), or
- * objects with a hashCode() and equals() of their own. Null keys and values throw NullPointerException.
+ * objects with a hashCode() and equals() of their own, or objects of a class that says it inherits Object.hashCode
+ * ($identityHash: Xerces's DOM nodes). Null keys and values throw NullPointerException.
  */
 import { javaEquals, throwJava } from "./runtime.ts";
 
@@ -17,6 +18,15 @@ export function stringHashCode(s: string): number {
   return h;
 }
 
+/**
+ * Object.hashCode() of a class marked $identityHash: one number an object for its life. Java's is the JVM's choice and
+ * differs from run to run, so no order that comes from it is the original's: a table with such keys is looked up,
+ * never enumerated past one entry (enumerate).
+ */
+const identityHashes = new WeakMap<object, number>();
+let lastIdentityHash = 0;
+const isIdentityHashed = (k: unknown): k is object => typeof k === "object" && k !== null && (k as { $identityHash?: unknown }).$identityHash === true;
+
 export function javaHashCode(k: unknown): number {
   if (typeof k === "string") return stringHashCode(k);
   if (typeof k === "number") {
@@ -25,6 +35,11 @@ export function javaHashCode(k: unknown): number {
   }
   if (k !== null && typeof k === "object" && typeof (k as { hashCode?: unknown }).hashCode === "function") {
     return (k as { hashCode(): number }).hashCode() | 0;
+  }
+  if (isIdentityHashed(k)) {
+    let h = identityHashes.get(k);
+    if (h === undefined) identityHashes.set(k, (h = ++lastIdentityHash));
+    return h;
   }
   throw new Error("Hashtable key has no Java hashCode: " + String(k));
 }
@@ -42,11 +57,14 @@ export interface Enumeration<T> {
   nextElement(): T;
 }
 
+/** The test of a cast to java.util.Hashtable. */
+export const isJavaHashtable = (o: unknown): o is JavaHashtable<unknown, unknown> => o instanceof JavaHashtable;
+
 export class JavaHashtable<K, V> {
   static readonly $javaName: string = "java.util.Hashtable";
   // The methods a replay call step may name (test/lib/call-replay.ts): a scenario reads XMLEntityManager's
   // entities with get.
-  static readonly $jdkMethods: Readonly<Record<string, string>> = { "get(Ljava/lang/Object;)Ljava/lang/Object;": "get", "size()I": "size" };
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "get(Ljava/lang/Object;)Ljava/lang/Object;": "get", "put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;": "put", "size()I": "size" };
 
   private table: (Entry<K, V> | null)[];
   private count = 0;
@@ -147,6 +165,7 @@ export class JavaHashtable<K, V> {
 
   private enumerate<T>(pick: (e: Entry<K, V>) => T): Enumeration<T> {
     const table = this.table;
+    if (this.count > 1 && table.some((b) => { for (let e = b; e !== null; e = e.next) if (isIdentityHashed(e.key)) return true; return false; })) throw new Error("Hashtable: an enumeration of identity-hashed keys has no order of the original's");
     let index = table.length;
     let entry: Entry<K, V> | null = null;
     return {

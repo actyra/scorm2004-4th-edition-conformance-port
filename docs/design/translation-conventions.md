@@ -533,7 +533,8 @@ replay's runner matches it on every scenario (oracle/golden/cts-env.json).
 System property `portoracle.clock` when set and the real clock otherwise. No instruction, offset, attribute or
 stack map changes. It acts in java.util.Date (`Date()` is `this(System.currentTimeMillis())`),
 java.util.GregorianCalendar and sun.util.locale.provider.CalendarProviderImpl (the paths of
-`Calendar.getInstance()` and `new GregorianCalendar()` that take "now"), and every org/adl class.
+`Calendar.getInstance()` and `new GregorianCalendar()` that take "now"), every org/adl class, and Xerces's
+org.apache.xerces.dom.events.EventImpl, whose constructor stamps the event.
 oracle/probes/clock-probe.js, run on jre1.8.0_491 on 2026-12-07, ran the rewrite over the runtime's rt.jar
 (java/util and sun/util) and every suite jar:
 

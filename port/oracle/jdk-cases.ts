@@ -153,6 +153,7 @@ export type JdkCase =
   | { fn: "toLowerCase"; s: string | null }
   | { fn: "toUpperCase"; s: string | null }
   | { fn: "equalsIgnoreCase"; a: string | null; b: string | null }
+  | { fn: "compareTo"; a: string | null; b: string | null }
   /** String.getBytes(charsetName) as signed bytes. */
   | { fn: "getBytes"; s: string | null; cs: string | null }
   | { fn: "uri"; s: string | null }
@@ -354,6 +355,8 @@ function* cases(): Generator<JdkCase> {
   // it enumerate in that table's order, not a new one of 11; and clear on an empty table.
   yield { fn: "hashtable", ops: [...many, ["clear"], ...words.map((w) => ["put", w, "1"] as ["put", string, string])] };
   yield { fn: "hashtable", ops: [["clear"], ["put", "a", "1"], ["clear"], ["clear"], ["put", "b", "2"]] };
+  // Empty at the end: never filled, emptied by remove, and by clear.
+  for (const ops of [[], [["put", "a", "1"], ["remove", "a"]], [["put", "a", "1"], ["clear"]]] as ["put", string, string][][]) yield { fn: "hashtable", ops };
   // clear sets the count to 0: 20 keys put after it stay under the grown table's threshold (71 for 95 buckets),
   // where a count left at 60 would rehash at the 12th.
   yield { fn: "hashtable", ops: [...many, ["clear"], ...many.slice(0, 20)] };
@@ -479,6 +482,11 @@ function* cases(): Generator<JdkCase> {
   for (const a of IGNORE_CASE) for (const b of IGNORE_CASE) yield { fn: "equalsIgnoreCase", a, b };
   yield { fn: "equalsIgnoreCase", a: "a", b: null };
   yield { fn: "equalsIgnoreCase", a: null, b: "a" };
+  // compareTo, by UTF-16 unit and then by length: NamedNodeMapImpl keeps its nodes in this order of their names.
+  for (const a of [...IGNORE_CASE, "ab", "abcd", "b"]) for (const b of [...IGNORE_CASE, "ab", "abcd", "b"]) yield { fn: "compareTo", a, b };
+  yield { fn: "compareTo", a: "a", b: null };
+  yield { fn: "compareTo", a: "", b: null };
+  yield { fn: "compareTo", a: null, b: "a" };
   // getBytes("UTF-16"): Java writes a big-endian BOM, then big-endian units; a lone surrogate is malformed
   // input and becomes the encoder's replacement. Plus the charset name's case, an unknown name, null.
   for (const s of [null, "", "a", "az", "é", "Ł", "罿", "肀", "﻿", "😀", "\ud800", "a\udc00", "\ud800\ud800", "x\ud83dy"]) {
@@ -959,6 +967,11 @@ function* logAppletCases(): Generator<JdkCase> {
 function* charIoCases(): Generator<JdkCase> {
   // Vector(int) (SCORTEDriver's new Vector(12)): an empty Vector of any capacity, and the negative one refused.
   yield { fn: "vector", ops: [["newCap", 12], ["size"], ["add", "a"], ["get", 0], ["size"], ["newCap", 0], ["size"], ["add", "b"], ["size"], ["newCap", -1], ["size"]] };
+  // Xerces's DOM: Vector(int, int), whose increment may be anything; ensureCapacity, which changes nothing a caller
+  // sees; and clone, a Vector of its own with the same elements (cloneThenAdd changes the first one after copying).
+  yield { fn: "vector", ops: [["newCap2", 5, 10], ["size"], ["add", "a"], ["get", 0], ["newCap2", 0, 0], ["add", "b"], ["size"], ["newCap2", 1, -3], ["add", "c"], ["add", "d"], ["size"], ["newCap2", -1, 10], ["size"]] };
+  yield { fn: "vector", ops: [["ensureCapacity", 50], ["size"], ["add", "a"], ["ensureCapacity", 0], ["ensureCapacity", -1], ["size"], ["get", 0], ["get", 1]] };
+  yield { fn: "vector", ops: [["cloneThenAdd", "x"], ["size"], ["add", "a"], ["addElement", null], ["cloneThenAdd", "x"], ["size"], ["get", 0], ["get", 1], ["contains", "x"], ["newStack"], ["push", "s"], ["cloneThenAdd", "x"], ["size"], ["pop"], ["pop"]] };
   const T = "${T}";
   const p = (...names: string[]): string => T + "\\" + names.join("\\");
   const f = p("a.txt");

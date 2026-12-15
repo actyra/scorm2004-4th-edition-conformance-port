@@ -1,0 +1,10 @@
+{
+ "plants": [
+  {
+   "name": "NodeImpl's module imports its subclass ElementImpl's as a value",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "import type { CoreDocumentImpl } from \"./CoreDocumentImpl.ts\";",
+   "to": "import type { CoreDocumentImpl } from \"./CoreDocumentImpl.ts\";\nimport \"./ElementImpl.ts\";"
+  }
+ ]
+}

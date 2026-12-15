@@ -11,7 +11,7 @@ import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
 import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
-import { JavaStack, JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
+import { JavaStack, JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, javaStringCompare, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
 import { JavaRandom, SEED_UNIQUIFIER_START, seedUniquifierStep } from "../src/java/Random.ts";
@@ -159,6 +159,9 @@ function vectorOps(ops: [string, ...(string | number | null)[]][]): Result[] {
         case "pop": r = (v as JavaStack<string | null>).pop(); break;
         case "copyNull": v = JavaVector.new$Collection<string | null>(null); r = v.size(); break;
         case "newCap": v = JavaVector.new$I(a as number) as JavaVector<string | null>; r = v.size(); break;
+        case "newCap2": v = JavaVector.new$II(a as number, b as number) as JavaVector<string | null>; r = v.size(); break;
+        case "ensureCapacity": v.ensureCapacity(a as number); r = null; break;
+        case "cloneThenAdd": { const first = v; v = v.clone(); first.add(a as string); r = v.size(); break; }
         case "size": r = v.size(); break;
         default: throw new Error("bad op " + op);
       }
@@ -507,7 +510,7 @@ function run(c: JdkCase): unknown {
       }
       const values: unknown[] = [];
       for (let e = h.elements(); e.hasMoreElements(); ) values.push(e.nextElement());
-      return { keys, values };
+      return { keys, values, empty: h.isEmpty() };
     }
     case "messageFormat":
       return messageFormat(c.pattern, c.args === null ? null : c.args.map((a) => (a === null || typeof a === "string" ? a : JavaStringBuffer.new$S(a.sb))));
@@ -985,6 +988,7 @@ function run(c: JdkCase): unknown {
     }
     case "upperLocale": return units(javaToUpperCaseLocale(c.s, c.locale === "ENGLISH" ? JavaLocale.ENGLISH : c.locale === null ? null : JavaLocale.new$SS(c.locale[0], c.locale[1])));
     case "equalsIgnoreCase": return javaEqualsIgnoreCase(c.a, c.b);
+    case "compareTo": return javaStringCompare(deref(c.a), deref(c.b));
     case "caseInsensitive": return javaCaseInsensitiveCompare(c.a, c.b);
     case "identityHashNull": return javaIdentityHashCode(null);
     case "dateFormatSymbols": {
@@ -1290,4 +1294,25 @@ test("String.toUpperCase(Locale) refuses tr, az and lt with a plain Error, once 
       (e: unknown) => e instanceof Error && !(e instanceof JavaException) && e.message === `String.toUpperCase(Locale) for the language ${lang} is not supported by the port`,
     );
   }
+});
+
+test("a Hashtable keyed by objects of an identity-hashed class finds them by identity, and is not enumerated", () => {
+  // Xerces's DOM nodes inherit Object.hashCode and equals ($identityHash). Java's order of them differs from run to
+  // run, so the shim has none to give; one entry has only one order.
+  class Node {
+    readonly $identityHash = true as const;
+  }
+  const [a, b] = [new Node(), new Node()];
+  const h = new JavaHashtable<Node, string>();
+  assert.equal(h.put(a, "a"), null);
+  const e = h.keys();
+  assert.deepEqual([e.nextElement() === a, e.hasMoreElements()], [true, false]);
+  assert.equal(h.put(b, "b"), null);
+  assert.deepEqual([h.put(a, "c"), h.get(a), h.get(b), h.get(new Node()), h.size()], ["a", "c", "b", null, 2]);
+  assert.throws(() => h.keys(), /no order of the original's/);
+  assert.throws(() => h.elements(), /no order of the original's/);
+  assert.equal(h.remove(a), "c");
+  assert.equal(h.keys().nextElement(), b);
+  // A class that does not say so is refused as a key.
+  assert.throws(() => h.put({} as Node, "x"), /no Java hashCode/);
 });

@@ -19,8 +19,9 @@ import java.util.List;
  *
  * Which classes: java.util.Date (its no-argument constructor is this(System.currentTimeMillis())),
  * java.util.GregorianCalendar and sun.util.locale.provider.CalendarProviderImpl (the
- * paths of Calendar.getInstance() and new GregorianCalendar() that take "now"), and every class under
- * org/adl/ (SCORTETester calls System.currentTimeMillis() itself; ledger/jdk-surface.json). Any other
+ * paths of Calendar.getInstance() and new GregorianCalendar() that take "now"), every class under
+ * org/adl/ (SCORTETester calls System.currentTimeMillis() itself; ledger/jdk-surface.json), and Xerces's
+ * EventImpl, whose constructor stamps the event. Any other
  * class keeps the real clock: the JVM's own timing (logging records, waits, Nashorn's Date) must not stop.
  *
  * How: a class file's call names a Methodref constant (class System, name and type
@@ -54,6 +55,7 @@ public final class ClockAgent {
         return name.equals("java/util/Date")
             || name.equals("java/util/GregorianCalendar")
             || name.equals("sun/util/locale/provider/CalendarProviderImpl")
+            || name.equals("org/apache/xerces/dom/events/EventImpl")
             || name.startsWith("org/adl/");
     }
 

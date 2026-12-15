@@ -1,0 +1,1433 @@
+{
+ "plants": [
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#<init>: equality (AttributeMap.ts line 84)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "    if (var2 !== null) {",
+   "to": "    if (var2 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#setNamedItem: constant (AttributeMap.ts line 101)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "  override setNamedItem(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(7, var7);",
+   "to": "  override setNamedItem(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(8, var7);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#setNamedItem: equality (AttributeMap.ts line 102)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "  override setNamedItem(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(7, var7);\n    } else if (var1!.getOwnerDocument() !== this.ownerNode!.ownerDocument()) {",
+   "to": "  override setNamedItem(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(7, var7);\n    } else if (var1!.getOwnerDocument() === this.ownerNode!.ownerDocument()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#setNamedItemNS: constant (AttributeMap.ts line 148)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "  override setNamedItemNS(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(7, var7);",
+   "to": "  override setNamedItemNS(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(8, var7);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#setNamedItemNS: equality (AttributeMap.ts line 149)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "  override setNamedItemNS(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(7, var7);\n    } else if (var1!.getOwnerDocument() !== this.ownerNode!.ownerDocument()) {",
+   "to": "  override setNamedItemNS(var1: W3CNode | null): W3CNode | null {\n    if (this.isReadOnly$()) {\n      const var7 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n      throw DOMException.new$HS(7, var7);\n    } else if (var1!.getOwnerDocument() === this.ownerNode!.ownerDocument()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#internalRemoveNamedItem: constant (AttributeMap.ts line 206)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "      throw DOMException.new$HS(7, var5);",
+   "to": "      throw DOMException.new$HS(8, var5);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#internalRemoveNamedItem: relational (AttributeMap.ts line 209)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "      if (var3 < 0) {",
+   "to": "      if (var3 <= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#remove: logical (AttributeMap.ts line 229)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "    if (this.hasDefaults$() && var3) {",
+   "to": "    if (this.hasDefaults$() || var3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#remove: equality (AttributeMap.ts line 232)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "      if (var6 !== null && (var7 = var6!.getNamedItem(var5)) !== null && this.findNamePoint$SI(var5, var2 + 1) < 0) {",
+   "to": "      if (var6 === null && (var7 = var6!.getNamedItem(var5)) !== null && this.findNamePoint$SI(var5, var2 + 1) < 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#internalRemoveNamedItemNS: constant (AttributeMap.ts line 264)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "      throw DOMException.new$HS(7, var12);",
+   "to": "      throw DOMException.new$HS(8, var12);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#internalRemoveNamedItemNS: relational (AttributeMap.ts line 267)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "      if (var4 < 0) {",
+   "to": "      if (var4 <= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#cloneContent: equality (AttributeMap.ts line 327)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "    if (var1!.nodes !== null) {",
+   "to": "    if (var1!.nodes === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttributeMap#cloneContent: relational (AttributeMap.ts line 333)",
+   "file": "src/org/apache/xerces/dom/AttributeMap.ts",
+   "from": "      for (let var2: number = 0; var2 < var1!.nodes!.size(); var2++) {",
+   "to": "      for (let var2: number = 0; var2 <= var1!.nodes!.size(); var2++) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#makeChildNode: equality (AttrImpl.ts line 114)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    if (this.hasStringValue$()) {\n      if (this.value !== null) {",
+   "to": "    if (this.hasStringValue$()) {\n      if (this.value === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#cloneNode: equality (AttrImpl.ts line 139)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      for (let var3: W3CNode | null = javaCheckCast(this.value, isW3CNode, \"org.w3c.dom.Node\"); var3 !== null; var3 = var3!.getNextSibling()) {",
+   "to": "      for (let var3: W3CNode | null = javaCheckCast(this.value, isW3CNode, \"org.w3c.dom.Node\"); var3 === null; var3 = var3!.getNextSibling()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#getNodeType: constant (AttrImpl.ts line 149)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    return 2;",
+   "to": "    return 3;"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#setValue: constant (AttrImpl.ts line 182)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var6);",
+   "to": "      throw DOMException.new$HS(8, var6);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#setValue: equality (AttrImpl.ts line 193)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      }\n      if (this.value !== null) {",
+   "to": "      }\n      if (this.value === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#getValue: equality (AttrImpl.ts line 256)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    if (this.value === null) {",
+   "to": "    if (this.value !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#hasChildNodes: equality (AttrImpl.ts line 306)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    return this.value !== null;",
+   "to": "    return this.value === null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#lastChild: equality (AttrImpl.ts line 337)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    return this.value !== null ? javaCheckCast(this.value, isChildNode, \"org.apache.xerces.dom.ChildNode\")!.previousSibling$$ChildNode : null;",
+   "to": "    return this.value === null ? javaCheckCast(this.value, isChildNode, \"org.apache.xerces.dom.ChildNode\")!.previousSibling$$ChildNode : null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#lastChild: equality (AttrImpl.ts line 342)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "  lastChild$O(var1: ChildNode | null): void {\n    if (this.value !== null) {",
+   "to": "  lastChild$O(var1: ChildNode | null): void {\n    if (this.value === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#internalInsertBefore: constant (AttrImpl.ts line 361)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "            throw DOMException.new$HS(3, var19);",
+   "to": "            throw DOMException.new$HS(4, var19);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#removeChild: constant (AttrImpl.ts line 447)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      throw DOMException.new$HS(8, \"DOM008 Not found\");",
+   "to": "      throw DOMException.new$HS(9, \"DOM008 Not found\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#internalRemoveChild: constant (AttrImpl.ts line 459)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "        throw DOMException.new$HS(7, var9);",
+   "to": "        throw DOMException.new$HS(8, var9);"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#internalRemoveChild: equality (AttrImpl.ts line 461)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      if (var1 !== null && var1!.getParentNode() !== this) {",
+   "to": "      if (var1 === null && var1!.getParentNode() !== this) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#getLength: constant (AttrImpl.ts line 501)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      return 1;",
+   "to": "      return 2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#getLength: equality (AttrImpl.ts line 505)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      for (var2 = 0; var1 !== null; var1 = var1!.nextSibling) {",
+   "to": "      for (var2 = 0; var1 === null; var1 = var1!.nextSibling) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#item: equality (AttrImpl.ts line 515)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      if (var1 === 0 && this.value !== null) {",
+   "to": "      if (var1 !== 0 && this.value !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#item: relational (AttrImpl.ts line 523)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      for (let var3: number = 0; var3 < var1 && var2 !== null; var3++) {",
+   "to": "      for (let var3: number = 0; var3 <= var1 && var2 !== null; var3++) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#setReadOnly: equality (AttrImpl.ts line 540)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      for (let var3: ChildNode | null = javaCheckCast(this.value, isChildNode, \"org.apache.xerces.dom.ChildNode\"); var3 !== null; var3 = var3!.nextSibling) {",
+   "to": "      for (let var3: ChildNode | null = javaCheckCast(this.value, isChildNode, \"org.apache.xerces.dom.ChildNode\"); var3 === null; var3 = var3!.nextSibling) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#setReadOnly: constant (AttrImpl.ts line 541)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "        if (var3!.getNodeType() !== 5) {",
+   "to": "        if (var3!.getNodeType() !== 6) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#checkNormalizationAfterInsert: equality (AttrImpl.ts line 555)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    if (var1!.getNodeType() === 3) {",
+   "to": "    if (var1!.getNodeType() !== 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#checkNormalizationAfterInsert: logical (AttrImpl.ts line 558)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      if (var2 !== null && var2!.getNodeType() === 3 || var3 !== null && var3!.getNodeType() === 3) {",
+   "to": "      if (var2 !== null || var2!.getNodeType() === 3 || var3 !== null && var3!.getNodeType() === 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#checkNormalizationAfterRemove: equality (AttrImpl.ts line 568)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    if (var1 !== null && var1!.getNodeType() === 3) {",
+   "to": "    if (var1 === null && var1!.getNodeType() === 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#checkNormalizationAfterRemove: logical (AttrImpl.ts line 570)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "      if (var2 !== null && var2!.getNodeType() === 3) {",
+   "to": "      if (var2 !== null || var2!.getNodeType() === 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrNSImpl#setName: equality (AttrNSImpl.ts line 94)",
+   "file": "src/org/apache/xerces/dom/AttrNSImpl.ts",
+   "from": "    this.namespaceURI$$AttrNSImpl = var1 !== null && var1!.length === 0 ? null : var1;",
+   "to": "    this.namespaceURI$$AttrNSImpl = var1 === null && var1!.length === 0 ? null : var1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.AttrNSImpl#setName: relational (AttrNSImpl.ts line 95)",
+   "file": "src/org/apache/xerces/dom/AttrNSImpl.ts",
+   "from": "    if (var3 < 0) {",
+   "to": "    if (var3 <= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CDATASectionImpl#getNodeType: constant (CDATASectionImpl.ts line 84)",
+   "file": "src/org/apache/xerces/dom/CDATASectionImpl.ts",
+   "from": "    return 4;",
+   "to": "    return 5;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CharacterDataImpl#setNodeValueInternal: constant (CharacterDataImpl.ts line 106)",
+   "file": "src/org/apache/xerces/dom/CharacterDataImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var4);",
+   "to": "      throw DOMException.new$HS(8, var4);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CharacterDataImpl#appendData: constant (CharacterDataImpl.ts line 145)",
+   "file": "src/org/apache/xerces/dom/CharacterDataImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var2);",
+   "to": "      throw DOMException.new$HS(8, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CharacterDataImpl#appendData: equality (CharacterDataImpl.ts line 146)",
+   "file": "src/org/apache/xerces/dom/CharacterDataImpl.ts",
+   "from": "    } else if (var1 !== null) {",
+   "to": "    } else if (var1 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CharacterDataImpl$1#getLength: constant (CharacterDataImpl.ts line 181)",
+   "file": "src/org/apache/xerces/dom/CharacterDataImpl.ts",
+   "from": "    return 0;",
+   "to": "    return 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CommentImpl#getNodeType: constant (CommentImpl.ts line 84)",
+   "file": "src/org/apache/xerces/dom/CommentImpl.ts",
+   "from": "    return 8;",
+   "to": "    return 9;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#getNodeType: constant (CoreDocumentImpl.ts line 212)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    return 9;",
+   "to": "    return 10;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#cloneNode: constant (CoreDocumentImpl.ts line 223)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    this.callUserDataHandlers(this, var2, 1);",
+   "to": "    this.callUserDataHandlers(this, var2, 2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#cloneNode: equality (CoreDocumentImpl.ts line 235)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      if (this.identifiers !== null) {",
+   "to": "      if (this.identifiers === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#insertBefore: equality (CoreDocumentImpl.ts line 254)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    if (!this.errorChecking || (var3 !== 1 || this.docElement === null) && (var3 !== 10 || this.docType === null)) {",
+   "to": "    if (!this.errorChecking || (var3 === 1 || this.docElement === null) && (var3 !== 10 || this.docType === null)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#insertBefore: logical (CoreDocumentImpl.ts line 255)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      if (var1!.getOwnerDocument() === null && isDocumentTypeImpl(var1)) {",
+   "to": "      if (var1!.getOwnerDocument() === null || isDocumentTypeImpl(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#removeChild: equality (CoreDocumentImpl.ts line 275)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    if (var2 === 1) {",
+   "to": "    if (var2 !== 1) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#removeChild: constant (CoreDocumentImpl.ts line 277)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    } else if (var2 === 10) {",
+   "to": "    } else if (var2 === 11) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createAttribute: logical (CoreDocumentImpl.ts line 285)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createAttribute(var1: string | null): W3CAttr | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createAttribute(var1: string | null): W3CAttr | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createAttribute: constant (CoreDocumentImpl.ts line 286)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      throw DOMException.new$HS(5, \"DOM002 Illegal character\");",
+   "to": "      throw DOMException.new$HS(6, \"DOM002 Illegal character\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createElement: logical (CoreDocumentImpl.ts line 309)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createElement(var1: string | null): W3CElement | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createElement(var1: string | null): W3CElement | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createElement: constant (CoreDocumentImpl.ts line 311)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createElement(var1: string | null): W3CElement | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var2);",
+   "to": "  createElement(var1: string | null): W3CElement | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createEntityReference: logical (CoreDocumentImpl.ts line 319)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createEntityReference(var1: string | null): W3CEntityReference | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createEntityReference(var1: string | null): W3CEntityReference | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createEntityReference: constant (CoreDocumentImpl.ts line 321)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createEntityReference(var1: string | null): W3CEntityReference | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var2);",
+   "to": "  createEntityReference(var1: string | null): W3CEntityReference | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createProcessingInstruction: logical (CoreDocumentImpl.ts line 329)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createProcessingInstruction(var1: string | null, var2: string | null): W3CProcessingInstruction | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createProcessingInstruction(var1: string | null, var2: string | null): W3CProcessingInstruction | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createProcessingInstruction: constant (CoreDocumentImpl.ts line 331)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var3);",
+   "to": "    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#getMutationEvents: boolean return (CoreDocumentImpl.ts line 409)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  getMutationEvents(): boolean {\n    return false;",
+   "to": "  getMutationEvents(): boolean {\n    return true;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createDocumentType: logical (CoreDocumentImpl.ts line 414)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createDocumentType(var1: string | null, var2: string | null, var3: string | null): W3CDocumentType | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createDocumentType(var1: string | null, var2: string | null, var3: string | null): W3CDocumentType | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createDocumentType: constant (CoreDocumentImpl.ts line 416)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      throw DOMException.new$HS(5, var4);",
+   "to": "      throw DOMException.new$HS(6, var4);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createEntity: logical (CoreDocumentImpl.ts line 424)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createEntity(var1: string | null): W3CEntity | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createEntity(var1: string | null): W3CEntity | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createEntity: constant (CoreDocumentImpl.ts line 426)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createEntity(var1: string | null): W3CEntity | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var2);",
+   "to": "  createEntity(var1: string | null): W3CEntity | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createNotation: logical (CoreDocumentImpl.ts line 434)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createNotation(var1: string | null): W3CNotation | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createNotation(var1: string | null): W3CNotation | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createNotation: constant (CoreDocumentImpl.ts line 436)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createNotation(var1: string | null): W3CNotation | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var2);",
+   "to": "  createNotation(var1: string | null): W3CNotation | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createElementDefinition: logical (CoreDocumentImpl.ts line 444)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createElementDefinition(var1: string | null): ElementDefinitionImpl | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {",
+   "to": "  createElementDefinition(var1: string | null): ElementDefinitionImpl | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var1)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createElementDefinition: constant (CoreDocumentImpl.ts line 446)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createElementDefinition(var1: string | null): ElementDefinitionImpl | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var2);",
+   "to": "  createElementDefinition(var1: string | null): ElementDefinitionImpl | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var1)) {\n      const var2 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#importNode: constant (CoreDocumentImpl.ts line 457)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      case 1:",
+   "to": "      case 2:"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#importNode: equality (CoreDocumentImpl.ts line 460)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "        if (var25 && var1!.getLocalName() !== null) {",
+   "to": "        if (var25 && var1!.getLocalName() === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#putIdentifier: equality (CoreDocumentImpl.ts line 590)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    if (var2 === null) {",
+   "to": "    if (var2 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#removeIdentifier: equality (CoreDocumentImpl.ts line 608)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    }\n    if (this.identifiers !== null) {",
+   "to": "    }\n    if (this.identifiers === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createElementNS: logical (CoreDocumentImpl.ts line 615)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createElementNS(var1: string | null, var2: string | null): W3CElement | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var2)) {",
+   "to": "  createElementNS(var1: string | null, var2: string | null): W3CElement | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var2)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createElementNS: constant (CoreDocumentImpl.ts line 617)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createElementNS(var1: string | null, var2: string | null): W3CElement | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var2)) {\n      const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var3);",
+   "to": "  createElementNS(var1: string | null, var2: string | null): W3CElement | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var2)) {\n      const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createAttributeNS: logical (CoreDocumentImpl.ts line 630)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createAttributeNS(var1: string | null, var2: string | null): W3CAttr | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var2)) {",
+   "to": "  createAttributeNS(var1: string | null, var2: string | null): W3CAttr | null {\n    if (this.errorChecking || !CoreDocumentImpl.isXMLName(var2)) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#createAttributeNS: constant (CoreDocumentImpl.ts line 632)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  createAttributeNS(var1: string | null, var2: string | null): W3CAttr | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var2)) {\n      const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(5, var3);",
+   "to": "  createAttributeNS(var1: string | null, var2: string | null): W3CAttr | null {\n    if (this.errorChecking && !CoreDocumentImpl.isXMLName(var2)) {\n      const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"INVALID_CHARACTER_ERR\", null);\n      throw DOMException.new$HS(6, var3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#isXMLName: equality (CoreDocumentImpl.ts line 653)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    return var0 === null ? false : XMLChar.isValidName(var0);",
+   "to": "    return var0 !== null ? false : XMLChar.isValidName(var0);"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#isKidOK: equality (CoreDocumentImpl.ts line 658)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    return this.allowGrammarAccess && var1!.getNodeType() === 10 ? var2!.getNodeType() === 1 : 0 !== (at(CoreDocumentImpl.kidOK, var1!.getNodeType()) & 1 << var2!.getNodeType());",
+   "to": "    return this.allowGrammarAccess && var1!.getNodeType() !== 10 ? var2!.getNodeType() === 1 : 0 !== (at(CoreDocumentImpl.kidOK, var1!.getNodeType()) & 1 << var2!.getNodeType());"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#getNodeListCache: equality (CoreDocumentImpl.ts line 668)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    if (this.fFreeNLCache === null) {",
+   "to": "    if (this.fFreeNLCache !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#getNodeListCache: constant (CoreDocumentImpl.ts line 674)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      var2!.fChildIndex = -1;",
+   "to": "      var2!.fChildIndex = -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#callUserDataHandlers: equality (CoreDocumentImpl.ts line 692)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "    if (this.userData !== null) {",
+   "to": "    if (this.userData === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#callUserDataHandlers: logical (CoreDocumentImpl.ts line 694)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "      if (var4 !== null && !var4!.isEmpty()) {",
+   "to": "      if (var4 !== null || !var4!.isEmpty()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#dispatchEvent: boolean return (CoreDocumentImpl.ts line 709)",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "  dispatchEvent$OO(var1: NodeImpl | null, var2: W3CEvent | null): boolean {\n    return false;",
+   "to": "  dispatchEvent$OO(var1: NodeImpl | null, var2: W3CEvent | null): boolean {\n    return true;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDOMImplementationImpl#hasFeature: equality (CoreDOMImplementationImpl.ts line 102)",
+   "file": "src/org/apache/xerces/dom/CoreDOMImplementationImpl.ts",
+   "from": "    const var3 = var2 === null || var2!.length === 0;",
+   "to": "    const var3 = var2 !== null || var2!.length === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDOMImplementationImpl#hasFeature: logical (CoreDOMImplementationImpl.ts line 103)",
+   "file": "src/org/apache/xerces/dom/CoreDOMImplementationImpl.ts",
+   "from": "    return javaEqualsIgnoreCase(var1!, \"Core\") && (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"XML\") && (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"LS-Load\") && (var3 || deref(var2) === \"3.0\");",
+   "to": "    return javaEqualsIgnoreCase(var1!, \"Core\") || (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"XML\") && (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"LS-Load\") && (var3 || deref(var2) === \"3.0\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentFragmentImpl#getNodeType: constant (DocumentFragmentImpl.ts line 84)",
+   "file": "src/org/apache/xerces/dom/DocumentFragmentImpl.ts",
+   "from": "    return 11;",
+   "to": "    return 12;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#cloneNode: constant (DocumentImpl.ts line 120)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "    this.callUserDataHandlers(this, var2, 1);",
+   "to": "    this.callUserDataHandlers(this, var2, 2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#getEventListeners: equality (DocumentImpl.ts line 150)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "    return this.eventListeners === null ? null : javaCheckCast(this.eventListeners!.get(var1), isJavaVector, \"java.util.Vector\");",
+   "to": "    return this.eventListeners !== null ? null : javaCheckCast(this.eventListeners!.get(var1), isJavaVector, \"java.util.Vector\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchEvent: equality (DocumentImpl.ts line 155)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "  override dispatchEvent$OO(var1: NodeImpl | null, var2: W3CEvent | null): boolean {\n    if (var2 === null) {",
+   "to": "  override dispatchEvent$OO(var1: NodeImpl | null, var2: W3CEvent | null): boolean {\n    if (var2 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchEvent: boolean return (DocumentImpl.ts line 156)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "      return false;",
+   "to": "      return true;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchEventToSubtree: equality (DocumentImpl.ts line 244)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "    if (var4 !== null && var2 !== null) {",
+   "to": "    if (var4 === null && var2 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchEventToSubtree: constant (DocumentImpl.ts line 246)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "      if (var2!.getNodeType() === 1) {",
+   "to": "      if (var2!.getNodeType() === 2) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchAggregateEvents: equality (DocumentImpl.ts line 259)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "  protected dispatchAggregateEvents$OO(var1: NodeImpl | null, var2: DocumentImpl$EnclosingAttr | null): void {\n    if (var2 !== null) {",
+   "to": "  protected dispatchAggregateEvents$OO(var1: NodeImpl | null, var2: DocumentImpl$EnclosingAttr | null): void {\n    if (var2 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchAggregateEvents: constant (DocumentImpl.ts line 260)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "      this.dispatchAggregateEvents$OOSH(var1, var2!.node, var2!.oldvalue, 1);",
+   "to": "      this.dispatchAggregateEvents$OOSH(var1, var2!.node, var2!.oldvalue, 2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchAggregateEvents: equality (DocumentImpl.ts line 269)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "    let var5: NodeImpl | null = null;\n    if (var2 !== null) {",
+   "to": "    let var5: NodeImpl | null = null;\n    if (var2 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#saveEnclosingAttr: relational (DocumentImpl.ts line 297)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "    if (var2!.captures + var2!.bubbles + var2!.defaults > 0) {",
+   "to": "    if (var2!.captures + var2!.bubbles + var2!.defaults >= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#saveEnclosingAttr: equality (DocumentImpl.ts line 298)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "      for (let var3: NodeImpl | null = var1; var3 !== null; var3 = var3!.parentNode()) {",
+   "to": "      for (let var3: NodeImpl | null = var1; var3 === null; var3 = var3!.parentNode()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#modifiedCharacterData: constant (DocumentImpl.ts line 327)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "        var5!.initMutationEvent(\"DOMCharacterDataModified\", true, false, null, var2, var3, null, 0);",
+   "to": "        var5!.initMutationEvent(\"DOMCharacterDataModified\", true, false, null, var2, var3, null, 1);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#insertingNode: logical (DocumentImpl.ts line 336)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "  override insertingNode(var1: NodeImpl | null, var2: boolean): void {\n    if (this.mutationEvents && !var2) {",
+   "to": "  override insertingNode(var1: NodeImpl | null, var2: boolean): void {\n    if (this.mutationEvents || !var2) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#insertedNode: constant (DocumentImpl.ts line 347)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "        var5!.initMutationEvent(\"DOMNodeInserted\", true, false, var1, null, null, null, 0);",
+   "to": "        var5!.initMutationEvent(\"DOMNodeInserted\", true, false, var1, null, null, null, 1);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#removingNode: constant (DocumentImpl.ts line 394)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "        var12!.initMutationEvent(\"DOMNodeRemoved\", true, false, var1, null, null, null, 0);",
+   "to": "        var12!.initMutationEvent(\"DOMNodeRemoved\", true, false, var1, null, null, null, 1);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#removedNode: logical (DocumentImpl.ts line 419)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "  override removedNode(var1: NodeImpl | null, var2: boolean): void {\n    if (this.mutationEvents && !var2) {",
+   "to": "  override removedNode(var1: NodeImpl | null, var2: boolean): void {\n    if (this.mutationEvents || !var2) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#modifiedAttrValue: constant (DocumentImpl.ts line 427)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "      this.dispatchAggregateEvents$OOSH(var1, var1, var2, 1);",
+   "to": "      this.dispatchAggregateEvents$OOSH(var1, var1, var2, 2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#setAttrNode: equality (DocumentImpl.ts line 434)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "      if (var2 === null) {",
+   "to": "      if (var2 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#setAttrNode: constant (DocumentImpl.ts line 435)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "        this.dispatchAggregateEvents$OOSH(var1!.ownerNode, var1, null, 2);",
+   "to": "        this.dispatchAggregateEvents$OOSH(var1!.ownerNode, var1, null, 3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#removedAttrNode: constant (DocumentImpl.ts line 448)",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "        var5!.initMutationEvent(\"DOMAttrModified\", true, false, var1, var1!.getNodeValue(), null, var3, 3);",
+   "to": "        var5!.initMutationEvent(\"DOMAttrModified\", true, false, var1, var1!.getNodeValue(), null, var3, 4);"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentTypeImpl#getNodeType: constant (DocumentTypeImpl.ts line 144)",
+   "file": "src/org/apache/xerces/dom/DocumentTypeImpl.ts",
+   "from": "    return 10;",
+   "to": "    return 11;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DOMErrorImpl#<init>: constant (DOMErrorImpl.ts line 84)",
+   "file": "src/org/apache/xerces/dom/DOMErrorImpl.ts",
+   "from": "    this.fSeverity = 0;",
+   "to": "    this.fSeverity = 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DOMImplementationImpl#hasFeature: equality (DOMImplementationImpl.ts line 97)",
+   "file": "src/org/apache/xerces/dom/DOMImplementationImpl.ts",
+   "from": "    const var3 = var2 === null || var2!.length === 0;",
+   "to": "    const var3 = var2 !== null || var2!.length === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DOMImplementationImpl#hasFeature: logical (DOMImplementationImpl.ts line 98)",
+   "file": "src/org/apache/xerces/dom/DOMImplementationImpl.ts",
+   "from": "    return javaEqualsIgnoreCase(var1!, \"Core\") && (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"XML\") && (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"Events\") && (var3 || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"MutationEvents\") && (var3 || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"Traversal\") && (var3 || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"Range\") && (var3 || deref(var2) === \"2.0\");",
+   "to": "    return javaEqualsIgnoreCase(var1!, \"Core\") || (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"XML\") && (var3 || deref(var2) === \"1.0\" || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"Events\") && (var3 || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"MutationEvents\") && (var3 || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"Traversal\") && (var3 || deref(var2) === \"2.0\") || javaEqualsIgnoreCase(var1!, \"Range\") && (var3 || deref(var2) === \"2.0\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.DOMLocatorImpl#<init>: constant (DOMLocatorImpl.ts line 84)",
+   "file": "src/org/apache/xerces/dom/DOMLocatorImpl.ts",
+   "from": "    this.fColumnNumber = -1;",
+   "to": "    this.fColumnNumber = -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.DOMMessageFormatter#formatMessage: equality (DOMMessageFormatter.ts line 75)",
+   "file": "src/org/apache/xerces/dom/DOMMessageFormatter.ts",
+   "from": "    if (deref(var0) === \"http://www.w3.org/dom/DOMTR\") {",
+   "to": "    if (deref(var0) !== \"http://www.w3.org/dom/DOMTR\") {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementDefinitionImpl#getNodeType: constant (ElementDefinitionImpl.ts line 94)",
+   "file": "src/org/apache/xerces/dom/ElementDefinitionImpl.ts",
+   "from": "    return -1;",
+   "to": "    return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#getNodeType: constant (ElementImpl.ts line 107)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    return 1;",
+   "to": "    return 2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#getAttributes: equality (ElementImpl.ts line 123)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "      this.synchronizeData();\n    }\n    if (this.attributes$$ElementImpl === null) {",
+   "to": "      this.synchronizeData();\n    }\n    if (this.attributes$$ElementImpl !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#cloneNode: equality (ElementImpl.ts line 132)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    const var2 = javaCheckCast(super.cloneNode(var1), isElementImpl, \"org.apache.xerces.dom.ElementImpl\");\n    if (this.attributes$$ElementImpl !== null) {",
+   "to": "    const var2 = javaCheckCast(super.cloneNode(var1), isElementImpl, \"org.apache.xerces.dom.ElementImpl\");\n    if (this.attributes$$ElementImpl === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#getAttributeNode: equality (ElementImpl.ts line 143)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    return this.attributes$$ElementImpl === null ? null : javaCheckCast(this.attributes$$ElementImpl!.getNamedItem(var1), isW3CAttr, \"org.w3c.dom.Attr\");",
+   "to": "    return this.attributes$$ElementImpl !== null ? null : javaCheckCast(this.attributes$$ElementImpl!.getNamedItem(var1), isW3CAttr, \"org.w3c.dom.Attr\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttribute: logical (ElementImpl.ts line 148)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setAttribute(var1: string | null, var2: string | null): void {\n    if (this.ownerDocument$$ParentNode!.errorChecking && this.isReadOnly$()) {",
+   "to": "  setAttribute(var1: string | null, var2: string | null): void {\n    if (this.ownerDocument$$ParentNode!.errorChecking || this.isReadOnly$()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttribute: constant (ElementImpl.ts line 150)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var5);",
+   "to": "      throw DOMException.new$HS(8, var5);"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttributeNode: constant (ElementImpl.ts line 177)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setAttributeNode(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);",
+   "to": "  setAttributeNode(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(8, var3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttributeNode: equality (ElementImpl.ts line 179)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setAttributeNode(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);\n      }\n      if (var1!.getOwnerDocument() !== this.ownerDocument$$ParentNode) {",
+   "to": "  setAttributeNode(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);\n      }\n      if (var1!.getOwnerDocument() === this.ownerDocument$$ParentNode) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttributeNS: logical (ElementImpl.ts line 192)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setAttributeNS(var1: string | null, var2: string | null, var3: string | null): void {\n    if (this.ownerDocument$$ParentNode!.errorChecking && this.isReadOnly$()) {",
+   "to": "  setAttributeNS(var1: string | null, var2: string | null, var3: string | null): void {\n    if (this.ownerDocument$$ParentNode!.errorChecking || this.isReadOnly$()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttributeNS: constant (ElementImpl.ts line 194)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var8);",
+   "to": "      throw DOMException.new$HS(8, var8);"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#getAttributeNodeNS: equality (ElementImpl.ts line 227)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    return this.attributes$$ElementImpl === null ? null : javaCheckCast(this.attributes$$ElementImpl!.getNamedItemNS(var1, var2), isW3CAttr, \"org.w3c.dom.Attr\");",
+   "to": "    return this.attributes$$ElementImpl !== null ? null : javaCheckCast(this.attributes$$ElementImpl!.getNamedItemNS(var1, var2), isW3CAttr, \"org.w3c.dom.Attr\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttributeNodeNS: constant (ElementImpl.ts line 238)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setAttributeNodeNS(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);",
+   "to": "  setAttributeNodeNS(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(8, var3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setAttributeNodeNS: equality (ElementImpl.ts line 240)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setAttributeNodeNS(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);\n      }\n      if (var1!.getOwnerDocument() !== this.ownerDocument$$ParentNode) {",
+   "to": "  setAttributeNodeNS(var1: W3CAttr | null): W3CAttr | null {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);\n      }\n      if (var1!.getOwnerDocument() === this.ownerDocument$$ParentNode) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setReadOnly: equality (ElementImpl.ts line 254)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    super.setReadOnly$ZZ(var1, var2);\n    if (this.attributes$$ElementImpl !== null) {",
+   "to": "    super.setReadOnly$ZZ(var1, var2);\n    if (this.attributes$$ElementImpl === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setIdAttributeNode: constant (ElementImpl.ts line 267)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "  setIdAttributeNode$O(var1: W3CAttr | null): void {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(7, var3);",
+   "to": "  setIdAttributeNode$O(var1: W3CAttr | null): void {\n    if (this.needsSyncData$()) {\n      this.synchronizeData();\n    }\n    if (this.ownerDocument$$ParentNode!.errorChecking) {\n      if (this.isReadOnly$()) {\n        const var3 = DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null);\n        throw DOMException.new$HS(8, var3);"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setIdAttributeNode: equality (ElementImpl.ts line 269)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "      if (var1!.getOwnerElement() !== this) {",
+   "to": "      if (var1!.getOwnerElement() === this) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#setupDefaultAttributes: equality (ElementImpl.ts line 290)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    if (var1 !== null) {",
+   "to": "    if (var1 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementImpl#getDefaultAttributes: equality (ElementImpl.ts line 298)",
+   "file": "src/org/apache/xerces/dom/ElementImpl.ts",
+   "from": "    if (var1 === null) {",
+   "to": "    if (var1 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementNSImpl#setName: equality (ElementNSImpl.ts line 94)",
+   "file": "src/org/apache/xerces/dom/ElementNSImpl.ts",
+   "from": "    this.namespaceURI$$ElementNSImpl = var1 !== null && var1!.length === 0 ? null : var1;",
+   "to": "    this.namespaceURI$$ElementNSImpl = var1 === null && var1!.length === 0 ? null : var1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ElementNSImpl#setName: relational (ElementNSImpl.ts line 95)",
+   "file": "src/org/apache/xerces/dom/ElementNSImpl.ts",
+   "from": "    if (var3 < 0) {",
+   "to": "    if (var3 <= 0) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.EntityImpl#getNodeType: constant (EntityImpl.ts line 107)",
+   "file": "src/org/apache/xerces/dom/EntityImpl.ts",
+   "from": "    return 6;",
+   "to": "    return 7;"
+  },
+  {
+   "name": "org.apache.xerces.dom.EntityImpl#getBaseURI: equality (EntityImpl.ts line 202)",
+   "file": "src/org/apache/xerces/dom/EntityImpl.ts",
+   "from": "    return this.baseURI$$EntityImpl !== null ? this.baseURI$$EntityImpl : javaCheckCast(this.getOwnerDocument(), isCoreDocumentImpl, \"org.apache.xerces.dom.CoreDocumentImpl\")!.getBaseURI();",
+   "to": "    return this.baseURI$$EntityImpl === null ? this.baseURI$$EntityImpl : javaCheckCast(this.getOwnerDocument(), isCoreDocumentImpl, \"org.apache.xerces.dom.CoreDocumentImpl\")!.getBaseURI();"
+  },
+  {
+   "name": "org.apache.xerces.dom.EntityReferenceImpl#getNodeType: constant (EntityReferenceImpl.ts line 98)",
+   "file": "src/org/apache/xerces/dom/EntityReferenceImpl.ts",
+   "from": "    return 5;",
+   "to": "    return 6;"
+  },
+  {
+   "name": "org.apache.xerces.dom.EntityReferenceImpl#getBaseURI: equality (EntityReferenceImpl.ts line 123)",
+   "file": "src/org/apache/xerces/dom/EntityReferenceImpl.ts",
+   "from": "    if (this.baseURI$$EntityReferenceImpl === null && null !== (var1 = this.getOwnerDocument()!.getDoctype()) && null !== (var2 = var1!.getEntities())) {",
+   "to": "    if (this.baseURI$$EntityReferenceImpl !== null && null !== (var1 = this.getOwnerDocument()!.getDoctype()) && null !== (var2 = var1!.getEntities())) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.EntityReferenceImpl#synchronizeChildren: equality (EntityReferenceImpl.ts line 145)",
+   "file": "src/org/apache/xerces/dom/EntityReferenceImpl.ts",
+   "from": "    if (null !== (var1 = this.getOwnerDocument()!.getDoctype()) && null !== (var2 = var1!.getEntities())) {",
+   "to": "    if (null === (var1 = this.getOwnerDocument()!.getDoctype()) && null !== (var2 = var1!.getEntities())) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.EntityReferenceImpl#setReadOnly: equality (EntityReferenceImpl.ts line 168)",
+   "file": "src/org/apache/xerces/dom/EntityReferenceImpl.ts",
+   "from": "      for (let var3: ChildNode | null = this.firstChild; var3 !== null; var3 = var3!.nextSibling) {",
+   "to": "      for (let var3: ChildNode | null = this.firstChild; var3 === null; var3 = var3!.nextSibling) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.LCount#<init>: constant (LCount.ts line 89)",
+   "file": "src/org/apache/xerces/dom/LCount.ts",
+   "from": "    this.captures = 0;",
+   "to": "    this.captures = 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.LCount#lookup: equality (LCount.ts line 102)",
+   "file": "src/org/apache/xerces/dom/LCount.ts",
+   "from": "    if (var1 === null) {",
+   "to": "    if (var1 !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#getLength: equality (NamedNodeMapImpl.ts line 96)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    return this.nodes !== null ? this.nodes!.size() : 0;",
+   "to": "    return this.nodes === null ? this.nodes!.size() : 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#item: equality (NamedNodeMapImpl.ts line 101)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    return this.nodes !== null && var1 < this.nodes!.size() ? javaCheckCast(this.nodes!.elementAt(var1), isW3CNode, \"org.w3c.dom.Node\") : null;",
+   "to": "    return this.nodes === null && var1 < this.nodes!.size() ? javaCheckCast(this.nodes!.elementAt(var1), isW3CNode, \"org.w3c.dom.Node\") : null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#getNamedItem: constant (NamedNodeMapImpl.ts line 106)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    const var2 = this.findNamePoint$SI(var1, 0);",
+   "to": "    const var2 = this.findNamePoint$SI(var1, 1);"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#getNamedItem: relational (NamedNodeMapImpl.ts line 107)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    return var2 < 0 ? null : javaCheckCast(this.nodes!.elementAt(var2), isW3CNode, \"org.w3c.dom.Node\");",
+   "to": "    return var2 <= 0 ? null : javaCheckCast(this.nodes!.elementAt(var2), isW3CNode, \"org.w3c.dom.Node\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#getNamedItemNS: relational (NamedNodeMapImpl.ts line 113)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    return var3 < 0 ? null : javaCheckCast(this.nodes!.elementAt(var3), isW3CNode, \"org.w3c.dom.Node\");",
+   "to": "    return var3 <= 0 ? null : javaCheckCast(this.nodes!.elementAt(var3), isW3CNode, \"org.w3c.dom.Node\");"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#setNamedItem: constant (NamedNodeMapImpl.ts line 120)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var6);",
+   "to": "      throw DOMException.new$HS(8, var6);"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#setNamedItem: equality (NamedNodeMapImpl.ts line 121)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var6);\n    } else if (var1!.getOwnerDocument() !== this.ownerNode!.ownerDocument()) {",
+   "to": "      throw DOMException.new$HS(7, var6);\n    } else if (var1!.getOwnerDocument() === this.ownerNode!.ownerDocument()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#setNamedItemNS: constant (NamedNodeMapImpl.ts line 145)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var7);",
+   "to": "      throw DOMException.new$HS(8, var7);"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#setNamedItemNS: equality (NamedNodeMapImpl.ts line 146)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "      throw DOMException.new$HS(7, var7);\n    } else if (var1!.getOwnerDocument() !== this.ownerNode!.ownerDocument()) {",
+   "to": "      throw DOMException.new$HS(7, var7);\n    } else if (var1!.getOwnerDocument() === this.ownerNode!.ownerDocument()) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#cloneContent: equality (NamedNodeMapImpl.ts line 181)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    if (var1!.nodes !== null) {",
+   "to": "    if (var1!.nodes === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#cloneContent: relational (NamedNodeMapImpl.ts line 183)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "      for (let var2: number = 0; var2 < var1!.nodes!.size(); var2++) {",
+   "to": "      for (let var2: number = 0; var2 <= var1!.nodes!.size(); var2++) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#setReadOnly: equality (NamedNodeMapImpl.ts line 195)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    if (var2 && this.nodes !== null) {",
+   "to": "    if (var2 && this.nodes === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#setReadOnly: relational (NamedNodeMapImpl.ts line 196)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "      for (let var3: number = this.nodes!.size() - 1; var3 >= 0; var3--) {",
+   "to": "      for (let var3: number = this.nodes!.size() - 1; var3 > 0; var3--) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#isReadOnly: equality (NamedNodeMapImpl.ts line 204)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    return (this.flags & 1) !== 0;",
+   "to": "    return (this.flags & 1) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#isReadOnly: constant (NamedNodeMapImpl.ts line 209)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 1) << 16) >> 16 : ((this.flags & -2) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 2) << 16) >> 16 : ((this.flags & -2) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#hasDefaults: equality (NamedNodeMapImpl.ts line 214)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    return (this.flags & 4) !== 0;",
+   "to": "    return (this.flags & 4) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#hasDefaults: constant (NamedNodeMapImpl.ts line 219)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 4) << 16) >> 16 : ((this.flags & -5) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 5) << 16) >> 16 : ((this.flags & -5) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#findNamePoint: constant (NamedNodeMapImpl.ts line 224)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    let var3: number = 0;",
+   "to": "    let var3: number = 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#findNamePoint: equality (NamedNodeMapImpl.ts line 225)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    if (this.nodes !== null) {",
+   "to": "    if (this.nodes === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#findNamePoint: equality (NamedNodeMapImpl.ts line 249)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    if (this.nodes === null) {",
+   "to": "    if (this.nodes !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NamedNodeMapImpl#findNamePoint: constant (NamedNodeMapImpl.ts line 250)",
+   "file": "src/org/apache/xerces/dom/NamedNodeMapImpl.ts",
+   "from": "    if (this.nodes === null) {\n      return -1;",
+   "to": "    if (this.nodes === null) {\n      return -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#cloneNode: constant (NodeImpl.ts line 123)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.ownerDocument()!.callUserDataHandlers(this, var2, 1);",
+   "to": "    this.ownerDocument()!.callUserDataHandlers(this, var2, 2);"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#hasChildNodes: boolean return (NodeImpl.ts line 169)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return false;",
+   "to": "    return true;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#insertBefore: constant (NodeImpl.ts line 189)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    throw DOMException.new$HS(3, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"HIERARCHY_REQUEST_ERR\", null));",
+   "to": "    throw DOMException.new$HS(4, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"HIERARCHY_REQUEST_ERR\", null));"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#removeChild: constant (NodeImpl.ts line 194)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    throw DOMException.new$HS(8, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NOT_FOUND_ERR\", null));",
+   "to": "    throw DOMException.new$HS(9, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NOT_FOUND_ERR\", null));"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#getLength: constant (NodeImpl.ts line 199)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return 0;",
+   "to": "    return 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isReadOnly: equality (NodeImpl.ts line 242)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 1) !== 0;",
+   "to": "    return (this.flags & 1) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isReadOnly: constant (NodeImpl.ts line 247)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 1) << 16) >> 16 : ((this.flags & -2) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 2) << 16) >> 16 : ((this.flags & -2) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#needsSyncData: equality (NodeImpl.ts line 252)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 2) !== 0;",
+   "to": "    return (this.flags & 2) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#needsSyncData: constant (NodeImpl.ts line 257)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 2) << 16) >> 16 : ((this.flags & -3) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 3) << 16) >> 16 : ((this.flags & -3) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#needsSyncChildren: equality (NodeImpl.ts line 262)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 4) !== 0;",
+   "to": "    return (this.flags & 4) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#needsSyncChildren: constant (NodeImpl.ts line 267)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 4) << 16) >> 16 : ((this.flags & -5) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 5) << 16) >> 16 : ((this.flags & -5) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isOwned: equality (NodeImpl.ts line 272)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 8) !== 0;",
+   "to": "    return (this.flags & 8) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isOwned: constant (NodeImpl.ts line 277)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 8) << 16) >> 16 : ((this.flags & -9) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 9) << 16) >> 16 : ((this.flags & -9) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isFirstChild: equality (NodeImpl.ts line 282)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 16) !== 0;",
+   "to": "    return (this.flags & 16) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isFirstChild: constant (NodeImpl.ts line 287)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 16) << 16) >> 16 : ((this.flags & -17) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 17) << 16) >> 16 : ((this.flags & -17) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isSpecified: equality (NodeImpl.ts line 292)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 32) !== 0;",
+   "to": "    return (this.flags & 32) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isSpecified: constant (NodeImpl.ts line 297)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 32) << 16) >> 16 : ((this.flags & -33) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 33) << 16) >> 16 : ((this.flags & -33) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#internalIsIgnorableWhitespace: equality (NodeImpl.ts line 302)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 64) !== 0;",
+   "to": "    return (this.flags & 64) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isIgnorableWhitespace: constant (NodeImpl.ts line 307)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 64) << 16) >> 16 : ((this.flags & -65) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 65) << 16) >> 16 : ((this.flags & -65) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#hasStringValue: equality (NodeImpl.ts line 312)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 128) !== 0;",
+   "to": "    return (this.flags & 128) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#hasStringValue: constant (NodeImpl.ts line 317)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 128) << 16) >> 16 : ((this.flags & -129) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 129) << 16) >> 16 : ((this.flags & -129) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isNormalized: equality (NodeImpl.ts line 322)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 256) === 0;",
+   "to": "    return (this.flags & 256) !== 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isNormalized: equality (NodeImpl.ts line 327)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    if (!var1 && this.isNormalized$() && this.ownerNode !== null) {",
+   "to": "    if (!var1 && this.isNormalized$() && this.ownerNode === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isNormalized: constant (NodeImpl.ts line 330)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags & -257) << 16) >> 16 : ((this.flags | 256) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags & -258) << 16) >> 16 : ((this.flags | 256) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isIdAttribute: equality (NodeImpl.ts line 335)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    return (this.flags & 512) !== 0;",
+   "to": "    return (this.flags & 512) === 0;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeImpl#isIdAttribute: constant (NodeImpl.ts line 340)",
+   "file": "src/org/apache/xerces/dom/NodeImpl.ts",
+   "from": "    this.flags = var1 ? ((this.flags | 512) << 16) >> 16 : ((this.flags & -513) << 16) >> 16;",
+   "to": "    this.flags = var1 ? ((this.flags | 513) << 16) >> 16 : ((this.flags & -513) << 16) >> 16;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NodeListCache#<init>: constant (NodeListCache.ts line 84)",
+   "file": "src/org/apache/xerces/dom/NodeListCache.ts",
+   "from": "    this.fLength = -1;",
+   "to": "    this.fLength = -2;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NotationImpl#getNodeType: constant (NotationImpl.ts line 95)",
+   "file": "src/org/apache/xerces/dom/NotationImpl.ts",
+   "from": "    return 12;",
+   "to": "    return 13;"
+  },
+  {
+   "name": "org.apache.xerces.dom.NotationImpl#setPublicId: constant (NotationImpl.ts line 125)",
+   "file": "src/org/apache/xerces/dom/NotationImpl.ts",
+   "from": "  setPublicId(var1: string | null): void {\n    if (this.isReadOnly$()) {\n      throw DOMException.new$HS(7, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null));",
+   "to": "  setPublicId(var1: string | null): void {\n    if (this.isReadOnly$()) {\n      throw DOMException.new$HS(8, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null));"
+  },
+  {
+   "name": "org.apache.xerces.dom.NotationImpl#setSystemId: constant (NotationImpl.ts line 137)",
+   "file": "src/org/apache/xerces/dom/NotationImpl.ts",
+   "from": "  setSystemId(var1: string | null): void {\n    if (this.isReadOnly$()) {\n      throw DOMException.new$HS(7, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null));",
+   "to": "  setSystemId(var1: string | null): void {\n    if (this.isReadOnly$()) {\n      throw DOMException.new$HS(8, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null));"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#cloneNode: equality (ParentNode.ts line 106)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "    if (var1) {\n      for (let var3: ChildNode | null = this.firstChild; var3 !== null; var3 = var3!.nextSibling) {",
+   "to": "    if (var1) {\n      for (let var3: ChildNode | null = this.firstChild; var3 === null; var3 = var3!.nextSibling) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#hasChildNodes: equality (ParentNode.ts line 128)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "    return this.firstChild !== null;",
+   "to": "    return this.firstChild === null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#lastChild: equality (ParentNode.ts line 157)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "    return this.firstChild !== null ? this.firstChild!.previousSibling$$ChildNode : null;",
+   "to": "    return this.firstChild === null ? this.firstChild!.previousSibling$$ChildNode : null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#lastChild: equality (ParentNode.ts line 162)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "  lastChild$O(var1: ChildNode | null): void {\n    if (this.firstChild !== null) {",
+   "to": "  lastChild$O(var1: ChildNode | null): void {\n    if (this.firstChild === null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#internalInsertBefore: equality (ParentNode.ts line 175)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "    if (var1!.getNodeType() === 11) {",
+   "to": "    if (var1!.getNodeType() !== 11) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#internalInsertBefore: constant (ParentNode.ts line 179)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "            throw DOMException.new$HS(3, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"HIERARCHY_REQUEST_ERR\", null));",
+   "to": "            throw DOMException.new$HS(4, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"HIERARCHY_REQUEST_ERR\", null));"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#internalRemoveChild: constant (ParentNode.ts line 278)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "      if (this.isReadOnly$()) {\n        throw DOMException.new$HS(7, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null));",
+   "to": "      if (this.isReadOnly$()) {\n        throw DOMException.new$HS(8, DOMMessageFormatter.formatMessage(\"http://www.w3.org/dom/DOMTR\", \"NO_MODIFICATION_ALLOWED_ERR\", null));"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#internalRemoveChild: equality (ParentNode.ts line 280)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "      if (var1 !== null && var1!.getParentNode() !== this) {",
+   "to": "      if (var1 === null && var1!.getParentNode() !== this) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#nodeListGetLength: equality (ParentNode.ts line 329)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "  private nodeListGetLength(): number {\n    if (this.fNodeListCache === null) {",
+   "to": "  private nodeListGetLength(): number {\n    if (this.fNodeListCache !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#nodeListGetLength: constant (ParentNode.ts line 331)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "        return 0;",
+   "to": "        return 1;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#nodeListItem: equality (ParentNode.ts line 364)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "  private nodeListItem(var1: number): W3CNode | null {\n    if (this.fNodeListCache === null) {",
+   "to": "  private nodeListItem(var1: number): W3CNode | null {\n    if (this.fNodeListCache !== null) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#nodeListItem: constant (ParentNode.ts line 366)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "        return var1 === 0 ? this.firstChild : null;",
+   "to": "        return var1 === 1 ? this.firstChild : null;"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#setReadOnly: equality (ParentNode.ts line 415)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "      }\n      for (let var3: ChildNode | null = this.firstChild; var3 !== null; var3 = var3!.nextSibling) {",
+   "to": "      }\n      for (let var3: ChildNode | null = this.firstChild; var3 === null; var3 = var3!.nextSibling) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#setReadOnly: constant (ParentNode.ts line 416)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "        if (var3!.getNodeType() !== 5) {",
+   "to": "        if (var3!.getNodeType() !== 6) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#checkNormalizationAfterInsert: equality (ParentNode.ts line 430)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "    if (var1!.getNodeType() === 3) {",
+   "to": "    if (var1!.getNodeType() !== 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#checkNormalizationAfterInsert: logical (ParentNode.ts line 433)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "      if (var2 !== null && var2!.getNodeType() === 3 || var3 !== null && var3!.getNodeType() === 3) {",
+   "to": "      if (var2 !== null || var2!.getNodeType() === 3 || var3 !== null && var3!.getNodeType() === 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#checkNormalizationAfterRemove: equality (ParentNode.ts line 443)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "    if (var1 !== null && var1!.getNodeType() === 3) {",
+   "to": "    if (var1 === null && var1!.getNodeType() === 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ParentNode#checkNormalizationAfterRemove: logical (ParentNode.ts line 445)",
+   "file": "src/org/apache/xerces/dom/ParentNode.ts",
+   "from": "      if (var2 !== null && var2!.getNodeType() === 3) {",
+   "to": "      if (var2 !== null || var2!.getNodeType() === 3) {"
+  },
+  {
+   "name": "org.apache.xerces.dom.ProcessingInstructionImpl#getNodeType: constant (ProcessingInstructionImpl.ts line 90)",
+   "file": "src/org/apache/xerces/dom/ProcessingInstructionImpl.ts",
+   "from": "    return 7;",
+   "to": "    return 8;"
+  },
+  {
+   "name": "org.apache.xerces.dom.TextImpl#getNodeType: constant (TextImpl.ts line 86)",
+   "file": "src/org/apache/xerces/dom/TextImpl.ts",
+   "from": "    return 3;",
+   "to": "    return 4;"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#warning: constant (DOMErrorHandlerWrapper.ts line 104)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    this.fDOMError!.fSeverity = 0;",
+   "to": "    this.fDOMError!.fSeverity = 1;"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#warning: equality (DOMErrorHandlerWrapper.ts line 108)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    this.fDOMError!.fSeverity = 0;\n    this.fDOMError!.fException = var3;\n    this.fDOMError!.fMessage = var3!.getMessage();\n    const var4 = this.fDOMError!.fLocator;\n    if (var4 !== null) {",
+   "to": "    this.fDOMError!.fSeverity = 0;\n    this.fDOMError!.fException = var3;\n    this.fDOMError!.fMessage = var3!.getMessage();\n    const var4 = this.fDOMError!.fLocator;\n    if (var4 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#error: constant (DOMErrorHandlerWrapper.ts line 119)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    this.fDOMError!.fSeverity = 1;",
+   "to": "    this.fDOMError!.fSeverity = 2;"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#error: equality (DOMErrorHandlerWrapper.ts line 123)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    this.fDOMError!.fSeverity = 1;\n    this.fDOMError!.fException = var3;\n    this.fDOMError!.fMessage = var3!.getMessage();\n    const var4 = this.fDOMError!.fLocator;\n    if (var4 !== null) {",
+   "to": "    this.fDOMError!.fSeverity = 1;\n    this.fDOMError!.fException = var3;\n    this.fDOMError!.fMessage = var3!.getMessage();\n    const var4 = this.fDOMError!.fLocator;\n    if (var4 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#fatalError: constant (DOMErrorHandlerWrapper.ts line 134)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    this.fDOMError!.fSeverity = 2;",
+   "to": "    this.fDOMError!.fSeverity = 3;"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#fatalError: equality (DOMErrorHandlerWrapper.ts line 138)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    this.fDOMError!.fSeverity = 2;\n    this.fDOMError!.fException = var3;\n    this.fDOMError!.fMessage = var3!.getMessage();\n    const var4 = this.fDOMError!.fLocator;\n    if (var4 !== null) {",
+   "to": "    this.fDOMError!.fSeverity = 2;\n    this.fDOMError!.fException = var3;\n    this.fDOMError!.fMessage = var3!.getMessage();\n    const var4 = this.fDOMError!.fLocator;\n    if (var4 === null) {"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#printError: equality (DOMErrorHandlerWrapper.ts line 157)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    if (var2 === 0) {",
+   "to": "    if (var2 !== 0) {"
+  },
+  {
+   "name": "org.apache.xerces.util.DOMErrorHandlerWrapper#printError: constant (DOMErrorHandlerWrapper.ts line 159)",
+   "file": "src/org/apache/xerces/util/DOMErrorHandlerWrapper.ts",
+   "from": "    } else if (var2 === 1) {",
+   "to": "    } else if (var2 === 2) {"
+  },
+  {
+   "name": "instanceTest without the superclasses",
+   "file": "src/java/classes.ts",
+   "from": "for (let c = o.constructor as unknown; typeof c === \"function\"; c = Object.getPrototypeOf(c) as unknown) {",
+   "to": "for (let c = o.constructor as unknown; typeof c === \"function\"; c = null) {"
+  },
+  {
+   "name": "CoreDocumentImpl's features without the last one",
+   "file": "src/org/apache/xerces/dom/CoreDocumentImpl.ts",
+   "from": "this.features = ((this.features | 32) << 16) >> 16;",
+   "to": "this.features = ((this.features | 16) << 16) >> 16;"
+  },
+  {
+   "name": "a Xerces object always recorded without its ref",
+   "file": "test/lib/doubles.ts",
+   "from": "if (nodeRefs![k] === v) return `<xerces ${k}>`;",
+   "to": ""
+  },
+  {
+   "name": "a listener's stopPropagation forgotten",
+   "file": "test/lib/doubles.ts",
+   "from": "if (this.does === \"stop\") e.stopPropagation$$EventImpl = true;",
+   "to": ""
+  },
+  {
+   "name": "a listener's preventDefault forgotten",
+   "file": "test/lib/doubles.ts",
+   "from": "if (this.does === \"prevent\") e.preventDefault$$EventImpl = true;",
+   "to": ""
+  },
+  {
+   "name": "a listener that empties a Vector does not",
+   "file": "test/lib/doubles.ts",
+   "from": "if (this.clears !== null) this.clears.removeAllElements();",
+   "to": ""
+  },
+  {
+   "name": "a handler for every user data record",
+   "file": "test/lib/doubles.ts",
+   "from": "u.fHandler = handles ? new UserDataHandlerDouble() : null;",
+   "to": "u.fHandler = new UserDataHandlerDouble();"
+  },
+  {
+   "name": "a step on a null ref not skipped",
+   "file": "test/lib/call-replay.ts",
+   "from": "if (usesUnset(s) || (scenario.nodes === true && (refs[s.call ?? \"\"] === null || refs[s.get ?? \"\"] === null))) {",
+   "to": "if (usesUnset(s)) {"
+  },
+  {
+   "name": "a listener's exception let out in the capture phase",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "var13!.listener!.handleEvent(var3);\n                    } catch ($e) {\n                      caught($e, \"Exception\");",
+   "to": "var13!.listener!.handleEvent(var3);\n                    } catch ($e) {\n                      throw $e;"
+  },
+  {
+   "name": "a listener's exception let out at the target",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "var25!.listener!.handleEvent(var3);\n                  } catch ($e) {\n                    caught($e, \"Exception\");",
+   "to": "var25!.listener!.handleEvent(var3);\n                  } catch ($e) {\n                    throw $e;"
+  },
+  {
+   "name": "a listener's exception let out while it bubbles",
+   "file": "src/org/apache/xerces/dom/DocumentImpl.ts",
+   "from": "var28!.listener!.handleEvent(var3);\n                      } catch ($e) {\n                        caught($e, \"Exception\");",
+   "to": "var28!.listener!.handleEvent(var3);\n                      } catch ($e) {\n                        throw $e;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#<clinit>: constant (CoreDocumentImpl.ts line 152)",
+   "reason": "kidOK one element longer: the index is a node's type, 1 to 12, or -1 for an element definition, which is outside either array"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#dispatchAggregateEvents: relational (DocumentImpl.ts line 272)",
+   "reason": "with the event's three counts all 0 the mutant makes the event and dispatches it, and DocumentImpl.dispatchEvent returns on those same counts before it sets the event's target or reads a listener; the answer is not used"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#modifiedCharacterData: relational (DocumentImpl.ts line 325)",
+   "reason": "with the event's three counts all 0 the mutant makes the event and dispatches it, and DocumentImpl.dispatchEvent returns on those same counts before it sets the event's target or reads a listener; the answer is not used"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#insertedNode: relational (DocumentImpl.ts line 345)",
+   "reason": "with the event's three counts all 0 the mutant makes the event and dispatches it, and DocumentImpl.dispatchEvent returns on those same counts before it sets the event's target or reads a listener; the answer is not used"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#removingNode: relational (DocumentImpl.ts line 392)",
+   "reason": "with the event's three counts all 0 the mutant makes the event and dispatches it, and DocumentImpl.dispatchEvent returns on those same counts before it sets the event's target or reads a listener; the answer is not used"
+  },
+  {
+   "name": "org.apache.xerces.dom.DocumentImpl#removedAttrNode: relational (DocumentImpl.ts line 446)",
+   "reason": "with the event's three counts all 0 the mutant makes the event and dispatches it, and DocumentImpl.dispatchEvent returns on those same counts before it sets the event's target or reads a listener; the answer is not used"
+  },
+  {
+   "name": "org.apache.xerces.dom.CoreDocumentImpl#<init>: constant (CoreDocumentImpl.ts line 181)",
+   "reason": "the constructor sets bit 1 of features a few lines down, whatever it was, and nothing reads the field before"
+  },
+  {
+   "name": "a listener that throws does not",
+   "reason": "DocumentImpl.dispatchEvent swallows what a listener throws, and the listener prints and acts before it throws, so nothing shows whether it did; the three plants that let the exception out are what test this"
+  }
+ ],
+ "hangs": [
+  {
+   "name": "org.apache.xerces.dom.AttrImpl#internalInsertBefore: equality (AttrImpl.ts line 356)",
+   "file": "src/org/apache/xerces/dom/AttrImpl.ts",
+   "from": "    if (var1!.getNodeType() === 11) {",
+   "to": "    if (var1!.getNodeType() !== 11) {",
+   "observed": "Still running at 120 s, stopped (scripts/measure-hangs.mjs, 2026-12-15). A processor profile of the stuck run has it in the loop `while (var1!.hasChildNodes()) this.insertBefore(var1!.getFirstChild(), var2)`, one call deep, under appendChild: the node appended is not a fragment and has a child, and the child, which has none, is given back without being moved, so the node always has one."
+  }
+ ]
+}

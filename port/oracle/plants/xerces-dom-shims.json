@@ -1,0 +1,58 @@
+{
+ "plants": [
+  {
+   "name": "Vector.clone shares the elements' array",
+   "file": "src/java/runtime.ts",
+   "from": "    v.items = [...this.items];\n    return v;",
+   "to": "    v.items = this.items;\n    return v;"
+  },
+  {
+   "name": "Vector(int, int) takes the increment for the capacity",
+   "file": "src/java/runtime.ts",
+   "from": "static new$II(initialCapacity: number, _capacityIncrement: number): JavaVector<unknown> {\n    return JavaVector.new$I(initialCapacity);",
+   "to": "static new$II(initialCapacity: number, _capacityIncrement: number): JavaVector<unknown> {\n    return JavaVector.new$I(_capacityIncrement);"
+  },
+  {
+   "name": "ensureCapacity adds elements",
+   "file": "src/java/runtime.ts",
+   "from": "  ensureCapacity(_minCapacity: number): void {}",
+   "to": "  ensureCapacity(_minCapacity: number): void { while (this.items.length < _minCapacity) this.items.push(null as T); }"
+  },
+  {
+   "name": "compareTo gives only the sign",
+   "file": "src/java/runtime.ts",
+   "from": "    if (d !== 0) return d;\n  }\n  return s.length - t.length;",
+   "to": "    if (d !== 0) return Math.sign(d);\n  }\n  return s.length - t.length;"
+  },
+  {
+   "name": "compareTo of a prefix gives 0",
+   "file": "src/java/runtime.ts",
+   "from": "    if (d !== 0) return d;\n  }\n  return s.length - t.length;",
+   "to": "    if (d !== 0) return d;\n  }\n  return 0;"
+  },
+  {
+   "name": "a Hashtable is never empty",
+   "file": "src/java/Hashtable.ts",
+   "from": "    return this.count === 0;",
+   "to": "    return false;"
+  },
+  {
+   "name": "identity-hashed keys enumerated in the port's own order",
+   "file": "src/java/Hashtable.ts",
+   "from": "if (this.count > 1 && table.some(",
+   "to": "if (this.count > 99 && table.some("
+  },
+  {
+   "name": "one identity-hashed key refused too",
+   "file": "src/java/Hashtable.ts",
+   "from": "if (this.count > 1 && table.some(",
+   "to": "if (this.count > 0 && table.some("
+  },
+  {
+   "name": "any object taken for an identity-hashed key",
+   "file": "src/java/Hashtable.ts",
+   "from": "(k as { $identityHash?: unknown }).$identityHash === true",
+   "to": "true"
+  }
+ ]
+}

@@ -49,16 +49,20 @@ test("the translated methods widen the parse's: the two the fixpoint added are s
 
 test("the classified sites are the reference comparisons the jar has, method by method", () => {
   assert.deepEqual(Object.fromEntries(Object.entries(file.methods).map(([m, c]) => [m, c.sites])), scanned);
-  assert.deepEqual([Object.keys(scanned).length, Object.values(scanned).flat().length], [23, 93]);
+  assert.deepEqual([Object.keys(scanned).length, Object.values(scanned).flat().length], [38, 130]);
 });
 
-test("each method has a kind and a reason; the one non-string comparison is XMLMessageFormatter's Locale", () => {
+test("each method has a kind and a reason; the non-string comparisons are XMLMessageFormatter's Locale and the DOM's nodes", () => {
   for (const [m, c] of Object.entries(file.methods)) {
     assert.ok(c.kind === "interned" || c.kind === "object", `${m}: kind ${c.kind}`);
     assert.ok(c.reason.length > 40, `${m}: no reason`);
   }
   const objects = Object.entries(file.methods).filter(([, c]) => c.kind === "object");
-  assert.deepEqual(objects.map(([m, c]) => [m.slice(0, m.indexOf("#")), c.sites]), [["org.apache.xerces.impl.msg.XMLMessageFormatter", ["eq@12"]]]);
+  const dom = objects.filter(([m]) => m.startsWith("org.apache.xerces.dom."));
+  assert.deepEqual(objects.filter((o) => !dom.includes(o)).map(([m, c]) => [m.slice(0, m.indexOf("#")), c.sites]), [["org.apache.xerces.impl.msg.XMLMessageFormatter", ["eq@12"]]]);
+  // No DOM class compares two strings by reference: each of its sites is a node, a document or a null.
+  assert.deepEqual([dom.length, dom.flatMap(([, c]) => c.sites).length], [15, 37]);
+  assert.deepEqual(Object.entries(file.methods).filter(([m, c]) => m.startsWith("org.apache.xerces.dom.") && c.kind !== "object"), []);
   const strings = Object.values(file.methods).filter((c) => c.kind === "interned").flatMap((c) => c.sites);
   assert.equal(strings.length, 92);
 });

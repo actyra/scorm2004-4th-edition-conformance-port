@@ -34,7 +34,13 @@ import { DateTimeField } from "../../src/org/joda/time/DateTimeField.ts";
 import type { DateTimeFieldType } from "../../src/org/joda/time/DateTimeFieldType.ts";
 import { DurationField } from "../../src/org/joda/time/DurationField.ts";
 import type { DurationFieldType } from "../../src/org/joda/time/DurationFieldType.ts";
-import type { W3CNode } from "../../src/java/dom.ts";
+import type { W3CEvent, W3CEventListener, W3CNode } from "../../src/java/dom.ts";
+import { CoreDocumentImpl$UserDataRecord } from "../../src/org/apache/xerces/dom/CoreDocumentImpl.ts";
+import { DocumentImpl$LEntry } from "../../src/org/apache/xerces/dom/DocumentImpl.ts";
+import type { EventImpl } from "../../src/org/apache/xerces/dom/events/EventImpl.ts";
+import { MutationEventImpl } from "../../src/org/apache/xerces/dom/events/MutationEventImpl.ts";
+import type { UserDataHandler } from "../../src/org/apache/xerces/dom3/UserDataHandler.ts";
+import type { JavaVector } from "../../src/java/runtime.ts";
 import { JSObject } from "../../src/java/JSObject.ts";
 import { PackageChecker } from "../../src/org/adl/validator/packagechecker/PackageChecker.ts";
 import type { Result } from "../../src/org/adl/validator/util/Result.ts";
@@ -133,7 +139,7 @@ class UnitlessDateTimeFieldDouble extends DateTimeField {
 }
 
 /** w3cNode: an org.w3c.dom.Node that implements nothing (MetadataData only stores it). */
-class W3CNodeDouble implements W3CNode {
+class W3CNodeDouble implements Pick<W3CNode, "$w3cNode"> {
   readonly $w3cNode = true as const;
 }
 
@@ -754,6 +760,48 @@ class XMLGrammarPoolDouble implements XMLGrammarPool {
   }
 }
 
+/** The refs of a scenario with "nodes": true (call-oracle.js NODE_REFS), or null. */
+let nodeRefs: Readonly<Record<string, unknown>> | null = null;
+export function setNodeRefs(refs: Readonly<Record<string, unknown>> | null): void {
+  nodeRefs = refs;
+}
+/** How a Xerces object is recorded: with the first ref that names it when the scenario asks (call-oracle.js nodeName). */
+export function nodeName(v: unknown): string {
+  for (const k of Object.keys(nodeRefs ?? {})) if (nodeRefs![k] === v) return `<xerces ${k}>`;
+  return "<xerces>";
+}
+
+/** domListenerEntry's listener (call-oracle.js listenerEntryDouble). */
+class EventListenerDouble implements W3CEventListener {
+  private readonly clears: JavaVector<unknown> | null;
+  private readonly does: "stop" | "prevent" | undefined;
+  private readonly throws: unknown;
+  constructor(clears: JavaVector<unknown> | null, does: "stop" | "prevent" | undefined, throws: unknown) {
+    this.clears = clears;
+    this.does = does;
+    this.throws = throws;
+  }
+  handleEvent(event: W3CEvent | null): void {
+    const e = event as EventImpl;
+    const name = (n: unknown): string | null => (n === null ? null : nodeName(n));
+    const parts = [e.type, String(e.eventPhase), name(e.target), name(e.currentTarget)];
+    if (e instanceof MutationEventImpl) parts.push(name(e.relatedNode), e.prevValue, e.newValue, e.attrName, String(e.attrChange));
+    xniPrint("handleEvent", parts);
+    if (this.clears !== null) this.clears.removeAllElements();
+    // stopPropagation() and preventDefault() only set these flags (EventImpl.java); neither is in the slice.
+    if (this.does === "stop") e.stopPropagation$$EventImpl = true;
+    if (this.does === "prevent") e.preventDefault$$EventImpl = true;
+    if (this.throws !== undefined) throw this.throws;
+  }
+}
+
+/** userDataRecord's handler (call-oracle.js userDataRecordDouble). */
+class UserDataHandlerDouble implements UserDataHandler {
+  handle(op: number, key: string | null, data: unknown, src: W3CNode | null, dst: W3CNode | null): void {
+    xniPrint("handle", [String(op), key, data as string, nodeName(src), nodeName(dst)]);
+  }
+}
+
 /** Every double makeDouble made, with its name, so a step that returns one records it by name. */
 const madeDoubles = new WeakMap<object, string>();
 
@@ -763,7 +811,7 @@ export function doubleNameOf(o: object): string | undefined {
 }
 
 /** The double a double step names; an unknown name is a harness error, as in the oracle. */
-export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; kind?: unknown; item?: unknown; attempted?: unknown; normalized?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
+export function makeDouble(name: string, step: { answers?: unknown; otherwise?: unknown; feature?: unknown; property?: unknown; features?: unknown; properties?: unknown; resolves?: unknown; byId?: unknown; throws?: unknown; kind?: unknown; item?: unknown; attempted?: unknown; normalized?: unknown; source?: unknown; resources?: unknown; loadThrows?: unknown; internal?: unknown; external?: unknown; initial?: unknown; retrieves?: unknown; bytes?: unknown; reads?: unknown; avails?: unknown; closes?: unknown; document?: unknown; type?: unknown; capture?: unknown; does?: unknown; clears?: unknown; data?: unknown; handles?: unknown } = {}, refs: Readonly<Record<string, unknown>> = {}): object {
   // A {ref} naming a ref the scenario has made, as the oracle's isRef.
   const refOf = (v: unknown): string | undefined => {
     if (v === null || typeof v !== "object" || Array.isArray(v) || Object.keys(v).join() !== "ref") return undefined;
@@ -833,6 +881,28 @@ export function makeDouble(name: string, step: { answers?: unknown; otherwise?: 
     const h = new k.make(kind as string, (method) => (Object.hasOwn(t, method) ? refs[refOf(t[method])!] : undefined));
     madeDoubles.set(h, name);
     return h;
+  }
+  if (name === "domListenerEntry") {
+    const { document, type, capture, does, clears, throws } = step;
+    if (refOf(document) === undefined || typeof type !== "string" || typeof capture !== "boolean") throw new Error("replay: domListenerEntry double: document must be a ref, type a string and capture a boolean");
+    if (does !== undefined && does !== "stop" && does !== "prevent") throw new Error("replay: domListenerEntry double: does must be stop or prevent");
+    if ((clears !== undefined && refOf(clears) === undefined) || (throws !== undefined && refOf(throws) === undefined)) throw new Error("replay: domListenerEntry double: clears and throws must be refs");
+    // LEntry's and UserDataRecord's constructors are outside the slice, so the fields they set are set here.
+    const l = new DocumentImpl$LEntry();
+    l.type = type;
+    l.listener = new EventListenerDouble(clears === undefined ? null : (refs[refOf(clears)!] as JavaVector<unknown>), does, throws === undefined ? undefined : refs[refOf(throws)!]);
+    l.useCapture = capture;
+    madeDoubles.set(l, name);
+    return l;
+  }
+  if (name === "userDataRecord") {
+    const { document, data, handles } = step;
+    if (refOf(document) === undefined || typeof data !== "string" || typeof handles !== "boolean") throw new Error("replay: userDataRecord double: document must be a ref, data a string and handles a boolean");
+    const u = new CoreDocumentImpl$UserDataRecord();
+    u.fData = data;
+    u.fHandler = handles ? new UserDataHandlerDouble() : null;
+    madeDoubles.set(u, name);
+    return u;
   }
   if (step.kind !== undefined) throw new Error("replay: double step: kind belongs to the saxHandler double only");
   if (step.throws !== undefined) throw new Error("replay: double step: throws belongs to the saxErrorHandler, saxEntityResolver and saxHandler doubles only");
