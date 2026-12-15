@@ -104,6 +104,14 @@ export interface Step {
   avails?: (number | "ioe" | "rte")[];
   /** The inputStream double's close: "ioe" throws IOException "close" (oracle/call-oracle.js header). */
   closes?: "ioe";
+  /** The domListenerEntry and userDataRecord doubles' settings (oracle/call-oracle.js header). */
+  document?: { ref: string };
+  type?: string;
+  capture?: boolean;
+  does?: "stop" | "prevent";
+  clears?: { ref: string };
+  data?: string;
+  handles?: boolean;
   /** The calls and member reads a jsobject double logged since the last calls step, as JSON text. */
   calls?: string;
   /** The message dialogs and exits ADL's code made since the last dialogCalls step, as JSON text. */
@@ -148,6 +156,8 @@ export interface Scenario {
   readsLogConfig?: true;
   /** System.err to a buffer of its own, recorded per step as "err" (oracle/call-oracle.js header). */
   err?: true;
+  /** A Xerces object is recorded with the first ref that names it (oracle/call-oracle.js header). */
+  nodes?: true;
   /** user.dir for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */
   userDir?: string;
   /** java.home for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */

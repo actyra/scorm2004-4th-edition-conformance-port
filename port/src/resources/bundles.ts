@@ -9,8 +9,10 @@ import loggingMessages from "./org/adl/logging/loggingMessages.properties.ts";
 import lmsCommands from "./org/adl/testsuite/rte/lms/properties/commands.properties.ts";
 import lmsInstructions from "./org/adl/testsuite/rte/lms/properties/Instructions.properties.ts";
 import lmsUserInterface from "./org/adl/testsuite/rte/lms/properties/userinterface.properties.ts";
+import xercesDOMMessages from "./org/apache/xerces/impl/msg/DOMMessages.properties.ts";
 import xercesXMLMessages from "./org/apache/xerces/impl/msg/XMLMessages.properties.ts";
 import xercesXMLSchemaMessages from "./org/apache/xerces/impl/msg/XMLSchemaMessages.properties.ts";
+import xercesXMLSerializerMessages from "./org/apache/xerces/impl/msg/XMLSerializerMessages.properties.ts";
 
 registerBundleSources({
   "org.adl.util.messages": carriedLatin1(utilMessages),
@@ -18,8 +20,10 @@ registerBundleSources({
   "org.adl.testsuite.rte.lms.properties.commands": carriedLatin1(lmsCommands),
   "org.adl.testsuite.rte.lms.properties.Instructions": carriedLatin1(lmsInstructions),
   "org.adl.testsuite.rte.lms.properties.userinterface": carriedLatin1(lmsUserInterface),
-  // XMLMessageFormatter's, then DatatypeException.getMessage's (#120); the slice's other three bundles join
-  // when their classes are translated.
+  // XMLMessageFormatter's, then DatatypeException.getMessage's (#120), then DOMMessageFormatter's two; the slice's
+  // other bundle joins when its class is translated.
   "org.apache.xerces.impl.msg.XMLMessages": carriedLatin1(xercesXMLMessages),
   "org.apache.xerces.impl.msg.XMLSchemaMessages": carriedLatin1(xercesXMLSchemaMessages),
+  "org.apache.xerces.impl.msg.DOMMessages": carriedLatin1(xercesDOMMessages),
+  "org.apache.xerces.impl.msg.XMLSerializerMessages": carriedLatin1(xercesXMLSerializerMessages),
 });

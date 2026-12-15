@@ -1,6 +1,133 @@
 {
  "about": "Reference comparisons in the Xerces methods the SAX parse runs and in every translated Xerces method (scripts/xerces-identity.ts lists them; test/xerces-identity.test.ts holds this file to that list). kind interned: every String operand is an interned constant, a SymbolTable symbol or null, so Java's == and the port's === agree. kind object: the operands are not strings.",
  "methods": {
+  "org.apache.xerces.dom.AttrImpl#internalInsertBefore(Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;Z)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "ne@114",
+    "eq@192",
+    "eq@258",
+    "eq@295",
+    "ne@480"
+   ],
+   "kind": "object",
+   "reason": "Nodes and documents, not strings: the new child's document against the attribute's, the reference child's parent against the attribute, the ancestor walk, and the reference child against the new child and the first child. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the insert, errors and random walk scenarios)."
+  },
+  "org.apache.xerces.dom.AttrImpl#internalRemoveChild(Lorg/w3c/dom/Node;Z)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "eq@52",
+    "ne@97"
+   ],
+   "kind": "object",
+   "reason": "Nodes, not strings: the child's parent against the attribute, and the child against the attribute's value, an Object that is then a ChildNode (makeChildNode has run, or the value already was one). Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the attributes and random walk scenarios)."
+  },
+  "org.apache.xerces.dom.AttributeMap#setNamedItem(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "eq@40",
+    "eq@111",
+    "ne@226"
+   ],
+   "kind": "object",
+   "reason": "Documents and elements, not strings: the attribute's document against the owner's, its owner element against the map's; and null against the nodes Vector. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the maps and errors scenarios)."
+  },
+  "org.apache.xerces.dom.AttributeMap#setNamedItemNS(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "eq@40",
+    "eq@111",
+    "ne@268"
+   ],
+   "kind": "object",
+   "reason": "Documents and elements, not strings: the attribute's document against the owner's, its owner element against the map's; and null against the nodes Vector. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the maps and errors scenarios)."
+  },
+  "org.apache.xerces.dom.ElementImpl#setAttributeNode(Lorg/w3c/dom/Attr;)Lorg/w3c/dom/Attr;": {
+   "sites": [
+    "eq@58"
+   ],
+   "kind": "object",
+   "reason": "Documents, not strings: the attribute's document against the element's. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the elements and errors scenarios)."
+  },
+  "org.apache.xerces.dom.ElementImpl#setAttributeNodeNS(Lorg/w3c/dom/Attr;)Lorg/w3c/dom/Attr;": {
+   "sites": [
+    "eq@58"
+   ],
+   "kind": "object",
+   "reason": "Documents, not strings: the attribute's document against the element's. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the elements and errors scenarios)."
+  },
+  "org.apache.xerces.dom.ElementImpl#setIdAttributeNode(Lorg/w3c/dom/Attr;)V": {
+   "sites": [
+    "eq@55"
+   ],
+   "kind": "object",
+   "reason": "Elements, not strings: the attribute's owner element against this element. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the attributes scenarios)."
+  },
+  "org.apache.xerces.dom.EntityReferenceImpl#getBaseURI()Ljava/lang/String;": {
+   "sites": [
+    "eq@30",
+    "eq@42"
+   ],
+   "kind": "object",
+   "reason": "Null against the document type and against its entities map (javac pushed the null first). Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the entity reference scenarios)."
+  },
+  "org.apache.xerces.dom.EntityReferenceImpl#synchronizeChildren()V": {
+   "sites": [
+    "eq@17",
+    "eq@29"
+   ],
+   "kind": "object",
+   "reason": "Null against the document type and against its entities map (javac pushed the null first). Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the entity reference scenarios)."
+  },
+  "org.apache.xerces.dom.NamedNodeMapImpl#setNamedItem(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "eq@40",
+    "ne@113"
+   ],
+   "kind": "object",
+   "reason": "Documents, not strings: the node's document against the owner's; and null against the nodes Vector. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the maps and errors scenarios)."
+  },
+  "org.apache.xerces.dom.NamedNodeMapImpl#setNamedItemNS(Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "eq@40",
+    "ne@158"
+   ],
+   "kind": "object",
+   "reason": "Documents, not strings: the node's document against the owner's; and null against the nodes Vector. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the maps and errors scenarios)."
+  },
+  "org.apache.xerces.dom.ParentNode#internalInsertBefore(Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;Z)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "ne@108",
+    "eq@184",
+    "eq@244",
+    "eq@277",
+    "ne@455",
+    "ne@601"
+   ],
+   "kind": "object",
+   "reason": "Nodes and documents, not strings: the new child's document against this node's, the reference child's parent against this node, the ancestor walk, the reference child against the new child and the first child, and the node list cache's child. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the insert, errors, lists and random walk scenarios)."
+  },
+  "org.apache.xerces.dom.ParentNode#internalRemoveChild(Lorg/w3c/dom/Node;Z)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "eq@48",
+    "ne@134",
+    "ne@179"
+   ],
+   "kind": "object",
+   "reason": "Nodes, not strings: the child's parent against this node, the child against the first child, and the node list cache's child. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the lists and random walk scenarios)."
+  },
+  "org.apache.xerces.dom.ParentNode#nodeListGetLength()I": {
+   "sites": [
+    "ne@24"
+   ],
+   "kind": "object",
+   "reason": "Nodes, not strings: the first child against the last, and the cached child against either end of the list. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the lists scenarios)."
+  },
+  "org.apache.xerces.dom.ParentNode#nodeListItem(I)Lorg/w3c/dom/Node;": {
+   "sites": [
+    "ne@15",
+    "eq@167",
+    "ne@175"
+   ],
+   "kind": "object",
+   "reason": "Nodes, not strings: the first child against the last, and the cached child against either end of the list. Settled with the class's translation (phase 2 step 3): === on the node objects, one object for one node on both sides (replay xerces-dom.test.ts, the lists scenarios)."
+  },
   "org.apache.xerces.impl.XMLDocumentFragmentScannerImpl#scanEntityReference()V": {
    "sites": [
     "ne@59",

@@ -418,7 +418,7 @@ var M = {
   split1: m("split", [STR]), split2: m("split", [STR, INT]), replaceAll: m("replaceAll", [STR, STR]),
   replaceFirst: m("replaceFirst", [STR, STR]), substring1: m("substring", [INT]), substring2: m("substring", [INT, INT]),
   charAt: m("charAt", [INT]), trim: m("trim", []),
-  toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), toUpperCaseLocale: m("toUpperCase", [Java.type("java.util.Locale").class]), equalsIgnoreCase: m("equalsIgnoreCase", [STR]),
+  toLowerCase: m("toLowerCase", []), toUpperCase: m("toUpperCase", []), toUpperCaseLocale: m("toUpperCase", [Java.type("java.util.Locale").class]), equalsIgnoreCase: m("equalsIgnoreCase", [STR]), compareTo: m("compareTo", [STR]),
   getBytes: m("getBytes", [STR]), lastIndexOf: m("lastIndexOf", [STR]),
   concat: m("concat", [STR]), regionMatches: m("regionMatches", [Java.type("boolean").class, INT, STR, INT, INT]), hashCode: m("hashCode", []),
   replaceChar: m("replace", [Java.type("char").class, Java.type("char").class]),
@@ -600,7 +600,7 @@ function run(c) {
       var vals = [];
       e = h.elements();
       while (e.hasMoreElements()) vals.push(js(e.nextElement()));
-      return { keys: keys, values: vals };
+      return { keys: keys, values: vals, empty: h.isEmpty() };
     }
     case "properties": {
       var p = new Properties();
@@ -674,6 +674,7 @@ function run(c) {
     case "toLowerCase": return units(call(M.toLowerCase, recv(c.s)));
     case "toUpperCase": return units(call(M.toUpperCase, recv(c.s)));
     case "equalsIgnoreCase": return call(M.equalsIgnoreCase, recv(c.a), str(c.b));
+    case "compareTo": return call(M.compareTo, recv(c.a), str(c.b));
     case "getBytes": {
       var b = call(M.getBytes, recv(c.s), str(c.cs));
       var bytes = [];
@@ -1239,6 +1240,9 @@ function run(c) {
             case "pop": r = v.pop(); break;
             case "copyNull": v = new (Java.type("java.util.Vector")["(java.util.Collection)"])(null); r = v.size(); break;
             case "newCap": v = new (Java.type("java.util.Vector")["(int)"])(op[1]); r = v.size(); break;
+            case "newCap2": v = new (Java.type("java.util.Vector")["(int,int)"])(op[1], op[2]); r = v.size(); break;
+            case "ensureCapacity": v.ensureCapacity(op[1]); r = null; break;
+            case "cloneThenAdd": var first = v; v = v.clone(); first.add(new JString(op[1])); r = v.size(); break;
             case "size": r = v.size(); break;
             default: throw new Error("bad vector op " + op[0]);
           }

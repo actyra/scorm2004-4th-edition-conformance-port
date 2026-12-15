@@ -92,6 +92,9 @@ const HIERARCHY: Record<string, string> = {
   SAXNotRecognizedException: "SAXException",
   SAXNotSupportedException: "SAXException",
   ObjectFactory$ConfigurationError: "Error",
+  // org.w3c.dom (src/java/dom.ts).
+  DOMException: "RuntimeException",
+  EventException: "RuntimeException",
 };
 
 /** The simple name of an exception class's superclass, following the table above; null for Throwable. */
@@ -134,6 +137,8 @@ const PACKAGE: Record<string, string> = {
   SAXNotSupportedException: "org.xml.sax",
   PrivilegedActionException: "java.security",
   ObjectFactory$ConfigurationError: "org.apache.xerces.util",
+  DOMException: "org.w3c.dom",
+  EventException: "org.w3c.dom.events",
 };
 
 /** A Java exception thrown by ported code. `javaClass` is the simple class name. */
@@ -711,6 +716,8 @@ export function javaEquals(a: unknown, b: unknown): boolean {
 export class JavaVector<T> {
   /** Registered (bottom of module) so call scenarios can construct one as `new java.util.Vector()`. */
   static readonly $javaName: string = "java.util.Vector";
+  /** The method a call scenario may name (test/lib/call-replay.ts). */
+  static readonly $jdkMethods: Readonly<Record<string, string>> = { "addElement(Ljava/lang/Object;)V": "addElement" };
   static new$(): JavaVector<unknown> {
     return new JavaVector<unknown>();
   }
@@ -721,6 +728,10 @@ export class JavaVector<T> {
   static new$I(initialCapacity: number): JavaVector<unknown> {
     if (initialCapacity < 0) throwJava("IllegalArgumentException", "Illegal Capacity: " + initialCapacity);
     return new JavaVector<unknown>();
+  }
+  /** new Vector(int initialCapacity, int capacityIncrement): as new$I; the increment is not observable. */
+  static new$II(initialCapacity: number, _capacityIncrement: number): JavaVector<unknown> {
+    return JavaVector.new$I(initialCapacity);
   }
   /**
    * new Vector(Collection): the collection's elements in its toArray() order; NullPointerException for a null
@@ -843,7 +854,18 @@ export class JavaVector<T> {
   toArray(): T[] {
     return [...this.items];
   }
+  /** clone(): a new Vector of the same elements; a Stack's is a Stack. */
+  clone(): JavaVector<T> {
+    const v = javaClone(this);
+    v.items = [...this.items];
+    return v;
+  }
+  /** ensureCapacity(int): the capacity is not observable, so nothing happens. */
+  ensureCapacity(_minCapacity: number): void {}
 }
+
+/** The test of a cast to java.util.Vector. */
+export const isJavaVector = (o: unknown): o is JavaVector<unknown> => o instanceof JavaVector;
 
 /**
  * java.util.Stack, as XMLEntityManager's entity stack uses it: push, pop, and Vector's size, elementAt and
@@ -888,7 +910,16 @@ export function javaConcat(s: string, t: string | null): string {
   return s + t;
 }
 
-/** String.substring(begin, end) with Java bounds checking. */
+/** String.compareTo(String): the difference of the first UTF-16 units that differ, otherwise of the lengths. */
+export function javaStringCompare(s: string, t: string): number {
+  const n = Math.min(s.length, t.length);
+  for (let i = 0; i < n; i++) {
+    const d = s.charCodeAt(i) - t.charCodeAt(i);
+    if (d !== 0) return d;
+  }
+  return s.length - t.length;
+}
+
 /** String.substring(begin[, end]) with the JDK's checks and messages (same in Java 6 and 8). */
 export function javaSubstring(s: string, begin: number, end: number = s.length): string {
   const oor = (i: number): never => throwJava("StringIndexOutOfBoundsException", "String index out of range: " + i);

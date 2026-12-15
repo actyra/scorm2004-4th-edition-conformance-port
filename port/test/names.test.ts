@@ -85,8 +85,12 @@ const XERCES_CONFLICT_NAMES = ["endElement", "getIndex", "parse", "setCols", "se
  * document handlers, and its JDK supertypes, SAX's Parser and XMLReader, declare neither name. XMLParser's
  * parse(XMLInputSource) and AbstractSAXParser's parse(InputSource) (#130): the family of the parsers, where the JDK
  * (Parser and XMLReader) declares two lists, decided as the bare name and $S; DocumentBuilderImpl is in another.
+ * AttrImpl's setValue (step 3): org.w3c.dom.Attr declares the one list, (String), and neither AttrImpl's superclass
+ * NodeImpl nor its four subclasses declare another (every class under NodeImpl in xercesImpl.jar, by
+ * scripts/xerces-slice.ts); the conflict is the (int) of HTMLLIElementImpl, which is an element.
  */
 const OUTSIDE_CONFLICTS: Record<string, string | null> = {
+  "java:org.apache.xerces.dom.AttrImpl#setValue(Ljava/lang/String;)V": null,
   "java:org.apache.xerces.util.XMLAttributesImpl#setValue(ILjava/lang/String;)V": null,
   "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;)I": "getIndex$S",
   "java:org.apache.xerces.util.XMLAttributesImpl#getIndex(Ljava/lang/String;Ljava/lang/String;)I": "getIndex$SS",
