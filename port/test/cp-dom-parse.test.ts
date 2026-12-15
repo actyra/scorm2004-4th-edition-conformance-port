@@ -7,21 +7,24 @@
  *  - oracle/cp-dom.golden.json: the same inputs under the parser's other settings (oracle/cp-dom.js), the nodes not
  *    deferred among them, each recorded on Java 8 too.
  *
- * test/cp-adl-dom.test.ts runs ADL's own class over the same inputs, pruned. FileHandler, which "raw" reads the file with,
- * is not translated yet: inputSource stands in for it.
+ * The file is read by ADL's FileHandler, as in the recordings, with their default charset Cp1252 (defaultCharset.ts).
+ * test/cp-adl-dom.test.ts runs ADL's own class over the same inputs, pruned.
  */
-import { test } from "node:test";
+import { afterEach, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { setDefaultCharset } from "../src/java/defaultCharset.ts";
+import { setHostFileSystem } from "../src/java/io.ts";
 import { JavaException } from "../src/java/runtime.ts";
 import type { JavaErrorHandler, JavaSAXParseException } from "../src/java/sax.ts";
 import type { W3CDocument } from "../src/java/dom.ts";
+import { FileHandler } from "../src/org/adl/validator/util/processor/FileHandler.ts";
 import { DOMParser } from "../src/org/apache/xerces/parsers/DOMParser.ts";
 import { CP_CONTENT_GOLDEN_PATH, treeDigest, type CpContentGolden, type DomNode } from "../scripts/cp-content-golden.ts";
 import { CP_DOM_GOLDEN_PATH, type CpDomGolden } from "../scripts/cp-dom-golden.ts";
 import { createJvm } from "../web/host/jvm.ts";
 import { corpusManifests } from "./lib/cp-corpus.ts";
-import { inputSource } from "./lib/cp-source.ts";
+import { seedManifest } from "./lib/cp-file.ts";
 import { parting, walk } from "./lib/cp-walk.ts";
 import { treeFromSax } from "./lib/sax-tree.ts";
 
@@ -30,7 +33,8 @@ const settings = JSON.parse(readFileSync(CP_DOM_GOLDEN_PATH, "utf8")) as CpDomGo
 
 type Report = [string, string | null, number, number];
 /** The parse of oracle/cp-content.js's "raw", with the features given set after ADL's three. */
-function parse(bytes: Buffer, features: Readonly<Record<string, boolean>> = {}): { thrown: string | null; events: Report[]; tree: DomNode | null } {
+function parse(id: string, features: Readonly<Record<string, boolean>> = {}): { thrown: string | null; events: Report[]; tree: DomNode | null } {
+  const path = seedManifest(id, manifests.get(id)!);
   const parser = DOMParser.new$();
   parser.setFeature("http://xml.org/sax/features/validation", false);
   parser.setFeature("http://xml.org/sax/features/namespaces", true);
@@ -42,7 +46,7 @@ function parse(bytes: Buffer, features: Readonly<Record<string, boolean>> = {}):
   parser.setErrorHandler(handler);
   let thrown: string | null = null;
   try {
-    parser.parse(inputSource(bytes));
+    parser.parse(FileHandler.new$().setupFileSource(path));
   } catch (e) {
     if (!(e instanceof JavaException)) throw e;
     // As the oracle writes it: the class and the message, which SAXParseException's toString puts the place between.
@@ -54,12 +58,17 @@ function parse(bytes: Buffer, features: Readonly<Record<string, boolean>> = {}):
 
 createJvm({ store: null });
 const manifests = corpusManifests();
+beforeEach(() => setDefaultCharset("Cp1252"));
+afterEach(() => {
+  setDefaultCharset("UTF-8");
+  setHostFileSystem(null);
+});
 
 test("every input, the parser set up as ADL's: the original's errors, exception and tree", () => {
   const different: string[] = [];
   let trees = 0;
   for (const want of content.inputs) {
-    const got = parse(manifests.get(want.id)!);
+    const got = parse(want.id);
     if (got.thrown !== want.raw.thrown) different.push(`${want.id}: ends with ${got.thrown}, not ${want.raw.thrown}`);
     if (JSON.stringify(got.events) !== JSON.stringify(want.raw.events)) different.push(`${want.id}: errors ${JSON.stringify(got.events)}, not ${JSON.stringify(want.raw.events)}`);
     const digest = got.tree === null ? null : treeDigest(got.tree);
@@ -75,7 +84,7 @@ for (const s of settings.settings) {
     const different: string[] = [];
     settings.inputs.forEach((i) => {
       const want = i.parses[s.id];
-      const got = parse(manifests.get(i.id)!, s.features);
+      const got = parse(i.id, s.features);
       if (got.thrown !== want.thrown) different.push(`${i.id}: ends with ${got.thrown}, not ${want.thrown}`);
       if (JSON.stringify(got.events) !== JSON.stringify(want.events)) different.push(`${i.id}: errors ${JSON.stringify(got.events)}, not ${JSON.stringify(want.events)}`);
       if ((got.tree === null ? null : treeDigest(got.tree)) !== want.tree) different.push(`${i.id}: the tree differs (npm run cp-dom-golden -- --tree ${i.id} ${s.id} prints the original's)`);

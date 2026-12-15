@@ -1,0 +1,40 @@
+{
+ "plants": [
+  {
+   "name": "the recorded path not decoded",
+   "file": "src/org/adl/validator/packagechecker/parsers/ValidatorSaxParser.ts",
+   "from": "const string3 = URIHandler.decode(string, \"UTF-16\");",
+   "to": "const string3 = string;"
+  },
+  {
+   "name": "a fatal error's column for its line",
+   "file": "src/org/adl/validator/packagechecker/parsers/ValidatorSaxParser.ts",
+   "from": "\" line: \" + sAXParseException!.getLineNumber()",
+   "to": "\" line: \" + sAXParseException!.getColumnNumber()"
+  },
+  {
+   "name": "a file with no mark read as UTF-8",
+   "file": "src/java/InputStreamReader.ts",
+   "from": "JavaInputStreamReader.new$OS(input, defaultCharset())",
+   "to": "JavaInputStreamReader.new$OS(input, \"UTF-8\")"
+  },
+  {
+   "name": "no exception for an empty manifest",
+   "file": "src/org/adl/validator/util/processor/FileHandler.ts",
+   "from": "        let inputSource: JavaInputSource | null = null;",
+   "to": "        let inputSource: JavaInputSource | null = JavaInputSource.new$();"
+  },
+  {
+   "name": "a broken manifest does not stop the test",
+   "file": "src/org/adl/validator/packagechecker/checks/WellformednessChecker.ts",
+   "from": "      mResult.setTestStopped(true);\n      const list",
+   "to": "      const list"
+  },
+  {
+   "name": "the manifest at the root not found",
+   "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
+   "from": "    if (file.exists()) {",
+   "to": "    if (!file.exists()) {"
+  }
+ ]
+}

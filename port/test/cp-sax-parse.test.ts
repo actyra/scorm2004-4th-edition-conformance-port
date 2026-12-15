@@ -1,32 +1,34 @@
 /**
- * Step 2 of docs/design/cp-xml.md, end to end: the translated Xerces parses every manifest of the Content Package
+ * Steps 2 and 4 of docs/design/cp-xml.md, end to end: ADL's WellformednessSaxParser.performParse, over the translated
+ * Xerces, parses every manifest of the Content Package
  * corpus (the 188 LMS test packages and the mutations, 215 inputs) and gives what the original's did on Java 8:
  *  - oracle/cp-content.golden.json "sax": every call the parser made to its handler, in order, with its arguments and
  *    the locator's line and column at the call; the result; and an exception out of the parse;
- *  - oracle/cp-parse.golden.json "sax": the errors reported, with their ids, and what went to System.err.
+ *  - oracle/cp-parse.golden.json "sax": the errors reported, with their ids, the messages ADL made of them, and what
+ *    went to System.err.
  *
- * The parser is made and used as ADL's ValidatorSaxParser does (configureParser, performParse), through JAXP and on
- * the page's JVM (web/host/jvm.ts): SAXParserFactory.newInstance(), namespace-aware, newSAXParser(), and
- * parse(InputSource, DefaultHandler). ValidatorSaxParser, WellformednessSaxParser and FileHandler are not translated
- * yet, so performParse and inputSource below stand in for them, and the messages ADL makes from the errors are not
- * compared. As in oracle/cp-content.js, the handler is also the parser's LexicalHandler and DeclHandler.
+ * As in oracle/cp-content.js, the recorder extends ADL's class, so that each call is recorded before ADL's own code runs,
+ * and is also the parser's LexicalHandler and DeclHandler. It runs on the page's JVM (web/host/jvm.ts), with the
+ * recordings' default charset Cp1252 (defaultCharset.ts), and is given the path PackageProcessor (step 8) made, with the
+ * folder's name escaped, as recorded.
  */
-import { test } from "node:test";
+import { afterEach, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { setDefaultCharset } from "../src/java/defaultCharset.ts";
+import { setHostFileSystem } from "../src/java/io.ts";
 import { JavaSAXParserFactory } from "../src/java/jaxp.ts";
 import { JavaException } from "../src/java/runtime.ts";
-import { DefaultHandler } from "../src/java/sax.ts";
 import type { JavaDeclHandler, JavaLexicalHandler, JavaSAXParseException, JavaSaxAttributes, JavaSaxLocator, JavaInputSource } from "../src/java/sax.ts";
 import { setSystemErr, setSystemProperty } from "../src/java/system.ts";
-import "../src/org/apache/xerces/jaxp/SAXParserFactoryImpl.ts";
+import { WellformednessSaxParser } from "../src/org/adl/validator/packagechecker/parsers/WellformednessSaxParser.ts";
 import type { SAXParserImpl } from "../src/org/apache/xerces/jaxp/SAXParserImpl.ts";
 import type { XMLLocator } from "../src/org/apache/xerces/xni/XMLLocator.ts";
 import { CP_CONTENT_GOLDEN_PATH, type CpContentGolden } from "../scripts/cp-content-golden.ts";
 import { CP_PARSE_GOLDEN_PATH, type CpParseGolden } from "../scripts/cp-parse-golden.ts";
 import { createJvm } from "../web/host/jvm.ts";
 import { corpusManifests } from "./lib/cp-corpus.ts";
-import { inputSource } from "./lib/cp-source.ts";
+import { corpusPath, seedManifest } from "./lib/cp-file.ts";
 
 const content = JSON.parse(readFileSync(CP_CONTENT_GOLDEN_PATH, "utf8")) as CpContentGolden;
 const parse = JSON.parse(readFileSync(CP_PARSE_GOLDEN_PATH, "utf8")) as CpParseGolden;
@@ -39,7 +41,15 @@ const text = (ch: Uint16Array | null, start: number, length: number): string => 
 };
 
 /** Records every call as oracle/cp-content.js does, and the errors as oracle/cp-parse.js does too. */
-class Recorder extends DefaultHandler implements JavaLexicalHandler, JavaDeclHandler {
+class Recorder extends WellformednessSaxParser implements JavaLexicalHandler, JavaDeclHandler {
+  static make(): Recorder {
+    const o = new Recorder();
+    o.init$();
+    const parser = o.mParser as SAXParserImpl;
+    parser.setProperty("http://xml.org/sax/properties/lexical-handler", o);
+    parser.setProperty("http://xml.org/sax/properties/declaration-handler", o);
+    return o;
+  }
   readonly $lexicalHandler = true;
   readonly $declHandler = true;
   readonly events: unknown[][] = [];
@@ -79,10 +89,9 @@ class Recorder extends DefaultHandler implements JavaLexicalHandler, JavaDeclHan
     this.at("resolveEntity", p, s);
     return super.resolveEntity(p, s);
   }
-  // ADL's three record the error and return.
-  override warning(e: JavaSAXParseException | null): void { this.report("warning", e); }
-  override error(e: JavaSAXParseException | null): void { this.report("error", e); }
-  override fatalError(e: JavaSAXParseException | null): void { this.report("fatalError", e); }
+  override warning(e: JavaSAXParseException | null): void { this.report("warning", e); super.warning(e); }
+  override error(e: JavaSAXParseException | null): void { this.report("error", e); super.error(e); }
+  override fatalError(e: JavaSAXParseException | null): void { this.report("fatalError", e); super.fatalError(e); }
   startDTD(n: Str, p: Str, s: Str): void { this.at("startDTD", n, p, s); }
   endDTD(): void { this.at("endDTD"); }
   startEntity(n: Str): void { this.at("startEntity", n); }
@@ -96,26 +105,29 @@ class Recorder extends DefaultHandler implements JavaLexicalHandler, JavaDeclHan
   externalEntityDecl(n: Str, p: Str, s: Str): void { this.at("externalEntityDecl", n, p, s); }
 }
 
-/** ValidatorSaxParser's configureParser and performParse, with the recorder as ADL's handler. */
-function performParse(bytes: Buffer): { result: boolean | null; thrown: string | null; recorder: Recorder } {
-  const recorder = new Recorder();
-  const factory = JavaSAXParserFactory.newInstance();
-  factory.setNamespaceAware(true);
-  const parser = factory.newSAXParser() as SAXParserImpl;
-  parser.setProperty("http://xml.org/sax/properties/lexical-handler", recorder);
-  parser.setProperty("http://xml.org/sax/properties/declaration-handler", recorder);
+function performParse(id: string): { result: boolean | null; thrown: string | null; recorder: Recorder } {
+  seedManifest(id, manifests.get(id)!);
+  const { rootDirectory, xmlFileName } = parse.inputs.find((i) => i.id === id)!.paths;
+  const recorder = Recorder.make();
   try {
-    parser.parse(inputSource(bytes), recorder);
+    return { result: recorder.performParse(corpusPath(rootDirectory + xmlFileName)), thrown: null, recorder };
   } catch (e) {
     if (!(e instanceof JavaException)) throw e;
-    if (!e.isA("SAXException") && !e.isA("IOException")) return { result: null, thrown: e.toString(), recorder };
-    return { result: false, thrown: null, recorder };
+    return { result: null, thrown: e.toString(), recorder };
   }
-  return { result: recorder.errors.length === 0, thrown: null, recorder };
 }
+const messages = (p: Recorder): unknown[][] => {
+  const list = p.getParseMessages()!;
+  return Array.from({ length: list.size() }, (_, i) => [list.get(i)!.getMessageType(), list.get(i)!.getMessageText()]);
+};
 
 createJvm({ store: null });
 const manifests = corpusManifests();
+beforeEach(() => setDefaultCharset("Cp1252"));
+afterEach(() => {
+  setDefaultCharset("UTF-8");
+  setHostFileSystem(null);
+});
 
 test("the corpus is the goldens' 215 inputs", () => {
   const ids = content.inputs.map((i) => i.id);
@@ -124,14 +136,14 @@ test("the corpus is the goldens' 215 inputs", () => {
   assert.deepEqual(parse.inputs.map((i) => i.id), ids);
 });
 
-test("every input parses to the original's SAX events, errors, result and exception", () => {
+test("every input parses to the original's SAX events, errors, messages, result and exception", () => {
   let err = "";
   setSystemErr((t) => void (err += t));
   const different: string[] = [];
   let events = 0;
   content.inputs.forEach((want, k) => {
     err = "";
-    const got = performParse(manifests.get(want.id)!);
+    const got = performParse(want.id);
     events += got.recorder.events.length;
     const errors = parse.inputs[k].sax;
     // The first event that differs, for the message.
@@ -145,6 +157,8 @@ test("every input parses to the original's SAX events, errors, result and except
     if (got.result !== want.sax.result || got.thrown !== want.sax.thrown) different.push(`${want.id}: ends with ${got.result} ${got.thrown}, not ${want.sax.result} ${want.sax.thrown}`);
     if (got.result !== errors.result || got.thrown !== errors.thrown) different.push(`${want.id}: the parse golden ends with ${errors.result} ${errors.thrown}`);
     if (JSON.stringify(got.recorder.errors) !== JSON.stringify(errors.events)) different.push(`${want.id}: errors ${JSON.stringify(got.recorder.errors)}, not ${JSON.stringify(errors.events)}`);
+    const told = messages(got.recorder);
+    if (JSON.stringify(told) !== JSON.stringify(errors.messages)) different.push(`${want.id}: messages ${JSON.stringify(told)}, not ${JSON.stringify(errors.messages)}`);
     if (JSON.stringify(err === "" ? [] : err.split("\r\n")) !== JSON.stringify(errors.stderr)) different.push(`${want.id}: System.err ${JSON.stringify(err)}, not ${JSON.stringify(errors.stderr)}`);
   });
   assert.deepEqual(different.slice(0, 5), [], `${different.length} differences`);

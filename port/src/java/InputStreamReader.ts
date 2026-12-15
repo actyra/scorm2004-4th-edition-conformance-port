@@ -308,7 +308,7 @@ export class JavaInputStreamReader extends JavaReader {
   private haveLeftoverChar = false;
   private leftoverChar = 0;
 
-  private constructor(input: JavaInputStream, decoder: Decoder) {
+  protected constructor(input: JavaInputStream, decoder: Decoder) {
     super();
     this.in = input;
     this.decoder = decoder;
@@ -339,7 +339,8 @@ export class JavaInputStreamReader extends JavaReader {
    * that stream's exceptions. (chario.ts's JavaFileReader is the SCO test's, read whole as a text.)
    */
   static newFileReader$File(file: JavaFile | null): JavaInputStreamReader {
-    return JavaInputStreamReader.new$O(JavaFileInputStream.new$File(file));
+    const r = JavaInputStreamReader.new$O(JavaFileInputStream.new$File(file));
+    return new StreamFileReader(r.in, r.decoder);
   }
 
   /**
@@ -434,3 +435,8 @@ export class JavaInputStreamReader extends JavaReader {
 }
 
 registerClass(JavaInputStreamReader);
+
+/** java.io.FileReader as newFileReader$File makes it: its parent in all but the name. (The class registered by that name is chario.ts's.) */
+class StreamFileReader extends JavaInputStreamReader {
+  static override readonly $javaName: string = "java.io.FileReader";
+}
