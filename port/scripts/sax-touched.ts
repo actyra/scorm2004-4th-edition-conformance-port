@@ -49,26 +49,29 @@ export function groupTouched(lines: string[]): Record<string, string[]> {
   return sorted;
 }
 
-export function buildSaxTouched(): SaxTouched {
-  const build = join(port, ".build", "sax-touched");
+/** Runs oracle/<driver>.java on Java 8 over the corpus under the tracer: the members whose code ran. `name`: the script's. */
+export function traceCorpus(driver: string, name: string): SaxTouched {
+  const build = join(port, ".build", name);
   rmSync(build, { recursive: true, force: true });
   mkdirSync(build, { recursive: true });
-  run(join(JDK, "bin", "javac.exe"), ["--release", "8", "-nowarn", "-d", build, join(port, "oracle", "SaxParseDriver.java")]);
+  run(join(JDK, "bin", "javac.exe"), ["--release", "8", "-nowarn", "-d", build, join(port, "oracle", `${driver}.java`)]);
   run(join(JDK, "bin", "javac.exe"), ["-d", build, join(port, "oracle", "XercesTouched.java")]);
   const work = mkdtempSync(join(tmpdir(), "cp-parse-"));
   try {
     const corpus = join(work, "corpus");
     writeCorpus(corpus);
     const out = join(work, "touched.txt");
-    const target = [...FLAGS.map((f) => f.replace(/^-J/, "")), "-cp", build, "SaxParseDriver", join(SUITE, "lib"), corpus];
+    const target = [...FLAGS.map((f) => f.replace(/^-J/, "")), "-cp", build, driver, join(SUITE, "lib"), corpus];
     const note = run(join(JDK, "bin", "java.exe"), ["-cp", build, "XercesTouched", out, join(JAVA8, "bin", "java.exe"), ...target]);
     process.stderr.write(note);
     const lines = readFileSync(out, "utf8").split(/\r?\n/).filter((l) => l !== "");
-    return { format: 1, generator: "scripts/sax-touched.ts (oracle/SaxParseDriver.java on Java 8 under oracle/XercesTouched.java)", executed: groupTouched(lines) };
+    return { format: 1, generator: `scripts/${name}.ts (oracle/${driver}.java on Java 8 under oracle/XercesTouched.java)`, executed: groupTouched(lines) };
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
 }
+
+export const buildSaxTouched = (): SaxTouched => traceCorpus("SaxParseDriver", "sax-touched");
 
 export function serializeSaxTouched(s: SaxTouched): string {
   return JSON.stringify(s, null, 1) + "\n";

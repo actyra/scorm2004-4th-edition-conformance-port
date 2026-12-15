@@ -9,14 +9,21 @@
  *   npm run sax-jdk -- --check   exit 1 if the committed list is not what the inputs give
  *
  * A shim added to ledger/jdk-shims.json takes its member off the list at the next run.
+ *
+ * Step 3's list is the same for the Xerces classes that ADL's DOM parse and its calls on the Document need
+ * (scripts/sax-frontier.ts, domRequired): ledger/dom-jdk-todo.json, written and checked with it. The org.w3c.dom
+ * interfaces are the JDK's, so their members are on it too.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadShims } from "./jdk-surface.ts";
+import { domRequired } from "./sax-frontier.ts";
 import { SAX_LOADED_PATH, union, type SaxLoaded } from "./sax-loaded.ts";
 import type { XercesSlice } from "./xerces-slice.ts";
 
 export const SAX_JDK_TODO_PATH = fileURLToPath(new URL("../ledger/sax-jdk-todo.json", import.meta.url));
+export const DOM_JDK_TODO_PATH = fileURLToPath(new URL("../ledger/dom-jdk-todo.json", import.meta.url));
 const SLICE_PATH = fileURLToPath(new URL("../ledger/xerces-slice.json", import.meta.url));
 
 export interface SaxJdkTodo {
@@ -31,11 +38,17 @@ export interface SaxJdkTodo {
 
 export function buildSaxJdkTodo(): SaxJdkTodo {
   const loaded = JSON.parse(readFileSync(SAX_LOADED_PATH, "utf8")) as SaxLoaded;
-  const slice = JSON.parse(readFileSync(SLICE_PATH, "utf8")) as XercesSlice;
-  const shims = loadShims();
   const run = loaded.runs.find((r) => r.verifier === "off");
   if (!run) throw new Error("oracle/sax-loaded.json has no verifier-off run");
-  const classes = union(run);
+  return buildTodo(union(run), "oracle/sax-loaded.json");
+}
+
+/** Step 3's: the classes of domRequired(). */
+export const buildDomJdkTodo = (): SaxJdkTodo => buildTodo([...domRequired().members.keys()].sort(), "oracle/dom-touched.json");
+
+function buildTodo(classes: string[], source: string): SaxJdkTodo {
+  const slice = JSON.parse(readFileSync(SLICE_PATH, "utf8")) as XercesSlice;
+  const shims = loadShims();
   const by = new Map<string, string[]>();
   for (const c of classes) {
     const k = slice.classes[c];
@@ -44,7 +57,7 @@ export function buildSaxJdkTodo(): SaxJdkTodo {
   }
   const missing: Record<string, string[]> = {};
   for (const r of [...by.keys()].sort()) if (!(r in shims)) missing[r] = by.get(r)!.sort();
-  return { format: 1, generator: "scripts/sax-jdk.ts (oracle/sax-loaded.json, ledger/xerces-slice.json, ledger/jdk-shims.json)", classes: classes.length, referenced: by.size, missing };
+  return { format: 1, generator: `scripts/sax-jdk.ts (${source}, ledger/xerces-slice.json, ledger/jdk-shims.json)`, classes: classes.length, referenced: by.size, missing };
 }
 
 export function serializeSaxJdkTodo(t: SaxJdkTodo): string {
@@ -52,16 +65,18 @@ export function serializeSaxJdkTodo(t: SaxJdkTodo): string {
 }
 
 if (process.argv[1]?.endsWith("sax-jdk.ts")) {
-  const text = serializeSaxJdkTodo(buildSaxJdkTodo());
-  if (process.argv.includes("--check")) {
-    if (readFileSync(SAX_JDK_TODO_PATH, "utf8") !== text) {
-      console.error("ledger/sax-jdk-todo.json is not what the inputs give: npm run sax-jdk");
-      process.exit(1);
+  for (const [path, todo] of [[SAX_JDK_TODO_PATH, buildSaxJdkTodo()], [DOM_JDK_TODO_PATH, buildDomJdkTodo()]] as const) {
+    const text = serializeSaxJdkTodo(todo);
+    const name = `ledger/${basename(path)}`;
+    if (process.argv.includes("--check")) {
+      if (readFileSync(path, "utf8") !== text) {
+        console.error(`${name} is not what the inputs give: npm run sax-jdk`);
+        process.exit(1);
+      }
+      console.log(`${name} is current`);
+    } else {
+      writeFileSync(path, text);
+      console.log(`wrote ${name}: ${todo.classes} classes reference ${todo.referenced} members, ${Object.keys(todo.missing).length} not shimmed`);
     }
-    console.log("ledger/sax-jdk-todo.json is current");
-  } else {
-    writeFileSync(SAX_JDK_TODO_PATH, text);
-    const t = JSON.parse(text) as SaxJdkTodo;
-    console.log(`wrote ledger/sax-jdk-todo.json: ${t.classes} classes reference ${t.referenced} members, ${Object.keys(t.missing).length} not shimmed`);
   }
 }

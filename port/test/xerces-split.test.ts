@@ -4,7 +4,7 @@
  * members scripts/sax-frontier.ts's saxRequired() gives for it: the methods the SAX parse runs
  * (oracle/sax-touched.json), every Xerces method their bytecode can call, to a fixpoint, so that each
  * translated method is whole, and the fields those methods use. A missing member is a call a translated method
- * makes into nothing; an extra one is a line no recorded scenario of the parse's needs was written for. A whole
+ * makes into nothing (once a class has a member only step 3 needs, domRequired()'s members are added); an extra one is a line no recorded scenario of the parse's needs was written for. A whole
  * class (unit-level tag) is held to every member of the slice by the ledger (ledger/check.ts R4), not here.
  *
  * A class may be listed instead, with the reason and the pull request that lifts it; the test fails once a
@@ -15,13 +15,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadLedger, measure, XERCES_LIBRARY } from "../ledger/check.ts";
-import { saxRequired } from "../scripts/sax-frontier.ts";
+import { domRequired, saxRequired } from "../scripts/sax-frontier.ts";
 
 const LISTED: Readonly<Record<string, string>> = {};
 
 const ledger = loadLedger();
 const coverage = measure(ledger);
 const { members: required } = saxRequired();
+const { members: dom } = domRequired();
+/** What step 3's layers translated so far add: a class with a member of step 3 alone tagged is held to both steps' members. */
+const needed = (cls: string, tagged: readonly string[]): string[] => {
+  const sax = required.get(cls) ?? [];
+  const both = [...new Set([...sax, ...(dom.get(cls) ?? [])])].sort();
+  return tagged.some((k) => !sax.includes(k) && both.includes(k)) ? both : sax;
+};
 const split = ledger.units
   .filter((u) => u.library === XERCES_LIBRARY && u.kind === "java-class" && !coverage.unitsStarted.has(u.id))
   .map((u) => ({ cls: u.id.slice("java:".length), tagged: u.members.map((m) => m.key).filter((k) => coverage.marks.has(`${u.id}#${k}`)).sort() }))
@@ -33,8 +40,8 @@ test("the ledger reads the Xerces tags without errors, and finds split classes",
 });
 
 for (const { cls, tagged } of split) {
-  test(`${cls}: tagged with exactly the members step 2 needs of it`, () => {
-    const need = required.get(cls) ?? [];
+  test(`${cls}: tagged with exactly the members steps 2 and 3 need of it`, () => {
+    const need = needed(cls, tagged);
     if (LISTED[cls] !== undefined) {
       assert.notDeepEqual(tagged, need, `${cls} is listed (${LISTED[cls]}) but now matches: take it off the list`);
       return;

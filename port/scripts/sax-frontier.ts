@@ -17,7 +17,7 @@
  * how many of them the parse ran, and the class's open members in the slice. -v lists the methods added
  * beyond those the parse ran.
  *
- *   npm run sax-frontier [-- -v]
+ *   npm run sax-frontier [-- -v] [-- --dom]    --dom: step 3's, from oracle/dom-touched.json
  * Deterministic: classes and members sorted.
  */
 import { readFileSync } from "node:fs";
@@ -97,8 +97,13 @@ export interface SaxRequired {
   ran: Map<string, string[]>;
 }
 
-export function saxRequired(): SaxRequired {
-  const touched = (JSON.parse(readFileSync(new URL("../oracle/sax-touched.json", import.meta.url), "utf8")) as { executed: Record<string, string[]> }).executed;
+/** What step 2 needs: the SAX parse. */
+export const saxRequired = (): SaxRequired => required("sax-touched.json");
+/** What step 3 needs: ADL's DOM parse and its calls on the Document (scripts/dom-touched.ts). */
+export const domRequired = (): SaxRequired => required("dom-touched.json");
+
+function required(trace: string): SaxRequired {
+  const touched = (JSON.parse(readFileSync(new URL(`../oracle/${trace}`, import.meta.url), "utf8")) as { executed: Record<string, string[]> }).executed;
   const slice = (JSON.parse(readFileSync(new URL("../ledger/xerces-slice.json", import.meta.url), "utf8")) as { classes: Record<string, { members: string[] }> }).classes;
   const info = loadXercesClasses();
 
@@ -249,7 +254,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const marks = measure(ledger).marks;
   const done = (c: string, k: string): boolean => marks.has(`java:${c}#${k}`);
   const slice = new Map(ledger.units.filter((u) => u.library === XERCES_LIBRARY && u.kind === "java-class").map((u) => [u.id.slice(5), u.members.map((m) => m.key)]));
-  const { members, ran } = saxRequired();
+  const { members, ran } = process.argv.includes("--dom") ? domRequired() : saxRequired();
   const rows: { cls: string; now: string[]; ran: number; open: number; total: number }[] = [];
   for (const [c, ks] of members) {
     const now = ks.filter((k) => k.includes("(") && !done(c, k));
