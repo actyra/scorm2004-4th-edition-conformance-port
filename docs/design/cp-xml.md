@@ -520,9 +520,9 @@ schema validation, comes last.
        classpath lookups, which the configuration PR models as host facts.
      - **The finish line.** The content golden's SAX record is ADL's WellformednessSaxParser's calls, with
        the Locator, and the lexical and declaration handlers' calls; the parse golden's are its
-       ErrorHandler's. WellformednessSaxParser is ADL's (step 4), so (d) closes with a port-side driver that
-       configures JAXP's SAXParser as WellformednessSaxParser does and records the same calls, compared with
-       both goldens for all 215 inputs. The DOM records are step 3's, the schema records step 7's.
+       ErrorHandler's. WellformednessSaxParser is ADL's (step 4), so (d) closed with a port-side driver that
+       configured JAXP's SAXParser as WellformednessSaxParser does and recorded the same calls, compared with
+       both goldens for all 215 inputs; since step 4 the same test runs WellformednessSaxParser itself. The DOM records are step 3's, the schema records step 7's.
      - **The PRs**, each closed by call scenarios recorded on Java 8, at 100% coverage, with plants (method
        counts from `npm run sax-frontier` at #117). The harness has no pull request of its own: a call double
        comes with the first class pull request whose methods call through its interface, so a recorded
@@ -823,7 +823,20 @@ schema validation, comes last.
    that sets mutationEvents to true, is outside it, and the required code only stores false there or puts back what
    it read. And fDOMFilter stays null: only DOMBuilderImpl sets it, which is outside the slice.
    `test/dom-touched.test.ts` holds these facts, the layers and the driver's list.
-4. JAXP SAX and JDOM shims; then the SAX checkers.
+4. The SAX checkers, then JDOM's shim and the checker that uses it. JAXP's SAX classes came with step 2. The PRs:
+
+       15a. How a manifest is opened and parsed: FileHandler, ValidatorSaxParser, WellformednessSaxParser and
+            WellformednessChecker; and UniqueIDSaxParser, which only SchematronValidationDOMParser (step 5) uses.
+       15b. The files a manifest names: SchemaHandler, RequiredFilesSaxParser, ExcessBaggageSaxParser,
+            ResourceHrefSaxParser, RequiredFilesChecker, ResourceHrefChecker and ExcessBaggageChecker.
+       15c. JDOM's shim (SAXBuilder, Document, Element, as far as it is used) and ManifestRootElementChecker.
+
+   `test/cp-checkers.test.ts` runs each checker over the corpus, with the folder and file name the recording has from
+   PackageProcessor, and compares its whole result with Java 8's. It has every input that reached the checker: the
+   original goes no further after a checker that stops the test (19 inputs at WellformednessChecker) or an exception
+   (WF-13, an empty manifest). The two corpus tests that had a stand-in for FileHandler now use FileHandler. With it,
+   WF-27 showed that the path matters: PackageProcessor escapes the folder's name and performParse decodes it, so the
+   tests take the escaped path the golden records.
 5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
 6. Datatypes: `impl/dv` and the schema regular expressions.
 7. Schema loading (XMLSchemaLoader, XSDHandler, the traversers) and validation (XMLSchemaValidator, the

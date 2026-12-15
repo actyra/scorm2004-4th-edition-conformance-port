@@ -17,7 +17,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { setDefaultCharset } from "../src/java/defaultCharset.ts";
-import { JavaFile, JavaFileOutputStream, setHostFileSystem } from "../src/java/io.ts";
+import { setHostFileSystem } from "../src/java/io.ts";
 import { asJava } from "../src/java/runtime.ts";
 import type { JavaSAXParseException } from "../src/java/sax.ts";
 import { ADLDOMParser } from "../src/org/adl/parsers/dom/ADLDOMParser.ts";
@@ -26,8 +26,8 @@ import { CP_CONTENT_GOLDEN_PATH, type CpContentGolden } from "../scripts/cp-cont
 import { CP_DOM_GOLDEN_PATH, type CpAdl, type CpDomGolden } from "../scripts/cp-dom-golden.ts";
 import { createJvm } from "../web/host/jvm.ts";
 import { corpusManifests } from "./lib/cp-corpus.ts";
+import { seedManifest } from "./lib/cp-file.ts";
 import { parting, walk } from "./lib/cp-walk.ts";
-import { MemoryFileSystem } from "./lib/memory-fs.ts";
 
 type Event = [string, string | null, number, number, string | null, string | null];
 interface Dom {
@@ -42,7 +42,6 @@ const parses = JSON.parse(readFileSync(new URL("../oracle/cp-parse.golden.json",
 const content = JSON.parse(readFileSync(CP_CONTENT_GOLDEN_PATH, "utf8")) as CpContentGolden;
 const gathered = JSON.parse(readFileSync(CP_DOM_GOLDEN_PATH, "utf8")) as CpDomGolden;
 const manifests = corpusManifests();
-const CORPUS = "C:\\corpus";
 
 /** ADL's class with each call on its three handler methods recorded before ADL's own code runs, as oracle/cp-parse.js. */
 class Recorder extends ADLDOMParser {
@@ -85,13 +84,7 @@ const namespaces = (parser: ADLDOMParser): (string | null)[] => {
 };
 
 function run(id: string): { parser: Recorder; thrown: string | null } {
-  const folder = `${CORPUS}\\${id}`;
-  setHostFileSystem(new MemoryFileSystem([CORPUS, folder]));
-  const path = folder + "\\imsmanifest.xml";
-  const bytes = manifests.get(id)!;
-  const w = JavaFileOutputStream.new$File(new JavaFile(path));
-  w.write$BII(bytes, 0, bytes.length);
-  w.close();
+  const path = seedManifest(id, manifests.get(id)!);
   messages();
   const parser = Recorder.make();
   let thrown: string | null = null;
