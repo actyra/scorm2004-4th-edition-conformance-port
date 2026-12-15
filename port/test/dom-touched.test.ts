@@ -47,7 +47,15 @@ test("the driver calls every DOM and Xerces member ADL's classes refer to, all o
 test("no layer refers to a later one", () => {
   assert.deepEqual(upwardReferences(), []);
   const count = (l: string): number => [...domRequired().members.keys()].filter((c) => layerOf(c) === l).length;
-  assert.deepEqual(["core", "document", "deferred", "parser"].map(count), [28, 7, 16, 2]);
+  assert.deepEqual(["core", "document", "deferred", "parser"].map(count), [29, 7, 16, 2]);
+  // Every class has one: layerOf throws otherwise. DOMErrorHandlerWrapper is made by CoreDocumentImpl's constructor.
+  assert.equal(layerOf("org.apache.xerces.util.DOMErrorHandlerWrapper"), "core");
+  assert.throws(() => layerOf("org.apache.xerces.impl.xs.XMLSchemaValidator"), /is in no layer/);
+});
+
+test("NodeImpl.cloneNode's clone() runs CoreDocumentImpl's override", () => {
+  // It calls java.lang.Object.clone() on `this`, which the frontier once took for an array's.
+  assert.ok(domRequired().members.get("org.apache.xerces.dom.CoreDocumentImpl")!.includes("clone()Ljava/lang/Object;"));
 });
 
 test("nothing in the suite turns mutation events on, or sets a DOMBuilderFilter", () => {

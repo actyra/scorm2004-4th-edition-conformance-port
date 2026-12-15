@@ -26,6 +26,8 @@ import { decode, OP } from "./lib/bytecode.ts";
 import { loadXercesClasses } from "./xerces-slice.ts";
 
 const ACC_ABSTRACT = 0x0400;
+const ACC_STATIC = 0x0008;
+const ALOAD_0 = 0x2a;
 const dots = (s: string): string => s.replace(/\//g, ".");
 
 /** Whether an instruction of `cls`'s method `sig` that names `target` lies in a held arm. */
@@ -184,7 +186,8 @@ function required(trace: string): SaxRequired {
       initialize(c);
       const m = ci.methods.find((mm) => mm.name + mm.descriptor === sig);
       if (!m || m.code === null) continue;
-      for (const ins of decode(m.code)) {
+      const code = decode(m.code);
+      for (const [at, ins] of code.entries()) {
         if (ins.cp === undefined) continue;
         if (ins.op === OP.new) {
           const n = dots(ci.pool.className(ins.cp) ?? "");
@@ -201,10 +204,17 @@ function required(trace: string): SaxRequired {
           // A call on a JDK owner: an instance call is virtual, resolved in the Xerces classes that override it;
           // and the JDK's body calls back (JDK_CALLBACKS), static calls too (String.valueOf).
           const k = `${owner}#${r.name}${r.descriptor}`;
-          // Object.clone is protected: javac lets a class call it on another object only through the class's
-          // own type, which names that class as owner, so a virtual call on java.lang.Object is an array's
-          // (all 14 in the required code are a getstatic String[] then clone, #119).
-          if (k === ARRAY_CLONE) continue;
+          // Object.clone is an array's where the instruction before reads a field of an array type (the 14 of the
+          // SAX parse are a getstatic String[], #119). On `this` (aload_0) it is the class's own, and runs the
+          // override of any subclass: NodeImpl.cloneNode's. Any other receiver is refused, to be looked at.
+          if (k === ARRAY_CLONE) {
+            const before = code[at - 1];
+            const field = before?.cp === undefined ? null : ci.pool.memberRef(before.cp);
+            if (field?.kind === "field" && field.descriptor.startsWith("[")) continue;
+            if (before?.op !== ALOAD_0 || (m.access & ACC_STATIC) !== 0) throw new Error(`${c}#${sig}: a clone() whose receiver is not known`);
+            virtual.set(`${c}#clone`, [c, r.name + r.descriptor]);
+            continue;
+          }
           if (ins.op !== OP.invokestatic && ins.op !== OP.invokespecial) jdkCall(k);
           else for (const n of JDK_CALLBACKS[k] ?? []) jdkCall(n);
         }
