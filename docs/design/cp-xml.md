@@ -211,8 +211,8 @@ slip in.
    shim of Saxon's behavior on this input (the main design's non-goal: "the shim reproduces the used
    behavior"), and it is uncounted.
 3. **JDOM, Jaxen and Ant zip:** shims of the members ADL uses, over the translated Xerces. JDOM's
-   `SAXBuilder` and ADL's JAXP `SAXParserFactory` both parse with Xerces 2.1.0. One fixed Jaxen expression
-   is used, `imscp:manifest/imscp:manifest`.
+   `SAXBuilder` and ADL's JAXP `SAXParserFactory` both parse with Xerces 2.1.0. ADL's Jaxen
+   expressions are fixed paths, but four of them hold identifiers from the manifest, between single quotes (step 5).
 
 4. **Types named only in descriptors** (decided in #87). CoreDocumentImpl's `fSymbolTable` is declared as
    ShadowedSymbolTable, which is not in the slice. No code of ShadowedSymbolTable runs, and the field only
@@ -874,7 +874,26 @@ schema validation, comes last.
    **A document that never ends.** Xerces 2.1.0 loops for ever on a control character in the system ID of a DOCTYPE,
    and the translation keeps it. WellformednessChecker parses the manifest before JDOM does, so the original hangs
    there. Step 8 looks at it again, with the other endless loop (ADLDOMParser.pruneTree).
-5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
+5. The Schematron checkers. The PRs:
+       5a. JDOM's XPath over Jaxen 1.1.1, and the members of JDOM's Element and Attribute that the rest needs.
+       5b. The Schematron engine, against recordings of Saxon 8.8.
+       5c. SchematronValidationDOMParser, SchematronResultContentHandler, SubmanifestChecker and
+           ApplicationProfileChecker.
+
+   **An identifier with a quote.** SchematronValidationDOMParser writes identifiers into its XPath expressions between
+   single quotes. A single quote in one ends the literal, and what follows is read as XPath: nearly always an error, which
+   ADL's code catches, and sometimes an expression with another meaning ("a' or 'b'='b" selects every resource). So
+   `src/java/jaxen.ts` has Jaxen's lexer and parser whole. Its evaluation has what ADL's expressions need and the
+   operators, axes and functions listed there; anything else is refused by a plain error that names it.
+   Such an identifier does get this far: it is no valid xs:ID, but a failed SchemaValidationChecker does not stop the
+   test, and SubmanifestChecker comes before it. So a refusal is a difference from the original that a package can reach,
+   with an identifier made to be XPath of a kind the port does not evaluate. The test lists them (NOT_IN_PORT).
+   `oracle/cp-jaxen.js` records what JDOM gives for each case of `scripts/cp-jaxen-cases.ts` on Java 8
+   (`npm run cp-jaxen-golden`).
+   **A temporary folder with a space in its path.** SchematronValidationDOMParser copies a stylesheet there and names
+   it with URLEncoder, which writes a space as "+". Saxon then finds no such file, and the checkers fail with "An error
+   occurred while validating the Content Package against the SCORM Application Profile Requirements", whatever the
+   package. Seen on Java 8; 5c decides what the port does.
 6. Datatypes: `impl/dv` and the schema regular expressions.
 7. Schema loading (XMLSchemaLoader, XSDHandler, the traversers) and validation (XMLSchemaValidator, the
    content models); then SchemaValidationDOMParser. Also NonValidatingConfiguration, the third configuration in
@@ -910,4 +929,6 @@ Steps 2 and 6 to 7 are each likely several PRs.
   - The same PR covers Joda-Time 1.1 (Apache License 2.0), whose 64 translated files were already on main.
   - JDOM 1.1 has its own license, in the jar's META-INF and kept in `third-party/jdom-1.1/`. `src/java/jdom.ts` is
     written from its classes, so it begins with that text, and the acknowledgment is in the same places.
+  - Jaxen 1.1.1 likewise: its license is in `third-party/jaxen-1.1.1/`, and `src/java/jaxen.ts` begins with it. It asks
+    for no acknowledgment.
   - Saxon is not mentioned in ADL's readme, and Saxon is not translated here.

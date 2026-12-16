@@ -289,6 +289,7 @@ const NOTICES: [string, string][] = [
   ["third-party/joda-time-1.1/NOTICE.txt", "third-party/joda-time-1.1/NOTICE.txt"],
   ["third-party/xerces-j-2.1.0/LICENSE.txt", "third-party/xerces-j-2.1.0/LICENSE"],
   ["third-party/jdom-1.1/LICENSE.txt", "third-party/jdom-1.1/LICENSE.txt"],
+  ["third-party/jaxen-1.1.1/LICENSE.txt", "third-party/jaxen-1.1.1/LICENSE.txt"],
 ];
 for (const [to, from] of NOTICES) {
   mkdirSync(dirname(join(site, to)), { recursive: true });

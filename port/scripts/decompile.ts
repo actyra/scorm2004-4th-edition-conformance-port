@@ -1,7 +1,7 @@
 /**
  * Regenerates the reading source for the translation: decompiles ADL's eight jars, joda-time-1.1.jar and
- * xercesImpl.jar (slices of both are translated too; docs/design/joda-slice.md, cp-xml.md) and jdom.jar (a shim,
- * src/java/jdom.ts) from legacy/ with two independent decompilers into port/decompiled/ (git-ignored; never hand-edited).
+ * xercesImpl.jar (slices of both are translated too; docs/design/joda-slice.md, cp-xml.md) and jdom.jar and jaxen-1.1.1.jar
+ * (shims, src/java/jdom.ts and jaxen.ts) from legacy/ with two independent decompilers into port/decompiled/ (git-ignored; never hand-edited).
  *
  *   node --experimental-strip-types scripts/decompile.ts
  *
@@ -58,8 +58,8 @@ async function tool(name: keyof typeof DECOMPILERS): Promise<string> {
 }
 
 const java = javaExe();
-/** ADL's jars, the third-party jars the port translates a slice of (docs/design/joda-slice.md, cp-xml.md), and jdom.jar, read for its shim. */
-const JARS = [...ADL_JARS, "joda-time-1.1", "xercesImpl", "jdom"];
+/** ADL's jars, the third-party jars the port translates a slice of (docs/design/joda-slice.md, cp-xml.md), and jdom.jar and jaxen-1.1.1.jar, read for their shims. */
+const JARS = [...ADL_JARS, "joda-time-1.1", "xercesImpl", "jdom", "jaxen-1.1.1"];
 const classpath = JARS.map((j) => join(SUITE, "lib", `${j}.jar`)).join(process.platform === "win32" ? ";" : ":");
 const cfr = await tool("cfr");
 const vf = await tool("vineflower");

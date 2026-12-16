@@ -15,1127 +15,1127 @@
   {
    "name": "jdom#constructor: statement dropped (jdom.ts line 112)",
    "file": "src/java/jdom.ts",
-   "from": "    this.cause$ = cause;",
-   "to": "    ;"
+   "from": "    super(\"JDOMParseException\", message);\n    this.cause$ = cause;",
+   "to": "    super(\"JDOMParseException\", message);\n    ;"
   },
   {
-   "name": "jdom#getCause: statement dropped (jdom.ts line 124)",
+   "name": "jdom#getCause: statement dropped (jdom.ts line 139)",
    "file": "src/java/jdom.ts",
    "from": "  throw new JavaException(javaClass, message);\n};",
    "to": "  throw new JavaException(javaClass, message);\n;"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 128)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 143)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri === \"\") return null;",
    "to": "  if (!(uri === \"\")) return null;"
   },
   {
-   "name": "jdom#getCause: text \"\" (jdom.ts line 128)",
+   "name": "jdom#getCause: text \"\" (jdom.ts line 143)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri === \"\") return null;",
    "to": "  if (uri === \"Q\") return null;"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 129)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 144)",
    "file": "src/java/jdom.ts",
    "from": "  if (javaDigit(uri[0]) !== -1) return \"Namespace URIs cannot begin with a number\";",
    "to": "  if (!(javaDigit(uri[0]) !== -1)) return \"Namespace URIs cannot begin with a number\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 129)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 144)",
    "file": "src/java/jdom.ts",
    "from": "  if (javaDigit(uri[0]) !== -1) return \"Namespace URIs cannot begin with a number\";",
    "to": "  if (javaDigit(uri[1]) !== -1) return \"Namespace URIs cannot begin with a number\";"
   },
   {
-   "name": "jdom#getCause: text \"Namespace URIs cannot begin with a number\" (jdom.ts line 129)",
+   "name": "jdom#getCause: text \"Namespace URIs cannot begin with a number\" (jdom.ts line 144)",
    "file": "src/java/jdom.ts",
    "from": "  if (javaDigit(uri[0]) !== -1) return \"Namespace URIs cannot begin with a number\";",
    "to": "  if (javaDigit(uri[0]) !== -1) return \"Namespace URIs cannot begin with a numberQ\";"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 130)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 145)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"$\") return \"Namespace URIs cannot begin with a dollar sign ($)\";",
    "to": "  if (!(uri[0] === \"$\")) return \"Namespace URIs cannot begin with a dollar sign ($)\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 130)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 145)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"$\") return \"Namespace URIs cannot begin with a dollar sign ($)\";",
    "to": "  if (uri[1] === \"$\") return \"Namespace URIs cannot begin with a dollar sign ($)\";"
   },
   {
-   "name": "jdom#getCause: text \"$\" (jdom.ts line 130)",
+   "name": "jdom#getCause: text \"$\" (jdom.ts line 145)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"$\") return \"Namespace URIs cannot begin with a dollar sign ($)\";",
    "to": "  if (uri[0] === \"$Q\") return \"Namespace URIs cannot begin with a dollar sign ($)\";"
   },
   {
-   "name": "jdom#getCause: text \"Namespace URIs cannot begin with a dollar sign ($)\" (jdom.ts line 130)",
+   "name": "jdom#getCause: text \"Namespace URIs cannot begin with a dollar sign ($)\" (jdom.ts line 145)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"$\") return \"Namespace URIs cannot begin with a dollar sign ($)\";",
    "to": "  if (uri[0] === \"$\") return \"Namespace URIs cannot begin with a dollar sign ($)Q\";"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 131)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 146)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"-\") return \"Namespace URIs cannot begin with a hyphen (-)\";",
    "to": "  if (!(uri[0] === \"-\")) return \"Namespace URIs cannot begin with a hyphen (-)\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 131)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 146)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"-\") return \"Namespace URIs cannot begin with a hyphen (-)\";",
    "to": "  if (uri[1] === \"-\") return \"Namespace URIs cannot begin with a hyphen (-)\";"
   },
   {
-   "name": "jdom#getCause: text \"-\" (jdom.ts line 131)",
+   "name": "jdom#getCause: text \"-\" (jdom.ts line 146)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"-\") return \"Namespace URIs cannot begin with a hyphen (-)\";",
    "to": "  if (uri[0] === \"-Q\") return \"Namespace URIs cannot begin with a hyphen (-)\";"
   },
   {
-   "name": "jdom#getCause: text \"Namespace URIs cannot begin with a hyphen (-)\" (jdom.ts line 131)",
+   "name": "jdom#getCause: text \"Namespace URIs cannot begin with a hyphen (-)\" (jdom.ts line 146)",
    "file": "src/java/jdom.ts",
    "from": "  if (uri[0] === \"-\") return \"Namespace URIs cannot begin with a hyphen (-)\";",
    "to": "  if (uri[0] === \"-\") return \"Namespace URIs cannot begin with a hyphen (-)Q\";"
   },
   {
-   "name": "jdom#getCause: operator && (jdom.ts line 137)",
+   "name": "jdom#getCause: operator && (jdom.ts line 152)",
    "file": "src/java/jdom.ts",
    "from": "  return c !== 0xbe6 && XML_DIGITS.some((d) => c >= d && c <= d + 9);",
    "to": "  return c !== 0xbe6 || XML_DIGITS.some((d) => c >= d && c <= d + 9);"
   },
   {
-   "name": "jdom#getCause: operator && (jdom.ts line 137, 2)",
+   "name": "jdom#getCause: operator && (jdom.ts line 152, 2)",
    "file": "src/java/jdom.ts",
    "from": "  return c !== 0xbe6 && XML_DIGITS.some((d) => c >= d && c <= d + 9);",
    "to": "  return c !== 0xbe6 && XML_DIGITS.some((d) => c >= d || c <= d + 9);"
   },
   {
-   "name": "jdom#getCause: operator !== (jdom.ts line 137)",
+   "name": "jdom#getCause: operator !== (jdom.ts line 152)",
    "file": "src/java/jdom.ts",
    "from": "  return c !== 0xbe6 && XML_DIGITS.some((d) => c >= d && c <= d + 9);",
    "to": "  return c === 0xbe6 && XML_DIGITS.some((d) => c >= d && c <= d + 9);"
   },
   {
-   "name": "jdom#getCause: number 9 (jdom.ts line 137)",
+   "name": "jdom#getCause: number 9 (jdom.ts line 152)",
    "file": "src/java/jdom.ts",
    "from": "  return c !== 0xbe6 && XML_DIGITS.some((d) => c >= d && c <= d + 9);",
    "to": "  return c !== 0xbe6 && XML_DIGITS.some((d) => c >= d && c <= d + 10);"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 140)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 155)",
    "file": "src/java/jdom.ts",
    "from": "  if (isXMLDigit(prefix.charCodeAt(0))) return \"Namespace prefixes cannot begin with a number\";",
    "to": "  if (!(isXMLDigit(prefix.charCodeAt(0)))) return \"Namespace prefixes cannot begin with a number\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 140)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 155)",
    "file": "src/java/jdom.ts",
    "from": "  if (isXMLDigit(prefix.charCodeAt(0))) return \"Namespace prefixes cannot begin with a number\";",
    "to": "  if (isXMLDigit(prefix.charCodeAt(1))) return \"Namespace prefixes cannot begin with a number\";"
   },
   {
-   "name": "jdom#getCause: text \"Namespace prefixes cannot begin with a number\" (jdom.ts line 140)",
+   "name": "jdom#getCause: text \"Namespace prefixes cannot begin with a number\" (jdom.ts line 155)",
    "file": "src/java/jdom.ts",
    "from": "  if (isXMLDigit(prefix.charCodeAt(0))) return \"Namespace prefixes cannot begin with a number\";",
    "to": "  if (isXMLDigit(prefix.charCodeAt(0))) return \"Namespace prefixes cannot begin with a numberQ\";"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 141)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 156)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \"-\") return \"Namespace prefixes cannot begin with a hyphen (-)\";",
    "to": "  if (!(prefix[0] === \"-\")) return \"Namespace prefixes cannot begin with a hyphen (-)\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 141)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 156)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \"-\") return \"Namespace prefixes cannot begin with a hyphen (-)\";",
    "to": "  if (prefix[1] === \"-\") return \"Namespace prefixes cannot begin with a hyphen (-)\";"
   },
   {
-   "name": "jdom#getCause: text \"-\" (jdom.ts line 141)",
+   "name": "jdom#getCause: text \"-\" (jdom.ts line 156)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \"-\") return \"Namespace prefixes cannot begin with a hyphen (-)\";",
    "to": "  if (prefix[0] === \"-Q\") return \"Namespace prefixes cannot begin with a hyphen (-)\";"
   },
   {
-   "name": "jdom#getCause: text \"Namespace prefixes cannot begin with a hyphen (-)\" (jdom.ts line 141)",
+   "name": "jdom#getCause: text \"Namespace prefixes cannot begin with a hyphen (-)\" (jdom.ts line 156)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \"-\") return \"Namespace prefixes cannot begin with a hyphen (-)\";",
    "to": "  if (prefix[0] === \"-\") return \"Namespace prefixes cannot begin with a hyphen (-)Q\";"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 142)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 157)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \".\") return \"Namespace prefixes cannot begin with a period (.)\";",
    "to": "  if (!(prefix[0] === \".\")) return \"Namespace prefixes cannot begin with a period (.)\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 142)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 157)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \".\") return \"Namespace prefixes cannot begin with a period (.)\";",
    "to": "  if (prefix[1] === \".\") return \"Namespace prefixes cannot begin with a period (.)\";"
   },
   {
-   "name": "jdom#getCause: text \".\" (jdom.ts line 142)",
+   "name": "jdom#getCause: text \".\" (jdom.ts line 157)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \".\") return \"Namespace prefixes cannot begin with a period (.)\";",
    "to": "  if (prefix[0] === \".Q\") return \"Namespace prefixes cannot begin with a period (.)\";"
   },
   {
-   "name": "jdom#getCause: text \"Namespace prefixes cannot begin with a period (.)\" (jdom.ts line 142)",
+   "name": "jdom#getCause: text \"Namespace prefixes cannot begin with a period (.)\" (jdom.ts line 157)",
    "file": "src/java/jdom.ts",
    "from": "  if (prefix[0] === \".\") return \"Namespace prefixes cannot begin with a period (.)\";",
    "to": "  if (prefix[0] === \".\") return \"Namespace prefixes cannot begin with a period (.)Q\";"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 143)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 158)",
    "file": "src/java/jdom.ts",
    "from": "  if (javaToLowerCase(prefix).startsWith(\"xml\")) return 'Namespace prefixes cannot begin with \"xml\" in any combination of case';",
    "to": "  if (!(javaToLowerCase(prefix).startsWith(\"xml\"))) return 'Namespace prefixes cannot begin with \"xml\" in any combination of case';"
   },
   {
-   "name": "jdom#getCause: text \"xml\" (jdom.ts line 143)",
+   "name": "jdom#getCause: text \"xml\" (jdom.ts line 158)",
    "file": "src/java/jdom.ts",
    "from": "  if (javaToLowerCase(prefix).startsWith(\"xml\")) return 'Namespace prefixes cannot begin with \"xml\" in any combination of case';",
    "to": "  if (javaToLowerCase(prefix).startsWith(\"xmlQ\")) return 'Namespace prefixes cannot begin with \"xml\" in any combination of case';"
   },
   {
-   "name": "jdom#getCause: text \"xml\" (jdom.ts line 143, 2)",
+   "name": "jdom#getCause: text \"xml\" (jdom.ts line 158, 2)",
    "file": "src/java/jdom.ts",
    "from": "  if (javaToLowerCase(prefix).startsWith(\"xml\")) return 'Namespace prefixes cannot begin with \"xml\" in any combination of case';",
    "to": "  if (javaToLowerCase(prefix).startsWith(\"xml\")) return 'Namespace prefixes cannot begin with \"xmlQ\" in any combination of case';"
   },
   {
-   "name": "jdom#getCause: condition negated (jdom.ts line 147)",
+   "name": "jdom#getCause: condition negated (jdom.ts line 162)",
    "file": "src/java/jdom.ts",
    "from": "  if (name === \"\") return \"XML names cannot be null or empty\";",
    "to": "  if (!(name === \"\")) return \"XML names cannot be null or empty\";"
   },
   {
-   "name": "jdom#getCause: text \"\" (jdom.ts line 147)",
+   "name": "jdom#getCause: text \"\" (jdom.ts line 162)",
    "file": "src/java/jdom.ts",
    "from": "  if (name === \"\") return \"XML names cannot be null or empty\";",
    "to": "  if (name === \"Q\") return \"XML names cannot be null or empty\";"
   },
   {
-   "name": "jdom#getCause: text \"XML names cannot be null or empty\" (jdom.ts line 147)",
+   "name": "jdom#getCause: text \"XML names cannot be null or empty\" (jdom.ts line 162)",
    "file": "src/java/jdom.ts",
    "from": "  if (name === \"\") return \"XML names cannot be null or empty\";",
    "to": "  if (name === \"\") return \"XML names cannot be null or emptyQ\";"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 148)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 163)",
    "file": "src/java/jdom.ts",
    "from": "  return XMLChar.isNameStart(name.charCodeAt(0)) ? null : `XML names cannot begin with the character \"${name[0]}\"`;",
    "to": "  return XMLChar.isNameStart(name.charCodeAt(1)) ? null : `XML names cannot begin with the character \"${name[0]}\"`;"
   },
   {
-   "name": "jdom#getCause: number 0 (jdom.ts line 148, 2)",
+   "name": "jdom#getCause: number 0 (jdom.ts line 163, 2)",
    "file": "src/java/jdom.ts",
    "from": "  return XMLChar.isNameStart(name.charCodeAt(0)) ? null : `XML names cannot begin with the character \"${name[0]}\"`;",
    "to": "  return XMLChar.isNameStart(name.charCodeAt(0)) ? null : `XML names cannot begin with the character \"${name[1]}\"`;"
   },
   {
-   "name": "jdom#getCause: text \"${name[0]}\" (jdom.ts line 148)",
+   "name": "jdom#getCause: text \"${name[0]}\" (jdom.ts line 163)",
    "file": "src/java/jdom.ts",
    "from": "  return XMLChar.isNameStart(name.charCodeAt(0)) ? null : `XML names cannot begin with the character \"${name[0]}\"`;",
    "to": "  return XMLChar.isNameStart(name.charCodeAt(0)) ? null : `XML names cannot begin with the character \"${name[0]}Q\"`;"
   },
   {
-   "name": "jdom#getCause: text \"IllegalNameException\" (jdom.ts line 150)",
+   "name": "jdom#getCause: text \"IllegalNameException\" (jdom.ts line 165)",
    "file": "src/java/jdom.ts",
    "from": "const illegalName = (name: string, construct: string, reason: string): never => refuse(\"IllegalNameException\", `The name \"${name}\" is not legal for JDOM/XML ${construct}s: ${reason}.`);",
    "to": "const illegalName = (name: string, construct: string, reason: string): never => refuse(\"IllegalNameExceptionQ\", `The name \"${name}\" is not legal for JDOM/XML ${construct}s: ${reason}.`);"
   },
   {
-   "name": "jdom#getCause: text \"${name}\" (jdom.ts line 150)",
+   "name": "jdom#getCause: text \"${name}\" (jdom.ts line 165)",
    "file": "src/java/jdom.ts",
    "from": "const illegalName = (name: string, construct: string, reason: string): never => refuse(\"IllegalNameException\", `The name \"${name}\" is not legal for JDOM/XML ${construct}s: ${reason}.`);",
    "to": "const illegalName = (name: string, construct: string, reason: string): never => refuse(\"IllegalNameException\", `The name \"${name}Q\" is not legal for JDOM/XML ${construct}s: ${reason}.`);"
   },
   {
-   "name": "jdom#getCause: text \"\" (jdom.ts line 154)",
+   "name": "jdom#getCause: text \"\" (jdom.ts line 169)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly NO_NAMESPACE = new JdomNamespace(\"\", \"\");",
    "to": "  static readonly NO_NAMESPACE = new JdomNamespace(\"Q\", \"\");"
   },
   {
-   "name": "jdom#getCause: text \"\" (jdom.ts line 154, 2)",
+   "name": "jdom#getCause: text \"\" (jdom.ts line 169, 2)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly NO_NAMESPACE = new JdomNamespace(\"\", \"\");",
    "to": "  static readonly NO_NAMESPACE = new JdomNamespace(\"\", \"Q\");"
   },
   {
-   "name": "jdom#getCause: text \"|\" (jdom.ts line 156)",
+   "name": "jdom#getCause: text \"|\" (jdom.ts line 171)",
    "file": "src/java/jdom.ts",
    "from": "    [\"|\", JdomNamespace.NO_NAMESPACE],",
    "to": "    [\"|Q\", JdomNamespace.NO_NAMESPACE],"
   },
   {
-   "name": "jdom#getCause: number 1998 (jdom.ts line 157)",
+   "name": "jdom#getCause: number 1998 (jdom.ts line 172)",
    "file": "src/java/jdom.ts",
    "from": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],",
    "to": "    [\"xml|http://www.w3.org/XML/1999/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],"
   },
   {
-   "name": "jdom#getCause: number 1998 (jdom.ts line 157, 2)",
+   "name": "jdom#getCause: number 1998 (jdom.ts line 172, 2)",
    "file": "src/java/jdom.ts",
    "from": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],",
    "to": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1999/namespace\")],"
   },
   {
-   "name": "jdom#getCause: text \"xml|http://www.w3.org/XML/1998/namespace\" (jdom.ts line 157)",
+   "name": "jdom#getCause: text \"xml|http://www.w3.org/XML/1998/namespace\" (jdom.ts line 172)",
    "file": "src/java/jdom.ts",
    "from": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],",
    "to": "    [\"xml|http://www.w3.org/XML/1998/namespaceQ\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],"
   },
   {
-   "name": "jdom#getCause: text \"xml\" (jdom.ts line 157)",
+   "name": "jdom#getCause: text \"xml\" (jdom.ts line 172)",
    "file": "src/java/jdom.ts",
    "from": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],",
    "to": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xmlQ\", \"http://www.w3.org/XML/1998/namespace\")],"
   },
   {
-   "name": "jdom#getCause: text \"http://www.w3.org/XML/1998/namespace\" (jdom.ts line 157)",
+   "name": "jdom#getCause: text \"http://www.w3.org/XML/1998/namespace\" (jdom.ts line 172)",
    "file": "src/java/jdom.ts",
    "from": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespace\")],",
    "to": "    [\"xml|http://www.w3.org/XML/1998/namespace\", new JdomNamespace(\"xml\", \"http://www.w3.org/XML/1998/namespaceQ\")],"
   },
   {
-   "name": "jdom#getCause: statement dropped (jdom.ts line 158)",
+   "name": "jdom#getCause: statement dropped (jdom.ts line 173)",
    "file": "src/java/jdom.ts",
    "from": "  ]);",
    "to": "  ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 162)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 177)",
    "file": "src/java/jdom.ts",
    "from": "    this.prefix = prefix;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 163)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 178)",
    "file": "src/java/jdom.ts",
    "from": "    this.uri = uri;",
    "to": "    ;"
   },
   {
-   "name": "jdom#getNamespace: operator || (jdom.ts line 167)",
+   "name": "jdom#getNamespace: operator || (jdom.ts line 182)",
    "file": "src/java/jdom.ts",
    "from": "    const uri = address === null || javaTrim(address) === \"\" ? \"\" : address;",
    "to": "    const uri = address === null && javaTrim(address) === \"\" ? \"\" : address;"
   },
   {
-   "name": "jdom#getNamespace: operator === (jdom.ts line 167)",
+   "name": "jdom#getNamespace: operator === (jdom.ts line 182)",
    "file": "src/java/jdom.ts",
    "from": "    const uri = address === null || javaTrim(address) === \"\" ? \"\" : address;",
    "to": "    const uri = address !== null || javaTrim(address) === \"\" ? \"\" : address;"
   },
   {
-   "name": "jdom#getNamespace: operator === (jdom.ts line 167, 2)",
+   "name": "jdom#getNamespace: operator === (jdom.ts line 182, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const uri = address === null || javaTrim(address) === \"\" ? \"\" : address;",
    "to": "    const uri = address === null || javaTrim(address) !== \"\" ? \"\" : address;"
   },
   {
-   "name": "jdom#getNamespace: text \"\" (jdom.ts line 167)",
+   "name": "jdom#getNamespace: text \"\" (jdom.ts line 182)",
    "file": "src/java/jdom.ts",
    "from": "    const uri = address === null || javaTrim(address) === \"\" ? \"\" : address;",
    "to": "    const uri = address === null || javaTrim(address) === \"Q\" ? \"\" : address;"
   },
   {
-   "name": "jdom#getNamespace: text \"\" (jdom.ts line 167, 2)",
+   "name": "jdom#getNamespace: text \"\" (jdom.ts line 182, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const uri = address === null || javaTrim(address) === \"\" ? \"\" : address;",
    "to": "    const uri = address === null || javaTrim(address) === \"\" ? \"Q\" : address;"
   },
   {
-   "name": "jdom#getNamespace: condition negated (jdom.ts line 171)",
+   "name": "jdom#getNamespace: condition negated (jdom.ts line 186)",
    "file": "src/java/jdom.ts",
    "from": "    if (ns !== undefined) return ns;",
    "to": "    if (!(ns !== undefined)) return ns;"
   },
   {
-   "name": "jdom#getNamespace: operator !== (jdom.ts line 173)",
+   "name": "jdom#getNamespace: operator !== (jdom.ts line 188)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(prefix, \"Namespace prefix\", reason);",
    "to": "    if (reason === null) illegalName(prefix, \"Namespace prefix\", reason);"
   },
   {
-   "name": "jdom#getNamespace: text \"Namespace prefix\" (jdom.ts line 173)",
+   "name": "jdom#getNamespace: text \"Namespace prefix\" (jdom.ts line 188)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(prefix, \"Namespace prefix\", reason);",
    "to": "    if (reason !== null) illegalName(prefix, \"Namespace prefixQ\", reason);"
   },
   {
-   "name": "jdom#getNamespace: statement dropped (jdom.ts line 174)",
+   "name": "jdom#getNamespace: statement dropped (jdom.ts line 189)",
    "file": "src/java/jdom.ts",
    "from": "    reason = refusedAddress(uri);",
    "to": "    ;"
   },
   {
-   "name": "jdom#getNamespace: operator !== (jdom.ts line 175)",
+   "name": "jdom#getNamespace: operator !== (jdom.ts line 190)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(uri, \"Namespace URI\", reason);",
    "to": "    if (reason === null) illegalName(uri, \"Namespace URI\", reason);"
   },
   {
-   "name": "jdom#getNamespace: text \"Namespace URI\" (jdom.ts line 175)",
+   "name": "jdom#getNamespace: text \"Namespace URI\" (jdom.ts line 190)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(uri, \"Namespace URI\", reason);",
    "to": "    if (reason !== null) illegalName(uri, \"Namespace URIQ\", reason);"
   },
   {
-   "name": "jdom#getNamespace: operator === (jdom.ts line 176)",
+   "name": "jdom#getNamespace: operator === (jdom.ts line 191)",
    "file": "src/java/jdom.ts",
    "from": "    if (uri === \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");",
    "to": "    if (uri !== \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");"
   },
   {
-   "name": "jdom#getNamespace: text \"\" (jdom.ts line 176)",
+   "name": "jdom#getNamespace: text \"\" (jdom.ts line 191)",
    "file": "src/java/jdom.ts",
    "from": "    if (uri === \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");",
    "to": "    if (uri === \"Q\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");"
   },
   {
-   "name": "jdom#getNamespace: text \"\" (jdom.ts line 176, 2)",
+   "name": "jdom#getNamespace: text \"\" (jdom.ts line 191, 2)",
    "file": "src/java/jdom.ts",
    "from": "    if (uri === \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");",
    "to": "    if (uri === \"\") illegalName(\"Q\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");"
   },
   {
-   "name": "jdom#getNamespace: text \"namespace\" (jdom.ts line 176)",
+   "name": "jdom#getNamespace: text \"namespace\" (jdom.ts line 191)",
    "file": "src/java/jdom.ts",
    "from": "    if (uri === \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");",
    "to": "    if (uri === \"\") illegalName(\"\", \"namespaceQ\", \"Namespace URIs must be non-null and non-empty Strings\");"
   },
   {
-   "name": "jdom#getNamespace: text \"Namespace URIs must be non-null and non-empty Strings\" (jdom.ts line 176)",
+   "name": "jdom#getNamespace: text \"Namespace URIs must be non-null and non-empty Strings\" (jdom.ts line 191)",
    "file": "src/java/jdom.ts",
    "from": "    if (uri === \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty Strings\");",
    "to": "    if (uri === \"\") illegalName(\"\", \"namespace\", \"Namespace URIs must be non-null and non-empty StringsQ\");"
   },
   {
-   "name": "jdom#getNamespace: statement dropped (jdom.ts line 177)",
+   "name": "jdom#getNamespace: statement dropped (jdom.ts line 192)",
    "file": "src/java/jdom.ts",
    "from": "    ns = new JdomNamespace(prefix, uri);",
    "to": "    ;"
   },
   {
-   "name": "jdom#getNamespace: statement dropped (jdom.ts line 178)",
+   "name": "jdom#getNamespace: statement dropped (jdom.ts line 193)",
    "file": "src/java/jdom.ts",
    "from": "    JdomNamespace.made.set(key, ns);",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 193)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 212)",
    "file": "src/java/jdom.ts",
    "from": "export class JdomText {\n  readonly text: string;\n  constructor(text: string) {\n    this.text = text;",
    "to": "export class JdomText {\n  readonly text: string;\n  constructor(text: string) {\n    ;"
   },
   {
-   "name": "jdom#constructor: text \"]]>\" (jdom.ts line 198)",
+   "name": "jdom#constructor: text \"]]>\" (jdom.ts line 217)",
    "file": "src/java/jdom.ts",
    "from": "    if (text.includes(\"]]>\")) refuse(\"IllegalDataException\", `The data \"${text}\" is not legal for a JDOM CDATA section: CDATA cannot internally contain a CDATA ending delimiter (]]>).`);",
    "to": "    if (text.includes(\"]]>Q\")) refuse(\"IllegalDataException\", `The data \"${text}\" is not legal for a JDOM CDATA section: CDATA cannot internally contain a CDATA ending delimiter (]]>).`);"
   },
   {
-   "name": "jdom#constructor: text \"IllegalDataException\" (jdom.ts line 198)",
+   "name": "jdom#constructor: text \"IllegalDataException\" (jdom.ts line 217)",
    "file": "src/java/jdom.ts",
    "from": "    if (text.includes(\"]]>\")) refuse(\"IllegalDataException\", `The data \"${text}\" is not legal for a JDOM CDATA section: CDATA cannot internally contain a CDATA ending delimiter (]]>).`);",
    "to": "    if (text.includes(\"]]>\")) refuse(\"IllegalDataExceptionQ\", `The data \"${text}\" is not legal for a JDOM CDATA section: CDATA cannot internally contain a CDATA ending delimiter (]]>).`);"
   },
   {
-   "name": "jdom#constructor: text \"${text}\" (jdom.ts line 198)",
+   "name": "jdom#constructor: text \"${text}\" (jdom.ts line 217)",
    "file": "src/java/jdom.ts",
    "from": "    if (text.includes(\"]]>\")) refuse(\"IllegalDataException\", `The data \"${text}\" is not legal for a JDOM CDATA section: CDATA cannot internally contain a CDATA ending delimiter (]]>).`);",
    "to": "    if (text.includes(\"]]>\")) refuse(\"IllegalDataException\", `The data \"${text}Q\" is not legal for a JDOM CDATA section: CDATA cannot internally contain a CDATA ending delimiter (]]>).`);"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 199)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 218)",
    "file": "src/java/jdom.ts",
    "from": "    super(text);",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 205)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 224)",
    "file": "src/java/jdom.ts",
    "from": "export class JdomComment {\n  readonly text: string;\n  constructor(text: string) {\n    this.text = text;",
    "to": "export class JdomComment {\n  readonly text: string;\n  constructor(text: string) {\n    ;"
   },
   {
-   "name": "jdom#constructor: text \":\" (jdom.ts line 212)",
+   "name": "jdom#constructor: text \":\" (jdom.ts line 231)",
    "file": "src/java/jdom.ts",
    "from": "    if (target.includes(\":\")) refuse(\"IllegalTargetException\", `The target \"${target}\" is not legal for JDOM/XML Processing Instructions: Processing instruction targets cannot contain colons.`);",
    "to": "    if (target.includes(\":Q\")) refuse(\"IllegalTargetException\", `The target \"${target}\" is not legal for JDOM/XML Processing Instructions: Processing instruction targets cannot contain colons.`);"
   },
   {
-   "name": "jdom#constructor: text \"IllegalTargetException\" (jdom.ts line 212)",
+   "name": "jdom#constructor: text \"IllegalTargetException\" (jdom.ts line 231)",
    "file": "src/java/jdom.ts",
    "from": "    if (target.includes(\":\")) refuse(\"IllegalTargetException\", `The target \"${target}\" is not legal for JDOM/XML Processing Instructions: Processing instruction targets cannot contain colons.`);",
    "to": "    if (target.includes(\":\")) refuse(\"IllegalTargetExceptionQ\", `The target \"${target}\" is not legal for JDOM/XML Processing Instructions: Processing instruction targets cannot contain colons.`);"
   },
   {
-   "name": "jdom#constructor: text \"${target}\" (jdom.ts line 212)",
+   "name": "jdom#constructor: text \"${target}\" (jdom.ts line 231)",
    "file": "src/java/jdom.ts",
    "from": "    if (target.includes(\":\")) refuse(\"IllegalTargetException\", `The target \"${target}\" is not legal for JDOM/XML Processing Instructions: Processing instruction targets cannot contain colons.`);",
    "to": "    if (target.includes(\":\")) refuse(\"IllegalTargetException\", `The target \"${target}Q\" is not legal for JDOM/XML Processing Instructions: Processing instruction targets cannot contain colons.`);"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 213)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 232)",
    "file": "src/java/jdom.ts",
    "from": "    this.target = target;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 214)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 233)",
    "file": "src/java/jdom.ts",
    "from": "    this.data = data;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 223)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 242)",
    "file": "src/java/jdom.ts",
    "from": "    this.elementName = elementName;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 224)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 243)",
    "file": "src/java/jdom.ts",
    "from": "    this.publicID = publicID;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 225)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 244)",
    "file": "src/java/jdom.ts",
    "from": "    this.systemID = systemID;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: operator === (jdom.ts line 241)",
+   "name": "jdom#constructor: operator === (jdom.ts line 260)",
    "file": "src/java/jdom.ts",
    "from": "    const reason = refusedName(name) ?? (name === \"xmlns\" ? 'An Attribute name may not be \"xmlns\"; use the Namespace class to manage namespaces' : null);",
    "to": "    const reason = refusedName(name) ?? (name !== \"xmlns\" ? 'An Attribute name may not be \"xmlns\"; use the Namespace class to manage namespaces' : null);"
   },
   {
-   "name": "jdom#constructor: text \"xmlns\" (jdom.ts line 241)",
+   "name": "jdom#constructor: text \"xmlns\" (jdom.ts line 260)",
    "file": "src/java/jdom.ts",
    "from": "    const reason = refusedName(name) ?? (name === \"xmlns\" ? 'An Attribute name may not be \"xmlns\"; use the Namespace class to manage namespaces' : null);",
    "to": "    const reason = refusedName(name) ?? (name === \"xmlnsQ\" ? 'An Attribute name may not be \"xmlns\"; use the Namespace class to manage namespaces' : null);"
   },
   {
-   "name": "jdom#constructor: text \"xmlns\" (jdom.ts line 241, 2)",
+   "name": "jdom#constructor: text \"xmlns\" (jdom.ts line 260, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const reason = refusedName(name) ?? (name === \"xmlns\" ? 'An Attribute name may not be \"xmlns\"; use the Namespace class to manage namespaces' : null);",
    "to": "    const reason = refusedName(name) ?? (name === \"xmlns\" ? 'An Attribute name may not be \"xmlnsQ\"; use the Namespace class to manage namespaces' : null);"
   },
   {
-   "name": "jdom#constructor: operator !== (jdom.ts line 242)",
+   "name": "jdom#constructor: operator !== (jdom.ts line 261)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(name, \"attribute\", reason);",
    "to": "    if (reason === null) illegalName(name, \"attribute\", reason);"
   },
   {
-   "name": "jdom#constructor: text \"attribute\" (jdom.ts line 242)",
+   "name": "jdom#constructor: text \"attribute\" (jdom.ts line 261)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(name, \"attribute\", reason);",
    "to": "    if (reason !== null) illegalName(name, \"attributeQ\", reason);"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 243)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 262)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(name, \"attribute\", reason);\n    this.name = name;",
    "to": "    if (reason !== null) illegalName(name, \"attribute\", reason);\n    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 244)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 263)",
    "file": "src/java/jdom.ts",
-   "from": "    this.value = value;",
-   "to": "    ;"
+   "from": "    this.name = name;\n    this.value = value;",
+   "to": "    this.name = name;\n    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 245)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 264)",
    "file": "src/java/jdom.ts",
    "from": "    this.type = type;",
    "to": "    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 246)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 265)",
    "file": "src/java/jdom.ts",
    "from": "    this.type = type;\n    this.namespace = namespace;",
    "to": "    this.type = type;\n    ;"
   },
   {
-   "name": "jdom#constructor: operator !== (jdom.ts line 264)",
+   "name": "jdom#constructor: operator !== (jdom.ts line 298)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(name, \"element\", reason);",
    "to": "    if (reason === null) illegalName(name, \"element\", reason);"
   },
   {
-   "name": "jdom#constructor: text \"element\" (jdom.ts line 264)",
+   "name": "jdom#constructor: text \"element\" (jdom.ts line 298)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(name, \"element\", reason);",
    "to": "    if (reason !== null) illegalName(name, \"elementQ\", reason);"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 265)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 299)",
    "file": "src/java/jdom.ts",
    "from": "    if (reason !== null) illegalName(name, \"element\", reason);\n    this.name = name;",
    "to": "    if (reason !== null) illegalName(name, \"element\", reason);\n    ;"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 266)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 300)",
    "file": "src/java/jdom.ts",
    "from": "    this.name = name;\n    this.namespace = namespace;",
    "to": "    this.name = name;\n    ;"
   },
   {
-   "name": "jdom#getRootElement: condition negated (jdom.ts line 293)",
+   "name": "jdom#getRootElement: condition negated (jdom.ts line 351)",
    "file": "src/java/jdom.ts",
    "from": "    if (root === undefined) throw new Error(\"Document.getRootElement: no root element, which no parse gives\");",
    "to": "    if (!(root === undefined)) throw new Error(\"Document.getRootElement: no root element, which no parse gives\");"
   },
   {
-   "name": "jdom#getRootElement: text \"Document.getRootElement: no root element, which no parse gives\" (jdom.ts line 293)",
+   "name": "jdom#getRootElement: text \"Document.getRootElement: no root element, which no parse gives\" (jdom.ts line 351)",
    "file": "src/java/jdom.ts",
    "from": "    if (root === undefined) throw new Error(\"Document.getRootElement: no root element, which no parse gives\");",
    "to": "    if (root === undefined) throw new Error(\"Document.getRootElement: no root element, which no parse givesQ\");"
   },
   {
-   "name": "jdom#toString: text \"CDATA\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"CDATA\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATAQ\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"ID\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"ID\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"IDQ\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"IDREF\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"IDREF\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREFQ\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"IDREFS\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"IDREFS\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFSQ\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"ENTITY\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"ENTITY\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITYQ\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"ENTITIES\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"ENTITIES\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIESQ\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"NMTOKEN\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"NMTOKEN\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKENQ\", \"NMTOKENS\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"NMTOKENS\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"NMTOKENS\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENSQ\", \"NOTATION\"];"
   },
   {
-   "name": "jdom#toString: text \"NOTATION\" (jdom.ts line 302)",
+   "name": "jdom#toString: text \"NOTATION\" (jdom.ts line 360)",
    "file": "src/java/jdom.ts",
    "from": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATION\"];",
    "to": "const ATTRIBUTE_TYPES = [\"CDATA\", \"ID\", \"IDREF\", \"IDREFS\", \"ENTITY\", \"ENTITIES\", \"NMTOKEN\", \"NMTOKENS\", \"NOTATIONQ\"];"
   },
   {
-   "name": "jdom#toString: constant = true; (jdom.ts line 306)",
+   "name": "jdom#toString: constant = true; (jdom.ts line 364)",
    "file": "src/java/jdom.ts",
    "from": "  readonly $lexicalHandler = true;",
    "to": "  readonly $lexicalHandler = false;"
   },
   {
-   "name": "jdom#toString: constant = true; (jdom.ts line 309)",
+   "name": "jdom#toString: constant = true; (jdom.ts line 367)",
    "file": "src/java/jdom.ts",
    "from": "  private atRoot = true;",
    "to": "  private atRoot = false;"
   },
   {
-   "name": "jdom#toString: constant = false; (jdom.ts line 310)",
+   "name": "jdom#toString: constant = false; (jdom.ts line 368)",
    "file": "src/java/jdom.ts",
    "from": "  private inDTD = false;",
    "to": "  private inDTD = true;"
   },
   {
-   "name": "jdom#toString: constant = false; (jdom.ts line 312)",
+   "name": "jdom#toString: constant = false; (jdom.ts line 370)",
    "file": "src/java/jdom.ts",
    "from": "  private inCDATA = false;",
    "to": "  private inCDATA = true;"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 314)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 372)",
    "file": "src/java/jdom.ts",
    "from": "  private internalSubset = \"\";",
    "to": "  private internalSubset = \"Q\";"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 315)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 373)",
    "file": "src/java/jdom.ts",
    "from": "  private text = \"\";",
    "to": "  private text = \"Q\";"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 318)",
+   "name": "jdom#add: statement dropped (jdom.ts line 376)",
    "file": "src/java/jdom.ts",
    "from": "    (this.atRoot ? this.document : this.currentElement!).content.push(child);",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 321)",
+   "name": "jdom#add: statement dropped (jdom.ts line 379)",
    "file": "src/java/jdom.ts",
    "from": "  override processingInstruction(target: string | null, data: string | null): void {\n    this.flushCharacters();",
    "to": "  override processingInstruction(target: string | null, data: string | null): void {\n    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 322)",
+   "name": "jdom#add: statement dropped (jdom.ts line 380)",
    "file": "src/java/jdom.ts",
    "from": "    this.add(new JdomProcessingInstruction(target!, data!));",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 325)",
+   "name": "jdom#add: statement dropped (jdom.ts line 383)",
    "file": "src/java/jdom.ts",
    "from": "    this.declaredNamespaces.push(JdomNamespace.getNamespace(prefix!, uri));",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: number 0 (jdom.ts line 328)",
+   "name": "jdom#add: number 0 (jdom.ts line 386)",
    "file": "src/java/jdom.ts",
    "from": "    const prefixOf = (name: string): string => name.slice(0, Math.max(name.indexOf(\":\"), 0));",
    "to": "    const prefixOf = (name: string): string => name.slice(1, Math.max(name.indexOf(\":\"), 0));"
   },
   {
-   "name": "jdom#add: number 0 (jdom.ts line 328, 2)",
+   "name": "jdom#add: number 0 (jdom.ts line 386, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const prefixOf = (name: string): string => name.slice(0, Math.max(name.indexOf(\":\"), 0));",
    "to": "    const prefixOf = (name: string): string => name.slice(0, Math.max(name.indexOf(\":\"), 1));"
   },
   {
-   "name": "jdom#add: text \":\" (jdom.ts line 328)",
+   "name": "jdom#add: text \":\" (jdom.ts line 386)",
    "file": "src/java/jdom.ts",
    "from": "    const prefixOf = (name: string): string => name.slice(0, Math.max(name.indexOf(\":\"), 0));",
    "to": "    const prefixOf = (name: string): string => name.slice(0, Math.max(name.indexOf(\":Q\"), 0));"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 330)",
+   "name": "jdom#add: statement dropped (jdom.ts line 388)",
    "file": "src/java/jdom.ts",
    "from": "    for (const ns of this.declaredNamespaces) if (ns !== element.getNamespace()) element.additionalNamespaces.push(ns);",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: operator !== (jdom.ts line 330)",
+   "name": "jdom#add: operator !== (jdom.ts line 388)",
    "file": "src/java/jdom.ts",
    "from": "    for (const ns of this.declaredNamespaces) if (ns !== element.getNamespace()) element.additionalNamespaces.push(ns);",
    "to": "    for (const ns of this.declaredNamespaces) if (ns === element.getNamespace()) element.additionalNamespaces.push(ns);"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 331)",
+   "name": "jdom#add: statement dropped (jdom.ts line 389)",
    "file": "src/java/jdom.ts",
    "from": "    this.declaredNamespaces = [];",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: operator < (jdom.ts line 332)",
+   "name": "jdom#add: operator < (jdom.ts line 390)",
    "file": "src/java/jdom.ts",
    "from": "    for (let i = 0; i < atts!.getLength(); i++) {",
    "to": "    for (let i = 0; i <= atts!.getLength(); i++) {"
   },
   {
-   "name": "jdom#add: number 0 (jdom.ts line 332)",
+   "name": "jdom#add: number 0 (jdom.ts line 390)",
    "file": "src/java/jdom.ts",
    "from": "    for (let i = 0; i < atts!.getLength(); i++) {",
    "to": "    for (let i = 1; i < atts!.getLength(); i++) {"
   },
   {
-   "name": "jdom#add: number 1 (jdom.ts line 336)",
+   "name": "jdom#add: number 1 (jdom.ts line 394)",
    "file": "src/java/jdom.ts",
    "from": "      const type = ATTRIBUTE_TYPES.indexOf(atts!.getType(i)!) + 1;",
    "to": "      const type = ATTRIBUTE_TYPES.indexOf(atts!.getType(i)!) + 2;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 337)",
+   "name": "jdom#add: statement dropped (jdom.ts line 395)",
    "file": "src/java/jdom.ts",
    "from": "      element.attributes.push(new JdomAttribute(local, atts!.getValue(i)!, type, name === local ? JdomNamespace.NO_NAMESPACE : JdomNamespace.getNamespace(prefixOf(name), atts!.getURI(i))));",
    "to": "      ;"
   },
   {
-   "name": "jdom#add: operator === (jdom.ts line 337)",
+   "name": "jdom#add: operator === (jdom.ts line 395)",
    "file": "src/java/jdom.ts",
    "from": "      element.attributes.push(new JdomAttribute(local, atts!.getValue(i)!, type, name === local ? JdomNamespace.NO_NAMESPACE : JdomNamespace.getNamespace(prefixOf(name), atts!.getURI(i))));",
    "to": "      element.attributes.push(new JdomAttribute(local, atts!.getValue(i)!, type, name !== local ? JdomNamespace.NO_NAMESPACE : JdomNamespace.getNamespace(prefixOf(name), atts!.getURI(i))));"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 339)",
+   "name": "jdom#add: statement dropped (jdom.ts line 397)",
    "file": "src/java/jdom.ts",
    "from": "    }\n    this.flushCharacters();",
    "to": "    }\n    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 340)",
+   "name": "jdom#add: statement dropped (jdom.ts line 398)",
    "file": "src/java/jdom.ts",
    "from": "    element.parent = this.atRoot ? this.document : this.currentElement;",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 341)",
+   "name": "jdom#add: statement dropped (jdom.ts line 399)",
    "file": "src/java/jdom.ts",
    "from": "    this.add(element);",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 342)",
+   "name": "jdom#add: statement dropped (jdom.ts line 400)",
    "file": "src/java/jdom.ts",
    "from": "    this.atRoot = false;",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: constant = false; (jdom.ts line 342)",
+   "name": "jdom#add: constant = false; (jdom.ts line 400)",
    "file": "src/java/jdom.ts",
    "from": "    this.atRoot = false;",
    "to": "    this.atRoot = true;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 343)",
+   "name": "jdom#add: statement dropped (jdom.ts line 401)",
    "file": "src/java/jdom.ts",
    "from": "    this.currentElement = element;",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: operator === (jdom.ts line 346)",
+   "name": "jdom#add: operator === (jdom.ts line 404)",
    "file": "src/java/jdom.ts",
    "from": "    if (length === 0) return;",
    "to": "    if (length !== 0) return;"
   },
   {
-   "name": "jdom#add: number 0 (jdom.ts line 346)",
+   "name": "jdom#add: number 0 (jdom.ts line 404)",
    "file": "src/java/jdom.ts",
    "from": "    if (length === 0) return;",
    "to": "    if (length === 1) return;"
   },
   {
-   "name": "jdom#add: operator !== (jdom.ts line 347)",
+   "name": "jdom#add: operator !== (jdom.ts line 405)",
    "file": "src/java/jdom.ts",
    "from": "    if (this.previousCDATA !== this.inCDATA) this.flushCharacters();",
    "to": "    if (this.previousCDATA === this.inCDATA) this.flushCharacters();"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 348)",
+   "name": "jdom#add: statement dropped (jdom.ts line 406)",
    "file": "src/java/jdom.ts",
    "from": "    this.text += stringFromChars(ch, start, length);",
    "to": "    ;"
   },
   {
-   "name": "jdom#add: statement dropped (jdom.ts line 351)",
+   "name": "jdom#add: statement dropped (jdom.ts line 409)",
    "file": "src/java/jdom.ts",
    "from": "    this.characters(ch, start, length);",
    "to": "    ;"
   },
   {
-   "name": "jdom#flushCharacters: operator !== (jdom.ts line 354)",
+   "name": "jdom#flushCharacters: operator !== (jdom.ts line 412)",
    "file": "src/java/jdom.ts",
    "from": "    if (this.text !== \"\") this.add(this.previousCDATA ? new JdomCDATA(this.text) : new JdomText(this.text));",
    "to": "    if (this.text === \"\") this.add(this.previousCDATA ? new JdomCDATA(this.text) : new JdomText(this.text));"
   },
   {
-   "name": "jdom#flushCharacters: text \"\" (jdom.ts line 354)",
+   "name": "jdom#flushCharacters: text \"\" (jdom.ts line 412)",
    "file": "src/java/jdom.ts",
    "from": "    if (this.text !== \"\") this.add(this.previousCDATA ? new JdomCDATA(this.text) : new JdomText(this.text));",
    "to": "    if (this.text !== \"Q\") this.add(this.previousCDATA ? new JdomCDATA(this.text) : new JdomText(this.text));"
   },
   {
-   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 355)",
+   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 413)",
    "file": "src/java/jdom.ts",
    "from": "    this.previousCDATA = this.inCDATA;",
    "to": "    ;"
   },
   {
-   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 356)",
+   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 414)",
    "file": "src/java/jdom.ts",
    "from": "    this.text = \"\";",
    "to": "    ;"
   },
   {
-   "name": "jdom#flushCharacters: text \"\" (jdom.ts line 356)",
+   "name": "jdom#flushCharacters: text \"\" (jdom.ts line 414)",
    "file": "src/java/jdom.ts",
    "from": "    this.text = \"\";",
    "to": "    this.text = \"Q\";"
   },
   {
-   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 359)",
+   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 417)",
    "file": "src/java/jdom.ts",
    "from": "  override endElement(): void {\n    this.flushCharacters();",
    "to": "  override endElement(): void {\n    ;"
   },
   {
-   "name": "jdom#flushCharacters: constant = true; (jdom.ts line 361)",
+   "name": "jdom#flushCharacters: constant = true; (jdom.ts line 419)",
    "file": "src/java/jdom.ts",
    "from": "    if (p instanceof JdomDocument) this.atRoot = true;",
    "to": "    if (p instanceof JdomDocument) this.atRoot = false;"
   },
   {
-   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 362)",
+   "name": "jdom#flushCharacters: statement dropped (jdom.ts line 420)",
    "file": "src/java/jdom.ts",
    "from": "    else this.currentElement = p;",
    "to": "    ;"
   },
   {
-   "name": "jdom#startDTD: statement dropped (jdom.ts line 365)",
+   "name": "jdom#startDTD: statement dropped (jdom.ts line 423)",
    "file": "src/java/jdom.ts",
    "from": "    this.add(new JdomDocType(name!, publicID, systemID));",
    "to": "    ;"
   },
   {
-   "name": "jdom#startDTD: statement dropped (jdom.ts line 366)",
+   "name": "jdom#startDTD: statement dropped (jdom.ts line 424)",
    "file": "src/java/jdom.ts",
    "from": "    this.inDTD = true;",
    "to": "    ;"
   },
   {
-   "name": "jdom#startDTD: constant = true; (jdom.ts line 366)",
+   "name": "jdom#startDTD: constant = true; (jdom.ts line 424)",
    "file": "src/java/jdom.ts",
    "from": "    this.inDTD = true;",
    "to": "    this.inDTD = false;"
   },
   {
-   "name": "jdom#endDTD: statement dropped (jdom.ts line 369)",
+   "name": "jdom#endDTD: statement dropped (jdom.ts line 427)",
    "file": "src/java/jdom.ts",
    "from": "    (this.document.content.find((c) => c instanceof JdomDocType) as JdomDocType).internalSubset = this.internalSubset;",
    "to": "    ;"
   },
   {
-   "name": "jdom#endDTD: statement dropped (jdom.ts line 370)",
+   "name": "jdom#endDTD: statement dropped (jdom.ts line 428)",
    "file": "src/java/jdom.ts",
    "from": "    this.inDTD = false;",
    "to": "    ;"
   },
   {
-   "name": "jdom#endDTD: constant = false; (jdom.ts line 370)",
+   "name": "jdom#endDTD: constant = false; (jdom.ts line 428)",
    "file": "src/java/jdom.ts",
    "from": "    this.inDTD = false;",
    "to": "    this.inDTD = true;"
   },
   {
-   "name": "jdom#startCDATA: statement dropped (jdom.ts line 375)",
+   "name": "jdom#startCDATA: statement dropped (jdom.ts line 433)",
    "file": "src/java/jdom.ts",
    "from": "    this.inCDATA = true;",
    "to": "    ;"
   },
   {
-   "name": "jdom#startCDATA: constant = true; (jdom.ts line 375)",
+   "name": "jdom#startCDATA: constant = true; (jdom.ts line 433)",
    "file": "src/java/jdom.ts",
    "from": "    this.inCDATA = true;",
    "to": "    this.inCDATA = false;"
   },
   {
-   "name": "jdom#endCDATA: statement dropped (jdom.ts line 378)",
+   "name": "jdom#endCDATA: statement dropped (jdom.ts line 436)",
    "file": "src/java/jdom.ts",
    "from": "    this.previousCDATA = true;",
    "to": "    ;"
   },
   {
-   "name": "jdom#endCDATA: constant = true; (jdom.ts line 378)",
+   "name": "jdom#endCDATA: constant = true; (jdom.ts line 436)",
    "file": "src/java/jdom.ts",
    "from": "    this.previousCDATA = true;",
    "to": "    this.previousCDATA = false;"
   },
   {
-   "name": "jdom#endCDATA: statement dropped (jdom.ts line 379)",
+   "name": "jdom#endCDATA: statement dropped (jdom.ts line 437)",
    "file": "src/java/jdom.ts",
    "from": "    this.inCDATA = false;",
    "to": "    ;"
   },
   {
-   "name": "jdom#endCDATA: constant = false; (jdom.ts line 379)",
+   "name": "jdom#endCDATA: constant = false; (jdom.ts line 437)",
    "file": "src/java/jdom.ts",
    "from": "    this.inCDATA = false;",
    "to": "    this.inCDATA = true;"
   },
   {
-   "name": "jdom#comment: statement dropped (jdom.ts line 382)",
+   "name": "jdom#comment: statement dropped (jdom.ts line 440)",
    "file": "src/java/jdom.ts",
    "from": "  comment(ch: Uint16Array | null, start: number, length: number): void {\n    this.flushCharacters();",
    "to": "  comment(ch: Uint16Array | null, start: number, length: number): void {\n    ;"
   },
   {
-   "name": "jdom#comment: operator && (jdom.ts line 384)",
+   "name": "jdom#comment: operator && (jdom.ts line 442)",
    "file": "src/java/jdom.ts",
    "from": "    if (!this.inDTD && text !== \"\") this.add(new JdomComment(text));",
    "to": "    if (!this.inDTD || text !== \"\") this.add(new JdomComment(text));"
   },
   {
-   "name": "jdom#comment: operator !== (jdom.ts line 384)",
+   "name": "jdom#comment: operator !== (jdom.ts line 442)",
    "file": "src/java/jdom.ts",
    "from": "    if (!this.inDTD && text !== \"\") this.add(new JdomComment(text));",
    "to": "    if (!this.inDTD && text === \"\") this.add(new JdomComment(text));"
   },
   {
-   "name": "jdom#comment: text \"\" (jdom.ts line 384)",
+   "name": "jdom#comment: text \"\" (jdom.ts line 442)",
    "file": "src/java/jdom.ts",
    "from": "    if (!this.inDTD && text !== \"\") this.add(new JdomComment(text));",
    "to": "    if (!this.inDTD && text !== \"Q\") this.add(new JdomComment(text));"
   },
   {
-   "name": "jdom#comment: operator === (jdom.ts line 387)",
+   "name": "jdom#comment: operator === (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID !== null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: operator !== (jdom.ts line 387)",
+   "name": "jdom#comment: operator !== (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID === null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: operator !== (jdom.ts line 387, 2)",
+   "name": "jdom#comment: operator !== (jdom.ts line 445, 2)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID === null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: text \"${publicID}\" (jdom.ts line 387)",
+   "name": "jdom#comment: text \"${publicID}\" (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}Q\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: text \"\" (jdom.ts line 387)",
+   "name": "jdom#comment: text \"\" (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"Q\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: text \" SYSTEM \" (jdom.ts line 387)",
+   "name": "jdom#comment: text \" SYSTEM \" (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM Q\" : \" \"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: text \" \" (jdom.ts line 387)",
+   "name": "jdom#comment: text \" \" (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" Q\"}\"${systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#comment: text \"${systemID}\" (jdom.ts line 387)",
+   "name": "jdom#comment: text \"${systemID}\" (jdom.ts line 445)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}Q\"` : \"\");"
   },
   {
-   "name": "jdom#comment: text \"\" (jdom.ts line 387, 2)",
+   "name": "jdom#comment: text \"\" (jdom.ts line 445, 2)",
    "file": "src/java/jdom.ts",
    "from": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"\");",
    "to": "    return (publicID !== null ? ` PUBLIC \"${publicID}\"` : \"\") + (systemID !== null ? `${publicID === null ? \" SYSTEM \" : \" \"}\"${systemID}\"` : \"Q\");"
   },
   {
-   "name": "jdom#comment: statement dropped (jdom.ts line 390)",
+   "name": "jdom#comment: statement dropped (jdom.ts line 448)",
    "file": "src/java/jdom.ts",
    "from": "    this.internalSubset += `  <!NOTATION ${name}${JdomSAXHandler.externalId(publicID, systemID)}>\\n`;",
    "to": "    ;"
   },
   {
-   "name": "jdom#comment: statement dropped (jdom.ts line 393)",
+   "name": "jdom#comment: statement dropped (jdom.ts line 451)",
    "file": "src/java/jdom.ts",
    "from": "    this.internalSubset += `  <!ENTITY ${name}${JdomSAXHandler.externalId(publicID, systemID)} NDATA ${notationName}>\\n`;",
    "to": "    ;"
   },
   {
-   "name": "jdom#fatalError: constant = true; (jdom.ts line 411)",
+   "name": "jdom#fatalError: constant = true; (jdom.ts line 469)",
    "file": "src/java/jdom.ts",
    "from": "  private reuseParser = true;",
    "to": "  private reuseParser = false;"
   },
   {
-   "name": "jdom#setReuseParser: statement dropped (jdom.ts line 416)",
+   "name": "jdom#setReuseParser: statement dropped (jdom.ts line 474)",
    "file": "src/java/jdom.ts",
    "from": "    this.reuseParser = reuseParser;",
    "to": "    ;"
   },
   {
-   "name": "jdom#build: condition negated (jdom.ts line 424)",
+   "name": "jdom#build: condition negated (jdom.ts line 482)",
    "file": "src/java/jdom.ts",
    "from": "    if (this.reuseParser) throw new Error(\"SAXBuilder.build: reusing the parser is not in the port (ADL turns it off)\");",
    "to": "    if (!(this.reuseParser)) throw new Error(\"SAXBuilder.build: reusing the parser is not in the port (ADL turns it off)\");"
   },
   {
-   "name": "jdom#build: text \"SAXBuilder.build: reusing the parser is not in the port (ADL turns it off)\" (jdom.ts line 424)",
+   "name": "jdom#build: text \"SAXBuilder.build: reusing the parser is not in the port (ADL turns it off)\" (jdom.ts line 482)",
    "file": "src/java/jdom.ts",
    "from": "    if (this.reuseParser) throw new Error(\"SAXBuilder.build: reusing the parser is not in the port (ADL turns it off)\");",
    "to": "    if (this.reuseParser) throw new Error(\"SAXBuilder.build: reusing the parser is not in the port (ADL turns it off)Q\");"
   },
   {
-   "name": "jdom#build: statement dropped (jdom.ts line 428)",
+   "name": "jdom#build: statement dropped (jdom.ts line 486)",
    "file": "src/java/jdom.ts",
    "from": "      parser.setContentHandler(handler);",
    "to": "      ;"
   },
   {
-   "name": "jdom#build: statement dropped (jdom.ts line 429)",
+   "name": "jdom#build: statement dropped (jdom.ts line 487)",
    "file": "src/java/jdom.ts",
    "from": "      parser.setDTDHandler(handler);",
    "to": "      ;"
   },
   {
-   "name": "jdom#build: statement dropped (jdom.ts line 432)",
+   "name": "jdom#build: statement dropped (jdom.ts line 490)",
    "file": "src/java/jdom.ts",
    "from": "      parser.setProperty(\"http://xml.org/sax/properties/lexical-handler\", handler);",
    "to": "      ;"
   },
   {
-   "name": "jdom#build: text \"http://xml.org/sax/properties/lexical-handler\" (jdom.ts line 432)",
+   "name": "jdom#build: text \"http://xml.org/sax/properties/lexical-handler\" (jdom.ts line 490)",
    "file": "src/java/jdom.ts",
    "from": "      parser.setProperty(\"http://xml.org/sax/properties/lexical-handler\", handler);",
    "to": "      parser.setProperty(\"http://xml.org/sax/properties/lexical-handlerQ\", handler);"
   },
   {
-   "name": "jdom#build: statement dropped (jdom.ts line 433)",
+   "name": "jdom#build: statement dropped (jdom.ts line 491)",
    "file": "src/java/jdom.ts",
    "from": "      parser.parse(JavaInputSource.new$InputStream(stream));",
    "to": "      ;"
   },
   {
-   "name": "jdom#build: condition negated (jdom.ts line 436)",
+   "name": "jdom#build: condition negated (jdom.ts line 494)",
    "file": "src/java/jdom.ts",
    "from": "      if (e instanceof JavaSAXParseException) {",
    "to": "      if (!(e instanceof JavaSAXParseException)) {"
   },
   {
-   "name": "jdom#build: operator !== (jdom.ts line 438)",
+   "name": "jdom#build: operator !== (jdom.ts line 496)",
    "file": "src/java/jdom.ts",
    "from": "        throw new JdomParseException(`Error on line ${e.getLineNumber()}${systemId !== null ? ` of document ${systemId}` : \"\"}`, e);",
    "to": "        throw new JdomParseException(`Error on line ${e.getLineNumber()}${systemId === null ? ` of document ${systemId}` : \"\"}`, e);"
   },
   {
-   "name": "jdom#build: text \"\" (jdom.ts line 438)",
+   "name": "jdom#build: text \"\" (jdom.ts line 496)",
    "file": "src/java/jdom.ts",
    "from": "        throw new JdomParseException(`Error on line ${e.getLineNumber()}${systemId !== null ? ` of document ${systemId}` : \"\"}`, e);",
    "to": "        throw new JdomParseException(`Error on line ${e.getLineNumber()}${systemId !== null ? ` of document ${systemId}` : \"Q\"}`, e);"
   },
   {
-   "name": "jdom#build: statement dropped (jdom.ts line 450)",
+   "name": "jdom#build: statement dropped (jdom.ts line 508)",
    "file": "src/java/jdom.ts",
    "from": "    factory.setNamespaceAware(true);",
    "to": "    ;"
@@ -1143,28 +1143,28 @@
  ],
  "equivalent": [
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 221)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 240)",
    "file": "src/java/jdom.ts",
    "from": "  internalSubset = \"\";",
    "to": "  ;",
    "reason": "endDTD sets it before the document is returned, and a DTD that does not end gives no document"
   },
   {
-   "name": "jdom#constructor: text \"\" (jdom.ts line 221)",
+   "name": "jdom#constructor: text \"\" (jdom.ts line 240)",
    "file": "src/java/jdom.ts",
    "from": "  internalSubset = \"\";",
    "to": "  internalSubset = \"Q\";",
    "reason": "endDTD sets it before the document is returned, and a DTD that does not end gives no document"
   },
   {
-   "name": "jdom#constructor: statement dropped (jdom.ts line 257)",
+   "name": "jdom#constructor: statement dropped (jdom.ts line 291)",
    "file": "src/java/jdom.ts",
    "from": "  parent: JdomElement | JdomDocument | null = null;",
    "to": "  ;",
    "reason": "startElement sets it before the element is in the tree"
   },
   {
-   "name": "jdom#toString: constant = false; (jdom.ts line 311)",
+   "name": "jdom#toString: constant = false; (jdom.ts line 369)",
    "file": "src/java/jdom.ts",
    "from": "  private previousCDATA = false;",
    "to": "  private previousCDATA = true;",
