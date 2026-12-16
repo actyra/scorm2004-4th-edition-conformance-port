@@ -40,10 +40,10 @@ const scanned = JSON.parse(readFileSync(new URL("regex-literals.json", import.me
 
 /**
  * Patterns the shim refuses (regex.ts throws "not supported by the port"). Each is a gap to close
- * before the test that uses it is ported.
- *   \b: Java's word boundary uses Character.isLetterOrDigit (Unicode), JavaScript's is ASCII. Used only by
- *       RequiredFilesSaxParser (content-package test).
+ * before the test that uses it is ported. None is left.
  */
+export const UNSUPPORTED: readonly string[] = [];
+
 /** HashSet<String> pairs: duplicates, order, empty strings, case, sizes that differ, equal size but different members, null. */
 const HASH_SETS: [(string | null)[], (string | null)[]][] = [
   [[], []], [["a"], ["a"]], [["a", "b"], ["b", "a"]], [["a", "a"], ["a"]], [["a"], ["A"]], [[""], []], [["", ""], [""]],
@@ -60,8 +60,6 @@ const WS_TOKENIZER_INPUTS: (string | null)[] = [
   null, "", " ", "   ", "\t", "\n", "\r", "\f", " \t\n\r\f ", "a", " a ", "a b", "a  b", "a\tb", "a\nb", "a\rb", "a\r\nb",
   "a\fb", "a\u000Bb", "a\u0085b", "a\u00A0b", "a\u2028b", "a\u3000b", "\tid1 id2\n id3\r", "a.b,c", "a\uD83D\uDE00 b",
 ];
-
-export const UNSUPPORTED: readonly string[] = ["\\b\\s{2,}\\b"];
 
 /** Values of non-literal pattern arguments, added as their call sites are translated. */
 const KNOWN_DYNAMIC: readonly string[] = [
@@ -1535,8 +1533,48 @@ function* printWriterCases(): Generator<JdkCase> {
   yield W(["print", "a", 8189], ["print", "\ud83d\ude00", 1], ["print", "a", 1], ["bytes"], ["flush"], ["bytes"]);
 }
 
+/** \b: what stands before and after a place that may be a word boundary, and patterns that show where the boundaries are. */
+function* boundaryCases(): Generator<JdkCase> {
+  // A letter, a digit, '_', a letter and a digit outside ASCII, a mark after each, two marks, a mark alone, an enclosing
+  // mark, a number that is no digit, and characters that are in no word.
+  const sides = ["", "a", "7", "_", "/", ":", "\u00e9", "\u4e2d", "\u0660", "\u02b0", "a\u0301", "7\u0301", "_\u0301", "/\u0301", "\u0301", "a\u0301\u0302", "a_\u0301", "a\u20dd", "\u2167", "\u00b2", "\u00a0"];
+  const patterns = ["\\b\\s{2,}\\b", "\\b", "a\\b", "\\ba"];
+  for (const re of patterns) {
+    for (const x of sides) {
+      for (const y of sides) yield { fn: "replaceAll", s: x + "  " + y, re, rep: "<R>" };
+      yield { fn: "split", s: x + "a" + x + " " + x, re };
+      yield { fn: "matches", s: x, re };
+    }
+    for (const s of ["a b", "a   b  c", "a \t\r\n b", "  a  ", "a.xsd  http://x/  b.xsd", "urn:x  y"]) yield { fn: "replaceAll", s, re, rep: " " };
+  }
+  // Every 61st character before two spaces, and every 67th after them.
+  for (const [step, f] of [[61, (c: string) => c + "  a"], [67, (c: string) => "a  " + c]] as [number, (c: string) => string][]) {
+    let s = "";
+    for (let u = 0x21; u < 0xd800; u += step) s += f(String.fromCharCode(u)) + "|";
+    yield { fn: "replaceAll", s, re: "\\b\\s{2,}\\b", rep: "" };
+  }
+}
+
+/** ArrayList.remove(int) and addAll(Collection): in and out of range, an iterator that meets the change, nothing added, itself added. */
+function* arrayListChanges(): Generator<JdkCase> {
+  const abc: [string, ...string[]][] = [["add", "a"], ["add", "b"], ["add", "c"]];
+  for (const ops of [
+    [["remove", "0"], ["remove", "-1"], ["str"]],
+    [...abc, ["remove", "1"], ["str"], ["remove", "1"], ["str"], ["remove", "0"], ["str"], ["remove", "0"]],
+    [...abc, ["remove", "3"], ["remove", "-1"], ["str"]],
+    [...abc, ["it"], ["next"], ["remove", "0"], ["hasNext"], ["next"]],
+    [...abc, ["it"], ["remove", "3"], ["next"]],
+    [...abc, ["it"], ["remove", "-1"], ["next"]],
+    [["addAll"], ["str"], ["addAll", "x", "y"], ["str"], ["addAll", "x"], ["str"], ["addAllNull"], ["addAllSelf"], ["str"]],
+    [...abc, ["it"], ["addAll"], ["next"]],
+    [...abc, ["it"], ["addAllNull"], ["next"]],
+  ] as [string, ...string[]][][]) {
+    yield { fn: "arrayListIter", ops };
+  }
+}
+
 export function buildCases(): JdkCase[] {
-  return [...cases()];
+  return [...cases(), ...boundaryCases(), ...arrayListChanges()];
 }
 
 if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || process.argv[1]?.endsWith("jdk-cases.ts")) {

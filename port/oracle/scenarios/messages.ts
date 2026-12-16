@@ -142,6 +142,8 @@ export interface Step {
   thrownAs?: string;
   locked?: string;
 }
+/** A web address's answer in a scenario's "web": a status code, a redirect, or none (oracle/call-oracle.js header). */
+export type WebAnswer = number | [number, string] | "closed" | "refused";
 export interface Scenario {
   name: string;
   steps: Step[];
@@ -173,6 +175,8 @@ export interface Scenario {
   nodes?: true;
   /** user.dir for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */
   userDir?: string;
+  /** What each web address answers (oracle/call-oracle.js header). */
+  web?: Record<string, WebAnswer>;
   /** java.home for the scenario, "${FILES}" standing for its folder (oracle/call-oracle.js header). */
   javaHome?: string;
 }

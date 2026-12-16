@@ -1,0 +1,40 @@
+{
+ "plants": [
+  {
+   "name": "no network: the address taken as found",
+   "file": "src/java/net/URLConnection.ts",
+   "from": "    if (network === null) throw new Error(",
+   "to": "    if (network === null) return 200;\n    if (network === null) throw new Error("
+  },
+  {
+   "name": "the fragment sent",
+   "file": "src/java/net/URLConnection.ts",
+   "from": "${file}`;",
+   "to": "${file}${this.url.getRef() === null ? \"\" : \"#\" + this.url.getRef()}`;"
+  },
+  {
+   "name": "no \"/\" for no path",
+   "file": "src/java/net/URLConnection.ts",
+   "from": "${file.startsWith(\"/\") ? \"\" : \"/\"}",
+   "to": ""
+  },
+  {
+   "name": "the host without its user and port",
+   "file": "src/java/net/URLConnection.ts",
+   "from": "${protocol}://${authority}",
+   "to": "${protocol}://${this.url.getHost()}"
+  },
+  {
+   "name": "asked when it is opened",
+   "file": "src/java/net/URLConnection.ts",
+   "from": "    this.url = url;",
+   "to": "    this.url = url;\n    this.getResponseCode();"
+  },
+  {
+   "name": "a file: address opened as http:",
+   "file": "src/java/URL.ts",
+   "from": "    if (this.protocol === \"ftp\") return new JavaFtpURLConnection();",
+   "to": "    return new JavaFtpURLConnection();"
+  }
+ ]
+}

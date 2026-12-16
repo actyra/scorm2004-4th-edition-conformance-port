@@ -827,9 +827,11 @@ schema validation, comes last.
 
        15a. How a manifest is opened and parsed: FileHandler, ValidatorSaxParser, WellformednessSaxParser and
             WellformednessChecker; and UniqueIDSaxParser, which only SchematronValidationDOMParser (step 5) uses.
-       15b. The files a manifest names: SchemaHandler, RequiredFilesSaxParser, ExcessBaggageSaxParser,
-            ResourceHrefSaxParser, RequiredFilesChecker, ResourceHrefChecker and ExcessBaggageChecker.
-       15c. JDOM's shim (SAXBuilder, Document, Element, as far as it is used) and ManifestRootElementChecker.
+       15b. The schema files a package needs: SchemaHandler, RequiredFilesSaxParser and RequiredFilesChecker, and
+            the host's network.
+       15c. The files a manifest names: ExcessBaggageSaxParser, ResourceHrefSaxParser, ResourceHrefChecker and
+            ExcessBaggageChecker.
+       15d. JDOM's shim (SAXBuilder, Document, Element, as far as it is used) and ManifestRootElementChecker.
 
    `test/cp-checkers.test.ts` runs each checker over the corpus, with the folder and file name the recording has from
    PackageProcessor, and compares its whole result with Java 8's. It has every input that reached the checker: the
@@ -837,6 +839,21 @@ schema validation, comes last.
    (WF-13, an empty manifest). The two corpus tests that had a stand-in for FileHandler now use FileHandler. With it,
    WF-27 showed that the path matters: PackageProcessor escapes the folder's name and performParse decodes it, so the
    tests take the escaped path the golden records.
+
+   **The network.** RequiredFilesChecker and ResourceHrefChecker ask for each web address a package names and tell the
+   tester whether it answers with 200. The port asks the host: `src/java/net/URLConnection.ts` `setHostNetwork`, one
+   method, the code for an address. With no network set, the port refuses with an error no Java catch takes, so a page
+   that forgets it cannot report a wrong result. What the pages set is decided in step 8: a page may not read another
+   site's answer unless that site allows it, so this is not settled by the port's having the method.
+   The recordings send Java's HTTP to a proxy inside the oracle's own JVM (`oracle/call-oracle.js` header, "web"), which
+   answers from a table in the scenario and fails the recording for any address the table does not give. It must accept
+   every connection: Java 8 goes to the address itself when its proxy cannot be reached.
+   **Files beside the package.** SchemaHandler counts ".." from the drive, so for a package in a folder it reads a
+   metadata file at "../m.xml" and finds a schema file at "../a.xsd" (recorded: "files beside the package's folder").
+   The port keeps it. Step 8 decides what else the pages' disk holds, with the external entities.
+
+   In the corpus no message names a web address, and the checker passes for all 192 inputs that reach it, so every
+   failure and everything about the network is in `oracle/scenarios/required-files.ts`.
 5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
 6. Datatypes: `impl/dv` and the schema regular expressions.
 7. Schema loading (XMLSchemaLoader, XSDHandler, the traversers) and validation (XMLSchemaValidator, the

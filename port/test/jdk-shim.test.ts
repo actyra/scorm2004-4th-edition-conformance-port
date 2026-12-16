@@ -822,7 +822,8 @@ function run(c: JdkCase): unknown {
     case "arrayListIter": {
       const al = JavaArrayList.new$<string>();
       let it: JavaIterator<string> | null = null;
-      return c.ops.map(([op, a]) => {
+      return c.ops.map(([op, ...more]) => {
+        const a = more[0];
         try {
           let r: unknown;
           switch (op) {
@@ -835,6 +836,15 @@ function run(c: JdkCase): unknown {
             case "self": r = al.add(al as unknown as string); break;
             case "contains": r = al.contains(a as string); break;
             case "containsNull": r = al.contains(null); break;
+            case "remove": r = al.remove$I(Number(a)); break;
+            case "addAll": {
+              const c2 = JavaArrayList.new$<string>();
+              for (const x of more) c2.add(x);
+              r = al.addAll(c2);
+              break;
+            }
+            case "addAllNull": r = al.addAll(null); break;
+            case "addAllSelf": r = al.addAll(al); break;
             default: throw new Error("bad op " + op);
           }
           return { ret: r };
@@ -1256,6 +1266,8 @@ test("patterns the shim refuses are not used by the SCO test, and are refused lo
     assert.ok(!lit.tests.includes("sco"), `${p} is used by the SCO test but the shim refuses it`);
     assert.throws(() => javaSplit("x", p), /not supported by the port/);
   }
+  // \b asks of each character whether it is a letter, which for one outside the BMP takes both its units.
+  assert.throws(() => javaSplit("\u{20000}  a", "\\b\\s{2,}\\b"), /not supported by the port \(code-point matching of a supplementary character\)/);
 });
 
 test("HashMap and HashSet iteration is refused where the order is not modeled", () => {

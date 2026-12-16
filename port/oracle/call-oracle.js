@@ -276,6 +276,13 @@
  * such a scenario has no log steps and records no jul entries. After it the property is set again and
  * LogManager.reset() runs (Java 8: an empty configuration, every handler closed and removed, every level
  * cleared, the root's INFO), which leaves the next scenario where the others start.
+ * A scenario with "web": { "<address>": <answer> } runs with Java's HTTP going through a proxy of this JVM's own on
+ * 127.0.0.1, so nothing leaves the machine. An http: address, with "/" for no path, is answered with an HTTP status
+ * code; [code, "<address>"], a redirect there; or "closed", the connection closed with no answer. An https: address asks the
+ * proxy for a tunnel, "CONNECT <host>:<port>", whose one answer is "refused" (403). Each step records what Java asked for
+ * ("web": ["GET <address>", "CONNECT <host>:<port>"]; Java asks again after "closed", so one repeated is recorded once). An
+ * address the table does not give fails to record. The proxy accepts every connection because Java 8 goes to the address
+ * itself when its proxy cannot be reached. No other scenario may use the network.
  * A scenario with "err": true runs with System.err set to a UTF-8 buffer of its own (restored after it), and
  * each step records what reached it as "err" (after "out"), when anything did. Opt-in, not for every
  * scenario: Throwable.printStackTrace writes there, with "\tat ..." frames that name the JVM's call stack and
@@ -1811,6 +1818,83 @@ var TimeZone = Java.type("java.util.TimeZone");
 // The JVM's System.err, put back after an "err" scenario and used for the oracle's own failure report.
 var REAL_ERR = System.err;
 /** This JVM's working folder (header): no record may mention it, in either slash. */
+/** The "web" scenario's proxy (header): start(table, name) points Java's HTTP at it, take() gives what it was asked since, stop() ends it. */
+var WebProxy = (function () {
+  var ServerSocket = Java.type("java.net.ServerSocket");
+  var PROPS = ["http.proxyHost", "http.proxyPort", "https.proxyHost", "https.proxyPort", "http.nonProxyHosts"];
+  var Queue = Java.type("java.util.concurrent.ConcurrentLinkedQueue");
+  var server = null, thread = null, asked = null, wrong = null;
+  function answer(socket, table) {
+    var reader = new (Java.type("java.io.BufferedReader"))(new (Java.type("java.io.InputStreamReader"))(socket.getInputStream(), "ISO-8859-1"));
+    var first = reader.readLine();
+    if (first === null) return;
+    for (var line = reader.readLine(); line !== null && line.length() > 0; ) line = reader.readLine();
+    var m = /^(GET|CONNECT) (\S+) HTTP\/1\.1$/.exec(String(first));
+    if (m === null) {
+      wrong.add("a request it does not model: " + first);
+      return;
+    }
+    // Java writes an address with no path as it is; the table gives it with "/".
+    var target = m[1] === "GET" ? m[2].replace(/^(http:\/\/[^\/?]*)(?=\?|$)/, "$1/") : m[2];
+    asked.add(m[1] + " " + target);
+    var key = m[1] === "GET" ? target : "CONNECT " + target;
+    var a = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+    if (a === undefined) wrong.add("an address the scenario's web does not give: " + key);
+    if (a === undefined || a === "closed") return;
+    var code = a === "refused" ? 403 : Array.isArray(a) ? a[0] : a;
+    var text = "HTTP/1.1 " + code + " Answer\r\n" + (Array.isArray(a) ? "Location: " + a[1] + "\r\n" : "") + "Content-Length: 0\r\nConnection: close\r\n\r\n";
+    var o = socket.getOutputStream();
+    o.write(new java.lang.String(text).getBytes("ISO-8859-1"));
+    o.flush();
+  }
+  return {
+    start: function (table, name) {
+      Object.keys(table).forEach(function (k) {
+        var a = table[k];
+        var ok = /^CONNECT \S+:\d+$/.test(k) ? a === "refused" : /^http:\/\/[^\/?#\s]+\/[^#\s]*$/.test(k) && (a === "closed" || (typeof a === "number" && a >= 200 && a <= 599) || (Array.isArray(a) && a.length === 2 && a[0] >= 300 && a[0] <= 399 && typeof a[1] === "string"));
+        if (!ok) throw new Error(name + ": web: " + k + " is not an address and an answer the proxy knows");
+      });
+      asked = new Queue();
+      wrong = new Queue();
+      server = new ServerSocket(0, 50, Java.type("java.net.InetAddress").getByName("127.0.0.1"));
+      var here = server;
+      thread = new (Java.type("java.lang.Thread"))(new (Java.extend(Java.type("java.lang.Runnable"), {
+        run: function () {
+          for (;;) {
+            var socket;
+            try {
+              socket = here.accept();
+            } catch (e) {
+              return; // stop() closed it
+            }
+            try {
+              answer(socket, table);
+            } catch (e) {
+              wrong.add("an exception: " + e);
+            }
+            socket.close();
+          }
+        },
+      }))(), "portoracle-web");
+      thread.setDaemon(true);
+      thread.start();
+      var port = String(server.getLocalPort());
+      ["127.0.0.1", port, "127.0.0.1", port, ""].forEach(function (v, i) { System.setProperty(PROPS[i], v); });
+    },
+    take: function (name) {
+      if (!wrong.isEmpty()) throw new Error(name + ": web: the proxy met " + wrong.poll());
+      var out = [];
+      for (var a = asked.poll(); a !== null; a = asked.poll()) if (out[out.length - 1] !== String(a)) out.push(String(a));
+      return out;
+    },
+    stop: function () {
+      PROPS.forEach(function (p) { System.clearProperty(p); });
+      server.close();
+      thread.join();
+    },
+  };
+})();
+
 var REAL_USER_DIR = String(System.getProperty("user.dir"));
 var REAL_JAVA_HOME = String(System.getProperty("java.home"));
 var REAL_CONTEXT_LOADER = Java.type("java.lang.Thread").currentThread().getContextClassLoader();
@@ -1893,6 +1977,7 @@ for (var i = 0; i < scenarios.length; i++) {
     System.setProperty("java.home", withFiles(sc.javaHome));
   }
   if (sc.clock !== undefined) pinClock(sc.clock, sc.name);
+  if (sc.web !== undefined) WebProxy.start(sc.web, sc.name);
   if (sc.readsLogConfig !== undefined) {
     if (sc.readsLogConfig !== true) throw new Error(sc.name + ": readsLogConfig must be true when given");
     if (sc.steps.some(function (st) { return st.log !== undefined; })) throw new Error(sc.name + ": a readsLogConfig scenario has no log steps (header)");
@@ -1956,10 +2041,15 @@ for (var i = 0; i < scenarios.length; i++) {
       errBuf.reset();
       if (errText !== "") rec.err = errText;
     }
+    if (sc.web !== undefined) {
+      var asked = WebProxy.take(sc.name);
+      if (asked.length > 0) rec.web = asked;
+    }
     if (Object.keys(ch.files).length > 0) rec.files = ch.files;
     if (ch.dirs.length > 0) rec.dirs = ch.dirs;
     results.push(rec);
   }
+  if (sc.web !== undefined) WebProxy.stop();
   endTimers();
   var leftAnswers = Dialogs.dropAnswers();
   if (leftAnswers !== 0) throw new Error(sc.name + ": " + leftAnswers + " save or confirm answer(s) queued that no dialog took");

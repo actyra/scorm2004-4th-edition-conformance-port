@@ -98,6 +98,8 @@ export class MemoryFileSystem implements HostFileSystem {
 
   attributes(path: string): "file" | "directory" | null {
     if (path === "") return null;
+    // No Windows name holds a control character (required-files.ts, "metadata: a name that is a line break", and a tab).
+    if (/[\x01-\x1f]/.test(path)) return null;
     if (this.forbidden(path) !== null) return null;
     this.refuseUnrecorded(path, "attributes");
     const a = this.abs(path);
@@ -382,6 +384,10 @@ export class MemoryFileSystem implements HostFileSystem {
 
   private static resolveNames(root: string, parts: string[], path: string): Abs {
     const names: string[] = [];
+    // Win32 drops the spaces and dots at the end of a path's last name; a last name of spaces alone is its folder
+    // (oracle/scenarios/required-files.ts, "metadata: a blank name" and "metadata: text after an element within").
+    const last = parts.length - 1;
+    if (last >= 0 && /^ +$|[^. ][. ]+$/.test(parts[last])) parts = [...parts.slice(0, last), parts[last].replace(/[. ]+$/, "")];
     for (const n of parts) {
       if (n === "" || n === ".") continue;
       if (n === "..") names.pop();

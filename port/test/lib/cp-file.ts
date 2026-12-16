@@ -8,6 +8,19 @@ export const CORPUS = "C:\\corpus";
 /** The folder or file name of a golden's record, with the corpus folder in place of "{corpus}". */
 export const corpusPath = (recorded: string): string => recorded.replace("{corpus}", () => CORPUS);
 
+/** Makes a new disk holding one input's whole folder: its files by path with "/" (test/lib/cp-corpus.ts corpusFiles). */
+export function seedPackage(id: string, files: ReadonlyMap<string, Uint8Array>): void {
+  const folder = `${CORPUS}\\${id}`;
+  const paths = [...files.keys()].map((f) => `${folder}\\${f.replace(/\//g, "\\")}`);
+  setHostFileSystem(new MemoryFileSystem([folder, ...paths.map((p) => p.slice(0, p.lastIndexOf("\\")))]));
+  let i = 0;
+  for (const bytes of files.values()) {
+    const w = JavaFileOutputStream.new$File(new JavaFile(paths[i++]));
+    w.write$BII(bytes, 0, bytes.length);
+    w.close();
+  }
+}
+
 /** Makes a new disk holding one input's folder with its imsmanifest.xml, as scripts/cp-parse-golden.ts writeCorpus lays it out; the manifest's path. */
 export function seedManifest(id: string, bytes: Uint8Array): string {
   const folder = `${CORPUS}\\${id}`;

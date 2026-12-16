@@ -18,6 +18,7 @@ import { setHostExec } from "../../src/java/process.ts";
 import { setHostClock } from "../../src/java/Date.ts";
 import { cmdEchoRunner } from "./cmd-echo.ts";
 import { JavaFileOutputStream, JavaOutputStreamWriter, setHostFileSystem } from "../../src/java/io.ts";
+import { setHostNetwork, type HostNetwork } from "../../src/java/net/URLConnection.ts";
 import { currentJavaThreadName, setHostSchedule, setHostSleep } from "../../src/java/threads.ts";
 import { MemoryFileSystem } from "./memory-fs.ts";
 
@@ -199,10 +200,14 @@ export interface Scenario {
   userDir?: string;
   /** java.home, "${FILES}" standing for the scenario's folder (oracle/call-oracle.js header). */
   javaHome?: string;
+  /** What each web address answers; otherwise there is no network (oracle/call-oracle.js header). */
+  web?: Record<string, number | [number, string] | "closed" | "refused">;
 }
 export interface StepRecord {
   ret?: unknown;
   thr?: string;
+  /** What the step asked of the web (oracle/call-oracle.js header). */
+  web?: string[];
   /** The step used a ref left unset by a step that threw, and was not run (oracle/call-oracle.js header). */
   noRef?: boolean;
   out?: string;
@@ -521,6 +526,7 @@ export function replay(scenario: Scenario): StepRecord[] {
   // The context class loader is unpinned until a contextLoader step pins it (call-oracle.js header): the
   // oracle's own thread has its class path's loader, which is no loader the suite runs with.
   setContextClassLoader(undefined);
+  let asked: string[] = [];
   const seen = new Map<string, string>();
   const seenDirs = new Set<string>();
   if (scenario.seed !== undefined) {
@@ -583,6 +589,8 @@ export function replay(scenario: Scenario): StepRecord[] {
     // The host clock, as the oracle pins its JVM's (oracle/agent/ClockAgent.java). The oracle refuses a scenario
     // that reads the clock unpinned, so here a read without one is a harness error too.
     setHostClock(scenario.clock === undefined ? null : pinnedClock(scenario.clock));
+    asked = [];
+    setHostNetwork(scenario.web === undefined ? null : scenarioNetwork(scenario.name, scenario.web, asked));
     // As the oracle's stub after its per-scenario reset: no windows, a null fallback.
     const windows = new Map<unknown, JSObject>();
     setHostWindows((applet) => windows.get(applet) ?? null);
@@ -950,6 +958,7 @@ export function replay(scenario: Scenario): StepRecord[] {
       if (Object.keys(jul).length > 0) rec.jul = Object.fromEntries(Object.keys(jul).sort().map((t) => [t, jul[t]]));
       if (out !== "") rec.out = out;
       if (err !== "") rec.err = err;
+      if (asked.length > 0) rec.web = asked.splice(0).filter((a, i, all) => a !== all[i - 1]);
       if (fs !== null) {
         const files = fileDeltas(fs, seen);
         if (Object.keys(files).length > 0) rec.files = files;
@@ -976,10 +985,35 @@ export function replay(scenario: Scenario): StepRecord[] {
     setHostSleep(null);
     setHostFileSystem(null);
     setHostClock(null);
+    setHostNetwork(null);
     setContextClassLoader(JavaClassLoader.APP);
     setHostWindows(null);
     setJavaProfile("6");
   }
+}
+
+/**
+ * The network of a scenario's "web", as the oracle's proxy and Java's HttpURLConnection together make it: each request is
+ * kept in asked, a redirect is followed to another http: address (Java follows none to another protocol), and an address
+ * the table does not give is a harness error.
+ */
+function scenarioNetwork(name: string, web: NonNullable<Scenario["web"]>, asked: string[]): HostNetwork {
+  return {
+    responseCode(address) {
+      for (let url = address; ; ) {
+        const tunnel = /^https:\/\/([^/]*?)(:\d+)?\//.exec(url);
+        const key = tunnel === null ? url : `CONNECT ${tunnel[1]}${tunnel[2] ?? ":443"}`;
+        asked.push(tunnel === null ? `GET ${url}` : key);
+        const answer = Object.hasOwn(web, key) ? web[key] : undefined;
+        if (answer === undefined) throw new Error(`replay: ${name}: web does not give ${key}`);
+        if (answer === "closed") throwJava("IOException", "Unexpected end of file from server");
+        if (answer === "refused") throwJava("IOException", 'Unable to tunnel through proxy. Proxy returns "HTTP/1.1 403 Answer"');
+        if (typeof answer === "number") return answer;
+        if (!answer[1].startsWith("http:")) return answer[0];
+        url = answer[1];
+      }
+    },
+  };
 }
 
 /** Paths relative to ${FILES} ("\\" between names) in Files.walk's order on NTFS: depth first, names upcased. */

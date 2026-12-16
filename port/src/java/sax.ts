@@ -33,7 +33,7 @@ export interface JavaAttributeList {
 /**
  * org.xml.sax.Attributes, as org.xml.sax.helpers.AttributesImpl holds them (what a parser hands
  * startElement is a parser's own class, but the three methods read the same way): getLength(), and
- * getQName(i) and getValue(i), null for an index outside 0..length-1. The harness's attributes step builds
+ * getQName(i), getLocalName(i), getURI(i) and getValue(i), null for an index outside 0..length-1. The harness's attributes step builds
  * one, as the oracle builds an AttributesImpl with addAttribute("", qName, qName, "CDATA", value).
  */
 export class JavaAttributes {
@@ -47,6 +47,13 @@ export class JavaAttributes {
   }
   getQName(index: number): string | null {
     return index >= 0 && index < this.items.length ? this.items[index][0] : null;
+  }
+  /** The qualified name, which addAttribute was given for both. */
+  getLocalName(index: number): string | null {
+    return this.getQName(index);
+  }
+  getURI(index: number): string | null {
+    return index >= 0 && index < this.items.length ? "" : null;
   }
   getValue(index: number): string | null {
     return index >= 0 && index < this.items.length ? this.items[index][1] : null;
