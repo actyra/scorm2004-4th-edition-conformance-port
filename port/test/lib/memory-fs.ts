@@ -100,6 +100,8 @@ export class MemoryFileSystem implements HostFileSystem {
     if (path === "") return null;
     // No Windows name holds a control character (required-files.ts, "metadata: a name that is a line break", and a tab).
     if (/[\x01-\x1f]/.test(path)) return null;
+    // ".." before a name Windows forbids: nothing is there (jdk-oracle:fsOps, the case with "s", "..").
+    if (/\\\.\.\\/.test(path) && this.abs(path).names.some((n) => FORBIDDEN.test(n)) && this.forbidden(this.spell(this.abs(path))) !== null) return null;
     if (this.forbidden(path) !== null) return null;
     this.refuseUnrecorded(path, "attributes");
     const a = this.abs(path);

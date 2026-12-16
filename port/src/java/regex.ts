@@ -7,7 +7,9 @@
  * ranges and negation, nested classes (Java's union; see translateClass), groups (capturing and (?:...)),
  * alternation, greedy and reluctant quantifiers, \b, ^ and $. Anything else (possessive quantifiers,
  * lookaround, flags, \p{...}, class intersections, back references, ...) is refused with a plain Error: that
- * is a gap in the port, never Java behavior, and it fails loudly instead of matching differently.
+ * is a gap in the port, never Java behavior, and it fails loudly instead of matching differently. A pattern that Java
+ * itself refuses for its groups, classes or repetitions gives Java's PatternSyntaxException: ExcessBaggageChecker makes a
+ * pattern of a folder's name.
  *
  * Dialect differences handled in the translation:
  *   .   Java excludes \n \r \u0085    ; JavaScript does not exclude \u0085.
@@ -70,11 +72,12 @@ function wordBoundary(): string {
 
 /**
  * java.util.regex.PatternSyntaxException, as Java 8's getMessage() builds it: the description, " near index
- * <i>", then the pattern and a caret under index i, on lines joined by the system line separator.
+ * <i>" (nothing for -1), then the pattern and, for an index within it, a caret under that index, on lines joined by the
+ * system line separator.
  */
 function syntaxError(desc: string, p: string, index: number): never {
   const nl = System.getProperty("line.separator");
-  throwJava("PatternSyntaxException", desc + " near index " + index + nl + p + nl + " ".repeat(index) + "^");
+  throwJava("PatternSyntaxException", desc + (index < 0 ? "" : " near index " + index) + nl + p + (index >= 0 && index < p.length ? nl + " ".repeat(index) + "^" : ""));
 }
 
 function unsupported(p: string, why: string): never {
@@ -90,7 +93,8 @@ function unsupported(p: string, why: string): never {
  * ("[a-[x]]" is a, '-' or x). A literal '^' needs no escape: it can come first in the flattened class only
  * as a negated class's own '^' or a negated nested class's, and the second is refused. A negated class that
  * holds a nested class, and a negated nested class, are refused: Java 8 negates only the members outside
- * the nested classes (a bug Java 9 changed), and nothing ADL compiles needs either.
+ * the nested classes (a bug Java 9 changed), and nothing ADL compiles needs either. A "]" that comes first is a member.
+ * The index Java gives for a class with no "]" is the pattern's last character.
  */
 function translateClass(p: string, i: number): { members: string; negated: boolean; end: number } {
   let j = i + 1;
@@ -106,9 +110,8 @@ function translateClass(p: string, i: number): { members: string; negated: boole
   let rangeEnd = false; // the last member was a range's '-': the next character ends the range
   for (;;) {
     const e = p[j];
-    if (e === undefined) unsupported(p, "unclosed character class");
-    if (e === "]" && first) unsupported(p, "']' as first class member");
-    if (e === "]") break;
+    if (e === undefined) syntaxError("Unclosed character class", p, p.length - 1);
+    if (e === "]" && !first) break;
     if (e === "&" && p[j + 1] === "&") unsupported(p, "class intersection");
     if (e === "[") {
       const sub = translateClass(p, j);
@@ -135,7 +138,8 @@ function translateClass(p: string, i: number): { members: string; negated: boole
       first = false;
       continue;
     } else {
-      members += e === "-" ? "\\-" : e;
+      if (e === "-" && rangeStart && p[j + 1] === undefined) syntaxError("Illegal character range", p, p.length);
+      members += e === "-" || e === "]" ? "\\" + e : e;
       rangeStart = !rangeEnd;
       j++;
     }
@@ -152,6 +156,7 @@ function translate(p: string): Compiled {
   if (hit) return hit;
   let out = "";
   let groups = 0;
+  let open = 0; // groups not closed yet
   let usesDot = false;
   let i = 0;
   let atomPending = false; // a quantifier may follow
@@ -188,6 +193,7 @@ function translate(p: string): Compiled {
       continue;
     }
     if (c === "(") {
+      open++;
       if (p[i + 1] === "?") {
         if (p[i + 2] !== ":") unsupported(p, "group construct (?" + (p[i + 2] ?? "") + ")");
         out += "(?:";
@@ -201,6 +207,7 @@ function translate(p: string): Compiled {
       continue;
     }
     if (c === ")") {
+      if (--open < 0) syntaxError("Unmatched closing ')'", p, i - 1);
       out += ")";
       i++;
       atomPending = true;
@@ -213,6 +220,19 @@ function translate(p: string): Compiled {
       continue;
     }
     if (c === "*" || c === "+" || c === "?" || c === "{") {
+      let q = c;
+      let j = i + 1;
+      if (c === "{") {
+        const m = /^\{(\d+)(,(\d*))?/.exec(p.slice(i));
+        if (m === null) syntaxError("Illegal repetition", p, i - 1);
+        j = i + m[0].length;
+        if (p[j] !== "}") syntaxError("Unclosed counted closure", p, j);
+        // Java counts in an int and does not look whether the number fits it.
+        if (m[1].length > 9 || (m[3] ?? "").length > 9) unsupported(p, "a repetition of more than 9 digits");
+        if (m[3] !== undefined && m[3] !== "" && Number(m[3]) < Number(m[1])) syntaxError("Illegal repetition range", p, j);
+        j++;
+        q = m[0] + "}";
+      }
       if (!atomPending) {
         // Java's parser reads "*", "+" or "?" where a new term starts (the pattern's start, after "(",
         // "(?:" or "|", or after a quantifier) as an error. With no atom pending the previous token is one
@@ -220,14 +240,6 @@ function translate(p: string): Compiled {
         // pieces of a file name, so this is reachable; jdk-oracle case "patternCompile" holds the message.
         if (c !== "{" && (i === 0 || (p[i - 1] !== "^" && p[i - 1] !== "$"))) syntaxError(`Dangling meta character '${c}'`, p, i);
         unsupported(p, "quantifier without an atom");
-      }
-      let q = c;
-      let j = i + 1;
-      if (c === "{") {
-        const m = /^\{(\d+)(,(\d*))?\}/.exec(p.slice(i));
-        if (!m) unsupported(p, "'{' that is not a bounded quantifier");
-        q = m[0];
-        j = i + m[0].length;
       }
       if (p[j] === "+") unsupported(p, "possessive quantifier");
       if (p[j] === "?") {
@@ -268,6 +280,7 @@ function translate(p: string): Compiled {
     i++;
     atomPending = true;
   }
+  if (open > 0) syntaxError("Unclosed group", p, p.length);
   const compiled = { source: out, groups, usesDot };
   cache.set(p, compiled);
   return compiled;

@@ -854,6 +854,13 @@ schema validation, comes last.
 
    In the corpus no message names a web address, and the checker passes for all 192 inputs that reach it, so every
    failure and everything about the network is in `oracle/scenarios/required-files.ts`.
+   **The package's folder as a pattern.** ExcessBaggageChecker takes the folder off each name with replaceAll, the folder
+   being the regular expression. A folder such as "course (1)" is not taken off, and "course (1" ends in a
+   PatternSyntaxException. The port keeps both. It refuses, with a plain error, a folder whose name holds what
+   `src/java/regex.ts` does not translate ("++", "&&" between square brackets). Step 8 names the folder the pages use.
+
+   In the corpus every file a manifest names is there and no file is left over, so every other result of 15c is in
+   `oracle/scenarios/file-references.ts`.
 5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
 6. Datatypes: `impl/dv` and the schema regular expressions.
 7. Schema loading (XMLSchemaLoader, XSDHandler, the traversers) and validation (XMLSchemaValidator, the

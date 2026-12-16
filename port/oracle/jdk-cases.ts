@@ -170,6 +170,11 @@ export type JdkCase =
    * "keys" (the whole iteration, in order); "it" (a new iterator), "hasNext", "next"; "size". Each op's outcome.
    */
   | { fn: "hashOrder"; kind: "map" | "set"; cap: number | null; ops: [string, ...(string | null)[]][] }
+  /**
+   * LinkedHashSet of Strings: "add" k, "addAll" ks (of another LinkedHashSet), "removeAll" ks (of a HashSet), "contains" k, k a
+   * String or null; "addAllNull", "removeAllNull", "addAllSelf", "size", "str" (toString), "it", "hasNext", "next". Each op's outcome.
+   */
+  | { fn: "linkedSet"; ops: [string, ...(string | null)[]][] }
   /** java.util.Objects.toString (String.valueOf) of a new array of cls with the length given, or of null. */
   | { fn: "arrayString"; cls: string; length: number | null }
   | { fn: "hashSet"; a: (string | null)[]; b: (string | null)[] }
@@ -1267,6 +1272,7 @@ function* fileCases(): Generator<JdkCase> {
   // Folders: made twice, found in another case, made under a missing parent, with "..", and the empty path.
   yield { fn: "fsOps", ops: [["exists", T], ["isDirectory", T], ["mkdir", p("a")], ["mkdir", p("a")], ["exists", p("A")], ["isDirectory", p("a")], ["mkdir", p("b", "c")], ["mkdirs", p("b", "c", "d")], ["mkdirs", p("b", "c", "d")], ["list", p("b")], ["mkdirs", p("x", "..", "y", "z")], ["list", T], ["exists", p("x")], ["mkdirs", p("m", "n", "o", "..")], ["list", p("m")], ["list", p("m", "n")], ["exists", ""], ["isDirectory", ""], ["list", p("nothere")], ["listFiles", p("nothere")], ["exists", "a\u0000b"], ["isDirectory", "a\u0000b"], ["mkdir", p("n\u0000")], ["mkdirs", p("n\u0000")], ["list", p("n\u0000")]] };
   // A file: written from an offset, read in pieces, read with an empty array, read after close, not a folder.
+  yield { fn: "fsOps", ops: [["mkdir", p("s")], ...["http:", "a|b", "a*"].flatMap((n): (string | number)[][] => [["exists", p("s", "..", n, "x")], ["isDirectory", p("s", "..", n, "x", "a")]]), ["exists", p("s", "..", "a|b")], ["exists", p("s", "..", "s")]] };
   yield { fn: "fsOps", ops: [["write", p("f.txt"), "hello"], ["exists", p("f.txt")], ["isDirectory", p("f.txt")], ["mkdir", p("f.txt")], ["mkdirs", p("f.txt", "sub")], ["list", p("f.txt")], ["listFiles", p("f.txt")], ["read", p("f.txt"), 2], ["read", p("f.txt"), 1024], ["read", p("f.txt"), 0], ["readClosed", p("f.txt")], ["read", p("missing.txt"), 4], ["read", T, 4], ["read", p("nodir", "x.txt"), 4], ["write", p("nodir", "x.txt"), "x"], ["write", p("f.txt"), ""], ["read", p("f.txt"), 4], ["writeClosed", p("g.txt")]] };
   // What ADL's readers ask of a manifest's file: is it a file, and how long is it.
   yield { fn: "fsOps", ops: [["isFile", p("f.xml")], ["length", p("f.xml")], ["write", p("f.xml"), "hello"], ["isFile", p("f.xml")], ["length", p("f.xml")], ["isFile", p("F.XML")], ["length", p("F.XML")], ["write", p("e.xml"), ""], ["isFile", p("e.xml")], ["length", p("e.xml")], ["mkdir", p("d")], ["isFile", p("d")], ["isFile", p("a\u0000b")], ["length", p("a\u0000b")], ["isFile", p("d", "none.xml")], ["length", p("d", "none.xml")]] };
@@ -1573,8 +1579,42 @@ function* arrayListChanges(): Generator<JdkCase> {
   }
 }
 
+/** LinkedHashSet, as the Content Package checkers use it: the order, and what an iterator makes of each change. */
+function* linkedSets(): Generator<JdkCase> {
+  const abc: [string, ...string[]][] = [["add", "b"], ["add", "a"], ["add", "c"]];
+  for (const ops of [
+    [["size"], ["str"], ["it"], ["hasNext"], ["next"], ["contains", "a"], ["contains", null]],
+    [...abc, ["add", "b"], ["str"], ["size"], ["contains", "a"], ["contains", "A"], ["contains", ""], ["add", ""], ["add", null], ["add", null], ["contains", null], ["str"], ["size"]],
+    [...abc, ["it"], ["hasNext"], ["next"], ["next"], ["next"], ["hasNext"], ["next"]],
+    [...abc, ["it"], ["add", "a"], ["next"], ["add", "d"], ["hasNext"], ["next"]],
+    [...abc, ["addAll", "d", "a", "e"], ["str"], ["addAll", "e", "b"], ["addAll"], ["str"], ["addAllNull"], ["addAllSelf"], ["str"]],
+    [...abc, ["it"], ["addAll", "a"], ["next"], ["addAll", "d"], ["next"]],
+    [...abc, ["removeAll", "a"], ["str"], ["removeAll", "a"], ["removeAll", "x", "c", "y", "z"], ["str"], ["removeAll"], ["add", "a"], ["str"], ["removeAllNull"], ["removeAll", "a", "b"], ["size"], ["str"]],
+    [...abc, ["add", null], ["removeAll", null, "B"], ["str"]],
+    [...abc, ["it"], ["removeAll", "x"], ["next"], ["removeAll", "b"], ["hasNext"], ["next"]],
+    [...abc, ["it"], ["removeAll", "x", "y", "z", "c"], ["next"]],
+    [...Array.from({ length: 40 }, (_, i): [string, string] => ["add", "k" + ((i * 7) % 40)]), ["str"], ["removeAll", ...Array.from({ length: 20 }, (_, i) => "k" + i * 2)], ["str"]],
+  ] as [string, ...(string | null)[]][][]) {
+    yield { fn: "linkedSet", ops };
+  }
+}
+
+/** Patterns that Java refuses, beside ones much like them that it takes: which error, its index and whether there is a caret. */
+const BROKEN = ["(", ")", "a)", "a)b(", "(a", "(a(b)", "((a)", "(a))", "(?:a", "(?:a))", "(a)(b)", "[", "a[", "a[]", "a[]]", "a[]b]", "[]-a]", "[]a", "[^", "[^]", "[^]]", "[^]a]", "[a", "[a-", "[-", "[a-b-", "[ab-", "[a[b", "[a[b]", "[a[]b]c]", "a{", "a{x", "a{x}", "a{}", "a{1", "a{1,", "a{1,2", "a{12", "a{1,x}", "a{,2}", "a{2,1}", "a{10,9}", "a{9,10}", "a{2,2}", "a{0}", "a{1,}", "a{12x}", "a{ab-12}", "{", "{1", "{x}", "({x}", "a|{x}", "^{x}", "\\\\{x}", "\\\\{1}", "\\\\{1", "a{1}{x", "(a{x)", "a[b(", "(a[b", "a)[b", "(a)b)c", "a+{x"];
+function* brokenPatterns(): Generator<JdkCase> {
+  for (const p of BROKEN) yield { fn: "patternCompile", p };
+  for (const p of ["a[]]", "a[]b]", "[]-a]", "[^]]", "[^]a]", "[a[]b]c]", "a{1,}", "a{0}", "a{2,2}", "(a)(b)"]) yield { fn: "replaceAll", s: "aab a]b ab]aa[]c-^_\\", re: p, rep: "<$0>" };
+}
+
+/** A package's folder as ExcessBaggageChecker makes a regular expression of it: only its "\\" doubled. */
+function* folderPatterns(): Generator<JdkCase> {
+  for (const name of ["p", "p.q", "p (1)", "p (1", "p 1)", "p[1]", "p[1", "p]1", "p{1}", "p{1", "p{2,1}", "{p}", "{8c2f-01}", "p[]", "p[]]", "p+", "+p", "$p", "p$", "p^q", "p&&q", "p-q", "#p", "p'q", "p,q;r=s~t!u@v%20w"]) {
+    for (const folder of ["C:\\f\\" + name + "\\", "C:\\f\\" + name]) yield { fn: "replaceAll", s: folder + "\\x.txt", re: folder.replace(/\\/g, "\\\\"), rep: "" };
+  }
+}
+
 export function buildCases(): JdkCase[] {
-  return [...cases(), ...boundaryCases(), ...arrayListChanges()];
+  return [...cases(), ...boundaryCases(), ...arrayListChanges(), ...linkedSets(), ...brokenPatterns(), ...folderPatterns()];
 }
 
 if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, "/")}` || process.argv[1]?.endsWith("jdk-cases.ts")) {

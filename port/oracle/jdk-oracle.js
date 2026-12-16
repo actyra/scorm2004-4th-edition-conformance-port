@@ -1008,6 +1008,41 @@ function run(c) {
       });
       return hlog2;
     }
+    case "linkedSet": {
+      var ls = new (Java.type("java.util.LinkedHashSet"))();
+      var lit = null;
+      var llog = [];
+      var lkey = function (k) { return k === null ? null : new JString(k); };
+      c.ops.forEach(function (op) {
+        try {
+          var r = null;
+          switch (op[0]) {
+            case "add": r = ls.add(lkey(op[1])); break;
+            case "addAll":
+            case "removeAll":
+              var other = op[0] === "addAll" ? new (Java.type("java.util.LinkedHashSet"))() : new HashSet();
+              op.slice(1).forEach(function (x) { other.add(lkey(x)); });
+              r = op[0] === "addAll" ? ls.addAll(other) : ls.removeAll(other);
+              break;
+            case "addAllNull": r = ls.addAll(null); break;
+            case "addAllSelf": r = ls.addAll(ls); break;
+            case "removeAllNull": r = ls.removeAll(null); break;
+            case "contains": r = ls.contains(lkey(op[1])); break;
+            case "size": r = ls.size() | 0; break;
+            case "str": r = js(ls.toString()); break;
+            case "it": lit = ls.iterator(); r = "it"; break;
+            case "hasNext": r = lit.hasNext(); break;
+            case "next": { var ln = lit.next(); r = ln === null ? null : String(ln); break; }
+            default: throw new Error("bad linkedSet op " + op[0]);
+          }
+          llog.push({ ret: r });
+        } catch (e) {
+          if (!(e instanceof Throwable)) throw e;
+          llog.push({ thr: String(e.toString()) });
+        }
+      });
+      return llog;
+    }
     case "hashSet": {
       var sa = new HashSet();
       var sb = new HashSet();

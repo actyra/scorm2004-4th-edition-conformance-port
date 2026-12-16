@@ -53,6 +53,30 @@
    "file": "src/org/adl/validator/util/processor/SchemaHandler.ts",
    "from": "this.mIsExtensionsFound = this.findExtensions(hashSet);",
    "to": "this.mIsExtensionsFound = !this.findExtensions(hashSet);"
+  },
+  {
+   "name": "a file that is there not found",
+   "file": "src/org/adl/validator/packagechecker/checks/ResourceHrefChecker.ts",
+   "from": "if (file.exists() && n === 0) {",
+   "to": "if (!file.exists() && n === 0) {"
+  },
+  {
+   "name": "the package's files not listed, so every name differs in case",
+   "file": "src/org/adl/validator/packagechecker/checks/ResourceHrefChecker.ts",
+   "from": "        linkedHashSet.add(file2.getAbsolutePath());\n",
+   "to": ""
+  },
+  {
+   "name": "the files the manifest names not taken away",
+   "file": "src/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.ts",
+   "from": "    this.mPackageFiles.removeAll(hashSet);\n",
+   "to": ""
+  },
+  {
+   "name": "the schema files reported too",
+   "file": "src/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.ts",
+   "from": "file2.getName().indexOf(\".xsd\") < 0 && ",
+   "to": ""
   }
  ]
 }

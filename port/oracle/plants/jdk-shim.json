@@ -615,8 +615,8 @@
     {
       "name": "shim PatternSyntaxException: no caret line",
       "file": "src/java/regex.ts",
-      "from": "p + nl + \" \".repeat(index) + \"^\"",
-      "to": "p"
+      "from": "index < p.length ? nl + \" \".repeat(index) + \"^\" : \"\"",
+      "to": "index < p.length ? \"\" : \"\""
     },
     {
       "name": "shim PatternSyntaxException: only at the start",
@@ -1557,8 +1557,8 @@
     {
       "name": "class: a literal '-' not escaped",
       "file": "src/java/regex.ts",
-      "from": "      members += e === \"-\" ? \"\\\\-\" : e;",
-      "to": "      members += e;"
+      "from": "members += e === \"-\" || e === \"]\" ? \"\\\\\" + e : e;",
+      "to": "members += e === \"]\" ? \"\\\\\" + e : e;"
     },
     {
       "name": "class: a '-' before a nested class made a range",
@@ -1779,14 +1779,14 @@
     {
       "name": "HashSet.add: not a change",
       "file": "src/java/collections.ts",
-      "from": "    this.items.add(v);\n    this.modCount++;",
-      "to": "    this.items.add(v);"
+      "from": "    this.modCount++;\n    this.layout.added(v, this.items.size);",
+      "to": "    this.layout.added(v, this.items.size);"
     },
     {
       "name": "HashSet.add: an element already there added again",
       "file": "src/java/collections.ts",
-      "from": "  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;\n    this.items.add(v);",
-      "to": "  add(v: string | null): boolean {\n    const had = this.items.has(v);\n    this.items.add(v);\n    if (had) { this.layout.added(v, this.items.size); return false; }"
+      "from": "    if (this.items.has(v)) return false;\n    this.items.add(v);\n    this.modCount++;\n    this.layout.added(v, this.items.size);",
+      "to": "    const had = this.items.has(v);\n    this.items.add(v);\n    if (had) { this.layout.added(v, this.items.size); return false; }\n    this.modCount++;\n    this.layout.added(v, this.items.size);"
     },
     {
       "name": "HashMap.put: a new key not a change",
@@ -2753,6 +2753,288 @@
       "file": "src/java/collections.ts",
       "from": "this.items.push(...added);",
       "to": "this.items.unshift(...added);"
+    },
+    {
+      "name": "broken pattern: an index of -1 written",
+      "file": "src/java/regex.ts",
+      "from": "(index < 0 ? \"\" : \" near index \" + index)",
+      "to": "\" near index \" + index"
+    },
+    {
+      "name": "broken pattern: an index of 0 not written",
+      "file": "src/java/regex.ts",
+      "from": "(index < 0 ? \"\" :",
+      "to": "(index <= 0 ? \"\" :"
+    },
+    {
+      "name": "broken pattern: a caret past its end",
+      "file": "src/java/regex.ts",
+      "from": "index >= 0 && index < p.length ? nl",
+      "to": "index >= 0 ? nl"
+    },
+    {
+      "name": "broken pattern: a caret under -1",
+      "file": "src/java/regex.ts",
+      "from": "index >= 0 && index < p.length ? nl",
+      "to": "index < p.length ? nl"
+    },
+    {
+      "name": "broken pattern: an unclosed class at the pattern's end",
+      "file": "src/java/regex.ts",
+      "from": "\"Unclosed character class\", p, p.length - 1",
+      "to": "\"Unclosed character class\", p, p.length"
+    },
+    {
+      "name": "broken pattern: \"]\" first closes the class",
+      "file": "src/java/regex.ts",
+      "from": "if (e === \"]\" && !first) break;",
+      "to": "if (e === \"]\") break;"
+    },
+    {
+      "name": "broken pattern: \"]\" as a member not escaped",
+      "file": "src/java/regex.ts",
+      "from": "members += e === \"-\" || e === \"]\" ? \"\\\\\" + e : e;",
+      "to": "members += e === \"-\" ? \"\\\\\" + e : e;"
+    },
+    {
+      "name": "broken pattern: a range with no end is an unclosed class",
+      "file": "src/java/regex.ts",
+      "from": "if (e === \"-\" && rangeStart && p[j + 1] === undefined) syntaxError",
+      "to": "if (false) syntaxError"
+    },
+    {
+      "name": "broken pattern: any last \"-\" is a range",
+      "file": "src/java/regex.ts",
+      "from": "if (e === \"-\" && rangeStart && p[j + 1] === undefined)",
+      "to": "if (e === \"-\" && p[j + 1] === undefined)"
+    },
+    {
+      "name": "broken pattern: \")\" closes nothing",
+      "file": "src/java/regex.ts",
+      "from": "      if (--open < 0) syntaxError(\"Unmatched closing ')'\", p, i - 1);\n",
+      "to": ""
+    },
+    {
+      "name": "broken pattern: \")\" counted late",
+      "file": "src/java/regex.ts",
+      "from": "if (--open < 0)",
+      "to": "if (open-- < 0)"
+    },
+    {
+      "name": "broken pattern: the index of \")\"",
+      "file": "src/java/regex.ts",
+      "from": "\"Unmatched closing ')'\", p, i - 1",
+      "to": "\"Unmatched closing ')'\", p, i"
+    },
+    {
+      "name": "broken pattern: a group left open",
+      "file": "src/java/regex.ts",
+      "from": "  if (open > 0) syntaxError(\"Unclosed group\", p, p.length);\n",
+      "to": ""
+    },
+    {
+      "name": "broken pattern: every group is open",
+      "file": "src/java/regex.ts",
+      "from": "if (open > 0)",
+      "to": "if (open >= 0)"
+    },
+    {
+      "name": "broken pattern: the index of an open group",
+      "file": "src/java/regex.ts",
+      "from": "\"Unclosed group\", p, p.length",
+      "to": "\"Unclosed group\", p, p.length - 1"
+    },
+    {
+      "name": "broken pattern: \"{\" with no number",
+      "file": "src/java/regex.ts",
+      "from": "\"Illegal repetition\", p, i - 1",
+      "to": "\"Illegal repetition\", p, i"
+    },
+    {
+      "name": "broken pattern: \"{\" with no number left to RegExp",
+      "file": "src/java/regex.ts",
+      "from": "if (m === null) syntaxError(\"Illegal repetition\", p, i - 1);",
+      "to": "if (m === null) { out += \"\\\\{\"; i++; continue; }"
+    },
+    {
+      "name": "broken pattern: a count not closed",
+      "file": "src/java/regex.ts",
+      "from": "        if (p[j] !== \"}\") syntaxError(\"Unclosed counted closure\", p, j);\n",
+      "to": ""
+    },
+    {
+      "name": "broken pattern: the index of a count not closed",
+      "file": "src/java/regex.ts",
+      "from": "\"Unclosed counted closure\", p, j",
+      "to": "\"Unclosed counted closure\", p, j - 1"
+    },
+    {
+      "name": "broken pattern: counts the wrong way round",
+      "file": "src/java/regex.ts",
+      "from": "Number(m[3]) < Number(m[1])",
+      "to": "false"
+    },
+    {
+      "name": "broken pattern: two equal counts refused",
+      "file": "src/java/regex.ts",
+      "from": "Number(m[3]) < Number(m[1])",
+      "to": "Number(m[3]) <= Number(m[1])"
+    },
+    {
+      "name": "broken pattern: counts compared as text",
+      "file": "src/java/regex.ts",
+      "from": "Number(m[3]) < Number(m[1])",
+      "to": "m[3] < m[1]"
+    },
+    {
+      "name": "broken pattern: no upper count read as 0",
+      "file": "src/java/regex.ts",
+      "from": "m[3] !== undefined && m[3] !== \"\" && Number",
+      "to": "m[3] !== undefined && Number"
+    },
+    {
+      "name": "broken pattern: the index of counts the wrong way round",
+      "file": "src/java/regex.ts",
+      "from": "\"Illegal repetition range\", p, j",
+      "to": "\"Illegal repetition range\", p, j - 1"
+    },
+    {
+      "name": "broken pattern: a lower count of 10 digits taken",
+      "file": "src/java/regex.ts",
+      "from": "m[1].length > 9 || ",
+      "to": ""
+    },
+    {
+      "name": "broken pattern: an upper count of 10 digits taken",
+      "file": "src/java/regex.ts",
+      "from": "m[1].length > 9 || (m[3] ?? \"\").length > 9",
+      "to": "m[1].length > 9"
+    },
+    {
+      "name": "LinkedHashSet: collections#add: condition negated (collections.ts line 270)",
+      "file": "src/java/collections.ts",
+      "from": "  /** add(E): true when the set did not already hold an equal element. */\n  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;",
+      "to": "  /** add(E): true when the set did not already hold an equal element. */\n  add(v: string | null): boolean {\n    if (!(this.items.has(v))) return false;"
+    },
+    {
+      "name": "LinkedHashSet: collections#add: statement dropped (collections.ts line 271)",
+      "file": "src/java/collections.ts",
+      "from": "  /** add(E): true when the set did not already hold an equal element. */\n  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;\n    this.items.add(v);",
+      "to": "  /** add(E): true when the set did not already hold an equal element. */\n  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;\n    ;"
+    },
+    {
+      "name": "LinkedHashSet: collections#add: statement dropped (collections.ts line 272)",
+      "file": "src/java/collections.ts",
+      "from": "  /** add(E): true when the set did not already hold an equal element. */\n  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;\n    this.items.add(v);\n    this.modCount++;",
+      "to": "  /** add(E): true when the set did not already hold an equal element. */\n  add(v: string | null): boolean {\n    if (this.items.has(v)) return false;\n    this.items.add(v);\n    ;"
+    },
+    {
+      "name": "LinkedHashSet: collections#addAll: condition negated (collections.ts line 277)",
+      "file": "src/java/collections.ts",
+      "from": "  addAll(c: JavaLinkedHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");",
+      "to": "  addAll(c: JavaLinkedHashSet | null): boolean {\n    if (!(c === null)) throwJava(\"NullPointerException\");"
+    },
+    {
+      "name": "LinkedHashSet: collections#addAll: text \"NullPointerException\" (collections.ts line 277)",
+      "file": "src/java/collections.ts",
+      "from": "  addAll(c: JavaLinkedHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");",
+      "to": "  addAll(c: JavaLinkedHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerExceptionQ\");"
+    },
+    {
+      "name": "LinkedHashSet: collections#addAll: constant = false; (collections.ts line 278)",
+      "file": "src/java/collections.ts",
+      "from": "  addAll(c: JavaLinkedHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");\n    let modified = false;",
+      "to": "  addAll(c: JavaLinkedHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");\n    let modified = true;"
+    },
+    {
+      "name": "LinkedHashSet: collections#addAll: statement dropped (collections.ts line 279)",
+      "file": "src/java/collections.ts",
+      "from": "    for (const v of c.items) if (this.add(v)) modified = true;",
+      "to": "    ;"
+    },
+    {
+      "name": "LinkedHashSet: collections#addAll: constant = true; (collections.ts line 279)",
+      "file": "src/java/collections.ts",
+      "from": "    for (const v of c.items) if (this.add(v)) modified = true;",
+      "to": "    for (const v of c.items) if (this.add(v)) modified = false;"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: condition negated (collections.ts line 287)",
+      "file": "src/java/collections.ts",
+      "from": "  removeAll(c: JavaHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");",
+      "to": "  removeAll(c: JavaHashSet | null): boolean {\n    if (!(c === null)) throwJava(\"NullPointerException\");"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: text \"NullPointerException\" (collections.ts line 287)",
+      "file": "src/java/collections.ts",
+      "from": "  removeAll(c: JavaHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");",
+      "to": "  removeAll(c: JavaHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerExceptionQ\");"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: constant = false; (collections.ts line 288)",
+      "file": "src/java/collections.ts",
+      "from": "  removeAll(c: JavaHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");\n    let modified = false;",
+      "to": "  removeAll(c: JavaHashSet | null): boolean {\n    if (c === null) throwJava(\"NullPointerException\");\n    let modified = true;"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: condition negated (collections.ts line 290)",
+      "file": "src/java/collections.ts",
+      "from": "      if (!c.contains(v)) continue;",
+      "to": "      if (!(!c.contains(v))) continue;"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: statement dropped (collections.ts line 291)",
+      "file": "src/java/collections.ts",
+      "from": "      this.items.delete(v);",
+      "to": "      ;"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: statement dropped (collections.ts line 292)",
+      "file": "src/java/collections.ts",
+      "from": "      this.items.delete(v);\n      this.modCount++;",
+      "to": "      this.items.delete(v);\n      ;"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: statement dropped (collections.ts line 293)",
+      "file": "src/java/collections.ts",
+      "from": "      modified = true;",
+      "to": "      ;"
+    },
+    {
+      "name": "LinkedHashSet: collections#removeAll: constant = true; (collections.ts line 293)",
+      "file": "src/java/collections.ts",
+      "from": "      modified = true;",
+      "to": "      modified = false;"
+    },
+    {
+      "name": "LinkedHashSet: collections#toString: text \"[\" (collections.ts line 309)",
+      "file": "src/java/collections.ts",
+      "from": "    return \"[\" + [...this.items].map(String).join(\", \") + \"]\";",
+      "to": "    return \"[Q\" + [...this.items].map(String).join(\", \") + \"]\";"
+    },
+    {
+      "name": "LinkedHashSet: collections#toString: text \", \" (collections.ts line 309)",
+      "file": "src/java/collections.ts",
+      "from": "    return \"[\" + [...this.items].map(String).join(\", \") + \"]\";",
+      "to": "    return \"[\" + [...this.items].map(String).join(\", Q\") + \"]\";"
+    },
+    {
+      "name": "LinkedHashSet: collections#toString: text \"]\" (collections.ts line 309)",
+      "file": "src/java/collections.ts",
+      "from": "    return \"[\" + [...this.items].map(String).join(\", \") + \"]\";",
+      "to": "    return \"[\" + [...this.items].map(String).join(\", \") + \"]Q\";"
+    },
+    {
+      "name": "LinkedHashSet: HashSet.contains: the opposite",
+      "file": "src/java/collections.ts",
+      "from": "  contains(v: string | null): boolean {\n    return this.items.has(v);\n  }\n  size(): number {\n    return this.items.size;\n  }\n  /** AbstractCollection.toString(): \"[\", the elements in the iterator's",
+      "to": "  contains(v: string | null): boolean {\n    return !this.items.has(v);\n  }\n  size(): number {\n    return this.items.size;\n  }\n  /** AbstractCollection.toString(): \"[\", the elements in the iterator's"
+    },
+    {
+      "name": "LinkedHashSet: null printed as nothing",
+      "file": "src/java/collections.ts",
+      "from": "this.items].map(String).join(\", \")",
+      "to": "this.items].join(\", \")"
     }
   ],
   "equivalent": [
@@ -2827,6 +3109,13 @@
     {
       "name": "shim BufferedReader: a null reader accepted",
       "reason": "Removing the explicit check leaves the constructor reading reader.text from the null at once, a TypeError the port takes as NullPointerException (asJava, src/java/runtime.ts), with no message, as the check throws; nothing happens between the two. Planted and seen to pass (2026-12-07)."
+    },
+    {
+      "name": "LinkedHashSet: collections#new$: number 0 (collections.ts line 266)",
+      "file": "src/java/collections.ts",
+      "from": "  private items = new Set<string | null>();\n  private modCount = 0;",
+      "to": "  private items = new Set<string | null>();\n  private modCount = 1;",
+      "reason": "The iterator compares the count with the one it was made at; where the count starts shows in nothing."
     }
   ]
 }
