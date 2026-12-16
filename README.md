@@ -18,6 +18,7 @@ Licenses: the material written here is MIT (`LICENSE`). The original ADL softwar
 terms, and the port's translations of third-party code also keep their licenses (`NOTICE`, `third-party/`):
 
 - This product includes software developed by the Apache Software Foundation (http://www.apache.org/).
+- This product includes software developed by the JDOM Project (http://www.jdom.org/).
 - This product includes software developed by Joda.org (http://www.joda.org/).
 
 ## Independence, licensing and disclaimer

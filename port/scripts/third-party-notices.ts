@@ -7,6 +7,9 @@
  *  - Xerces-J 2.1.0 is licensed under the Apache Software License 1.1. Its clause 1 asks redistributed source
  *    to retain the copyright notice, the conditions and the disclaimer: each file under src/org/apache/ begins
  *    with the release's LICENSE text (third-party/xerces-j-2.1.0/LICENSE) as a comment, then XERCES_NOTICE.
+ *  - JDOM 1.1's license asks redistributed source to retain the copyright notice, the conditions and the
+ *    disclaimer: src/java/jdom.ts, a shim written from its classes, begins with the jar's license text
+ *    (third-party/jdom-1.1/LICENSE.txt, itself a comment), then JDOM_NOTICE.
  *
  *   node --experimental-strip-types --no-warnings scripts/third-party-notices.ts           adds missing notices
  *   node --experimental-strip-types --no-warnings scripts/third-party-notices.ts --check   lists files without
@@ -14,7 +17,7 @@
  * Deterministic and idempotent: a file that already begins with its notice is left as it is.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const port = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,6 +35,15 @@ export function xercesLicense(): string {
 export const XERCES_NOTICE =
   "// Derived from Apache Xerces-J 2.1.0, under the license above: translated to TypeScript, so changed from\n" +
   "// the original. License: third-party/xerces-j-2.1.0/LICENSE; see NOTICE.\n";
+
+/** The license in jdom.jar's META-INF, as it ships (a C-style comment block), with LF line ends. */
+export function jdomLicense(): string {
+  return readFileSync(join(REPO, "third-party", "jdom-1.1", "LICENSE.txt"), "latin1");
+}
+
+export const JDOM_NOTICE =
+  "// Derived from JDOM 1.1 (http://www.jdom.org/), under the license above: rewritten in TypeScript as far as the\n" +
+  "// port needs it, so changed from the original. License: third-party/jdom-1.1/LICENSE.txt; see NOTICE.\n";
 
 function files(dir: string): string[] {
   let out: string[] = [];
@@ -57,6 +69,7 @@ export function covered(srcDir = join(port, "src")): { file: string; notice: str
   }
   const xerces = xercesLicense() + XERCES_NOTICE;
   for (const f of files(join(srcDir, "org", "apache"))) out.push({ file: f, notice: xerces });
+  for (const f of files(join(srcDir, "java"))) if (basename(f) === "jdom.ts") out.push({ file: f, notice: jdomLicense() + JDOM_NOTICE });
   return out;
 }
 

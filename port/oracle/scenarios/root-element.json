@@ -1,0 +1,9075 @@
+[
+ {
+  "name": "the manifest",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest, with a prefix",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<i:manifest xmlns:i=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest, after all that may come first",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<?xml version=\"1.0\"?><!--a--><?b c?><!DOCTYPE manifest [<!ELEMENT manifest ANY>]>\n<!--d--><manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/><!--e-->"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest, its namespace a default of the DTD",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<!DOCTYPE manifest [<!ATTLIST manifest xmlns CDATA \"http://www.imsglobal.org/xsd/imscp_v1p1\">]><manifest/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest, with content",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\" identifier=\"m\"><manifest xmlns=\"urn:a\"/>t</manifest>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "another name in the namespace",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<Manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "another name that holds it",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifests xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest with no namespace",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest of the 1.2 namespace",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest of the namespace with a slash after it",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1/\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest of the namespace with white space before it",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\" http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest of a namespace of white space",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"  \"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest with the namespace only declared",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns:i=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a manifest below another root",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<m><manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/></m>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "neither the name nor the namespace",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<p:a xmlns:p=\"urn:&lt;b&gt;\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a root with letters that are not ASCII",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": {
+    "hex": "3cc3a920786d6c6e733d2275726e3ac3bc222f3e"
+   }
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a DOCTYPE with both IDs and a subset",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "m.dtd": "",
+   "imsmanifest.xml": "<!DOCTYPE manifest PUBLIC \"p\" \"m.dtd\" [<!NOTATION n PUBLIC \"q\">]><manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a DOCTYPE with a system ID and a subset",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "m.dtd": "",
+   "imsmanifest.xml": "<!DOCTYPE manifest SYSTEM \"m.dtd\" [<!NOTATION n PUBLIC \"q\"><!NOTATION o PUBLIC \"r\">]><manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an empty file",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": ""
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a file of one byte",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a broken manifest",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\">"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a prefix that is not declared",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<i:manifest/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "bytes that are not UTF-8",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": {
+    "hex": "3c6d616e696665737420786d6c6e733d22687474703a2f2f7777772e696d73676c6f62616c2e6f72672f7873642f696d7363705f76317031223efc3c2f6d616e69666573743e"
+   }
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "UTF-16 with its mark",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": {
+    "hex": "fffe3c006d0061006e0069006600650073007400200078006d006c006e0073003d00220068007400740070003a002f002f007700770077002e0069006d00730067006c006f00620061006c002e006f00720067002f007800730064002f0069006d007300630070005f00760031007000310022002f003e00"
+   }
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "UTF-8 with its mark",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": {
+    "hex": "efbbbf3c6d616e696665737420786d6c6e733d22687474703a2f2f7777772e696d73676c6f62616c2e6f72672f7873642f696d7363705f76317031222f3e"
+   }
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a DTD that is missing",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<!DOCTYPE manifest SYSTEM \"none.dtd\"><manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a DTD beside the manifest",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "m.dtd": "<!ATTLIST manifest xmlns CDATA \"http://www.imsglobal.org/xsd/imscp_v1p1\">",
+   "imsmanifest.xml": "<!DOCTYPE manifest SYSTEM \"m.dtd\"><manifest/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "JDOM refuses a namespace",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"><a xmlns=\"1a\"/></manifest>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "JDOM refuses a prefix",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\" xmlns:xmlx=\"urn:a\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "JDOM refuses an element's name",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\" xmlns:a=\"urn:a\"><a:1/></manifest>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "JDOM refuses a target",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"><?a:b?></manifest>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "JDOM refuses a CDATA section",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"><![CDATA[]]]]><![CDATA[>]]></manifest>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "no file",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a folder of that name",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "d/a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "d"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the name in another case",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "IMSManifest.XML"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "another file",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "d/other.xml": "<a/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "d\\other.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the folder with no separator",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "\\imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the folder with no separator at all",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an escaped space",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a b.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%20b.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an escape, with the file under the name as it is",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a%20b.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%20b.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an escape in the folder",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a b/imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\a%20b\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an escaped separator",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "d/m.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "d%5Cm.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an escaped percent sign",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a%41.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%2541.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a plus sign",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a+b.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a+b.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a bad escape",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a%zz.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%zz.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a percent sign near the end",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a%4": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%4"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a percent sign at the end",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a%": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the decoded name of a letter",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "C:\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "\u00e9.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the decoded name of an escaped letter",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "C:\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "%E9.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the decoded name of a character outside the BMP",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "C:\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "\ud83d\ude00.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the decoded name of half of one",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "C:\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a\ud83d.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the decoded name of a byte order mark",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "C:\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "\ufeffa.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the decoded name of an escaped NUL",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {},
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "C:\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "%00"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "no folder set",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "imsmanifest.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "no name set",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "an empty name",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "imsmanifest.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     ""
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "another file after the manifest: the first document is kept",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "b.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "n"
+   },
+   {
+    "get": "n",
+    "field": "mBuilder"
+   },
+   {
+    "call": "n",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "n",
+    "field": "mResult",
+    "as": "nr"
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "ke"
+   },
+   {
+    "call": "ke",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "ke",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "manifestDOM",
+     "x"
+    ]
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest after another file: the first document is kept",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "b.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "n"
+   },
+   {
+    "get": "n",
+    "field": "mBuilder"
+   },
+   {
+    "call": "n",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "n",
+    "field": "mResult",
+    "as": "nr"
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "ke"
+   },
+   {
+    "call": "ke",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "ke",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "manifestDOM",
+     "x"
+    ]
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest after a broken file: no document is kept",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "c.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "n"
+   },
+   {
+    "get": "n",
+    "field": "mBuilder"
+   },
+   {
+    "call": "n",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "n",
+    "field": "mResult",
+    "as": "nr"
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "ke"
+   },
+   {
+    "call": "ke",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "ke",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "manifestDOM",
+     "x"
+    ]
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "the manifest after a bad escape: its document is kept",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a%zz.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "n"
+   },
+   {
+    "get": "n",
+    "field": "mBuilder"
+   },
+   {
+    "call": "n",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "n",
+    "field": "mResult",
+    "as": "nr"
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "nr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "k"
+   },
+   {
+    "call": "k",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "ke"
+   },
+   {
+    "call": "ke",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "ke",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "manifestDOM",
+     "x"
+    ]
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "one checker, checked twice",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "b.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mIMSManifestFile"
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "a result set to failed before the check",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "setPackageCheckerPassed",
+    "desc": "(Z)V",
+    "args": [
+     false
+    ]
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ },
+ {
+  "name": "manifestDOM set before",
+  "files": true,
+  "userDir": "${FILES}",
+  "osName": "Windows 7",
+  "seed": {
+   "a.xml": "<manifest xmlns=\"http://www.imsglobal.org/xsd/imscp_v1p1\"/>",
+   "b.xml": "<b/>",
+   "c.xml": "<c>"
+  },
+  "steps": [
+   {
+    "contextLoader": "scenario"
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "clearCollection",
+    "desc": "()V",
+    "args": []
+   },
+   {
+    "static": "org.adl.validator.util.CheckerStateData",
+    "method": "getInstance",
+    "desc": "()Lorg/adl/validator/util/CheckerStateData;",
+    "args": [],
+    "as": "c"
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "rootDirectory",
+     "${FILES}\\"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "xmlFileName",
+     "a.xml"
+    ]
+   },
+   {
+    "call": "c",
+    "method": "setObject",
+    "desc": "(Ljava/lang/String;Ljava/lang/Object;)Z",
+    "args": [
+     "manifestDOM",
+     "x"
+    ]
+   },
+   {
+    "new": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker",
+    "desc": "()V",
+    "args": [],
+    "as": "m"
+   },
+   {
+    "get": "m",
+    "field": "mBuilder"
+   },
+   {
+    "call": "m",
+    "method": "check",
+    "desc": "()Lorg/adl/validator/util/Result;",
+    "args": []
+   },
+   {
+    "get": "m",
+    "field": "mResult",
+    "as": "mr"
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isPackageCheckerPassed",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isTestStopped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "isCheckerSkipped",
+    "desc": "()Z",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getPackageCheckerMessages",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "mr",
+    "method": "getOverallStatusMessage",
+    "desc": "()Ljava/util/List;",
+    "args": []
+   },
+   {
+    "call": "c",
+    "method": "getObjectValue",
+    "desc": "(Ljava/lang/String;)Ljava/lang/Object;",
+    "args": [
+     "manifestDOM"
+    ],
+    "as": "d"
+   },
+   {
+    "call": "d",
+    "method": "getRootElement",
+    "desc": "()Lorg/jdom/Element;",
+    "args": [],
+    "as": "de"
+   },
+   {
+    "call": "de",
+    "method": "getName",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   },
+   {
+    "call": "de",
+    "method": "getNamespaceURI",
+    "desc": "()Ljava/lang/String;",
+    "args": []
+   }
+  ],
+  "web": {},
+  "clock": "1000000000000",
+  "err": true
+ }
+]
