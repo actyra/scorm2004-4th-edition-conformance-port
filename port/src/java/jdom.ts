@@ -92,7 +92,7 @@
 // - A stream has no system ID, so relative ones lead to the working folder (user.dir), not to the file's.
 //
 // Not here: reusing the parser (ADL always turns it off), the exception's partial document, pseudo-attributes of a
-// processing instruction, and changes to the tree (step 5).
+// processing instruction, and changes to the tree other than Element.removeChildren and Attribute.setValue.
 import { XMLChar } from "../org/apache/xerces/util/XMLChar.ts";
 import { javaToLowerCase } from "./casing.ts";
 import { stringFromChars } from "./chars.ts";
@@ -112,6 +112,21 @@ export class JdomParseException extends JavaException {
     this.cause$ = cause;
   }
   getCause(): JavaSAXParseException {
+    return this.cause$;
+  }
+  override getMessage(): string {
+    return `${super.getMessage()}: ${this.cause$.getMessage()}`;
+  }
+}
+
+/** org.jdom.JDOMException, made for another exception: getMessage() is its own message, then the other's. */
+export class JdomException extends JavaException {
+  private readonly cause$: JavaException;
+  constructor(message: string, cause: JavaException) {
+    super("JDOMException", message);
+    this.cause$ = cause;
+  }
+  getCause(): JavaException {
     return this.cause$;
   }
   override getMessage(): string {
@@ -178,6 +193,10 @@ export class JdomNamespace {
     JdomNamespace.made.set(key, ns);
     return ns;
   }
+  /** getNamespace(String): without a prefix. */
+  static getNamespace$S(uri: string): JdomNamespace {
+    return JdomNamespace.getNamespace("", uri);
+  }
   getPrefix(): string {
     return this.prefix;
   }
@@ -234,7 +253,7 @@ export class JdomDocType {
 /** org.jdom.Attribute; the type is one of its constants, 0 to 10. */
 export class JdomAttribute {
   readonly name: string;
-  readonly value: string;
+  value: string;
   readonly type: number;
   readonly namespace: JdomNamespace;
   constructor(name: string, value: string, type: number, namespace: JdomNamespace) {
@@ -244,6 +263,21 @@ export class JdomAttribute {
     this.value = value;
     this.type = type;
     this.namespace = namespace;
+  }
+  getName(): string {
+    return this.name;
+  }
+  getNamespace(): JdomNamespace {
+    return this.namespace;
+  }
+  getValue(): string {
+    return this.value;
+  }
+  /** ADL gives the address of a file, or null when the file could not be written. No other value is checked here. */
+  setValue(value: string | null): JdomAttribute {
+    if (value === null) return refuse("IllegalDataException", 'The data "null" is not legal for a JDOM attribute: A null is not a legal XML value.');
+    this.value = value;
+    return this;
   }
 }
 
@@ -273,6 +307,30 @@ export class JdomElement {
   }
   getNamespaceURI(): string {
     return this.namespace.getURI();
+  }
+  /** getNamespace(String), for any prefix but "xml": the namespace it has here, declared on this element or one above. */
+  getNamespace$S(prefix: string): JdomNamespace | null {
+    if (prefix === this.namespace.getPrefix()) return this.namespace;
+    const declared = this.additionalNamespaces.find((ns) => ns.getPrefix() === prefix);
+    return declared ?? this.getParentElement()?.getNamespace$S(prefix) ?? null;
+  }
+  /** getAttribute(String) and (String, Namespace): the address is compared, not the prefix. */
+  getAttribute(name: string, ns: JdomNamespace = JdomNamespace.NO_NAMESPACE): JdomAttribute | null {
+    return this.attributes.find((a) => a.name === name && a.namespace.getURI() === ns.getURI()) ?? null;
+  }
+  getAttributeValue(name: string, ns: JdomNamespace = JdomNamespace.NO_NAMESPACE): string | null {
+    return this.getAttribute(name, ns)?.getValue() ?? null;
+  }
+  /** Null for the root element, whose parent is the document. */
+  getParentElement(): JdomElement | null {
+    return this.parent instanceof JdomElement ? this.parent : null;
+  }
+  /** removeChildren(String, Namespace): whether there was one. */
+  removeChildren(name: string, ns: JdomNamespace): boolean {
+    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name && c.namespace.getURI() === ns.getURI()));
+    const removed = left.length < this.content.length;
+    this.content.splice(0, this.content.length, ...left);
+    return removed;
   }
   toString(): string {
     const prefix = this.namespace.getPrefix();

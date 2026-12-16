@@ -301,187 +301,187 @@
    "to": ";"
   },
   {
-   "name": "jdom#toString: operator === (jdom.ts line 229)",
+   "name": "jdom#toString: operator === (jdom.ts line 248)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID !== null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: operator !== (jdom.ts line 229)",
+   "name": "jdom#toString: operator !== (jdom.ts line 248)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID === null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: operator !== (jdom.ts line 229, 2)",
+   "name": "jdom#toString: operator !== (jdom.ts line 248, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID === null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: text \"${this.publicID}\" (jdom.ts line 229)",
+   "name": "jdom#toString: text \"${this.publicID}\" (jdom.ts line 248)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}Q\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 229)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 248)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"Q\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: text \" SYSTEM\" (jdom.ts line 229)",
+   "name": "jdom#toString: text \" SYSTEM\" (jdom.ts line 248)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEMQ\" : \"\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 229, 2)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 248, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"Q\"} \"${this.systemID}\"` : \"\");"
   },
   {
-   "name": "jdom#toString: text \"${this.systemID}\" (jdom.ts line 229)",
+   "name": "jdom#toString: text \"${this.systemID}\" (jdom.ts line 248)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}Q\"` : \"\");"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 229, 3)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 248, 3)",
    "file": "src/java/jdom.ts",
    "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
    "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"Q\");"
   },
   {
-   "name": "jdom#toString: operator !== (jdom.ts line 230)",
+   "name": "jdom#toString: operator !== (jdom.ts line 249)",
    "file": "src/java/jdom.ts",
    "from": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";",
    "to": "    const subset = this.internalSubset === \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 230)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 249)",
    "file": "src/java/jdom.ts",
    "from": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";",
    "to": "    const subset = this.internalSubset !== \"Q\" ? ` [\\r\\n${this.internalSubset}]` : \"\";"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 230, 2)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 249, 2)",
    "file": "src/java/jdom.ts",
    "from": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";",
    "to": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"Q\";"
   },
   {
-   "name": "jdom#constructor: text \"org.jdom.Element\" (jdom.ts line 253)",
+   "name": "jdom#constructor: text \"org.jdom.Element\" (jdom.ts line 287)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $javaName: string = \"org.jdom.Element\";",
    "to": "  static readonly $javaName: string = \"org.jdom.ElementQ\";"
   },
   {
-   "name": "jdom#constructor: text \"getName()Ljava/lang/String;\" (jdom.ts line 254)",
+   "name": "jdom#constructor: text \"getName()Ljava/lang/String;\" (jdom.ts line 288)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
    "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;Q\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };"
   },
   {
-   "name": "jdom#constructor: text \"getName\" (jdom.ts line 254)",
+   "name": "jdom#constructor: text \"getName\" (jdom.ts line 288)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
    "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getNameQ\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };"
   },
   {
-   "name": "jdom#constructor: text \"getNamespaceURI()Ljava/lang/String;\" (jdom.ts line 254)",
+   "name": "jdom#constructor: text \"getNamespaceURI()Ljava/lang/String;\" (jdom.ts line 288)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
    "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;Q\": \"getNamespaceURI\" };"
   },
   {
-   "name": "jdom#constructor: text \"getNamespaceURI\" (jdom.ts line 254)",
+   "name": "jdom#constructor: text \"getNamespaceURI\" (jdom.ts line 288)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
    "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURIQ\" };"
   },
   {
-   "name": "jdom#toString: operator === (jdom.ts line 280)",
+   "name": "jdom#toString: operator === (jdom.ts line 338)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix !== \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: operator === (jdom.ts line 280, 2)",
+   "name": "jdom#toString: operator === (jdom.ts line 338, 2)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri !== \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 280)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 338)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix === \"Q\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 280, 2)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 338, 2)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix === \"\" ? \"Q\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: text \":\" (jdom.ts line 280)",
+   "name": "jdom#toString: text \":\" (jdom.ts line 338)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":Q\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 280, 3)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 338, 3)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"Q\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: text \"\" (jdom.ts line 280, 4)",
+   "name": "jdom#toString: text \"\" (jdom.ts line 338, 4)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
    "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"Q\" : ` [Namespace: ${uri}]`}/>]`;"
   },
   {
-   "name": "jdom#toString: text \"org.jdom.Document\" (jdom.ts line 285)",
+   "name": "jdom#toString: text \"org.jdom.Document\" (jdom.ts line 343)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $javaName: string = \"org.jdom.Document\";",
    "to": "  static readonly $javaName: string = \"org.jdom.DocumentQ\";"
   },
   {
-   "name": "jdom#toString: text \"getRootElement()Lorg/jdom/Element;\" (jdom.ts line 286)",
+   "name": "jdom#toString: text \"getRootElement()Lorg/jdom/Element;\" (jdom.ts line 344)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;\": \"getRootElement\" };",
    "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;Q\": \"getRootElement\" };"
   },
   {
-   "name": "jdom#toString: text \"getRootElement\" (jdom.ts line 286)",
+   "name": "jdom#toString: text \"getRootElement\" (jdom.ts line 344)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;\": \"getRootElement\" };",
    "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;\": \"getRootElementQ\" };"
   },
   {
-   "name": "jdom#toString: operator !== (jdom.ts line 298)",
+   "name": "jdom#toString: operator !== (jdom.ts line 356)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Document: ${docType !== undefined ? `${docType}, ` : \" No DOCTYPE declaration, \"}Root is ${this.getRootElement()}]`;",
    "to": "    return `[Document: ${docType === undefined ? `${docType}, ` : \" No DOCTYPE declaration, \"}Root is ${this.getRootElement()}]`;"
   },
   {
-   "name": "jdom#toString: text \" No DOCTYPE declaration, \" (jdom.ts line 298)",
+   "name": "jdom#toString: text \" No DOCTYPE declaration, \" (jdom.ts line 356)",
    "file": "src/java/jdom.ts",
    "from": "    return `[Document: ${docType !== undefined ? `${docType}, ` : \" No DOCTYPE declaration, \"}Root is ${this.getRootElement()}]`;",
    "to": "    return `[Document: ${docType !== undefined ? `${docType}, ` : \" No DOCTYPE declaration, Q\"}Root is ${this.getRootElement()}]`;"
   },
   {
-   "name": "jdom#fatalError: text \"org.jdom.input.SAXBuilder\" (jdom.ts line 410)",
+   "name": "jdom#fatalError: text \"org.jdom.input.SAXBuilder\" (jdom.ts line 468)",
    "file": "src/java/jdom.ts",
    "from": "  static readonly $javaName: string = \"org.jdom.input.SAXBuilder\";",
    "to": "  static readonly $javaName: string = \"org.jdom.input.SAXBuilderQ\";"
   },
   {
-   "name": "jdom#build: statement dropped (jdom.ts line 430)",
+   "name": "jdom#build: statement dropped (jdom.ts line 488)",
    "file": "src/java/jdom.ts",
    "from": "      parser.setErrorHandler(new JdomBuilderErrorHandler());",
    "to": "      ;"

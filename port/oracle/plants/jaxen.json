@@ -1,0 +1,3081 @@
+{
+ "plants": [
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 157)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.tokens = tokens(xpath);",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#peek: operator - (jaxen.ts line 161)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return this.tokens[Math.min(this.at + n, this.tokens.length - 1)];",
+   "to": "    return this.tokens[Math.min(this.at + n, this.tokens.length + 1)];"
+  },
+  {
+   "name": "jaxen#peek: number 1 (jaxen.ts line 161)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return this.tokens[Math.min(this.at + n, this.tokens.length - 1)];",
+   "to": "    return this.tokens[Math.min(this.at + n, this.tokens.length - 2)];"
+  },
+  {
+   "name": "jaxen#match: condition negated (jaxen.ts line 168)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (t.type !== type) throw syntax(`Expected: ${type}`);",
+   "to": "    if (!(t.type !== type)) throw syntax(`Expected: ${type}`);"
+  },
+  {
+   "name": "jaxen#match: statement dropped (jaxen.ts line 169)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.at++;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#parse: condition negated (jaxen.ts line 177)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"(eof)\")) throw this.unexpected();",
+   "to": "    if (!(!this.is(\"(eof)\"))) throw this.unexpected();"
+  },
+  {
+   "name": "jaxen#parse: text \"(eof)\" (jaxen.ts line 177)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"(eof)\")) throw this.unexpected();",
+   "to": "    if (!this.is(\"(eof)Q\")) throw this.unexpected();"
+  },
+  {
+   "name": "jaxen#expr: condition negated (jaxen.ts line 183)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"or\")) return lhs;",
+   "to": "    if (!(!this.is(\"or\"))) return lhs;"
+  },
+  {
+   "name": "jaxen#expr: text \"or\" (jaxen.ts line 183)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"or\")) return lhs;",
+   "to": "    if (!this.is(\"orQ\")) return lhs;"
+  },
+  {
+   "name": "jaxen#expr: statement dropped (jaxen.ts line 184)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"or\");",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#expr: text \"or\" (jaxen.ts line 184)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"or\");",
+   "to": "    this.match(\"orQ\");"
+  },
+  {
+   "name": "jaxen#expr: text \"binary\" (jaxen.ts line 185)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"binary\", op: \"or\", lhs, rhs: this.expr() };",
+   "to": "    return { kind: \"binaryQ\", op: \"or\", lhs, rhs: this.expr() };"
+  },
+  {
+   "name": "jaxen#expr: text \"or\" (jaxen.ts line 185)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"binary\", op: \"or\", lhs, rhs: this.expr() };",
+   "to": "    return { kind: \"binary\", op: \"orQ\", lhs, rhs: this.expr() };"
+  },
+  {
+   "name": "jaxen#and: number 0 (jaxen.ts line 188)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const lhs = this.level(0);",
+   "to": "    const lhs = this.level(1);"
+  },
+  {
+   "name": "jaxen#and: condition negated (jaxen.ts line 189)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"and\")) return lhs;",
+   "to": "    if (!(!this.is(\"and\"))) return lhs;"
+  },
+  {
+   "name": "jaxen#and: text \"and\" (jaxen.ts line 189)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"and\")) return lhs;",
+   "to": "    if (!this.is(\"andQ\")) return lhs;"
+  },
+  {
+   "name": "jaxen#and: statement dropped (jaxen.ts line 190)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"and\");",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#and: text \"and\" (jaxen.ts line 190)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"and\");",
+   "to": "    this.match(\"andQ\");"
+  },
+  {
+   "name": "jaxen#and: text \"binary\" (jaxen.ts line 191)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"binary\", op: \"and\", lhs, rhs: this.and() };",
+   "to": "    return { kind: \"binaryQ\", op: \"and\", lhs, rhs: this.and() };"
+  },
+  {
+   "name": "jaxen#and: text \"and\" (jaxen.ts line 191)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"binary\", op: \"and\", lhs, rhs: this.and() };",
+   "to": "    return { kind: \"binary\", op: \"andQ\", lhs, rhs: this.and() };"
+  },
+  {
+   "name": "jaxen#level: condition negated (jaxen.ts line 195)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (n === LEVELS.length) return this.unary();",
+   "to": "    if (!(n === LEVELS.length)) return this.unary();"
+  },
+  {
+   "name": "jaxen#level: number 1 (jaxen.ts line 196)",
+   "file": "src/java/jaxen.ts",
+   "from": "    let lhs = this.level(n + 1);",
+   "to": "    let lhs = this.level(n + 2);"
+  },
+  {
+   "name": "jaxen#level: statement dropped (jaxen.ts line 199)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(op);",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#level: statement dropped (jaxen.ts line 200)",
+   "file": "src/java/jaxen.ts",
+   "from": "      lhs = { kind: \"binary\", op, lhs, rhs: this.level(n + 1) };",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#level: number 1 (jaxen.ts line 200)",
+   "file": "src/java/jaxen.ts",
+   "from": "      lhs = { kind: \"binary\", op, lhs, rhs: this.level(n + 1) };",
+   "to": "      lhs = { kind: \"binary\", op, lhs, rhs: this.level(n + 2) };"
+  },
+  {
+   "name": "jaxen#level: text \"binary\" (jaxen.ts line 200)",
+   "file": "src/java/jaxen.ts",
+   "from": "      lhs = { kind: \"binary\", op, lhs, rhs: this.level(n + 1) };",
+   "to": "      lhs = { kind: \"binaryQ\", op, lhs, rhs: this.level(n + 1) };"
+  },
+  {
+   "name": "jaxen#unary: condition negated (jaxen.ts line 205)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"-\")) return this.union();",
+   "to": "    if (!(!this.is(\"-\"))) return this.union();"
+  },
+  {
+   "name": "jaxen#unary: text \"-\" (jaxen.ts line 205)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"-\")) return this.union();",
+   "to": "    if (!this.is(\"-Q\")) return this.union();"
+  },
+  {
+   "name": "jaxen#unary: statement dropped (jaxen.ts line 206)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"-\");",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#unary: text \"-\" (jaxen.ts line 206)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"-\");",
+   "to": "    this.match(\"-Q\");"
+  },
+  {
+   "name": "jaxen#unary: text \"negative\" (jaxen.ts line 207)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"negative\", expr: this.unary() };",
+   "to": "    return { kind: \"negativeQ\", expr: this.unary() };"
+  },
+  {
+   "name": "jaxen#union: condition negated (jaxen.ts line 211)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"|\")) return lhs;",
+   "to": "    if (!(!this.is(\"|\"))) return lhs;"
+  },
+  {
+   "name": "jaxen#union: text \"|\" (jaxen.ts line 211)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"|\")) return lhs;",
+   "to": "    if (!this.is(\"|Q\")) return lhs;"
+  },
+  {
+   "name": "jaxen#union: statement dropped (jaxen.ts line 212)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"|\");",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#union: text \"|\" (jaxen.ts line 212)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.match(\"|\");",
+   "to": "    this.match(\"|Q\");"
+  },
+  {
+   "name": "jaxen#union: text \"binary\" (jaxen.ts line 213)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"binary\", op: \"|\", lhs, rhs: this.expr() };",
+   "to": "    return { kind: \"binaryQ\", op: \"|\", lhs, rhs: this.expr() };"
+  },
+  {
+   "name": "jaxen#union: text \"|\" (jaxen.ts line 213)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"binary\", op: \"|\", lhs, rhs: this.expr() };",
+   "to": "    return { kind: \"binary\", op: \"|Q\", lhs, rhs: this.expr() };"
+  },
+  {
+   "name": "jaxen#path: operator && (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") || ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: operator && (jaxen.ts line 216, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" || !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: operator && (jaxen.ts line 216, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" || this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: operator || (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) && (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: operator === (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type !== \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: operator === (jaxen.ts line 216, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type !== \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: operator === (jaxen.ts line 216, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type !== \"(\"));"
+  },
+  {
+   "name": "jaxen#path: number 1 (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(2).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: number 1 (jaxen.ts line 216, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(2).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: number 3 (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(4).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: text \"(identifier)\" (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)Q\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: text \"(\" (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(Q\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: text \":\" (jaxen.ts line 216)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":Q\" && this.peek(3).type === \"(\"));"
+  },
+  {
+   "name": "jaxen#path: text \"(\" (jaxen.ts line 216, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(\"));",
+   "to": "    const call = this.is(\"(identifier)\") && ((this.peek(1).type === \"(\" && !NODE_TYPES.includes(this.peek().text)) || (this.peek(1).type === \":\" && this.peek(3).type === \"(Q\"));"
+  },
+  {
+   "name": "jaxen#path: text \"(double)\" (jaxen.ts line 217)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const literal = this.is(\"(double)\", \"(literal)\");",
+   "to": "    const literal = this.is(\"(double)Q\", \"(literal)\");"
+  },
+  {
+   "name": "jaxen#path: text \"(literal)\" (jaxen.ts line 217)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const literal = this.is(\"(double)\", \"(literal)\");",
+   "to": "    const literal = this.is(\"(double)\", \"(literal)Q\");"
+  },
+  {
+   "name": "jaxen#path: condition negated (jaxen.ts line 218)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (call || literal || this.is(\"(\", \"$\")) {",
+   "to": "    if (!(call || literal || this.is(\"(\", \"$\"))) {"
+  },
+  {
+   "name": "jaxen#path: operator || (jaxen.ts line 218)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (call || literal || this.is(\"(\", \"$\")) {",
+   "to": "    if (call && literal || this.is(\"(\", \"$\")) {"
+  },
+  {
+   "name": "jaxen#path: operator || (jaxen.ts line 218, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (call || literal || this.is(\"(\", \"$\")) {",
+   "to": "    if (call || literal && this.is(\"(\", \"$\")) {"
+  },
+  {
+   "name": "jaxen#path: text \"(\" (jaxen.ts line 218)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (call || literal || this.is(\"(\", \"$\")) {",
+   "to": "    if (call || literal || this.is(\"(Q\", \"$\")) {"
+  },
+  {
+   "name": "jaxen#path: text \"$\" (jaxen.ts line 218)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (call || literal || this.is(\"(\", \"$\")) {",
+   "to": "    if (call || literal || this.is(\"(\", \"$Q\")) {"
+  },
+  {
+   "name": "jaxen#path: condition negated (jaxen.ts line 220)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(\"/\", \"//\")) return from;",
+   "to": "      if (!(!this.is(\"/\", \"//\"))) return from;"
+  },
+  {
+   "name": "jaxen#path: text \"/\" (jaxen.ts line 220)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(\"/\", \"//\")) return from;",
+   "to": "      if (!this.is(\"/Q\", \"//\")) return from;"
+  },
+  {
+   "name": "jaxen#path: text \"//\" (jaxen.ts line 220)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(\"/\", \"//\")) return from;",
+   "to": "      if (!this.is(\"/\", \"//Q\")) return from;"
+  },
+  {
+   "name": "jaxen#path: condition negated (jaxen.ts line 221)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (literal) throw syntax(\"Node-set expected\");",
+   "to": "      if (!(literal)) throw syntax(\"Node-set expected\");"
+  },
+  {
+   "name": "jaxen#path: text \"Node-set expected\" (jaxen.ts line 221)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (literal) throw syntax(\"Node-set expected\");",
+   "to": "      if (literal) throw syntax(\"Node-set expectedQ\");"
+  },
+  {
+   "name": "jaxen#path: text \"path\" (jaxen.ts line 222)",
+   "file": "src/java/jaxen.ts",
+   "from": "      return { kind: \"path\", from, absolute: false, steps: this.steps(false) };",
+   "to": "      return { kind: \"pathQ\", from, absolute: false, steps: this.steps(false) };"
+  },
+  {
+   "name": "jaxen#path: text \"/\" (jaxen.ts line 224)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const absolute = this.is(\"/\", \"//\");",
+   "to": "    const absolute = this.is(\"/Q\", \"//\");"
+  },
+  {
+   "name": "jaxen#path: text \"//\" (jaxen.ts line 224)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const absolute = this.is(\"/\", \"//\");",
+   "to": "    const absolute = this.is(\"/\", \"//Q\");"
+  },
+  {
+   "name": "jaxen#path: condition negated (jaxen.ts line 225)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!absolute && !this.is(...STEP_STARTS)) throw this.unexpected();",
+   "to": "    if (!(!absolute && !this.is(...STEP_STARTS))) throw this.unexpected();"
+  },
+  {
+   "name": "jaxen#path: operator && (jaxen.ts line 225)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!absolute && !this.is(...STEP_STARTS)) throw this.unexpected();",
+   "to": "    if (!absolute || !this.is(...STEP_STARTS)) throw this.unexpected();"
+  },
+  {
+   "name": "jaxen#path: text \"path\" (jaxen.ts line 226)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return { kind: \"path\", from: null, absolute, steps: this.steps(absolute) };",
+   "to": "    return { kind: \"pathQ\", from: null, absolute, steps: this.steps(absolute) };"
+  },
+  {
+   "name": "jaxen#filter: operator === (jaxen.ts line 231)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return predicates.length === 0 ? expr : { kind: \"filter\", expr, predicates };",
+   "to": "    return predicates.length !== 0 ? expr : { kind: \"filter\", expr, predicates };"
+  },
+  {
+   "name": "jaxen#filter: number 0 (jaxen.ts line 231)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return predicates.length === 0 ? expr : { kind: \"filter\", expr, predicates };",
+   "to": "    return predicates.length === 1 ? expr : { kind: \"filter\", expr, predicates };"
+  },
+  {
+   "name": "jaxen#filter: text \"filter\" (jaxen.ts line 231)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return predicates.length === 0 ? expr : { kind: \"filter\", expr, predicates };",
+   "to": "    return predicates.length === 0 ? expr : { kind: \"filterQ\", expr, predicates };"
+  },
+  {
+   "name": "jaxen#primary: condition negated (jaxen.ts line 234)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(double)\")) return { kind: \"value\", value: Number(this.match(\"(double)\")) };",
+   "to": "    if (!(this.is(\"(double)\"))) return { kind: \"value\", value: Number(this.match(\"(double)\")) };"
+  },
+  {
+   "name": "jaxen#primary: text \"(double)\" (jaxen.ts line 234)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(double)\")) return { kind: \"value\", value: Number(this.match(\"(double)\")) };",
+   "to": "    if (this.is(\"(double)Q\")) return { kind: \"value\", value: Number(this.match(\"(double)\")) };"
+  },
+  {
+   "name": "jaxen#primary: text \"value\" (jaxen.ts line 234)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(double)\")) return { kind: \"value\", value: Number(this.match(\"(double)\")) };",
+   "to": "    if (this.is(\"(double)\")) return { kind: \"valueQ\", value: Number(this.match(\"(double)\")) };"
+  },
+  {
+   "name": "jaxen#primary: text \"(double)\" (jaxen.ts line 234, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(double)\")) return { kind: \"value\", value: Number(this.match(\"(double)\")) };",
+   "to": "    if (this.is(\"(double)\")) return { kind: \"value\", value: Number(this.match(\"(double)Q\")) };"
+  },
+  {
+   "name": "jaxen#primary: condition negated (jaxen.ts line 235)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(literal)\")) return { kind: \"value\", value: this.match(\"(literal)\") };",
+   "to": "    if (!(this.is(\"(literal)\"))) return { kind: \"value\", value: this.match(\"(literal)\") };"
+  },
+  {
+   "name": "jaxen#primary: text \"(literal)\" (jaxen.ts line 235)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(literal)\")) return { kind: \"value\", value: this.match(\"(literal)\") };",
+   "to": "    if (this.is(\"(literal)Q\")) return { kind: \"value\", value: this.match(\"(literal)\") };"
+  },
+  {
+   "name": "jaxen#primary: text \"value\" (jaxen.ts line 235)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(literal)\")) return { kind: \"value\", value: this.match(\"(literal)\") };",
+   "to": "    if (this.is(\"(literal)\")) return { kind: \"valueQ\", value: this.match(\"(literal)\") };"
+  },
+  {
+   "name": "jaxen#primary: text \"(literal)\" (jaxen.ts line 235, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(literal)\")) return { kind: \"value\", value: this.match(\"(literal)\") };",
+   "to": "    if (this.is(\"(literal)\")) return { kind: \"value\", value: this.match(\"(literal)Q\") };"
+  },
+  {
+   "name": "jaxen#primary: condition negated (jaxen.ts line 236)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(\")) {",
+   "to": "    if (!(this.is(\"(\"))) {"
+  },
+  {
+   "name": "jaxen#primary: text \"(\" (jaxen.ts line 236)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(\")) {",
+   "to": "    if (this.is(\"(Q\")) {"
+  },
+  {
+   "name": "jaxen#primary: statement dropped (jaxen.ts line 237)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(\")) {\n      this.match(\"(\");",
+   "to": "    if (this.is(\"(\")) {\n      ;"
+  },
+  {
+   "name": "jaxen#primary: text \"(\" (jaxen.ts line 237)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(\")) {\n      this.match(\"(\");",
+   "to": "    if (this.is(\"(\")) {\n      this.match(\"(Q\");"
+  },
+  {
+   "name": "jaxen#primary: statement dropped (jaxen.ts line 239)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const expr = this.expr();\n      this.match(\")\");",
+   "to": "      const expr = this.expr();\n      ;"
+  },
+  {
+   "name": "jaxen#primary: text \")\" (jaxen.ts line 239)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const expr = this.expr();\n      this.match(\")\");",
+   "to": "      const expr = this.expr();\n      this.match(\")Q\");"
+  },
+  {
+   "name": "jaxen#primary: text \"$\" (jaxen.ts line 242)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const variable = this.is(\"$\");",
+   "to": "    const variable = this.is(\"$Q\");"
+  },
+  {
+   "name": "jaxen#primary: text \"$\" (jaxen.ts line 243)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (variable) this.match(\"$\");",
+   "to": "    if (variable) this.match(\"$Q\");"
+  },
+  {
+   "name": "jaxen#primary: condition negated (jaxen.ts line 245)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {",
+   "to": "    if (!(this.peek(1).type === \":\")) {"
+  },
+  {
+   "name": "jaxen#primary: number 1 (jaxen.ts line 245)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {",
+   "to": "    if (this.peek(2).type === \":\") {"
+  },
+  {
+   "name": "jaxen#primary: text \":\" (jaxen.ts line 245)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {",
+   "to": "    if (this.peek(1).type === \":Q\") {"
+  },
+  {
+   "name": "jaxen#primary: statement dropped (jaxen.ts line 246)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");",
+   "to": "    if (this.peek(1).type === \":\") {\n      ;"
+  },
+  {
+   "name": "jaxen#primary: text \"(identifier)\" (jaxen.ts line 246)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");",
+   "to": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)Q\");"
+  },
+  {
+   "name": "jaxen#primary: statement dropped (jaxen.ts line 247)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      this.match(\":\");",
+   "to": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      ;"
+  },
+  {
+   "name": "jaxen#primary: text \":\" (jaxen.ts line 247)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      this.match(\":\");",
+   "to": "    if (this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      this.match(\":Q\");"
+  },
+  {
+   "name": "jaxen#primary: text \"(identifier)\" (jaxen.ts line 249)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const name = this.match(\"(identifier)\");",
+   "to": "    const name = this.match(\"(identifier)Q\");"
+  },
+  {
+   "name": "jaxen#primary: text \"variable\" (jaxen.ts line 250)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return variable ? { kind: \"variable\", prefix, name } : { kind: \"call\", prefix, name, args: this.args() };",
+   "to": "    return variable ? { kind: \"variableQ\", prefix, name } : { kind: \"call\", prefix, name, args: this.args() };"
+  },
+  {
+   "name": "jaxen#primary: text \"call\" (jaxen.ts line 250)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return variable ? { kind: \"variable\", prefix, name } : { kind: \"call\", prefix, name, args: this.args() };",
+   "to": "    return variable ? { kind: \"variable\", prefix, name } : { kind: \"callQ\", prefix, name, args: this.args() };"
+  },
+  {
+   "name": "jaxen#args: statement dropped (jaxen.ts line 255)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const args: Expr[] = [];\n    this.match(\"(\");",
+   "to": "    const args: Expr[] = [];\n    ;"
+  },
+  {
+   "name": "jaxen#args: text \"(\" (jaxen.ts line 255)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const args: Expr[] = [];\n    this.match(\"(\");",
+   "to": "    const args: Expr[] = [];\n    this.match(\"(Q\");"
+  },
+  {
+   "name": "jaxen#args: text \")\" (jaxen.ts line 256)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (!this.is(\")\")) {",
+   "to": "    while (!this.is(\")Q\")) {"
+  },
+  {
+   "name": "jaxen#args: statement dropped (jaxen.ts line 257)",
+   "file": "src/java/jaxen.ts",
+   "from": "      args.push(this.expr());",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#args: condition negated (jaxen.ts line 258)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(\",\")) break;",
+   "to": "      if (!(!this.is(\",\"))) break;"
+  },
+  {
+   "name": "jaxen#args: text \",\" (jaxen.ts line 258)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(\",\")) break;",
+   "to": "      if (!this.is(\",Q\")) break;"
+  },
+  {
+   "name": "jaxen#args: statement dropped (jaxen.ts line 259)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\",\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#args: text \",\" (jaxen.ts line 259)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\",\");",
+   "to": "      this.match(\",Q\");"
+  },
+  {
+   "name": "jaxen#args: statement dropped (jaxen.ts line 261)",
+   "file": "src/java/jaxen.ts",
+   "from": "    }\n    this.match(\")\");",
+   "to": "    }\n    ;"
+  },
+  {
+   "name": "jaxen#args: text \")\" (jaxen.ts line 261)",
+   "file": "src/java/jaxen.ts",
+   "from": "    }\n    this.match(\")\");",
+   "to": "    }\n    this.match(\")Q\");"
+  },
+  {
+   "name": "jaxen#steps: text \"Expected one of '.', '..', '@', '*', <QName>\" (jaxen.ts line 267)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const noStep = \"Expected one of '.', '..', '@', '*', <QName>\";",
+   "to": "    const noStep = \"Expected one of '.', '..', '@', '*', <QName>Q\";"
+  },
+  {
+   "name": "jaxen#steps: condition negated (jaxen.ts line 268)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"/\", \"//\")) {",
+   "to": "    if (!(this.is(\"/\", \"//\"))) {"
+  },
+  {
+   "name": "jaxen#steps: text \"/\" (jaxen.ts line 268)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"/\", \"//\")) {",
+   "to": "    if (this.is(\"/Q\", \"//\")) {"
+  },
+  {
+   "name": "jaxen#steps: text \"//\" (jaxen.ts line 268)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"/\", \"//\")) {",
+   "to": "    if (this.is(\"/\", \"//Q\")) {"
+  },
+  {
+   "name": "jaxen#steps: text \"//\" (jaxen.ts line 269)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const every = this.is(\"//\");",
+   "to": "      const every = this.is(\"//Q\");"
+  },
+  {
+   "name": "jaxen#steps: statement dropped (jaxen.ts line 270)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const every = this.is(\"//\");\n      this.slash(steps);",
+   "to": "      const every = this.is(\"//\");\n      ;"
+  },
+  {
+   "name": "jaxen#steps: condition negated (jaxen.ts line 271)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(...STEP_STARTS)) {",
+   "to": "      if (!(!this.is(...STEP_STARTS))) {"
+  },
+  {
+   "name": "jaxen#steps: condition negated (jaxen.ts line 272)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (absolute && every) throw syntax(\"Location path cannot end with //\");",
+   "to": "        if (!(absolute && every)) throw syntax(\"Location path cannot end with //\");"
+  },
+  {
+   "name": "jaxen#steps: operator && (jaxen.ts line 272)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (absolute && every) throw syntax(\"Location path cannot end with //\");",
+   "to": "        if (absolute || every) throw syntax(\"Location path cannot end with //\");"
+  },
+  {
+   "name": "jaxen#steps: text \"Location path cannot end with //\" (jaxen.ts line 272)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (absolute && every) throw syntax(\"Location path cannot end with //\");",
+   "to": "        if (absolute && every) throw syntax(\"Location path cannot end with //Q\");"
+  },
+  {
+   "name": "jaxen#steps: condition negated (jaxen.ts line 274)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (absolute || this.is(\"(eof)\")) return steps;",
+   "to": "        if (!(absolute || this.is(\"(eof)\"))) return steps;"
+  },
+  {
+   "name": "jaxen#steps: operator || (jaxen.ts line 274)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (absolute || this.is(\"(eof)\")) return steps;",
+   "to": "        if (absolute && this.is(\"(eof)\")) return steps;"
+  },
+  {
+   "name": "jaxen#steps: text \"(eof)\" (jaxen.ts line 274)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (absolute || this.is(\"(eof)\")) return steps;",
+   "to": "        if (absolute || this.is(\"(eof)Q\")) return steps;"
+  },
+  {
+   "name": "jaxen#steps: statement dropped (jaxen.ts line 278)",
+   "file": "src/java/jaxen.ts",
+   "from": "    }\n    steps.push(this.step());",
+   "to": "    }\n    ;"
+  },
+  {
+   "name": "jaxen#steps: text \"/\" (jaxen.ts line 279)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (this.is(\"/\", \"//\")) {",
+   "to": "    while (this.is(\"/Q\", \"//\")) {"
+  },
+  {
+   "name": "jaxen#steps: text \"//\" (jaxen.ts line 279)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (this.is(\"/\", \"//\")) {",
+   "to": "    while (this.is(\"/\", \"//Q\")) {"
+  },
+  {
+   "name": "jaxen#steps: statement dropped (jaxen.ts line 280)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (this.is(\"/\", \"//\")) {\n      this.slash(steps);",
+   "to": "    while (this.is(\"/\", \"//\")) {\n      ;"
+  },
+  {
+   "name": "jaxen#steps: condition negated (jaxen.ts line 281)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!this.is(...STEP_STARTS)) throw syntax(noStep);",
+   "to": "      if (!(!this.is(...STEP_STARTS))) throw syntax(noStep);"
+  },
+  {
+   "name": "jaxen#steps: statement dropped (jaxen.ts line 282)",
+   "file": "src/java/jaxen.ts",
+   "from": "      steps.push(this.step());",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#slash: text \"//\" (jaxen.ts line 287)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"//\")) steps.push(EVERY_NODE);",
+   "to": "    if (this.is(\"//Q\")) steps.push(EVERY_NODE);"
+  },
+  {
+   "name": "jaxen#slash: statement dropped (jaxen.ts line 288)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"//\")) steps.push(EVERY_NODE);\n    this.match(this.peek().type);",
+   "to": "    if (this.is(\"//\")) steps.push(EVERY_NODE);\n    ;"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 291)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\".\", \"..\")) {",
+   "to": "    if (!(this.is(\".\", \"..\"))) {"
+  },
+  {
+   "name": "jaxen#step: text \".\" (jaxen.ts line 291)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\".\", \"..\")) {",
+   "to": "    if (this.is(\".Q\", \"..\")) {"
+  },
+  {
+   "name": "jaxen#step: text \"..\" (jaxen.ts line 291)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\".\", \"..\")) {",
+   "to": "    if (this.is(\".\", \"..Q\")) {"
+  },
+  {
+   "name": "jaxen#step: text \".\" (jaxen.ts line 292)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const axis = this.is(\".\") ? \"self\" : \"parent\";",
+   "to": "      const axis = this.is(\".Q\") ? \"self\" : \"parent\";"
+  },
+  {
+   "name": "jaxen#step: text \"self\" (jaxen.ts line 292)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const axis = this.is(\".\") ? \"self\" : \"parent\";",
+   "to": "      const axis = this.is(\".\") ? \"selfQ\" : \"parent\";"
+  },
+  {
+   "name": "jaxen#step: text \"parent\" (jaxen.ts line 292)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const axis = this.is(\".\") ? \"self\" : \"parent\";",
+   "to": "      const axis = this.is(\".\") ? \"self\" : \"parentQ\";"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 293)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(this.peek().type);",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#step: text \"node()\" (jaxen.ts line 294)",
+   "file": "src/java/jaxen.ts",
+   "from": "      return { axis, prefix: \"\", test: \"node()\", predicates: this.predicates() };",
+   "to": "      return { axis, prefix: \"\", test: \"node()Q\", predicates: this.predicates() };"
+  },
+  {
+   "name": "jaxen#step: text \"child\" (jaxen.ts line 296)",
+   "file": "src/java/jaxen.ts",
+   "from": "    let axis = \"child\";",
+   "to": "    let axis = \"childQ\";"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 297)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"@\")) {",
+   "to": "    if (!(this.is(\"@\"))) {"
+  },
+  {
+   "name": "jaxen#step: text \"@\" (jaxen.ts line 297)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"@\")) {",
+   "to": "    if (this.is(\"@Q\")) {"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 298)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"@\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#step: text \"@\" (jaxen.ts line 298)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"@\");",
+   "to": "      this.match(\"@Q\");"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 299)",
+   "file": "src/java/jaxen.ts",
+   "from": "      axis = \"attribute\";",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#step: text \"attribute\" (jaxen.ts line 299)",
+   "file": "src/java/jaxen.ts",
+   "from": "      axis = \"attribute\";",
+   "to": "      axis = \"attributeQ\";"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 300)",
+   "file": "src/java/jaxen.ts",
+   "from": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)\")) {",
+   "to": "    } else if (!(this.peek(1).type === \"::\" && this.is(\"(identifier)\"))) {"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 300)",
+   "file": "src/java/jaxen.ts",
+   "from": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)\")) {",
+   "to": "    } else if (this.peek(1).type === \"::\" || this.is(\"(identifier)\")) {"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 300)",
+   "file": "src/java/jaxen.ts",
+   "from": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)\")) {",
+   "to": "    } else if (this.peek(1).type !== \"::\" && this.is(\"(identifier)\")) {"
+  },
+  {
+   "name": "jaxen#step: number 1 (jaxen.ts line 300)",
+   "file": "src/java/jaxen.ts",
+   "from": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)\")) {",
+   "to": "    } else if (this.peek(2).type === \"::\" && this.is(\"(identifier)\")) {"
+  },
+  {
+   "name": "jaxen#step: text \"::\" (jaxen.ts line 300)",
+   "file": "src/java/jaxen.ts",
+   "from": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)\")) {",
+   "to": "    } else if (this.peek(1).type === \"::Q\" && this.is(\"(identifier)\")) {"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 300)",
+   "file": "src/java/jaxen.ts",
+   "from": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)\")) {",
+   "to": "    } else if (this.peek(1).type === \"::\" && this.is(\"(identifier)Q\")) {"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 301)",
+   "file": "src/java/jaxen.ts",
+   "from": "      axis = this.peek().text;",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 302)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!AXES.includes(axis)) throw syntax(`Expected valid axis name instead of [${axis}]`);",
+   "to": "      if (!(!AXES.includes(axis))) throw syntax(`Expected valid axis name instead of [${axis}]`);"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 303)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"(identifier)\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 303)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"(identifier)\");",
+   "to": "      this.match(\"(identifier)Q\");"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 304)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"::\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#step: text \"::\" (jaxen.ts line 304)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"::\");",
+   "to": "      this.match(\"::Q\");"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 306)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"(identifier)\", \"*\")) throw syntax(\"Expected <QName> or *\");",
+   "to": "    if (!(!this.is(\"(identifier)\", \"*\"))) throw syntax(\"Expected <QName> or *\");"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 306)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"(identifier)\", \"*\")) throw syntax(\"Expected <QName> or *\");",
+   "to": "    if (!this.is(\"(identifier)Q\", \"*\")) throw syntax(\"Expected <QName> or *\");"
+  },
+  {
+   "name": "jaxen#step: text \"*\" (jaxen.ts line 306)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"(identifier)\", \"*\")) throw syntax(\"Expected <QName> or *\");",
+   "to": "    if (!this.is(\"(identifier)\", \"*Q\")) throw syntax(\"Expected <QName> or *\");"
+  },
+  {
+   "name": "jaxen#step: text \"Expected <QName> or *\" (jaxen.ts line 306)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!this.is(\"(identifier)\", \"*\")) throw syntax(\"Expected <QName> or *\");",
+   "to": "    if (!this.is(\"(identifier)\", \"*\")) throw syntax(\"Expected <QName> or *Q\");"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 307)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(\") {",
+   "to": "    if (!(this.is(\"(identifier)\") && this.peek(1).type === \"(\")) {"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 307)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(\") {",
+   "to": "    if (this.is(\"(identifier)\") || this.peek(1).type === \"(\") {"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 307)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(\") {",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type !== \"(\") {"
+  },
+  {
+   "name": "jaxen#step: number 1 (jaxen.ts line 307)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(\") {",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(2).type === \"(\") {"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 307)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(\") {",
+   "to": "    if (this.is(\"(identifier)Q\") && this.peek(1).type === \"(\") {"
+  },
+  {
+   "name": "jaxen#step: text \"(\" (jaxen.ts line 307)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(\") {",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type === \"(Q\") {"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 308)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const type = this.match(\"(identifier)\");",
+   "to": "      const type = this.match(\"(identifier)Q\");"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 309)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const type = this.match(\"(identifier)\");\n      this.match(\"(\");",
+   "to": "      const type = this.match(\"(identifier)\");\n      ;"
+  },
+  {
+   "name": "jaxen#step: text \"(\" (jaxen.ts line 309)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const type = this.match(\"(identifier)\");\n      this.match(\"(\");",
+   "to": "      const type = this.match(\"(identifier)\");\n      this.match(\"(Q\");"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 310)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!NODE_TYPES.includes(type)) throw syntax(\"Expected node-type\");",
+   "to": "      if (!(!NODE_TYPES.includes(type))) throw syntax(\"Expected node-type\");"
+  },
+  {
+   "name": "jaxen#step: text \"Expected node-type\" (jaxen.ts line 310)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!NODE_TYPES.includes(type)) throw syntax(\"Expected node-type\");",
+   "to": "      if (!NODE_TYPES.includes(type)) throw syntax(\"Expected node-typeQ\");"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 311)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");",
+   "to": "      if (type === \"processing-instruction\" || this.is(\"(literal)\")) this.match(\"(literal)\");"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 311)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");",
+   "to": "      if (type !== \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");"
+  },
+  {
+   "name": "jaxen#step: text \"processing-instruction\" (jaxen.ts line 311)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");",
+   "to": "      if (type === \"processing-instructionQ\" && this.is(\"(literal)\")) this.match(\"(literal)\");"
+  },
+  {
+   "name": "jaxen#step: text \"(literal)\" (jaxen.ts line 311)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");",
+   "to": "      if (type === \"processing-instruction\" && this.is(\"(literal)Q\")) this.match(\"(literal)\");"
+  },
+  {
+   "name": "jaxen#step: text \"(literal)\" (jaxen.ts line 311, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");",
+   "to": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)Q\");"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 312)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");\n      this.match(\")\");",
+   "to": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");\n      ;"
+  },
+  {
+   "name": "jaxen#step: text \")\" (jaxen.ts line 312)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");\n      this.match(\")\");",
+   "to": "      if (type === \"processing-instruction\" && this.is(\"(literal)\")) this.match(\"(literal)\");\n      this.match(\")Q\");"
+  },
+  {
+   "name": "jaxen#step: text \"\" (jaxen.ts line 313)",
+   "file": "src/java/jaxen.ts",
+   "from": "      return { axis, prefix: \"\", test: `${type}()`, predicates: this.predicates() };",
+   "to": "      return { axis, prefix: \"Q\", test: `${type}()`, predicates: this.predicates() };"
+  },
+  {
+   "name": "jaxen#step: text \"\" (jaxen.ts line 315)",
+   "file": "src/java/jaxen.ts",
+   "from": "    }\n    let prefix = \"\";",
+   "to": "    }\n    let prefix = \"Q\";"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 316)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {",
+   "to": "    if (!(this.is(\"(identifier)\") && this.peek(1).type === \":\")) {"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 316)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {",
+   "to": "    if (this.is(\"(identifier)\") || this.peek(1).type === \":\") {"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 316)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type !== \":\") {"
+  },
+  {
+   "name": "jaxen#step: number 1 (jaxen.ts line 316)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(2).type === \":\") {"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 316)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {",
+   "to": "    if (this.is(\"(identifier)Q\") && this.peek(1).type === \":\") {"
+  },
+  {
+   "name": "jaxen#step: text \":\" (jaxen.ts line 316)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":Q\") {"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 317)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      ;"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 317)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)Q\");"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 318)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      this.match(\":\");",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      ;"
+  },
+  {
+   "name": "jaxen#step: text \":\" (jaxen.ts line 318)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      this.match(\":\");",
+   "to": "    if (this.is(\"(identifier)\") && this.peek(1).type === \":\") {\n      prefix = this.match(\"(identifier)\");\n      this.match(\":Q\");"
+  },
+  {
+   "name": "jaxen#step: text \"(identifier)\" (jaxen.ts line 321)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const test = this.is(\"(identifier)\", \"*\") ? this.match(this.peek().type) : \"()\";",
+   "to": "    const test = this.is(\"(identifier)Q\", \"*\") ? this.match(this.peek().type) : \"()\";"
+  },
+  {
+   "name": "jaxen#step: text \"*\" (jaxen.ts line 321)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const test = this.is(\"(identifier)\", \"*\") ? this.match(this.peek().type) : \"()\";",
+   "to": "    const test = this.is(\"(identifier)\", \"*Q\") ? this.match(this.peek().type) : \"()\";"
+  },
+  {
+   "name": "jaxen#step: text \"()\" (jaxen.ts line 321)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const test = this.is(\"(identifier)\", \"*\") ? this.match(this.peek().type) : \"()\";",
+   "to": "    const test = this.is(\"(identifier)\", \"*\") ? this.match(this.peek().type) : \"()Q\";"
+  },
+  {
+   "name": "jaxen#predicates: text \"[\" (jaxen.ts line 326)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (this.is(\"[\")) {",
+   "to": "    while (this.is(\"[Q\")) {"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 327)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"[\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#predicates: text \"[\" (jaxen.ts line 327)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"[\");",
+   "to": "      this.match(\"[Q\");"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 328)",
+   "file": "src/java/jaxen.ts",
+   "from": "      out.push(this.expr());",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 329)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"]\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#predicates: text \"]\" (jaxen.ts line 329)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.match(\"]\");",
+   "to": "      this.match(\"]Q\");"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 338)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomAttribute) return n.getValue();",
+   "to": "  if (!(n instanceof JdomAttribute)) return n.getValue();"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 339)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomText) return n.text;",
+   "to": "  if (!(n instanceof JdomText)) return n.text;"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 340)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"\")).join(\"\");",
+   "to": "  if (!(n instanceof JdomElement)) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"\")).join(\"\");"
+  },
+  {
+   "name": "jaxen#predicates: operator || (jaxen.ts line 340)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"\")).join(\"\");",
+   "to": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement && c instanceof JdomText ? textOfNode(c) : \"\")).join(\"\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"\" (jaxen.ts line 340)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"\")).join(\"\");",
+   "to": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"Q\")).join(\"\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"\" (jaxen.ts line 340, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"\")).join(\"\");",
+   "to": "  if (n instanceof JdomElement) return n.content.map((c) => (c instanceof JdomElement || c instanceof JdomText ? textOfNode(c) : \"\")).join(\"Q\");"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 341)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (n instanceof JdomDocument) return textOfNode(n.getRootElement());",
+   "to": "  if (!(n instanceof JdomDocument)) return textOfNode(n.getRootElement());"
+  },
+  {
+   "name": "jaxen#predicates: text \"the text of a comment or a processing instruction\" (jaxen.ts line 342)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return notInPort(\"the text of a comment or a processing instruction\");",
+   "to": "  return notInPort(\"the text of a comment or a processing instructionQ\");"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 346)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length === 0 ? \"\" : textOfNode(v[0]);",
+   "to": "  if (!(isNodes(v))) return v.length === 0 ? \"\" : textOfNode(v[0]);"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 346)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length === 0 ? \"\" : textOfNode(v[0]);",
+   "to": "  if (isNodes(v)) return v.length === 1 ? \"\" : textOfNode(v[0]);"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 346, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length === 0 ? \"\" : textOfNode(v[0]);",
+   "to": "  if (isNodes(v)) return v.length === 0 ? \"\" : textOfNode(v[1]);"
+  },
+  {
+   "name": "jaxen#predicates: text \"\" (jaxen.ts line 346)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length === 0 ? \"\" : textOfNode(v[0]);",
+   "to": "  if (isNodes(v)) return v.length === 0 ? \"Q\" : textOfNode(v[0]);"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 347)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v !== \"number\") return String(v);",
+   "to": "  if (!(typeof v !== \"number\")) return String(v);"
+  },
+  {
+   "name": "jaxen#predicates: text \"number\" (jaxen.ts line 347)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v !== \"number\") return String(v);",
+   "to": "  if (typeof v !== \"numberQ\") return String(v);"
+  },
+  {
+   "name": "jaxen#predicates: operator && (jaxen.ts line 348)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (Number.isFinite(v) && !Number.isSafeInteger(v)) notInPort(`the number ${v} as text`);",
+   "to": "  if (Number.isFinite(v) || !Number.isSafeInteger(v)) notInPort(`the number ${v} as text`);"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 353)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length > 0;",
+   "to": "  if (!(isNodes(v))) return v.length > 0;"
+  },
+  {
+   "name": "jaxen#predicates: operator > (jaxen.ts line 353)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length > 0;",
+   "to": "  if (isNodes(v)) return v.length >= 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 353)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (isNodes(v)) return v.length > 0;",
+   "to": "  if (isNodes(v)) return v.length > 1;"
+  },
+  {
+   "name": "jaxen#predicates: operator && (jaxen.ts line 354)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v !== 0 || !Number.isNaN(v) : v !== \"\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: operator && (jaxen.ts line 354, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" || v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 354)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v !== \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: operator !== (jaxen.ts line 354)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v === 0 && !Number.isNaN(v) : v !== \"\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: operator !== (jaxen.ts line 354, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v === \"\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: operator !== (jaxen.ts line 354, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v === false;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 354)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v !== 1 && !Number.isNaN(v) : v !== \"\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: text \"number\" (jaxen.ts line 354)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"numberQ\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: text \"\" (jaxen.ts line 354)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"\" && v !== false;",
+   "to": "  return typeof v === \"number\" ? v !== 0 && !Number.isNaN(v) : v !== \"Q\" && v !== false;"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 358)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v === \"number\") return v;",
+   "to": "  if (!(typeof v === \"number\")) return v;"
+  },
+  {
+   "name": "jaxen#predicates: text \"number\" (jaxen.ts line 358)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v === \"number\") return v;",
+   "to": "  if (typeof v === \"numberQ\") return v;"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 359)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v === \"boolean\") return v ? 1 : 0;",
+   "to": "  if (!(typeof v === \"boolean\")) return v ? 1 : 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 359)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v === \"boolean\") return v ? 1 : 0;",
+   "to": "  if (typeof v === \"boolean\") return v ? 2 : 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 359)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v === \"boolean\") return v ? 1 : 0;",
+   "to": "  if (typeof v === \"boolean\") return v ? 1 : 1;"
+  },
+  {
+   "name": "jaxen#predicates: text \"boolean\" (jaxen.ts line 359)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (typeof v === \"boolean\") return v ? 1 : 0;",
+   "to": "  if (typeof v === \"booleanQ\") return v ? 1 : 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 361)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (/^[+-]?0[xX]/.test(s)) notInPort(\"a hexadecimal number\");",
+   "to": "  if (/^[+-]?1[xX]/.test(s)) notInPort(\"a hexadecimal number\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"a hexadecimal number\" (jaxen.ts line 361)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (/^[+-]?0[xX]/.test(s)) notInPort(\"a hexadecimal number\");",
+   "to": "  if (/^[+-]?0[xX]/.test(s)) notInPort(\"a hexadecimal numberQ\");"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 362)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (/^[+-]?Infinity$/.test(s)) return s[0] === \"-\" ? -Infinity : Infinity;",
+   "to": "  if (!(/^[+-]?Infinity$/.test(s))) return s[0] === \"-\" ? -Infinity : Infinity;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 362)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (/^[+-]?Infinity$/.test(s)) return s[0] === \"-\" ? -Infinity : Infinity;",
+   "to": "  if (/^[+-]?Infinity$/.test(s)) return s[1] === \"-\" ? -Infinity : Infinity;"
+  },
+  {
+   "name": "jaxen#predicates: text \"-\" (jaxen.ts line 362)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (/^[+-]?Infinity$/.test(s)) return s[0] === \"-\" ? -Infinity : Infinity;",
+   "to": "  if (/^[+-]?Infinity$/.test(s)) return s[0] === \"-Q\" ? -Infinity : Infinity;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 363)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const m = /^([+-]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);",
+   "to": "  const m = /^([+-]?(?:[1-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 363, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const m = /^([+-]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);",
+   "to": "  const m = /^([+-]?(?:[0-9]+\\.?[1-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 363, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const m = /^([+-]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);",
+   "to": "  const m = /^([+-]?(?:[0-9]+\\.?[0-9]*|\\.[1-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 363, 4)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const m = /^([+-]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)[fFdD]?$/.exec(s);",
+   "to": "  const m = /^([+-]?(?:[0-9]+\\.?[0-9]*|\\.[0-9]+)(?:[eE][+-]?[1-9]+)?)[fFdD]?$/.exec(s);"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 364)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return m === null ? NaN : Number(m[1]);",
+   "to": "  return m !== null ? NaN : Number(m[1]);"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 364)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return m === null ? NaN : Number(m[1]);",
+   "to": "  return m === null ? NaN : Number(m[2]);"
+  },
+  {
+   "name": "jaxen#predicates: text \" \" (jaxen.ts line 367)",
+   "file": "src/java/jaxen.ts",
+   "from": "const normalizeSpace = (s: string): string => s.replace(/[ \\t\\r\\n]+/g, \" \").replace(/^ | $/g, \"\");",
+   "to": "const normalizeSpace = (s: string): string => s.replace(/[ \\t\\r\\n]+/g, \" Q\").replace(/^ | $/g, \"\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"\" (jaxen.ts line 367)",
+   "file": "src/java/jaxen.ts",
+   "from": "const normalizeSpace = (s: string): string => s.replace(/[ \\t\\r\\n]+/g, \" \").replace(/^ | $/g, \"\");",
+   "to": "const normalizeSpace = (s: string): string => s.replace(/[ \\t\\r\\n]+/g, \" \").replace(/^ | $/g, \"Q\");"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 380)",
+   "file": "src/java/jaxen.ts",
+   "from": "  call(args: Value[], c: Context): Value;",
+   "to": "  ;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 383)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"true\", { least: 0, most: 0, refused: \"true() requires no arguments.\", call: () => true }],",
+   "to": "  [\"true\", { least: 1, most: 0, refused: \"true() requires no arguments.\", call: () => true }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 383, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"true\", { least: 0, most: 0, refused: \"true() requires no arguments.\", call: () => true }],",
+   "to": "  [\"true\", { least: 0, most: 1, refused: \"true() requires no arguments.\", call: () => true }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"true\" (jaxen.ts line 383)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"true\", { least: 0, most: 0, refused: \"true() requires no arguments.\", call: () => true }],",
+   "to": "  [\"trueQ\", { least: 0, most: 0, refused: \"true() requires no arguments.\", call: () => true }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"true() requires no arguments.\" (jaxen.ts line 383)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"true\", { least: 0, most: 0, refused: \"true() requires no arguments.\", call: () => true }],",
+   "to": "  [\"true\", { least: 0, most: 0, refused: \"true() requires no arguments.Q\", call: () => true }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 384)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"false\", { least: 0, most: 0, refused: \"false() requires no arguments.\", call: () => false }],",
+   "to": "  [\"false\", { least: 1, most: 0, refused: \"false() requires no arguments.\", call: () => false }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 384, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"false\", { least: 0, most: 0, refused: \"false() requires no arguments.\", call: () => false }],",
+   "to": "  [\"false\", { least: 0, most: 1, refused: \"false() requires no arguments.\", call: () => false }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"false\" (jaxen.ts line 384)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"false\", { least: 0, most: 0, refused: \"false() requires no arguments.\", call: () => false }],",
+   "to": "  [\"falseQ\", { least: 0, most: 0, refused: \"false() requires no arguments.\", call: () => false }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"false() requires no arguments.\" (jaxen.ts line 384)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"false\", { least: 0, most: 0, refused: \"false() requires no arguments.\", call: () => false }],",
+   "to": "  [\"false\", { least: 0, most: 0, refused: \"false() requires no arguments.Q\", call: () => false }],"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 385)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"not\", { least: 1, most: 1, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],",
+   "to": "  [\"not\", { least: 2, most: 1, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 385, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"not\", { least: 1, most: 1, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],",
+   "to": "  [\"not\", { least: 1, most: 2, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"not\" (jaxen.ts line 385)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"not\", { least: 1, most: 1, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],",
+   "to": "  [\"notQ\", { least: 1, most: 1, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"not() requires one argument.\" (jaxen.ts line 385)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"not\", { least: 1, most: 1, refused: \"not() requires one argument.\", call: ([v]) => !toBoolean(v) }],",
+   "to": "  [\"not\", { least: 1, most: 1, refused: \"not() requires one argument.Q\", call: ([v]) => !toBoolean(v) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 386)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"last\", { least: 0, most: 0, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],",
+   "to": "  [\"last\", { least: 1, most: 0, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 386, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"last\", { least: 0, most: 0, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],",
+   "to": "  [\"last\", { least: 0, most: 1, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"last\" (jaxen.ts line 386)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"last\", { least: 0, most: 0, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],",
+   "to": "  [\"lastQ\", { least: 0, most: 0, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"last() requires no arguments.\" (jaxen.ts line 386)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"last\", { least: 0, most: 0, refused: \"last() requires no arguments.\", call: (_args, c) => c.size }],",
+   "to": "  [\"last\", { least: 0, most: 0, refused: \"last() requires no arguments.Q\", call: (_args, c) => c.size }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 387)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"position\", { least: 0, most: 0, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],",
+   "to": "  [\"position\", { least: 1, most: 0, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 387, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"position\", { least: 0, most: 0, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],",
+   "to": "  [\"position\", { least: 0, most: 1, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"position\" (jaxen.ts line 387)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"position\", { least: 0, most: 0, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],",
+   "to": "  [\"positionQ\", { least: 0, most: 0, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"position() does not take any arguments.\" (jaxen.ts line 387)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"position\", { least: 0, most: 0, refused: \"position() does not take any arguments.\", call: (_args, c) => c.position }],",
+   "to": "  [\"position\", { least: 0, most: 0, refused: \"position() does not take any arguments.Q\", call: (_args, c) => c.position }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 388)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"string\", { least: 0, most: 1, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],",
+   "to": "  [\"string\", { least: 1, most: 1, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 388)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"string\", { least: 0, most: 1, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],",
+   "to": "  [\"string\", { least: 0, most: 2, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"string\" (jaxen.ts line 388)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"string\", { least: 0, most: 1, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],",
+   "to": "  [\"stringQ\", { least: 0, most: 1, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"string() takes at most argument.\" (jaxen.ts line 388)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"string\", { least: 0, most: 1, refused: \"string() takes at most argument.\", call: ([v], c) => toText(v ?? c.nodes) }],",
+   "to": "  [\"string\", { least: 0, most: 1, refused: \"string() takes at most argument.Q\", call: ([v], c) => toText(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 389)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"number\", { least: 0, most: 1, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],",
+   "to": "  [\"number\", { least: 1, most: 1, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 389)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"number\", { least: 0, most: 1, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],",
+   "to": "  [\"number\", { least: 0, most: 2, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"number\" (jaxen.ts line 389)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"number\", { least: 0, most: 1, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],",
+   "to": "  [\"numberQ\", { least: 0, most: 1, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"number() takes at most one argument.\" (jaxen.ts line 389)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"number\", { least: 0, most: 1, refused: \"number() takes at most one argument.\", call: ([v], c) => toNumber(v ?? c.nodes) }],",
+   "to": "  [\"number\", { least: 0, most: 1, refused: \"number() takes at most one argument.Q\", call: ([v], c) => toNumber(v ?? c.nodes) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 390)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"normalize-space\", { least: 0, most: 1, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],",
+   "to": "  [\"normalize-space\", { least: 1, most: 1, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 390)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"normalize-space\", { least: 0, most: 1, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],",
+   "to": "  [\"normalize-space\", { least: 0, most: 2, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"normalize-space\" (jaxen.ts line 390)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"normalize-space\", { least: 0, most: 1, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],",
+   "to": "  [\"normalize-spaceQ\", { least: 0, most: 1, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"normalize-space() cannot have more than one argument\" (jaxen.ts line 390)",
+   "file": "src/java/jaxen.ts",
+   "from": "  [\"normalize-space\", { least: 0, most: 1, refused: \"normalize-space() cannot have more than one argument\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],",
+   "to": "  [\"normalize-space\", { least: 0, most: 1, refused: \"normalize-space() cannot have more than one argumentQ\", call: ([v], c) => normalizeSpace(toText(v ?? c.nodes)) }],"
+  },
+  {
+   "name": "jaxen#predicates: text \"count\" (jaxen.ts line 392)",
+   "file": "src/java/jaxen.ts",
+   "from": "    \"count\",",
+   "to": "    \"countQ\","
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 394)",
+   "file": "src/java/jaxen.ts",
+   "from": "      least: 1,",
+   "to": "      least: 2,"
+  },
+  {
+   "name": "jaxen#predicates: number 1 (jaxen.ts line 395)",
+   "file": "src/java/jaxen.ts",
+   "from": "      most: 1,",
+   "to": "      most: 2,"
+  },
+  {
+   "name": "jaxen#predicates: text \"count() requires one argument.\" (jaxen.ts line 396)",
+   "file": "src/java/jaxen.ts",
+   "from": "      refused: \"count() requires one argument.\",",
+   "to": "      refused: \"count() requires one argument.Q\","
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 398)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (!isNodes(v)) throw new JavaException(\"FunctionCallException\", \"count() function can only be used for node-sets\");",
+   "to": "        if (!(!isNodes(v))) throw new JavaException(\"FunctionCallException\", \"count() function can only be used for node-sets\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"FunctionCallException\" (jaxen.ts line 398)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (!isNodes(v)) throw new JavaException(\"FunctionCallException\", \"count() function can only be used for node-sets\");",
+   "to": "        if (!isNodes(v)) throw new JavaException(\"FunctionCallExceptionQ\", \"count() function can only be used for node-sets\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"count() function can only be used for node-sets\" (jaxen.ts line 398)",
+   "file": "src/java/jaxen.ts",
+   "from": "        if (!isNodes(v)) throw new JavaException(\"FunctionCallException\", \"count() function can only be used for node-sets\");",
+   "to": "        if (!isNodes(v)) throw new JavaException(\"FunctionCallException\", \"count() function can only be used for node-setsQ\");"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 403)",
+   "file": "src/java/jaxen.ts",
+   "from": "  ],\n]);",
+   "to": "  ],\n;"
+  },
+  {
+   "name": "jaxen#predicates: text \"boolean\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"booleanQ\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"ceiling\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceilingQ\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"concat\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concatQ\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"contains\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"containsQ\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"floor\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floorQ\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"id\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"idQ\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"lang\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"langQ\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"local-name\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-nameQ\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"name\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"nameQ\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"namespace-uri\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uriQ\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"round\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"roundQ\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"starts-with\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-withQ\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"string-length\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-lengthQ\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"substring-after\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-afterQ\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"substring-before\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-beforeQ\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"substring\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substringQ\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"sum\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sumQ\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"translate\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translateQ\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"document\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"documentQ\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"evaluate\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluateQ\", \"lower-case\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"lower-case\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-caseQ\", \"upper-case\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"upper-case\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-caseQ\", \"ends-with\"];"
+  },
+  {
+   "name": "jaxen#predicates: text \"ends-with\" (jaxen.ts line 405)",
+   "file": "src/java/jaxen.ts",
+   "from": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-with\"];",
+   "to": "const OTHER_FUNCTIONS = [\"boolean\", \"ceiling\", \"concat\", \"contains\", \"floor\", \"id\", \"lang\", \"local-name\", \"name\", \"namespace-uri\", \"round\", \"starts-with\", \"string-length\", \"substring-after\", \"substring-before\", \"substring\", \"sum\", \"translate\", \"document\", \"evaluate\", \"lower-case\", \"upper-case\", \"ends-withQ\"];"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 409)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"=\" || op === \"!=\") {",
+   "to": "  if (!(op === \"=\" || op === \"!=\")) {"
+  },
+  {
+   "name": "jaxen#predicates: operator || (jaxen.ts line 409)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"=\" || op === \"!=\") {",
+   "to": "  if (op === \"=\" && op === \"!=\") {"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 409)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"=\" || op === \"!=\") {",
+   "to": "  if (op !== \"=\" || op === \"!=\") {"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 409, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"=\" || op === \"!=\") {",
+   "to": "  if (op === \"=\" || op !== \"!=\") {"
+  },
+  {
+   "name": "jaxen#predicates: text \"=\" (jaxen.ts line 409)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"=\" || op === \"!=\") {",
+   "to": "  if (op === \"=Q\" || op === \"!=\") {"
+  },
+  {
+   "name": "jaxen#predicates: text \"!=\" (jaxen.ts line 409)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"=\" || op === \"!=\") {",
+   "to": "  if (op === \"=\" || op === \"!=Q\") {"
+  },
+  {
+   "name": "jaxen#predicates: operator || (jaxen.ts line 411)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);",
+   "to": "    if (typeof x === \"boolean\" && typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 411)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);",
+   "to": "    if (typeof x !== \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 411, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);",
+   "to": "    if (typeof x === \"boolean\" || typeof y !== \"boolean\") equal = toBoolean(x) === toBoolean(y);"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 411, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);",
+   "to": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) !== toBoolean(y);"
+  },
+  {
+   "name": "jaxen#predicates: text \"boolean\" (jaxen.ts line 411)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);",
+   "to": "    if (typeof x === \"booleanQ\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);"
+  },
+  {
+   "name": "jaxen#predicates: text \"boolean\" (jaxen.ts line 411, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (typeof x === \"boolean\" || typeof y === \"boolean\") equal = toBoolean(x) === toBoolean(y);",
+   "to": "    if (typeof x === \"boolean\" || typeof y === \"booleanQ\") equal = toBoolean(x) === toBoolean(y);"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 412)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#predicates: operator && (jaxen.ts line 412)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) || Object.is(toNumber(x), toNumber(y));"
+  },
+  {
+   "name": "jaxen#predicates: operator || (jaxen.ts line 412)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    else if (typeof x === \"number\" && typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 412)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    else if (typeof x !== \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 412, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    else if (typeof x === \"number\" || typeof y !== \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));"
+  },
+  {
+   "name": "jaxen#predicates: text \"number\" (jaxen.ts line 412)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    else if (typeof x === \"numberQ\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));"
+  },
+  {
+   "name": "jaxen#predicates: text \"number\" (jaxen.ts line 412, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else if (typeof x === \"number\" || typeof y === \"number\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));",
+   "to": "    else if (typeof x === \"number\" || typeof y === \"numberQ\") equal = !Number.isNaN(toNumber(x)) && Object.is(toNumber(x), toNumber(y));"
+  },
+  {
+   "name": "jaxen#predicates: statement dropped (jaxen.ts line 413)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else equal = toText(x) === toText(y);",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 413)",
+   "file": "src/java/jaxen.ts",
+   "from": "    else equal = toText(x) === toText(y);",
+   "to": "    else equal = toText(x) !== toText(y);"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 414)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return equal === (op === \"=\");",
+   "to": "    return equal !== (op === \"=\");"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 414, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return equal === (op === \"=\");",
+   "to": "    return equal === (op !== \"=\");"
+  },
+  {
+   "name": "jaxen#predicates: text \"=\" (jaxen.ts line 414)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return equal === (op === \"=\");",
+   "to": "    return equal === (op === \"=Q\");"
+  },
+  {
+   "name": "jaxen#predicates: operator !== (jaxen.ts line 419)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const order = m !== n ? Math.sign(m - n) : Number(Object.is(n, -0)) - Number(Object.is(m, -0));",
+   "to": "  const order = m === n ? Math.sign(m - n) : Number(Object.is(n, -0)) - Number(Object.is(m, -0));"
+  },
+  {
+   "name": "jaxen#predicates: operator - (jaxen.ts line 419)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const order = m !== n ? Math.sign(m - n) : Number(Object.is(n, -0)) - Number(Object.is(m, -0));",
+   "to": "  const order = m !== n ? Math.sign(m + n) : Number(Object.is(n, -0)) - Number(Object.is(m, -0));"
+  },
+  {
+   "name": "jaxen#predicates: operator - (jaxen.ts line 419, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  const order = m !== n ? Math.sign(m - n) : Number(Object.is(n, -0)) - Number(Object.is(m, -0));",
+   "to": "  const order = m !== n ? Math.sign(m - n) : Number(Object.is(n, -0)) + Number(Object.is(m, -0));"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 420)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<\") return order < 0;",
+   "to": "  if (!(op === \"<\")) return order < 0;"
+  },
+  {
+   "name": "jaxen#predicates: operator < (jaxen.ts line 420)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<\") return order < 0;",
+   "to": "  if (op === \"<\") return order <= 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 420)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<\") return order < 0;",
+   "to": "  if (op === \"<\") return order < 1;"
+  },
+  {
+   "name": "jaxen#predicates: text \"<\" (jaxen.ts line 420)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<\") return order < 0;",
+   "to": "  if (op === \"<Q\") return order < 0;"
+  },
+  {
+   "name": "jaxen#predicates: condition negated (jaxen.ts line 421)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<=\") return order <= 0;",
+   "to": "  if (!(op === \"<=\")) return order <= 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 421)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<=\") return order <= 0;",
+   "to": "  if (op === \"<=\") return order <= 1;"
+  },
+  {
+   "name": "jaxen#predicates: text \"<=\" (jaxen.ts line 421)",
+   "file": "src/java/jaxen.ts",
+   "from": "  if (op === \"<=\") return order <= 0;",
+   "to": "  if (op === \"<=Q\") return order <= 0;"
+  },
+  {
+   "name": "jaxen#predicates: operator === (jaxen.ts line 422)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return op === \">\" ? order > 0 : order >= 0;",
+   "to": "  return op !== \">\" ? order > 0 : order >= 0;"
+  },
+  {
+   "name": "jaxen#predicates: operator > (jaxen.ts line 422)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return op === \">\" ? order > 0 : order >= 0;",
+   "to": "  return op === \">\" ? order >= 0 : order >= 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 422)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return op === \">\" ? order > 0 : order >= 0;",
+   "to": "  return op === \">\" ? order > 1 : order >= 0;"
+  },
+  {
+   "name": "jaxen#predicates: number 0 (jaxen.ts line 422, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return op === \">\" ? order > 0 : order >= 0;",
+   "to": "  return op === \">\" ? order > 0 : order >= 1;"
+  },
+  {
+   "name": "jaxen#predicates: text \">\" (jaxen.ts line 422)",
+   "file": "src/java/jaxen.ts",
+   "from": "  return op === \">\" ? order > 0 : order >= 0;",
+   "to": "  return op === \">Q\" ? order > 0 : order >= 0;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 432)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.prefixes = prefixes;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 433)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.scope = context instanceof JdomDocument ? context.getRootElement() : context;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 435)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (top instanceof JdomElement && top.parent !== null) top = top.parent;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#constructor: operator && (jaxen.ts line 435)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (top instanceof JdomElement && top.parent !== null) top = top.parent;",
+   "to": "    while (top instanceof JdomElement || top.parent !== null) top = top.parent;"
+  },
+  {
+   "name": "jaxen#constructor: operator !== (jaxen.ts line 435)",
+   "file": "src/java/jaxen.ts",
+   "from": "    while (top instanceof JdomElement && top.parent !== null) top = top.parent;",
+   "to": "    while (top instanceof JdomElement && top.parent === null) top = top.parent;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 436)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.top = top;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 440)",
+   "file": "src/java/jaxen.ts",
+   "from": "      this.places.set(n, { parent, order });",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#constructor: operator || (jaxen.ts line 442)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (n instanceof JdomElement || n instanceof JdomDocument) for (const c of n.content) visit(c, n);",
+   "to": "      if (n instanceof JdomElement && n instanceof JdomDocument) for (const c of n.content) visit(c, n);"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 443)",
+   "file": "src/java/jaxen.ts",
+   "from": "    };",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 444)",
+   "file": "src/java/jaxen.ts",
+   "from": "    visit(top, null);",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#address: condition negated (jaxen.ts line 448)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\") return null;",
+   "to": "    if (!(prefix === \"\")) return null;"
+  },
+  {
+   "name": "jaxen#address: text \"\" (jaxen.ts line 448)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\") return null;",
+   "to": "    if (prefix === \"Q\") return null;"
+  },
+  {
+   "name": "jaxen#address: condition negated (jaxen.ts line 449)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"xml\") return \"http://www.w3.org/XML/1998/namespace\";",
+   "to": "    if (!(prefix === \"xml\")) return \"http://www.w3.org/XML/1998/namespace\";"
+  },
+  {
+   "name": "jaxen#address: number 1998 (jaxen.ts line 449)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"xml\") return \"http://www.w3.org/XML/1998/namespace\";",
+   "to": "    if (prefix === \"xml\") return \"http://www.w3.org/XML/1999/namespace\";"
+  },
+  {
+   "name": "jaxen#address: text \"xml\" (jaxen.ts line 449)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"xml\") return \"http://www.w3.org/XML/1998/namespace\";",
+   "to": "    if (prefix === \"xmlQ\") return \"http://www.w3.org/XML/1998/namespace\";"
+  },
+  {
+   "name": "jaxen#address: text \"http://www.w3.org/XML/1998/namespace\" (jaxen.ts line 449)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"xml\") return \"http://www.w3.org/XML/1998/namespace\";",
+   "to": "    if (prefix === \"xml\") return \"http://www.w3.org/XML/1998/namespaceQ\";"
+  },
+  {
+   "name": "jaxen#qualified: operator === (jaxen.ts line 455)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return uri === null ? name : `{${uri}}:${name}`;",
+   "to": "    return uri !== null ? name : `{${uri}}:${name}`;"
+  },
+  {
+   "name": "jaxen#evaluate: text \"value\" (jaxen.ts line 459)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"value\":",
+   "to": "      case \"valueQ\":"
+  },
+  {
+   "name": "jaxen#evaluate: text \"variable\" (jaxen.ts line 461)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"variable\":",
+   "to": "      case \"variableQ\":"
+  },
+  {
+   "name": "jaxen#evaluate: text \"call\" (jaxen.ts line 463)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"call\":",
+   "to": "      case \"callQ\":"
+  },
+  {
+   "name": "jaxen#evaluate: text \"filter\" (jaxen.ts line 465)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"filter\": {",
+   "to": "      case \"filterQ\": {"
+  },
+  {
+   "name": "jaxen#evaluate: text \"path\" (jaxen.ts line 469)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"path\":",
+   "to": "      case \"pathQ\":"
+  },
+  {
+   "name": "jaxen#evaluate: text \"negative\" (jaxen.ts line 471)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"negative\":",
+   "to": "      case \"negativeQ\":"
+  },
+  {
+   "name": "jaxen#evaluate: text \"binary\" (jaxen.ts line 473)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"binary\":",
+   "to": "      case \"binaryQ\":"
+  },
+  {
+   "name": "jaxen#call: condition negated (jaxen.ts line 481)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (values.length < f.least || values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);",
+   "to": "    if (!(values.length < f.least || values.length > f.most)) throw new JavaException(\"FunctionCallException\", f.refused);"
+  },
+  {
+   "name": "jaxen#call: operator || (jaxen.ts line 481)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (values.length < f.least || values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);",
+   "to": "    if (values.length < f.least && values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);"
+  },
+  {
+   "name": "jaxen#call: operator > (jaxen.ts line 481)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (values.length < f.least || values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);",
+   "to": "    if (values.length < f.least || values.length >= f.most) throw new JavaException(\"FunctionCallException\", f.refused);"
+  },
+  {
+   "name": "jaxen#call: operator < (jaxen.ts line 481)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (values.length < f.least || values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);",
+   "to": "    if (values.length <= f.least || values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);"
+  },
+  {
+   "name": "jaxen#call: text \"FunctionCallException\" (jaxen.ts line 481)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (values.length < f.least || values.length > f.most) throw new JavaException(\"FunctionCallException\", f.refused);",
+   "to": "    if (values.length < f.least || values.length > f.most) throw new JavaException(\"FunctionCallExceptionQ\", f.refused);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 485)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"or\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (!(op === \"or\")) return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: operator || (jaxen.ts line 485)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"or\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (op === \"or\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: operator === (jaxen.ts line 485)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"or\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (op !== \"or\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: text \"or\" (jaxen.ts line 485)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"or\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (op === \"orQ\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 486)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"and\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (!(op === \"and\")) return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: operator && (jaxen.ts line 486)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"and\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (op === \"and\") return toBoolean(this.evaluate(lhs, c)) || toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: operator === (jaxen.ts line 486)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"and\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (op !== \"and\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: text \"and\" (jaxen.ts line 486)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"and\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));",
+   "to": "    if (op === \"andQ\") return toBoolean(this.evaluate(lhs, c)) && toBoolean(this.evaluate(rhs, c));"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 488)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"|\") {",
+   "to": "    if (!(op === \"|\")) {"
+  },
+  {
+   "name": "jaxen#binary: text \"|\" (jaxen.ts line 488)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"|\") {",
+   "to": "    if (op === \"|Q\") {"
+  },
+  {
+   "name": "jaxen#binary: text \"Unions are only allowed over node-sets\" (jaxen.ts line 489)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const noNodes = \"Unions are only allowed over node-sets\";",
+   "to": "      const noNodes = \"Unions are only allowed over node-setsQ\";"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 490)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!isNodes(x)) throw syntax(noNodes);",
+   "to": "      if (!(!isNodes(x))) throw syntax(noNodes);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 492)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!isNodes(y)) throw syntax(noNodes);",
+   "to": "      if (!(!isNodes(y))) throw syntax(noNodes);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 496)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"+\") return toNumber(x) + toNumber(y);",
+   "to": "    if (!(op === \"+\")) return toNumber(x) + toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: text \"+\" (jaxen.ts line 496)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"+\") return toNumber(x) + toNumber(y);",
+   "to": "    if (op === \"+Q\") return toNumber(x) + toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 497)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"-\") return toNumber(x) - toNumber(y);",
+   "to": "    if (!(op === \"-\")) return toNumber(x) - toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: operator - (jaxen.ts line 497)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"-\") return toNumber(x) - toNumber(y);",
+   "to": "    if (op === \"-\") return toNumber(x) + toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: text \"-\" (jaxen.ts line 497)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"-\") return toNumber(x) - toNumber(y);",
+   "to": "    if (op === \"-Q\") return toNumber(x) - toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 498)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"*\") return toNumber(x) * toNumber(y);",
+   "to": "    if (!(op === \"*\")) return toNumber(x) * toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: text \"*\" (jaxen.ts line 498)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"*\") return toNumber(x) * toNumber(y);",
+   "to": "    if (op === \"*Q\") return toNumber(x) * toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 499)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"div\") return toNumber(x) / toNumber(y);",
+   "to": "    if (!(op === \"div\")) return toNumber(x) / toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: text \"div\" (jaxen.ts line 499)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"div\") return toNumber(x) / toNumber(y);",
+   "to": "    if (op === \"divQ\") return toNumber(x) / toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: condition negated (jaxen.ts line 500)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"mod\") return toNumber(x) % toNumber(y);",
+   "to": "    if (!(op === \"mod\")) return toNumber(x) % toNumber(y);"
+  },
+  {
+   "name": "jaxen#binary: text \"mod\" (jaxen.ts line 500)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (op === \"mod\") return toNumber(x) % toNumber(y);",
+   "to": "    if (op === \"modQ\") return toNumber(x) % toNumber(y);"
+  },
+  {
+   "name": "jaxen#path: condition negated (jaxen.ts line 507)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (from !== null) {",
+   "to": "    if (!(from !== null)) {"
+  },
+  {
+   "name": "jaxen#path: statement dropped (jaxen.ts line 509)",
+   "file": "src/java/jaxen.ts",
+   "from": "      nodes = isNodes(v) ? v : notInPort(\"a path from a value that is no node\");",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#path: text \"a path from a value that is no node\" (jaxen.ts line 509)",
+   "file": "src/java/jaxen.ts",
+   "from": "      nodes = isNodes(v) ? v : notInPort(\"a path from a value that is no node\");",
+   "to": "      nodes = isNodes(v) ? v : notInPort(\"a path from a value that is no nodeQ\");"
+  },
+  {
+   "name": "jaxen#path: condition negated (jaxen.ts line 511)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (absolute) {",
+   "to": "    if (!(absolute)) {"
+  },
+  {
+   "name": "jaxen#path: operator || (jaxen.ts line 512)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!(nodes[0] instanceof JdomElement || nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");",
+   "to": "      if (!(nodes[0] instanceof JdomElement && nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");"
+  },
+  {
+   "name": "jaxen#path: number 0 (jaxen.ts line 512)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!(nodes[0] instanceof JdomElement || nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");",
+   "to": "      if (!(nodes[1] instanceof JdomElement || nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");"
+  },
+  {
+   "name": "jaxen#path: number 0 (jaxen.ts line 512, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!(nodes[0] instanceof JdomElement || nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");",
+   "to": "      if (!(nodes[0] instanceof JdomElement || nodes[1] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");"
+  },
+  {
+   "name": "jaxen#path: text \"a path from the document for a node that is no element\" (jaxen.ts line 512)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (!(nodes[0] instanceof JdomElement || nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no element\");",
+   "to": "      if (!(nodes[0] instanceof JdomElement || nodes[0] instanceof JdomDocument)) notInPort(\"a path from the document for a node that is no elementQ\");"
+  },
+  {
+   "name": "jaxen#path: statement dropped (jaxen.ts line 513)",
+   "file": "src/java/jaxen.ts",
+   "from": "      nodes = [this.top];",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#path: statement dropped (jaxen.ts line 515)",
+   "file": "src/java/jaxen.ts",
+   "from": "    for (const s of steps) nodes = this.step(s, nodes);",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#path: operator > (jaxen.ts line 516)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return steps.length > 1 ? this.sort(nodes) : nodes;",
+   "to": "    return steps.length >= 1 ? this.sort(nodes) : nodes;"
+  },
+  {
+   "name": "jaxen#path: number 1 (jaxen.ts line 516)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return steps.length > 1 ? this.sort(nodes) : nodes;",
+   "to": "    return steps.length > 2 ? this.sort(nodes) : nodes;"
+  },
+  {
+   "name": "jaxen#step: condition negated (jaxen.ts line 520)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test.endsWith(\"()\") && test !== \"node()\") return notInPort(`the node test ${test}`);",
+   "to": "    if (!(test.endsWith(\"()\") && test !== \"node()\")) return notInPort(`the node test ${test}`);"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 520)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test.endsWith(\"()\") && test !== \"node()\") return notInPort(`the node test ${test}`);",
+   "to": "    if (test.endsWith(\"()\") || test !== \"node()\") return notInPort(`the node test ${test}`);"
+  },
+  {
+   "name": "jaxen#step: operator !== (jaxen.ts line 520)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test.endsWith(\"()\") && test !== \"node()\") return notInPort(`the node test ${test}`);",
+   "to": "    if (test.endsWith(\"()\") && test === \"node()\") return notInPort(`the node test ${test}`);"
+  },
+  {
+   "name": "jaxen#step: text \"()\" (jaxen.ts line 520)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test.endsWith(\"()\") && test !== \"node()\") return notInPort(`the node test ${test}`);",
+   "to": "    if (test.endsWith(\"()Q\") && test !== \"node()\") return notInPort(`the node test ${test}`);"
+  },
+  {
+   "name": "jaxen#step: text \"node()\" (jaxen.ts line 520)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test.endsWith(\"()\") && test !== \"node()\") return notInPort(`the node test ${test}`);",
+   "to": "    if (test.endsWith(\"()\") && test !== \"node()Q\") return notInPort(`the node test ${test}`);"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"child\" || axis === \"attribute\") || test !== \"*\";"
+  },
+  {
+   "name": "jaxen#step: operator || (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"child\" && axis === \"attribute\") && test !== \"*\";"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis !== \"child\" || axis === \"attribute\") && test !== \"*\";"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 522, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"child\" || axis !== \"attribute\") && test !== \"*\";"
+  },
+  {
+   "name": "jaxen#step: operator !== (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"child\" || axis === \"attribute\") && test === \"*\";"
+  },
+  {
+   "name": "jaxen#step: text \"child\" (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"childQ\" || axis === \"attribute\") && test !== \"*\";"
+  },
+  {
+   "name": "jaxen#step: text \"attribute\" (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"child\" || axis === \"attributeQ\") && test !== \"*\";"
+  },
+  {
+   "name": "jaxen#step: text \"*\" (jaxen.ts line 522)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*\";",
+   "to": "    const byName = (axis === \"child\" || axis === \"attribute\") && test !== \"*Q\";"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 523)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName || from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 523, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length > 0 || prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: operator && (jaxen.ts line 523, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length > 0 && prefix !== \"\" || this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: operator === (jaxen.ts line 523)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) !== null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: operator !== (jaxen.ts line 523)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length > 0 && prefix === \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: operator > (jaxen.ts line 523)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length >= 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: number 0 (jaxen.ts line 523)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length > 1 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: text \"\" (jaxen.ts line 523)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (byName && from.length > 0 && prefix !== \"\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);",
+   "to": "    if (byName && from.length > 0 && prefix !== \"Q\" && this.address(prefix) === null) unresolvable(`XPath expression uses unbound namespace prefix ${prefix}`);"
+  },
+  {
+   "name": "jaxen#step: statement dropped (jaxen.ts line 525)",
+   "file": "src/java/jaxen.ts",
+   "from": "    for (const n of from) for (const found of this.filter(this.along(axis, n).filter((x) => this.matches(s, x)), s.predicates)) out.add(found);",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#along: operator || (jaxen.ts line 529)",
+   "file": "src/java/jaxen.ts",
+   "from": "    const content = n instanceof JdomElement || n instanceof JdomDocument ? n.content : [];",
+   "to": "    const content = n instanceof JdomElement && n instanceof JdomDocument ? n.content : [];"
+  },
+  {
+   "name": "jaxen#along: text \"child\" (jaxen.ts line 531)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"child\":",
+   "to": "      case \"childQ\":"
+  },
+  {
+   "name": "jaxen#along: text \"attribute\" (jaxen.ts line 533)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"attribute\":",
+   "to": "      case \"attributeQ\":"
+  },
+  {
+   "name": "jaxen#along: text \"self\" (jaxen.ts line 535)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"self\":",
+   "to": "      case \"selfQ\":"
+  },
+  {
+   "name": "jaxen#along: text \"parent\" (jaxen.ts line 537)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"parent\": {",
+   "to": "      case \"parentQ\": {"
+  },
+  {
+   "name": "jaxen#along: operator === (jaxen.ts line 539)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return parent === null ? [] : [parent];",
+   "to": "        return parent !== null ? [] : [parent];"
+  },
+  {
+   "name": "jaxen#along: text \"descendant\" (jaxen.ts line 541)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"descendant\":",
+   "to": "      case \"descendantQ\":"
+  },
+  {
+   "name": "jaxen#along: text \"descendant-or-self\" (jaxen.ts line 542)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return content.flatMap((x) => this.along(\"descendant-or-self\", x));",
+   "to": "        return content.flatMap((x) => this.along(\"descendant-or-selfQ\", x));"
+  },
+  {
+   "name": "jaxen#along: text \"descendant-or-self\" (jaxen.ts line 543)",
+   "file": "src/java/jaxen.ts",
+   "from": "      case \"descendant-or-self\":",
+   "to": "      case \"descendant-or-selfQ\":"
+  },
+  {
+   "name": "jaxen#along: text \"descendant\" (jaxen.ts line 544)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return [n, ...this.along(\"descendant\", n)];",
+   "to": "        return [n, ...this.along(\"descendantQ\", n)];"
+  },
+  {
+   "name": "jaxen#matches: condition negated (jaxen.ts line 550)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test === \"node()\") return true;",
+   "to": "    if (!(test === \"node()\")) return true;"
+  },
+  {
+   "name": "jaxen#matches: text \"node()\" (jaxen.ts line 550)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (test === \"node()\") return true;",
+   "to": "    if (test === \"node()Q\") return true;"
+  },
+  {
+   "name": "jaxen#matches: condition negated (jaxen.ts line 551)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attribute\"))) return false;",
+   "to": "    if (!(!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attribute\")))) return false;"
+  },
+  {
+   "name": "jaxen#matches: operator && (jaxen.ts line 551)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attribute\"))) return false;",
+   "to": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute || axis === \"attribute\"))) return false;"
+  },
+  {
+   "name": "jaxen#matches: operator || (jaxen.ts line 551)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attribute\"))) return false;",
+   "to": "    if (!(n instanceof JdomElement && (n instanceof JdomAttribute && axis === \"attribute\"))) return false;"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 551)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attribute\"))) return false;",
+   "to": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis !== \"attribute\"))) return false;"
+  },
+  {
+   "name": "jaxen#matches: text \"attribute\" (jaxen.ts line 551)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attribute\"))) return false;",
+   "to": "    if (!(n instanceof JdomElement || (n instanceof JdomAttribute && axis === \"attributeQ\"))) return false;"
+  },
+  {
+   "name": "jaxen#matches: operator && (jaxen.ts line 553)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix !== \"\" && uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);",
+   "to": "    if (prefix !== \"\" || uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 553)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix !== \"\" && uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);",
+   "to": "    if (prefix !== \"\" && uri !== null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);"
+  },
+  {
+   "name": "jaxen#matches: operator !== (jaxen.ts line 553)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix !== \"\" && uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);",
+   "to": "    if (prefix === \"\" && uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);"
+  },
+  {
+   "name": "jaxen#matches: text \"\" (jaxen.ts line 553)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix !== \"\" && uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);",
+   "to": "    if (prefix !== \"Q\" && uri === null) unresolvable(`Cannot resolve namespace prefix '${prefix}'`);"
+  },
+  {
+   "name": "jaxen#matches: condition negated (jaxen.ts line 554)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\" && test === \"*\") return true;",
+   "to": "    if (!(prefix === \"\" && test === \"*\")) return true;"
+  },
+  {
+   "name": "jaxen#matches: operator && (jaxen.ts line 554)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\" && test === \"*\") return true;",
+   "to": "    if (prefix === \"\" || test === \"*\") return true;"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 554)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\" && test === \"*\") return true;",
+   "to": "    if (prefix !== \"\" && test === \"*\") return true;"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 554, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\" && test === \"*\") return true;",
+   "to": "    if (prefix === \"\" && test !== \"*\") return true;"
+  },
+  {
+   "name": "jaxen#matches: text \"\" (jaxen.ts line 554)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\" && test === \"*\") return true;",
+   "to": "    if (prefix === \"Q\" && test === \"*\") return true;"
+  },
+  {
+   "name": "jaxen#matches: text \"*\" (jaxen.ts line 554)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (prefix === \"\" && test === \"*\") return true;",
+   "to": "    if (prefix === \"\" && test === \"*Q\") return true;"
+  },
+  {
+   "name": "jaxen#matches: operator && (jaxen.ts line 555)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test === \"*\" || n.getName() === test) || n.getNamespace().getURI() === (uri ?? \"\");"
+  },
+  {
+   "name": "jaxen#matches: operator || (jaxen.ts line 555)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test === \"*\" && n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 555)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test !== \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 555, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test === \"*\" || n.getName() !== test) && n.getNamespace().getURI() === (uri ?? \"\");"
+  },
+  {
+   "name": "jaxen#matches: operator === (jaxen.ts line 555, 3)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() !== (uri ?? \"\");"
+  },
+  {
+   "name": "jaxen#matches: text \"*\" (jaxen.ts line 555)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test === \"*Q\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");"
+  },
+  {
+   "name": "jaxen#matches: text \"\" (jaxen.ts line 555)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"\");",
+   "to": "    return (test === \"*\" || n.getName() === test) && n.getNamespace().getURI() === (uri ?? \"Q\");"
+  },
+  {
+   "name": "jaxen#filter: number 1 (jaxen.ts line 563)",
+   "file": "src/java/jaxen.ts",
+   "from": "        const v = this.evaluate(p, { nodes: [n], position: i + 1, size });",
+   "to": "        const v = this.evaluate(p, { nodes: [n], position: i + 2, size });"
+  },
+  {
+   "name": "jaxen#filter: operator === (jaxen.ts line 564)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return typeof v === \"number\" ? Math.trunc(v) === i + 1 : toBoolean(v);",
+   "to": "        return typeof v !== \"number\" ? Math.trunc(v) === i + 1 : toBoolean(v);"
+  },
+  {
+   "name": "jaxen#filter: operator === (jaxen.ts line 564, 2)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return typeof v === \"number\" ? Math.trunc(v) === i + 1 : toBoolean(v);",
+   "to": "        return typeof v === \"number\" ? Math.trunc(v) !== i + 1 : toBoolean(v);"
+  },
+  {
+   "name": "jaxen#filter: number 1 (jaxen.ts line 564)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return typeof v === \"number\" ? Math.trunc(v) === i + 1 : toBoolean(v);",
+   "to": "        return typeof v === \"number\" ? Math.trunc(v) === i + 2 : toBoolean(v);"
+  },
+  {
+   "name": "jaxen#filter: text \"number\" (jaxen.ts line 564)",
+   "file": "src/java/jaxen.ts",
+   "from": "        return typeof v === \"number\" ? Math.trunc(v) === i + 1 : toBoolean(v);",
+   "to": "        return typeof v === \"numberQ\" ? Math.trunc(v) === i + 1 : toBoolean(v);"
+  },
+  {
+   "name": "jaxen#filter: statement dropped (jaxen.ts line 565)",
+   "file": "src/java/jaxen.ts",
+   "from": "      });",
+   "to": "      ;"
+  },
+  {
+   "name": "jaxen#sort: operator - (jaxen.ts line 570)",
+   "file": "src/java/jaxen.ts",
+   "from": "    return nodes.sort((a, b) => this.places.get(a)!.order - this.places.get(b)!.order);",
+   "to": "    return nodes.sort((a, b) => this.places.get(a)!.order + this.places.get(b)!.order);"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 580)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.text = text;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#constructor: statement dropped (jaxen.ts line 581)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.expr = expr;",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#newInstance: condition negated (jaxen.ts line 587)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);",
+   "to": "      if (!(e instanceof JavaException && e.isA(\"JaxenException\"))) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);"
+  },
+  {
+   "name": "jaxen#newInstance: text \"JaxenException\" (jaxen.ts line 587)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);",
+   "to": "      if (e instanceof JavaException && e.isA(\"JaxenExceptionQ\")) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);"
+  },
+  {
+   "name": "jaxen#newInstance: text \"${path}\" (jaxen.ts line 587)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);",
+   "to": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`Invalid XPath expression: \"${path}Q\"`, e);"
+  },
+  {
+   "name": "jaxen#addNamespace: statement dropped (jaxen.ts line 593)",
+   "file": "src/java/jaxen.ts",
+   "from": "    this.prefixes.set(ns.getPrefix(), ns.getURI());",
+   "to": "    ;"
+  },
+  {
+   "name": "jaxen#selectNodes: number 0 (jaxen.ts line 598)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const v = new Evaluation(this.prefixes, context).evaluate(this.expr, { nodes: [context], position: 0, size: 1 });",
+   "to": "      const v = new Evaluation(this.prefixes, context).evaluate(this.expr, { nodes: [context], position: 1, size: 1 });"
+  },
+  {
+   "name": "jaxen#selectNodes: number 1 (jaxen.ts line 598)",
+   "file": "src/java/jaxen.ts",
+   "from": "      const v = new Evaluation(this.prefixes, context).evaluate(this.expr, { nodes: [context], position: 0, size: 1 });",
+   "to": "      const v = new Evaluation(this.prefixes, context).evaluate(this.expr, { nodes: [context], position: 0, size: 2 });"
+  },
+  {
+   "name": "jaxen#selectNodes: condition negated (jaxen.ts line 601)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);",
+   "to": "      if (!(e instanceof JavaException && e.isA(\"JaxenException\"))) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);"
+  },
+  {
+   "name": "jaxen#selectNodes: operator && (jaxen.ts line 601)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);",
+   "to": "      if (e instanceof JavaException || e.isA(\"JaxenException\")) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);"
+  },
+  {
+   "name": "jaxen#selectNodes: text \"JaxenException\" (jaxen.ts line 601)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);",
+   "to": "      if (e instanceof JavaException && e.isA(\"JaxenExceptionQ\")) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);"
+  },
+  {
+   "name": "jaxen#selectNodes: text \"${this.text}\" (jaxen.ts line 601)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`XPath error while evaluating \"${this.text}\": ${e.getMessage()}`, e);",
+   "to": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`XPath error while evaluating \"${this.text}Q\": ${e.getMessage()}`, e);"
+  },
+  {
+   "name": "jdom#constructor: statement dropped (jdom.ts line 126)",
+   "file": "src/java/jdom.ts",
+   "from": "    super(\"JDOMException\", message);",
+   "to": "    ;"
+  },
+  {
+   "name": "jdom#constructor: text \"JDOMException\" (jdom.ts line 126)",
+   "file": "src/java/jdom.ts",
+   "from": "    super(\"JDOMException\", message);",
+   "to": "    super(\"JDOMExceptionQ\", message);"
+  },
+  {
+   "name": "jdom#constructor: statement dropped (jdom.ts line 127)",
+   "file": "src/java/jdom.ts",
+   "from": "    super(\"JDOMException\", message);\n    this.cause$ = cause;",
+   "to": "    super(\"JDOMException\", message);\n    ;"
+  },
+  {
+   "name": "jdom#getNamespace$S: text \"\" (jdom.ts line 198)",
+   "file": "src/java/jdom.ts",
+   "from": "    return JdomNamespace.getNamespace(\"\", uri);",
+   "to": "    return JdomNamespace.getNamespace(\"Q\", uri);"
+  },
+  {
+   "name": "jdom#setValue: condition negated (jdom.ts line 278)",
+   "file": "src/java/jdom.ts",
+   "from": "    if (value === null) return refuse(\"IllegalDataException\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');",
+   "to": "    if (!(value === null)) return refuse(\"IllegalDataException\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');"
+  },
+  {
+   "name": "jdom#setValue: text \"IllegalDataException\" (jdom.ts line 278)",
+   "file": "src/java/jdom.ts",
+   "from": "    if (value === null) return refuse(\"IllegalDataException\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');",
+   "to": "    if (value === null) return refuse(\"IllegalDataExceptionQ\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');"
+  },
+  {
+   "name": "jdom#setValue: text \"null\" (jdom.ts line 278)",
+   "file": "src/java/jdom.ts",
+   "from": "    if (value === null) return refuse(\"IllegalDataException\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');",
+   "to": "    if (value === null) return refuse(\"IllegalDataException\", 'The data \"nullQ\" is not legal for a JDOM attribute: A null is not a legal XML value.');"
+  },
+  {
+   "name": "jdom#setValue: statement dropped (jdom.ts line 279)",
+   "file": "src/java/jdom.ts",
+   "from": "    if (value === null) return refuse(\"IllegalDataException\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');\n    this.value = value;",
+   "to": "    if (value === null) return refuse(\"IllegalDataException\", 'The data \"null\" is not legal for a JDOM attribute: A null is not a legal XML value.');\n    ;"
+  },
+  {
+   "name": "jdom#getNamespace$S: condition negated (jdom.ts line 313)",
+   "file": "src/java/jdom.ts",
+   "from": "    if (prefix === this.namespace.getPrefix()) return this.namespace;",
+   "to": "    if (!(prefix === this.namespace.getPrefix())) return this.namespace;"
+  },
+  {
+   "name": "jdom#getNamespace$S: operator === (jdom.ts line 314)",
+   "file": "src/java/jdom.ts",
+   "from": "    const declared = this.additionalNamespaces.find((ns) => ns.getPrefix() === prefix);",
+   "to": "    const declared = this.additionalNamespaces.find((ns) => ns.getPrefix() !== prefix);"
+  },
+  {
+   "name": "jdom#getAttribute: operator && (jdom.ts line 319)",
+   "file": "src/java/jdom.ts",
+   "from": "    return this.attributes.find((a) => a.name === name && a.namespace.getURI() === ns.getURI()) ?? null;",
+   "to": "    return this.attributes.find((a) => a.name === name || a.namespace.getURI() === ns.getURI()) ?? null;"
+  },
+  {
+   "name": "jdom#getAttribute: operator === (jdom.ts line 319)",
+   "file": "src/java/jdom.ts",
+   "from": "    return this.attributes.find((a) => a.name === name && a.namespace.getURI() === ns.getURI()) ?? null;",
+   "to": "    return this.attributes.find((a) => a.name !== name && a.namespace.getURI() === ns.getURI()) ?? null;"
+  },
+  {
+   "name": "jdom#getAttribute: operator === (jdom.ts line 319, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    return this.attributes.find((a) => a.name === name && a.namespace.getURI() === ns.getURI()) ?? null;",
+   "to": "    return this.attributes.find((a) => a.name === name && a.namespace.getURI() !== ns.getURI()) ?? null;"
+  },
+  {
+   "name": "jdom#removeChildren: operator && (jdom.ts line 330)",
+   "file": "src/java/jdom.ts",
+   "from": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name && c.namespace.getURI() === ns.getURI()));",
+   "to": "    const left = this.content.filter((c) => !(c instanceof JdomElement || c.name === name && c.namespace.getURI() === ns.getURI()));"
+  },
+  {
+   "name": "jdom#removeChildren: operator && (jdom.ts line 330, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name && c.namespace.getURI() === ns.getURI()));",
+   "to": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name || c.namespace.getURI() === ns.getURI()));"
+  },
+  {
+   "name": "jdom#removeChildren: operator === (jdom.ts line 330)",
+   "file": "src/java/jdom.ts",
+   "from": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name && c.namespace.getURI() === ns.getURI()));",
+   "to": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name !== name && c.namespace.getURI() === ns.getURI()));"
+  },
+  {
+   "name": "jdom#removeChildren: operator === (jdom.ts line 330, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name && c.namespace.getURI() === ns.getURI()));",
+   "to": "    const left = this.content.filter((c) => !(c instanceof JdomElement && c.name === name && c.namespace.getURI() !== ns.getURI()));"
+  },
+  {
+   "name": "jdom#removeChildren: operator < (jdom.ts line 331)",
+   "file": "src/java/jdom.ts",
+   "from": "    const removed = left.length < this.content.length;",
+   "to": "    const removed = left.length <= this.content.length;"
+  },
+  {
+   "name": "jdom#removeChildren: statement dropped (jdom.ts line 332)",
+   "file": "src/java/jdom.ts",
+   "from": "    this.content.splice(0, this.content.length, ...left);",
+   "to": "    ;"
+  },
+  {
+   "name": "jdom#removeChildren: number 0 (jdom.ts line 332)",
+   "file": "src/java/jdom.ts",
+   "from": "    this.content.splice(0, this.content.length, ...left);",
+   "to": "    this.content.splice(1, this.content.length, ...left);"
+  },
+  {
+   "name": "jaxen#primary: text \"\" (jaxen.ts line 244)",
+   "file": "src/java/jaxen.ts",
+   "from": "    if (variable) this.match(\"$\");\n    let prefix = \"\";",
+   "to": "    if (variable) this.match(\"$\");\n    let prefix = \"Q\";"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "jaxen#step: text \"\" (jaxen.ts line 294)",
+   "file": "src/java/jaxen.ts",
+   "from": "      return { axis, prefix: \"\", test: \"node()\", predicates: this.predicates() };",
+   "to": "      return { axis, prefix: \"Q\", test: \"node()\", predicates: this.predicates() };",
+   "reason": "the step is . or .., whose test node() is answered before the prefix is looked at"
+  },
+  {
+   "name": "jaxen#newInstance: operator && (jaxen.ts line 587)",
+   "file": "src/java/jaxen.ts",
+   "from": "      if (e instanceof JavaException && e.isA(\"JaxenException\")) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);",
+   "to": "      if (e instanceof JavaException || e.isA(\"JaxenException\")) throw new JdomException(`Invalid XPath expression: \"${path}\"`, e);",
+   "reason": "the parser throws no other JavaException, and any other error, as of a nesting too deep, leaves either way"
+  },
+  {
+   "name": "jdom#toString: statement dropped (jdom.ts line 256)",
+   "file": "src/java/jdom.ts",
+   "from": "  value: string;",
+   "to": "  ;",
+   "reason": "a type declaration: the constructor sets the field"
+  }
+ ]
+}
