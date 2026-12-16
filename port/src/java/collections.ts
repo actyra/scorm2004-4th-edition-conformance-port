@@ -230,6 +230,9 @@ export class JavaHashSet {
   iterator(): JavaIterator<string | null> {
     return new JavaHashIterator(this.layout.keys(), () => this.modCount);
   }
+  contains(v: string | null): boolean {
+    return this.items.has(v);
+  }
   size(): number {
     return this.items.size;
   }
@@ -246,6 +249,64 @@ export class JavaHashSet {
     if (o.size() !== this.size()) return false;
     for (const x of o.items) if (!this.items.has(x)) return false;
     return true;
+  }
+}
+
+/**
+ * java.util.LinkedHashSet of Strings, compared by content: a HashSet that iterates in the order its elements were added.
+ * An element added again keeps its place.
+ */
+export class JavaLinkedHashSet {
+  static readonly $javaName: string = "java.util.LinkedHashSet";
+  static new$(): JavaLinkedHashSet {
+    return new JavaLinkedHashSet();
+  }
+
+  private items = new Set<string | null>();
+  private modCount = 0;
+
+  /** add(E): true when the set did not already hold an equal element. */
+  add(v: string | null): boolean {
+    if (this.items.has(v)) return false;
+    this.items.add(v);
+    this.modCount++;
+    return true;
+  }
+  /** addAll(Collection), of another LinkedHashSet: its elements added in its order; true when any was new. */
+  addAll(c: JavaLinkedHashSet | null): boolean {
+    if (c === null) throwJava("NullPointerException");
+    let modified = false;
+    for (const v of c.items) if (this.add(v)) modified = true;
+    return modified;
+  }
+  /**
+   * AbstractSet.removeAll(Collection), of a HashSet: every element it holds removed; true when any was. Java walks the
+   * smaller of the two sets, which changes nothing that can be seen: the same elements go, each one change.
+   */
+  removeAll(c: JavaHashSet | null): boolean {
+    if (c === null) throwJava("NullPointerException");
+    let modified = false;
+    for (const v of [...this.items]) {
+      if (!c.contains(v)) continue;
+      this.items.delete(v);
+      this.modCount++;
+      modified = true;
+    }
+    return modified;
+  }
+  contains(v: string | null): boolean {
+    return this.items.has(v);
+  }
+  /** iterator(): the elements in the order they were added. */
+  iterator(): JavaIterator<string | null> {
+    return new JavaHashIterator([...this.items], () => this.modCount);
+  }
+  size(): number {
+    return this.items.size;
+  }
+  /** AbstractCollection.toString(): "[", the elements in order with ", " between, "]"; "null" for null. */
+  toString(): string {
+    return "[" + [...this.items].map(String).join(", ") + "]";
   }
 }
 

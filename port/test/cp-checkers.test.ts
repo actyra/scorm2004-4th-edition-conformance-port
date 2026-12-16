@@ -13,6 +13,8 @@ import { setHostFileSystem } from "../src/java/io.ts";
 import { JavaException } from "../src/java/runtime.ts";
 import type { PackageChecker } from "../src/org/adl/validator/packagechecker/PackageChecker.ts";
 import { RequiredFilesChecker } from "../src/org/adl/validator/packagechecker/checks/RequiredFilesChecker.ts";
+import { ExcessBaggageChecker } from "../src/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.ts";
+import { ResourceHrefChecker } from "../src/org/adl/validator/packagechecker/checks/ResourceHrefChecker.ts";
 import { IMSManifestAtRootChecker } from "../src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts";
 import { WellformednessChecker } from "../src/org/adl/validator/packagechecker/checks/WellformednessChecker.ts";
 import { CheckerStateData } from "../src/org/adl/validator/util/CheckerStateData.ts";
@@ -34,6 +36,8 @@ const CHECKERS: [string, () => PackageChecker, number, number][] = [
   ["MANIFEST_AT_ROOT", () => IMSManifestAtRootChecker.new$(), 215, 215],
   ["WELLFORMEDNESS", () => WellformednessChecker.new$(), 214, 195],
   ["REQUIRED_FILES_AT_ROOT", () => RequiredFilesChecker.new$(), 192, 192],
+  ["RESOURCE_HREF", () => ResourceHrefChecker.new$(), 192, 192],
+  ["EXCESS_BAGGAGE", () => ExcessBaggageChecker.new$(), 192, 192],
 ];
 
 beforeEach(() => setDefaultCharset("Cp1252"));

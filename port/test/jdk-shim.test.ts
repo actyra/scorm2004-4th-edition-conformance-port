@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import type { JdkCase } from "../oracle/jdk-cases.ts";
 import { UNSUPPORTED } from "../oracle/jdk-cases.ts";
 import { URI, URISyntaxException, URI_MASKS } from "../src/java/net/URI.ts";
-import { JavaHashSet, JavaLinkedList } from "../src/java/collections.ts";
+import { JavaHashSet, JavaLinkedHashSet, JavaLinkedList } from "../src/java/collections.ts";
 import { JavaStack, JavaVector, StringTokenizer, asJava, deref, compareJavaDouble, javaCharAt, javaDigit, javaRound, arraycopy, javaStringCompare, javaSubstring, javaTrim, parseJavaDouble, parseJavaInt, parseJavaLong, setJavaProfile } from "../src/java/runtime.ts";
 import { javaMatches, javaReplaceAll, javaReplaceFirst, javaSplit } from "../src/java/regex.ts";
 import { JavaHashtable } from "../src/java/Hashtable.ts";
@@ -855,6 +855,46 @@ function run(c: JdkCase): unknown {
         }
       });
     }
+    case "linkedSet": {
+      const set = JavaLinkedHashSet.new$();
+      let it: JavaIterator<string | null> | null = null;
+      return c.ops.map(([op, ...more]) => {
+        const k = more[0] as string | null;
+        try {
+          let r: unknown;
+          switch (op) {
+            case "add": r = set.add(k); break;
+            case "addAll": {
+              const other = JavaLinkedHashSet.new$();
+              for (const x of more) other.add(x);
+              r = set.addAll(other);
+              break;
+            }
+            case "removeAll": {
+              const other = JavaHashSet.new$();
+              for (const x of more) other.add(x);
+              r = set.removeAll(other);
+              break;
+            }
+            case "addAllNull": r = set.addAll(null); break;
+            case "addAllSelf": r = set.addAll(set); break;
+            case "removeAllNull": r = set.removeAll(null); break;
+            case "contains": r = set.contains(k); break;
+            case "size": r = set.size(); break;
+            case "str": r = set.toString(); break;
+            case "it": it = set.iterator(); r = "it"; break;
+            case "hasNext": r = deref(it).hasNext(); break;
+            case "next": r = deref(it).next(); break;
+            default: throw new Error("bad op " + op);
+          }
+          return { ret: r };
+        } catch (e) {
+          const j = asJava(e);
+          if (j === null) throw e;
+          return { thr: j.toString() };
+        }
+      });
+    }
     case "hashSet": {
       const sa = new JavaHashSet();
       const sb = new JavaHashSet();
@@ -1305,7 +1345,8 @@ test("nested character classes the shim cannot flatten are refused, each for its
     ["[a[^b]]", "negated nested class"],
     ["[a-\\d]", "a range ending in \\d"],
     ["[a&&b]", "class intersection"],
-    ["[a[b]", "unclosed character class"],
+    ["a{1234567890}", "a repetition of more than 9 digits"],
+    ["a{1,1234567890}", "a repetition of more than 9 digits"],
   ];
   for (const [p, why] of refused) assert.throws(() => javaSplit("x", p), new RegExp(`not supported by the port \\(${why.replace(/\\/g, "\\\\")}\\)`), p);
 });

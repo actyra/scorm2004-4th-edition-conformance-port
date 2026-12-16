@@ -465,8 +465,8 @@
     {
       "name": "JavaHashSet.add reports a duplicate as added",
       "file": "src/java/collections.ts",
-      "from": "    if (this.items.has(v)) return false;\n",
-      "to": ""
+      "from": "    if (this.items.has(v)) return false;\n    this.items.add(v);\n    this.modCount++;\n    this.layout.added(",
+      "to": "    this.items.add(v);\n    this.modCount++;\n    this.layout.added("
     },
     {
       "name": "DMDelimiter.getDotNotation: the default printed when not asked for",
