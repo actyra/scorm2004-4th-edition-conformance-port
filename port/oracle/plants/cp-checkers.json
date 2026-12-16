@@ -77,6 +77,18 @@
    "file": "src/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.ts",
    "from": "file2.getName().indexOf(\".xsd\") < 0 && ",
    "to": ""
+  },
+  {
+   "name": "the root's name in another case expected",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "element.getName() === \"manifest\"",
+   "to": "element.getName() === \"Manifest\""
+  },
+  {
+   "name": "an element's namespace lost",
+   "file": "src/java/jdom.ts",
+   "from": "JdomNamespace.getNamespace(prefixOf(qName!), namespaceURI)",
+   "to": "JdomNamespace.NO_NAMESPACE"
   }
  ]
 }

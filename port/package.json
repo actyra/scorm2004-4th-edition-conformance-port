@@ -1,6 +1,6 @@
 {
   "name": "scorm2004-4th-edition-conformance",
-  "version": "0.155.0",
+  "version": "0.156.0",
   "private": true,
   "description": "Class-for-class TypeScript port of the ADL SCORM 2004 4th Edition Test Suite Version 1.0 (Self Test)",
   "type": "module",
@@ -33,6 +33,7 @@
     "cp-parse-golden": "node --experimental-strip-types --no-warnings scripts/cp-parse-golden.ts",
     "cp-content-golden": "node --experimental-strip-types --no-warnings scripts/cp-content-golden.ts",
     "cp-dom-golden": "node --experimental-strip-types --no-warnings scripts/cp-dom-golden.ts",
+    "cp-jdom-golden": "node --experimental-strip-types --no-warnings scripts/cp-jdom-golden.ts",
     "sax-loaded": "node --experimental-strip-types --no-warnings scripts/sax-loaded.ts",
     "draft-ts": "node --experimental-strip-types --no-warnings scripts/draft-ts.ts",
     "sax-jdk": "node --experimental-strip-types --no-warnings scripts/sax-jdk.ts",

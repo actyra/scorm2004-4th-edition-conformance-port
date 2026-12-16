@@ -1,0 +1,512 @@
+{
+ "plants": [
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 38)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mIMSManifestFile$$ManifestRootElementChecker = javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"rootDirectory\"))) + javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"xmlFileName\")));",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: text \"rootDirectory\" (ManifestRootElementChecker.ts line 38)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mIMSManifestFile$$ManifestRootElementChecker = javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"rootDirectory\"))) + javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"xmlFileName\")));",
+   "to": "    this.mIMSManifestFile$$ManifestRootElementChecker = javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"rootDirectoryQ\"))) + javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"xmlFileName\")));"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: text \"xmlFileName\" (ManifestRootElementChecker.ts line 38)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mIMSManifestFile$$ManifestRootElementChecker = javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"rootDirectory\"))) + javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"xmlFileName\")));",
+   "to": "    this.mIMSManifestFile$$ManifestRootElementChecker = javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"rootDirectory\"))) + javaStringValueOf(deref(CheckerStateData.getInstance().getObjectValue(\"xmlFileNameQ\")));"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 39)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mIMSManifestFile$$ManifestRootElementChecker = URIHandler.decode(this.mIMSManifestFile$$ManifestRootElementChecker, \"UTF-16\");",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: text \"UTF-16\" (ManifestRootElementChecker.ts line 39)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mIMSManifestFile$$ManifestRootElementChecker = URIHandler.decode(this.mIMSManifestFile$$ManifestRootElementChecker, \"UTF-16\");",
+   "to": "    this.mIMSManifestFile$$ManifestRootElementChecker = URIHandler.decode(this.mIMSManifestFile$$ManifestRootElementChecker, \"UTF-16Q\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 40)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mBuilder = JdomSAXBuilder.new$();",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 41)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mBuilder.setReuseParser(false);",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 42)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mResult = Result.new$();",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 43)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mResult.setPackageCheckerName(\"MANIFEST_ROOT_ELEMENT\");",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: text \"MANIFEST_ROOT_ELEMENT\" (ManifestRootElementChecker.ts line 43)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    this.mResult.setPackageCheckerName(\"MANIFEST_ROOT_ELEMENT\");",
+   "to": "    this.mResult.setPackageCheckerName(\"MANIFEST_ROOT_ELEMENTQ\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 47)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    o.init$();",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: condition negated (ManifestRootElementChecker.ts line 54)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (this.mIMSManifestFile$$ManifestRootElementChecker === null) {",
+   "to": "    if (!(this.mIMSManifestFile$$ManifestRootElementChecker === null)) {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 55)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XML\"));",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: number 3 (ManifestRootElementChecker.ts line 55)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XML\"));",
+   "to": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(4, \"The error ocurred when attempting to validate the XML\"));"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"The error ocurred when attempting to validate the XML\" (ManifestRootElementChecker.ts line 55)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XML\"));",
+   "to": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XMLQ\"));"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 56)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XML\"));\n      mResult.setPackageCheckerPassed(false);",
+   "to": "      mResult.addOverallStatusMessage(ValidatorMessage.new$IS(3, \"The error ocurred when attempting to validate the XML\"));\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 57)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.setPackageCheckerPassed(false);\n      mResult.setTestStopped(true);",
+   "to": "      mResult.setPackageCheckerPassed(false);\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 61)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    CheckerStateData.getInstance().setObject(\"manifestDOM\", document);",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"manifestDOM\" (ManifestRootElementChecker.ts line 61)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    CheckerStateData.getInstance().setObject(\"manifestDOM\", document);",
+   "to": "    CheckerStateData.getInstance().setObject(\"manifestDOMQ\", document);"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 62)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    CheckerStateData.getInstance().addReservedKey(\"manifestDOM\");",
+   "to": "    ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"manifestDOM\" (ManifestRootElementChecker.ts line 62)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    CheckerStateData.getInstance().addReservedKey(\"manifestDOM\");",
+   "to": "    CheckerStateData.getInstance().addReservedKey(\"manifestDOMQ\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: condition negated (ManifestRootElementChecker.ts line 64)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {",
+   "to": "    if (!(element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\")) {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: operator && (ManifestRootElementChecker.ts line 64)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {",
+   "to": "    if (element.getName() === \"manifest\" || element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: operator === (ManifestRootElementChecker.ts line 64)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {",
+   "to": "    if (element.getName() !== \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: operator === (ManifestRootElementChecker.ts line 64, 2)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {",
+   "to": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() !== \"http://www.imsglobal.org/xsd/imscp_v1p1\") {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"manifest\" (ManifestRootElementChecker.ts line 64)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {",
+   "to": "    if (element.getName() === \"manifestQ\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"http://www.imsglobal.org/xsd/imscp_v1p1\" (ManifestRootElementChecker.ts line 64)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1\") {",
+   "to": "    if (element.getName() === \"manifest\" && element.getNamespaceURI() === \"http://www.imsglobal.org/xsd/imscp_v1p1Q\") {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 67)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    } else {\n      mResult.setTestStopped(true);",
+   "to": "    } else {\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 68)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.setTestStopped(true);\n      mResult.setPackageCheckerPassed(false);",
+   "to": "      mResult.setTestStopped(true);\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 70)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" + element.getName() + \"> element from the \" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\";",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" (ManifestRootElementChecker.ts line 70)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" + element.getName() + \"> element from the \" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\";",
+   "to": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <Q\" + element.getName() + \"> element from the \" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\";"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"> element from the \" (ManifestRootElementChecker.ts line 70)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" + element.getName() + \"> element from the \" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\";",
+   "to": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" + element.getName() + \"> element from the Q\" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\";"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\" (ManifestRootElementChecker.ts line 70)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" + element.getName() + \"> element from the \" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expected\";",
+   "to": "      string = \"The imsmanifest.xml file did not contain the root element that was expected. The root element of the imsmanifest.xml file was the <\" + element.getName() + \"> element from the \" + element.getNamespaceURI() + \" namespace. The <manifest> element from the http://www.imsglobal.org/xsd/imscp_v1p1 namespace was expectedQ\";"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: number 3 (ManifestRootElementChecker.ts line 71)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      let validatorMessage = ValidatorMessage.new$IS(3, string);",
+   "to": "      let validatorMessage = ValidatorMessage.new$IS(4, string);"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 72)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      let validatorMessage = ValidatorMessage.new$IS(3, string);\n      mResult.addPackageCheckerMessage(validatorMessage);",
+   "to": "      let validatorMessage = ValidatorMessage.new$IS(3, string);\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 73)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      string = \"Root Element Does Not Belong to the Expected Namespace\";",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"Root Element Does Not Belong to the Expected Namespace\" (ManifestRootElementChecker.ts line 73)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      string = \"Root Element Does Not Belong to the Expected Namespace\";",
+   "to": "      string = \"Root Element Does Not Belong to the Expected NamespaceQ\";"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 74)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      validatorMessage = ValidatorMessage.new$IS(3, string);",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: number 3 (ManifestRootElementChecker.ts line 74)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      validatorMessage = ValidatorMessage.new$IS(3, string);",
+   "to": "      validatorMessage = ValidatorMessage.new$IS(4, string);"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 75)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      validatorMessage = ValidatorMessage.new$IS(3, string);\n      mResult.addPackageCheckerMessage(validatorMessage);",
+   "to": "      validatorMessage = ValidatorMessage.new$IS(3, string);\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 76)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.addOverallStatusMessage(validatorMessage);",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: condition negated (ManifestRootElementChecker.ts line 86)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      if (isJava($e, \"IOException\")) {",
+   "to": "      if (!(isJava($e, \"IOException\"))) {"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: number 3 (ManifestRootElementChecker.ts line 87)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "        const validatorMessage = ValidatorMessage.new$IS(3, \"An IO error occurred while validating the Root Element of the Content Package\");",
+   "to": "        const validatorMessage = ValidatorMessage.new$IS(4, \"An IO error occurred while validating the Root Element of the Content Package\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: text \"An IO error occurred while validating the Root Element of the Content Package\" (ManifestRootElementChecker.ts line 87)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "        const validatorMessage = ValidatorMessage.new$IS(3, \"An IO error occurred while validating the Root Element of the Content Package\");",
+   "to": "        const validatorMessage = ValidatorMessage.new$IS(3, \"An IO error occurred while validating the Root Element of the Content PackageQ\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: statement dropped (ManifestRootElementChecker.ts line 88)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "        deref(this.mResult).addPackageCheckerMessage(validatorMessage);",
+   "to": "        ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: statement dropped (ManifestRootElementChecker.ts line 91)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      caught($e, \"JDOMException\");",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: number 3 (ManifestRootElementChecker.ts line 92)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      const validatorMessage = ValidatorMessage.new$IS(3, \"A Parser error occurred while validating the Root Element of the Content Package\");",
+   "to": "      const validatorMessage = ValidatorMessage.new$IS(4, \"A Parser error occurred while validating the Root Element of the Content Package\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: text \"A Parser error occurred while validating the Root Element of the Content Package\" (ManifestRootElementChecker.ts line 92)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      const validatorMessage = ValidatorMessage.new$IS(3, \"A Parser error occurred while validating the Root Element of the Content Package\");",
+   "to": "      const validatorMessage = ValidatorMessage.new$IS(3, \"A Parser error occurred while validating the Root Element of the Content PackageQ\");"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: statement dropped (ManifestRootElementChecker.ts line 93)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      const validatorMessage = ValidatorMessage.new$IS(3, \"A Parser error occurred while validating the Root Element of the Content Package\");\n      deref(this.mResult).addPackageCheckerMessage(validatorMessage);",
+   "to": "      const validatorMessage = ValidatorMessage.new$IS(3, \"A Parser error occurred while validating the Root Element of the Content Package\");\n      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#parseDocument: statement dropped (ManifestRootElementChecker.ts line 99)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "registerClass(ManifestRootElementChecker);",
+   "to": ";"
+  },
+  {
+   "name": "jdom#toString: operator === (jdom.ts line 229)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID !== null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: operator !== (jdom.ts line 229)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID === null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: operator !== (jdom.ts line 229, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID === null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: text \"${this.publicID}\" (jdom.ts line 229)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}Q\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 229)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"Q\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: text \" SYSTEM\" (jdom.ts line 229)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEMQ\" : \"\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 229, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"Q\"} \"${this.systemID}\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: text \"${this.systemID}\" (jdom.ts line 229)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}Q\"` : \"\");"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 229, 3)",
+   "file": "src/java/jdom.ts",
+   "from": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"\");",
+   "to": "    const ids = (this.publicID !== null ? ` PUBLIC \"${this.publicID}\"` : \"\") + (this.systemID !== null ? `${this.publicID === null ? \" SYSTEM\" : \"\"} \"${this.systemID}\"` : \"Q\");"
+  },
+  {
+   "name": "jdom#toString: operator !== (jdom.ts line 230)",
+   "file": "src/java/jdom.ts",
+   "from": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";",
+   "to": "    const subset = this.internalSubset === \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 230)",
+   "file": "src/java/jdom.ts",
+   "from": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";",
+   "to": "    const subset = this.internalSubset !== \"Q\" ? ` [\\r\\n${this.internalSubset}]` : \"\";"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 230, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"\";",
+   "to": "    const subset = this.internalSubset !== \"\" ? ` [\\r\\n${this.internalSubset}]` : \"Q\";"
+  },
+  {
+   "name": "jdom#constructor: text \"org.jdom.Element\" (jdom.ts line 253)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $javaName: string = \"org.jdom.Element\";",
+   "to": "  static readonly $javaName: string = \"org.jdom.ElementQ\";"
+  },
+  {
+   "name": "jdom#constructor: text \"getName()Ljava/lang/String;\" (jdom.ts line 254)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
+   "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;Q\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };"
+  },
+  {
+   "name": "jdom#constructor: text \"getName\" (jdom.ts line 254)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
+   "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getNameQ\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };"
+  },
+  {
+   "name": "jdom#constructor: text \"getNamespaceURI()Ljava/lang/String;\" (jdom.ts line 254)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
+   "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;Q\": \"getNamespaceURI\" };"
+  },
+  {
+   "name": "jdom#constructor: text \"getNamespaceURI\" (jdom.ts line 254)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURI\" };",
+   "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getName()Ljava/lang/String;\": \"getName\", \"getNamespaceURI()Ljava/lang/String;\": \"getNamespaceURIQ\" };"
+  },
+  {
+   "name": "jdom#toString: operator === (jdom.ts line 280)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix !== \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: operator === (jdom.ts line 280, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri !== \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 280)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix === \"Q\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 280, 2)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix === \"\" ? \"Q\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: text \":\" (jdom.ts line 280)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":Q\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 280, 3)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"Q\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: text \"\" (jdom.ts line 280, 4)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"\" : ` [Namespace: ${uri}]`}/>]`;",
+   "to": "    return `[Element: <${prefix === \"\" ? \"\" : prefix + \":\"}${this.name}${uri === \"\" ? \"Q\" : ` [Namespace: ${uri}]`}/>]`;"
+  },
+  {
+   "name": "jdom#toString: text \"org.jdom.Document\" (jdom.ts line 285)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $javaName: string = \"org.jdom.Document\";",
+   "to": "  static readonly $javaName: string = \"org.jdom.DocumentQ\";"
+  },
+  {
+   "name": "jdom#toString: text \"getRootElement()Lorg/jdom/Element;\" (jdom.ts line 286)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;\": \"getRootElement\" };",
+   "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;Q\": \"getRootElement\" };"
+  },
+  {
+   "name": "jdom#toString: text \"getRootElement\" (jdom.ts line 286)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;\": \"getRootElement\" };",
+   "to": "  static readonly $jdkMethods: Readonly<Record<string, string>> = { \"getRootElement()Lorg/jdom/Element;\": \"getRootElementQ\" };"
+  },
+  {
+   "name": "jdom#toString: operator !== (jdom.ts line 298)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Document: ${docType !== undefined ? `${docType}, ` : \" No DOCTYPE declaration, \"}Root is ${this.getRootElement()}]`;",
+   "to": "    return `[Document: ${docType === undefined ? `${docType}, ` : \" No DOCTYPE declaration, \"}Root is ${this.getRootElement()}]`;"
+  },
+  {
+   "name": "jdom#toString: text \" No DOCTYPE declaration, \" (jdom.ts line 298)",
+   "file": "src/java/jdom.ts",
+   "from": "    return `[Document: ${docType !== undefined ? `${docType}, ` : \" No DOCTYPE declaration, \"}Root is ${this.getRootElement()}]`;",
+   "to": "    return `[Document: ${docType !== undefined ? `${docType}, ` : \" No DOCTYPE declaration, Q\"}Root is ${this.getRootElement()}]`;"
+  },
+  {
+   "name": "jdom#fatalError: text \"org.jdom.input.SAXBuilder\" (jdom.ts line 410)",
+   "file": "src/java/jdom.ts",
+   "from": "  static readonly $javaName: string = \"org.jdom.input.SAXBuilder\";",
+   "to": "  static readonly $javaName: string = \"org.jdom.input.SAXBuilderQ\";"
+  },
+  {
+   "name": "jdom#build: statement dropped (jdom.ts line 430)",
+   "file": "src/java/jdom.ts",
+   "from": "      parser.setErrorHandler(new JdomBuilderErrorHandler());",
+   "to": "      ;"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: statement dropped (ManifestRootElementChecker.ts line 65)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      mResult.setPackageCheckerPassed(true);",
+   "to": "      ;"
+  }
+ ],
+ "equivalent": [
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#<init>: statement dropped (ManifestRootElementChecker.ts line 37)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "    super.init$();",
+   "to": "    ;",
+   "reason": "PackageChecker's constructor does nothing"
+  },
+  {
+   "name": "org.adl.validator.packagechecker.checks.ManifestRootElementChecker#check: text \"\" (ManifestRootElementChecker.ts line 69)",
+   "file": "src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts",
+   "from": "      let string = \"\";",
+   "to": "      let string = \"Q\";",
+   "reason": "a dead store: the next line sets it before anything reads it"
+  }
+ ]
+}

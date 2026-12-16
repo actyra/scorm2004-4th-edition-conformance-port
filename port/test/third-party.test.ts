@@ -1,8 +1,9 @@
 /**
  * The third-party licenses and notices (NOTICE, section 3; scripts/third-party-notices.ts):
  *  - third-party/ holds the licenses byte for byte: Joda-Time's LICENSE.txt and NOTICE.txt as the jar in
- *    legacy/ ships them, and Xerces-J 2.1.0's LICENSE as git blob 70cb54a0 of the release's tag;
- *  - every translated Joda file, and every file under src/org/apache/, begins with its notice, and the rule
+ *    legacy/ ships them, Xerces-J 2.1.0's LICENSE as git blob 70cb54a0 of the release's tag, and JDOM's LICENSE.txt
+ *    as its jar ships it;
+ *  - every translated Joda file, and every file under src/org/apache/, and src/java/jdom.ts, begins with its notice, and the rule
  *    finds a file that does not (shown on files written to a temporary folder);
  *  - NOTICE, README and the site carry the acknowledgments the licenses ask for.
  */
@@ -14,7 +15,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readZipSync } from "../scripts/lib/zip.ts";
 import { SUITE } from "../ledger/generate.ts";
-import { JODA_NOTICE, REPO, XERCES_NOTICE, covered, missing, xercesLicense } from "../scripts/third-party-notices.ts";
+import { JDOM_NOTICE, JODA_NOTICE, REPO, XERCES_NOTICE, covered, jdomLicense, missing, xercesLicense } from "../scripts/third-party-notices.ts";
 
 const third = (p: string) => readFileSync(join(REPO, "third-party", p));
 const jarEntry = (jar: string, name: string): Buffer => {
@@ -37,10 +38,19 @@ test("Xerces-J 2.1.0's license is the release's LICENSE, byte for byte", () => {
   assert.equal(xercesLicense(), b.toString("latin1"));
 });
 
+test("JDOM's license is the jar's, byte for byte", () => {
+  const b = third("jdom-1.1/LICENSE.txt");
+  assert.ok(b.equals(jarEntry("jdom.jar", "META-INF/LICENSE.txt")));
+  // It goes into a source file as it is: one comment.
+  assert.match(b.toString("latin1"), /^\/\*(?:(?!\*\/)[\s\S])*\*\/\n+$/);
+  assert.equal(jdomLicense(), b.toString("latin1"));
+});
+
 test("every covered file begins with its notice", () => {
   assert.deepEqual(missing(), []);
   const joda = covered().filter((c) => c.notice === JODA_NOTICE);
   assert.equal(joda.length, 64);
+  assert.deepEqual(covered().filter((c) => c.notice === jdomLicense() + JDOM_NOTICE).map((c) => c.file.replace(/^.*[\\/]/, "")), ["jdom.ts"]);
 });
 
 test("the rule finds a translated file without its notice", () => {
@@ -54,9 +64,14 @@ test("the rule finds a translated file without its notice", () => {
     writeFileSync(join(src, "org", "joda", "time", "barrel.ts"), 'export * from "./Stamped.ts";\n'); // no @port: not a translation
     writeFileSync(join(src, "org", "apache", "xerces", "impl", "Bare.ts"), XERCES_NOTICE + body); // the license text is missing
     writeFileSync(join(src, "org", "apache", "xerces", "impl", "Stamped.ts"), xercesLicense() + XERCES_NOTICE + body);
-    const found = missing(src).map((p) => p.replace(/^.*\/org\//, "org/"));
-    // covered() lists the Joda files, then the Xerces files.
-    assert.deepEqual(found, ["org/joda/time/Bare.ts", "org/apache/xerces/impl/Bare.ts"]);
+    mkdirSync(join(src, "java"));
+    writeFileSync(join(src, "java", "jdom.ts"), JDOM_NOTICE + body); // the license text is missing
+    writeFileSync(join(src, "java", "io.ts"), body); // no third-party code
+    const found = missing(src).map((p) => p.replace(/^.*\/(?=org\/|java\/)/, ""));
+    // covered() lists the Joda files, then the Xerces files, then JDOM's.
+    assert.deepEqual(found, ["org/joda/time/Bare.ts", "org/apache/xerces/impl/Bare.ts", "java/jdom.ts"]);
+    writeFileSync(join(src, "java", "jdom.ts"), jdomLicense() + JDOM_NOTICE + body);
+    assert.equal(missing(src).length, 2);
   } finally {
     rmSync(src, { recursive: true, force: true });
   }
@@ -69,14 +84,16 @@ test("NOTICE and README carry the acknowledgments", () => {
   assert.deepEqual(jodaNotice, ["This product includes software developed by", "Joda.org (http://www.joda.org/)."]);
   for (const l of jodaNotice) assert.ok(notice.includes(l), l);
   assert.ok(notice.includes("This product includes software developed by the\n     Apache Software Foundation (http://www.apache.org/)."));
+  assert.ok(notice.includes("This product includes software developed by the\n     JDOM Project (http://www.jdom.org/)."));
   assert.ok(notice.includes("70cb54a0d2d243f0896b5a75d4d454f71893eb62"));
   assert.ok(readme.includes("This product includes software developed by the Apache Software Foundation (http://www.apache.org/)."));
+  assert.ok(readme.includes("This product includes software developed by the JDOM Project (http://www.jdom.org/)."));
   assert.ok(readme.includes("This product includes software developed by Joda.org (http://www.joda.org/)."));
 });
 
 test("the site serves the notices and licenses", () => {
   const src = readFileSync(join(REPO, "port", "scripts", "build-web.ts"), "utf8");
-  for (const to of ["NOTICE.txt", "LICENSE.txt", "third-party/joda-time-1.1/LICENSE.txt", "third-party/joda-time-1.1/NOTICE.txt", "third-party/xerces-j-2.1.0/LICENSE.txt"]) {
+  for (const to of ["NOTICE.txt", "LICENSE.txt", "third-party/joda-time-1.1/LICENSE.txt", "third-party/joda-time-1.1/NOTICE.txt", "third-party/xerces-j-2.1.0/LICENSE.txt", "third-party/jdom-1.1/LICENSE.txt"]) {
     assert.ok(src.includes(`["${to}", `), to);
   }
   assert.ok(src.includes('<a href="NOTICE.txt">Notices and licenses</a>'));

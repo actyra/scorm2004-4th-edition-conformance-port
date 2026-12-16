@@ -831,7 +831,8 @@ schema validation, comes last.
             the host's network.
        15c. The files a manifest names: ExcessBaggageSaxParser, ResourceHrefSaxParser, ResourceHrefChecker and
             ExcessBaggageChecker.
-       15d. JDOM's shim (SAXBuilder, Document, Element, as far as it is used) and ManifestRootElementChecker.
+       15d. JDOM's shim, as far as reading a file (SAXBuilder.build and the tree it makes), and
+            ManifestRootElementChecker. Changes to the tree and Attribute's methods come with step 5.
 
    `test/cp-checkers.test.ts` runs each checker over the corpus, with the folder and file name the recording has from
    PackageProcessor, and compares its whole result with Java 8's. It has every input that reached the checker: the
@@ -861,6 +862,18 @@ schema validation, comes last.
 
    In the corpus every file a manifest names is there and no file is left over, so every other result of 15c is in
    `oracle/scenarios/file-references.ts`.
+
+   **JDOM's tree.** `src/java/jdom.ts` builds the tree from the events of the translated Xerces. `oracle/cp-jdom.js`
+   records the whole tree JDOM 1.1 makes on Java 8, or the exception with its causes, for the 336 documents of
+   `scripts/cp-jdom-cases.ts` and for the manifest of each of the 215 corpus inputs (`npm run cp-jdom-golden`). JDOM
+   checks names and characters again after Xerces. The recording has both tables over all 65,536 characters: JDOM
+   accepts every character Xerces does, so those checks are left out. The rules that do refuse a document Xerces
+   accepts are in the header of `jdom.ts`. They are IllegalArgumentExceptions, which ManifestRootElementChecker does
+   not catch, so they leave check().
+   A build that would reuse its parser is refused with a plain error: ADL turns that off.
+   **A document that never ends.** Xerces 2.1.0 loops for ever on a control character in the system ID of a DOCTYPE,
+   and the translation keeps it. WellformednessChecker parses the manifest before JDOM does, so the original hangs
+   there. Step 8 looks at it again, with the other endless loop (ADLDOMParser.pruneTree).
 5. The Schematron engine; then SchematronValidationDOMParser and the checkers that use it.
 6. Datatypes: `impl/dv` and the schema regular expressions.
 7. Schema loading (XMLSchemaLoader, XSDHandler, the traversers) and validation (XMLSchemaValidator, the
@@ -895,4 +908,6 @@ Steps 2 and 6 to 7 are each likely several PRs.
     `scripts/third-party-notices.ts` writes these headers and `test/third-party.test.ts` requires them.
   - Clause 3's acknowledgment is in NOTICE, README and the site's NOTICE.txt.
   - The same PR covers Joda-Time 1.1 (Apache License 2.0), whose 64 translated files were already on main.
+  - JDOM 1.1 has its own license, in the jar's META-INF and kept in `third-party/jdom-1.1/`. `src/java/jdom.ts` is
+    written from its classes, so it begins with that text, and the acknowledgment is in the same places.
   - Saxon is not mentioned in ADL's readme, and Saxon is not translated here.

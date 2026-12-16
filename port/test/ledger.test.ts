@@ -105,7 +105,7 @@ test("the Joda slice joins the ledger as library units, counted apart from ADL's
 
 test("the Xerces slice's xercesImpl.jar classes join the ledger as library units, counted apart", async () => {
   // docs/design/cp-xml.md: the classes of ledger/xerces-slice.json from xercesImpl.jar, each with the members the
-  // slice reaches; the slice's 49 JDOM classes are not added while translating JDOM is unsettled.
+  // slice reaches; the slice's 49 JDOM classes are not added: JDOM is a shim (src/java/jdom.ts).
   const { summarize } = await import("../ledger/check.ts");
   const l = loadLedger();
   const xerces = l.units.filter((u) => u.library === XERCES_LIBRARY && u.kind === "java-class");

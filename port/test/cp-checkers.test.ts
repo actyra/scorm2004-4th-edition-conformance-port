@@ -14,6 +14,7 @@ import { JavaException } from "../src/java/runtime.ts";
 import type { PackageChecker } from "../src/org/adl/validator/packagechecker/PackageChecker.ts";
 import { RequiredFilesChecker } from "../src/org/adl/validator/packagechecker/checks/RequiredFilesChecker.ts";
 import { ExcessBaggageChecker } from "../src/org/adl/validator/packagechecker/checks/ExcessBaggageChecker.ts";
+import { ManifestRootElementChecker } from "../src/org/adl/validator/packagechecker/checks/ManifestRootElementChecker.ts";
 import { ResourceHrefChecker } from "../src/org/adl/validator/packagechecker/checks/ResourceHrefChecker.ts";
 import { IMSManifestAtRootChecker } from "../src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts";
 import { WellformednessChecker } from "../src/org/adl/validator/packagechecker/checks/WellformednessChecker.ts";
@@ -31,13 +32,14 @@ createJvm({ store: null });
 /** The validator's checkers in its order (Validator.java): the one after the last with a result is the one that threw. */
 const ORDER = ["MANIFEST_AT_ROOT", "WELLFORMEDNESS", "SUBMANIFEST", "MANIFEST_ROOT_ELEMENT", "REQUIRED_FILES_AT_ROOT", "SCHEMA_VALIDATION", "RESOURCE_HREF", "APPLICATION_PROFILE", "EXCESS_BAGGAGE"];
 
-/** Each checker translated so far, by its name in the results, and how many inputs reached it and passed. */
-const CHECKERS: [string, () => PackageChecker, number, number][] = [
-  ["MANIFEST_AT_ROOT", () => IMSManifestAtRootChecker.new$(), 215, 215],
-  ["WELLFORMEDNESS", () => WellformednessChecker.new$(), 214, 195],
-  ["REQUIRED_FILES_AT_ROOT", () => RequiredFilesChecker.new$(), 192, 192],
-  ["RESOURCE_HREF", () => ResourceHrefChecker.new$(), 192, 192],
-  ["EXCESS_BAGGAGE", () => ExcessBaggageChecker.new$(), 192, 192],
+/** Each checker translated so far, by its name in the results, how many inputs it gave a result, how many of them passed, and how many ended in an exception. */
+const CHECKERS: [string, () => PackageChecker, number, number, number][] = [
+  ["MANIFEST_AT_ROOT", () => IMSManifestAtRootChecker.new$(), 215, 215, 0],
+  ["WELLFORMEDNESS", () => WellformednessChecker.new$(), 214, 195, 1],
+  ["MANIFEST_ROOT_ELEMENT", () => ManifestRootElementChecker.new$(), 192, 192, 3],
+  ["REQUIRED_FILES_AT_ROOT", () => RequiredFilesChecker.new$(), 192, 192, 0],
+  ["RESOURCE_HREF", () => ResourceHrefChecker.new$(), 192, 192, 0],
+  ["EXCESS_BAGGAGE", () => ExcessBaggageChecker.new$(), 192, 192, 0],
 ];
 
 beforeEach(() => setDefaultCharset("Cp1252"));
@@ -49,10 +51,10 @@ afterEach(() => {
 
 const messages = (list: JavaArrayList<ValidatorMessage | null> | null): unknown[][] => Array.from({ length: list!.size() }, (_, i) => [list!.get(i)!.getMessageType(), list!.get(i)!.getMessageText()]);
 
-for (const [name, make, reached, passed] of CHECKERS) {
+for (const [name, make, reached, passed, threw] of CHECKERS) {
   test(`${name}: every input that reached it ends as the original's`, () => {
     const different: string[] = [];
-    const counts = { reached: 0, passed: 0 };
+    const counts = { reached: 0, passed: 0, threw: 0 };
     for (const input of golden.inputs) {
       const want = input.validator.checkers.find((c) => c.name === name);
       // The exception out of the validator is its next checker's, the first with no result.
@@ -65,6 +67,7 @@ for (const [name, make, reached, passed] of CHECKERS) {
       state.setObject("xmlFileName", input.paths.xmlFileName);
       if (want === undefined) {
         assert.throws(() => make().check(), (e: unknown) => e instanceof JavaException && `${e.className()}: ${e.getMessage()}` === input.validator.thrown, input.id);
+        counts.threw++;
         continue;
       }
       const r = make().check()!;
@@ -74,6 +77,6 @@ for (const [name, make, reached, passed] of CHECKERS) {
       if (got.passed) counts.passed++;
     }
     assert.deepEqual(different.slice(0, 5), [], `${different.length} differences`);
-    assert.deepEqual(counts, { reached, passed });
+    assert.deepEqual(counts, { reached, passed, threw });
   });
 }
