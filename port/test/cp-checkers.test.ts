@@ -12,23 +12,28 @@ import { setDefaultCharset } from "../src/java/defaultCharset.ts";
 import { setHostFileSystem } from "../src/java/io.ts";
 import { JavaException } from "../src/java/runtime.ts";
 import type { PackageChecker } from "../src/org/adl/validator/packagechecker/PackageChecker.ts";
+import { RequiredFilesChecker } from "../src/org/adl/validator/packagechecker/checks/RequiredFilesChecker.ts";
 import { IMSManifestAtRootChecker } from "../src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts";
 import { WellformednessChecker } from "../src/org/adl/validator/packagechecker/checks/WellformednessChecker.ts";
 import { CheckerStateData } from "../src/org/adl/validator/util/CheckerStateData.ts";
 import type { ValidatorMessage } from "../src/org/adl/validator/util/ValidatorMessage.ts";
 import { CP_PARSE_GOLDEN_PATH, type CpParseGolden } from "../scripts/cp-parse-golden.ts";
 import { createJvm } from "../web/host/jvm.ts";
-import { corpusManifests } from "./lib/cp-corpus.ts";
-import { corpusPath, seedManifest } from "./lib/cp-file.ts";
+import { corpusFiles } from "./lib/cp-corpus.ts";
+import { corpusPath, seedPackage } from "./lib/cp-file.ts";
 
 const golden = JSON.parse(readFileSync(CP_PARSE_GOLDEN_PATH, "utf8")) as CpParseGolden;
-const manifests = corpusManifests();
+const files = corpusFiles();
 createJvm({ store: null });
+
+/** The validator's checkers in its order (Validator.java): the one after the last with a result is the one that threw. */
+const ORDER = ["MANIFEST_AT_ROOT", "WELLFORMEDNESS", "SUBMANIFEST", "MANIFEST_ROOT_ELEMENT", "REQUIRED_FILES_AT_ROOT", "SCHEMA_VALIDATION", "RESOURCE_HREF", "APPLICATION_PROFILE", "EXCESS_BAGGAGE"];
 
 /** Each checker translated so far, by its name in the results, and how many inputs reached it and passed. */
 const CHECKERS: [string, () => PackageChecker, number, number][] = [
   ["MANIFEST_AT_ROOT", () => IMSManifestAtRootChecker.new$(), 215, 215],
   ["WELLFORMEDNESS", () => WellformednessChecker.new$(), 214, 195],
+  ["REQUIRED_FILES_AT_ROOT", () => RequiredFilesChecker.new$(), 192, 192],
 ];
 
 beforeEach(() => setDefaultCharset("Cp1252"));
@@ -47,9 +52,9 @@ for (const [name, make, reached, passed] of CHECKERS) {
     for (const input of golden.inputs) {
       const want = input.validator.checkers.find((c) => c.name === name);
       // The exception out of the validator is its next checker's, the first with no result.
-      const next = CHECKERS[input.validator.checkers.length]?.[0] === name;
+      const next = ORDER[input.validator.checkers.length] === name;
       if (want === undefined && !(next && input.validator.thrown !== null)) continue;
-      seedManifest(input.id, manifests.get(input.id)!);
+      seedPackage(input.id, files(input.id));
       CheckerStateData.getInstance().clearCollection();
       const state = CheckerStateData.getInstance();
       state.setObject("rootDirectory", corpusPath(input.paths.rootDirectory));

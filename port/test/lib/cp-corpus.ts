@@ -9,6 +9,21 @@ import { readZipSync } from "../../scripts/lib/zip.ts";
 
 const PACKAGES = new URL("../../../legacy/SCORM.2004.4ED.TS.v1.0.ST.LMS.Packages.zip", import.meta.url);
 
+/**
+ * Every file of an input by its path with "/", as writeCorpus lays the folders out: a package's own, or for a mutation
+ * MUTATION_BASE's with the mutated manifest. One package's files are kept, for the inputs that share them.
+ */
+export function corpusFiles(): (id: string) => Map<string, Uint8Array> {
+  const zips = new Map(readZipSync(readFileSync(PACKAGES)).map((z) => [/LMSTestPackage_([^/]+)\.zip$/.exec(z.name)?.[1], z.data]));
+  const manifests = corpusManifests();
+  let last: [string, Map<string, Uint8Array>] | null = null;
+  return (id) => {
+    const from = zips.has(id) ? id : MUTATION_BASE;
+    if (last?.[0] !== from) last = [from, new Map(readZipSync(zips.get(from)!).map((e) => [e.name, e.data]))];
+    return new Map([...last[1], ["imsmanifest.xml", manifests.get(id)!]]);
+  };
+}
+
 /** Each input's manifest by its id, the packages first. */
 export function corpusManifests(): Map<string, Buffer> {
   const out = new Map<string, Buffer>();

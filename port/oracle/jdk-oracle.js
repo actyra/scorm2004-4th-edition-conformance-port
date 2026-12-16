@@ -959,6 +959,14 @@ function run(c) {
             case "self": r = al.add(al); break;
             case "contains": r = al.contains(new JString(op[1])); break;
             case "containsNull": r = al.contains(null); break;
+            case "remove": r = js(al.remove(java.lang.Integer.parseInt(op[1]))); break;
+            case "addAll":
+              var more = new (Java.type("java.util.ArrayList"))();
+              op.slice(1).forEach(function (x) { more.add(new JString(x)); });
+              r = al.addAll(more);
+              break;
+            case "addAllNull": r = al.addAll(null); break;
+            case "addAllSelf": r = al.addAll(al); break;
             default: throw new Error("bad arrayListIter op " + op[0]);
           }
           alog.push({ ret: r });

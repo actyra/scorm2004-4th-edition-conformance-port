@@ -1851,8 +1851,8 @@
     {
       "name": "LinkedList.remove: returns the next element",
       "file": "src/java/collections.ts",
-      "from": "    return this.items.splice(index, 1)[0];",
-      "to": "    this.items.splice(index, 1);\n    return this.items[index];"
+      "from": "    this.modCount++;\n    return this.items.splice(index, 1)[0];",
+      "to": "    this.modCount++;\n    this.items.splice(index, 1);\n    return this.items[index];"
     },
     {
       "name": "shim SimpleFormatter: a month misnamed",
@@ -2651,6 +2651,108 @@
       "file": "src/java/chario.ts",
       "from": "const text = deref(s);",
       "to": "const text = s ?? \"\";"
+    },
+    {
+      "name": "\\b: JavaScript's own",
+      "file": "src/java/regex.ts",
+      "from": "        out += wordBoundary();",
+      "to": "        out += \"\\\\b\";"
+    },
+    {
+      "name": "\\b: a digit is no word character",
+      "file": "src/java/regex.ts",
+      "from": "unitsOf(new Set([1, 2, 3, 4, 5, 9]))",
+      "to": "unitsOf(new Set([1, 2, 3, 4, 5]))"
+    },
+    {
+      "name": "\\b: a letter number is a word character",
+      "file": "src/java/regex.ts",
+      "from": "unitsOf(new Set([1, 2, 3, 4, 5, 9]))",
+      "to": "unitsOf(new Set([1, 2, 3, 4, 5, 9, 10]))"
+    },
+    {
+      "name": "\\b: an enclosing mark counts as one that takes no space",
+      "file": "src/java/regex.ts",
+      "from": "unitsOf(new Set([6]))",
+      "to": "unitsOf(new Set([6, 7]))"
+    },
+    {
+      "name": "\\b: '_' is no word character before",
+      "file": "src/java/regex.ts",
+      "from": "const before = `_|[",
+      "to": "const before = `["
+    },
+    {
+      "name": "\\b: '_' is no word character after",
+      "file": "src/java/regex.ts",
+      "from": "const after = `[_${base}]",
+      "to": "const after = `[${base}]"
+    },
+    {
+      "name": "\\b: one mark at most",
+      "file": "src/java/regex.ts",
+      "from": "const before = `_|[${base}][${mark}]*`",
+      "to": "const before = `_|[${base}][${mark}]?`"
+    },
+    {
+      "name": "\\b: a mark after a letter starts no word",
+      "file": "src/java/regex.ts",
+      "from": "|(?<=[${base}][${mark}]*)[${mark}]`",
+      "to": "`"
+    },
+    {
+      "name": "\\b: a mark is always a word character after",
+      "file": "src/java/regex.ts",
+      "from": "|(?<=[${base}][${mark}]*)[${mark}]`",
+      "to": "|[${mark}]`"
+    },
+    {
+      "name": "\\b: only where a word starts",
+      "file": "src/java/regex.ts",
+      "from": "(?:(?<=${before})(?!${after})|(?<!${before})(?=${after}))",
+      "to": "(?:(?<!${before})(?=${after}))"
+    },
+    {
+      "name": "\\b: a pair of surrogates taken for two characters",
+      "file": "src/java/regex.ts",
+      "from": "        out += wordBoundary();\n        usesDot = true;",
+      "to": "        out += wordBoundary();"
+    },
+    {
+      "name": "ArrayList.remove(int): the last element for the one asked",
+      "file": "src/java/collections.ts",
+      "from": "String(index));\n    return this.items.splice(index, 1)[0];",
+      "to": "String(index));\n    return this.items.splice(this.items.length - 1, 1)[0];"
+    },
+    {
+      "name": "ArrayList.remove(int): no structural change",
+      "file": "src/java/collections.ts",
+      "from": "\"Index: \" + index + \", Size: \" + this.items.length);\n    this.modCount++;\n    if (index < 0)",
+      "to": "\"Index: \" + index + \", Size: \" + this.items.length);\n    if (index < 0)"
+    },
+    {
+      "name": "ArrayList.remove(int): a negative index before the change",
+      "file": "src/java/collections.ts",
+      "from": "    this.modCount++;\n    if (index < 0) throwJava(\"ArrayIndexOutOfBoundsException\", String(index));\n    return this.items.splice",
+      "to": "    if (index < 0) throwJava(\"ArrayIndexOutOfBoundsException\", String(index));\n    this.modCount++;\n    return this.items.splice"
+    },
+    {
+      "name": "ArrayList.addAll: no structural change",
+      "file": "src/java/collections.ts",
+      "from": "    const added = [...c.items];\n    this.modCount++;",
+      "to": "    const added = [...c.items];"
+    },
+    {
+      "name": "ArrayList.addAll: always true",
+      "file": "src/java/collections.ts",
+      "from": "return added.length !== 0;",
+      "to": "return true;"
+    },
+    {
+      "name": "ArrayList.addAll: the elements first",
+      "file": "src/java/collections.ts",
+      "from": "this.items.push(...added);",
+      "to": "this.items.unshift(...added);"
     }
   ],
   "equivalent": [

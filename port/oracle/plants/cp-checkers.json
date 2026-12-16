@@ -35,6 +35,24 @@
    "file": "src/org/adl/validator/packagechecker/checks/IMSManifestAtRootChecker.ts",
    "from": "    if (file.exists()) {",
    "to": "    if (!file.exists()) {"
+  },
+  {
+   "name": "schema files looked for beside the root",
+   "file": "src/org/adl/validator/packagechecker/checks/RequiredFilesChecker.ts",
+   "from": "const string4 = this.mRootDirectory$$RequiredFilesChecker + string3;",
+   "to": "const string4 = this.mRootDirectory$$RequiredFilesChecker + \"x\" + string3;"
+  },
+  {
+   "name": "the schema files in the opposite order",
+   "file": "src/org/adl/validator/util/processor/SchemaHandler.ts",
+   "from": "      if (!bl) {\n        string = string + \" \";\n      }\n      bl = false;\n      string = string + deref(iterator.next());",
+   "to": "      string = deref(iterator.next()) + (bl ? \"\" : \" \") + string;\n      bl = false;"
+  },
+  {
+   "name": "the opposite answer about extensions",
+   "file": "src/org/adl/validator/util/processor/SchemaHandler.ts",
+   "from": "this.mIsExtensionsFound = this.findExtensions(hashSet);",
+   "to": "this.mIsExtensionsFound = !this.findExtensions(hashSet);"
   }
  ]
 }

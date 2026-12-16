@@ -6,6 +6,8 @@ import { registerBundleSources } from "../java/properties.ts";
 import { carriedLatin1 } from "./carried.ts";
 import utilMessages from "./org/adl/util/messages.properties.ts";
 import loggingMessages from "./org/adl/logging/loggingMessages.properties.ts";
+import knownNamespaces from "./org/adl/validator/properties/knownNamespaces.properties.ts";
+import knownSchemas from "./org/adl/validator/properties/knownSchemas.properties.ts";
 import lmsCommands from "./org/adl/testsuite/rte/lms/properties/commands.properties.ts";
 import lmsInstructions from "./org/adl/testsuite/rte/lms/properties/Instructions.properties.ts";
 import lmsUserInterface from "./org/adl/testsuite/rte/lms/properties/userinterface.properties.ts";
@@ -20,6 +22,8 @@ registerBundleSources({
   "org.adl.testsuite.rte.lms.properties.commands": carriedLatin1(lmsCommands),
   "org.adl.testsuite.rte.lms.properties.Instructions": carriedLatin1(lmsInstructions),
   "org.adl.testsuite.rte.lms.properties.userinterface": carriedLatin1(lmsUserInterface),
+  "org.adl.validator.properties.knownNamespaces": carriedLatin1(knownNamespaces),
+  "org.adl.validator.properties.knownSchemas": carriedLatin1(knownSchemas),
   // XMLMessageFormatter's, then DatatypeException.getMessage's (#120), then DOMMessageFormatter's two; the slice's
   // other bundle joins when its class is translated.
   "org.apache.xerces.impl.msg.XMLMessages": carriedLatin1(xercesXMLMessages),

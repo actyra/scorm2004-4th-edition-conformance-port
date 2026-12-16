@@ -5,18 +5,21 @@
  * A Java pattern is translated to an equivalent JavaScript RegExp only for the subset of the Java dialect
  * whose meaning is certain: literals, escaped metacharacters, \d \D \w \W \s \S, character classes with
  * ranges and negation, nested classes (Java's union; see translateClass), groups (capturing and (?:...)),
- * alternation, greedy and reluctant quantifiers, ^ and $. Anything else (possessive quantifiers,
+ * alternation, greedy and reluctant quantifiers, \b, ^ and $. Anything else (possessive quantifiers,
  * lookaround, flags, \p{...}, class intersections, back references, ...) is refused with a plain Error: that
  * is a gap in the port, never Java behavior, and it fails loudly instead of matching differently.
  *
  * Dialect differences handled in the translation:
  *   .   Java excludes \n \r \u0085    ; JavaScript does not exclude \u0085.
  *   \s  Java is [ \t\n\x0B\f\r]; JavaScript also matches Unicode spaces.
+ *   \b  Java's word characters here are '_' and every Unicode letter and digit, with the marks that follow a letter or
+ *       digit; JavaScript's are ASCII's (wordBoundary).
  *   $   Java (no MULTILINE) matches at the end or before a final line terminator; JavaScript only at the end.
  * Java matches by code point and JavaScript (no "u" flag) by UTF-16 unit; with this subset that differs
- * only for "." or a negated class meeting a supplementary character, so both are refused when the
+ * only for ".", "\b" or a negated class meeting a supplementary character, so both are refused when the
  * subject contains a surrogate pair (see assertBmp).
  */
+import { javaGetType } from "./casing.ts";
 import { getJavaProfile, throwJava } from "./runtime.ts";
 import { System } from "./system.ts";
 
@@ -26,10 +29,44 @@ const SPACE = " \\t\\n\\x0B\\f\\r";
 interface Compiled {
   source: string;
   groups: number;
+  /** Whether a supplementary character could match otherwise: "." or "\b" is used. */
   usesDot: boolean;
 }
 
 const cache = new Map<string, Compiled>();
+
+/** The UTF-16 units of the Character.getType values given, as JavaScript class text. */
+function unitsOf(types: ReadonlySet<number>): string {
+  const hex = (u: number): string => "\\u" + u.toString(16).padStart(4, "0");
+  let out = "";
+  let start = -1;
+  for (let u = 0; u <= 0x10000; u++) {
+    const is = u < 0x10000 && types.has(javaGetType(u));
+    if (is && start < 0) start = u;
+    if (!is && start >= 0) {
+      out += hex(start) + "-" + hex(u - 1);
+      start = -1;
+    }
+  }
+  return out;
+}
+
+let boundary: string | null = null;
+/**
+ * \b (Pattern.Bound, without UNICODE_CHARACTER_CLASS): whether the character before is a word character differs from
+ * whether the one after is. A word character is '_', one that Character.isLetterOrDigit takes (types 1 to 5 and 9), or a
+ * NON_SPACING_MARK (type 6) that only marks stand between it and such a letter or digit; after '_' a mark is none.
+ */
+function wordBoundary(): string {
+  if (boundary === null) {
+    const base = unitsOf(new Set([1, 2, 3, 4, 5, 9]));
+    const mark = unitsOf(new Set([6]));
+    const before = `_|[${base}][${mark}]*`;
+    const after = `[_${base}]|(?<=[${base}][${mark}]*)[${mark}]`;
+    boundary = `(?:(?<=${before})(?!${after})|(?<!${before})(?=${after}))`;
+  }
+  return boundary;
+}
 
 /**
  * java.util.regex.PatternSyntaxException, as Java 8's getMessage() builds it: the description, " near index
@@ -123,6 +160,13 @@ function translate(p: string): Compiled {
     if (c === "\\") {
       const d = p[i + 1];
       if (d === undefined) unsupported(p, "dangling escape");
+      if (d === "b") {
+        out += wordBoundary();
+        usesDot = true;
+        i += 2;
+        atomPending = false;
+        continue;
+      }
       if ("dDwW".includes(d)) out += "\\" + d;
       else if (d === "s") out += "[" + SPACE + "]";
       else if (d === "S") out += "[^" + SPACE + "]";

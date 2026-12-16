@@ -233,6 +233,12 @@ export class JavaHashSet {
   size(): number {
     return this.items.size;
   }
+  /** AbstractCollection.toString(): "[", the elements in the iterator's order with ", " between, "]"; "null" for null. */
+  toString(): string {
+    const out: string[] = [];
+    for (const it = this.iterator(); it.hasNext(); ) out.push(String(it.next()));
+    return "[" + out.join(", ") + "]";
+  }
   /** AbstractSet.equals: the same object, or another Set of the same size containing all of this one's elements. */
   equals(o: unknown): boolean {
     if (o === this) return true;
@@ -592,6 +598,21 @@ export class JavaArrayList<T> {
     if (index >= this.items.length) throwJava("IndexOutOfBoundsException", "Index: " + index + ", Size: " + this.items.length);
     if (index < 0) throwJava("ArrayIndexOutOfBoundsException", String(index));
     return this.items[index];
+  }
+  /** remove(int): get's two checks, with the structural change between them; gives the element removed. */
+  remove$I(index: number): T {
+    if (index >= this.items.length) throwJava("IndexOutOfBoundsException", "Index: " + index + ", Size: " + this.items.length);
+    this.modCount++;
+    if (index < 0) throwJava("ArrayIndexOutOfBoundsException", String(index));
+    return this.items.splice(index, 1)[0];
+  }
+  /** addAll(Collection), of another list: its elements appended (c.toArray()); true when there are any. A structural change even with none. */
+  addAll(c: JavaArrayList<T> | null): boolean {
+    if (c === null) throwJava("NullPointerException");
+    const added = [...c.items];
+    this.modCount++;
+    this.items.push(...added);
+    return added.length !== 0;
   }
   size(): number {
     return this.items.length;

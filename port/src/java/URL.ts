@@ -37,6 +37,7 @@ import { registerClass } from "./classes.ts";
 import { javaEqualsIgnoreCase, javaGetType, javaRegionMatches, javaToLowerCase } from "./casing.ts";
 import { JavaFile, JavaFileInputStream } from "./io.ts";
 import type { JavaAvailableInputStream } from "./InputStreamReader.ts";
+import { JavaFtpURLConnection, JavaHttpURLConnection, type JavaURLConnection } from "./net/URLConnection.ts";
 import { JavaException, isJava, javaSubstring, parseJavaInt, parseJavaIntRadix, throwJava } from "./runtime.ts";
 
 /** The protocols Java 8's rt.jar has a handler for (sun.net.www.protocol.<name>.Handler). */
@@ -272,6 +273,13 @@ export class JavaURL {
     if (this.query !== null) s += "?" + this.query;
     if (this.ref !== null) s += "#" + this.ref;
     return s;
+  }
+
+  /** openConnection(), for http:, https: and ftp: (net/URLConnection.ts): it connects to nothing yet. */
+  openConnection(): JavaURLConnection {
+    if (this.protocol === "http" || this.protocol === "https") return new JavaHttpURLConnection(this);
+    if (this.protocol === "ftp") return new JavaFtpURLConnection();
+    throw new Error(`URL.openConnection: the ${this.protocol}: protocol is not supported by the port`);
   }
 
   /** openStream(): openConnection().getInputStream(), for file: only (header). */

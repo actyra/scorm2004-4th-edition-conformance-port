@@ -9,8 +9,8 @@
   {
    "name": "a hostless https: URL is refused, not answered",
    "file": "src/java/URL.ts",
-   "from": "(this.protocol === \"http\" || this.protocol === \"https\")",
-   "to": "(this.protocol === \"http\")"
+   "from": "(this.protocol === \"http\" || this.protocol === \"https\") && (this.authority === null || this.authority === \"\")) {",
+   "to": "(this.protocol === \"http\") && (this.authority === null || this.authority === \"\")) {"
   },
   {
    "name": "the hostless URL's message",
